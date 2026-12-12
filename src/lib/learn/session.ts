@@ -30,7 +30,8 @@ export type Action =
   | { type: "next" }
   | { type: "accept-deepen" }
   | { type: "skip-deepen" }
-  | { type: "confidence"; value: number };
+  | { type: "confidence"; value: number }
+  | { type: "goto-stage"; stage: StageName };
 
 const freshProblem = (): ProblemState => ({ attempts: 0, hintLevel: 0, solved: false, countedCorrect: false });
 
@@ -43,8 +44,20 @@ export function currentProblem(node: ConceptNode, state: SessionState): Problem 
   return node.stages[stageName(state)].problems.find((p) => p.id === id);
 }
 
-export function initSession(): SessionState {
-  return { stageIdx: 0, phase: "intro", queue: [], qIdx: 0, round: 1, problems: {}, passed: [], pendingBreaks: [], lastStagePassed: false };
+/** start 를 주면 그 단계부터 시작한다 (이어 하기·단계 고르기). 심화는 바로 문제 안내로. */
+export function initSession(start: StageName = "concept"): SessionState {
+  const stageIdx = Math.max(0, STAGE_ORDER.indexOf(start));
+  return {
+    stageIdx,
+    phase: "intro",
+    queue: [],
+    qIdx: 0,
+    round: 1,
+    problems: {},
+    passed: [],
+    pendingBreaks: [],
+    lastStagePassed: false,
+  };
 }
 
 function enterStage(node: ConceptNode, state: SessionState, stageIdx: number): SessionState {
@@ -137,6 +150,12 @@ export function reduce(node: ConceptNode, state: SessionState, action: Action): 
       return { ...state, phase: "node-done" };
     case "confidence":
       return { ...state, confidence: Math.max(1, Math.min(5, action.value)) };
+    case "goto-stage": {
+      const idx = STAGE_ORDER.indexOf(action.stage);
+      if (idx < 0) return state;
+      // 고른 단계는 안내부터 다시. 심화도 아이가 직접 골랐으므로 제안 화면 없이 안내로 간다.
+      return { ...state, stageIdx: idx, phase: "intro", queue: [], qIdx: 0, round: 1, pendingBreaks: [] };
+    }
   }
 }
 

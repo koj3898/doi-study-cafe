@@ -4,11 +4,14 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
 import { BigButton } from "@/components/ui/BigButton";
 import { ListenButton } from "@/components/ui/ListenButton";
+import { STAGE_LABEL } from "@/components/ui/StageStepper";
 import { LevelBadge } from "@/components/rewards/LevelBadge";
-import { chooseNode, moveCard, type CardKind, type HomeCard, type HomeData } from "@/lib/home/cards";
+import { cardHref, chooseNode, moveCard, type CardKind, type HomeCard, type HomeData } from "@/lib/home/cards";
+import { ChildNav } from "@/components/nav/ChildNav";
 import { vocative } from "@/lib/home/greeting";
 
 const KIND: Record<CardKind, { label: string; icon: string; color: string; soft: string }> = {
+  resume: { label: "이어 하기", icon: "⏯️", color: "border-brand", soft: "bg-retry-soft" },
   new: { label: "새 개념", icon: "🌱", color: "border-success", soft: "bg-success-soft" },
   review: { label: "복습", icon: "🔁", color: "border-number", soft: "bg-blue-50" },
   challenge: { label: "도전", icon: "🚀", color: "border-change", soft: "bg-purple-50" },
@@ -130,6 +133,11 @@ export function HomeScreen({ data }: { data: HomeData }) {
                     </span>
                     <span className="text-2xl font-bold">{card.title}</span>
                     <span className="text-lg text-ink-soft">{card.summary}</span>
+                    {card.kind === "resume" && card.stage && (
+                      <span className="mt-auto text-lg font-semibold text-brand-dark">
+                        {STAGE_LABEL[card.stage].icon} {STAGE_LABEL[card.stage].label} 단계부터
+                      </span>
+                    )}
                   </button>
                 </li>
               );
@@ -195,10 +203,11 @@ export function HomeScreen({ data }: { data: HomeData }) {
       )}
 
       <div className="mt-auto flex justify-center">
-        <BigButton icon="▶" disabled={!first} onClick={() => first && router.push(`/learn/${first.nodeId}`)}>
-          시작
+        <BigButton icon="▶" disabled={!first} onClick={() => first && router.push(cardHref(first))}>
+          {first?.kind === "resume" ? "이어 하기" : "시작"}
         </BigButton>
       </div>
+      <ChildNav current="home" />
     </main>
   );
 }

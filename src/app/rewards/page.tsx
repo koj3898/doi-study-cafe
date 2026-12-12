@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { type ShopReward } from "@/components/rewards/RewardShop";
 import { RewardsView } from "@/components/rewards/RewardsView";
+import { ChildNav } from "@/components/nav/ChildNav";
 import { getCurrentProfile } from "@/lib/auth/session";
 import { isSupabaseConfigured } from "@/lib/db/env";
 import { loadBadges } from "@/lib/rewards/badges";
@@ -24,6 +25,7 @@ export default function RewardsPage() {
       <Suspense fallback={<p className="text-xl">불러오는 중…</p>}>
         <Shop />
       </Suspense>
+      <ChildNav current="rewards" />
     </main>
   );
 }

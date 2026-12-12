@@ -3,7 +3,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { ConceptNode } from "@/lib/content/types";
 import { curriculumOrder, recommendToday, unlockReady } from "@/lib/engine/mastery";
 import { loadProgress, recommendTodayFor } from "@/lib/progress/supabase-store";
-import { buildCards, buildChoices, type HomeData } from "./cards";
+import { pickResume } from "@/lib/learn/tools";
+import { buildCards, buildChoices, withResume, type HomeData } from "./cards";
 import { streakDays } from "./streak";
 
 /** 로그인한 아이의 홈 화면 데이터 */
@@ -17,7 +18,7 @@ export async function loadHomeData(client: SupabaseClient, child: { id: string; 
   return {
     nickname: child.nickname,
     streak: streakDays((data as { created_at: string }[]).map((r) => r.created_at), now),
-    cards: buildCards(plan, nodes),
+    cards: withResume(buildCards(plan, nodes), pickResume(progress), nodes),
     choices: buildChoices(progress, nodes, curriculumOrder(nodes)),
   };
 }
