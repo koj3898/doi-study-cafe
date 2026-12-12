@@ -23,6 +23,8 @@ test("분수 막대: 조각을 누르면 색칠이 바뀐다", async ({ page }) 
 test("수직선: 누른 위치의 가장 가까운 눈금에 점이 놓인다", async ({ page }) => {
   const demo = page.getByTestId("demo-number-line");
   const svg = demo.locator("svg");
+  await expect(svg).toBeVisible(); // boundingBox 는 기다려 주지 않으므로 먼저 화면에 뜰 때까지 기다린다
+  await svg.scrollIntoViewIfNeeded();
   const box = await svg.boundingBox();
   if (!box) throw new Error("svg 없음");
   // 전체 폭 720 중 PAD 40 + (3/8 지점) → 3/4 (0~2, 1을 4칸)
