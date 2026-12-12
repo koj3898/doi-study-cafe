@@ -177,3 +177,15 @@ describe("RLS: 포인트·보상 (T09)", () => {
     await expect(as(PARENT, `update public.reward_requests set status = 'approved'`)).rejects.toThrow(/permission denied/);
   });
 });
+
+describe("service_role 권한", () => {
+  it("서버 관리자 역할은 모든 표를 읽고 쓸 수 있다", async () => {
+    const r = await db.query<{ table_name: string; ok: boolean }>(
+      `select table_name,
+              has_table_privilege('service_role', 'public.' || table_name, 'select,insert,update,delete') as ok
+         from information_schema.tables where table_schema = 'public' order by table_name`,
+    );
+    expect(r.rows.length).toBeGreaterThan(0);
+    expect(r.rows.filter((x) => !x.ok)).toEqual([]);
+  });
+});
