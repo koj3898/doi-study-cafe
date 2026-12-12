@@ -5,6 +5,10 @@ test("약분 노드를 처음부터 끝까지 정답으로 진행한다", async 
   test.setTimeout(120_000);
   await page.goto("/learn/m.e5.frac.simplify");
   await completeSimplifyNode(page);
+  // 오늘의 한마디 (T13): 잘한 점 1 + 다음 목표 1
+  const feedback = page.getByRole("region", { name: "오늘의 한마디" });
+  await expect(feedback.getByText("👏 힌트 없이 16문제나 맞혔어!")).toBeVisible();
+  await expect(feedback.getByText("🎯 🧩 생각 넓히기에도 도전해 볼래?")).toBeVisible();
   await page.getByRole("radio", { name: "별 4개" }).click();
   await page.screenshot({ path: "test-results/learn-done.png" });
   await page.getByRole("button", { name: /저장하고 나가기/ }).click();

@@ -1,0 +1,37 @@
+/** 수준 평가 규칙 v0.1 (docs/tasks/T13-adaptive-feedback.md §2). 값을 바꿀 때는 이 파일만 고친다. */
+export const ASSESS_CONFIG = {
+  /** 근거 지표를 보는 기간(일) */
+  windowDays: 30,
+  /** 이보다 적게 풀었으면 수준을 단정하지 않는다 ("알아보는 중") */
+  minProblems: 10,
+  /** L1: 배운 노드 평균 숙달도가 이보다 낮으면 */
+  l1MasteryBelow: 60,
+  /** L1: 복습 문제를 이만큼 이상 풀었는데 유지율이 아래 값보다 낮으면 */
+  l1ReviewMinCount: 5,
+  l1RetentionBelow: 0.6,
+  /** L1: 배운 노드가 이만큼 이상인데 익힘 비율이 아래 값보다 낮으면 */
+  l1LearnedMin: 3,
+  l1MasteredRatioBelow: 0.5,
+  /** L3·L4: 익힌 노드 중 이 비율 이상 */
+  upperRatio: 0.5,
+  /** L5: 🏔️ 3층 통과 노드 수와 단원 도전 해결 수 */
+  l5Tier3Nodes: 3,
+  l5Challenges: 1,
+  /** 오개념이 이 횟수 이상 나오면 "반복" */
+  misconceptionRepeat: 2,
+  /** 오늘의 한마디: 힌트 없이 맞힌 문제가 이만큼이면 크게 칭찬 */
+  praiseNoHintMany: 5,
+  /** 오늘의 한마디: 맞힌 문제의 평균 힌트 단계가 이 이상이면 "힌트 없이 먼저" */
+  lessHintAvg: 2,
+} as const;
+
+export type LearningLevel = "L1" | "L2" | "L3" | "L4" | "L5";
+export type LevelOrUnknown = LearningLevel | "unknown";
+export const LEARNING_LEVELS: readonly LearningLevel[] = ["L1", "L2", "L3", "L4", "L5"];
+
+/** 레벨 비교용 숫자. 알아보는 중 = 0 */
+export const levelRank = (l: LevelOrUnknown) => (l === "unknown" ? 0 : LEARNING_LEVELS.indexOf(l) + 1);
+
+export function parseLevel(raw: unknown): LearningLevel | undefined {
+  return typeof raw === "string" && (LEARNING_LEVELS as readonly string[]).includes(raw) ? (raw as LearningLevel) : undefined;
+}

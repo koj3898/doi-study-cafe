@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import type { FeedbackText } from "@/lib/assess/feedback";
 import type { ConceptNode } from "@/lib/content/types";
 import type { NodeProgress } from "@/lib/engine/mastery";
 import { parseStage } from "@/lib/learn/tools";
@@ -17,7 +18,7 @@ import { LearnSession } from "./LearnSession";
 const configured = isSupabaseConfigured();
 
 /** 로그인했으면 Supabase에, 연결 전 미리보기면 브라우저에 진도를 저장한다 */
-export function LearnWithStore({ node }: { node: ConceptNode }) {
+export function LearnWithStore({ node, feedbackText }: { node: ConceptNode; feedbackText?: FeedbackText }) {
   const router = useRouter();
   const startStage = parseStage(useSearchParams().get("stage"));
   const [store, setStore] = useState<ProgressStore | null>(configured ? null : localProgressStore);
@@ -58,6 +59,7 @@ export function LearnWithStore({ node }: { node: ConceptNode }) {
       afterSave={configured ? syncMyRewards : undefined}
       startStage={startStage}
       progress={progress}
+      feedbackText={feedbackText}
     />
   );
 }

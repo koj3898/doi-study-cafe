@@ -1,0 +1,156 @@
+import { STAGE_ORDER, type ConceptNode, type Domain, type StageName } from "@/lib/content/types";
+import { DAY_MS } from "@/lib/engine/config";
+import { grade, type Response } from "@/lib/engine/grade";
+import type { NodeProgress } from "@/lib/engine/mastery";
+import { ASSESS_CONFIG as C } from "./config";
+
+/** attempts 테이블에서 평가에 쓰는 열 */
+export type AssessAttempt = {
+  node_id: string;
+  stage: string;
+  problem_id: string;
+  result: string;
+  hint_level: number;
+  created_at: string;
+  response?: unknown;
+};
+
+/** 영역 4개 + 전체 */
+export type DomainKey = Domain | "all";
+export const DOMAIN_KEYS: readonly DomainKey[] = ["all", "number-operation", "change-relation", "geometry-measurement", "data-probability"];
+
+export type MisconceptionCount = { nodeId: string; id: string; count: number };
+
+export type Metrics = {
+  /** 최근 30일에 푼 문제 수 (같은 날 같은 문제는 1개) */
+  problems: number;
+  /** 첫 시도 정답률 0~1. 문제가 없으면 null */
+  firstTryRate: number | null;
+  /** 맞힌 문제에서 본 힌트 단계 평균 */
+  avgHint: number | null;
+  /** 익힌 뒤 다른 날 다시 푼 문제의 첫 시도 정답률 */
+  reviewRetention: number | null;
+  reviewCount: number;
+  /** 최근 30일 오개념, 많이 나온 순 */
+  misconceptions: MisconceptionCount[];
+  /** 2번 이상 나온 오개념 종류 수 */
+  misconceptionRepeats: number;
+  learned: number;
+  mastered: number;
+  avgMastery: number | null;
+  /** 익힌 노드 중 심화 통과 또는 🧩 1층 통과 */
+  deepOrTier1: number;
+  tier2: number;
+  tier3: number;
+  /** 단원 도전에서 맞힌 문제 수 */
+  challengesSolved: number;
+};
+
+const KST_MS = 9 * 60 * 60 * 1000;
+export const kstDay = (iso: string) => Math.floor((Date.parse(iso) + KST_MS) / DAY_MS);
+const isRight = (r: string) => r === "correct" || r === "self";
+const isStage = (s: string): s is StageName => (STAGE_ORDER as readonly string[]).includes(s);
+const mastered = (p: NodeProgress) => p.status === "mastered" || p.status === "review";
+
+/** 다시 채점해서 오개념 id 를 찾는다. 기록된 답이 지금 콘텐츠와 맞지 않으면 없음 */
+export function misconceptionOf(node: ConceptNode | undefined, a: AssessAttempt): string | undefined {
+  if (!node || a.result !== "wrong" || !isStage(a.stage) || a.response == null) return undefined;
+  const problem = node.stages[a.stage].problems.find((p) => p.id === a.problem_id);
+  if (!problem) return undefined;
+  try {
+    return grade(problem, a.response as Response).misconception;
+  } catch {
+    return undefined;
+  }
+}
+
+/** 응용 단계를 처음 통과한 날 (익힘 전후를 가르는 기준) */
+export function firstApplyPassDay(node: ConceptNode, attempts: AssessAttempt[]): number | undefined {
+  const byDay = new Map<number, Set<string>>();
+  for (const a of attempts) {
+    if (a.node_id !== node.id || a.stage !== "apply" || !isRight(a.result)) continue;
+    const d = kstDay(a.created_at);
+    byDay.set(d, (byDay.get(d) ?? new Set()).add(a.problem_id));
+  }
+  const need = node.stages.apply.pass.minCorrect;
+  return [...byDay.entries()].filter(([, s]) => s.size >= need).map(([d]) => d).sort((x, y) => x - y)[0];
+}
+
+export type MetricsInput = {
+  attempts: AssessAttempt[];
+  progress: NodeProgress[];
+  nodes: ConceptNode[];
+  /** 단원 도전 id → 속한 노드 (영역 판정용) */
+  challenges?: { id: string; nodes: string[] }[];
+  now: Date;
+  domain?: DomainKey;
+  /** 기본은 ASSESS_CONFIG.windowDays (주간 리포트는 이번 주) */
+  windowDays?: number;
+};
+
+/** 한 영역(또는 전체)의 근거 지표 */
+export function computeMetrics({ attempts, progress, nodes, challenges = [], now, domain = "all", windowDays = C.windowDays }: MetricsInput): Metrics {
+  const inDomain = nodes.filter((n) => domain === "all" || n.domain === domain);
+  const byId = new Map(inDomain.map((n) => [n.id, n]));
+  const since = now.getTime() - windowDays * DAY_MS;
+  const recent = attempts.filter((a) => Date.parse(a.created_at) >= since && a.result !== "invalid");
+
+  // 교과 단계 문제: 같은 날 같은 문제는 처음 시도만 본다
+  const curriculum = recent.filter((a) => byId.has(a.node_id) && isStage(a.stage)).sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
+  const first = new Map<string, AssessAttempt>();
+  for (const a of curriculum) {
+    const key = `${a.node_id}|${a.stage}|${a.problem_id}|${kstDay(a.created_at)}`;
+    if (!first.has(key)) first.set(key, a);
+  }
+  const firsts = [...first.values()];
+  const giftedKeys = new Set(
+    recent.filter((a) => byId.has(a.node_id) && /^gifted[123]$/.test(a.stage)).map((a) => `${a.node_id}|${a.stage}|${a.problem_id}|${kstDay(a.created_at)}`),
+  );
+
+  const right = curriculum.filter((a) => isRight(a.result));
+  const progressIn = progress.filter((p) => byId.has(p.nodeId));
+  const masteredIds = new Set(progressIn.filter(mastered).map((p) => p.nodeId));
+
+  // 복습 유지율: 익힌 노드에서, 응용을 처음 통과한 날 뒤에 푼 문제
+  const passDay = new Map<string, number | undefined>();
+  for (const id of masteredIds) {
+    const node = byId.get(id);
+    if (node) passDay.set(id, firstApplyPassDay(node, attempts));
+  }
+  const reviews = firsts.filter((a) => {
+    const d = passDay.get(a.node_id);
+    return d !== undefined && kstDay(a.created_at) > d;
+  });
+
+  const misCount = new Map<string, MisconceptionCount>();
+  for (const a of curriculum) {
+    const id = misconceptionOf(byId.get(a.node_id), a);
+    if (!id) continue;
+    const key = `${a.node_id}|${id}`;
+    const prev = misCount.get(key) ?? { nodeId: a.node_id, id, count: 0 };
+    misCount.set(key, { ...prev, count: prev.count + 1 });
+  }
+  const misconceptions = [...misCount.values()].sort((a, b) => b.count - a.count || a.id.localeCompare(b.id));
+
+  const learnedList = progressIn.filter((p) => p.lastStudiedAt !== null || mastered(p));
+  const challengeIds = new Set(challenges.filter((c) => domain === "all" || c.nodes.some((n) => byId.has(n))).map((c) => c.id));
+  const solvedChallenge = new Set(attempts.filter((a) => a.stage === "challenge" && challengeIds.has(a.node_id) && isRight(a.result)).map((a) => `${a.node_id}|${a.problem_id}`));
+
+  const rate = (list: AssessAttempt[]) => (list.length === 0 ? null : list.filter((a) => isRight(a.result)).length / list.length);
+  return {
+    problems: first.size + giftedKeys.size,
+    firstTryRate: rate(firsts),
+    avgHint: right.length === 0 ? null : right.reduce((s, a) => s + a.hint_level, 0) / right.length,
+    reviewRetention: rate(reviews),
+    reviewCount: reviews.length,
+    misconceptions,
+    misconceptionRepeats: misconceptions.filter((m) => m.count >= C.misconceptionRepeat).length,
+    learned: learnedList.length,
+    mastered: masteredIds.size,
+    avgMastery: learnedList.length === 0 ? null : learnedList.reduce((s, p) => s + p.mastery, 0) / learnedList.length,
+    deepOrTier1: progressIn.filter((p) => mastered(p) && (p.deepenDone || (p.giftedTier ?? 0) >= 1)).length,
+    tier2: progressIn.filter((p) => (p.giftedTier ?? 0) >= 2).length,
+    tier3: progressIn.filter((p) => (p.giftedTier ?? 0) >= 3).length,
+    challengesSolved: solvedChallenge.size,
+  };
+}

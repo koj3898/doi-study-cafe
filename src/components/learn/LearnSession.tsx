@@ -10,6 +10,7 @@ import { ListenButton } from "@/components/ui/ListenButton";
 import { MathText } from "@/components/ui/MathText";
 import { STAGE_LABEL, StageStepper } from "@/components/ui/StageStepper";
 import { VisualRenderer } from "@/components/visual/VisualRenderer";
+import { pickNodeFeedback, type FeedbackText, type SessionAttempt } from "@/lib/assess/feedback";
 import type { ConceptNode, IntroBlock, StageName, VisualBlock } from "@/lib/content/types";
 import type { NodeProgress } from "@/lib/engine/mastery";
 import { reachableStages } from "@/lib/learn/tools";
@@ -29,6 +30,8 @@ type Props = {
   startStage?: StageName;
   /** 저장된 진도 (지나온 단계 계산용). 없으면 이번 세션 기준 */
   progress?: NodeProgress;
+  /** 오늘의 한마디 문장 (content/meta/feedback.json). 없으면 카드를 보이지 않는다 */
+  feedbackText?: FeedbackText;
 };
 
 function IntroBlocks({ blocks }: { blocks: IntroBlock[] }) {
@@ -48,7 +51,7 @@ function IntroBlocks({ blocks }: { blocks: IntroBlock[] }) {
   );
 }
 
-export function LearnSession({ node, store = localProgressStore, afterSave, startStage, progress }: Props) {
+export function LearnSession({ node, store = localProgressStore, afterSave, startStage, progress, feedbackText }: Props) {
   const [state, dispatch] = useReducer(
     (s: ReturnType<typeof initSession>, a: Parameters<typeof reduce>[2]) => reduce(node, s, a),
     startStage,
@@ -60,6 +63,8 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
   const [summary, setSummary] = useState<RewardSummary | null>(null);
   const [saving, setSaving] = useState(false);
   const router = useRouter();
+  /** 이번 세션에서 채점한 문제 (오늘의 한마디용) */
+  const [sessionAttempts, setSessionAttempts] = useState<SessionAttempt[]>([]);
 
   const stage = stageName(state);
   const stageData = node.stages[stage];
@@ -77,6 +82,10 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
     const result = grade(problem, response);
     dispatch({ type: "graded", result });
     if (result.status !== "invalid") {
+      setSessionAttempts((list) => [
+        ...list,
+        { stage, problemId: problem.id, result: result.status as SessionAttempt["result"], hintLevel: pState?.hintLevel ?? 0, ...(result.misconception ? { misconception: result.misconception } : {}) },
+      ]);
       void store.recordAttempt({
         nodeId: node.id,
         stage,
@@ -122,10 +131,24 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
 
   // ---- 노드 완료 ----
   if (state.phase === "node-done") {
+    const feedback = feedbackText ? pickNodeFeedback(feedbackText, node, sessionAttempts, state.passed) : null;
     return (
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-8 p-8 text-center">
         <p className="text-6xl" aria-hidden="true">🏆</p>
         <h1 className="text-3xl font-bold">&lsquo;{node.title}&rsquo; 학습을 마쳤어!</h1>
+        {feedback && (
+          <section aria-label="오늘의 한마디" className="flex w-full flex-col gap-3 rounded-[var(--radius-card)] border-2 border-success bg-success-soft p-5 text-left">
+            <p className="text-lg font-semibold">💬 오늘의 한마디</p>
+            <div className="flex items-start gap-3">
+              <p className="flex-1 text-xl">👏 {feedback.praise.text}</p>
+              <ListenButton text={feedback.praise.text} />
+            </div>
+            <div className="flex items-start gap-3">
+              <p className="flex-1 text-xl">🎯 {feedback.next.text}</p>
+              <ListenButton text={feedback.next.text} />
+            </div>
+          </section>
+        )}
         <p className="text-xl">얼마나 자신 있어?</p>
         <div className="flex gap-2" role="radiogroup" aria-label="자신감">
           {[1, 2, 3, 4, 5].map((v) => (

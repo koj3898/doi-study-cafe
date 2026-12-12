@@ -62,6 +62,9 @@ async function ParentContent() {
                 <Link href={`/progress?child=${k.id}`} className="flex min-h-12 items-center rounded-full border-2 border-line bg-white px-4 text-lg font-semibold">
                   🗺️ 진도 보기
                 </Link>
+                <Link href={`/parent/report?child=${k.id}`} className="flex min-h-12 items-center rounded-full border-2 border-line bg-white px-4 text-lg font-semibold">
+                  📊 주간 리포트
+                </Link>
               </li>
             ))}
           </ul>
