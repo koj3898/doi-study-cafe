@@ -1,0 +1,107 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { ConceptNode } from "@/lib/content/types";
+import {
+  applyAttempt,
+  completeReview,
+  completeStage,
+  curriculumOrder,
+  newProgress,
+  recommendToday,
+  unlockReady,
+  type NodeProgress,
+  type TodayPlan,
+} from "@/lib/engine/mastery";
+import { attemptToRow, progressFromRow, progressToRow, type NodeProgressRow } from "./rows";
+import type { ProgressStore } from "./store";
+
+type Deps = { client: SupabaseClient; childId: string; now?: () => Date };
+
+export async function loadProgress({ client, childId }: Deps): Promise<NodeProgress[]> {
+  const { data, error } = await client.from("node_progress").select("*").eq("child_id", childId);
+  if (error) throw error;
+  return (data as NodeProgressRow[]).map(progressFromRow);
+}
+
+async function loadOne(deps: Deps, nodeId: string): Promise<NodeProgress> {
+  const { data, error } = await deps.client
+    .from("node_progress")
+    .select("*")
+    .eq("child_id", deps.childId)
+    .eq("node_id", nodeId)
+    .maybeSingle();
+  if (error) throw error;
+  // 행이 없으면 아이가 이 노드를 처음 연 것: 학습 중으로 시작
+  return data ? progressFromRow(data as NodeProgressRow) : newProgress(nodeId, true);
+}
+
+async function save(deps: Deps, p: NodeProgress) {
+  const { error } = await deps.client
+    .from("node_progress")
+    .upsert({ ...progressToRow(deps.childId, p), updated_at: (deps.now?.() ?? new Date()).toISOString() });
+  if (error) throw error;
+}
+
+/** 선수 관계로 잠금을 풀고 저장한 뒤 오늘의 추천을 돌려준다 */
+export async function recommendTodayFor(deps: Deps, nodes: ConceptNode[]): Promise<TodayPlan> {
+  const now = deps.now?.() ?? new Date();
+  const before = await loadProgress(deps);
+  const after = unlockReady(before, nodes);
+  const changed = after.filter((p) => {
+    const prev = before.find((b) => b.nodeId === p.nodeId);
+    return !prev || prev.status !== p.status;
+  });
+  if (changed.length > 0) {
+    const { error } = await deps.client
+      .from("node_progress")
+      .upsert(changed.map((p) => ({ ...progressToRow(deps.childId, p), updated_at: now.toISOString() })));
+    if (error) throw error;
+  }
+  return recommendToday(after, curriculumOrder(nodes), now);
+}
+
+/** 로그인한 아이의 진도를 Supabase에 저장하는 ProgressStore */
+export function createSupabaseProgressStore(deps: Deps): ProgressStore {
+  const now = () => deps.now?.() ?? new Date();
+  // 이미 익힌 노드를 다시 풀면 복습으로 본다. 노드별로 이번 세션에 틀린 적이 있는지 기억한다.
+  const reviewHadWrong = new Map<string, boolean>();
+
+  return {
+    async recordAttempt(record) {
+      const { error } = await deps.client.from("attempts").insert(attemptToRow(deps.childId, record));
+      if (error) throw error;
+      const p = await loadOne(deps, record.nodeId);
+      const isReview = p.status === "mastered" || p.status === "review";
+      if (isReview && record.result === "wrong") reviewHadWrong.set(record.nodeId, true);
+      else if (isReview && !reviewHadWrong.has(record.nodeId)) reviewHadWrong.set(record.nodeId, false);
+      await save(deps, applyAttempt(p, { result: record.result, hintLevel: record.hintLevel, isReview }, now()));
+    },
+    async completeStage(record) {
+      const p = await loadOne(deps, record.nodeId);
+      await save(deps, completeStage(p, record.stage, record.passed, now()));
+    },
+    async saveNodeResult(result) {
+      const hadWrong = reviewHadWrong.get(result.nodeId);
+      if (hadWrong !== undefined) {
+        const p = await loadOne(deps, result.nodeId);
+        await save(deps, completeReview(p, hadWrong, now()));
+        reviewHadWrong.delete(result.nodeId);
+      }
+      if (result.confidence !== null) {
+        // 이 노드의 가장 최근 기록에 자신감을 붙인다
+        const { data, error } = await deps.client
+          .from("attempts")
+          .select("id")
+          .eq("child_id", deps.childId)
+          .eq("node_id", result.nodeId)
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (error) throw error;
+        if (data) {
+          const { error: e2 } = await deps.client.from("attempts").update({ confidence: result.confidence }).eq("id", (data as { id: number }).id);
+          if (e2) throw e2;
+        }
+      }
+    },
+  };
+}

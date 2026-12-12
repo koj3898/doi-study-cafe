@@ -12,7 +12,7 @@ import { STAGE_LABEL, StageStepper } from "@/components/ui/StageStepper";
 import { VisualRenderer } from "@/components/visual/VisualRenderer";
 import type { ConceptNode, IntroBlock, VisualBlock } from "@/lib/content/types";
 import { grade, type Response } from "@/lib/engine/grade";
-import { HINT_EMPHASIS_AFTER, currentProblem, initSession, reduce, stageName } from "@/lib/learn/session";
+import { HINT_EMPHASIS_AFTER, currentProblem, initSession, reduce, stageName, stageOutcome } from "@/lib/learn/session";
 import { localProgressStore, type ProgressStore } from "@/lib/progress/store";
 import { AnswerInput } from "./AnswerInput";
 
@@ -73,6 +73,8 @@ export function LearnSession({ node, store = localProgressStore }: Props) {
   };
 
   const next = () => {
+    const outcome = stageOutcome(node, state, reduce(node, state, { type: "next" }));
+    if (outcome) void store.completeStage({ nodeId: node.id, ...outcome });
     dispatch({ type: "next" });
     resetInput();
   };
