@@ -58,7 +58,7 @@ class Query implements PromiseLike<Result> {
     this.ranges.push([col, val]);
     return this;
   }
-  order(col: string, opts: { ascending: boolean }) {
+  order(col: string, opts: { ascending: boolean } = { ascending: true }) {
     this.orderBy = { col, asc: opts.ascending };
     return this;
   }

@@ -94,6 +94,14 @@ export function HomeScreen({ data, together = false }: { data: HomeData; togethe
         )}
       </header>
 
+      {data.levelUp && (
+        <section aria-label="학습 레벨 올라감" className="flex items-center gap-4 rounded-[var(--radius-card)] border-2 border-success bg-success-soft p-5">
+          <span className="text-5xl" aria-hidden="true">🎉</span>
+          <p className="flex-1 text-2xl font-bold">{data.levelUp}</p>
+          <ListenButton text={data.levelUp} />
+        </section>
+      )}
+
       {data.reward && <LevelBadge level={data.reward.level} available={data.reward.available} />}
 
       {cards.length > 0 ? (

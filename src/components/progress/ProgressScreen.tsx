@@ -173,6 +173,27 @@ export function ProgressScreen({ view, together = false }: { view: ProgressView;
         <p className="text-lg text-ink-soft">🏅 받은 배지 {view.badges}개</p>
       </section>
 
+      {view.levels.length > 0 && (
+        <section className="flex flex-col gap-4 rounded-[var(--radius-card)] border border-line bg-white p-6" aria-label="학습 레벨">
+          <h2 className="text-2xl font-bold">📈 나의 학습 레벨</h2>
+          <ul className="flex flex-wrap gap-3">
+            {view.levels.map((l) => (
+              <li key={l.domain} className={`flex min-h-12 items-center gap-2 rounded-full border-2 px-4 text-lg ${l.domain === "all" ? "border-brand font-bold" : "border-line"}`}>
+                <span className="text-ink-soft">{l.name}</span>
+                <span aria-hidden="true">{l.emoji}</span>
+                {l.levelName}
+              </li>
+            ))}
+          </ul>
+          {view.levels[0] && (
+            <div className="flex items-start gap-3">
+              <p className="flex-1 text-xl">🎯 {view.levels[0].goal}</p>
+              <ListenButton text={view.levels[0].goal} />
+            </div>
+          )}
+        </section>
+      )}
+
       <section className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-line bg-white p-6" aria-label="이번 주">
         <div className="flex items-center gap-3">
           <h2 className="text-2xl font-bold">이번 주</h2>

@@ -26,6 +26,8 @@ export type HomeData = {
   nickname: string;
   /** 로그인한 아이만 */
   reward?: HomeReward;
+  /** 학습 레벨이 올랐을 때 축하 문장 (T13). 내려간 것은 아이에게 알리지 않는다 */
+  levelUp?: string;
   streak: number;
   cards: HomeCard[];
   choices: NodeChoice[];

@@ -54,10 +54,12 @@ describe("마이그레이션", () => {
       `select table_name from information_schema.tables where table_schema = 'public' order by table_name`,
     );
     expect(r.rows.map((x) => x.table_name)).toEqual([
+      "adjustments",
       "attempts",
       "badges_earned",
       "friend_invites",
       "friendships",
+      "level_snapshots",
       "node_progress",
       "point_events",
       "profiles",
