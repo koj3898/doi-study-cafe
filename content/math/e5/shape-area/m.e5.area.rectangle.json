@@ -1,0 +1,601 @@
+{
+  "id": "m.e5.area.rectangle",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "geometry-measurement",
+  "title": "넓이의 단위와 직사각형의 넓이",
+  "summary": "한 변이 1 cm 인 정사각형의 넓이가 1 cm² 이다. 직사각형의 넓이는 가로 × 세로, 정사각형은 한 변 × 한 변. 1 m² = 10000 cm², 1 km² = 1000000 m².",
+  "prerequisites": [
+    "m.e5.area.perimeter"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "평면을 덮는 크기를 **넓이**라고 해. 한 변이 1 cm 인 정사각형의 넓이를 **1 cm²**(1 제곱센티미터)라고 써."
+        },
+        {
+          "type": "visual",
+          "tool": "area-model",
+          "config": {
+            "rows": 3,
+            "cols": 5,
+            "squareCells": true
+          }
+        },
+        {
+          "type": "text",
+          "md": "그림의 한 칸이 1 cm² 라면, 칸이 몇 개인지 세어서 넓이를 알 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "그림은 가로 5칸, 세로 3칸인 직사각형이야. 한 칸이 1 cm² 일 때 직사각형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "한 줄에 5칸이 있어.",
+            "그런 줄이 3줄 있어.",
+            "5 × 3 은?"
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "한 변이 1 cm 인 정사각형 24개를 빈틈없이 붙여 만든 직사각형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "정사각형 하나가 1 cm² 야.",
+            "24개가 모였어.",
+            "24 cm² 일까?"
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "가로 6 cm, 세로 2 cm 인 직사각형에 대해 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "넓이는 12 cm², 둘레는 16 cm",
+              "넓이는 16 cm², 둘레는 12 cm",
+              "넓이와 둘레가 모두 12"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "perimeter-vs-area"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "칸을 하나하나 세지 않아도 돼. 직사각형의 넓이 = **가로 × 세로**, 정사각형의 넓이 = **한 변 × 한 변**."
+        },
+        {
+          "type": "text",
+          "md": "큰 넓이는 큰 단위를 써. 한 변이 1 m 인 정사각형의 넓이가 **1 m²**. 1 m = 100 cm 이니까 1 m² 는 100 × 100 = **10000 cm²**야. 한 변이 1 km 인 정사각형의 넓이는 **1 km²** = 1000000 m²."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "가로 8 cm, 세로 7 cm 인 직사각형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 56
+          },
+          "hints": [
+            "넓이 = 가로 × 세로.",
+            "8 × 7 을 계산해.",
+            "56 일까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 30,
+              "misconception": "perimeter-vs-area"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "1 m² 는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10000
+          },
+          "hints": [
+            "1 m² 는 한 변이 1 m 인 정사각형의 넓이야.",
+            "1 m = 100 cm 이니까 가로 100 cm, 세로 100 cm.",
+            "100 × 100 은?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 100,
+              "misconception": "square-unit-scale"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "1 m² 가 100 cm² 가 아니라 10000 cm² 인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "한 변이 100 cm 인 정사각형이라고 했나요?",
+              "가로와 세로가 모두 100배가 된다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "방 바닥, 타일, 공원처럼 넓이를 재는 대상에 따라 알맞은 단위를 골라 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "가로 4 m, 세로 3 m 인 방 바닥의 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "넓이 = 가로 × 세로.",
+            "4 × 3 을 계산해.",
+            "12 m² 일까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 14,
+              "misconception": "perimeter-vs-area"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "한 변이 30 cm 인 정사각형 타일 한 장의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 900
+          },
+          "hints": [
+            "정사각형 넓이 = 한 변 × 한 변.",
+            "30 × 30 을 계산해.",
+            "900 일까?"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "가로 3 km, 세로 2 km 인 직사각형 모양 공원의 넓이는 몇 km² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "단위가 km 이면 넓이 단위는 km².",
+            "3 × 2 를 계산해.",
+            "6 km² 일까?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이를 알 때 변의 길이를 구하고, 단위를 바꾸어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "넓이가 72 cm² 인 직사각형의 가로가 9 cm 야. 세로는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "넓이가 81 cm² 인 정사각형의 한 변은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "가로 2 m, 세로 3 m 인 직사각형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 60000
+          },
+          "wrongAnswers": [
+            {
+              "value": 600,
+              "misconception": "square-unit-scale"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "4 km² 는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4000000
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "둘레가 28 cm 인 정사각형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 49
+          },
+          "hints": [
+            "먼저 한 변을 구해: 28 ÷ 4.",
+            "한 변은 7 cm.",
+            "7 × 7 은?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "직사각형이 아닌 도형도 직사각형으로 나누거나 빼서 넓이를 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "가로 10 cm, 세로 8 cm 인 직사각형의 한 귀퉁이에서 가로 4 cm, 세로 3 cm 인 직사각형을 잘라 냈어. 남은 도형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 68
+          },
+          "hints": [
+            "큰 직사각형 넓이에서 잘라 낸 넓이를 빼.",
+            "10 × 8 = 80, 4 × 3 = 12.",
+            "80 − 12 는?"
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "가로 12 m, 세로 9 m 인 직사각형 마당의 안쪽 가장자리를 따라 폭 1 m 인 길을 만들었어. 길의 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 38
+          },
+          "hints": [
+            "마당 전체 넓이에서 길 안쪽 넓이를 빼.",
+            "길 안쪽은 가로 10 m, 세로 7 m.",
+            "108 − 70 은?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "미터는 어떻게 정해졌을까?",
+      "md": "1790년대 프랑스에서는 나라마다, 지역마다 다르던 길이 단위를 하나로 맞추려고 '미터'를 만들었어. 처음에는 북극에서 적도까지 거리의 1000만분의 1을 1 m 로 정했대. 1 m 가 정해지자 넓이 단위 m² 도 함께 쓰이게 되었어.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Metre"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "'평'과 m²",
+      "md": "어른들이 집 넓이를 말할 때 '30평'처럼 '평'이라는 옛 단위를 쓰기도 해. 1평은 약 3.3 m² 야. 하지만 집을 사고팔 때 쓰는 공식 서류에는 m² 를 쓰도록 되어 있어. 우리 집 넓이는 몇 m² 인지 어른께 여쭤봐!",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "손바닥 넓이 재기",
+      "md": "모눈종이 위에 손바닥을 대고 따라 그려 봐. 완전히 들어간 칸과 반쯤 걸친 칸을 따로 세면 손바닥 넓이를 어림할 수 있어. 가족 중 누구 손바닥이 가장 넓을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "perimeter-vs-area",
+      "description": "둘레와 넓이를 헷갈림",
+      "hint": "둘레는 한 바퀴 돈 길이(cm), 넓이는 덮는 칸의 수(cm²)임을 단위와 함께 말하게 한다."
+    },
+    {
+      "id": "square-unit-scale",
+      "description": "1 m² 를 100 cm² 로 생각함",
+      "hint": "1 m² 는 가로 100 cm, 세로 100 cm 인 정사각형임을 그려 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "넓이가 같은 직사각형을 **빠짐없이** 찾아보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "가로와 세로가 모두 자연수(cm)이고 넓이가 36 cm² 인 직사각형은 몇 가지일까? (가로와 세로를 바꾼 것은 같은 것으로 봐.)",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "가로 × 세로 = 36 이야.",
+              "36 의 약수를 짝지어 봐.",
+              "1 × 36, 2 × 18, … 정사각형도 포함해."
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6 → **5**가지."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "가로와 세로가 자연수(cm)이고 넓이가 36 cm² 인 직사각형 중 둘레가 가장 짧은 것의 둘레는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24
+            },
+            "hints": [
+              "넓이가 36 cm² 인 직사각형을 모두 써 봐.",
+              "각각의 둘레를 구해 비교해.",
+              "가로와 세로가 비슷할수록 둘레가 짧아."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "6 × 6 정사각형일 때 (6 + 6) × 2 = **24** cm 로 가장 짧아."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "가로 7칸, 세로 5칸인 모눈(한 칸은 1 cm × 1 cm)에서 선을 따라 그릴 수 있는 정사각형은 모두 몇 개일까? (크기가 달라도 모두 세.)",
+            "answer": {
+              "kind": "number",
+              "value": 85
+            },
+            "hints": [
+              "한 변 1 cm 정사각형은 7 × 5 개.",
+              "한 변 2 cm 정사각형은 가로로 6자리, 세로로 4자리.",
+              "한 변 1 ~ 5 cm 를 각각 세어 더해."
+            ],
+            "tags": [
+              "combinatorics",
+              "pattern"
+            ],
+            "solution": "35 + 24 + 15 + 8 + 3 = **85**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "변이 바뀌면 넓이가 어떻게 바뀌는지 **관계**를 찾아보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "가로와 세로가 자연수(cm)이고 둘레가 24 cm 인 직사각형 중 넓이가 가장 큰 것의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 36
+            },
+            "hints": [
+              "가로 + 세로 = 12.",
+              "(11, 1), (10, 2), … 의 넓이를 구해 봐.",
+              "가로와 세로가 같을 때를 확인해."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "6 × 6 일 때 **36** cm² 로 가장 커."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "직사각형의 가로를 2배, 세로를 3배로 늘리면 넓이는 처음 넓이의 몇 배가 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "가로 3 cm, 세로 2 cm 처럼 예를 들어 계산해 봐.",
+              "늘린 직사각형은 가로 6 cm, 세로 6 cm.",
+              "36 은 6 의 몇 배?"
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "넓이 = 가로 × 세로 이므로 2 × 3 = **6**배."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "정사각형의 한 변을 3 cm 늘렸더니 넓이가 39 cm² 늘었어. 처음 정사각형의 한 변은 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "늘어난 부분은 긴 직사각형 2개와 작은 정사각형 1개야.",
+              "작은 정사각형은 3 × 3 = 9 cm².",
+              "긴 직사각형 2개의 넓이 합은 30 cm², 하나는 3 × (처음 한 변)."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "39 − 9 = 30, 30 ÷ 2 = 15 = 3 × (한 변) → 한 변 **5** cm."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 넓이와 둘레를 **함께** 생각해 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "multi-answer",
+            "prompt": "가로와 세로가 자연수(cm)인 직사각형 중 넓이(cm²)를 나타내는 수와 둘레(cm)를 나타내는 수가 같은 것이 있어. 이런 직사각형의 넓이가 될 수 있는 수를 모두 써.",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                16,
+                18
+              ],
+              "exact": true
+            },
+            "hints": [
+              "가로 × 세로 = (가로 + 세로) × 2.",
+              "세로를 1, 2, 3, 4 … 로 정하고 가로를 찾아 봐.",
+              "세로가 3일 때와 4일 때를 확인해."
+            ],
+            "tags": [
+              "number-theory",
+              "logic"
+            ],
+            "solution": "세로 3 → 가로 6 (넓이 18, 둘레 18), 세로 4 → 가로 4 (넓이 16, 둘레 16). 다른 경우는 없어 → **16, 18**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "가로 6 cm, 세로 4 cm 인 직사각형을 한 변이 자연수(cm)인 정사각형 여러 개로 빈틈없이, 겹치지 않게 덮으려고 해. 정사각형은 가장 적게 몇 개 필요할까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "가장 큰 정사각형부터 넣어 봐.",
+              "한 변 4 cm 정사각형을 넣으면 가로 2 cm, 세로 4 cm 가 남아.",
+              "남은 부분은 한 변 2 cm 정사각형으로 덮어."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "4 × 4 정사각형 1개 + 2 × 2 정사각형 2개 = **3**개. 2개로는 덮을 수 없어."
+          },
+          {
+            "id": "g3-3",
+            "type": "multi-answer",
+            "prompt": "1 cm 간격의 모눈 선을 따라 넓이가 12 cm² 인 직사각형을 그려. 이 직사각형의 둘레가 될 수 있는 길이(cm)를 모두 써.",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                14,
+                16,
+                26
+              ],
+              "exact": true
+            },
+            "hints": [
+              "가로 × 세로 = 12 인 자연수 짝을 찾아.",
+              "(1, 12), (2, 6), (3, 4).",
+              "각각의 둘레를 구해."
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "1 × 12 → 26, 2 × 6 → 16, 3 × 4 → 14 → **14, 16, 26**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

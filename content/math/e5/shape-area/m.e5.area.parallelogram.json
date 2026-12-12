@@ -1,0 +1,566 @@
+{
+  "id": "m.e5.area.parallelogram",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "geometry-measurement",
+  "title": "평행사변형의 넓이",
+  "summary": "평행사변형의 밑변과 높이(밑변과 수직인 거리)를 알면 넓이 = 밑변 × 높이. 밑변과 높이가 같으면 모양이 달라도 넓이가 같다.",
+  "prerequisites": [
+    "m.e5.area.rectangle"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "평행사변형에서 한 변을 **밑변**, 밑변과 마주 보는 변 사이의 **수직인 거리**를 **높이**라고 해."
+        },
+        {
+          "type": "text",
+          "md": "평행사변형의 한쪽 삼각형을 잘라 반대쪽에 붙이면 **직사각형**이 돼. 직사각형의 가로는 밑변, 세로는 높이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "밑변이 6 cm, 높이가 4 cm 인 평행사변형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "잘라 붙이면 가로 6 cm, 세로 4 cm 인 직사각형이 돼.",
+            "6 × 4 를 계산해.",
+            "24 일까?"
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "평행사변형의 높이를 바르게 설명한 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "밑변과 마주 보는 변 사이의 수직인 거리",
+              "옆으로 기울어진 변의 길이",
+              "가장 긴 변의 길이"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "slant-as-height"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "밑변이 9 cm, 높이가 5 cm 인 평행사변형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 45
+          },
+          "hints": [
+            "넓이 = 밑변 × 높이.",
+            "9 × 5 를 계산해.",
+            "45 일까?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "평행사변형의 넓이 = **밑변 × 높이**. 기울어진 변의 길이는 쓰지 않아."
+        },
+        {
+          "type": "text",
+          "md": "밑변과 높이가 같다면, 많이 기울어졌든 조금 기울어졌든 넓이는 **같아**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "밑변이 8 cm, 높이가 6 cm, 기울어진 변이 7 cm 인 평행사변형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 48
+          },
+          "hints": [
+            "높이는 밑변과 수직인 거리야.",
+            "기울어진 변 7 cm 는 쓰지 않아.",
+            "8 × 6 은?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 56,
+              "misconception": "slant-as-height"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "밑변이 5 cm, 높이가 4 cm 인 평행사변형 두 개가 있어. 하나는 많이 기울어졌고 하나는 조금 기울어졌어. 넓이를 비교한 것으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "두 넓이가 같다.",
+              "많이 기울어진 쪽이 더 넓다.",
+              "조금 기울어진 쪽이 더 넓다."
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "평행사변형의 넓이를 밑변 × 높이로 구할 수 있는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "삼각형을 잘라 옮기면 직사각형이 된다고 했나요?",
+              "직사각형의 가로는 밑변, 세로는 높이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "비스듬한 주차 칸, 화단, 타일에서 평행사변형을 찾을 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "비스듬한 주차 칸이 평행사변형 모양이야. 밑변이 3 m, 높이가 5 m 일 때 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "넓이 = 밑변 × 높이.",
+            "3 × 5 를 계산해.",
+            "15 m² 일까?"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "평행사변형 모양 화단의 밑변이 12 m, 높이가 7 m, 기울어진 변이 9 m 야. 화단의 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 84
+          },
+          "hints": [
+            "기울어진 변 9 m 는 높이가 아니야.",
+            "12 × 7 을 계산해.",
+            "84 일까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 108,
+              "misconception": "slant-as-height"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "밑변 20 cm, 높이 15 cm 인 평행사변형 모양 타일 10장을 깔았어. 깐 넓이는 모두 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3000
+          },
+          "hints": [
+            "타일 한 장의 넓이부터 구해.",
+            "20 × 15 = 300.",
+            "300 × 10 은?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이를 알면 밑변이나 높이를 거꾸로 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "넓이가 63 cm² 이고 높이가 7 cm 인 평행사변형의 밑변은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "넓이가 96 cm² 이고 밑변이 12 cm 인 평행사변형의 높이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "평행사변형의 이웃한 두 변이 12 cm, 8 cm 야. 12 cm 인 변을 밑변으로 하면 높이가 6 cm 야. 8 cm 인 변을 밑변으로 하면 높이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "어느 변을 밑변으로 해도 넓이는 같아.",
+            "넓이 = 12 × 6 = 72.",
+            "72 ÷ 8 은?"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "밑변이 5 m, 높이가 4 m 인 평행사변형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 200000
+          },
+          "wrongAnswers": [
+            {
+              "value": 2000,
+              "misconception": "square-unit-scale"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "가로 8 cm, 세로 6 cm 인 직사각형과 넓이가 같은 평행사변형의 밑변이 12 cm 야. 높이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "밑변이나 높이가 바뀌면 넓이가 어떻게 될까?"
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "평행사변형의 높이는 그대로 두고 밑변만 3 cm 늘렸더니 넓이가 18 cm² 늘었어. 높이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "늘어난 부분도 평행사변형이야.",
+            "늘어난 넓이 = 3 × 높이.",
+            "18 ÷ 3 은?"
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "밑변이 15 cm, 높이가 8 cm 인 평행사변형에서 밑변은 그대로 두고 높이를 절반으로 줄였어. 넓이는 몇 cm² 가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "높이는 8 ÷ 2 = 4 cm.",
+            "넓이 = 15 × 4.",
+            "60 일까?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "비스듬한 주차 칸",
+      "md": "좁은 길가 주차장에는 주차 칸을 비스듬하게 그린 곳이 있어. 차가 비스듬히 들어가고 나오기 쉽기 때문이야. 이 칸들은 평행사변형 모양이야. 다음에 주차장에 가면 밑변과 높이가 어디인지 찾아봐!",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "한 번 잘라 옮기기",
+      "md": "직사각형 모양 종이를 곧은 선으로 한 번만 잘라 조각을 옮겨 붙여서 평행사변형을 만들어 봐. 넓이는 변했을까? 둘레는 어떨까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "slant-as-height",
+      "description": "기울어진 변의 길이를 높이로 씀",
+      "hint": "높이는 밑변과 수직인 거리임을 직각 표시와 함께 확인하게 한다."
+    },
+    {
+      "id": "square-unit-scale",
+      "description": "1 m² 를 100 cm² 로 생각함",
+      "hint": "1 m² 는 가로 100 cm, 세로 100 cm 인 정사각형임을 그려 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "밑변과 높이의 **짝**을 찾아보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "넓이가 24 cm² 인 평행사변형의 밑변과 높이가 모두 자연수(cm)야. (밑변, 높이)의 짝은 몇 가지일까? (밑변 4, 높이 6 과 밑변 6, 높이 4 는 다른 것으로 봐.)",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "밑변 × 높이 = 24.",
+              "24 의 약수를 모두 써 봐.",
+              "약수 하나를 밑변으로 고르면 높이가 정해져."
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "24 의 약수 1, 2, 3, 4, 6, 8, 12, 24 → **8**가지."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "평행사변형의 밑변을 2배로 늘리고 높이를 절반으로 줄이면, 넓이는 처음 넓이의 몇 배가 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "밑변 4 cm, 높이 6 cm 처럼 예를 들어 봐.",
+              "바뀐 평행사변형은 밑변 8 cm, 높이 3 cm.",
+              "24 와 24 를 비교해."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "2배 × 절반 = 그대로 → **1**배 (넓이가 같아)."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "평행사변형에 대각선을 하나 그었더니 똑같은 삼각형 2개로 나뉘었어. 삼각형 하나의 넓이가 18 cm² 이면 평행사변형의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 36
+            },
+            "hints": [
+              "대각선은 평행사변형을 똑같은 두 부분으로 나눠.",
+              "삼각형 2개의 넓이를 더해.",
+              "18 × 2 는?"
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "18 × 2 = **36** cm²."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "넓이가 **같다는 것**을 이용해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "평행사변형의 둘레는 30 cm, 한 변은 9 cm 야. 9 cm 인 변을 밑변으로 하면 높이가 4 cm 야. 다른 변을 밑변으로 하면 높이는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "다른 변은 (30 − 9 × 2) ÷ 2.",
+              "넓이 = 9 × 4 = 36.",
+              "36 ÷ 6 은?"
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "다른 변 6 cm, 넓이 36 cm² → 높이 36 ÷ 6 = **6** cm."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "가로 12 cm, 세로 8 cm 인 직사각형 안에 평행사변형을 그렸어. 평행사변형의 아랫변은 직사각형의 아래 변 위에, 윗변은 직사각형의 위 변 위에 있고, 두 변의 길이는 5 cm 야. 직사각형에서 평행사변형을 뺀 나머지 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 56
+            },
+            "hints": [
+              "평행사변형의 높이는 직사각형의 세로와 같아.",
+              "평행사변형 넓이 = 5 × 8.",
+              "96 − 40 은?"
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "직사각형 96 − 평행사변형 40 = **56** cm²."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "밑변과 높이가 자연수(cm)이고 밑변 + 높이 = 14 cm 인 평행사변형 중 넓이가 가장 큰 것의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 49
+            },
+            "hints": [
+              "(1, 13), (2, 12), … 의 곱을 차례로 구해 봐.",
+              "두 수가 가까울수록 곱이 커져.",
+              "7 × 7 을 확인해."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "밑변 7, 높이 7 일 때 **49** cm² 로 가장 커."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 평행사변형 속 **숨은 관계**를 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "평행사변형의 밑변과 높이는 자연수(cm)이고, 밑변이 높이보다 5 cm 길어. 넓이가 36 cm² 일 때 밑변은 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "곱이 36 인 두 수 중 차가 5 인 짝을 찾아.",
+              "36 = 1 × 36 = 2 × 18 = 3 × 12 = 4 × 9 = 6 × 6.",
+              "차가 5 인 짝은?"
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "4 × 9 의 차가 5 → 밑변 **9** cm."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "넓이가 50 cm² 인 평행사변형 안에 점 P 를 찍고 네 꼭짓점과 이었더니 삼각형 4개가 생겼어. 그중 한 삼각형의 넓이가 9 cm² 일 때, 그 삼각형과 마주 보는 삼각형의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "마주 보는 두 삼각형은 밑변이 같은 길이(마주 보는 변)야.",
+              "두 삼각형의 높이를 더하면 평행사변형의 높이가 돼.",
+              "마주 보는 두 삼각형 넓이의 합은 평행사변형의 절반."
+            ],
+            "tags": [
+              "geometry",
+              "proof"
+            ],
+            "solution": "마주 보는 두 삼각형 넓이의 합 = 50 ÷ 2 = 25 → 25 − 9 = **16** cm²."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "서로 평행한 가로선 4개와, 서로 평행한 빗금 5개가 겹쳐 있어. 이 선들로 둘러싸인 평행사변형은 모두 몇 개일까? (크기가 달라도 모두 세.)",
+            "answer": {
+              "kind": "number",
+              "value": 60
+            },
+            "hints": [
+              "평행사변형 하나는 가로선 2개와 빗금 2개로 정해져.",
+              "가로선 4개 중 2개를 고르는 방법은 6가지.",
+              "빗금 5개 중 2개를 고르는 방법은 10가지."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "6 × 10 = **60**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

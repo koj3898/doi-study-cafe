@@ -1,0 +1,583 @@
+{
+  "id": "m.e5.area.trapezoid-rhombus",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "geometry-measurement",
+  "title": "사다리꼴과 마름모의 넓이",
+  "summary": "사다리꼴의 넓이 = (윗변 + 아랫변) × 높이 ÷ 2, 마름모의 넓이 = 한 대각선 × 다른 대각선 ÷ 2.",
+  "prerequisites": [
+    "m.e5.area.triangle"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "똑같은 **사다리꼴** 두 개를 돌려 붙이면 밑변이 (윗변 + 아랫변)인 평행사변형이 돼. 그래서 사다리꼴의 넓이 = **(윗변 + 아랫변) × 높이 ÷ 2**."
+        },
+        {
+          "type": "text",
+          "md": "**마름모**를 둘러싸는 직사각형을 그리면 가로·세로가 두 대각선과 같고, 마름모는 그 절반이야. 마름모의 넓이 = **한 대각선 × 다른 대각선 ÷ 2**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "윗변이 4 cm, 아랫변이 8 cm, 높이가 5 cm 인 사다리꼴의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "윗변 + 아랫변 = 12.",
+            "12 × 5 = 60.",
+            "60 ÷ 2 는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 60,
+              "misconception": "forgot-half"
+            },
+            {
+              "value": 20,
+              "misconception": "trapezoid-one-base"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "두 대각선이 10 cm, 8 cm 인 마름모의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "hints": [
+            "두 대각선을 곱해.",
+            "10 × 8 = 80.",
+            "80 ÷ 2 는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 80,
+              "misconception": "forgot-half"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "사다리꼴의 넓이를 구할 때 꼭 필요한 길이를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "윗변, 아랫변, 높이",
+              "아랫변과 높이만",
+              "네 변의 길이"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "trapezoid-one-base"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "사다리꼴의 높이는 **윗변과 아랫변 사이의 수직인 거리**야. 윗변과 아랫변을 **둘 다** 써야 해."
+        },
+        {
+          "type": "text",
+          "md": "마름모뿐 아니라 정사각형도 두 대각선으로 넓이를 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "윗변이 6 cm, 아랫변이 10 cm, 높이가 7 cm 인 사다리꼴의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 56
+          },
+          "hints": [
+            "(6 + 10) × 7 을 먼저 계산해.",
+            "112 의 절반을 구해.",
+            "56 일까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 35,
+              "misconception": "trapezoid-one-base"
+            },
+            {
+              "value": 112,
+              "misconception": "forgot-half"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "두 대각선이 12 cm, 9 cm 인 마름모의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 54
+          },
+          "hints": [
+            "12 × 9 = 108.",
+            "절반을 구해.",
+            "54 일까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 108,
+              "misconception": "forgot-half"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "마름모의 넓이를 한 대각선 × 다른 대각선 ÷ 2 로 구하는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "마름모를 둘러싼 직사각형의 가로·세로가 대각선과 같다고 했나요?",
+              "마름모가 그 직사각형의 절반이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "논, 연, 계단 옆면에서 사다리꼴과 마름모를 찾을 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "사다리꼴 모양 논의 윗변이 30 m, 아랫변이 50 m, 높이가 20 m 야. 논의 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 800
+          },
+          "hints": [
+            "30 + 50 = 80.",
+            "80 × 20 = 1600.",
+            "1600 ÷ 2 는?"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "마름모 모양 연의 두 대각선이 60 cm, 40 cm 야. 연의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1200
+          },
+          "hints": [
+            "60 × 40 = 2400.",
+            "절반을 구해.",
+            "1200 일까?"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "계단 옆면이 사다리꼴 모양이야. 윗변 1 m, 아랫변 3 m, 높이 2 m 일 때 옆면의 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "1 + 3 = 4.",
+            "4 × 2 = 8.",
+            "8 ÷ 2 는?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이에서 거꾸로 길이를 구해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "넓이가 45 cm², 높이가 5 cm, 윗변이 7 cm 인 사다리꼴의 아랫변은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 11
+          },
+          "hints": [
+            "(윗변 + 아랫변) × 5 ÷ 2 = 45.",
+            "윗변 + 아랫변 = 18.",
+            "18 − 7 은?"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "넓이가 48 cm² 인 마름모의 한 대각선이 12 cm 야. 다른 대각선은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "대각선이 10 cm 인 정사각형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 50
+          }
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "윗변과 아랫변의 합이 18 cm 이고 넓이가 63 cm² 인 사다리꼴의 높이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "마름모의 두 대각선을 가로와 세로로 하는 직사각형의 넓이가 70 cm² 야. 마름모의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 35
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "여러 도형으로 나누어 넓이를 구해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "가로 8 cm, 세로 5 cm 인 직사각형 위에 밑변 8 cm, 높이 3 cm 인 삼각형을 붙여 집 모양 오각형을 만들었어. 오각형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 52
+          },
+          "hints": [
+            "직사각형 8 × 5 = 40.",
+            "삼각형 8 × 3 ÷ 2 = 12.",
+            "40 + 12 는?"
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "윗변 4 cm, 아랫변 10 cm, 높이 6 cm 인 사다리꼴에 대각선을 하나 그어 삼각형 2개로 나눴어. 더 큰 삼각형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "두 삼각형의 높이는 모두 6 cm.",
+            "밑변이 10 cm 인 삼각형이 더 커.",
+            "10 × 6 ÷ 2 는?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "점만 세면 넓이가 나온다: 픽",
+      "md": "오스트리아의 수학자 게오르크 픽은 1899년에 모눈종이의 점(격자점) 위에 꼭짓점이 있는 다각형의 넓이를 점만 세어서 구하는 공식을 발표했어. 넓이 = (안쪽 점의 수) + (둘레 위 점의 수) ÷ 2 − 1. 이 공식을 '픽의 정리'라고 불러.",
+      "sources": [
+        "https://mathshistory.st-andrews.ac.uk/Biographies/Pick/"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "넓이 4 만들기",
+      "md": "모눈종이(한 칸 1 cm²)에 넓이가 4 cm² 인 사다리꼴, 마름모, 평행사변형, 삼각형을 하나씩 그려 봐. 모양은 다른데 넓이가 모두 같다니, 신기하지?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "forgot-half",
+      "description": "삼각형·마름모 넓이에서 ÷ 2 를 빠뜨림",
+      "hint": "똑같은 도형 두 개를 붙인 그림을 떠올려 반으로 나누게 한다."
+    },
+    {
+      "id": "trapezoid-one-base",
+      "description": "사다리꼴 넓이에서 윗변이나 아랫변 하나만 씀",
+      "hint": "사다리꼴 두 개를 붙인 평행사변형의 밑변이 (윗변 + 아랫변)임을 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "공식을 **거꾸로** 쓰고, 가능한 경우를 세어 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "넓이가 40 cm², 높이가 5 cm 인 사다리꼴의 윗변과 아랫변은 자연수(cm)이고 윗변이 아랫변보다 짧아. (윗변, 아랫변)의 짝은 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "윗변 + 아랫변 = 40 × 2 ÷ 5 = 16.",
+              "윗변을 1부터 늘려 가며 써 봐.",
+              "윗변이 아랫변보다 짧아야 하니 윗변은 7까지."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "(1,15), (2,14), …, (7,9) → **7**가지."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "한 변이 25 cm 이고 두 대각선이 30 cm, 40 cm 인 마름모가 있어. 한 변을 밑변으로 볼 때 높이는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24
+            },
+            "hints": [
+              "마름모도 평행사변형이라 넓이 = 밑변 × 높이.",
+              "대각선으로 구한 넓이는 30 × 40 ÷ 2 = 600.",
+              "600 ÷ 25 는?"
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "600 = 25 × 높이 → 높이 **24** cm."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "윗변 6 cm, 아랫변 14 cm, 높이 8 cm 인 사다리꼴의 넓이와, 같은 높이 8 cm 인 직사각형의 넓이가 같아. 직사각형의 가로는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "사다리꼴 넓이 = (6 + 14) × 8 ÷ 2.",
+              "80 = 가로 × 8.",
+              "가로는 윗변과 아랫변의 가운데 값이야."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "넓이 80 → 가로 80 ÷ 8 = **10** cm = (6 + 14) ÷ 2."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "도형 안의 도형, **빠짐없이 세기**에 도전해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "한 변이 12 cm 인 정사각형의 네 변 가운데 점을 차례로 이어 마름모를 만들었어. 마름모의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 72
+            },
+            "hints": [
+              "마름모의 대각선은 정사각형의 가로·세로와 같아.",
+              "12 × 12 ÷ 2.",
+              "정사각형의 절반이야."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "12 × 12 ÷ 2 = **72** cm²."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "넓이가 12 cm² 인 사다리꼴의 윗변, 아랫변, 높이는 모두 자연수(cm)이고 윗변이 아랫변보다 짧아. (윗변, 아랫변, 높이)의 짝은 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 23
+            },
+            "hints": [
+              "(윗변 + 아랫변) × 높이 = 24.",
+              "높이를 24 의 약수로 정하면 윗변 + 아랫변이 정해져.",
+              "윗변 + 아랫변 = 24, 12, 8, 6, 4, 3 일 때 짝을 각각 세어 더해."
+            ],
+            "tags": [
+              "combinatorics",
+              "number-theory"
+            ],
+            "solution": "합이 24 → 11, 12 → 5, 8 → 3, 6 → 2, 4 → 1, 3 → 1. 모두 **23**가지."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "한 변이 9 cm 인 정사각형의 각 변을 3등분 하고, 네 귀퉁이에서 직각을 낀 두 변이 3 cm 인 직각삼각형을 하나씩 잘라 내 팔각형을 만들었어. 팔각형의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 63
+            },
+            "hints": [
+              "정사각형 넓이는 81 cm².",
+              "잘라 낸 삼각형 하나는 3 × 3 ÷ 2.",
+              "삼각형 4개의 넓이 합은 18 cm²."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "81 − 18 = **63** cm²."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **픽의 정리**로 점을 세어 넓이를 구해 봐. 넓이 = (안쪽 점의 수) + (둘레 위 점의 수) ÷ 2 − 1 (꼭짓점이 모두 격자점인 다각형)."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "꼭짓점이 모두 격자점인 다각형이 있어. 안쪽 점이 6개, 둘레 위의 점이 10개일 때 넓이는 몇 cm² 일까? (격자점 사이 간격은 1 cm)",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "공식: 안쪽 점 + 둘레 위 점 ÷ 2 − 1.",
+              "10 ÷ 2 = 5.",
+              "6 + 5 − 1 은?"
+            ],
+            "tags": [
+              "geometry",
+              "pattern"
+            ],
+            "solution": "6 + 5 − 1 = **10** cm²."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "격자 위에 가로 4 cm, 세로 3 cm 인 직사각형을 그렸어(격자점 간격 1 cm). 직사각형 안쪽(변 위 제외)에 있는 격자점은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "안쪽 점은 가로로 3줄, 세로로 2줄의 교차점이야.",
+              "3 × 2.",
+              "확인: 둘레 위 점 14개 → 6 + 7 − 1 = 12 = 4 × 3."
+            ],
+            "tags": [
+              "pattern",
+              "proof"
+            ],
+            "solution": "3 × 2 = **6**개. 픽의 정리로도 6 + 14 ÷ 2 − 1 = 12 = 4 × 3 으로 맞아."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "꼭짓점이 모두 격자점인 사다리꼴의 넓이가 9 cm² 이고, 둘레 위의 격자점이 10개야. 안쪽 격자점은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "공식을 거꾸로 써.",
+              "9 = (안쪽 점) + 10 ÷ 2 − 1.",
+              "9 = (안쪽 점) + 4."
+            ],
+            "tags": [
+              "logic",
+              "geometry"
+            ],
+            "solution": "9 − 4 = **5**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

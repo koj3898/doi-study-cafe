@@ -1,0 +1,580 @@
+{
+  "id": "m.e5.area.perimeter",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "geometry-measurement",
+  "title": "정다각형과 사각형의 둘레",
+  "summary": "도형을 한 바퀴 돈 길이를 둘레라고 한다. 정다각형은 한 변 × 변의 수, 직사각형은 (가로 + 세로) × 2 로 구한다.",
+  "prerequisites": [],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "도형의 가장자리를 따라 **한 바퀴 돈 길이**를 **둘레**라고 해."
+        },
+        {
+          "type": "text",
+          "md": "정다각형은 변의 길이가 모두 같아. 그래서 둘레 = **한 변의 길이 × 변의 수**야. 예: 한 변이 5 cm 인 정오각형의 둘레는 5 × 5 = 25 cm."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "한 변이 7 cm 인 정삼각형의 둘레는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 21
+          },
+          "hints": [
+            "정삼각형은 세 변의 길이가 같아.",
+            "7 cm 가 3개 있어.",
+            "7 × 3 은?"
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "한 변이 6 cm 인 정육각형의 둘레는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 36
+          },
+          "hints": [
+            "정육각형은 변이 6개야.",
+            "6 cm 가 6개 있어.",
+            "6 × 6 은?"
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "둘레를 바르게 설명한 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "도형의 가장자리를 한 바퀴 돈 길이",
+              "도형 안쪽 평면의 크기",
+              "도형에서 가장 긴 변의 길이"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "perimeter-vs-area"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "직사각형은 마주 보는 두 변의 길이가 같아. 그래서 둘레 = **(가로 + 세로) × 2**야."
+        },
+        {
+          "type": "text",
+          "md": "마름모는 네 변이 모두 같으니 **한 변 × 4**, 평행사변형은 **(한 변 + 다른 한 변) × 2**로 구해. 예: 가로 8 cm, 세로 3 cm 인 직사각형의 둘레는 (8 + 3) × 2 = 22 cm."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "가로 9 cm, 세로 4 cm 인 직사각형의 둘레는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 26
+          },
+          "hints": [
+            "가로 + 세로를 먼저 구해.",
+            "9 + 4 = 13. 같은 길이가 한 번 더 있어.",
+            "13 × 2 는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 13,
+              "misconception": "perimeter-half"
+            },
+            {
+              "value": 36,
+              "misconception": "perimeter-vs-area"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "한 변이 11 cm 인 마름모의 둘레는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 44
+          },
+          "hints": [
+            "마름모는 네 변의 길이가 같아.",
+            "11 cm 가 4개 있어.",
+            "11 × 4 는?"
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "직사각형의 둘레를 (가로 + 세로) × 2 로 구할 수 있는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "마주 보는 변의 길이가 같다고 했나요?",
+              "가로와 세로가 2개씩 있다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "울타리, 리본, 테두리처럼 생활 속에서 둘레를 구할 일이 많아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "가로 12 m, 세로 8 m 인 직사각형 모양 텃밭 둘레에 울타리를 치려고 해. 울타리는 몇 m 필요할까?",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "hints": [
+            "울타리는 텃밭을 한 바퀴 둘러.",
+            "(12 + 8) × 2 를 계산해.",
+            "20 × 2 는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20,
+              "misconception": "perimeter-half"
+            },
+            {
+              "value": 96,
+              "misconception": "perimeter-vs-area"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "한 변이 25 cm 인 정사각형 액자의 테두리에 리본을 붙이려고 해. 리본은 몇 cm 필요할까?",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "정사각형은 네 변이 같아.",
+            "25 cm 가 4개.",
+            "25 × 4 는?"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "정팔각형 모양 탁자의 한 변이 40 cm 야. 탁자의 둘레는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 320
+          },
+          "hints": [
+            "정팔각형은 변이 8개야.",
+            "40 × 8 을 계산해.",
+            "320 일까?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "둘레를 알 때 거꾸로 변의 길이를 구할 수도 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "둘레가 48 cm 인 정육각형의 한 변은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "둘레가 30 cm 인 직사각형의 가로가 9 cm 야. 세로는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "wrongAnswers": [
+            {
+              "value": 21,
+              "misconception": "perimeter-half"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "평행사변형의 이웃한 두 변이 7 cm, 5 cm 야. 둘레는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          }
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "정사각형과 정삼각형의 둘레가 같아. 정삼각형의 한 변이 12 cm 일 때 정사각형의 한 변은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "직사각형의 가로가 세로보다 4 cm 길고, 둘레가 40 cm 야. 가로는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "가로 + 세로 = 40 ÷ 2 = 20.",
+            "가로가 4 cm 더 기니까 세로 × 2 + 4 = 20.",
+            "세로는 8 cm."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "여러 도형을 붙이면 둘레가 어떻게 될까?"
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "한 변이 2 cm 인 정사각형 5개를 한 줄로 이어 붙여 직사각형을 만들었어. 이 직사각형의 둘레는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "붙은 변은 둘레에 들어가지 않아.",
+            "만든 직사각형은 가로 10 cm, 세로 2 cm.",
+            "(10 + 2) × 2 는?"
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "철사 60 cm 를 모두 써서 정다각형을 만들었더니 한 변이 5 cm 였어. 몇 각형일까? (변의 수를 써.)",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "둘레 = 한 변 × 변의 수.",
+            "60 = 5 × (변의 수).",
+            "60 ÷ 5 는?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "땅을 다시 재던 이집트 사람들",
+      "md": "그리스의 역사가 헤로도토스는 이집트에서 나일강이 넘쳐 밭의 경계가 사라지면 땅을 다시 재야 했고, 거기서 땅을 재는 학문이 시작되었다고 기록했어. '기하학'을 뜻하는 영어 geometry 는 '땅(geo)'과 '재다(metria)'를 합친 말이야.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_geometry"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "성냥개비 12개의 변신",
+      "md": "성냥개비 12개로 둘레가 성냥개비 12개인 도형을 만들어 봐. 정사각형, 직사각형 말고 또 어떤 모양을 만들 수 있을까? 서로 만든 모양을 보여주고, 모양이 달라도 둘레가 같은 이유를 이야기해 봐!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "perimeter-vs-area",
+      "description": "둘레와 넓이를 헷갈림",
+      "hint": "둘레는 한 바퀴 돈 길이(cm), 넓이는 덮는 칸의 수(cm²)임을 단위와 함께 말하게 한다."
+    },
+    {
+      "id": "perimeter-half",
+      "description": "직사각형 둘레를 가로 + 세로 한 번만 더함",
+      "hint": "네 변을 하나씩 짚으며 더하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "둘레가 같아도 모양은 여러 가지야. **빠짐없이** 찾아보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "가로와 세로가 모두 자연수(cm)이고 둘레가 24 cm 인 직사각형은 몇 가지일까? (가로와 세로를 바꾼 것은 같은 것으로 봐.)",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "가로 + 세로 = 12 야.",
+              "세로가 1, 2, 3, … 일 때 가로를 차례로 써 봐.",
+              "세로가 가로보다 길어지면 앞에서 센 것과 같아져."
+            ],
+            "tags": [
+              "combinatorics",
+              "geometry"
+            ],
+            "solution": "가로 + 세로 = 12. (11, 1), (10, 2), (9, 3), (8, 4), (7, 5), (6, 6) → **6**가지."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "한 변이 1 cm 인 정사각형 4개를 변끼리 꼭 맞게 붙여 도형을 만들어. 만들 수 있는 도형 중 둘레가 가장 긴 것은 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "정사각형 4개의 둘레를 모두 더하면 16 cm 야.",
+              "두 정사각형이 붙을 때마다 둘레가 2 cm 줄어.",
+              "붙는 곳이 가장 적은 경우는 3군데야."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "붙는 곳이 적어도 3군데라 16 − 3 × 2 = **10** cm (일자 모양, ㄱ자 모양 등)."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "가로 10 cm, 세로 6 cm 인 직사각형의 한 귀퉁이에서 가로 3 cm, 세로 2 cm 인 직사각형을 잘라 냈어. 남은 도형의 둘레는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 32
+            },
+            "hints": [
+              "잘라 낸 곳의 두 변을 바깥쪽으로 밀어 보자.",
+              "안쪽으로 들어간 변을 밀면 원래 직사각형의 변과 겹쳐.",
+              "둘레는 처음 직사각형과 같아."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "들어간 두 변을 밀어내면 원래 직사각형과 같으므로 (10 + 6) × 2 = **32** cm."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "모양을 **바꾸어 생각**하면 둘레가 쉬워져."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "한 변이 1 cm 인 정사각형으로 계단 모양을 만들어. 1층에 5개, 2층에 4개, 3층에 3개, 4층에 2개, 5층에 1개를 왼쪽을 맞춰 쌓았어. 이 도형의 둘레는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "계단의 가로 변들을 모두 아래로 밀어 봐.",
+              "세로 변들을 모두 왼쪽으로 밀어 봐.",
+              "가로 5 cm, 세로 5 cm 인 정사각형의 둘레와 같아."
+            ],
+            "tags": [
+              "geometry",
+              "pattern"
+            ],
+            "solution": "계단 변을 밀면 한 변 5 cm 인 정사각형이 되므로 5 × 4 = **20** cm."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "둘레가 36 cm 인 정사각형 종이를 세로로 똑같이 3개의 직사각형으로 잘랐어. 작은 직사각형 하나의 둘레는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24
+            },
+            "hints": [
+              "정사각형의 한 변은 36 ÷ 4.",
+              "잘린 직사각형의 가로는 9 ÷ 3.",
+              "가로 3 cm, 세로 9 cm 인 직사각형이야."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "한 변 9 cm → 작은 직사각형은 3 cm × 9 cm → (3 + 9) × 2 = **24** cm."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "가로와 세로가 자연수(cm)이고 둘레가 30 cm 인 직사각형 중, 가로가 세로의 2배 이상인 것은 몇 가지일까? (가로가 세로보다 긴 것만 생각해.)",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "가로 + 세로 = 15.",
+              "세로를 1부터 늘리며 가로를 구해 봐.",
+              "가로 ≥ 세로 × 2 인지 하나씩 확인해."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "(14,1), (13,2), (12,3), (11,4), (10,5) 가 조건에 맞고 (9,6)부터는 아니야 → **5**가지."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 둘레 속 **규칙**과 **경우**를 따져 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "정삼각형, 정사각형, 정육각형의 둘레가 모두 같고, 세 도형의 한 변은 모두 자연수(cm)야. 둘레가 될 수 있는 가장 짧은 길이는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "둘레는 3, 4, 6 으로 모두 나누어떨어져야 해.",
+              "3, 4, 6 의 공배수를 생각해.",
+              "가장 작은 공배수는?"
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "둘레는 3, 4, 6 의 공배수여야 하고 가장 작은 것은 **12** cm (한 변 4, 3, 2 cm)."
+          },
+          {
+            "id": "g3-2",
+            "type": "multi-answer",
+            "prompt": "한 변이 1 cm 인 정사각형 6개를 변끼리 꼭 맞게 붙여 여러 도형을 만들어. 이 도형들의 둘레가 될 수 있는 길이(cm)를 모두 써.",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                10,
+                12,
+                14
+              ],
+              "exact": true
+            },
+            "hints": [
+              "정사각형 6개의 둘레를 모두 더하면 24 cm, 한 번 붙을 때마다 2 cm 줄어.",
+              "가장 짧은 것은 가로 3칸, 세로 2칸인 직사각형.",
+              "가장 긴 것은 붙는 곳이 5군데뿐인 모양이야."
+            ],
+            "tags": [
+              "geometry",
+              "combinatorics"
+            ],
+            "solution": "붙는 곳이 5, 6, 7군데인 모양이 있어 24 − 10 = 14, 24 − 12 = 12, 24 − 14 = **10, 12, 14** cm."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "가로 12 cm, 세로 6 cm 인 직사각형을 곧은 선 하나로 잘라 두 개의 직사각형을 만들었어. 두 직사각형의 둘레를 더했더니 48 cm 였어. 자른 선의 길이는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "처음 둘레는 36 cm 야.",
+              "자르면 자른 선이 두 직사각형에 한 번씩, 모두 두 번 더해져.",
+              "48 − 36 = 12 를 2 로 나눠."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "늘어난 12 cm 는 자른 선의 2배 → 자른 선은 **6** cm (세로와 나란히 잘랐어)."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
