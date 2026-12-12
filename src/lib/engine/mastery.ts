@@ -1,0 +1,168 @@
+import { STAGE_ORDER, type ConceptNode, type StageName } from "@/lib/content/types";
+import { MASTERY_CONFIG as C, DAY_MS } from "./config";
+import type { GradeStatus } from "./grade";
+
+export type NodeStatus = "locked" | "learning" | "mastered" | "review";
+
+/** node_progress 테이블 한 행과 같은 모양 (시간은 ISO 문자열) */
+export type NodeProgress = {
+  nodeId: string;
+  mastery: number;
+  status: NodeStatus;
+  currentStage: StageName;
+  consecutivePasses: number;
+  lastStudiedAt: string | null;
+  nextReviewAt: string | null;
+  /** 다음 복습이 reviewIntervalsDays 의 몇 번째 간격인지 */
+  reviewStep: number;
+  deepenDone: boolean;
+};
+
+const clamp = (v: number) => Math.min(C.max, Math.max(C.min, v));
+const addDays = (now: Date, days: number) => new Date(now.getTime() + days * DAY_MS).toISOString();
+const wasMastered = (s: NodeStatus) => s === "mastered" || s === "review";
+
+export function newProgress(nodeId: string, unlocked: boolean): NodeProgress {
+  return {
+    nodeId,
+    mastery: 0,
+    status: unlocked ? "learning" : "locked",
+    currentStage: "concept",
+    consecutivePasses: 0,
+    lastStudiedAt: null,
+    nextReviewAt: null,
+    reviewStep: 0,
+    deepenDone: false,
+  };
+}
+
+/** 한 번의 채점 결과가 숙달도에 주는 변화량 */
+export function masteryDelta(result: GradeStatus, hintLevel: number): number {
+  if (result === "wrong") return C.wrong;
+  if (result !== "correct") return 0; // invalid, self 는 숙달도에 넣지 않는다
+  if (hintLevel <= 0) return C.correctNoHint;
+  if (hintLevel <= C.lightHintMax) return C.correctLightHint;
+  return C.correctHeavyHint;
+}
+
+/** 마지막 학습 뒤 지난 날수만큼 줄어든 숙달도 (mastered·review 노드만, 최저 60) */
+export function effectiveMastery(p: NodeProgress, now: Date): number {
+  if (!wasMastered(p.status) || !p.lastStudiedAt) return p.mastery;
+  const days = Math.floor((now.getTime() - Date.parse(p.lastStudiedAt)) / DAY_MS);
+  if (days <= 0) return p.mastery;
+  return Math.min(p.mastery, Math.max(C.decayFloor, p.mastery - days * C.decayPerDay));
+}
+
+/** 줄어든 숙달도를 반영하고, 70 미만이면 review 로 바꾼다. lastStudiedAt 은 그대로 둔다. */
+export function refresh(p: NodeProgress, now: Date): NodeProgress {
+  const mastery = effectiveMastery(p, now);
+  const status = p.status === "mastered" && mastery < C.reviewBelow ? "review" : p.status;
+  return { ...p, mastery, status };
+}
+
+export type AttemptInput = { result: GradeStatus; hintLevel: number; isReview?: boolean };
+
+/** 문제 하나를 채점한 뒤 호출 */
+export function applyAttempt(p: NodeProgress, a: AttemptInput, now: Date): NodeProgress {
+  if (a.result === "invalid") return p; // 시도로 세지 않는다
+  const base = refresh(p, now);
+  const next: NodeProgress = {
+    ...base,
+    mastery: clamp(base.mastery + masteryDelta(a.result, a.hintLevel)),
+    lastStudiedAt: now.toISOString(),
+  };
+  if (a.isReview && a.result === "wrong") {
+    next.reviewStep = 0;
+    next.nextReviewAt = addDays(now, C.reviewResetDays);
+  }
+  return next;
+}
+
+/** 한 단계(라운드 포함)를 마쳤을 때 호출. passed 는 콘텐츠의 pass 기준으로 판단한 값 */
+export function completeStage(p: NodeProgress, stage: StageName, passed: boolean, now: Date): NodeProgress {
+  const next = { ...refresh(p, now) };
+  const idx = STAGE_ORDER.indexOf(stage);
+  if (passed && idx >= STAGE_ORDER.indexOf(next.currentStage)) {
+    // deepen 은 선택이므로 apply 다음 기본 위치는 apply 에 머문다
+    next.currentStage = STAGE_ORDER[Math.min(idx + 1, STAGE_ORDER.indexOf("apply"))] ?? "apply";
+  }
+  if (stage === "apply") next.consecutivePasses = passed ? next.consecutivePasses + 1 : 0;
+  if (stage === "deepen" && passed) next.deepenDone = true;
+
+  if (next.status === "learning" && next.mastery >= C.masteredMin && next.consecutivePasses >= C.applyPassesToMaster) {
+    next.status = "mastered";
+    next.reviewStep = 0;
+    next.nextReviewAt = addDays(now, C.reviewIntervalsDays[0]);
+  }
+  return next;
+}
+
+/** 복습 한 번을 마쳤을 때 호출. 틀린 문제가 있었으면 간격을 1일로 되돌린다. */
+export function completeReview(p: NodeProgress, hadWrong: boolean, now: Date): NodeProgress {
+  const next = { ...refresh(p, now) };
+  const intervals = C.reviewIntervalsDays;
+  if (hadWrong) {
+    next.reviewStep = 0;
+    next.nextReviewAt = addDays(now, C.reviewResetDays);
+  } else {
+    next.reviewStep = Math.min(next.reviewStep + 1, intervals.length - 1);
+    next.nextReviewAt = addDays(now, intervals[next.reviewStep] ?? intervals[intervals.length - 1]);
+  }
+  if (next.status === "review" && next.mastery >= C.masteredMin) next.status = "mastered";
+  return next;
+}
+
+/** 선수 노드가 모두 익힘(mastered·review)이면 locked → learning. 콘텐츠에 없는 선수 id 는 충족으로 본다. */
+export function unlockReady(progress: NodeProgress[], nodes: ConceptNode[]): NodeProgress[] {
+  const byId = new Map(progress.map((p) => [p.nodeId, p]));
+  const known = new Set(nodes.map((n) => n.id));
+  const satisfied = (id: string) => !known.has(id) || wasMastered(byId.get(id)?.status ?? "locked");
+  return nodes.map((node) => {
+    const current = byId.get(node.id);
+    const ready = node.prerequisites.every(satisfied);
+    if (!current) return newProgress(node.id, ready);
+    return current.status === "locked" && ready ? { ...current, status: "learning" } : current;
+  });
+}
+
+/** 선수 관계를 지키는 학습 순서. 같은 조건이면 입력 순서를 따른다. */
+export function curriculumOrder(nodes: ConceptNode[]): string[] {
+  const ids = new Set(nodes.map((n) => n.id));
+  const done = new Set<string>();
+  const order: string[] = [];
+  let remaining = [...nodes];
+  while (remaining.length > 0) {
+    const ready = remaining.filter((n) => n.prerequisites.every((p) => !ids.has(p) || done.has(p)));
+    // 순환이 있으면 남은 것을 입력 순서대로 붙인다
+    const batch = ready.length > 0 ? ready.slice(0, 1) : remaining.slice(0, 1);
+    for (const n of batch) {
+      done.add(n.id);
+      order.push(n.id);
+    }
+    remaining = remaining.filter((n) => !done.has(n.id));
+  }
+  return order;
+}
+
+export type TodayPlan = { newConcept?: string; review?: string; challenge?: string };
+
+/** 오늘의 추천 3칸. 없는 칸은 비운다. */
+export function recommendToday(progress: NodeProgress[], order: string[], now: Date): TodayPlan {
+  const rank = (id: string) => {
+    const i = order.indexOf(id);
+    return i === -1 ? Number.MAX_SAFE_INTEGER : i;
+  };
+  const sorted = [...progress].map((p) => refresh(p, now)).sort((a, b) => rank(a.nodeId) - rank(b.nodeId));
+
+  const newConcept = sorted.find((p) => p.status === "learning")?.nodeId;
+  const review = sorted
+    .filter((p) => wasMastered(p.status) && p.nextReviewAt !== null && Date.parse(p.nextReviewAt) <= now.getTime())
+    .sort((a, b) => Date.parse(a.nextReviewAt ?? "") - Date.parse(b.nextReviewAt ?? ""))[0]?.nodeId;
+  const challenge = sorted.find((p) => wasMastered(p.status) && !p.deepenDone && p.nodeId !== review)?.nodeId;
+
+  const plan: TodayPlan = {};
+  if (newConcept) plan.newConcept = newConcept;
+  if (review) plan.review = review;
+  if (challenge) plan.challenge = challenge;
+  return plan;
+}

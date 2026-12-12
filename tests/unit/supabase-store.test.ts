@@ -1,0 +1,128 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { describe, expect, it } from "vitest";
+import type { ConceptNode } from "@/lib/content/types";
+import { DAY_MS } from "@/lib/engine/config";
+import { newProgress } from "@/lib/engine/mastery";
+import { attemptToRow, progressFromRow, progressToRow } from "@/lib/progress/rows";
+import type { AttemptRecord } from "@/lib/progress/store";
+import { createSupabaseProgressStore, loadProgress, recommendTodayFor } from "@/lib/progress/supabase-store";
+import { FakeSupabase } from "./fake-supabase";
+
+const CHILD = "child-1";
+const T0 = new Date("2027-03-02T09:00:00.000Z");
+const at = (d: number) => new Date(T0.getTime() + d * DAY_MS);
+const node = (id: string, prerequisites: string[] = []) => ({ id, prerequisites }) as unknown as ConceptNode;
+
+function setup(now = T0) {
+  const fake = new FakeSupabase();
+  let clock = now;
+  const deps = { client: fake as unknown as SupabaseClient, childId: CHILD, now: () => clock };
+  return { fake, deps, store: createSupabaseProgressStore(deps), setNow: (d: Date) => (clock = d) };
+}
+
+const rec = (over: Partial<AttemptRecord> = {}): AttemptRecord => ({
+  nodeId: "a",
+  stage: "apply",
+  problemId: "a1",
+  response: { kind: "number", value: 1 },
+  result: "correct",
+  hintLevel: 0,
+  durationMs: 1000,
+  createdAt: T0.toISOString(),
+  ...over,
+});
+
+describe("rows", () => {
+  it("진도 행 ↔ 객체 왕복", () => {
+    const p = { ...newProgress("a", true), mastery: 42.4, lastStudiedAt: T0.toISOString() };
+    const row = progressToRow(CHILD, p);
+    expect(row.mastery).toBe(42);
+    expect(progressFromRow({ ...row, last_studied_at: "2027-03-02T18:00:00+09:00" }).lastStudiedAt).toBe(T0.toISOString());
+  });
+  it("기록 행은 힌트 0~5, 시간 0 이상으로 맞춘다", () => {
+    const row = attemptToRow(CHILD, rec({ hintLevel: 9, durationMs: -5, response: undefined }));
+    expect([row.hint_level, row.duration_ms, row.response]).toEqual([5, 0, null]);
+  });
+});
+
+describe("Supabase 진도 저장소", () => {
+  it("문제를 풀면 기록을 남기고 숙달도를 올린다", async () => {
+    const { fake, store, deps } = setup();
+    await store.recordAttempt(rec());
+    await store.recordAttempt(rec({ result: "wrong" }));
+    expect(fake.tables.attempts).toHaveLength(2);
+    const [p] = await loadProgress(deps);
+    expect(p?.mastery).toBe(12 - 6);
+    expect(p?.status).toBe("learning");
+  });
+
+  it("apply 를 두 번 통과하고 숙달도 80 이상이면 익힘, 다음 날 복습 추천", async () => {
+    const { store, deps, setNow } = setup();
+    for (let i = 0; i < 7; i++) await store.recordAttempt(rec());
+    await store.completeStage({ nodeId: "a", stage: "apply", passed: true });
+    await store.completeStage({ nodeId: "a", stage: "apply", passed: true });
+    const [p] = await loadProgress(deps);
+    expect(p?.status).toBe("mastered");
+    setNow(at(1));
+    expect(await recommendTodayFor(deps, [node("a"), node("b", ["a"])])).toEqual({ newConcept: "b", review: "a" });
+  });
+
+  it("익힌 노드를 다시 풀면 복습: 틀림 없으면 간격 3일, 틀리면 1일", async () => {
+    const { fake, store, deps, setNow } = setup(at(1));
+    fake.tables.node_progress.push(
+      progressToRow(CHILD, { ...newProgress("a", true), status: "mastered", mastery: 90, lastStudiedAt: T0.toISOString(), nextReviewAt: at(1).toISOString() }),
+    );
+    await store.recordAttempt(rec());
+    await store.saveNodeResult({ nodeId: "a", passedStages: [], confidence: null, finishedAt: "" });
+    let [p] = await loadProgress(deps);
+    expect(p?.nextReviewAt).toBe(at(4).toISOString());
+
+    setNow(at(4));
+    await store.recordAttempt(rec({ result: "wrong" }));
+    await store.recordAttempt(rec());
+    await store.saveNodeResult({ nodeId: "a", passedStages: [], confidence: null, finishedAt: "" });
+    [p] = await loadProgress(deps);
+    expect(p?.reviewStep).toBe(0);
+    expect(p?.nextReviewAt).toBe(at(5).toISOString());
+  });
+
+  it("자신감은 그 노드의 가장 최근 기록에 붙는다", async () => {
+    const { fake, store } = setup();
+    await store.recordAttempt(rec({ createdAt: "2027-03-02T09:00:00Z" }));
+    await store.recordAttempt(rec({ createdAt: "2027-03-02T09:05:00Z" }));
+    await store.saveNodeResult({ nodeId: "a", passedStages: ["concept"], confidence: 4, finishedAt: "" });
+    expect(fake.tables.attempts?.map((r) => r.confidence)).toEqual([undefined, 4]);
+  });
+
+  it("기록이 없는 노드의 자신감은 건너뛴다", async () => {
+    const { fake, store } = setup();
+    await store.saveNodeResult({ nodeId: "zz", passedStages: [], confidence: 3, finishedAt: "" });
+    expect(fake.tables.attempts).toHaveLength(0);
+  });
+
+  it("처음 시작한 아이: 첫 노드만 열리고 저장된다", async () => {
+    const { fake, deps } = setup();
+    expect(await recommendTodayFor(deps, [node("b", ["a"]), node("a")])).toEqual({ newConcept: "a" });
+    expect(fake.tables.node_progress?.map((r) => [r.node_id, r.status])).toEqual([
+      ["b", "locked"],
+      ["a", "learning"],
+    ]);
+    // 다시 불러도 바뀐 것이 없으면 저장하지 않는다
+    fake.failOn = "upsert:node_progress";
+    await expect(recommendTodayFor(deps, [node("b", ["a"]), node("a")])).resolves.toEqual({ newConcept: "a" });
+  });
+
+  it("DB 오류는 그대로 알린다", async () => {
+    const { fake, store, deps } = setup();
+    fake.failOn = "insert:attempts";
+    await expect(store.recordAttempt(rec())).rejects.toThrow("fail");
+    fake.failOn = "select:node_progress";
+    await expect(loadProgress(deps)).rejects.toThrow("fail");
+    await expect(store.completeStage({ nodeId: "a", stage: "concept", passed: true })).rejects.toThrow("fail");
+    fake.failOn = "upsert:node_progress";
+    await expect(store.completeStage({ nodeId: "a", stage: "concept", passed: true })).rejects.toThrow("fail");
+    await expect(recommendTodayFor(deps, [node("a")])).rejects.toThrow("fail");
+    fake.failOn = "select:attempts";
+    await expect(store.saveNodeResult({ nodeId: "a", passedStages: [], confidence: 2, finishedAt: "" })).rejects.toThrow("fail");
+  });
+});

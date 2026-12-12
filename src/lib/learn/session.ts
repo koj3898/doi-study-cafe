@@ -139,3 +139,21 @@ export function reduce(node: ConceptNode, state: SessionState, action: Action): 
       return { ...state, confidence: Math.max(1, Math.min(5, action.value)) };
   }
 }
+
+export type StageOutcome = { stage: StageName; passed: boolean };
+
+/**
+ * "next" 로 상태가 바뀌면서 한 단계가 끝났으면 그 결과를 돌려준다 (진도 저장용).
+ * 심화는 화면에서는 항상 끝까지 가지만, 통과 여부는 pass 기준으로 따로 판단한다.
+ */
+export function stageOutcome(node: ConceptNode, before: SessionState, after: SessionState): StageOutcome | null {
+  if (before.phase !== "problem") return null;
+  const name = stageName(before);
+  if (after.phase === "stage-done") return { stage: name, passed: after.lastStagePassed };
+  if (name === "deepen" && after.phase === "node-done") {
+    const stage = node.stages.deepen;
+    const correct = stage.problems.filter((p) => after.problems[p.id]?.countedCorrect).length;
+    return { stage: "deepen", passed: correct >= stage.pass.minCorrect };
+  }
+  return null;
+}
