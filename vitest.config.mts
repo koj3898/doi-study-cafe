@@ -6,5 +6,11 @@ export default defineConfig({
   test: {
     include: ["tests/unit/**/*.test.ts"],
     environment: "node",
+    coverage: {
+      provider: "v8",
+      include: ["src/lib/engine/**", "src/lib/content/**"],
+      exclude: ["src/lib/content/types.ts"],
+      thresholds: { lines: 90, functions: 90, branches: 90, statements: 90 },
+    },
   },
 });
