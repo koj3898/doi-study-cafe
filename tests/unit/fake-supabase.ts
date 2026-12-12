@@ -38,7 +38,9 @@ class Query implements PromiseLike<Result> {
     this.payload = row;
     return this;
   }
-  upsert(rows: Row | Row[]) {
+  private conflict = ["child_id", "node_id"];
+  upsert(rows: Row | Row[], opts?: { onConflict?: string }) {
+    if (opts?.onConflict) this.conflict = opts.onConflict.split(",");
     this.op = "upsert";
     this.payload = rows;
     return this;
@@ -80,7 +82,7 @@ class Query implements PromiseLike<Result> {
     }
     if (this.op === "upsert") {
       for (const row of [this.payload].flat() as Row[]) {
-        const i = rows.findIndex((r) => r.child_id === row.child_id && r.node_id === row.node_id);
+        const i = rows.findIndex((r) => this.conflict.every((c) => r[c] === row[c]));
         if (i >= 0) rows[i] = row;
         else rows.push(row);
       }

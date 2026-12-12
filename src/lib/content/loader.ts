@@ -8,7 +8,7 @@ const DEFAULT_ROOT = join(process.cwd(), "content");
 function walkJson(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const full = join(dir, name);
-    if (statSync(full).isDirectory()) return name === "schema" ? [] : walkJson(full);
+    if (statSync(full).isDirectory()) return name === "schema" || name === "meta" ? [] : walkJson(full);
     return name.endsWith(".json") && name !== "graph.json" ? [full] : [];
   });
 }

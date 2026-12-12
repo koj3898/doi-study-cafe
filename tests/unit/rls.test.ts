@@ -37,6 +37,10 @@ beforeAll(async () => {
   await db.query(`insert into public.profiles (id, nickname, role, guardian_id) values ($1, '도이', 'child', $2), ($3, '별', 'child', $4)`, [CHILD_A, PARENT, CHILD_B, OTHER_PARENT]);
   await db.query(...attempt(CHILD_A));
   await db.query(...attempt(CHILD_B));
+  await db.query(`insert into public.point_events (child_id, key, kind, points, day) values ($1, 'daily:2027-03-10', 'daily', 10, '2027-03-10'), ($2, 'daily:2027-03-10', 'daily', 10, '2027-03-10')`, [CHILD_A, CHILD_B]);
+  const rw = await db.query<{ id: string }>(`insert into public.rewards (guardian_id, title, cost) values ($1, '주말 게임 30분', 300), ($2, '다른 집 보상', 100), ($1, '숨긴 보상', 50) returning id`, [PARENT, OTHER_PARENT]);
+  await db.query(`update public.rewards set active = false where id = $1`, [rw.rows[2]?.id]);
+  await db.query(`insert into public.reward_requests (child_id, reward_id, cost) values ($1, $2, 300), ($3, $4, 100)`, [CHILD_A, rw.rows[0]?.id, CHILD_B, rw.rows[1]?.id]);
   await db.query(`insert into public.node_progress (child_id, node_id, status) values ($1, 'n1', 'learning'), ($2, 'n1', 'learning')`, [CHILD_A, CHILD_B]);
 }, 60_000);
 
@@ -49,7 +53,15 @@ describe("마이그레이션", () => {
     const r = await db.query<{ table_name: string }>(
       `select table_name from information_schema.tables where table_schema = 'public' order by table_name`,
     );
-    expect(r.rows.map((x) => x.table_name)).toEqual(["attempts", "node_progress", "profiles"]);
+    expect(r.rows.map((x) => x.table_name)).toEqual([
+      "attempts",
+      "badges_earned",
+      "node_progress",
+      "point_events",
+      "profiles",
+      "reward_requests",
+      "rewards",
+    ]);
   });
   it("아이 계정에 보호자가 아닌 역할 조합은 거부된다", async () => {
     await expect(
@@ -122,5 +134,46 @@ describe("RLS: 로그인 안 한 사용자", () => {
   it("아무것도 읽을 수 없다", async () => {
     await expect(as(null, "select * from public.attempts")).rejects.toThrow(/permission denied/);
     await expect(as(null, "select * from public.profiles")).rejects.toThrow(/permission denied/);
+  });
+});
+
+describe("RLS: 포인트·보상 (T09)", () => {
+  it("아이는 자기 포인트만 읽고, 직접 쓸 수 없다", async () => {
+    const r = await as<{ child_id: string }>(CHILD_A, "select child_id from public.point_events");
+    expect(r.rows.map((x) => x.child_id)).toEqual([CHILD_A]);
+    await expect(
+      as(CHILD_A, `insert into public.point_events (child_id, key, kind, points, day) values ($1, 'hack', 'daily', 9999, '2027-03-10')`, [CHILD_A]),
+    ).rejects.toThrow(/permission denied/);
+    await expect(as(CHILD_A, `update public.point_events set points = 9999`)).rejects.toThrow(/permission denied/);
+    await expect(
+      as(CHILD_A, `insert into public.badges_earned (child_id, badge_id) values ($1, 'first-node')`, [CHILD_A]),
+    ).rejects.toThrow(/permission denied/);
+  });
+  it("보호자는 자기 아이 포인트만 읽는다", async () => {
+    const r = await as<{ child_id: string }>(PARENT, "select child_id from public.point_events");
+    expect(r.rows.map((x) => x.child_id)).toEqual([CHILD_A]);
+  });
+  it("아이는 자기 보호자가 켜 둔 보상만 본다", async () => {
+    const r = await as<{ title: string }>(CHILD_A, "select title from public.rewards");
+    expect(r.rows.map((x) => x.title)).toEqual(["주말 게임 30분"]);
+  });
+  it("아이는 보상을 만들거나 고칠 수 없다", async () => {
+    await expect(as(CHILD_A, `insert into public.rewards (guardian_id, title, cost) values ($1, 'x', 1)`, [PARENT])).rejects.toThrow(/row-level security/);
+    const r = await as(CHILD_A, `update public.rewards set cost = 1`);
+    expect(r.affectedRows).toBe(0);
+  });
+  it("보호자는 자기 보상을 만들고 고치며, 다른 집 보상은 못 고친다", async () => {
+    await expect(as(PARENT, `insert into public.rewards (guardian_id, title, cost) values ($1, '책 한 권', 500)`, [PARENT])).resolves.toBeDefined();
+    await expect(as(PARENT, `insert into public.rewards (guardian_id, title, cost) values ($1, 'x', 1)`, [OTHER_PARENT])).rejects.toThrow(/row-level security/);
+    const r = await as(PARENT, `update public.rewards set cost = 1 where guardian_id = $1`, [OTHER_PARENT]);
+    expect(r.affectedRows).toBe(0);
+  });
+  it("보상 신청은 자기 것만 보이고, 브라우저에서 직접 만들거나 승인할 수 없다", async () => {
+    const r = await as<{ child_id: string }>(CHILD_A, "select child_id from public.reward_requests");
+    expect(r.rows.map((x) => x.child_id)).toEqual([CHILD_A]);
+    const p = await as<{ child_id: string }>(PARENT, "select child_id from public.reward_requests");
+    expect(p.rows.map((x) => x.child_id)).toEqual([CHILD_A]);
+    await expect(as(CHILD_A, `update public.reward_requests set status = 'approved'`)).rejects.toThrow(/permission denied/);
+    await expect(as(PARENT, `update public.reward_requests set status = 'approved'`)).rejects.toThrow(/permission denied/);
   });
 });

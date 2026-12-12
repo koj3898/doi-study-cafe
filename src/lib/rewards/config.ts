@@ -1,0 +1,21 @@
+/** 포인트·레벨 규칙 v0.1 (docs/tasks/T09-rewards.md). 아이 반응을 보고 이 파일만 고친다. */
+export const POINTS = {
+  correctFirstTry: 10, // 힌트 없이 첫 시도 정답
+  correctWithEffort: 6, // 힌트를 보거나 다시 도전해서 정답
+  stagePassed: 20,
+  nodeCompleted: 30,
+  deepenStarted: 20,
+  reviewCompleted: 25,
+  mastered: 50,
+  firstStudyOfDay: 10,
+  streak: { 3: 30, 7: 70, 14: 150, 30: 300 } as Record<number, number>,
+  dailyCap: 400,
+} as const;
+
+/** 레벨 n → n+1 에 필요한 XP = levelStep × n */
+export const LEVEL_STEP = 100;
+
+/** 5레벨마다 바뀌는 이름 */
+export const LEVEL_NAMES = ["씨앗", "새싹", "잎새", "꽃봉오리", "꽃", "열매", "나무", "숲"] as const;
+
+export const TIME_ZONE = "Asia/Seoul";

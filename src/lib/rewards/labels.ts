@@ -1,0 +1,28 @@
+import type { EventKind } from "./points";
+
+/** 포인트 내역에 보이는 이름 */
+export const KIND_LABEL: Record<EventKind, string> = {
+  correct: "스스로 맞힌 문제",
+  effort: "다시 도전해서 맞힌 문제",
+  stage: "단계 통과",
+  stage_perfect: "힌트 없이 단계 통과",
+  node: "개념 끝까지 완주",
+  review: "복습 완료",
+  deepen: "심화 도전",
+  mastered: "개념 익힘",
+  daily: "오늘 첫 공부",
+  streak3: "3일 연속 공부",
+  streak7: "7일 연속 공부",
+  streak14: "14일 연속 공부",
+  streak30: "30일 연속 공부",
+};
+
+/** 같은 종류끼리 묶어 "스스로 맞힌 문제 ×5 +50" 처럼 보여 준다 */
+export function groupGained(gained: { kind: EventKind; points: number }[]) {
+  const map = new Map<EventKind, { count: number; points: number }>();
+  for (const g of gained) {
+    const cur = map.get(g.kind) ?? { count: 0, points: 0 };
+    map.set(g.kind, { count: cur.count + 1, points: cur.points + g.points });
+  }
+  return [...map.entries()].map(([kind, v]) => ({ kind, label: KIND_LABEL[kind], ...v }));
+}
