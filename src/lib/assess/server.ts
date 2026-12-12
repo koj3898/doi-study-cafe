@@ -5,6 +5,7 @@ import { loadChallenges } from "@/lib/content/challenges";
 import { DAY_MS } from "@/lib/engine/config";
 import { loadProgress } from "@/lib/progress/supabase-store";
 import { parseLevel, type LevelOrUnknown } from "./config";
+import { adjustReason, newPerDay, reviewMultiplier } from "./adjust";
 import type { FeedbackText } from "./feedback";
 import { levelChange, type LevelChange } from "./level";
 import type { AssessAttempt, DomainKey } from "./metrics";
@@ -45,7 +46,19 @@ export async function loadChildSettings(client: SupabaseClient, childId: string)
   return { autoAdjust: row?.auto_adjust ?? true, override: parseOverride(row?.level_override) };
 }
 
-export async function assessFor(client: SupabaseClient, childId: string, nodes: ConceptNode[], now = new Date()): Promise<DomainAssessment[]> {
+export type Adaptive = {
+  assessments: DomainAssessment[];
+  /** 전체 학습 레벨 (보호자 지정 반영) */
+  level: LevelOrUnknown;
+  settings: ChildSettings;
+  /** 하루 새 개념 수 1~3 */
+  newCount: number;
+  /** 복습 간격 배율. 자동 조정이 꺼져 있으면 1 */
+  reviewMultiplier: number;
+};
+
+/** 판정과 자동 조정 값을 한 번에 (T13 §2·§3) */
+export async function adaptiveFor(client: SupabaseClient, childId: string, nodes: ConceptNode[], now = new Date()): Promise<Adaptive> {
   const since = new Date(now.getTime() - HISTORY_DAYS * DAY_MS).toISOString();
   const [attempts, progress, settings] = await Promise.all([
     must<AssessAttempt[]>(
@@ -55,26 +68,61 @@ export async function assessFor(client: SupabaseClient, childId: string, nodes: 
     loadChildSettings(client, childId),
   ]);
   const challenges = loadChallenges().map((c) => ({ id: c.id, nodes: c.nodes }));
-  return assessChild({ attempts, progress, nodes, challenges, now, override: settings.override });
+  const assessments = assessChild({ attempts, progress, nodes, challenges, now, override: settings.override });
+  const all = assessments.find((a) => a.domain === "all");
+  const level = all?.level ?? "unknown";
+  return {
+    assessments,
+    level,
+    settings,
+    newCount: settings.autoAdjust ? newPerDay(level, attempts, now) : 1,
+    reviewMultiplier: settings.autoAdjust ? reviewMultiplier(all?.metrics) : 1,
+  };
 }
 
-export type SnapshotResult = { assessments: DomainAssessment[]; change: LevelChange; level: LevelOrUnknown };
+export async function assessFor(client: SupabaseClient, childId: string, nodes: ConceptNode[], now = new Date()): Promise<DomainAssessment[]> {
+  return (await adaptiveFor(client, childId, nodes, now)).assessments;
+}
+
+/**
+ * 자동 조정 하나를 기록한다 (이유 한 줄, 보호자가 되돌릴 수 있음). admin = 서비스 키 클라이언트.
+ * 같은 날 같은 종류·노드는 한 번만.
+ */
+export async function recordAdjustment(
+  admin: SupabaseClient,
+  childId: string,
+  row: { kind: string; nodeId: string | null; reason: string; undo?: Record<string, unknown> },
+  now = new Date(),
+): Promise<boolean> {
+  const dayStart = new Date(Date.parse(`${kstDate(now)}T00:00:00+09:00`)).toISOString();
+  let q = admin.from("adjustments").select("id").eq("child_id", childId).eq("kind", row.kind).gte("created_at", dayStart);
+  if (row.nodeId) q = q.eq("node_id", row.nodeId);
+  const existing = await must<{ id: number }[]>(q);
+  if (existing.length > 0) return false;
+  await must(
+    admin.from("adjustments").insert({ child_id: childId, node_id: row.nodeId, kind: row.kind, reason: row.reason, undo: row.undo ?? {}, created_at: now.toISOString() }),
+  );
+  return true;
+}
+
+export type SnapshotResult = Adaptive & { change: LevelChange };
 
 /**
  * 판정하고 오늘 줄(하루·영역당 한 줄)을 저장한다. admin = 서비스 키 클라이언트 (서버 전용).
  * change 는 직전에 저장된 전체 레벨과 비교한 결과 (오르면 홈에서 축하).
  */
 export async function snapshotLevels(admin: SupabaseClient, childId: string, nodes: ConceptNode[], now = new Date()): Promise<SnapshotResult> {
-  const [assessments, last] = await Promise.all([
-    assessFor(admin, childId, nodes, now),
+  const [adaptive, last] = await Promise.all([
+    adaptiveFor(admin, childId, nodes, now),
     must<{ level: string }[]>(
       admin.from("level_snapshots").select("level").eq("child_id", childId).eq("domain", "all").order("day", { ascending: false }).limit(1),
     ),
   ]);
+  const { assessments, level } = adaptive;
   const all = assessments.find((a) => a.domain === "all");
-  const level = all?.level ?? "unknown";
   const prev = last[0]?.level;
-  const change = levelChange(prev === "unknown" ? "unknown" : parseLevel(prev), level);
+  const prevLevel = prev === "unknown" ? "unknown" : parseLevel(prev);
+  const change = levelChange(prevLevel, level);
   const day = kstDate(now);
   await must(
     admin.from("level_snapshots").upsert(
@@ -82,7 +130,11 @@ export async function snapshotLevels(admin: SupabaseClient, childId: string, nod
       { onConflict: "child_id,day,domain" },
     ),
   );
-  return { assessments, change, level };
+  // 자동 판정으로 레벨이 바뀌면 조정 기록에 남긴다 (보호자가 되돌리면 이전 레벨로 고정)
+  if ((change === "up" || change === "down") && all && !all.overridden && prevLevel && prevLevel !== "unknown") {
+    await recordAdjustment(admin, childId, { kind: "level", nodeId: null, reason: adjustReason("level", "", `${prevLevel} → ${level} (${all.reason})`), undo: { level: prevLevel } }, now);
+  }
+  return { ...adaptive, change };
 }
 
 export type SnapshotRow = { day: string; domain: DomainKey; level: LevelOrUnknown };

@@ -64,8 +64,8 @@ export function misconceptionOf(node: ConceptNode | undefined, a: AssessAttempt)
   }
 }
 
-/** 응용 단계를 처음 통과한 날 (익힘 전후를 가르는 기준) */
-export function firstApplyPassDay(node: ConceptNode, attempts: AssessAttempt[]): number | undefined {
+/** 응용 단계를 통과 기준만큼 맞힌 날들 (오래된 순) */
+export function applyPassDays(node: ConceptNode, attempts: AssessAttempt[]): number[] {
   const byDay = new Map<number, Set<string>>();
   for (const a of attempts) {
     if (a.node_id !== node.id || a.stage !== "apply" || !isRight(a.result)) continue;
@@ -73,7 +73,17 @@ export function firstApplyPassDay(node: ConceptNode, attempts: AssessAttempt[]):
     byDay.set(d, (byDay.get(d) ?? new Set()).add(a.problem_id));
   }
   const need = node.stages.apply.pass.minCorrect;
-  return [...byDay.entries()].filter(([, s]) => s.size >= need).map(([d]) => d).sort((x, y) => x - y)[0];
+  return [...byDay.entries()].filter(([, s]) => s.size >= need).map(([d]) => d).sort((x, y) => x - y);
+}
+
+/**
+ * 익힘이 된 날. 저장된 masteredAt 이 있으면 그 날,
+ * 없으면(T13-2 전 기록) 익힘에 필요한 응용 2회 통과 중 두 번째 통과일로 어림한다 (같은 날 두 번이면 그날).
+ */
+export function masteredDay(node: ConceptNode, p: NodeProgress, attempts: AssessAttempt[]): number | undefined {
+  if (p.masteredAt) return kstDay(p.masteredAt);
+  const days = applyPassDays(node, attempts);
+  return days[1] ?? days[0];
 }
 
 export type MetricsInput = {
@@ -111,11 +121,11 @@ export function computeMetrics({ attempts, progress, nodes, challenges = [], now
   const progressIn = progress.filter((p) => byId.has(p.nodeId));
   const masteredIds = new Set(progressIn.filter(mastered).map((p) => p.nodeId));
 
-  // 복습 유지율: 익힌 노드에서, 응용을 처음 통과한 날 뒤에 푼 문제
+  // 복습 유지율: 익힌 노드에서, 익힘이 된 날 뒤 다른 날에 푼 문제
   const passDay = new Map<string, number | undefined>();
-  for (const id of masteredIds) {
-    const node = byId.get(id);
-    if (node) passDay.set(id, firstApplyPassDay(node, attempts));
+  for (const p of progressIn.filter(mastered)) {
+    const node = byId.get(p.nodeId);
+    if (node) passDay.set(p.nodeId, masteredDay(node, p, attempts));
   }
   const reviews = firsts.filter((a) => {
     const d = passDay.get(a.node_id);

@@ -63,8 +63,20 @@ describe("Supabase 진도 저장소", () => {
     await store.completeStage({ nodeId: "a", stage: "apply", passed: true });
     const [p] = await loadProgress(deps);
     expect(p?.status).toBe("mastered");
+    expect(p?.masteredAt).toBe(T0.toISOString());
     setNow(at(1));
     expect(await recommendTodayFor(deps, [node("a"), node("b", ["a"])])).toEqual({ newConcept: "b", review: "a" });
+  });
+
+  it("운영 DB에 mastered_at 열이 없으면 그 열만 빼고 저장한다", async () => {
+    const { store, deps, fake } = setup();
+    fake.missingColumn = "mastered_at";
+    for (let i = 0; i < 7; i++) await store.recordAttempt(rec());
+    await store.completeStage({ nodeId: "a", stage: "apply", passed: true });
+    await store.completeStage({ nodeId: "a", stage: "apply", passed: true });
+    const [p] = await loadProgress(deps);
+    expect(p?.status).toBe("mastered");
+    expect(p?.masteredAt).toBeUndefined();
   });
 
   it("익힌 노드를 다시 풀면 복습: 틀림 없으면 간격 3일, 틀리면 1일", async () => {

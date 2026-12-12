@@ -84,3 +84,25 @@ describe("보호자 설정 함수", () => {
     expect(r.rows[0]?.reverted_at).not.toBeNull();
   });
 });
+
+describe("되돌리기 효과 (T13-2)", () => {
+  it("확인 문제 건너뛰기를 되돌리면 개념 단계부터, 레벨 변경을 되돌리면 이전 레벨로 고정", async () => {
+    await db.query(`insert into public.node_progress (child_id, node_id, status, current_stage) values ($1, 'n2', 'learning', 'reallife')`, [DOI]);
+    const a = await db.query<{ id: number }>(
+      `insert into public.adjustments (child_id, node_id, kind, reason) values ($1, 'n2', 'test-out', '건너뜀') returning id`,
+      [DOI],
+    );
+    const b = await db.query<{ id: number }>(
+      `insert into public.adjustments (child_id, node_id, kind, reason, undo) values ($1, null, 'level', 'L3 → L2', '{"level": "L3"}') returning id`,
+      [DOI],
+    );
+    expect((await as<{ ok: boolean }>(MOM, "select public.revert_adjustment($1) as ok", [a.rows[0]?.id])).rows[0]?.ok).toBe(true);
+    expect((await db.query<{ current_stage: string }>("select current_stage from public.node_progress where child_id = $1 and node_id = 'n2'", [DOI])).rows[0]?.current_stage).toBe("concept");
+    expect((await as<{ ok: boolean }>(MOM, "select public.revert_adjustment($1) as ok", [b.rows[0]?.id])).rows[0]?.ok).toBe(true);
+    expect((await db.query<{ level_override: unknown }>("select level_override from public.profiles where id = $1", [DOI])).rows[0]?.level_override).toEqual({ all: "L3" });
+  });
+  it("익힘 시각 열이 있다", async () => {
+    const r = await db.query<{ n: number }>(`select count(*)::int as n from information_schema.columns where table_name = 'node_progress' and column_name = 'mastered_at'`);
+    expect(r.rows[0]?.n).toBe(1);
+  });
+});

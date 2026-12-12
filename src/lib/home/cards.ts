@@ -1,12 +1,14 @@
 import type { ConceptNode, StageName } from "@/lib/content/types";
+import type { AdaptivePlan } from "@/lib/assess/adjust";
 import type { NodeProgress, TodayPlan } from "@/lib/engine/mastery";
 
-export type CardKind = "resume" | "new" | "review" | "challenge";
+export type CardKind = "resume" | "new" | "review" | "challenge" | "gifted";
 
-export type HomeCard = { kind: CardKind; nodeId: string; title: string; summary: string; stage?: StageName };
+export type HomeCard = { kind: CardKind; nodeId: string; title: string; summary: string; stage?: StageName; tier?: number };
 
-/** 카드를 눌렀을 때 갈 주소. 이어 하기는 멈춘 단계부터 */
+/** 카드를 눌렀을 때 갈 주소. 이어 하기는 멈춘 단계부터, 영재 트랙은 그 층으로 */
 export function cardHref(card: HomeCard): string {
+  if (card.kind === "gifted") return `/learn/${card.nodeId}/gifted?tier=${card.tier ?? 1}`;
   return card.stage && card.stage !== "concept" ? `/learn/${card.nodeId}?stage=${card.stage}` : `/learn/${card.nodeId}`;
 }
 
@@ -28,6 +30,8 @@ export type HomeData = {
   reward?: HomeReward;
   /** 학습 레벨이 올랐을 때 축하 문장 (T13). 내려간 것은 아이에게 알리지 않는다 */
   levelUp?: string;
+  /** 학습 레벨이 내려갔을 때: 레벨 얘기 없이 기초 복습 추천 한 줄 */
+  suggestion?: string;
   streak: number;
   cards: HomeCard[];
   choices: NodeChoice[];
@@ -45,6 +49,22 @@ export function buildCards(plan: TodayPlan, nodes: ConceptNode[]): HomeCard[] {
     const node = id ? byId.get(id) : undefined;
     return node ? [{ kind, nodeId: node.id, title: node.title, summary: node.summary }] : [];
   });
+}
+
+/**
+ * 학습 레벨을 반영한 추천을 카드로 (T13 §3-2).
+ * L1(reviewFirst): 복습 · 새 개념. 그 밖: 새 개념(하루 분량만큼) · 복습 · 도전 · 영재 트랙 층
+ */
+export function buildAdaptiveCards(plan: AdaptivePlan, nodes: ConceptNode[]): HomeCard[] {
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+  const card = (kind: CardKind, id: string | undefined, tier?: number): HomeCard[] => {
+    const node = id ? byId.get(id) : undefined;
+    return node ? [{ kind, nodeId: node.id, title: node.title, summary: node.summary, ...(tier ? { tier } : {}) }] : [];
+  };
+  const fresh = [...card("new", plan.newConcept), ...plan.moreNew.flatMap((id) => card("new", id))];
+  const review = card("review", plan.review);
+  if (plan.reviewFirst) return [...review, ...fresh];
+  return [...fresh, ...review, ...card("challenge", plan.challenge), ...card("gifted", plan.gifted?.nodeId, plan.gifted?.tier)];
 }
 
 /** "다른 개념 고르기" 목록: 학습 중·익힌 노드, 학습 순서대로 */

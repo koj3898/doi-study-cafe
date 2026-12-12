@@ -4,7 +4,7 @@ import { loadNode } from "@/lib/content/loader";
 import { FakeSupabase } from "./fake-supabase";
 
 vi.mock("server-only", () => ({}));
-const { assessFor, kstDate, loadChildSettings, loadLevelHistory, loadWeeklyReport, parseOverride, snapshotLevels } = await import("@/lib/assess/server");
+const { adaptiveFor, assessFor, kstDate, loadChildSettings, loadLevelHistory, loadWeeklyReport, parseOverride, recordAdjustment, snapshotLevels } = await import("@/lib/assess/server");
 const { loadFeedbackText } = await import("@/lib/content/feedback");
 
 const node = loadNode("m.e5.frac.simplify");
@@ -36,6 +36,8 @@ describe("수준 평가 서버", () => {
     f.insertRow("level_snapshots", { child_id: "k", day: "2027-03-01", domain: "all", level: "L1" });
     const r = await snapshotLevels(sb(f), "k", [node], NOW);
     expect(r).toMatchObject({ level: "L2", change: "up" });
+    // 레벨 변경은 조정 기록에 남고, 되돌리면 이전 레벨로
+    expect(f.tables.adjustments).toEqual([expect.objectContaining({ kind: "level", node_id: null, undo: { level: "L1" }, reason: expect.stringContaining("L1 → L2") })]);
     expect(f.tables.level_snapshots?.filter((s) => s.day === "2027-03-10").map((s) => s.domain)).toEqual(["all", "number-operation"]);
     // 같은 날 다시 불러도 한 줄, 변화 없음
     const again = await snapshotLevels(sb(f), "k", [node], NOW);
@@ -75,6 +77,26 @@ describe("수준 평가 서버", () => {
     const r = await loadWeeklyReport(sb(f), "k", [node], loadFeedbackText(), NOW);
     expect(r.tablesReady).toBe(false);
     expect(r.report.adjustments).toEqual([]);
+  });
+
+  it("자동 조정 값: 꺼져 있으면 하루 1개·배율 1", async () => {
+    const f = new FakeSupabase();
+    seed(f, 12);
+    f.insertRow("profiles", { id: "k", auto_adjust: false, level_override: {} });
+    expect(await adaptiveFor(sb(f), "k", [node], NOW)).toMatchObject({ level: "L2", newCount: 1, reviewMultiplier: 1, settings: { autoAdjust: false } });
+    const g = new FakeSupabase();
+    seed(g, 12);
+    expect((await adaptiveFor(sb(g), "k", [node], NOW)).settings.autoAdjust).toBe(true);
+  });
+
+  it("조정 기록은 같은 날 같은 종류·노드 한 번만", async () => {
+    const f = new FakeSupabase();
+    const row = { kind: "test-out", nodeId: node.id, reason: "확인 문제 통과" };
+    expect(await recordAdjustment(sb(f), "k", row, NOW)).toBe(true);
+    expect(await recordAdjustment(sb(f), "k", row, NOW)).toBe(false);
+    expect(await recordAdjustment(sb(f), "k", { ...row, kind: "level", nodeId: null }, NOW)).toBe(true);
+    expect(await recordAdjustment(sb(f), "k", row, new Date(NOW.getTime() + 86_400_000))).toBe(true);
+    expect(f.tables.adjustments).toHaveLength(3);
   });
 
   it("DB 오류는 알린다", async () => {

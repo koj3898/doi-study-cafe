@@ -29,10 +29,6 @@ function TrendChart({ weeks, label }: { weeks: (LevelOrUnknown | null)[]; label:
   );
 }
 
-function dropped(weeks: (LevelOrUnknown | null)[], now: LevelOrUnknown): boolean {
-  const known = [...weeks, now].filter((l): l is LevelOrUnknown => l !== null && l !== "unknown");
-  return known.length >= 2 && levelRank(known[known.length - 1] as LevelOrUnknown) < levelRank(known[known.length - 2] as LevelOrUnknown);
-}
 
 export function WeeklyReportView({
   child,
@@ -81,7 +77,7 @@ export function WeeklyReportView({
                 </p>
                 <p className="text-lg text-ink-soft">근거: {l.reason}</p>
                 <p className="text-lg">아이에게 보이는 목표: {l.goal}</p>
-                {dropped(l.weeks, l.level) && <p className="text-lg text-retry">지난 기록보다 레벨이 내려갔습니다. 아이 화면에는 알리지 않고 기초 복습을 권합니다.</p>}
+                {l.dropped && <p className="text-lg text-retry">지난 기록보다 레벨이 내려갔습니다. 아이 화면에는 알리지 않고 기초 복습을 권합니다.</p>}
               </div>
               <TrendChart weeks={l.weeks} label={l.name} />
             </li>

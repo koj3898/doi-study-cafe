@@ -18,6 +18,8 @@ export type NodeProgress = {
   deepenDone: boolean;
   /** 영재 심화 트랙에서 통과한 가장 높은 층 (0~3, T11). 숙달도와 무관 */
   giftedTier?: number;
+  /** 처음 익힘이 된 시각 (T13 복습 유지율 기준). 마이그레이션 전 행에는 없다 */
+  masteredAt?: string | null;
 };
 
 const clamp = (v: number) => Math.min(C.max, Math.max(C.min, v));
@@ -101,12 +103,16 @@ export function completeStage(p: NodeProgress, stage: StageName, passed: boolean
     next.status = "mastered";
     next.reviewStep = 0;
     next.nextReviewAt = addDays(now, C.reviewIntervalsDays[0]);
+    if (!next.masteredAt) next.masteredAt = now.toISOString();
   }
   return next;
 }
 
-/** 복습 한 번을 마쳤을 때 호출. 틀린 문제가 있었으면 간격을 1일로 되돌린다. */
-export function completeReview(p: NodeProgress, hadWrong: boolean, now: Date): NodeProgress {
+/**
+ * 복습 한 번을 마쳤을 때 호출. 틀린 문제가 있었으면 간격을 1일로 되돌린다.
+ * multiplier: 복습 유지율에 따른 간격 배율 (T13 §3-2, 0.7~1.5). 간격은 최소 1일.
+ */
+export function completeReview(p: NodeProgress, hadWrong: boolean, now: Date, multiplier = 1): NodeProgress {
   const next = { ...refresh(p, now) };
   const intervals = C.reviewIntervalsDays;
   if (hadWrong) {
@@ -114,7 +120,8 @@ export function completeReview(p: NodeProgress, hadWrong: boolean, now: Date): N
     next.nextReviewAt = addDays(now, C.reviewResetDays);
   } else {
     next.reviewStep = Math.min(next.reviewStep + 1, intervals.length - 1);
-    next.nextReviewAt = addDays(now, intervals[next.reviewStep] ?? intervals[intervals.length - 1]);
+    const days = intervals[next.reviewStep] ?? intervals[intervals.length - 1];
+    next.nextReviewAt = addDays(now, Math.max(1, Math.round(days * multiplier)));
   }
   if (next.status === "review" && next.mastery >= C.masteredMin) next.status = "mastered";
   return next;

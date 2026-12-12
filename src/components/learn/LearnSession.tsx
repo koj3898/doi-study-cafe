@@ -10,7 +10,8 @@ import { ListenButton } from "@/components/ui/ListenButton";
 import { MathText } from "@/components/ui/MathText";
 import { STAGE_LABEL, StageStepper } from "@/components/ui/StageStepper";
 import { VisualRenderer } from "@/components/visual/VisualRenderer";
-import { pickNodeFeedback, type FeedbackText, type SessionAttempt } from "@/lib/assess/feedback";
+import { applyAllFirstTry, misconceptionJustRepeated, type AdjustKind } from "@/lib/assess/adjust";
+import { fill, pickNodeFeedback, type FeedbackText, type SessionAttempt } from "@/lib/assess/feedback";
 import type { ConceptNode, IntroBlock, StageName, VisualBlock } from "@/lib/content/types";
 import type { NodeProgress } from "@/lib/engine/mastery";
 import { reachableStages } from "@/lib/learn/tools";
@@ -32,6 +33,12 @@ type Props = {
   progress?: NodeProgress;
   /** 오늘의 한마디 문장 (content/meta/feedback.json). 없으면 카드를 보이지 않는다 */
   feedbackText?: FeedbackText;
+  /** 자동 조정 켜짐 (보호자 설정, T13 §3) */
+  autoAdjust?: boolean;
+  /** 막혔을 때 먼저 볼 선수 개념 */
+  prereq?: { nodeId: string; title: string };
+  /** 자동 조정이 일어났을 때 (기록용) */
+  onAdjust?: (kind: AdjustKind, detail?: string) => void;
 };
 
 function IntroBlocks({ blocks }: { blocks: IntroBlock[] }) {
@@ -51,7 +58,7 @@ function IntroBlocks({ blocks }: { blocks: IntroBlock[] }) {
   );
 }
 
-export function LearnSession({ node, store = localProgressStore, afterSave, startStage, progress, feedbackText }: Props) {
+export function LearnSession({ node, store = localProgressStore, afterSave, startStage, progress, feedbackText, autoAdjust = false, prereq, onAdjust }: Props) {
   const [state, dispatch] = useReducer(
     (s: ReturnType<typeof initSession>, a: Parameters<typeof reduce>[2]) => reduce(node, s, a),
     startStage,
@@ -65,6 +72,9 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
   const router = useRouter();
   /** 이번 세션에서 채점한 문제 (오늘의 한마디용) */
   const [sessionAttempts, setSessionAttempts] = useState<SessionAttempt[]>([]);
+  /** 같은 오개념이 반복될 때 보여 줄 안내 카드 (오개념 id) */
+  const [misCard, setMisCard] = useState<string | null>(null);
+  const adjustOn = autoAdjust && !!feedbackText;
 
   const stage = stageName(state);
   const stageData = node.stages[stage];
@@ -82,10 +92,14 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
     const result = grade(problem, response);
     dispatch({ type: "graded", result });
     if (result.status !== "invalid") {
-      setSessionAttempts((list) => [
-        ...list,
-        { stage, problemId: problem.id, result: result.status as SessionAttempt["result"], hintLevel: pState?.hintLevel ?? 0, ...(result.misconception ? { misconception: result.misconception } : {}) },
-      ]);
+      const entry: SessionAttempt = { stage, problemId: problem.id, result: result.status as SessionAttempt["result"], hintLevel: pState?.hintLevel ?? 0, ...(result.misconception ? { misconception: result.misconception } : {}) };
+      const list = [...sessionAttempts, entry];
+      setSessionAttempts(list);
+      // 같은 오개념이 두 번째로 나오면 안내 카드 (T13 §3-1)
+      if (adjustOn && misconceptionJustRepeated(list, result.misconception) && feedbackText?.misconceptions[result.misconception as string]) {
+        setMisCard(result.misconception as string);
+        onAdjust?.("misconception", result.misconception);
+      }
       void store.recordAttempt({
         nodeId: node.id,
         stage,
@@ -103,6 +117,13 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
   const next = () => {
     const outcome = stageOutcome(node, state, reduce(node, state, { type: "next" }));
     if (outcome) void store.completeStage({ nodeId: node.id, ...outcome });
+    setMisCard(null);
+    if (outcome && adjustOn) {
+      // 두 라운드 모두 통과 못 함 → 선수 개념 복습 추천
+      if (!outcome.passed && outcome.stage !== "deepen" && prereq) onAdjust?.("prereq-review", prereq.nodeId);
+      // 응용을 힌트 없이 첫 시도에 모두 맞힘 → 심화·생각 넓히기 바로 제안
+      if (outcome.stage === "apply" && outcome.passed && applyAllFirstTry(node, sessionAttempts)) onAdjust?.("fast-track");
+    }
     dispatch({ type: "next" });
     resetInput();
   };
@@ -236,6 +257,12 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
             </div>
             <AnswerInput key={`${problem.id}-${inputKey}`} problem={problem} disabled={pState.solved} onChange={setResponse} />
             {pState.last && <FeedbackBubble feedbackKey={pState.last.feedbackKey} />}
+            {misCard && feedbackText?.misconceptions[misCard] && (
+              <div role="note" aria-label="오개념 안내" className="flex items-start gap-3 rounded-2xl border-2 border-data bg-white px-5 py-4">
+                <p className="flex-1 text-xl">{fill(feedbackText.adjust.misconception, feedbackText.misconceptions[misCard])}</p>
+                <ListenButton text={fill(feedbackText.adjust.misconception, feedbackText.misconceptions[misCard])} />
+              </div>
+            )}
             {!pState.solved && problem.hints && problem.hints.length > 0 && (
               <div className="flex flex-col gap-2">
                 {problem.hints.slice(0, pState.hintLevel).map((h, i) => (
@@ -283,6 +310,17 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
             {STAGE_LABEL[stage].label} 단계 {state.lastStagePassed ? "통과!" : "끝!"}
           </h2>
           {!state.lastStagePassed && <p className="text-xl">조금 어려웠지? 다음에 복습으로 한 번 더 만나자.</p>}
+          {!state.lastStagePassed && adjustOn && prereq && feedbackText && (
+            <div className="flex flex-col items-center gap-3 rounded-2xl bg-success-soft px-6 py-4">
+              <div className="flex items-center gap-3">
+                <p className="text-xl">{fill(feedbackText.adjust.prereq, { title: prereq.title })}</p>
+                <ListenButton text={fill(feedbackText.adjust.prereq, { title: prereq.title })} />
+              </div>
+              <Link href={`/learn/${prereq.nodeId}`} className="flex min-h-12 items-center rounded-full border-2 border-success bg-white px-5 text-lg font-semibold">
+                📖 {prereq.title} 다시 보기
+              </Link>
+            </div>
+          )}
           <BigButton icon="➡️" onClick={next}>
             계속하기
           </BigButton>
@@ -308,7 +346,9 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
       {state.phase === "deepen-offer" && (
         <Card className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
           <p className="text-6xl" aria-hidden="true">🚀</p>
-          <h2 className="text-3xl font-bold">도전 문제에 도전해 볼래?</h2>
+          <h2 className="text-3xl font-bold">
+            {adjustOn && feedbackText && applyAllFirstTry(node, sessionAttempts) ? feedbackText.adjust["fast-track"] : "도전 문제에 도전해 볼래?"}
+          </h2>
           <p className="text-xl">어려울 수 있지만, 건너뛰어도 괜찮아.</p>
           <div className="flex items-center gap-4">
             <button type="button" onClick={() => dispatch({ type: "skip-deepen" })} className="min-h-12 rounded-full px-6 text-lg text-ink-soft underline">

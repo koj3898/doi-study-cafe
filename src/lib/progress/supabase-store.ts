@@ -15,7 +15,8 @@ import {
 import { attemptToRow, progressFromRow, progressToRow, type NodeProgressRow } from "./rows";
 import type { ProgressStore } from "./store";
 
-type Deps = { client: SupabaseClient; childId: string; now?: () => Date };
+/** reviewMultiplier: 복습 간격 배율 (T13, 기본 1) */
+type Deps = { client: SupabaseClient; childId: string; now?: () => Date; reviewMultiplier?: number };
 
 export async function loadProgress({ client, childId }: Deps): Promise<NodeProgress[]> {
   const { data, error } = await client.from("node_progress").select("*").eq("child_id", childId);
@@ -35,10 +36,19 @@ async function loadOne(deps: Deps, nodeId: string): Promise<NodeProgress> {
   return data ? progressFromRow(data as NodeProgressRow) : newProgress(nodeId, true);
 }
 
+/** 운영 DB에 mastered_at 열이 아직 없으면(T13-2 마이그레이션 전) 그 열만 빼고 다시 저장한다 */
+const missingMasteredAt = (e: { message?: string } | null) => !!e?.message?.includes("mastered_at");
+
 async function save(deps: Deps, p: NodeProgress) {
-  const { error } = await deps.client
-    .from("node_progress")
-    .upsert({ ...progressToRow(deps.childId, p), updated_at: (deps.now?.() ?? new Date()).toISOString() });
+  const row = { ...progressToRow(deps.childId, p), updated_at: (deps.now?.() ?? new Date()).toISOString() };
+  const { error } = await deps.client.from("node_progress").upsert(row);
+  if (missingMasteredAt(error)) {
+    const { mastered_at: _drop, ...rest } = row;
+    void _drop;
+    const retry = await deps.client.from("node_progress").upsert(rest);
+    if (retry.error) throw retry.error;
+    return;
+  }
   if (error) throw error;
 }
 
@@ -91,7 +101,7 @@ export function createSupabaseProgressStore(deps: Deps): ProgressStore {
       const hadWrong = reviewHadWrong.get(result.nodeId);
       if (hadWrong !== undefined) {
         const p = await loadOne(deps, result.nodeId);
-        await save(deps, completeReview(p, hadWrong, now()));
+        await save(deps, completeReview(p, hadWrong, now(), deps.reviewMultiplier ?? 1));
         reviewHadWrong.delete(result.nodeId);
       }
       if (result.confidence !== null) {

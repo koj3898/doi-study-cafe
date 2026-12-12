@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { ASSESS_CONFIG as C, levelRank, parseLevel } from "@/lib/assess/config";
 import { fill, goalText, levelUpText, pickNodeFeedback, type SessionAttempt } from "@/lib/assess/feedback";
 import { effectiveLevel, judgeLevel, levelChange, nextGoal } from "@/lib/assess/level";
-import { computeMetrics, misconceptionOf, type AssessAttempt, type Metrics } from "@/lib/assess/metrics";
-import { buildWeeklyReport } from "@/lib/assess/report";
+import { computeMetrics, masteredDay, misconceptionOf, type AssessAttempt, type Metrics } from "@/lib/assess/metrics";
+import { buildWeeklyReport, levelDropped } from "@/lib/assess/report";
 import { assessChild } from "@/lib/assess/summary";
 import { feedbackIssues, loadFeedbackText } from "@/lib/content/feedback";
 import { loadAllNodes, loadNode } from "@/lib/content/loader";
@@ -75,6 +75,22 @@ describe("근거 지표", () => {
     expect(r.reviewCount).toBe(2);
     expect(r.reviewRetention).toBe(0.5);
     expect(r.mastered).toBe(1);
+  });
+
+  it("복습 유지율 기준은 실제 익힘 시점: 첫 응용 통과 뒤 익히기 전 학습은 복습이 아니다 (Codex P2)", () => {
+    // 월(5일 전) 응용 1회 통과, 화(4일 전) 응용 다시 통과하며 익힘, 화요일 다른 문제 실수, 목(2일 전) 복습
+    const pass = (d: number) => ["a1", "a2", "a3", "a4"].map((p) => att({ stage: "apply", problem_id: p, created_at: at(d) }));
+    const learning = att({ problem_id: "c3", result: "wrong", created_at: at(4, "11:00") });
+    const review = att({ problem_id: "c1", created_at: at(2) });
+    const attempts = [...pass(5), ...pass(4), learning, review];
+    // 저장된 익힘 시각이 있으면 그 날
+    const withTime = computeMetrics({ attempts, progress: [prog({ status: "mastered", masteredAt: at(4, "10:30") })], nodes: [node], now: NOW });
+    expect(withTime).toMatchObject({ reviewCount: 1, reviewRetention: 1 });
+    // 예전 기록(시각 없음)은 두 번째 응용 통과일로 어림
+    const legacy = computeMetrics({ attempts, progress: [prog({ status: "mastered" })], nodes: [node], now: NOW });
+    expect(legacy).toMatchObject({ reviewCount: 1, reviewRetention: 1 });
+    expect(masteredDay(node, prog({ status: "mastered" }), pass(3))).toBeDefined();
+    expect(masteredDay(node, prog({ status: "mastered" }), [])).toBeUndefined();
   });
 
   it("층·심화·단원 도전, 영역 필터", () => {
@@ -214,6 +230,14 @@ describe("영역별 평가와 주간 리포트", () => {
     expect(r.adjustments.map((a) => a.id)).toEqual([1]);
     expect(r.nextWeek).toHaveLength(3);
     expect(r.nextWeek[0]).toContain("복습할 개념이 1개");
+  });
+
+  it("레벨 하락: 이번 주 기록이 지금 판정과 같아도 보인다 (Codex P2)", () => {
+    expect(levelDropped(["L3", "L3", "L3", "L2"], "L2")).toBe(true);
+    expect(levelDropped(["L2", "L2", "L3", "L3"], "L3")).toBe(false);
+    expect(levelDropped(["L3", null, null, null], "L2")).toBe(true);
+    expect(levelDropped([null, null, null, null], "L2")).toBe(false);
+    expect(levelDropped(["L3", "unknown", "L3", "L3"], "L3")).toBe(false);
   });
 
   it("빈 리포트", () => {

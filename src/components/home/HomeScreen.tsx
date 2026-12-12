@@ -5,6 +5,8 @@ import { useRef, useState, useSyncExternalStore, type PointerEvent } from "react
 import { BigButton } from "@/components/ui/BigButton";
 import { ListenButton } from "@/components/ui/ListenButton";
 import { STAGE_LABEL } from "@/components/ui/StageStepper";
+import type { GiftedTier } from "@/lib/content/types";
+import { TIER_LABEL } from "@/lib/learn/gifted";
 import { LevelBadge } from "@/components/rewards/LevelBadge";
 import { cardHref, chooseNode, moveCard, type CardKind, type HomeCard, type HomeData } from "@/lib/home/cards";
 import { ChildNav } from "@/components/nav/ChildNav";
@@ -15,6 +17,7 @@ const KIND: Record<CardKind, { label: string; icon: string; color: string; soft:
   new: { label: "새 개념", icon: "🌱", color: "border-success", soft: "bg-success-soft" },
   review: { label: "복습", icon: "🔁", color: "border-number", soft: "bg-blue-50" },
   challenge: { label: "도전", icon: "🚀", color: "border-change", soft: "bg-purple-50" },
+  gifted: { label: "영재 심화", icon: "🏔️", color: "border-change", soft: "bg-purple-50" },
 };
 
 export const GOAL_OPTIONS = [20, 30, 40] as const;
@@ -102,6 +105,13 @@ export function HomeScreen({ data, together = false }: { data: HomeData; togethe
         </section>
       )}
 
+      {data.suggestion && (
+        <div className="flex items-center gap-3 rounded-[var(--radius-card)] bg-success-soft px-5 py-4">
+          <p className="flex-1 text-xl">{data.suggestion}</p>
+          <ListenButton text={data.suggestion} />
+        </div>
+      )}
+
       {data.reward && <LevelBadge level={data.reward.level} available={data.reward.available} />}
 
       {cards.length > 0 ? (
@@ -144,6 +154,11 @@ export function HomeScreen({ data, together = false }: { data: HomeData; togethe
                     {card.kind === "resume" && card.stage && (
                       <span className="mt-auto text-lg font-semibold text-brand-dark">
                         {STAGE_LABEL[card.stage].icon} {STAGE_LABEL[card.stage].label} 단계부터
+                      </span>
+                    )}
+                    {card.kind === "gifted" && card.tier && (
+                      <span className="mt-auto text-lg font-semibold text-brand-dark">
+                        {TIER_LABEL[card.tier as GiftedTier].icon} {TIER_LABEL[card.tier as GiftedTier].label} 도전
                       </span>
                     )}
                   </button>
