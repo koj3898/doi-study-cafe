@@ -19,6 +19,7 @@ export const KIND_LABEL: Record<EventKind, string> = {
   gifted1: "🧩 생각 넓히기 통과",
   gifted2: "🚀 도전 문제 통과",
   gifted3: "🏔️ 영재 문제 통과",
+  challenge: "🏆 단원 도전 해결",
 };
 
 /** 같은 종류끼리 묶어 "스스로 맞힌 문제 ×5 +50" 처럼 보여 준다 */

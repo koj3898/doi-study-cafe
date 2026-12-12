@@ -48,6 +48,10 @@ export function TogetherScreen({ view }: { view: TogetherView }) {
         <p className="text-lg text-ink-soft">월요일마다 새로 시작해요. 이름은 가나다순이에요.</p>
       </section>
 
+      <Link href="/challenge" className="flex min-h-14 w-fit items-center gap-2 rounded-full border-2 border-line bg-white px-6 text-lg font-semibold">
+        <span aria-hidden="true">🏆</span> 친구와 함께 푸는 단원 도전 보러 가기
+      </Link>
+
       {view.lastWeek && (
         <p className="text-lg text-ink-soft">
           지난주 우리 팀: 공부한 날 {view.lastWeek.total}일 / 목표 {view.lastWeek.goal}일{view.lastWeek.reached ? " 🏅 성공!" : ""}

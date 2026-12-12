@@ -12,8 +12,8 @@ export const STAGE_ORDER: readonly StageName[] = ["concept", "principle", "reall
 export type GiftedTier = 1 | 2 | 3;
 export const GIFTED_TIERS: readonly GiftedTier[] = [1, 2, 3];
 export type GiftedStage = "gifted1" | "gifted2" | "gifted3";
-/** attempts.stage 에 들어가는 값: 교과 5단계 + 트랙 3층 */
-export type AttemptStage = StageName | GiftedStage;
+/** attempts.stage 에 들어가는 값: 교과 5단계 + 트랙 3층 + 단원 도전 (node_id 자리에 단원 도전 id) */
+export type AttemptStage = StageName | GiftedStage | "challenge";
 export const giftedStage = (tier: GiftedTier): GiftedStage => `gifted${tier}`;
 export function tierOfStage(stage: string): GiftedTier | null {
   const m = /^gifted([123])$/.exec(stage);
@@ -101,4 +101,19 @@ export type ConceptNode = {
   breakCards?: BreakCard[];
   misconceptions?: Misconception[];
   gifted?: Gifted;
+};
+
+/** 단원 도전 문제 (T12 §6). content/math/<학년>/challenges/<id>.json */
+export type UnitChallenge = {
+  id: string;
+  grade: Grade;
+  unit: string;
+  title: string;
+  intro: string;
+  /** 이 단원에 속한 개념 노드 */
+  nodes: string[];
+  /** 문제를 모두 풀면 받는 단원 배지 */
+  badge: { id: string; emoji: string; title: string; how: string };
+  /** 1~3개, 트랙 문제와 같은 형식 (tags·힌트 3개 이상·풀이 필수) */
+  problems: Problem[];
 };

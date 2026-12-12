@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { giftedStage, type AttemptStage, type ConceptNode } from "@/lib/content/types";
+import { loadChallenges } from "@/lib/content/challenges";
 import { loadBadges, type BadgeDef } from "./badges";
 import { levelFromXp, type LevelInfo } from "./level";
 import { balance, deservedEvents, earnedBadges, selectNewEvents, type AttemptLite, type PassRule, type PointEvent, type ProgressLite } from "./points";
@@ -44,14 +45,17 @@ export async function syncRewards(admin: SupabaseClient, childId: string, nodes:
     must<PointEvent[]>(admin.from("point_events").select("key, kind, points, day, node_id").eq("child_id", childId)),
     must<{ badge_id: string }[]>(admin.from("badges_earned").select("badge_id").eq("child_id", childId)),
   ]);
-  const candidates = deservedEvents({ attempts, progress, passRules: passRulesOf(nodes), existing, now });
+  const challenges = loadChallenges();
+  const challengeProblems = new Set(challenges.flatMap((c) => c.problems.map((p) => `${c.id}:${p.id}`)));
+  const candidates = deservedEvents({ attempts, progress, passRules: passRulesOf(nodes), existing, now, challengeProblems });
   const fresh = selectNewEvents(candidates, existing);
   if (fresh.length > 0) {
     await must(admin.from("point_events").upsert(fresh.map((e) => ({ ...e, child_id: childId })), { onConflict: "child_id,key", ignoreDuplicates: true }));
   }
 
   const have = new Set(badgesHave.map((b) => b.badge_id));
-  const badgeIds = earnedBadges([...existing, ...candidates]).filter((id) => !have.has(id));
+  const rules = challenges.map((c) => ({ id: c.id, badgeId: c.badge.id, problemIds: c.problems.map((p) => p.id) }));
+  const badgeIds = earnedBadges([...existing, ...candidates], rules).filter((id) => !have.has(id));
   if (badgeIds.length > 0) {
     await must(admin.from("badges_earned").upsert(badgeIds.map((badge_id) => ({ child_id: childId, badge_id })), { onConflict: "child_id,badge_id", ignoreDuplicates: true }));
   }

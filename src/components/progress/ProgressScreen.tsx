@@ -161,6 +161,11 @@ export function ProgressScreen({ view, together = false }: { view: ProgressView;
         )}
         <h1 className="text-3xl font-bold">🗺️ {title}</h1>
         <ListenButton text={title} />
+        {!view.readOnly && (
+          <Link href="/challenge" className="ml-auto flex min-h-12 items-center gap-2 rounded-full border-2 border-line bg-white px-5 text-lg font-semibold">
+            <span aria-hidden="true">🏆</span> 단원 도전
+          </Link>
+        )}
       </header>
 
       <section className="flex flex-col gap-3" aria-label="레벨">

@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { challengeIssues } from "../src/lib/content/challenges";
 import { validateConceptNode } from "../src/lib/content/validate";
 
 const root = join(process.cwd(), "content");
@@ -27,7 +28,13 @@ for (const file of files) {
     console.error(`✗ ${rel}: JSON 파싱 실패 - ${(e as Error).message}`);
     continue;
   }
-  const result = validateConceptNode(data);
+  // 단원 도전 파일(content/math/<학년>/challenges/)은 단원 도전 형식으로 검사한다 (T12 §6)
+  const result = file.split(/[\\/]/).includes("challenges")
+    ? (() => {
+        const issues = challengeIssues(data);
+        return { valid: issues.length === 0, issues: issues.map((message) => ({ path: "/", message })) };
+      })()
+    : validateConceptNode(data);
   if (result.valid) {
     console.log(`✓ ${rel}`);
   } else {
