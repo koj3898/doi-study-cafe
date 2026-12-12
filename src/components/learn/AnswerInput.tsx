@@ -1,0 +1,159 @@
+"use client";
+
+import { useState } from "react";
+import { FractionInput } from "@/components/ui/FractionInput";
+import { MathText } from "@/components/ui/MathText";
+import type { Fraction, Problem } from "@/lib/content/types";
+import type { Response } from "@/lib/engine/grade";
+
+type Props = { problem: Problem; disabled: boolean; onChange: (response: Response) => void };
+
+/** 문제 종류에 맞는 입력 도구. 문제 문장은 콘텐츠에서만 가져온다. */
+export function AnswerInput({ problem, disabled, onChange }: Props) {
+  const { answer } = problem;
+  switch (answer.kind) {
+    case "fraction":
+    case "rule":
+      return <FractionInput disabled={disabled} onChange={(value) => onChange({ kind: "fraction", value })} />;
+    case "number":
+      return <NumberAnswer disabled={disabled} onChange={onChange} />;
+    case "choice":
+      return <ChoiceAnswer options={answer.options} multiple={answer.correct.length > 1} disabled={disabled} onChange={onChange} />;
+    case "fraction-set":
+      return <FractionSetAnswer disabled={disabled} onChange={onChange} />;
+    case "self-check":
+      return <SelfCheckAnswer rubric={answer.rubric} disabled={disabled} onChange={onChange} />;
+  }
+}
+
+function NumberAnswer({ disabled, onChange }: { disabled: boolean; onChange: (r: Response) => void }) {
+  return (
+    <input
+      type="text"
+      inputMode="numeric"
+      aria-label="답"
+      disabled={disabled}
+      className="h-16 w-48 rounded-xl border-2 border-line px-4 text-3xl font-bold"
+      onChange={(e) => {
+        const v = e.target.value.trim();
+        onChange({ kind: "number", value: v === "" || Number.isNaN(Number(v)) ? null : Number(v) });
+      }}
+    />
+  );
+}
+
+function ChoiceAnswer({ options, multiple, disabled, onChange }: { options: string[]; multiple: boolean; disabled: boolean; onChange: (r: Response) => void }) {
+  const [selected, setSelected] = useState<number[]>([]);
+  const pick = (i: number) => {
+    const next = multiple ? (selected.includes(i) ? selected.filter((x) => x !== i) : [...selected, i]) : [i];
+    setSelected(next);
+    onChange({ kind: "choice", selected: next });
+  };
+  return (
+    <div className="grid grid-cols-2 gap-3" role={multiple ? "group" : "radiogroup"} aria-label="보기">
+      {options.map((opt, i) => {
+        const on = selected.includes(i);
+        const md = /^\d+\/\d+$/.test(opt) ? `$\\frac{${opt.split("/")[0]}}{${opt.split("/")[1]}}$` : opt;
+        return (
+          <button
+            key={i}
+            type="button"
+            role={multiple ? "checkbox" : "radio"}
+            aria-checked={on}
+            aria-label={`보기 ${i + 1}: ${opt}`}
+            disabled={disabled}
+            onClick={() => pick(i)}
+            className={`flex min-h-16 items-center justify-center rounded-2xl border-2 px-4 text-2xl font-semibold ${on ? "border-brand bg-retry-soft" : "border-line bg-white"}`}
+          >
+            <MathText md={md} />
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function FractionSetAnswer({ disabled, onChange }: { disabled: boolean; onChange: (r: Response) => void }) {
+  const [draft, setDraft] = useState<Fraction | null>(null);
+  const [values, setValues] = useState<Fraction[]>([]);
+  const [inputKey, setInputKey] = useState(0);
+  const update = (next: Fraction[]) => {
+    setValues(next);
+    onChange({ kind: "fraction-set", values: next });
+  };
+  return (
+    <div className="flex flex-col gap-3">
+      <FractionInput key={inputKey} disabled={disabled} onChange={setDraft} />
+      <button
+        type="button"
+        disabled={disabled || !draft}
+        onClick={() => {
+          if (!draft) return;
+          update([...values, draft]);
+          setDraft(null);
+          setInputKey((k) => k + 1);
+        }}
+        className="min-h-12 w-fit rounded-full border-2 border-brand px-6 text-lg font-semibold text-brand-dark disabled:opacity-40"
+      >
+        ＋ 답 추가
+      </button>
+      <ul className="flex flex-wrap gap-2" aria-label="찾은 분수">
+        {values.map(([n, d], i) => (
+          <li key={`${n}/${d}-${i}`}>
+            <button
+              type="button"
+              disabled={disabled}
+              aria-label={`${n}/${d} 빼기`}
+              onClick={() => update(values.filter((_, j) => j !== i))}
+              className="min-h-12 rounded-full bg-success-soft px-4 text-xl font-semibold"
+            >
+              {n}/{d} ✕
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function SelfCheckAnswer({ rubric, disabled, onChange }: { rubric: string[]; disabled: boolean; onChange: (r: Response) => void }) {
+  const [checked, setChecked] = useState<boolean[]>(rubric.map(() => false));
+  const [text, setText] = useState("");
+  const emit = (c: boolean[], t: string) => {
+    if (t.trim() === "") onChange({ kind: "self-check", checked: [] });
+    else onChange({ kind: "self-check", checked: c });
+  };
+  return (
+    <div className="flex flex-col gap-3">
+      <textarea
+        aria-label="내 설명"
+        disabled={disabled}
+        rows={4}
+        value={text}
+        onChange={(e) => {
+          setText(e.target.value);
+          emit(checked, e.target.value);
+        }}
+        placeholder="내 말로 설명해 봐"
+        className="w-full rounded-xl border-2 border-line p-3 text-lg"
+      />
+      <p className="font-semibold">다 썼으면 스스로 확인해 봐</p>
+      {rubric.map((item, i) => (
+        <label key={i} className="flex min-h-12 items-center gap-3 text-lg">
+          <input
+            type="checkbox"
+            disabled={disabled}
+            checked={checked[i]}
+            onChange={() => {
+              const next = checked.map((v, j) => (j === i ? !v : v));
+              setChecked(next);
+              emit(next, text);
+            }}
+            className="size-7 accent-[var(--color-success)]"
+          />
+          {item}
+        </label>
+      ))}
+    </div>
+  );
+}

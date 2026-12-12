@@ -41,6 +41,7 @@ describe("예시 노드 m.e5.frac.simplify 채점", () => {
       status: "self",
       feedbackKey: "self-check",
     });
+    expect(grade(p("principle", "p3"), { kind: "self-check", checked: [] }).status).toBe("invalid");
   });
 
   it("r1: 기약분수 2/3만 정답, 8/12는 not-simplest", () => {
