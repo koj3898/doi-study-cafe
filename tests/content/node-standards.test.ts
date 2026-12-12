@@ -26,11 +26,10 @@ describe("노드 작성 기준 (T14 §2)", () => {
   });
 
   it("MVP 안의 선수 노드는 모두 콘텐츠에 있다", () => {
-    const g = buildGraph(nodes);
-    const ids = new Set(nodes.map((n) => n.id));
-    expect(g.missingPrerequisites.filter((m) => m.missing.startsWith("m.e5.") && !ids.has(m.missing)).map((m) => m.missing)).toEqual(
-      // 아직 작성 전인 묶음 2·3 노드만 남는다
-      g.missingPrerequisites.filter((m) => m.missing.startsWith("m.e5.frac.")).map((m) => m.missing),
-    );
+    expect(buildGraph(nodes).missingPrerequisites.filter((m) => m.missing.startsWith("m.e5."))).toEqual([]);
+  });
+
+  it("MVP 13개 노드가 모두 있다", () => {
+    expect(nodes.filter((n) => n.grade === "e5").length).toBeGreaterThanOrEqual(13);
   });
 });

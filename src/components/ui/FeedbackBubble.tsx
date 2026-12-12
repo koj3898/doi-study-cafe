@@ -7,6 +7,7 @@ export const FEEDBACK_TEXT: Record<FeedbackKey, { icon: string; text: string; to
   "wrong-denominator": { icon: "👀", text: "크기는 같아! 문제에서 말한 분모로 바꿔 볼까?", tone: "retry" },
   rejected: { icon: "🤔", text: "처음 분수와 똑같네. 다른 모양으로 바꿔 볼까?", tone: "retry" },
   invalid: { icon: "✏️", text: "답을 다 채웠는지 확인해 볼까?", tone: "info" },
+  "not-mixed": { icon: "🔢", text: "대분수로 바르게 써 볼까? 분수 부분은 분모보다 작아야 해.", tone: "info" },
   wrong: { icon: "🌱", text: "아깝다! 다시 해 볼까?", tone: "retry" },
   "self-check": { icon: "📝", text: "기준표를 보고 스스로 확인해 보자.", tone: "info" },
 };

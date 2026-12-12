@@ -1,10 +1,13 @@
 import type { Answer, Fraction, Problem } from "@/lib/content/types";
 import { isEquivalent, isSame, isSimplest, isValidFraction } from "./fraction";
 
+/** 대분수 입력칸에 쓴 그대로의 값 (자연수 칸을 비우면 whole 0) */
+export type MixedParts = { whole: number; num: number; den: number };
+
 /** 아이가 낸 답 */
 export type Response =
   | { kind: "number"; value: number | null }
-  | { kind: "fraction"; value: Fraction | null }
+  | { kind: "fraction"; value: Fraction | null; mixed?: MixedParts }
   | { kind: "choice"; selected: number[] }
   | { kind: "fraction-set"; values: Fraction[] }
   | { kind: "self-check"; checked: boolean[] }
@@ -19,6 +22,7 @@ export type FeedbackKey =
   | "wrong-denominator"
   | "rejected"
   | "invalid"
+  | "not-mixed"
   | "wrong"
   | "self-check";
 
@@ -59,6 +63,8 @@ function gradeCore(answer: Answer, response: Response): GradeResult {
     }
     case "fraction": {
       if (response.kind !== "fraction" || !isValidFraction(response.value)) return invalid;
+      // 대분수 문제에서 분수 부분이 분모 이상이면 대분수로 다시 쓰게 안내 (시도로 세지 않음)
+      if (answer.mixed && response.mixed && response.mixed.num >= response.mixed.den && response.mixed.num > 0) return { status: "invalid", feedbackKey: "not-mixed" };
       return gradeFraction(answer, response.value);
     }
     case "choice": {
