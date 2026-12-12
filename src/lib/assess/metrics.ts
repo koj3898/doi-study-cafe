@@ -64,8 +64,8 @@ export function misconceptionOf(node: ConceptNode | undefined, a: AssessAttempt)
   }
 }
 
-/** 응용 단계를 처음 통과한 날 (익힘 전후를 가르는 기준) */
-export function firstApplyPassDay(node: ConceptNode, attempts: AssessAttempt[]): number | undefined {
+/** 응용 단계를 통과 기준만큼 맞힌 날들 (오래된 순) */
+export function applyPassDays(node: ConceptNode, attempts: AssessAttempt[]): number[] {
   const byDay = new Map<number, Set<string>>();
   for (const a of attempts) {
     if (a.node_id !== node.id || a.stage !== "apply" || !isRight(a.result)) continue;
@@ -73,7 +73,41 @@ export function firstApplyPassDay(node: ConceptNode, attempts: AssessAttempt[]):
     byDay.set(d, (byDay.get(d) ?? new Set()).add(a.problem_id));
   }
   const need = node.stages.apply.pass.minCorrect;
-  return [...byDay.entries()].filter(([, s]) => s.size >= need).map(([d]) => d).sort((x, y) => x - y)[0];
+  return [...byDay.entries()].filter(([, s]) => s.size >= need).map(([d]) => d).sort((x, y) => x - y);
+}
+
+/**
+ * 응용 통과 횟수를 날짜별로 어림한 목록 (오래된 순, 통과 한 번에 한 칸).
+ * 하루에 맞힌 응용 문제 수를 통과 기준으로 나눠, 같은 날 두 번 통과한 경우도 두 칸으로 센다.
+ */
+export function applyPasses(node: ConceptNode, attempts: AssessAttempt[]): number[] {
+  const byDay = new Map<number, { ids: Set<string>; right: number }>();
+  for (const a of attempts) {
+    if (a.node_id !== node.id || a.stage !== "apply" || !isRight(a.result)) continue;
+    const d = kstDay(a.created_at);
+    const e = byDay.get(d) ?? { ids: new Set<string>(), right: 0 };
+    e.ids.add(a.problem_id);
+    e.right += 1;
+    byDay.set(d, e);
+  }
+  const need = Math.max(1, node.stages.apply.pass.minCorrect);
+  const out: number[] = [];
+  for (const [d, e] of [...byDay.entries()].sort(([x], [y]) => x - y)) {
+    if (e.ids.size < need) continue;
+    const n = Math.max(1, Math.floor(e.right / need));
+    for (let i = 0; i < n; i += 1) out.push(d);
+  }
+  return out;
+}
+
+/**
+ * 익힘이 된 날. 저장된 masteredAt 이 있으면 그 날,
+ * 없으면(T13-2 전 기록) 익힘에 필요한 응용 2회 통과 중 두 번째 통과의 날로 어림한다 (같은 날 두 번 통과면 그날).
+ */
+export function masteredDay(node: ConceptNode, p: NodeProgress, attempts: AssessAttempt[]): number | undefined {
+  if (p.masteredAt) return kstDay(p.masteredAt);
+  const passes = applyPasses(node, attempts);
+  return passes[1] ?? passes[0];
 }
 
 export type MetricsInput = {
@@ -111,11 +145,11 @@ export function computeMetrics({ attempts, progress, nodes, challenges = [], now
   const progressIn = progress.filter((p) => byId.has(p.nodeId));
   const masteredIds = new Set(progressIn.filter(mastered).map((p) => p.nodeId));
 
-  // 복습 유지율: 익힌 노드에서, 응용을 처음 통과한 날 뒤에 푼 문제
+  // 복습 유지율: 익힌 노드에서, 익힘이 된 날 뒤 다른 날에 푼 문제
   const passDay = new Map<string, number | undefined>();
-  for (const id of masteredIds) {
-    const node = byId.get(id);
-    if (node) passDay.set(id, firstApplyPassDay(node, attempts));
+  for (const p of progressIn.filter(mastered)) {
+    const node = byId.get(p.nodeId);
+    if (node) passDay.set(p.nodeId, masteredDay(node, p, attempts));
   }
   const reviews = firsts.filter((a) => {
     const d = passDay.get(a.node_id);

@@ -91,6 +91,8 @@ describe("completeStage", () => {
     p = completeStage(p, "apply", true, at(1));
     expect(p.status).toBe("mastered");
     expect(p.nextReviewAt).toBe(at(2).toISOString());
+    expect(p.masteredAt).toBe(at(1).toISOString()); // 익힘 시각 (T13 복습 유지율 기준)
+    expect(completeStage(p, "apply", true, at(5)).masteredAt).toBe(at(1).toISOString());
   });
   it("apply 를 2회 통과해도 숙달도 80 미만이면 learning", () => {
     let p = { ...newProgress("n", true), mastery: 79 };

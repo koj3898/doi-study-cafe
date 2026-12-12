@@ -2,9 +2,9 @@ import type { ConceptNode } from "@/lib/content/types";
 import { DAY_MS } from "@/lib/engine/config";
 import type { NodeProgress } from "@/lib/engine/mastery";
 import { thinkingStats } from "@/lib/learn/gifted";
-import type { LevelOrUnknown } from "./config";
+import { levelRank, type LevelOrUnknown } from "./config";
 import { goalText, type FeedbackText } from "./feedback";
-import { computeMetrics, firstApplyPassDay, kstDay, type AssessAttempt, type DomainKey } from "./metrics";
+import { applyPassDays, computeMetrics, kstDay, type AssessAttempt, type DomainKey } from "./metrics";
 import type { DomainAssessment } from "./summary";
 
 export const DOMAIN_NAME: Record<DomainKey, string> = {
@@ -21,7 +21,7 @@ export type WeeklyReport = {
   /** 이번 주 월요일 (한국 시간, YYYY-MM-DD) */
   weekStart: string;
   summary: { studiedDays: number; nodesFinished: number; reviewKept: number; reviewTotal: number };
-  levels: { domain: DomainKey; name: string; level: LevelOrUnknown; reason: string; overridden: boolean; goal: string; weeks: (LevelOrUnknown | null)[] }[];
+  levels: { domain: DomainKey; name: string; level: LevelOrUnknown; reason: string; overridden: boolean; goal: string; weeks: (LevelOrUnknown | null)[]; dropped: boolean }[];
   strengths: string[];
   improve: { nodeId: string; title: string; description: string; count: number }[];
   adjustments: AdjustmentRow[];
@@ -59,6 +59,18 @@ function nodeFirstTry(attempts: AssessAttempt[], nodeId: string, since: number) 
   return { total, rate: total === 0 ? 0 : right / total };
 }
 
+/**
+ * 최근에 레벨이 내려갔는지 (보호자 화면에만 표시).
+ * 기록 끝에 지금 판정을 붙이고(이번 주 기록 뒤에 달라졌을 수 있음),
+ * 같은 레벨이 이어지면 하나로 합친 뒤 마지막 두 값을 비교한다.
+ */
+export function levelDropped(weeks: (LevelOrUnknown | null)[], now: LevelOrUnknown): boolean {
+  const seq = [...weeks, now].filter((l): l is Exclude<LevelOrUnknown, "unknown"> => l != null && l !== "unknown");
+  const runs = seq.filter((l, i) => i === 0 || l !== seq[i - 1]);
+  const [prev, last] = runs.slice(-2);
+  return prev !== undefined && last !== undefined && levelRank(last) < levelRank(prev);
+}
+
 /** 보호자 주간 리포트 (T13 §4-2). 문장은 모두 규칙으로 만든다 */
 export function buildWeeklyReport({ attempts, progress, nodes, assessments, history, adjustments, text, now }: ReportInput): WeeklyReport {
   const today = kstDay(now.toISOString());
@@ -68,25 +80,26 @@ export function buildWeeklyReport({ attempts, progress, nodes, assessments, hist
 
   const thisWeek = attempts.filter((a) => Date.parse(a.created_at) >= weekStartMs && a.result !== "invalid");
   const week = computeMetrics({ attempts, progress, nodes, now, windowDays: weekDays });
-  const nodesFinished = nodes.filter((n) => {
-    const d = firstApplyPassDay(n, thisWeek);
-    return d !== undefined;
-  }).length;
+  const nodesFinished = nodes.filter((n) => applyPassDays(n, thisWeek).length > 0).length;
 
-  const levels = assessments.map((a) => ({
-    domain: a.domain,
-    name: DOMAIN_NAME[a.domain],
-    level: a.level,
-    reason: a.reason,
-    overridden: a.overridden,
-    goal: goalText(text, a.goal),
+  const levels = assessments.map((a) => {
     // 4주 전 → 이번 주. 그 주의 마지막 기록
-    weeks: [3, 2, 1, 0].map((w) => {
+    const weeks = [3, 2, 1, 0].map((w) => {
       const start = dateOf(monday - 7 * w);
       const end = dateOf(monday - 7 * w + 6);
       return history.filter((h) => h.domain === a.domain && h.day >= start && h.day <= end).at(-1)?.level ?? null;
-    }),
-  }));
+    });
+    return {
+      domain: a.domain,
+      name: DOMAIN_NAME[a.domain],
+      level: a.level,
+      reason: a.reason,
+      overridden: a.overridden,
+      goal: goalText(text, a.goal),
+      weeks,
+      dropped: levelDropped(weeks, a.level),
+    };
+  });
 
   const since30 = now.getTime() - 30 * DAY_MS;
   const nodeStrengths = nodes

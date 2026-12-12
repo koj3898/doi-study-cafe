@@ -4,11 +4,22 @@ import type { ConceptNode } from "@/lib/content/types";
 import { curriculumOrder, recommendToday, unlockReady } from "@/lib/engine/mastery";
 import { loadProgress, recommendTodayFor } from "@/lib/progress/supabase-store";
 import { pickResume } from "@/lib/learn/tools";
-import { buildCards, buildChoices, withResume, type HomeData } from "./cards";
+import { adaptivePlan } from "@/lib/assess/adjust";
+import type { LevelOrUnknown } from "@/lib/assess/config";
+import { buildAdaptiveCards, buildCards, buildChoices, withResume, type HomeData } from "./cards";
 import { streakDays } from "./streak";
 
-/** 로그인한 아이의 홈 화면 데이터 */
-export async function loadHomeData(client: SupabaseClient, child: { id: string; nickname: string }, nodes: ConceptNode[], now = new Date()): Promise<HomeData> {
+/** 학습 레벨에 맞춘 추천에 필요한 값 (T13 §3-2) */
+export type HomeAdaptive = { level: LevelOrUnknown; auto: boolean; newCount: number };
+
+/** 로그인한 아이의 홈 화면 데이터. adaptive 가 있으면 학습 레벨에 맞춰 추천한다 */
+export async function loadHomeData(
+  client: SupabaseClient,
+  child: { id: string; nickname: string },
+  nodes: ConceptNode[],
+  now = new Date(),
+  adaptive?: HomeAdaptive,
+): Promise<HomeData> {
   const deps = { client, childId: child.id, now: () => now };
   const plan = await recommendTodayFor(deps, nodes); // 잠금 해제 결과도 여기서 저장된다
   const progress = await loadProgress(deps);
@@ -18,7 +29,11 @@ export async function loadHomeData(client: SupabaseClient, child: { id: string; 
   return {
     nickname: child.nickname,
     streak: streakDays((data as { created_at: string }[]).map((r) => r.created_at), now),
-    cards: withResume(buildCards(plan, nodes), pickResume(progress), nodes),
+    cards: withResume(
+      adaptive ? buildAdaptiveCards(adaptivePlan(progress, curriculumOrder(nodes), nodes, now, adaptive), nodes) : buildCards(plan, nodes),
+      pickResume(progress),
+      nodes,
+    ),
     choices: buildChoices(progress, nodes, curriculumOrder(nodes)),
   };
 }

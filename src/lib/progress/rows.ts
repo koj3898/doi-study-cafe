@@ -16,6 +16,8 @@ export type NodeProgressRow = {
   deepen_done: boolean;
   /** T11 마이그레이션 전 행에는 없을 수 있다 */
   gifted_tier?: number;
+  /** T13-2 마이그레이션 전 행에는 없을 수 있다 */
+  mastered_at?: string | null;
 };
 
 export type AttemptRow = {
@@ -45,6 +47,7 @@ export function progressFromRow(r: NodeProgressRow): NodeProgress {
     deepenDone: r.deepen_done,
     // 마이그레이션 전 DB(열 없음)와도 맞도록, 열이 있을 때만 옮긴다
     ...(r.gifted_tier !== undefined ? { giftedTier: r.gifted_tier } : {}),
+    ...(r.mastered_at !== undefined ? { masteredAt: iso(r.mastered_at) } : {}),
   };
 }
 
@@ -61,6 +64,7 @@ export function progressToRow(childId: string, p: NodeProgress): NodeProgressRow
     review_step: p.reviewStep,
     deepen_done: p.deepenDone,
     ...(p.giftedTier !== undefined ? { gifted_tier: p.giftedTier } : {}),
+    ...(p.masteredAt !== undefined ? { mastered_at: p.masteredAt } : {}),
   };
 }
 

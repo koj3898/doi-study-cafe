@@ -6,6 +6,8 @@ export class FakeSupabase {
   tables: Record<string, Row[]> = { attempts: [], node_progress: [] };
   private nextId = 1;
   failOn: string | null = null;
+  /** 이 열이 들어간 upsert 는 "열 없음" 오류 (마이그레이션 전 DB 흉내) */
+  missingColumn: string | null = null;
 
   from(table: string) {
     return new Query(this, table);
@@ -81,6 +83,8 @@ class Query implements PromiseLike<Result> {
       return { data: null, error: null };
     }
     if (this.op === "upsert") {
+      const col = this.db.missingColumn;
+      if (col && ([this.payload].flat() as Row[]).some((r) => col in r)) return { data: null, error: new Error(`Could not find the '${col}' column of 'node_progress'`) };
       for (const row of [this.payload].flat() as Row[]) {
         const i = rows.findIndex((r) => this.conflict.every((c) => r[c] === row[c]));
         if (i >= 0) rows[i] = row;

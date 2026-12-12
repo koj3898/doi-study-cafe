@@ -23,6 +23,24 @@ export const ASSESS_CONFIG = {
   praiseNoHintMany: 5,
   /** 오늘의 한마디: 맞힌 문제의 평균 힌트 단계가 이 이상이면 "힌트 없이 먼저" */
   lessHintAvg: 2,
+
+  // ---- 자동 조정 (T13 §3) ----
+  /** 확인 문제 수 (개념·원리에서 하나씩) */
+  testOutProblems: 2,
+  /** 하루 새 개념 수 상한·하한 */
+  newPerDayMin: 1,
+  newPerDayMax: 3,
+  /** 최근 7일 이만큼 공부했고 첫 시도 정답률이 아래 값 이상이면 새 개념을 늘린다 */
+  newPerDayStudyDays: 4,
+  newPerDayRate3: 0.85,
+  newPerDayRate2: 0.7,
+  /** 복습 간격 배율: 유지율에 따라 (복습 문제가 l1ReviewMinCount 이상일 때만) */
+  reviewStretch: [
+    { minRetention: 0.9, multiplier: 1.5 },
+    { minRetention: 0.75, multiplier: 1.2 },
+    { minRetention: 0.6, multiplier: 1 },
+    { minRetention: 0, multiplier: 0.7 },
+  ],
 } as const;
 
 export type LearningLevel = "L1" | "L2" | "L3" | "L4" | "L5";

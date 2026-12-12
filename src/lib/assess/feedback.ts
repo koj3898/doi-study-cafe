@@ -6,11 +6,17 @@ import type { Goal } from "./level";
 export type FeedbackText = {
   levels: Record<LevelOrUnknown, { emoji: string; name: string }>;
   levelUp: string;
+  /** 레벨이 내려갔을 때 아이에게는 추천만 (레벨 얘기는 하지 않음) */
+  levelDownSuggest: string;
   goals: Record<Goal["key"], string>;
   praise: Record<PraiseKey, string>;
   next: Record<NextKey, string>;
   misconceptions: Record<string, { mistake: string; tip: string }>;
+  /** 학습 화면 자동 조정 문구 (T13 §3-1) */
+  adjust: Record<AdjustTextKey, string>;
 };
+
+export type AdjustTextKey = "test-out-offer" | "test-out-pass" | "test-out-retry" | "prereq" | "misconception" | "fast-track";
 
 export type PraiseKey = "no-hint-many" | "deepen" | "retry" | "no-hint-some" | "finish";
 export type NextKey = "misconception" | "misconception-generic" | "less-hint" | "gifted" | "review";

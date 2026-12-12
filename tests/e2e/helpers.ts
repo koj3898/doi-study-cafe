@@ -37,8 +37,16 @@ async function answer(page: Page, p: Prob) {
   await page.getByRole("button", { name: /확인/ }).click();
 }
 
+/** 처음 여는 개념에서 나오는 확인 문제 제안(T13)을 넘기고 처음부터 시작한다 */
+export async function startFromBeginning(page: Page) {
+  const fromStart = page.getByRole("button", { name: "처음부터 할래" });
+  await expect(fromStart.or(page.getByRole("button", { name: /문제 풀기/ })).first()).toBeVisible();
+  if (await fromStart.isVisible()) await fromStart.click();
+}
+
 /** 예시 노드(약분)를 처음부터 심화까지 모두 정답으로 진행한다. 노드 시작 화면에서 호출 */
 export async function completeSimplifyNode(page: Page) {
+  await startFromBeginning(page);
   for (const stage of ["concept", "principle", "reallife", "apply"]) {
     await page.getByRole("button", { name: /문제 풀기/ }).click();
     for (const p of node.stages[stage].problems) {

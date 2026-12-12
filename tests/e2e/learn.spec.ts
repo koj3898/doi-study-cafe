@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { completeSimplifyNode, node, typeFraction } from "./helpers";
+import { completeSimplifyNode, node, startFromBeginning, typeFraction } from "./helpers";
 
 test("약분 노드를 처음부터 끝까지 정답으로 진행한다", async ({ page }) => {
   test.setTimeout(120_000);
@@ -20,6 +20,7 @@ test("약분 노드를 처음부터 끝까지 정답으로 진행한다", async 
 
 test("틀리면 다시 해 보기 문구와 힌트가 나온다", async ({ page }) => {
   await page.goto("/learn/m.e5.frac.simplify");
+  await startFromBeginning(page);
   await page.getByRole("button", { name: /문제 풀기/ }).click();
   await typeFraction(page, [6, 8]);
   await page.getByRole("button", { name: /확인/ }).click();

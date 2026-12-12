@@ -27,7 +27,7 @@ export default async function LearnPage({ params }: PageProps<"/learn/[nodeId]">
   }
   return (
     <Suspense fallback={<main className="flex flex-1 items-center justify-center text-2xl">불러오는 중…</main>}>
-      <LearnWithStore node={node} feedbackText={loadFeedbackText()} />
+      <LearnWithStore node={node} feedbackText={loadFeedbackText()} catalog={loadAllNodes().map((n) => ({ id: n.id, title: n.title }))} />
     </Suspense>
   );
 }
