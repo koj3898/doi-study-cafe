@@ -5,6 +5,8 @@ import { useId, useState } from "react";
 export type AreaModelConfig = {
   rows: number;
   cols: number;
+  /** 단위 넓이를 가르칠 때 각 칸을 정사각형으로 표시한다. */
+  squareCells?: boolean;
   /** 왼쪽 위부터 색칠할 직사각형 (가로 분할 shadedCols칸 × 세로 분할 shadedRows칸) */
   shadedRows?: number;
   shadedCols?: number;
@@ -18,15 +20,18 @@ const PAD = 10;
 
 type Props = { config: AreaModelConfig; onChange?: (state: { shaded: number; total: number }) => void };
 
-/** 넓이 모형: 정사각형을 가로·세로로 나누어 색칠한다. */
+/** 넓이 모형: 전체를 나누어 색칠한다. 단위 넓이 모드에서는 각 칸이 정사각형이다. */
 export function AreaModel({ config, onChange }: Props) {
-  const { rows, cols, shadedRows = 0, shadedCols = 0, overlay, interactive = false } = config;
+  const { rows, cols, squareCells = false, shadedRows = 0, shadedCols = 0, overlay, interactive = false } = config;
   const patternId = useId();
   const [cells, setCells] = useState<boolean[]>(() =>
     Array.from({ length: rows * cols }, (_, i) => Math.floor(i / cols) < shadedRows && i % cols < shadedCols),
   );
-  const cw = S / cols;
-  const rh = S / rows;
+  const unit = S / Math.max(rows, cols);
+  const width = squareCells ? unit * cols : S;
+  const height = squareCells ? unit * rows : S;
+  const cw = width / cols;
+  const rh = height / rows;
   const count = cells.filter(Boolean).length;
 
   const toggle = (i: number) => {
@@ -38,7 +43,7 @@ export function AreaModel({ config, onChange }: Props) {
 
   return (
     <div className="flex flex-col gap-3">
-      <svg viewBox={`0 0 ${S + PAD * 2} ${S + PAD * 2}`} className="w-full max-w-[440px]" role="img" aria-label={`넓이 모형 ${rows * cols}칸 중 ${count}칸 색칠`}>
+      <svg viewBox={`0 0 ${width + PAD * 2} ${height + PAD * 2}`} className="w-full max-w-[440px]" role="img" aria-label={`넓이 모형 ${rows * cols}칸 중 ${count}칸 색칠`}>
         <defs>
           <pattern id={patternId} width="12" height="12" patternUnits="userSpaceOnUse">
             <rect width="12" height="12" fill="var(--color-geometry)" />
@@ -63,13 +68,13 @@ export function AreaModel({ config, onChange }: Props) {
         {overlay &&
           [
             ...Array.from({ length: overlay.cols - 1 }, (_, k) => (
-              <line key={`oc${k}`} x1={PAD + ((k + 1) * S) / overlay.cols} x2={PAD + ((k + 1) * S) / overlay.cols} y1={PAD} y2={PAD + S} stroke="var(--color-change)" strokeWidth={4} strokeDasharray="10 6" />
+              <line key={`oc${k}`} x1={PAD + ((k + 1) * width) / overlay.cols} x2={PAD + ((k + 1) * width) / overlay.cols} y1={PAD} y2={PAD + height} stroke="var(--color-change)" strokeWidth={4} strokeDasharray="10 6" />
             )),
             ...Array.from({ length: overlay.rows - 1 }, (_, k) => (
-              <line key={`or${k}`} y1={PAD + ((k + 1) * S) / overlay.rows} y2={PAD + ((k + 1) * S) / overlay.rows} x1={PAD} x2={PAD + S} stroke="var(--color-change)" strokeWidth={4} strokeDasharray="10 6" />
+              <line key={`or${k}`} y1={PAD + ((k + 1) * height) / overlay.rows} y2={PAD + ((k + 1) * height) / overlay.rows} x1={PAD} x2={PAD + width} stroke="var(--color-change)" strokeWidth={4} strokeDasharray="10 6" />
             )),
           ]}
-        <rect x={PAD} y={PAD} width={S} height={S} fill="none" stroke="var(--color-ink)" strokeWidth={3} pointerEvents="none" />
+        <rect x={PAD} y={PAD} width={width} height={height} fill="none" stroke="var(--color-ink)" strokeWidth={3} pointerEvents="none" />
       </svg>
       <p className="text-lg text-ink-soft" data-testid="area-status">
         {rows * cols}칸 중 <strong className="text-ink">{count}칸</strong> 색칠
