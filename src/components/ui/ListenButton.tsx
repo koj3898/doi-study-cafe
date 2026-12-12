@@ -18,6 +18,13 @@ export function toSpeech(text: string): string {
     .replace(/[$*_`#]/g, "")
     .replace(/\\times/g, " 곱하기 ")
     .replace(/\\div/g, " 나누기 ")
+    // 혼합 계산 식 (T16): 기호를 말로 읽는다
+    .replace(/×/g, " 곱하기 ")
+    .replace(/÷/g, " 나누기 ")
+    .replace(/(\d|\)|□)\s*[−-]\s*(?=\d|\(|□)/g, "$1 빼기 ")
+    .replace(/(\d|\)|□)\s*\+\s*(?=\d|\(|□)/g, "$1 더하기 ")
+    .replace(/\s=\s/g, " 은 ")
+    .replace(/□/g, " 네모 ")
     .replace(/\s+/g, " ")
     .trim();
 }
