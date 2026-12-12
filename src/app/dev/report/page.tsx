@@ -12,7 +12,7 @@ const at = (daysAgo: number) => new Date(NOW.getTime() - daysAgo * 86_400_000).t
 
 export default function DevReportPage() {
   const nodes = loadAllNodes();
-  const node = nodes[0];
+  const node = nodes.find((n) => n.id === "m.e5.frac.simplify") ?? nodes[0];
   if (!node) return null;
   const a = (stage: string, problem_id: string, daysAgo: number, result = "correct", response?: unknown): AssessAttempt => ({
     node_id: node.id, stage, problem_id, result, hint_level: 0, created_at: at(daysAgo), response,

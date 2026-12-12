@@ -26,11 +26,11 @@
 
 | # | 노드 ID | 이름 | 선수 노드 |
 | --- | --- | --- | --- |
-| 1 | m.e5.divisor.meaning | 약수 | (초4 나눗셈) |
-| 2 | m.e5.multiple.meaning | 배수 | (초4 곱셈) |
-| 3 | m.e5.divisor.relation | 약수와 배수의 관계 | 1, 2 |
-| 4 | m.e5.divisor.gcd | 공약수와 최대공약수 | 1 |
-| 5 | m.e5.multiple.lcm | 공배수와 최소공배수 | 2 |
+| 1 | m.e5.divisor.meaning | 약수 ✓ | (초4 나눗셈) |
+| 2 | m.e5.multiple.meaning | 배수 ✓ | (초4 곱셈) |
+| 3 | m.e5.divisor.relation | 약수와 배수의 관계 ✓ | 1, 2 |
+| 4 | m.e5.divisor.gcd | 공약수와 최대공약수 ✓ | 1 |
+| 5 | m.e5.multiple.lcm | 공배수와 최소공배수 ✓ | 2 |
 | 6 | m.e5.frac.equivalent | 크기가 같은 분수 | (초4 분수) |
 | 7 | m.e5.frac.simplify | 약분 ✓ | 4, 6 |
 | 8 | m.e5.frac.common-denominator | 통분 | 5, 6 |
