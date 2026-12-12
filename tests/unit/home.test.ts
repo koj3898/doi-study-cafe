@@ -97,9 +97,10 @@ describe("점검용 진도 상태 3가지", () => {
     expect(d.cards.map((c) => c.kind)).toEqual(["new"]);
     expect(d.streak).toBe(0);
   });
-  it("학습 중: 새 개념 카드, 연속 3일", () => {
+  it("학습 중: 이어 하기 카드(T10), 연속 3일", () => {
     const d = fixtureHomeData("learning", real, NOW);
-    expect(d.cards.map((c) => c.kind)).toEqual(["new"]);
+    expect(d.cards.map((c) => c.kind)).toEqual(["resume"]);
+    expect(d.cards[0].stage).toBe("reallife");
     expect(d.streak).toBe(3);
   });
   it("복습 있음: 복습 카드가 나오고 목록에 익힘 노드", () => {
