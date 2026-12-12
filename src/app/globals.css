@@ -1,18 +1,34 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #1f2933;
-}
+@theme {
+  /* 영역별 색 (2022 개정 4개 영역) */
+  --color-number: #2f6fde;      /* 수와 연산 */
+  --color-change: #8a4fd8;      /* 변화와 관계 */
+  --color-geometry: #13a37a;    /* 도형과 측정 */
+  --color-data: #e08a12;        /* 자료와 가능성 */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-ink: #1f2933;
+  --color-ink-soft: #52606d;
+  --color-paper: #fffdf8;
+  --color-line: #e4e7eb;
+  --color-brand: #ff7a45;
+  --color-brand-dark: #e5602b;
+  --color-success: #1f9d55;
+  --color-success-soft: #e3f8ec;
+  --color-retry: #d9822b;       /* 다시 해 보기: 빨강 대신 따뜻한 주황 */
+  --color-retry-soft: #fff4e5;
+
+  --radius-card: 1.25rem;
+  --text-body: 1.125rem;        /* 18px */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
-  font-size: 18px;
+  font-size: var(--text-body);
+  line-height: 1.6;
 }
+
+/* 펜·손가락 조작 시 300ms 지연과 더블탭 확대 방지 */
+button, [role="button"], input { touch-action: manipulation; }

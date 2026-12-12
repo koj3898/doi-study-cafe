@@ -1,0 +1,216 @@
+import { describe, expect, it } from "vitest";
+import type { ConceptNode } from "@/lib/content/types";
+import { DAY_MS, MASTERY_CONFIG } from "@/lib/engine/config";
+import {
+  applyAttempt,
+  completeReview,
+  completeStage,
+  curriculumOrder,
+  effectiveMastery,
+  masteryDelta,
+  newProgress,
+  recommendToday,
+  refresh,
+  unlockReady,
+  type NodeProgress,
+} from "@/lib/engine/mastery";
+
+const T0 = new Date("2027-03-02T09:00:00.000Z");
+const at = (days: number) => new Date(T0.getTime() + days * DAY_MS);
+const node = (id: string, prerequisites: string[] = []) => ({ id, prerequisites }) as unknown as ConceptNode;
+const mastered = (over: Partial<NodeProgress> = {}): NodeProgress => ({
+  ...newProgress("n", true),
+  status: "mastered",
+  mastery: 90,
+  lastStudiedAt: T0.toISOString(),
+  nextReviewAt: at(1).toISOString(),
+  ...over,
+});
+
+describe("masteryDelta (정답 가중치)", () => {
+  it("힌트 0단계 +12, 1~2단계 +8, 3~5단계 +4", () => {
+    expect([0, 1, 2, 3, 5].map((h) => masteryDelta("correct", h))).toEqual([12, 8, 8, 4, 4]);
+  });
+  it("오답 −6, invalid·self 0", () => {
+    expect(masteryDelta("wrong", 0)).toBe(-6);
+    expect(masteryDelta("invalid", 0)).toBe(0);
+    expect(masteryDelta("self", 0)).toBe(0);
+  });
+});
+
+describe("applyAttempt", () => {
+  it("숙달도는 0~100 안에 머문다", () => {
+    const low = applyAttempt(newProgress("n", true), { result: "wrong", hintLevel: 0 }, T0);
+    expect(low.mastery).toBe(0);
+    const high = applyAttempt({ ...newProgress("n", true), mastery: 95 }, { result: "correct", hintLevel: 0 }, T0);
+    expect(high.mastery).toBe(100);
+  });
+  it("invalid 는 아무것도 바꾸지 않는다", () => {
+    const p = newProgress("n", true);
+    expect(applyAttempt(p, { result: "invalid", hintLevel: 0 }, T0)).toBe(p);
+  });
+  it("마지막 학습 시각을 기록한다", () => {
+    expect(applyAttempt(newProgress("n", true), { result: "correct", hintLevel: 0 }, T0).lastStudiedAt).toBe(T0.toISOString());
+  });
+  it("복습 중 오답이면 다음 복습을 1일 뒤로 되돌린다", () => {
+    const p = mastered({ reviewStep: 2, nextReviewAt: at(7).toISOString() });
+    const next = applyAttempt(p, { result: "wrong", hintLevel: 0, isReview: true }, at(7));
+    expect(next.reviewStep).toBe(0);
+    expect(next.nextReviewAt).toBe(at(8).toISOString());
+  });
+  it("복습이 아닌 오답은 복습 일정을 건드리지 않는다", () => {
+    const p = mastered();
+    expect(applyAttempt(p, { result: "wrong", hintLevel: 0 }, T0).nextReviewAt).toBe(p.nextReviewAt);
+  });
+});
+
+describe("completeStage", () => {
+  it("통과하면 다음 단계로, 못 하면 그대로", () => {
+    const p = newProgress("n", true);
+    expect(completeStage(p, "concept", true, T0).currentStage).toBe("principle");
+    expect(completeStage(p, "concept", false, T0).currentStage).toBe("concept");
+  });
+  it("apply 다음 기본 위치는 apply (deepen 은 선택)", () => {
+    expect(completeStage({ ...newProgress("n", true), currentStage: "apply" }, "apply", true, T0).currentStage).toBe("apply");
+  });
+  it("이미 지난 단계를 다시 통과해도 뒤로 가지 않는다", () => {
+    const p = { ...newProgress("n", true), currentStage: "apply" as const };
+    expect(completeStage(p, "concept", true, T0).currentStage).toBe("apply");
+  });
+  it("apply 연속 통과 수: 통과 +1, 실패 0", () => {
+    let p = newProgress("n", true);
+    p = completeStage(p, "apply", true, T0);
+    expect(p.consecutivePasses).toBe(1);
+    p = completeStage(p, "apply", false, T0);
+    expect(p.consecutivePasses).toBe(0);
+  });
+  it("숙달도 80 이상 + apply 연속 2회 통과면 mastered, 1일 뒤 복습", () => {
+    let p = { ...newProgress("n", true), mastery: 85 };
+    p = completeStage(p, "apply", true, T0);
+    expect(p.status).toBe("learning");
+    p = completeStage(p, "apply", true, at(1));
+    expect(p.status).toBe("mastered");
+    expect(p.nextReviewAt).toBe(at(2).toISOString());
+  });
+  it("apply 를 2회 통과해도 숙달도 80 미만이면 learning", () => {
+    let p = { ...newProgress("n", true), mastery: 79 };
+    p = completeStage(completeStage(p, "apply", true, T0), "apply", true, T0);
+    expect(p.status).toBe("learning");
+  });
+  it("deepen 통과는 deepenDone 으로 기록", () => {
+    expect(completeStage(mastered(), "deepen", true, T0).deepenDone).toBe(true);
+    expect(completeStage(mastered(), "deepen", false, T0).deepenDone).toBe(false);
+  });
+});
+
+describe("복습 간격 1·3·7·21일", () => {
+  it("틀림 없이 복습하면 간격이 늘어나고 21일에서 멈춘다", () => {
+    let p = mastered();
+    const gaps: number[] = [];
+    let now = at(1);
+    for (let i = 0; i < 4; i++) {
+      p = completeReview(p, false, now);
+      const next = new Date(p.nextReviewAt ?? "");
+      gaps.push(Math.round((next.getTime() - now.getTime()) / DAY_MS));
+      now = next;
+    }
+    expect(gaps).toEqual([3, 7, 21, 21]);
+  });
+  it("복습에서 틀리면 1일로 되돌린다", () => {
+    const p = completeReview(mastered({ reviewStep: 3 }), true, at(30));
+    expect(p.reviewStep).toBe(0);
+    expect(p.nextReviewAt).toBe(at(31).toISOString());
+  });
+  it("review 상태에서 숙달도가 80 이상으로 돌아오면 mastered", () => {
+    const p = completeReview(mastered({ status: "review", mastery: 82, lastStudiedAt: at(5).toISOString() }), false, at(5));
+    expect(p.status).toBe("mastered");
+  });
+  it("review 상태에서 숙달도가 낮으면 review 유지", () => {
+    const p = completeReview(mastered({ status: "review", mastery: 65, lastStudiedAt: at(5).toISOString() }), false, at(5));
+    expect(p.status).toBe("review");
+  });
+});
+
+describe("망각(하루 −1, 최저 60, 70 미만이면 review)", () => {
+  it("하루마다 1씩 줄어든다", () => {
+    expect(effectiveMastery(mastered(), at(5))).toBe(85);
+    expect(effectiveMastery(mastered(), at(0.5))).toBe(90);
+  });
+  it("60 아래로는 내려가지 않는다", () => {
+    expect(effectiveMastery(mastered(), at(100))).toBe(MASTERY_CONFIG.decayFloor);
+  });
+  it("learning 노드는 줄지 않는다", () => {
+    const p = { ...newProgress("n", true), mastery: 50, lastStudiedAt: T0.toISOString() };
+    expect(effectiveMastery(p, at(30))).toBe(50);
+  });
+  it("70 미만이 되면 review", () => {
+    expect(refresh(mastered(), at(20)).status).toBe("mastered"); // 70
+    expect(refresh(mastered(), at(21)).status).toBe("review"); // 69
+  });
+  it("공부하면 줄어든 값에서 다시 더한다", () => {
+    const p = applyAttempt(mastered(), { result: "correct", hintLevel: 0 }, at(10));
+    expect(p.mastery).toBe(80 + 12);
+    expect(p.lastStudiedAt).toBe(at(10).toISOString());
+  });
+});
+
+describe("unlockReady", () => {
+  const nodes = [node("a"), node("b", ["a"]), node("c", ["a", "m.e4.missing"])];
+  it("선수 노드가 없거나 콘텐츠에 없는 선수만 있으면 바로 learning", () => {
+    const out = unlockReady([], [node("x", ["m.e4.missing"]), node("y")]);
+    expect(out.map((p) => p.status)).toEqual(["learning", "learning"]);
+  });
+  it("선수 노드가 mastered 가 아니면 locked", () => {
+    const out = unlockReady([], nodes);
+    expect(out.map((p) => p.status)).toEqual(["learning", "locked", "locked"]);
+  });
+  it("선수 노드가 mastered(또는 review) 되면 learning 으로 열린다", () => {
+    const first = unlockReady([], nodes);
+    const done = first.map((p) => (p.nodeId === "a" ? { ...p, status: "review" as const } : p));
+    expect(unlockReady(done, nodes).map((p) => p.status)).toEqual(["review", "learning", "learning"]);
+  });
+});
+
+describe("curriculumOrder", () => {
+  it("선수 노드가 앞에 온다", () => {
+    expect(curriculumOrder([node("c", ["b"]), node("b", ["a"]), node("a")])).toEqual(["a", "b", "c"]);
+  });
+  it("순환이 있어도 멈추지 않는다", () => {
+    expect(curriculumOrder([node("a", ["b"]), node("b", ["a"])])).toEqual(["a", "b"]);
+  });
+});
+
+describe("recommendToday", () => {
+  const order = ["a", "b", "c", "d"];
+  const p = (nodeId: string, over: Partial<NodeProgress>) => ({ ...newProgress(nodeId, true), ...over });
+
+  it("처음 시작: 새 개념만", () => {
+    const plan = recommendToday([p("a", {}), p("b", { status: "locked" })], order, T0);
+    expect(plan).toEqual({ newConcept: "a" });
+  });
+  it("새 개념은 learning 중 순서상 가장 앞", () => {
+    expect(recommendToday([p("c", {}), p("b", {})], order, T0).newConcept).toBe("b");
+  });
+  it("복습은 next_review_at 이 지난 것 중 가장 오래된 것", () => {
+    const progress = [
+      mastered({ nodeId: "a", nextReviewAt: at(2).toISOString(), deepenDone: true }),
+      mastered({ nodeId: "b", nextReviewAt: at(1).toISOString(), deepenDone: true }),
+      mastered({ nodeId: "c", nextReviewAt: at(9).toISOString(), deepenDone: true }),
+    ];
+    expect(recommendToday(progress, order, at(3)).review).toBe("b");
+  });
+  it("도전은 deepen 을 안 한 mastered 노드, 복습 칸과 겹치지 않게", () => {
+    const progress = [
+      mastered({ nodeId: "a", nextReviewAt: at(1).toISOString() }),
+      mastered({ nodeId: "b", nextReviewAt: at(9).toISOString() }),
+      p("c", {}),
+    ];
+    expect(recommendToday(progress, order, at(2))).toEqual({ newConcept: "c", review: "a", challenge: "b" });
+  });
+  it("순서 목록에 없는 노드는 뒤로", () => {
+    expect(recommendToday([p("zz", {}), p("d", {})], order, T0).newConcept).toBe("d");
+  });
+  it("할 것이 없으면 빈 계획", () => {
+    expect(recommendToday([], order, T0)).toEqual({});
+  });
+});

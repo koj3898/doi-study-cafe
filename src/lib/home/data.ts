@@ -1,0 +1,35 @@
+import "server-only";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { ConceptNode } from "@/lib/content/types";
+import { curriculumOrder, recommendToday, unlockReady } from "@/lib/engine/mastery";
+import { loadProgress, recommendTodayFor } from "@/lib/progress/supabase-store";
+import { buildCards, buildChoices, type HomeData } from "./cards";
+import { streakDays } from "./streak";
+
+/** 로그인한 아이의 홈 화면 데이터 */
+export async function loadHomeData(client: SupabaseClient, child: { id: string; nickname: string }, nodes: ConceptNode[], now = new Date()): Promise<HomeData> {
+  const deps = { client, childId: child.id, now: () => now };
+  const plan = await recommendTodayFor(deps, nodes); // 잠금 해제 결과도 여기서 저장된다
+  const progress = await loadProgress(deps);
+  const since = new Date(now.getTime() - 60 * 24 * 60 * 60 * 1000).toISOString();
+  const { data, error } = await client.from("attempts").select("created_at").eq("child_id", child.id).gte("created_at", since);
+  if (error) throw error;
+  return {
+    nickname: child.nickname,
+    streak: streakDays((data as { created_at: string }[]).map((r) => r.created_at), now),
+    cards: buildCards(plan, nodes),
+    choices: buildChoices(progress, nodes, curriculumOrder(nodes)),
+  };
+}
+
+/** Supabase 연결 전 미리보기: 진도 없이 처음 시작한 상태 */
+export function guestHomeData(nodes: ConceptNode[], now = new Date()): HomeData {
+  const progress = unlockReady([], nodes);
+  const order = curriculumOrder(nodes);
+  return {
+    nickname: "친구",
+    streak: 0,
+    cards: buildCards(recommendToday(progress, order, now), nodes),
+    choices: buildChoices(progress, nodes, order),
+  };
+}

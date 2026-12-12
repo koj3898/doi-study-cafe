@@ -1,0 +1,39 @@
+import { expect, test } from "@playwright/test";
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/dev/ui");
+});
+
+test("분수 막대: 6/8을 2조각씩 묶으면 3/4", async ({ page }) => {
+  const demo = page.getByTestId("demo-fraction-bar");
+  await expect(demo.getByTestId("bar-status")).toContainText("6/8");
+  const slider = demo.getByRole("slider", { name: "몇 조각씩 묶을지" });
+  await slider.fill("1"); // 약수 [1,2,4,8] 중 두 번째 = 2조각씩
+  await expect(demo.getByTestId("group-label")).toHaveText("2조각씩");
+  await expect(demo.getByTestId("bar-status")).toContainText("4묶음 중 3묶음 = 3/4");
+  await page.screenshot({ path: "test-results/fraction-bar-grouped.png", fullPage: false });
+});
+
+test("분수 막대: 조각을 누르면 색칠이 바뀐다", async ({ page }) => {
+  const demo = page.getByTestId("demo-fraction-bar");
+  await demo.getByTestId("bar-0-seg-7").click();
+  await expect(demo.getByTestId("bar-status")).toContainText("7/8");
+});
+
+test("수직선: 누른 위치의 가장 가까운 눈금에 점이 놓인다", async ({ page }) => {
+  const demo = page.getByTestId("demo-number-line");
+  const svg = demo.locator("svg");
+  const box = await svg.boundingBox();
+  if (!box) throw new Error("svg 없음");
+  // 전체 폭 720 중 PAD 40 + (3/8 지점) → 3/4 (0~2, 1을 4칸)
+  const x = (box.width * (40 + 640 * (3 / 8))) / 720;
+  await svg.click({ position: { x, y: box.height / 2 } });
+  await expect(demo.getByTestId("nl-status")).toContainText("3/4");
+});
+
+test("넓이 모형: 칸을 누르면 색칠 개수가 바뀐다", async ({ page }) => {
+  const demo = page.getByTestId("demo-area-model");
+  await expect(demo.getByTestId("area-status")).toContainText("6칸");
+  await demo.getByTestId("cell-11").click();
+  await expect(demo.getByTestId("area-status")).toContainText("7칸");
+});

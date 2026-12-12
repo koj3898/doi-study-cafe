@@ -1,6 +1,58 @@
 import { expect, test } from "@playwright/test";
 
-test("첫 화면에 제목이 보인다", async ({ page }) => {
+const NODE = "m.e5.frac.simplify";
+
+test("처음 시작: 새 개념 카드 하나, 시작 한 번으로 학습 화면", async ({ page }) => {
+  await page.goto("/dev/home/new");
+  await expect(page.getByRole("heading", { name: "도이야, 오늘은 뭘 해 볼까?" })).toBeVisible();
+  const cards = page.getByRole("region", { name: "오늘의 추천" }).getByRole("button");
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toHaveAccessibleName(/새 개념 약분/);
+  await expect(page.getByText(/일 연속/)).toHaveCount(0);
+  await page.getByRole("button", { name: /시작/ }).click(); // 터치 1번
+  await expect(page).toHaveURL(new RegExp(`/learn/${NODE}$`));
+});
+
+test("학습 중: 연속 학습일이 보인다", async ({ page }) => {
+  await page.goto("/dev/home/learning");
+  await expect(page.getByText("🔥 3일 연속")).toBeVisible();
+  await expect(page.getByRole("region", { name: "오늘의 추천" }).getByRole("button").first()).toHaveAccessibleName(/새 개념/);
+});
+
+test("복습 있음: 복습 카드, 다른 개념 고르기로 바꿔 3번 안에 학습 시작", async ({ page }) => {
+  await page.goto("/dev/home/review");
+  const region = page.getByRole("region", { name: "오늘의 추천" });
+  await expect(region.getByRole("button").first()).toHaveAccessibleName(/복습 약분/);
+  await page.getByRole("button", { name: /다른 개념 고르기/ }).click(); // 1
+  await page.getByRole("region", { name: "개념 목록" }).getByRole("button", { name: /약분/ }).click(); // 2
+  await expect(region.getByRole("button").first()).toHaveAccessibleName(/약분/);
+  await page.getByRole("button", { name: /시작/ }).click(); // 3
+  await expect(page).toHaveURL(new RegExp(`/learn/${NODE}$`));
+});
+
+test("오늘 목표 시간은 기본 30분, 고르면 다시 열어도 유지", async ({ page }) => {
+  await page.goto("/dev/home/new");
+  await expect(page.getByRole("radio", { name: "30분" })).toBeChecked();
+  await page.getByText("20분").click();
+  await expect(page.getByRole("radio", { name: "20분" })).toBeChecked();
+  await page.reload();
+  await expect(page.getByRole("radio", { name: "20분" })).toBeChecked();
+});
+
+test("Supabase 연결 전에는 / 가 미리보기 홈을 보여 준다", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "DOI STUDY CAFE" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /오늘은 뭘 해 볼까/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /시작/ })).toBeEnabled();
+});
+
+test("아이 로그인 화면: PIN 4자리를 눌러야 들어가기가 켜진다", async ({ page }) => {
+  await page.goto("/login");
+  const enter = page.getByRole("button", { name: /들어가기/ });
+  await expect(enter).toBeDisabled();
+  for (const k of ["1", "2", "3"]) await page.getByRole("button", { name: k, exact: true }).click();
+  await expect(enter).toBeDisabled();
+  await page.getByRole("button", { name: "4", exact: true }).click();
+  await expect(enter).toBeEnabled();
+  await page.getByRole("button", { name: "지우기" }).click();
+  await expect(enter).toBeDisabled();
 });

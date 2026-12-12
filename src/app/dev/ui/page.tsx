@@ -1,0 +1,114 @@
+import { BigButton } from "@/components/ui/BigButton";
+import { Card } from "@/components/ui/Card";
+import { FEEDBACK_TEXT, FeedbackBubble } from "@/components/ui/FeedbackBubble";
+import { ListenButton } from "@/components/ui/ListenButton";
+import { MathText } from "@/components/ui/MathText";
+import { ProgressBar } from "@/components/ui/ProgressBar";
+import { StageStepper } from "@/components/ui/StageStepper";
+import type { FeedbackKey } from "@/lib/engine/grade";
+import { VisualRenderer } from "@/components/visual/VisualRenderer";
+import { loadNode } from "@/lib/content/loader";
+import type { VisualBlock } from "@/lib/content/types";
+import { FractionDemo } from "./FractionDemo";
+
+export const metadata = { title: "UI 견본 | DOI STUDY CAFE" };
+
+const sampleMd = "$\\frac{6}{8}$ 을 분수 막대로 나타냈어. 두 조각씩 묶으면 **분모가 4인 분수**로 어떻게 쓸 수 있을까?";
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="flex flex-col gap-4">
+      <h2 className="text-2xl font-bold">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+export default function UiGallery() {
+  const node = loadNode("m.e5.frac.simplify");
+  const nodeVisuals: VisualBlock[] = [
+    ...node.stages.concept.intro.filter((b): b is VisualBlock => b.type === "visual"),
+    ...node.stages.concept.problems.flatMap((p) => (p.visual ? [p.visual] : [])),
+  ];
+  return (
+    <main className="mx-auto flex w-full max-w-5xl flex-col gap-10 p-8">
+      <h1 className="text-3xl font-bold">공통 UI 견본</h1>
+
+      <Section title="영역 색">
+        <div className="grid grid-cols-4 gap-4">
+          {[
+            ["수와 연산", "bg-number"],
+            ["변화와 관계", "bg-change"],
+            ["도형과 측정", "bg-geometry"],
+            ["자료와 가능성", "bg-data"],
+          ].map(([label, bg]) => (
+            <div key={label} className={`${bg} rounded-2xl p-4 text-center font-semibold text-white`}>{label}</div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="단계 표시 (StageStepper)">
+        <StageStepper current="reallife" passed={["concept", "principle"]} />
+      </Section>
+
+      <Section title="주 행동 버튼 (BigButton)">
+        <div className="flex gap-4">
+          <BigButton icon="▶">시작</BigButton>
+          <BigButton disabled>확인</BigButton>
+        </div>
+      </Section>
+
+      <Section title="지문 (MathText + ListenButton)">
+        <Card className="flex items-start gap-4">
+          <MathText md={sampleMd} className="flex-1 text-xl" />
+          <ListenButton text={sampleMd} />
+        </Card>
+      </Section>
+
+      <Section title="분수 입력 (FractionInput)">
+        <Card>
+          <FractionDemo />
+        </Card>
+      </Section>
+
+      <Section title="피드백 (FeedbackBubble)">
+        <div className="grid grid-cols-2 gap-3">
+          {(Object.keys(FEEDBACK_TEXT) as FeedbackKey[]).map((k) => (
+            <FeedbackBubble key={k} feedbackKey={k} />
+          ))}
+        </div>
+      </Section>
+
+      <Section title="시각 도구: 분수 막대 (묶기)">
+        <Card data-testid="demo-fraction-bar">
+          <VisualRenderer block={{ type: "visual", tool: "fraction-bar", config: { bars: [[6, 8], [3, 4]], groupable: true, interactive: true } }} />
+        </Card>
+      </Section>
+
+      <Section title="시각 도구: 수직선 (끌어 놓기)">
+        <Card data-testid="demo-number-line">
+          <VisualRenderer block={{ type: "visual", tool: "number-line", config: { min: 0, max: 2, divisions: 4, marks: [[3, 4]], draggable: true } }} />
+        </Card>
+      </Section>
+
+      <Section title="시각 도구: 넓이 모형 (겹쳐 보기)">
+        <Card data-testid="demo-area-model">
+          <VisualRenderer block={{ type: "visual", tool: "area-model", config: { rows: 3, cols: 4, shadedRows: 2, shadedCols: 3, overlay: { rows: 3, cols: 2 }, interactive: true } }} />
+        </Card>
+      </Section>
+
+      <Section title="예시 노드(약분)의 시각 자료 그대로">
+        {nodeVisuals.map((block, i) => (
+          <Card key={i}>
+            <VisualRenderer block={block} />
+          </Card>
+        ))}
+      </Section>
+
+      <Section title="진행 막대 (ProgressBar)">
+        <ProgressBar value={65} label="약분 숙달도" />
+        <ProgressBar value={2} max={3} label="오늘 할 일" color="var(--color-geometry)" />
+      </Section>
+    </main>
+  );
+}
