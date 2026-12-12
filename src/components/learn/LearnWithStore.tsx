@@ -4,12 +4,13 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { ConceptNode } from "@/lib/content/types";
 import { createClient } from "@/lib/db/client";
+import { isSupabaseConfigured } from "@/lib/db/env";
 import { localProgressStore, type ProgressStore } from "@/lib/progress/store";
 import { createSupabaseProgressStore } from "@/lib/progress/supabase-store";
 import { syncMyRewards } from "@/app/actions/rewards";
 import { LearnSession } from "./LearnSession";
 
-const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+const configured = isSupabaseConfigured();
 
 /** 저장 실패가 학습 화면을 멈추지 않도록 오류는 기록만 한다 */
 function safe(store: ProgressStore): ProgressStore {
