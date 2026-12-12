@@ -3,7 +3,7 @@ import { join, relative } from "node:path";
 import { validateConceptNode } from "../src/lib/content/validate";
 
 const root = join(process.cwd(), "content");
-const skipDirs = new Set([join(root, "schema")]);
+const skipDirs = new Set([join(root, "schema"), join(root, "meta")]);
 
 function walk(dir: string): string[] {
   if (skipDirs.has(dir)) return [];

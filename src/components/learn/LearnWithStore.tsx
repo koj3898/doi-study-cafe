@@ -6,6 +6,7 @@ import type { ConceptNode } from "@/lib/content/types";
 import { createClient } from "@/lib/db/client";
 import { localProgressStore, type ProgressStore } from "@/lib/progress/store";
 import { createSupabaseProgressStore } from "@/lib/progress/supabase-store";
+import { syncMyRewards } from "@/app/actions/rewards";
 import { LearnSession } from "./LearnSession";
 
 const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
@@ -46,5 +47,5 @@ export function LearnWithStore({ node }: { node: ConceptNode }) {
   }, [router]);
 
   if (!store) return <main className="flex flex-1 items-center justify-center text-2xl">불러오는 중…</main>;
-  return <LearnSession node={node} store={store} />;
+  return <LearnSession node={node} store={store} afterSave={configured ? syncMyRewards : undefined} />;
 }

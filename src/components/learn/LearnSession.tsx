@@ -14,9 +14,16 @@ import type { ConceptNode, IntroBlock, VisualBlock } from "@/lib/content/types";
 import { grade, type Response } from "@/lib/engine/grade";
 import { HINT_EMPHASIS_AFTER, currentProblem, initSession, reduce, stageName, stageOutcome } from "@/lib/learn/session";
 import { localProgressStore, type ProgressStore } from "@/lib/progress/store";
+import type { RewardSummary } from "@/lib/rewards/server";
+import { RewardSummaryView } from "@/components/rewards/RewardSummaryView";
 import { AnswerInput } from "./AnswerInput";
 
-type Props = { node: ConceptNode; store?: ProgressStore };
+type Props = {
+  node: ConceptNode;
+  store?: ProgressStore;
+  /** 저장 뒤 포인트·레벨 요약을 받아 온다 (로그인했을 때만) */
+  afterSave?: () => Promise<RewardSummary | null>;
+};
 
 function IntroBlocks({ blocks }: { blocks: IntroBlock[] }) {
   return (
@@ -35,11 +42,13 @@ function IntroBlocks({ blocks }: { blocks: IntroBlock[] }) {
   );
 }
 
-export function LearnSession({ node, store = localProgressStore }: Props) {
+export function LearnSession({ node, store = localProgressStore, afterSave }: Props) {
   const [state, dispatch] = useReducer((s: ReturnType<typeof initSession>, a: Parameters<typeof reduce>[2]) => reduce(node, s, a), undefined, initSession);
   const [response, setResponse] = useState<Response | null>(null);
   const startedAt = useRef(0);
   const [inputKey, setInputKey] = useState(0);
+  const [summary, setSummary] = useState<RewardSummary | null>(null);
+  const [saving, setSaving] = useState(false);
   const router = useRouter();
 
   const stage = stageName(state);
@@ -90,6 +99,9 @@ export function LearnSession({ node, store = localProgressStore }: Props) {
     </header>
   );
 
+  // ---- 포인트·레벨 요약 ----
+  if (summary) return <RewardSummaryView summary={summary} onDone={() => router.push("/")} />;
+
   // ---- 노드 완료 ----
   if (state.phase === "node-done") {
     return (
@@ -113,10 +125,13 @@ export function LearnSession({ node, store = localProgressStore }: Props) {
           ))}
         </div>
         <BigButton
-          disabled={!state.confidence}
-          onClick={() => {
-            void store.saveNodeResult({ nodeId: node.id, passedStages: state.passed, confidence: state.confidence ?? null, finishedAt: new Date().toISOString() });
-            router.push("/");
+          disabled={!state.confidence || saving}
+          onClick={async () => {
+            setSaving(true);
+            await store.saveNodeResult({ nodeId: node.id, passedStages: state.passed, confidence: state.confidence ?? null, finishedAt: new Date().toISOString() });
+            const result = afterSave ? await afterSave().catch(() => null) : null;
+            if (result && (result.gainedTotal > 0 || result.newBadges.length > 0)) setSummary(result);
+            else router.push("/");
           }}
         >
           저장하고 나가기

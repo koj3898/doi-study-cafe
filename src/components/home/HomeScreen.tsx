@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
 import { BigButton } from "@/components/ui/BigButton";
 import { ListenButton } from "@/components/ui/ListenButton";
+import { LevelBadge } from "@/components/rewards/LevelBadge";
 import { chooseNode, moveCard, type CardKind, type HomeCard, type HomeData } from "@/lib/home/cards";
 import { vocative } from "@/lib/home/greeting";
 
@@ -89,6 +90,8 @@ export function HomeScreen({ data }: { data: HomeData }) {
           </span>
         )}
       </header>
+
+      {data.reward && <LevelBadge level={data.reward.level} available={data.reward.available} />}
 
       {cards.length > 0 ? (
         <section aria-label="오늘의 추천" className="flex flex-col gap-3">

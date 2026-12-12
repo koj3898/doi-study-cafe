@@ -7,8 +7,12 @@ export type HomeCard = { kind: CardKind; nodeId: string; title: string; summary:
 
 export type NodeChoice = { nodeId: string; title: string; summary: string; status: "learning" | "mastered" | "review" };
 
+export type HomeReward = { level: import("@/lib/rewards/level").LevelInfo; available: number };
+
 export type HomeData = {
   nickname: string;
+  /** 로그인한 아이만 */
+  reward?: HomeReward;
   streak: number;
   cards: HomeCard[];
   choices: NodeChoice[];

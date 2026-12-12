@@ -1,6 +1,7 @@
 import type { ConceptNode } from "@/lib/content/types";
 import { DAY_MS } from "@/lib/engine/config";
 import { curriculumOrder, recommendToday, unlockReady, type NodeProgress } from "@/lib/engine/mastery";
+import { levelFromXp } from "@/lib/rewards/level";
 import { buildCards, buildChoices, type HomeData } from "./cards";
 
 /** 화면 점검·테스트용 진도 상태 3가지 (실제 아이 데이터 아님) */
@@ -27,8 +28,10 @@ export function fixtureHomeData(state: FixtureState, nodes: ConceptNode[], now: 
     streak = 5;
   }
 
+  const xp = { new: 0, learning: 250, review: 820 }[state];
   return {
     nickname: "도이",
+    reward: { level: levelFromXp(xp), available: Math.max(0, xp - 300) },
     streak,
     cards: buildCards(recommendToday(progress, order, now), nodes),
     choices: buildChoices(progress, nodes, order),
