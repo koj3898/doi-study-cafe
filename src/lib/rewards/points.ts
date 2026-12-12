@@ -32,7 +32,8 @@ export type EventKind =
   | "gifted_try"
   | "gifted1"
   | "gifted2"
-  | "gifted3";
+  | "gifted3"
+  | "challenge";
 
 /** 받을 만한 포인트 하나. key 가 같으면 한 번만 준다. */
 export type PointEvent = { key: string; kind: EventKind; points: number; day: string; node_id: string | null };
@@ -97,6 +98,12 @@ export function deservedEvents({ attempts, progress, passRules, existing, now }:
       const n = streakAt.get(d) ?? 1;
       const bonus = POINTS.streak[n];
       if (bonus) push({ key: `streak${n}:${d}`, kind: `streak${n}` as EventKind, points: bonus, day: d, node_id: null });
+    }
+
+    if (a.stage === "challenge") {
+      // 단원 도전: 문제당 한 번 80점. 다른 포인트(정답·다시 도전)는 주지 않는다 (T12 §6)
+      if (a.result === "correct") push({ key: `challenge:${node}:${a.problem_id}`, kind: "challenge", points: POINTS.challengeSolved, day: d, node_id: node });
+      continue;
     }
 
     if (a.stage === "deepen") push({ key: `deepen:${node}:${d}`, kind: "deepen", points: POINTS.deepenStarted, day: d, node_id: node });
@@ -166,13 +173,19 @@ export function deservedEvents({ attempts, progress, passRules, existing, now }:
 }
 
 /** 이미 받은 것은 빼고, 하루 상한을 넘는 것은 그날 더 주지 않는다 */
-export function selectNewEvents(candidates: PointEvent[], existing: Pick<PointEvent, "key" | "day" | "points">[]): PointEvent[] {
+export function selectNewEvents(candidates: PointEvent[], existing: Pick<PointEvent, "key" | "day" | "points" | "kind">[]): PointEvent[] {
   const have = new Set(existing.map((e) => e.key));
   const dayTotal = new Map<string, number>();
-  for (const e of existing) dayTotal.set(e.day, (dayTotal.get(e.day) ?? 0) + e.points);
+  for (const e of existing) if (e.kind !== "challenge") dayTotal.set(e.day, (dayTotal.get(e.day) ?? 0) + e.points);
   const out: PointEvent[] = [];
   for (const c of candidates) {
     if (have.has(c.key)) continue;
+    if (c.kind === "challenge") {
+      // 단원 도전 포인트는 하루 상한에 넣지 않는다 (드물고 어려운 문제)
+      have.add(c.key);
+      out.push(c);
+      continue;
+    }
     const total = dayTotal.get(c.day) ?? 0;
     if (total + c.points > POINTS.dailyCap) continue;
     dayTotal.set(c.day, total + c.points);
@@ -182,10 +195,25 @@ export function selectNewEvents(candidates: PointEvent[], existing: Pick<PointEv
   return out;
 }
 
-export type BadgeId = "first-node" | "first-mastered" | "streak-7" | "stage-perfect" | "retry-10" | "review-5" | "deepen-first" | "thinker-5" | "summit" | "team-week";
+export type BadgeId =
+  | "first-node"
+  | "first-mastered"
+  | "streak-7"
+  | "stage-perfect"
+  | "retry-10"
+  | "review-5"
+  | "deepen-first"
+  | "thinker-5"
+  | "summit"
+  | "team-week"
+  | "together-conquer"
+  | `ch-${string}`;
+
+/** 단원 배지 판정에 필요한 단원 도전 정보 */
+export type ChallengeBadgeRule = { id: string; badgeId: string; problemIds: string[] };
 
 /** 받을 만한 배지 (하루 상한과 무관하게 모든 후보 기준) */
-export function earnedBadges(events: Pick<PointEvent, "kind">[]): BadgeId[] {
+export function earnedBadges(events: (Pick<PointEvent, "kind"> & { key?: string })[], challenges: ChallengeBadgeRule[] = []): BadgeId[] {
   const count = (...kinds: EventKind[]) => events.filter((e) => kinds.includes(e.kind)).length;
   const out: BadgeId[] = [];
   if (count("node", "review") >= 1) out.push("first-node");
@@ -197,6 +225,10 @@ export function earnedBadges(events: Pick<PointEvent, "kind">[]): BadgeId[] {
   if (count("deepen") >= 1) out.push("deepen-first");
   if (count("gifted1") >= 5) out.push("thinker-5");
   if (count("gifted3") >= 1) out.push("summit");
+  const keys = new Set(events.map((e) => e.key));
+  for (const c of challenges) {
+    if (c.problemIds.length > 0 && c.problemIds.every((pid) => keys.has(`challenge:${c.id}:${pid}`))) out.push(c.badgeId as BadgeId);
+  }
   return out;
 }
 
