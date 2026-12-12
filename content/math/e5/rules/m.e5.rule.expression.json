@@ -1,0 +1,628 @@
+{
+  "id": "m.e5.rule.expression",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "change-relation",
+  "title": "대응 관계를 식으로 나타내기",
+  "summary": "두 양을 □, △ 같은 기호로 나타내어 대응 관계를 식으로 쓴다. 하나의 관계를 두 가지 식으로 쓸 수 있다.",
+  "prerequisites": [
+    "m.e5.rule.relation"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "세발자전거 수를 □, 바퀴 수를 △ 라고 하면 둘 사이의 관계를 **식**으로 쓸 수 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "area-model",
+          "config": {
+            "rows": 3,
+            "cols": 3
+          }
+        },
+        {
+          "type": "text",
+          "md": "△ = □ × 3. 거꾸로 □ = △ ÷ 3 으로도 쓸 수 있어. 기호는 ○, ◇ 처럼 무엇을 써도 괜찮아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "한 상자에 구슬이 8개씩 들어 있어. 상자 수를 □, 구슬 수를 △ 라고 할 때 알맞은 식을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "△ = □ × 8",
+              "△ = □ + 8",
+              "□ = △ × 8"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "add-vs-multiply"
+            },
+            {
+              "value": 2,
+              "misconception": "swap-roles"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "△ = □ + 6 에서 □ 가 9이면 △ 는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "□ 자리에 9를 넣어.",
+            "△ = 9 + 6.",
+            "9 + 6 은?"
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "◇ = ○ × 4 에서 ◇ 가 36이면 ○ 는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "○ × 4 = 36 이야.",
+            "거꾸로 ○ = 36 ÷ 4.",
+            "36 ÷ 4 는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 144,
+              "misconception": "inverse-wrong"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "하나의 대응 관계는 두 가지 식으로 쓸 수 있어. △ = □ × 3 이면 □ = △ ÷ 3. **반대 계산**(× ↔ ÷, + ↔ −)을 하면 돼."
+        },
+        {
+          "type": "text",
+          "md": "식을 쓰면 표에 없는 수도 바로 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "△ = □ × 5 와 같은 관계를 나타내는 식을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "□ = △ ÷ 5",
+              "□ = △ × 5",
+              "△ = □ + 5",
+              "□ = △ − 5"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "swap-roles"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "□ 가 1, 2, 3, 4 일 때 △ 가 4, 5, 6, 7 이야. 알맞은 식을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "△ = □ + 3",
+              "△ = □ × 4",
+              "□ = △ + 3"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "first-pair-only"
+            },
+            {
+              "value": 2,
+              "misconception": "swap-roles"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "대응 관계를 표 대신 식으로 나타내면 좋은 점을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "표에 없는 큰 수도 바로 구할 수 있다고 했나요?",
+              "관계를 짧고 정확하게 나타낼 수 있다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속 두 양에 기호를 붙여 식으로 나타내 보자. 무엇을 □, 무엇을 △ 로 했는지 꼭 정해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "기차가 한 시간에 60 km씩 달려. 달린 시간을 ○, 달린 거리를 ◇ 라고 할 때 알맞은 식을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "◇ = ○ × 60",
+              "◇ = ○ + 60",
+              "○ = ◇ × 60"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "add-vs-multiply"
+            },
+            {
+              "value": 2,
+              "misconception": "swap-roles"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "올해 내 나이를 □, 3년 뒤 내 나이를 △ 라고 하면 △ = □ + 3 이야. △ 가 14이면 □ 는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 11
+          },
+          "hints": [
+            "거꾸로: □ = △ − 3.",
+            "14 − 3 을 계산해.",
+            "11일까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 17,
+              "misconception": "inverse-wrong"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "색 테이프가 1 m에 400원이야. 길이를 □ (m), 값을 △ (원)라고 하면 △ = □ × 400 이야. 2800원어치는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "□ = △ ÷ 400.",
+            "2800 ÷ 400 을 계산해.",
+            "28 ÷ 4 와 같아."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "식에 수를 넣거나, 반대 계산으로 거꾸로 구해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "△ = □ × 7 에서 □ 가 8이면 △ 는?",
+          "answer": {
+            "kind": "number",
+            "value": 56
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "△ = □ − 4 에서 △ 가 19이면 □ 는?",
+          "answer": {
+            "kind": "number",
+            "value": 23
+          },
+          "wrongAnswers": [
+            {
+              "value": 15,
+              "misconception": "inverse-wrong"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "□ 가 2, 4, 6, 8 일 때 △ 가 1, 2, 3, 4 이고 △ = □ ÷ 2 야. □ 가 30이면 △ 는?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          }
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "◇ = ○ × 6 에서 ◇ 가 54이면 ○ 는?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "wrongAnswers": [
+            {
+              "value": 324,
+              "misconception": "inverse-wrong"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "□ 가 1, 2, 3 일 때 △ 가 3, 5, 7 이고 △ = □ × 2 + 1 이야. □ 가 12이면 △ 는?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 단계 계산이 들어간 식도 거꾸로 풀어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "△ = □ × 3 − 2 에서 △ 가 40이면 □ 는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 14
+          },
+          "hints": [
+            "거꾸로: − 2 하기 전은 40 + 2.",
+            "□ × 3 = 42.",
+            "42 ÷ 3 은?"
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "□ 가 1, 2, 3 일 때 △ 가 2, 4, 6 이야. 이 관계를 나타내는 식이 **아닌** 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "△ = □ × 2",
+              "□ = △ ÷ 2",
+              "△ = □ + □",
+              "△ = □ + 2"
+            ],
+            "correct": [
+              3
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "모르는 수를 글자로 쓴 사람들",
+      "md": "1591년 프랑스의 비에트는 모르는 수를 A, E 같은 모음 글자로 나타냈고, 1637년 데카르트는 책 『기하학』에서 모르는 수를 x, y, z 로 썼어. 우리가 □, △ 를 쓰는 것처럼, 글자를 쓰면 관계를 짧고 정확하게 나타낼 수 있어. 중학교에서는 □ 대신 x 를 쓰게 될 거야.",
+      "sources": [
+        "https://mathshistory.st-andrews.ac.uk/Miller/mathsym/variables/"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "□ 와 △ 의 비밀",
+      "md": "□ 가 1, 2, 3, 4 일 때 △ 가 1, 4, 9, 16 이야. □ 가 5이면 △ 는? 식으로 어떻게 나타낼 수 있을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "add-vs-multiply",
+      "description": "몇 배인 관계를 몇 큰 관계로 봄",
+      "hint": "두 양을 짝지어 3쌍 이상 써 보고 더하기·곱하기를 모두 확인하게 한다."
+    },
+    {
+      "id": "first-pair-only",
+      "description": "첫 번째 짝만 보고 규칙을 정함",
+      "hint": "찾은 규칙이 모든 짝에 맞는지 하나씩 확인하게 한다."
+    },
+    {
+      "id": "swap-roles",
+      "description": "두 양의 자리를 바꾸어 식을 씀",
+      "hint": "식에 수를 넣어 표의 짝과 맞는지 확인하게 한다."
+    },
+    {
+      "id": "inverse-wrong",
+      "description": "거꾸로 구할 때 반대 계산 대신 같은 계산을 함",
+      "hint": "△ 에서 □ 를 구할 때는 반대 계산(+ ↔ −, × ↔ ÷)을 하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "식을 이용해서 **거꾸로** 구하고, 조건에 맞는 수를 세어 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "△ = □ × 4 − 3 이고 □ 는 자연수야. △ 가 두 자리 수가 되는 □ 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 22
+            },
+            "hints": [
+              "△ 가 가장 작은 두 자리 수 10 이상이 되는 □ 부터 찾아봐.",
+              "□ = 4 이면 13, □ = 3 이면 9.",
+              "□ = 25 이면 97, □ = 26 이면 101. 4부터 25까지 몇 개?"
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "□ = 4 일 때 13, □ = 25 일 때 97. 4부터 25까지 **22개**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "□ + △ = 20 이고 △ = □ × 3 이야. □ 는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "△ 자리에 □ × 3 을 넣으면 □ + □ × 3 = 20.",
+              "□ 가 4개 있는 것과 같아.",
+              "□ × 4 = 20."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "□ + □ × 3 = □ × 4 = 20 → □ = **5**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "한 개 300원인 지우개 □ 개와 500원인 자 1개를 샀을 때 값을 △ 원이라고 하면 △ = □ × 300 + 500 이야. 3500원을 냈다면 지우개는 몇 개 샀을까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "거꾸로: + 500 하기 전은 3500 − 500.",
+              "□ × 300 = 3000.",
+              "3000 ÷ 300 은?"
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "(3500 − 500) ÷ 300 = **10**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "두 식을 **비교**하고 조건에 맞는 짝을 빠짐없이 찾아보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "△ = □ × □ − □ 에서 △ 가 72이면 □ 는 얼마일까? (□ 는 자연수)",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "□ × □ − □ = □ × (□ − 1) 이야.",
+              "연속한 두 수의 곱이 72인 경우를 찾아봐.",
+              "8 × 9 = 72."
+            ],
+            "tags": [
+              "logic",
+              "number-theory"
+            ],
+            "solution": "□ × (□ − 1) = 72 = 9 × 8 → □ = **9**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "두 식 △ = □ × 3 + 4 와 △ = □ × 5 − 8 에서 △ 가 같아지는 □ 는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "□ 에 1, 2, 3, … 을 넣어 두 식의 값을 표로 비교해 봐.",
+              "두 번째 식이 □ 가 1 커질 때마다 2씩 더 빨리 커져.",
+              "□ = 6 이면 22와 22."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "표로 비교하면 □ = 6 에서 둘 다 22. 답 **6**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "□ × △ = 36 을 만족하는 자연수 (□, △) 짝은 모두 몇 쌍일까? ((4, 9)와 (9, 4)는 다른 짝으로 센다)",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "□ 는 36의 약수야.",
+              "36의 약수 1, 2, 3, 4, 6, 9, 12, 18, 36.",
+              "□ 가 정해지면 △ 도 하나로 정해져."
+            ],
+            "tags": [
+              "combinatorics",
+              "number-theory"
+            ],
+            "solution": "□ 는 36의 약수 9개 중 하나이고 △ = 36 ÷ □ 로 정해진다. **9쌍**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 식 속에 숨은 **규칙성**을 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "△ = □ × 7 + 3 이고 □ 는 1부터 100까지의 자연수야. △ 가 5의 배수가 되는 □ 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "□ = 1, 2, 3, … 을 넣어 △ 가 5의 배수인지 표로 확인해 봐.",
+              "□ = 1 이면 10, □ = 6 이면 45, □ = 11 이면 80.",
+              "□ 가 5씩 커질 때마다 다시 5의 배수가 돼. 1, 6, 11, … , 96 은 몇 개?"
+            ],
+            "tags": [
+              "number-theory",
+              "pattern"
+            ],
+            "solution": "□ = 1 에서 10, 이후 □ 가 5 늘 때마다 △ 는 35씩 늘어 5의 배수가 유지된다. 1, 6, …, 96 → **20개**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "△ = □ × □ × □ 와 ◇ = □ × 50 에서 △ 가 ◇ 보다 처음으로 커지는 자연수 □ 는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "양쪽을 □ 로 나누면 □ × □ 와 50 을 비교하는 것과 같아.",
+              "7 × 7 = 49, 8 × 8 = 64.",
+              "□ = 7 이면 343 < 350, □ = 8 이면?"
+            ],
+            "tags": [
+              "logic",
+              "pattern"
+            ],
+            "solution": "□ × □ × □ > □ × 50 은 □ × □ > 50 과 같다. 7 × 7 = 49, 8 × 8 = 64 → **8**. (8 × 8 × 8 = 512 > 400)"
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "어떤 대응 관계가 △ = □ × ★ + ● (★, ● 는 정해진 자연수)의 꼴이야. □ = 3 일 때 △ = 17, □ = 7 일 때 △ = 37 이야. □ = 20 일 때 △ 는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 102
+            },
+            "hints": [
+              "□ 가 4 커질 때 △ 는 20 커졌어.",
+              "□ 가 1 커질 때 △ 는 5 커져. ★ = 5.",
+              "17 = 3 × 5 + ● 이니까 ● = 2."
+            ],
+            "tags": [
+              "logic",
+              "pattern"
+            ],
+            "solution": "□ 가 4 늘 때 △ 가 20 늘었으니 ★ = 5, ● = 17 − 15 = 2. △ = 20 × 5 + 2 = **102**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
