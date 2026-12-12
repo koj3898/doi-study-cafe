@@ -33,18 +33,24 @@ export function AnswerInput({ problem, disabled, onChange }: Props) {
   }
 }
 
+/** 수 하나 입력: "25,000"처럼 세 자리마다 쓴 쉼표는 빼고 읽는다. 소수점도 받는다. */
+export function parseNumberInput(text: string): number | null {
+  const v = text.trim();
+  if (v === "") return null;
+  const plain = /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(v) ? v.replace(/,/g, "") : v;
+  const n = Number(plain);
+  return Number.isFinite(n) ? n : null;
+}
+
 function NumberAnswer({ disabled, onChange }: { disabled: boolean; onChange: (r: Response) => void }) {
   return (
     <input
       type="text"
-      inputMode="numeric"
+      inputMode="decimal"
       aria-label="답"
       disabled={disabled}
       className="h-16 w-48 rounded-xl border-2 border-line px-4 text-3xl font-bold"
-      onChange={(e) => {
-        const v = e.target.value.trim();
-        onChange({ kind: "number", value: v === "" || Number.isNaN(Number(v)) ? null : Number(v) });
-      }}
+      onChange={(e) => onChange({ kind: "number", value: parseNumberInput(e.target.value) })}
     />
   );
 }

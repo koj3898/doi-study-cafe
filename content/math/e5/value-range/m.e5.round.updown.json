@@ -1,0 +1,600 @@
+{
+  "id": "m.e5.round.updown",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "number-operation",
+  "title": "올림과 버림",
+  "summary": "구하려는 자리 아래 수를 올려서 나타내면 올림, 버려서 나타내면 버림이다.",
+  "prerequisites": [
+    "m.e5.range.interval"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**올림**: 구하려는 자리 아래에 0 이 아닌 숫자가 있으면 그 자리 숫자를 1 크게 하고, 아래는 모두 0 으로 해."
+        },
+        {
+          "type": "text",
+          "md": "**버림**: 구하려는 자리 아래 숫자를 모두 0 으로 해. 예: 1234 를 십의 자리까지 올림하면 1240, 버림하면 1230."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "3462 를 올림하여 백의 자리까지 나타내면?",
+          "answer": {
+            "kind": "number",
+            "value": 3500
+          },
+          "hints": [
+            "백의 자리 숫자는 4.",
+            "아래에 62 가 있으니 4 를 5 로.",
+            "3500 일까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3400,
+              "misconception": "updown-confuse"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "3462 를 버림하여 백의 자리까지 나타내면?",
+          "answer": {
+            "kind": "number",
+            "value": 3400
+          },
+          "hints": [
+            "백의 자리 아래를 모두 0 으로.",
+            "62 를 버려.",
+            "3400 일까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3500,
+              "misconception": "updown-confuse"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "5700 을 올림하여 백의 자리까지 나타내면?",
+          "answer": {
+            "kind": "number",
+            "value": 5700
+          },
+          "hints": [
+            "백의 자리 아래 숫자를 봐.",
+            "00 이라 올릴 것이 없어.",
+            "그대로일까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5800,
+              "misconception": "roundup-zero"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "소수도 똑같아. 예: 2.37 을 올림하여 소수 첫째 자리까지 나타내면 2.4, 버림하면 2.3."
+        },
+        {
+          "type": "text",
+          "md": "올림한 수는 처음 수와 같거나 크고, 버림한 수는 처음 수와 같거나 작아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "4.21 을 올림하여 소수 첫째 자리까지 나타내면?",
+          "answer": {
+            "kind": "number",
+            "value": 4.3
+          },
+          "hints": [
+            "소수 첫째 자리 숫자는 2.",
+            "아래에 1 이 있으니 2 를 3 으로.",
+            "4.3 일까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4.2,
+              "misconception": "updown-confuse"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "7.89 를 버림하여 일의 자리까지 나타내면?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "일의 자리 아래를 모두 버려.",
+            "소수 부분을 버려.",
+            "7 일까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "updown-confuse"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "올림과 버림이 어떻게 다른지, 결과가 처음 수보다 커지는지 작아지는지를 넣어 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "올림은 같거나 커진다고 했나요?",
+              "버림은 같거나 작아진다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "모자라면 안 될 때는 올림, 남는 것을 쓸 수 없을 때는 버림을 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "학생 143명이 한 대에 10명씩 탈 수 있는 보트에 모두 타려고 해. 보트는 적어도 몇 대 필요할까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "14대에는 140명만 타.",
+            "남은 3명도 타야 해.",
+            "올림해야 해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 14,
+              "misconception": "updown-confuse"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "사과 287개를 한 상자에 10개씩 담아 팔려고 해. 팔 수 있는 상자는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 28
+          },
+          "hints": [
+            "10개가 안 되는 상자는 팔 수 없어.",
+            "287 을 버림하여 십의 자리까지 → 280.",
+            "280 ÷ 10."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 29,
+              "misconception": "updown-confuse"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "8350원짜리 물건을 1000원짜리 지폐로만 사려고 해. 적어도 몇 원을 내야 할까?",
+          "answer": {
+            "kind": "number",
+            "value": 9000
+          },
+          "hints": [
+            "8000원으로는 모자라.",
+            "올림하여 천의 자리까지.",
+            "9000원 일까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8000,
+              "misconception": "updown-confuse"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "올림·버림한 결과에서 거꾸로 처음 수를 생각해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "올림하여 십의 자리까지 나타내면 450 이 되는 자연수 중 가장 작은 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 441
+          },
+          "wrongAnswers": [
+            {
+              "value": 440,
+              "misconception": "roundup-zero"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "버림하여 백의 자리까지 나타내면 600 이 되는 자연수 중 가장 큰 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 699
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "올림하여 백의 자리까지 나타내면 3000 이 되는 자연수는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "가장 작은 수는 2901.",
+            "가장 큰 수는 3000.",
+            "3000 − 2901 + 1."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "39512 를 버림하여 천의 자리까지 나타내면?",
+          "answer": {
+            "kind": "number",
+            "value": 39000
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "공책 한 권을 만드는 데 종이 7장이 필요해. 종이 100장으로 공책을 몇 권까지 만들 수 있을까?",
+          "answer": {
+            "kind": "number",
+            "value": 14
+          },
+          "hints": [
+            "100 ÷ 7 = 14 … 2.",
+            "남은 2장으로는 공책을 만들 수 없어.",
+            "버림이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 15,
+              "misconception": "updown-confuse"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "올림과 버림을 함께 써 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "어떤 자연수를 버림하여 십의 자리까지 나타내면 350, 올림하여 십의 자리까지 나타내면 360 이야. 이런 자연수는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "버림 350: 350 ~ 359.",
+            "올림 360: 351 ~ 360.",
+            "둘 다 맞는 수는?"
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "한 개에 600원인 사탕을 5000원으로 최대 몇 개 살 수 있을까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "600 × 8 = 4800.",
+            "600 × 9 = 5400 은 모자라.",
+            "8개일까?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "엘리베이터 정원과 올림",
+      "md": "엘리베이터에는 '정원 ○명'처럼 탈 수 있는 사람 수가 적혀 있어. 사람이 많으면 한 번에 다 못 타니까 몇 번 나누어 타야 하는지 생각해야 해. 이럴 때 쓰는 계산이 바로 올림이야!",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "올림·버림 카드 놀이",
+      "md": "숫자 카드 4장으로 네 자리 수를 만들고, 친구가 '백의 자리까지 올림!' 또는 '버림!'이라고 외치면 답을 말해 봐. 결과가 처음 수와 같아지는 카드 배치도 찾아봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "updown-confuse",
+      "description": "올림과 버림을 바꾸어 계산함",
+      "hint": "올림은 커지고 버림은 작아지거나 그대로인지 결과를 확인하게 한다."
+    },
+    {
+      "id": "roundup-zero",
+      "description": "아랫자리가 모두 0인데도 올림함",
+      "hint": "구하려는 자리 아래가 모두 0이면 올림해도 그대로임을 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "올림과 버림의 **결과에서 거꾸로** 생각해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "올림하여 백의 자리까지 나타내면 800, 버림하여 백의 자리까지 나타내면 700 이 되는 자연수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 99
+            },
+            "hints": [
+              "버림 700: 700 ~ 799.",
+              "올림 800: 701 ~ 800.",
+              "겹치는 수: 701 ~ 799."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "701 ~ 799 → **99**개."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "숫자 카드 2, 5, 0, 8 을 한 번씩 써서 만든 네 자리 수 중 가장 작은 수를 올림하여 백의 자리까지 나타내면?",
+            "answer": {
+              "kind": "number",
+              "value": 2100
+            },
+            "hints": [
+              "0 은 맨 앞에 올 수 없어.",
+              "가장 작은 수는 2058.",
+              "2058 을 올림하여 백의 자리까지."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "2058 → **2100**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "버림하여 십의 자리까지 나타내도 40 이고, 올림하여 십의 자리까지 나타내도 40 인 자연수는 무엇일까?",
+            "answer": {
+              "kind": "number",
+              "value": 40
+            },
+            "hints": [
+              "버림 40: 40 ~ 49.",
+              "올림 40: 31 ~ 40.",
+              "둘 다 맞는 수는 하나뿐."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**40**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "두 번 어림하거나 **범위**로 생각해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "어떤 자연수를 올림하여 십의 자리까지 나타낸 뒤, 그 수를 다시 버림하여 백의 자리까지 나타냈더니 300 이 되었어. 처음 수가 될 수 있는 가장 큰 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 390
+            },
+            "hints": [
+              "올림한 수는 300 ~ 399 중 10의 배수야.",
+              "가장 큰 것은 390.",
+              "올림하여 390 이 되는 가장 큰 수는?"
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "올림한 수가 390 일 때가 가장 크고, 390 자신이 올림해도 390 → **390**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "45인승 버스로 학생들을 모두 태우려면 버스가 적어도 6대 필요해. 학생 수가 될 수 있는 가장 많은 수와 가장 적은 수의 차는?",
+            "answer": {
+              "kind": "number",
+              "value": 44
+            },
+            "hints": [
+              "5대로 모자라야 하니 225명보다 많아.",
+              "6대로 충분하니 270명 이하.",
+              "226 ~ 270."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "270 − 226 = **44**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "올림하여 천의 자리까지 나타내면 5000 이 되는 네 자리 수 중 각 자리 숫자의 합이 10 인 수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 28
+            },
+            "hints": [
+              "4001 ~ 5000 이야. 5000 은 숫자의 합이 5.",
+              "4 □ □ □ 에서 나머지 세 숫자의 합이 6.",
+              "세 숫자의 합이 6 인 경우를 빠짐없이 세어 봐."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "세 숫자의 합이 6 인 경우 28가지 → **28**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 어림이 만드는 **차이**를 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "1 부터 100 까지의 자연수 중에서 (올림하여 십의 자리까지 나타낸 수) − (버림하여 십의 자리까지 나타낸 수) = 10 인 수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 90
+            },
+            "hints": [
+              "10의 배수는 올림과 버림이 같아.",
+              "10의 배수가 아니면 차가 10.",
+              "100 − 10."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "10의 배수 10개를 빼면 **90**개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "어떤 자연수를 올림하여 백의 자리까지 나타내면 2300, 버림하여 십의 자리까지 나타내면 2250 이야. 이런 자연수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "올림 2300: 2201 ~ 2300.",
+              "버림 2250: 2250 ~ 2259.",
+              "겹치는 수는?"
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "2250 ~ 2259 → **10**개."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "1000원짜리 지폐로만 값을 내. 2340원인 물건과 1580원인 물건을 따로따로 살 때 낸 돈과, 한꺼번에 살 때 낸 돈의 차는 몇 원일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1000
+            },
+            "hints": [
+              "따로: 3000원 + 2000원.",
+              "한꺼번에: 3920원 → 4000원.",
+              "5000 − 4000."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "5000 − 4000 = **1000**원."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

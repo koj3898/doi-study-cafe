@@ -69,3 +69,13 @@
 | 3 | m.e5.area.parallelogram | 평행사변형의 넓이 ✓ | 2 |
 | 4 | m.e5.area.triangle | 삼각형의 넓이 ✓ | 3 |
 | 5 | m.e5.area.trapezoid-rhombus | 사다리꼴과 마름모의 넓이 ✓ | 4 |
+
+## 7단원 수의 범위와 어림하기 노드 (5개, T19)
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.e5.range.inequality | 이상과 이하, 초과와 미만 ✓ | (초4) |
+| 2 | m.e5.range.interval | 수의 범위 나타내기와 활용 ✓ | 1 |
+| 3 | m.e5.round.updown | 올림과 버림 ✓ | 2 |
+| 4 | m.e5.round.half | 반올림 ✓ | 3 |
+| 5 | m.e5.round.choose | 어림하기의 활용 ✓ | 4 |
