@@ -1,0 +1,609 @@
+{
+  "id": "m.e5.mixed.add-sub-mul",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "number-operation",
+  "title": "덧셈, 뺄셈, 곱셈이 섞여 있는 식",
+  "summary": "덧셈, 뺄셈, 곱셈이 섞여 있는 식은 곱셈을 먼저 계산한다. 괄호가 있으면 괄호 안을 가장 먼저 계산한다.",
+  "prerequisites": [
+    "m.e5.mixed.add-sub",
+    "m.e5.mixed.mul-div"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "500원짜리 초콜릿 3개와 200원짜리 사탕 1개를 샀어. 모두 얼마일까?"
+        },
+        {
+          "type": "visual",
+          "tool": "area-model",
+          "config": {
+            "rows": 3,
+            "cols": 5
+          }
+        },
+        {
+          "type": "text",
+          "md": "초콜릿 값 500 × 3 은 **한 덩어리**야. 그래서 200 + 500 × 3 은 곱셈을 먼저 해서 200 + 1500 = 1700. 덧셈·뺄셈과 곱셈이 섞여 있으면 **곱셈 먼저!**"
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "20 + 5 × 3 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 35
+          },
+          "hints": [
+            "곱셈 5 × 3 을 먼저 해.",
+            "5 × 3 = 15 야.",
+            "20 + 15 는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 75,
+              "misconception": "addsub-before-muldiv"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "30 − 4 × 6 에서 **가장 먼저** 계산할 부분을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "30 − 4",
+              "4 × 6"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "addsub-before-muldiv"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "(20 + 5) × 3 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 75
+          },
+          "hints": [
+            "괄호 안 20 + 5 를 먼저 해.",
+            "20 + 5 = 25 야.",
+            "25 × 3 은?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 35,
+              "misconception": "ignore-parentheses"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "5 × 3 은 '5개씩 3묶음'이라는 하나의 양이야. 그 묶음을 먼저 구해야 다른 수와 더하거나 뺄 수 있어."
+        },
+        {
+          "type": "text",
+          "md": "순서: ① 괄호 안 ② 곱셈 ③ 덧셈·뺄셈은 앞에서부터."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "50 − 6 × 7 + 3 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 11
+          },
+          "hints": [
+            "곱셈 6 × 7 을 먼저 해.",
+            "50 − 42 + 3 이 돼.",
+            "앞에서부터 50 − 42 = 8, 8 + 3 은?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 311,
+              "misconception": "addsub-before-muldiv"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "계산 결과가 **다른** 하나를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "4 + 3 × 5",
+              "3 × 5 + 4",
+              "(4 + 3) × 5",
+              "4 + (3 × 5)"
+            ],
+            "correct": [
+              2
+            ]
+          }
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "20 + 5 × 3 에서 곱셈을 먼저 하는 이유를 '5개씩 3묶음'이라는 말을 써서 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "5 × 3 은 5개씩 3묶음이라는 하나의 양이라고 했나요?",
+              "묶음의 개수를 먼저 구해야 20과 더할 수 있다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "'몇 개씩 몇 묶음'은 곱셈으로, 낱개나 거스름돈은 덧셈·뺄셈으로 계산해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "한 묶음에 10장인 색종이 4묶음과 낱장 7장이 있어. 색종이는 모두 몇 장일까?",
+          "answer": {
+            "kind": "number",
+            "value": 47
+          },
+          "hints": [
+            "식: 10 × 4 + 7",
+            "10 × 4 = 40.",
+            "40 + 7 은?"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "1000원으로 150원짜리 사탕 4개를 사면 거스름돈은 몇 원일까?",
+          "answer": {
+            "kind": "number",
+            "value": 400
+          },
+          "hints": [
+            "식: 1000 − 150 × 4",
+            "사탕 값 150 × 4 를 먼저 구해.",
+            "1000 − 600 은?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3400,
+              "misconception": "addsub-before-muldiv"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "어린이 3명과 어른 2명이 박물관에 들어가. 어린이는 2000원, 어른은 3500원이야. 입장료는 모두 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 13000
+          },
+          "hints": [
+            "식: 2000 × 3 + 3500 × 2",
+            "곱셈 두 개를 먼저: 6000, 7000.",
+            "6000 + 7000 은?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "곱셈에 먼저 밑줄을 긋고 시작하면 실수가 줄어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "8 + 7 × 4 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 36
+          },
+          "wrongAnswers": [
+            {
+              "value": 60,
+              "misconception": "addsub-before-muldiv"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "(8 + 7) × 4 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "wrongAnswers": [
+            {
+              "value": 36,
+              "misconception": "ignore-parentheses"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "100 − 12 × 5 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "wrongAnswers": [
+            {
+              "value": 440,
+              "misconception": "addsub-before-muldiv"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "6 × 9 − 4 × 8 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 22
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "45 − (13 − 4) × 3 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "괄호 안 13 − 4 = 9 를 먼저.",
+            "그다음 곱셈 9 × 3 = 27.",
+            "45 − 27 은?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20,
+              "misconception": "ignore-parentheses"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "□ 를 거꾸로 찾고, 괄호를 넣어 원하는 답을 만들어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "□ 안에 알맞은 수를 구해 봐. 7 × □ − 15 = 41",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "− 15 를 하기 전의 수는 41 + 15 야.",
+            "7 × □ = 56.",
+            "7에 무엇을 곱하면 56일까?"
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "4 + 6 × 5 − 2 = 48 이 되도록 괄호를 넣은 식을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "(4 + 6) × 5 − 2",
+              "4 + 6 × (5 − 2)",
+              "(4 + 6) × (5 − 2)",
+              "4 + (6 × 5) − 2"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "계산기마다 답이 다르다고?",
+      "md": "간단한 계산기에 2 + 3 × 4 를 누르면 누른 순서대로 계산해서 20이 나오는 경우가 있어. 그런데 공학용 계산기나 컴퓨터는 곱셈을 먼저 해서 14를 보여 줘. 계산기를 쓸 때도 계산 순서를 알고 있어야 해!",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "2가 네 개",
+      "md": "2 □ 2 □ 2 □ 2 의 □ 에 +, −, × 를 넣어서 결과가 10이 되게 해 봐. 곱셈 먼저를 잊지 마!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "addsub-before-muldiv",
+      "description": "곱셈·나눗셈보다 앞에 있는 덧셈·뺄셈을 먼저 계산함",
+      "hint": "곱셈·나눗셈 부분에 먼저 밑줄을 긋게 한다."
+    },
+    {
+      "id": "ignore-parentheses",
+      "description": "괄호를 보지 않고 앞에서부터 계산함",
+      "hint": "괄호 안을 먼저 계산해 동그라미를 치게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "카드를 놓는 자리와 기호에 따라 결과가 어떻게 달라지는지 살펴보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "숫자 카드 2, 3, 4, 5 를 한 번씩 써서 □ + □ × □ − □ 를 만들 때 결과가 가장 큰 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 21
+            },
+            "hints": [
+              "곱하는 두 수가 클수록 결과가 커져.",
+              "곱셈 자리에 5와 4를 넣어 봐.",
+              "남은 2, 3 중 어느 것을 더하고 어느 것을 빼야 할까?"
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "곱셈에 가장 큰 두 수 5, 4 → 20. 남은 수 중 큰 3을 더하고 2를 뺀다: 3 + 5 × 4 − 2 = **21**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "어떤 수에 3을 곱하고 8을 더해야 할 것을, 잘못하여 8을 더하고 3을 곱했더니 51이 되었어. 바르게 계산한 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 35
+            },
+            "hints": [
+              "잘못한 식: (어떤 수 + 8) × 3 = 51.",
+              "어떤 수 + 8 = 17.",
+              "어떤 수는 9. 9 × 3 + 8 은?"
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "(어떤 수 + 8) × 3 = 51 → 어떤 수 + 8 = 17 → 어떤 수 = 9. 바른 계산 9 × 3 + 8 = **35**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "1 □ 2 □ 3 □ 4 의 □ 에 + 또는 × 를 넣을 때, 결과가 가장 큰 값은 얼마일까? (곱셈 먼저)",
+            "answer": {
+              "kind": "number",
+              "value": 25
+            },
+            "hints": [
+              "1은 곱하면 그대로, 더하면 1이 커져.",
+              "1 × 2 × 3 × 4 = 24 야. 더 크게 할 수 있을까?",
+              "1 + 2 × 3 × 4 를 계산해 봐."
+            ],
+            "tags": [
+              "logic",
+              "pattern"
+            ],
+            "solution": "1을 곱하면 커지지 않으니 더하고, 나머지는 곱한다: 1 + 2 × 3 × 4 = **25**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "괄호 위치와 수 고르기를 **빠짐없이** 세어 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "2 + 3 × 4 − 1 × 5 에 괄호를 **한 쌍** 넣어서 나올 수 있는 서로 다른 결과는 모두 몇 가지일까? (괄호를 넣어도 결과가 그대로인 경우도 센다) (계산하는 중간에 0보다 작아지거나 나누어떨어지지 않는 경우는 빼고 생각해.)",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "괄호를 넣지 않은 결과 9도 나올 수 있어.",
+              "(2 + 3) × 4 − 1 × 5, 2 + 3 × (4 − 1) × 5 … 하나씩 계산해 봐.",
+              "결과가 0보다 작아지는 경우는 빼. 같은 결과는 한 번만 세."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "괄호 위치 10곳을 계산하면 9, 15, 47, 57, 65 가 나오고, 2 + 3 × (4 − 1 × 5) 는 0보다 작아져 뺀다. **5가지**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "1부터 9까지의 서로 다른 숫자 세 개로 □ × □ + □ = 50 을 만들려고 해. 곱하는 두 수의 순서만 바꾼 것은 같은 것으로 볼 때, 모두 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "더하는 수는 1~9 이니까 곱은 41부터 49 사이야.",
+              "41~49 중에서 한 자리 수 두 개의 곱으로 나타낼 수 있는 수는?",
+              "42 = 6 × 7, 48 = 6 × 8 이야. 숫자가 겹치지 않는지 확인해 봐."
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "곱은 41~49. 한 자리 서로 다른 두 수의 곱은 42(6×7), 45(5×9), 48(6×8). 각각 더하는 수 8, 5, 2 → 5 × 9 + 5 는 5가 겹쳐 안 된다. 6 × 7 + 8, 6 × 8 + 2 → **2가지**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "강당에 의자를 한 줄에 8개씩 12줄 놓으려고 했는데, 그중 3줄은 2개씩 덜 놓았어. 놓은 의자는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 90
+            },
+            "hints": [
+              "모두 8개씩 놓았다면 8 × 12 개야.",
+              "덜 놓은 의자는 2 × 3 개.",
+              "96 − 6 은?"
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "8 × 12 − 2 × 3 = 96 − 6 = **90**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 큰 수끼리, 작은 수끼리 짝짓는 **전략**을 생각해 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "1 □ 2 □ 3 □ 4 □ 5 의 □ 에 + 또는 × 를 넣을 때(곱셈 먼저), 나올 수 있는 서로 다른 결과는 모두 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 14
+            },
+            "hints": [
+              "□ 가 4개이니 기호를 넣는 방법은 2 × 2 × 2 × 2 = 16가지야.",
+              "1 × 2 + … 와 1 + 2 + … 처럼, 결과가 같아지는 경우가 있어.",
+              "16가지를 모두 계산해 표로 정리하고 같은 값을 지워 봐."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "기호를 넣는 16가지를 모두 계산하면, 1 + 2 + 3 + 4 + 5 와 1 × 2 × 3 + 4 + 5 가 모두 15, 1 + 2 + 3 + 4 × 5 와 1 × 2 × 3 + 4 × 5 가 모두 26 으로 겹친다. 나머지는 모두 다르므로 16 − 2 = **14가지**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "1 □ 2 □ 3 □ 4 □ 5 □ 6 의 □ 에 + 또는 × 를 넣을 때(곱셈 먼저), 결과가 **짝수**가 되는 방법은 모두 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "곱셈으로 묶인 덩어리 안에 짝수가 하나라도 있으면 그 덩어리는 짝수야.",
+              "홀수 덩어리가 몇 개인지만 보면 돼. 홀수 덩어리가 짝수 개면 결과는 짝수.",
+              "홀수만으로 된 덩어리는 1, 3, 5 가 혼자 있거나 … 가능한 경우를 나눠 세어 봐."
+            ],
+            "tags": [
+              "number-theory",
+              "pattern"
+            ],
+            "solution": "홀수 1, 3, 5 는 양옆이 모두 + 일 때만 혼자 홀수 덩어리가 된다(짝수와 곱해지면 짝수). 1이 혼자: 첫 기호 + (2가지 중 1), 3이 혼자: 둘째·셋째 기호 모두 + (4가지 중 1), 5가 혼자: 넷째·다섯째 기호 모두 + (4가지 중 1). 혼자인 홀수가 0개 또는 2개면 짝수다. 0개 1 × 3 × 3 = 9, (1, 3) 1 × 1 × 3 = 3, (1, 5) 3, (3, 5) 1 × 1 × 1 = 1 → **16가지**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "숫자 카드 1~6 을 한 번씩 써서 □ × □ + □ × □ + □ × □ 를 만들 때, 가장 큰 값과 가장 작은 값의 차는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "가장 크게 하려면 큰 수끼리 곱해: 6 × 5 + …",
+              "가장 작게 하려면 큰 수와 작은 수를 짝지어: 6 × 1 + …",
+              "가장 큰 값 6 × 5 + 4 × 3 + 2 × 1, 가장 작은 값 6 × 1 + 5 × 2 + 4 × 3."
+            ],
+            "tags": [
+              "logic",
+              "proof"
+            ],
+            "solution": "가장 큰 값 6 × 5 + 4 × 3 + 2 × 1 = 44, 가장 작은 값 6 × 1 + 5 × 2 + 4 × 3 = 28. 차 **16**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
