@@ -6,6 +6,9 @@ import { MathText } from "@/components/ui/MathText";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { StageStepper } from "@/components/ui/StageStepper";
 import type { FeedbackKey } from "@/lib/engine/grade";
+import { VisualRenderer } from "@/components/visual/VisualRenderer";
+import { loadNode } from "@/lib/content/loader";
+import type { VisualBlock } from "@/lib/content/types";
 import { FractionDemo } from "./FractionDemo";
 
 export const metadata = { title: "UI 견본 | DOI STUDY CAFE" };
@@ -22,6 +25,11 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function UiGallery() {
+  const node = loadNode("m.e5.frac.simplify");
+  const nodeVisuals: VisualBlock[] = [
+    ...node.stages.concept.intro.filter((b): b is VisualBlock => b.type === "visual"),
+    ...node.stages.concept.problems.flatMap((p) => (p.visual ? [p.visual] : [])),
+  ];
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-10 p-8">
       <h1 className="text-3xl font-bold">공통 UI 견본</h1>
@@ -69,6 +77,32 @@ export default function UiGallery() {
             <FeedbackBubble key={k} feedbackKey={k} />
           ))}
         </div>
+      </Section>
+
+      <Section title="시각 도구: 분수 막대 (묶기)">
+        <Card data-testid="demo-fraction-bar">
+          <VisualRenderer block={{ type: "visual", tool: "fraction-bar", config: { bars: [[6, 8], [3, 4]], groupable: true, interactive: true } }} />
+        </Card>
+      </Section>
+
+      <Section title="시각 도구: 수직선 (끌어 놓기)">
+        <Card data-testid="demo-number-line">
+          <VisualRenderer block={{ type: "visual", tool: "number-line", config: { min: 0, max: 2, divisions: 4, marks: [[3, 4]], draggable: true } }} />
+        </Card>
+      </Section>
+
+      <Section title="시각 도구: 넓이 모형 (겹쳐 보기)">
+        <Card data-testid="demo-area-model">
+          <VisualRenderer block={{ type: "visual", tool: "area-model", config: { rows: 3, cols: 4, shadedRows: 2, shadedCols: 3, overlay: { rows: 3, cols: 2 }, interactive: true } }} />
+        </Card>
+      </Section>
+
+      <Section title="예시 노드(약분)의 시각 자료 그대로">
+        {nodeVisuals.map((block, i) => (
+          <Card key={i}>
+            <VisualRenderer block={block} />
+          </Card>
+        ))}
       </Section>
 
       <Section title="진행 막대 (ProgressBar)">
