@@ -74,7 +74,7 @@ ID는 한 번 정하면 바꾸지 않는다(학습 기록이 ID에 묶인다).
 
 `{ "after": "principle" | "apply", "type": "history" | "person" | "field" | "puzzle", "title": "...", "md": "...", "sources": ["url"], "reviewed": false }`
 
-`history`, `person` 카드는 `reviewed: true` (출처 확인 완료) 가 되기 전까지 화면에 노출하지 않는다.
+`reviewed: true` 가 되기 전까지 카드는 화면에 노출하지 않는다. `history`, `person` 카드는 `sources` 에 https 출처를 1개 이상 달아야 `reviewed: true` 로 올릴 수 있다(T15, 콘텐츠 테스트가 검사).
 
 ## v0.2 추가: 영재 심화 트랙 (T11)
 
