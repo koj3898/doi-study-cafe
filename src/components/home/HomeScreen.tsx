@@ -41,7 +41,7 @@ function writeGoal(v: number) {
 
 const DRAG_THRESHOLD = 12;
 
-export function HomeScreen({ data }: { data: HomeData }) {
+export function HomeScreen({ data, together = false }: { data: HomeData; together?: boolean }) {
   const router = useRouter();
   const [cards, setCards] = useState<HomeCard[]>(data.cards);
   const [picking, setPicking] = useState(false);
@@ -207,7 +207,7 @@ export function HomeScreen({ data }: { data: HomeData }) {
           {first?.kind === "resume" ? "이어 하기" : "시작"}
         </BigButton>
       </div>
-      <ChildNav current="home" />
+      <ChildNav current="home" together={together} />
     </main>
   );
 }

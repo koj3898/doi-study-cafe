@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import { signOut } from "@/app/actions/auth";
 import { decideRequest, setRewardActive } from "@/app/actions/rewards";
 import { CreateRewardForm } from "@/components/rewards/ParentRewardForms";
+import { ParentFriends } from "@/components/together/ParentFriends";
+import { loadParentFriends } from "@/lib/together/server";
 import { loadRewardStatus } from "@/lib/rewards/server";
 import { CreateChildForm, ParentAuthForms } from "@/components/home/ParentForms";
 import { getCurrentProfile } from "@/lib/auth/session";
@@ -37,10 +39,11 @@ async function ParentContent() {
   }
   const { data: kidsData } = await me.client.from("profiles").select("id, nickname").eq("guardian_id", me.profile.id).order("created_at");
   const kids = (kidsData ?? []) as { id: string; nickname: string }[];
-  const [statuses, rewardsRes, requestsRes] = await Promise.all([
+  const [statuses, rewardsRes, requestsRes, friends] = await Promise.all([
     Promise.all(kids.map((k) => loadRewardStatus(me.client, k.id))),
     me.client.from("rewards").select("id, title, emoji, cost, active").eq("guardian_id", me.profile.id).order("cost"),
     me.client.from("reward_requests").select("id, child_id, cost, created_at, rewards(title, emoji)").eq("status", "pending").order("created_at"),
+    loadParentFriends(me.client, me.profile.id, kids),
   ]);
   const rewards = (rewardsRes.data ?? []) as { id: string; title: string; emoji: string; cost: number; active: boolean }[];
   const pending = (requestsRes.data ?? []) as unknown as { id: string; child_id: string; cost: number; rewards: { title: string; emoji: string } | null }[];
@@ -67,6 +70,8 @@ async function ParentContent() {
         )}
       </section>
       <CreateChildForm />
+
+      <ParentFriends kids={friends} />
 
       <section className="flex flex-col gap-3">
         <h2 className="text-2xl font-bold">보상 신청</h2>

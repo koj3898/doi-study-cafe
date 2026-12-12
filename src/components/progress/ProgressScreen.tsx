@@ -148,7 +148,7 @@ function NodeSheet({ node, readOnly, onClose }: { node: MapNode; readOnly: boole
   );
 }
 
-export function ProgressScreen({ view }: { view: ProgressView }) {
+export function ProgressScreen({ view, together = false }: { view: ProgressView; together?: boolean }) {
   const [open, setOpen] = useState<MapNode | null>(null);
   const title = view.readOnly ? `${view.nickname}의 진도` : "나의 진도";
   return (
@@ -261,7 +261,7 @@ export function ProgressScreen({ view }: { view: ProgressView }) {
       )}
 
       {open && <NodeSheet node={open} readOnly={view.readOnly} onClose={() => setOpen(null)} />}
-      {!view.readOnly && <ChildNav current="progress" />}
+      {!view.readOnly && <ChildNav current="progress" together={together} />}
     </main>
   );
 }

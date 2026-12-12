@@ -8,6 +8,7 @@ import { loadAllNodes } from "@/lib/content/loader";
 import { isSupabaseConfigured } from "@/lib/db/env";
 import { findProblem, type PracticeView } from "@/lib/learn/tools";
 import { loadPracticeView } from "@/lib/learn/views";
+import { hasTogether } from "@/lib/together/server";
 
 export const metadata = { title: "다시 풀기 | DOI STUDY CAFE" };
 
@@ -23,16 +24,17 @@ async function Loader() {
   await connection();
   const nodes = loadAllNodes();
   let view: PracticeView = { reviews: [], retry: [], retryByNode: [] };
+  let together = false;
   if (isSupabaseConfigured()) {
     const me = await getCurrentProfile();
     if (!me) redirect("/login");
     if (me.profile.role !== "child") redirect("/parent");
-    view = await loadPracticeView(me.client, me.profile.id, nodes);
+    [view, together] = await Promise.all([loadPracticeView(me.client, me.profile.id, nodes), hasTogether(me.client)]);
   }
   const problems: RetryProblem[] = view.retry.flatMap((r) => {
     const problem = findProblem(nodes, r);
     const node = nodes.find((n) => n.id === r.nodeId);
     return problem && node ? [{ nodeId: r.nodeId, nodeTitle: node.title, stage: r.stage, problem }] : [];
   });
-  return <PracticeScreen view={{ reviews: view.reviews, retryByNode: view.retryByNode }} problems={problems} />;
+  return <PracticeScreen view={{ reviews: view.reviews, retryByNode: view.retryByNode }} problems={problems} together={together} />;
 }

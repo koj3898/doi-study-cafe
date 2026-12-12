@@ -6,6 +6,7 @@ import { getCurrentProfile } from "@/lib/auth/session";
 import { loadAllNodes } from "@/lib/content/loader";
 import { isSupabaseConfigured } from "@/lib/db/env";
 import { guestProgressView, loadProgressView } from "@/lib/learn/views";
+import { hasTogether } from "@/lib/together/server";
 
 export const metadata = { title: "나의 진도 | DOI STUDY CAFE" };
 
@@ -33,5 +34,6 @@ async function Loader({ searchParams }: Pick<PageProps<"/progress">, "searchPara
     if (!child) redirect("/parent");
     return <ProgressScreen view={await loadProgressView(me.client, child as { id: string; nickname: string }, nodes, true)} />;
   }
-  return <ProgressScreen view={await loadProgressView(me.client, me.profile, nodes, false)} />;
+  const [view, together] = await Promise.all([loadProgressView(me.client, me.profile, nodes, false), hasTogether(me.client)]);
+  return <ProgressScreen view={view} together={together} />;
 }

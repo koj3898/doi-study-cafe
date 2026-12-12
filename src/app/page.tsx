@@ -8,6 +8,7 @@ import { isSupabaseConfigured } from "@/lib/db/env";
 import { createServiceClient } from "@/lib/db/server";
 import { guestHomeData, loadHomeData } from "@/lib/home/data";
 import { loadRewardStatus, syncRewards } from "@/lib/rewards/server";
+import { awardTeamBadge, hasTogether, loadTogether } from "@/lib/together/server";
 
 export default function Home() {
   return (
@@ -27,6 +28,9 @@ async function HomeLoader() {
   if (me.profile.role === "parent") redirect("/parent");
   const data = await loadHomeData(me.client, me.profile, nodes);
   await syncRewards(createServiceClient(), me.profile.id, nodes); // 놓친 포인트(익힘 등)를 채운다
+  const together = await hasTogether(me.client);
+  // 같이 도전 화면을 안 열어도 이번 주·지난주 팀 목표 배지를 놓치지 않게 한다
+  if (together) await awardTeamBadge(createServiceClient(), me.profile.id, await loadTogether(me.client));
   const status = await loadRewardStatus(me.client, me.profile.id);
-  return <HomeScreen data={{ ...data, reward: { level: status.level, available: status.available } }} />;
+  return <HomeScreen data={{ ...data, reward: { level: status.level, available: status.available } }} together={together} />;
 }

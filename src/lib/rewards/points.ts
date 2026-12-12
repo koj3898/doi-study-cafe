@@ -182,7 +182,7 @@ export function selectNewEvents(candidates: PointEvent[], existing: Pick<PointEv
   return out;
 }
 
-export type BadgeId = "first-node" | "first-mastered" | "streak-7" | "stage-perfect" | "retry-10" | "review-5" | "deepen-first" | "thinker-5" | "summit";
+export type BadgeId = "first-node" | "first-mastered" | "streak-7" | "stage-perfect" | "retry-10" | "review-5" | "deepen-first" | "thinker-5" | "summit" | "team-week";
 
 /** 받을 만한 배지 (하루 상한과 무관하게 모든 후보 기준) */
 export function earnedBadges(events: Pick<PointEvent, "kind">[]): BadgeId[] {

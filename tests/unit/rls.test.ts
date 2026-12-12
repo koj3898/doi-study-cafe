@@ -56,6 +56,8 @@ describe("마이그레이션", () => {
     expect(r.rows.map((x) => x.table_name)).toEqual([
       "attempts",
       "badges_earned",
+      "friend_invites",
+      "friendships",
       "node_progress",
       "point_events",
       "profiles",
