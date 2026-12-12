@@ -16,6 +16,8 @@ export type NodeProgress = {
   /** 다음 복습이 reviewIntervalsDays 의 몇 번째 간격인지 */
   reviewStep: number;
   deepenDone: boolean;
+  /** 영재 심화 트랙에서 통과한 가장 높은 층 (0~3, T11). 숙달도와 무관 */
+  giftedTier?: number;
 };
 
 const clamp = (v: number) => Math.min(C.max, Math.max(C.min, v));
@@ -76,6 +78,12 @@ export function applyAttempt(p: NodeProgress, a: AttemptInput, now: Date): NodeP
     next.nextReviewAt = addDays(now, C.reviewResetDays);
   }
   return next;
+}
+
+/** 영재 트랙 한 층을 마쳤을 때 호출. 숙달도·익힘 판정에는 영향이 없다 (T11 §1) */
+export function completeGiftedTier(p: NodeProgress, tier: number, passed: boolean): NodeProgress {
+  if (!passed) return p;
+  return { ...p, giftedTier: Math.max(p.giftedTier ?? 0, tier) };
 }
 
 /** 한 단계(라운드 포함)를 마쳤을 때 호출. passed 는 콘텐츠의 pass 기준으로 판단한 값 */

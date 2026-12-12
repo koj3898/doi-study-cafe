@@ -1,8 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { ConceptNode } from "@/lib/content/types";
+import { tierOfStage, type ConceptNode } from "@/lib/content/types";
 import {
   applyAttempt,
   completeReview,
+  completeGiftedTier,
   completeStage,
   curriculumOrder,
   newProgress,
@@ -69,6 +70,8 @@ export function createSupabaseProgressStore(deps: Deps): ProgressStore {
     async recordAttempt(record) {
       const { error } = await deps.client.from("attempts").insert(attemptToRow(deps.childId, record));
       if (error) throw error;
+      // 영재 트랙 문제는 기록만 남기고 숙달도는 건드리지 않는다 (T11 §1)
+      if (tierOfStage(record.stage) !== null) return;
       const p = await loadOne(deps, record.nodeId);
       const isReview = p.status === "mastered" || p.status === "review";
       if (isReview && record.result === "wrong") reviewHadWrong.set(record.nodeId, true);
@@ -78,6 +81,11 @@ export function createSupabaseProgressStore(deps: Deps): ProgressStore {
     async completeStage(record) {
       const p = await loadOne(deps, record.nodeId);
       await save(deps, completeStage(p, record.stage, record.passed, now()));
+    },
+    async completeGiftedTier(record) {
+      if (!record.passed) return;
+      const p = await loadOne(deps, record.nodeId);
+      await save(deps, completeGiftedTier(p, record.tier, record.passed));
     },
     async saveNodeResult(result) {
       const hadWrong = reviewHadWrong.get(result.nodeId);

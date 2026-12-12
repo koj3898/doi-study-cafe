@@ -1,6 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { ConceptNode, StageName } from "@/lib/content/types";
+import { giftedStage, type AttemptStage, type ConceptNode } from "@/lib/content/types";
 import { loadBadges, type BadgeDef } from "./badges";
 import { levelFromXp, type LevelInfo } from "./level";
 import { balance, deservedEvents, earnedBadges, selectNewEvents, type AttemptLite, type PassRule, type PointEvent, type ProgressLite } from "./points";
@@ -15,9 +15,15 @@ export type RewardSummary = {
 
 export type RewardStatus = { level: LevelInfo; xp: number; available: number; held: number };
 
-function passRulesOf(nodes: ConceptNode[]) {
+export function passRulesOf(nodes: ConceptNode[]) {
   return new Map(
-    nodes.map((n) => [n.id, Object.fromEntries(Object.entries(n.stages).map(([k, s]) => [k, { minCorrect: s.pass.minCorrect }])) as Partial<Record<StageName, PassRule>>]),
+    nodes.map((n) => [
+      n.id,
+      Object.fromEntries([
+        ...Object.entries(n.stages).map(([k, s]) => [k, { minCorrect: s.pass.minCorrect }]),
+        ...(n.gifted?.tiers ?? []).map((t) => [giftedStage(t.tier), { minCorrect: t.pass.minCorrect }]),
+      ]) as Partial<Record<AttemptStage, PassRule>>,
+    ]),
   );
 }
 

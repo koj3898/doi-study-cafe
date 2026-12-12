@@ -1,4 +1,4 @@
-# 학습 콘텐츠 데이터 형식 (v0.1)
+# 학습 콘텐츠 데이터 형식 (v0.2)
 
 학습 콘텐츠는 코드와 분리해 `content/` 아래 JSON 파일로 둔다. 개념 노드 하나 = 파일 하나.
 기계 검증용 스키마는 `content/schema/concept-node.schema.json`, 예시는 `content/math/e5/fractions/m.e5.frac.simplify.json`.
@@ -75,3 +75,18 @@ ID는 한 번 정하면 바꾸지 않는다(학습 기록이 ID에 묶인다).
 `{ "after": "principle" | "apply", "type": "history" | "person" | "field" | "puzzle", "title": "...", "md": "...", "sources": ["url"], "reviewed": false }`
 
 `history`, `person` 카드는 `reviewed: true` (출처 확인 완료) 가 되기 전까지 화면에 노출하지 않는다.
+
+## v0.2 추가: 영재 심화 트랙 (T11)
+
+- `version`: `"0.1"` 또는 `"0.2"`. 트랙(`gifted`)을 쓰는 노드는 `"0.2"`.
+- 문제 공통 선택 필드: `tags`(사고력 태그 `number-theory`·`combinatorics`·`pattern`·`geometry`·`logic`·`proof`), `solution`(풀이 마크다운).
+- 정답 규격 `number-set`: `{ "kind": "number-set", "values": [2, 3, 5], "exact": true }` — 여러 정수를 모두 찾기.
+- 노드 선택 필드 `gifted`:
+
+| 필드 | 설명 |
+| --- | --- |
+| tiers | 층 배열 `{ tier: 1|2|3, intro, problems, pass: { minCorrect, of } }`. 층 번호는 1부터 차례로 |
+| requires | (선택) 3층을 열려면 함께 익혀야 하는 다른 노드 |
+| preview | (선택) 다음 학년 미리 보기 `{ nodeId?, md }` |
+
+트랙 문제는 `tags`, `hints`(3개 이상), `solution` 이 필수다. 정답은 `tests/content/` 에 완전 탐색 검증을 함께 둔다.

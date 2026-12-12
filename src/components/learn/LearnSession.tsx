@@ -154,6 +154,21 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
         >
           저장하고 나가기
         </BigButton>
+        {node.gifted && state.passed.includes("apply") && (
+          <button
+            type="button"
+            disabled={!state.confidence || saving}
+            onClick={async () => {
+              setSaving(true);
+              await store.saveNodeResult({ nodeId: node.id, passedStages: state.passed, confidence: state.confidence ?? null, finishedAt: new Date().toISOString() });
+              if (afterSave) await afterSave().catch(() => null);
+              router.push(`/learn/${node.id}/gifted?tier=1`);
+            }}
+            className="min-h-12 rounded-full px-5 text-xl font-semibold text-brand underline disabled:opacity-40"
+          >
+            🧩 저장하고 생각 넓히기 도전
+          </button>
+        )}
       </main>
     );
   }

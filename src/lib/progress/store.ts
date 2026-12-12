@@ -1,10 +1,10 @@
-import type { StageName } from "@/lib/content/types";
+import type { AttemptStage, GiftedTier, StageName } from "@/lib/content/types";
 import type { GradeStatus } from "@/lib/engine/grade";
 
 /** attempts 테이블과 같은 모양 */
 export type AttemptRecord = {
   nodeId: string;
-  stage: StageName;
+  stage: AttemptStage;
   problemId: string;
   response: unknown;
   result: GradeStatus;
@@ -14,6 +14,8 @@ export type AttemptRecord = {
 };
 
 export type StageRecord = { nodeId: string; stage: StageName; passed: boolean };
+
+export type GiftedTierRecord = { nodeId: string; tier: GiftedTier; passed: boolean };
 
 export type NodeSessionResult = { nodeId: string; passedStages: StageName[]; confidence: number | null; finishedAt: string };
 
@@ -28,14 +30,16 @@ export interface ProgressStore {
   completeStage(record: StageRecord): void | Promise<void>;
   /** 노드를 끝내고 자신감을 고른 뒤 */
   saveNodeResult(result: NodeSessionResult): void | Promise<void>;
+  /** 영재 트랙 한 층을 마칠 때마다 (T11). 트랙 문제의 recordAttempt 는 숙달도를 바꾸지 않는다 */
+  completeGiftedTier(record: GiftedTierRecord): void | Promise<void>;
 }
 
 const KEY = "doi-study-cafe:progress:v0";
 
-type LocalData = { attempts: AttemptRecord[]; stages: StageRecord[]; results: NodeSessionResult[] };
+type LocalData = { attempts: AttemptRecord[]; stages: StageRecord[]; results: NodeSessionResult[]; gifted: GiftedTierRecord[] };
 
 function read(): LocalData {
-  const empty: LocalData = { attempts: [], stages: [], results: [] };
+  const empty: LocalData = { attempts: [], stages: [], results: [], gifted: [] };
   if (typeof window === "undefined") return empty;
   try {
     return { ...empty, ...(JSON.parse(window.localStorage.getItem(KEY) ?? "") as Partial<LocalData>) };
@@ -64,4 +68,16 @@ export const localProgressStore: ProgressStore = {
     data.results.push(result);
     write(data);
   },
+  completeGiftedTier(record) {
+    const data = read();
+    data.gifted.push(record);
+    write(data);
+  },
 };
+
+/** 로그인 전 미리보기: 이 기기에서 통과한 가장 높은 층 */
+export function localGiftedTier(nodeId: string): number {
+  return read()
+    .gifted.filter((g) => g.nodeId === nodeId && g.passed)
+    .reduce((m, g) => Math.max(m, g.tier), 0);
+}

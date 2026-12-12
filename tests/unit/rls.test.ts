@@ -76,6 +76,29 @@ describe("마이그레이션", () => {
   });
 });
 
+describe("T11 영재 트랙 열", () => {
+  it("attempts.stage 에 gifted1~3 을 넣을 수 있고 다른 값은 거부된다", async () => {
+    await as(CHILD_A, `insert into public.attempts (child_id, node_id, stage, problem_id, response, result) values ($1, 'm.e5.frac.simplify', 'gifted2', 'g2-1', '{}', 'correct')`, [CHILD_A]);
+    await expect(
+      db.query(`insert into public.attempts (child_id, node_id, stage, problem_id, response, result) values ($1, 'n', 'gifted4', 'x', '{}', 'correct')`, [CHILD_A]),
+    ).rejects.toThrow();
+    // 뒤 테스트(행 개수 확인)에 영향이 없도록 지운다
+    await db.query(`delete from public.attempts where stage = 'gifted2'`);
+  });
+  it("아이는 자기 gifted_tier 를 올릴 수 있고, 범위 밖은 거부된다", async () => {
+    await as(CHILD_A, `update public.node_progress set gifted_tier = 2 where child_id = $1`, [CHILD_A]);
+    const r = await db.query<{ gifted_tier: number }>(`select gifted_tier from public.node_progress where child_id = $1`, [CHILD_A]);
+    expect(r.rows[0]?.gifted_tier).toBe(2);
+    await expect(db.query(`update public.node_progress set gifted_tier = 4 where child_id = $1`, [CHILD_A])).rejects.toThrow();
+  });
+  it("다른 아이의 gifted_tier 는 바꿀 수 없다", async () => {
+    await as(CHILD_A, `update public.node_progress set gifted_tier = 3 where child_id = $1`, [CHILD_B]);
+    const r = await db.query<{ gifted_tier: number }>(`select gifted_tier from public.node_progress where child_id = $1`, [CHILD_B]);
+    expect(r.rows[0]?.gifted_tier).toBe(0);
+    await db.query(`update public.node_progress set gifted_tier = 0`);
+  });
+});
+
 describe("RLS: 아이는 자기 행만", () => {
   it("자기 기록만 보인다", async () => {
     const r = await as<{ child_id: string }>(CHILD_A, "select child_id from public.attempts");

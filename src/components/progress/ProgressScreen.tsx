@@ -6,7 +6,8 @@ import { ChildNav } from "@/components/nav/ChildNav";
 import { LevelBadge } from "@/components/rewards/LevelBadge";
 import { ListenButton } from "@/components/ui/ListenButton";
 import { STAGE_LABEL } from "@/components/ui/StageStepper";
-import { STAGE_ORDER } from "@/lib/content/types";
+import { GIFTED_TIERS, STAGE_ORDER } from "@/lib/content/types";
+import { TIER_LABEL } from "@/lib/learn/gifted";
 import { nodeAction, type MapNode } from "@/lib/learn/tools";
 import type { ProgressView } from "@/lib/learn/views";
 
@@ -30,6 +31,48 @@ function StageDots({ done }: { done: number }) {
         <span key={s} aria-hidden="true" className={`size-3 rounded-full ${i < done ? "bg-success" : "bg-line"}`} />
       ))}
     </span>
+  );
+}
+
+/** 노드 시트의 "영재 심화" 줄 (T11 §5) */
+function GiftedRow({ node, readOnly }: { node: MapNode; readOnly: boolean }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-lg font-semibold">영재 심화</p>
+      <ol className="grid grid-cols-3 gap-2" aria-label="영재 심화 층">
+        {GIFTED_TIERS.slice(0, node.giftedTiers).map((t) => {
+          const { icon, label } = TIER_LABEL[t];
+          const passed = t <= node.giftedTier;
+          const open = t <= node.giftedOpen;
+          const body = (
+            <>
+              <span aria-hidden="true">{passed ? "🏅" : open ? icon : "🔒"}</span>
+              {label}
+            </>
+          );
+          return (
+            <li key={t}>
+              {open && !readOnly ? (
+                <Link
+                  href={`/learn/${node.nodeId}/gifted?tier=${t}`}
+                  aria-label={`${label}${passed ? " (통과)" : ""} 도전하기`}
+                  className="flex min-h-14 flex-col items-center justify-center rounded-2xl border-2 border-change bg-white text-lg font-semibold"
+                >
+                  {body}
+                </Link>
+              ) : (
+                <span
+                  aria-label={`${label}: ${passed ? "통과" : open ? "열림" : "아직 잠김"}`}
+                  className={`flex min-h-14 flex-col items-center justify-center rounded-2xl border-2 text-lg ${passed ? "border-success bg-success-soft" : "border-line bg-line/40 text-ink-soft"}`}
+                >
+                  {body}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 
@@ -92,6 +135,8 @@ function NodeSheet({ node, readOnly, onClose }: { node: MapNode; readOnly: boole
             </ol>
           </>
         )}
+
+        {node.giftedTiers > 0 && node.status !== "locked" && <GiftedRow node={node} readOnly={readOnly} />}
 
         {action && (
           <Link href={action.href} className="mx-auto flex min-h-16 items-center gap-3 rounded-full bg-brand px-10 text-2xl font-bold text-white shadow-md">
@@ -175,6 +220,11 @@ export function ProgressScreen({ view }: { view: ProgressView }) {
                         )}
                       </span>
                       <span className="text-xl font-bold">{n.title}</span>
+                      {n.giftedTier > 0 && (
+                        <span className="text-lg" aria-label={`영재 심화 ${n.giftedTier}층 통과`}>
+                          {GIFTED_TIERS.slice(0, n.giftedTier).map((t) => TIER_LABEL[t].icon).join(" ")}
+                        </span>
+                      )}
                       {n.status !== "locked" && (
                         <span className="h-2 w-full overflow-hidden rounded-full bg-line" aria-hidden="true">
                           <span className="block h-full rounded-full bg-success" style={{ width: `${n.mastery}%` }} />
@@ -189,6 +239,26 @@ export function ProgressScreen({ view }: { view: ProgressView }) {
           </div>
         ))}
       </section>
+
+      {view.thinking.length > 0 && (
+        <section className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-line bg-white p-6" aria-label="생각 힘">
+          <h2 className="text-2xl font-bold">🧠 생각 힘</h2>
+          <p className="text-lg text-ink-soft">영재 심화에서 도전한 문제를 주제별로 모았어.</p>
+          <ul className="flex flex-col gap-3">
+            {view.thinking.map((t) => (
+              <li key={t.tag} className="flex items-center gap-3 text-lg">
+                <span className="w-36 font-semibold">{t.label}</span>
+                <span className="h-3 flex-1 overflow-hidden rounded-full bg-line" aria-hidden="true">
+                  <span className="block h-full rounded-full bg-change" style={{ width: `${Math.min(100, t.solved * 10)}%` }} />
+                </span>
+                <span>
+                  {view.readOnly ? `${t.solved} / ${t.tried}문제 해결` : `${t.solved}문제 해결`}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {open && <NodeSheet node={open} readOnly={view.readOnly} onClose={() => setOpen(null)} />}
       {!view.readOnly && <ChildNav current="progress" />}

@@ -21,6 +21,8 @@ export function AnswerInput({ problem, disabled, onChange }: Props) {
       return <ChoiceAnswer options={answer.options} multiple={answer.correct.length > 1} disabled={disabled} onChange={onChange} />;
     case "fraction-set":
       return <FractionSetAnswer disabled={disabled} onChange={onChange} />;
+    case "number-set":
+      return <NumberSetAnswer disabled={disabled} onChange={onChange} />;
     case "self-check":
       return <SelfCheckAnswer rubric={answer.rubric} disabled={disabled} onChange={onChange} />;
   }
@@ -39,6 +41,34 @@ function NumberAnswer({ disabled, onChange }: { disabled: boolean; onChange: (r:
         onChange({ kind: "number", value: v === "" || Number.isNaN(Number(v)) ? null : Number(v) });
       }}
     />
+  );
+}
+
+/** "1, 2, 4" 처럼 쉼표나 띄어쓰기로 여러 수를 쓴다 */
+export function parseNumberList(text: string): number[] | null {
+  const parts = text.split(/[,\s]+/).filter(Boolean);
+  if (parts.length === 0) return [];
+  const nums = parts.map(Number);
+  return nums.every((n) => Number.isFinite(n)) ? nums : null;
+}
+
+function NumberSetAnswer({ disabled, onChange }: { disabled: boolean; onChange: (r: Response) => void }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <input
+        type="text"
+        inputMode="text"
+        aria-label="답 (여러 개는 쉼표로)"
+        disabled={disabled}
+        placeholder="예: 2, 3, 5"
+        className="h-16 w-full max-w-md rounded-xl border-2 border-line px-4 text-2xl font-bold"
+        onChange={(e) => {
+          const nums = parseNumberList(e.target.value);
+          onChange({ kind: "number-set", values: nums ?? [Number.NaN] });
+        }}
+      />
+      <p className="text-base text-ink-soft">답이 여러 개면 쉼표(,)로 나눠 써 줘.</p>
+    </div>
   );
 }
 

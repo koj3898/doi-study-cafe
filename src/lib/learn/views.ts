@@ -5,6 +5,7 @@ import { curriculumOrder, unlockReady } from "@/lib/engine/mastery";
 import { loadProgress } from "@/lib/progress/supabase-store";
 import { levelFromXp, type LevelInfo } from "@/lib/rewards/level";
 import { loadRewardStatus } from "@/lib/rewards/server";
+import { thinkingStats, type TagStat } from "./gifted";
 import { buildConceptMap, buildPracticeView, dueReviews, pickRetryProblems, weekSummary, type AttemptLite, type MapGroup, type PracticeView, type WeekSummary } from "./tools";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -17,6 +18,8 @@ export type ProgressView = {
   badges: number;
   week: WeekSummary;
   groups: MapGroup[];
+  /** 생각 힘: 영재 트랙 주제별 도전·해결 수 (T11) */
+  thinking: TagStat[];
   /** 보호자가 보는 중이면 true (버튼 없이 읽기만) */
   readOnly: boolean;
 };
@@ -36,11 +39,14 @@ export async function loadProgressView(
   now = new Date(),
 ): Promise<ProgressView> {
   const since = new Date(now.getTime() - 14 * DAY_MS).toISOString();
-  const [progress, status, times, badges] = await Promise.all([
+  const [progress, status, times, badges, all] = await Promise.all([
     loadProgress({ client, childId: child.id }),
     loadRewardStatus(client, child.id),
     must<{ created_at: string }[]>(client.from("attempts").select("created_at").eq("child_id", child.id).gte("created_at", since)),
     must<{ badge_id: string }[]>(client.from("badges_earned").select("badge_id").eq("child_id", child.id)),
+    must<{ node_id: string; stage: string; problem_id: string; result: string }[]>(
+      client.from("attempts").select("node_id, stage, problem_id, result").eq("child_id", child.id),
+    ),
   ]);
   return {
     nickname: child.nickname,
@@ -52,6 +58,7 @@ export async function loadProgressView(
       now,
     ),
     groups: buildConceptMap(unlockReady(progress, nodes), nodes, curriculumOrder(nodes), now),
+    thinking: thinkingStats(all, nodes),
     readOnly,
   };
 }
@@ -65,6 +72,7 @@ export function guestProgressView(nodes: ConceptNode[], now = new Date()): Progr
     badges: 0,
     week: weekSummary([], now),
     groups: buildConceptMap(unlockReady([], nodes), nodes, curriculumOrder(nodes), now),
+    thinking: [],
     readOnly: false,
   };
 }

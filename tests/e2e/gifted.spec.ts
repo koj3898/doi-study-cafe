@@ -1,0 +1,39 @@
+import { expect, test } from "@playwright/test";
+
+const NODE = "m.e5.frac.simplify";
+
+test("영재 심화 1층: 풀고, 힌트를 다 본 뒤에만 풀이가 보인다", async ({ page }) => {
+  await page.goto(`/learn/${NODE}/gifted?tier=1`);
+  await expect(page.getByText("약분 · 생각 넓히기")).toBeVisible();
+  await page.getByRole("button", { name: /도전 시작/ }).click();
+
+  // 1번: 바로 맞히면 풀이 보기 가능
+  await page.getByLabel("답", { exact: true }).fill("4");
+  await page.getByRole("button", { name: /확인/ }).click();
+  await expect(page.getByText("맞았어!")).toBeVisible();
+  await page.getByRole("button", { name: /풀이 보기/ }).click();
+  await expect(page.getByText("📖 풀이")).toBeVisible();
+  await page.getByRole("button", { name: /다음/ }).click();
+
+  // 2번: 힌트를 다 보기 전에는 풀이 버튼이 없다
+  await expect(page.getByText("2 / 3")).toBeVisible();
+  await expect(page.getByRole("button", { name: /풀이 보기/ })).toHaveCount(0);
+  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: /힌트 보기/ }).click();
+  await expect(page.getByRole("button", { name: /풀이 보기/ })).toBeVisible();
+  // 메모 칸
+  await expect(page.getByRole("img", { name: /메모 칸/ }).or(page.getByLabel(/메모 칸/))).toBeVisible();
+});
+
+test("영재 심화 3층은 앞 층을 통과하기 전에는 잠겨 있다", async ({ page }) => {
+  await page.goto(`/learn/${NODE}/gifted?tier=3`);
+  await expect(page.getByText("🚀 도전 문제를 통과하면 열려요.")).toBeVisible();
+  await expect(page.getByRole("link", { name: /나의 진도로/ })).toBeVisible();
+});
+
+test("나의 진도 노드 시트에 영재 심화 줄", async ({ page }) => {
+  await page.goto("/progress");
+  await page.getByRole("region", { name: "개념 지도" }).getByRole("button", { name: /약분: 배우는 중/ }).click();
+  const rows = page.getByRole("dialog", { name: "약분" }).getByRole("list", { name: "영재 심화 층" });
+  await expect(rows.getByLabel("생각 넓히기: 아직 잠김")).toBeVisible();
+  await expect(rows.getByLabel("영재 문제: 아직 잠김")).toBeVisible();
+});
