@@ -46,11 +46,23 @@ describe("학습 세션 흐름", () => {
     expect(s.problems.c1.attempts).toBe(0);
   });
 
-  it("원리 단계 뒤 검수 완료 쉬어가기 카드만 보여 준다 (역사 카드는 미검수라 숨김)", () => {
+  it("미검수 역사 카드는 숨긴다", () => {
+    const hidden = { ...node, breakCards: (node.breakCards ?? []).map((c) => (c.type === "history" ? { ...c, reviewed: false } : c)) };
+    const go = (st: SessionState, ...a: Action[]) => a.reduce((x, y) => reduce(hidden, x, y), st);
+    let s = go(initSession(), { type: "start-problems" });
+    for (let i = 0; i < 3; i++) s = go(s, { type: "graded", result: ok }, { type: "next" });
+    s = go(s, { type: "next" }, { type: "start-problems" });
+    for (const r of [ok, ok, { status: "self", feedbackKey: "self-check" } as GradeResult]) s = go(s, { type: "graded", result: r }, { type: "next" });
+    expect(s.pendingBreaks).toEqual([]);
+  });
+
+  it("원리 단계 뒤 검수 완료 역사 카드, 응용 뒤 퍼즐 카드를 보여 준다", () => {
     let s = solveStage(initSession(), [ok, ok, ok]);
     s = run(s, { type: "next" }); // → 원리 intro
     s = solveStage(s, [ok, ok, { status: "self", feedbackKey: "self-check" }]);
-    expect(s.pendingBreaks).toEqual([]);
+    expect(s.pendingBreaks.map((b) => b.type)).toEqual(["history"]);
+    s = run(s, { type: "next" });
+    expect(s.phase).toBe("break");
     s = run(s, { type: "next" });
     expect(s.phase).toBe("intro");
     s = solveStage(s, [ok, ok, ok]); // 실생활

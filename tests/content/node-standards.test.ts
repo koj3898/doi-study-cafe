@@ -16,7 +16,16 @@ describe("노드 작성 기준 (T14 §2)", () => {
     }
     expect(n.stages.deepen.pass.optional).toBe(true);
     expect(n.stages.principle.problems.some((p) => p.answer.kind === "self-check"), "원리 설명 문제").toBe(true);
-    expect(n.breakCards?.length ?? 0).toBe(2);
+    const cards = n.breakCards ?? [];
+    expect(cards.length).toBeGreaterThanOrEqual(2);
+    expect(cards.some((c) => c.type === "puzzle"), "퍼즐 카드").toBe(true);
+    // T15: 역사·인물 카드는 출처를 확인한 뒤에만 보인다
+    for (const c of cards) {
+      if (c.reviewed && (c.type === "history" || c.type === "person")) {
+        expect(c.sources?.length ?? 0, `${c.title} 출처`).toBeGreaterThan(0);
+        for (const u of c.sources ?? []) expect(u).toMatch(/^https:\/\//);
+      }
+    }
     const ids = new Set((n.misconceptions ?? []).map((m) => m.id));
     expect(ids.size).toBeGreaterThan(0);
     const used = STAGES.flatMap((s) => n.stages[s].problems.flatMap((p) => (p.wrongAnswers ?? []).map((w) => w.misconception)));
