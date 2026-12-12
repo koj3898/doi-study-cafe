@@ -1,9 +1,15 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { pickKoreanVoice, splitSentences, voiceSettings } from "@/lib/speech/voice";
 
 const noopSubscribe = () => () => {};
 const hasSpeech = () => "speechSynthesis" in window;
+
+/** 기기 목소리 목록에서 가장 자연스러운 한국어 목소리 (목록은 늦게 채워질 수 있어 매번 다시 확인) */
+function bestVoice(): SpeechSynthesisVoice | null {
+  return pickKoreanVoice(window.speechSynthesis.getVoices());
+}
 
 /** 수식 기호를 소리 내어 읽기 좋은 말로 바꾼다. 예: $\frac{3}{4}$ → 4분의 3 */
 export function toSpeech(text: string): string {
@@ -16,13 +22,20 @@ export function toSpeech(text: string): string {
     .trim();
 }
 
-/** 지문 듣기 버튼 (브라우저 음성 합성, 한국어) */
+/** 지문 듣기 버튼 (브라우저 음성 합성, 기기에서 가장 자연스러운 한국어 목소리) */
 export function ListenButton({ text }: { text: string }) {
   const [speaking, setSpeaking] = useState(false);
   const supported = useSyncExternalStore(noopSubscribe, hasSpeech, () => false);
 
   useEffect(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    // 크롬 등은 목소리 목록을 늦게 불러온다. 미리 불러 두어 첫 재생부터 좋은 목소리를 쓰게 한다.
+    const synth = window.speechSynthesis;
+    const warm = () => void synth.getVoices();
+    warm();
+    synth.addEventListener?.("voiceschanged", warm);
     return () => {
+      synth.removeEventListener?.("voiceschanged", warm);
       if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
     };
   }, []);
@@ -36,13 +49,21 @@ export function ListenButton({ text }: { text: string }) {
       setSpeaking(false);
       return;
     }
-    const utter = new SpeechSynthesisUtterance(toSpeech(text));
-    utter.lang = "ko-KR";
-    utter.rate = 0.9;
-    utter.onend = () => setSpeaking(false);
-    utter.onerror = () => setSpeaking(false);
+    const sentences = splitSentences(toSpeech(text));
+    if (sentences.length === 0) return;
+    const voice = bestVoice();
+    const { rate, pitch } = voiceSettings(voice);
     synth.cancel();
-    synth.speak(utter);
+    sentences.forEach((sentence, i) => {
+      const utter = new SpeechSynthesisUtterance(sentence);
+      utter.lang = voice?.lang.replace("_", "-") ?? "ko-KR";
+      if (voice) utter.voice = voice;
+      utter.rate = rate;
+      utter.pitch = pitch;
+      utter.onerror = () => setSpeaking(false);
+      if (i === sentences.length - 1) utter.onend = () => setSpeaking(false);
+      synth.speak(utter);
+    });
     setSpeaking(true);
   };
 
