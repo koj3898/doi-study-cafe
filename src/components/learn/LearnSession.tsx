@@ -1,0 +1,252 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useReducer, useRef, useState } from "react";
+import { BigButton } from "@/components/ui/BigButton";
+import { Card } from "@/components/ui/Card";
+import { FeedbackBubble } from "@/components/ui/FeedbackBubble";
+import { ListenButton } from "@/components/ui/ListenButton";
+import { MathText } from "@/components/ui/MathText";
+import { STAGE_LABEL, StageStepper } from "@/components/ui/StageStepper";
+import { VisualRenderer } from "@/components/visual/VisualRenderer";
+import type { ConceptNode, IntroBlock, VisualBlock } from "@/lib/content/types";
+import { grade, type Response } from "@/lib/engine/grade";
+import { HINT_EMPHASIS_AFTER, currentProblem, initSession, reduce, stageName } from "@/lib/learn/session";
+import { localProgressStore, type ProgressStore } from "@/lib/progress/store";
+import { AnswerInput } from "./AnswerInput";
+
+type Props = { node: ConceptNode; store?: ProgressStore };
+
+function IntroBlocks({ blocks }: { blocks: IntroBlock[] }) {
+  return (
+    <div className="flex flex-col gap-5">
+      {blocks.map((b, i) =>
+        b.type === "text" ? (
+          <div key={i} className="flex items-start gap-3">
+            <MathText md={b.md} className="flex-1 text-xl" />
+            <ListenButton text={b.md} />
+          </div>
+        ) : (
+          <VisualRenderer key={i} block={b} />
+        ),
+      )}
+    </div>
+  );
+}
+
+export function LearnSession({ node, store = localProgressStore }: Props) {
+  const [state, dispatch] = useReducer((s: ReturnType<typeof initSession>, a: Parameters<typeof reduce>[2]) => reduce(node, s, a), undefined, initSession);
+  const [response, setResponse] = useState<Response | null>(null);
+  const startedAt = useRef(0);
+  const [inputKey, setInputKey] = useState(0);
+  const router = useRouter();
+
+  const stage = stageName(state);
+  const stageData = node.stages[stage];
+  const problem = currentProblem(node, state);
+  const pState = problem ? state.problems[problem.id] : undefined;
+
+  const resetInput = () => {
+    setResponse(null);
+    setInputKey((k) => k + 1);
+    startedAt.current = Date.now();
+  };
+
+  const check = () => {
+    if (!problem || !response) return;
+    const result = grade(problem, response);
+    dispatch({ type: "graded", result });
+    if (result.status !== "invalid") {
+      void store.recordAttempt({
+        nodeId: node.id,
+        stage,
+        problemId: problem.id,
+        response,
+        result: result.status,
+        hintLevel: pState?.hintLevel ?? 0,
+        durationMs: startedAt.current ? Date.now() - startedAt.current : 0,
+        createdAt: new Date().toISOString(),
+      });
+    }
+    if (result.status === "wrong") resetInput();
+  };
+
+  const next = () => {
+    dispatch({ type: "next" });
+    resetInput();
+  };
+
+  const header = (
+    <header className="flex items-center gap-4">
+      <div className="flex-1">
+        <StageStepper current={stage} passed={state.passed} />
+      </div>
+      <Link href="/" aria-label="나가기" className="flex size-12 items-center justify-center rounded-full border-2 border-line bg-white text-xl">
+        ✕
+      </Link>
+    </header>
+  );
+
+  // ---- 노드 완료 ----
+  if (state.phase === "node-done") {
+    return (
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-8 p-8 text-center">
+        <p className="text-6xl" aria-hidden="true">🏆</p>
+        <h1 className="text-3xl font-bold">&lsquo;{node.title}&rsquo; 학습을 마쳤어!</h1>
+        <p className="text-xl">얼마나 자신 있어?</p>
+        <div className="flex gap-2" role="radiogroup" aria-label="자신감">
+          {[1, 2, 3, 4, 5].map((v) => (
+            <button
+              key={v}
+              type="button"
+              role="radio"
+              aria-checked={state.confidence === v}
+              aria-label={`별 ${v}개`}
+              onClick={() => dispatch({ type: "confidence", value: v })}
+              className={`size-16 text-4xl ${state.confidence && v <= state.confidence ? "" : "opacity-30 grayscale"}`}
+            >
+              ⭐
+            </button>
+          ))}
+        </div>
+        <BigButton
+          disabled={!state.confidence}
+          onClick={() => {
+            void store.saveNodeResult({ nodeId: node.id, passedStages: state.passed, confidence: state.confidence ?? null, finishedAt: new Date().toISOString() });
+            router.push("/");
+          }}
+        >
+          저장하고 나가기
+        </BigButton>
+      </main>
+    );
+  }
+
+  return (
+    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 p-6">
+      {header}
+
+      {state.phase === "intro" && (
+        <Card className="flex flex-1 flex-col gap-8">
+          <h1 className="text-2xl font-bold">
+            {STAGE_LABEL[stage].icon} {node.title} · {STAGE_LABEL[stage].label}
+          </h1>
+          <IntroBlocks blocks={stageData.intro} />
+          <div className="mt-auto flex justify-end">
+            <BigButton icon="✏️" onClick={() => { dispatch({ type: "start-problems" }); resetInput(); }}>
+              문제 풀기
+            </BigButton>
+          </div>
+        </Card>
+      )}
+
+      {state.phase === "problem" && problem && pState && (
+        <div className="grid flex-1 grid-cols-1 gap-6 lg:grid-cols-[55fr_45fr]">
+          <Card className="flex flex-col gap-5">
+            {state.round === 2 && <p className="font-semibold text-retry">틀렸던 문제를 한 번 더 풀어 보자!</p>}
+            {problem.visual ? (
+              <VisualRenderer block={problem.visual} />
+            ) : stageData.intro.some((b) => b.type === "visual") ? (
+              <IntroBlocks blocks={stageData.intro.filter((b): b is VisualBlock => b.type === "visual")} />
+            ) : (
+              <IntroBlocks blocks={stageData.intro} />
+            )}
+          </Card>
+          <Card className="flex flex-col gap-5">
+            <p className="text-base text-ink-soft">
+              {state.qIdx + 1} / {state.queue.length}
+            </p>
+            <div className="flex items-start gap-3">
+              <MathText md={problem.prompt} className="flex-1 text-xl font-medium" />
+              <ListenButton text={problem.prompt} />
+            </div>
+            <AnswerInput key={`${problem.id}-${inputKey}`} problem={problem} disabled={pState.solved} onChange={setResponse} />
+            {pState.last && <FeedbackBubble feedbackKey={pState.last.feedbackKey} />}
+            {!pState.solved && problem.hints && problem.hints.length > 0 && (
+              <div className="flex flex-col gap-2">
+                {problem.hints.slice(0, pState.hintLevel).map((h, i) => (
+                  <p key={i} className="rounded-xl bg-retry-soft px-4 py-2 text-lg">
+                    💡 {h}
+                  </p>
+                ))}
+                {pState.hintLevel < problem.hints.length && (
+                  <button
+                    type="button"
+                    onClick={() => dispatch({ type: "hint" })}
+                    className={`min-h-12 w-fit rounded-full border-2 px-5 text-lg font-semibold ${
+                      pState.attempts >= HINT_EMPHASIS_AFTER ? "animate-pulse border-brand bg-brand text-white" : "border-line bg-white"
+                    }`}
+                  >
+                    💡 힌트 보기 ({pState.hintLevel + 1}/{problem.hints.length})
+                  </button>
+                )}
+              </div>
+            )}
+            <div className="sticky bottom-0 -mx-6 -mb-6 mt-auto flex items-center justify-end gap-3 rounded-b-[var(--radius-card)] border-t border-line bg-white/95 px-6 py-4 backdrop-blur">
+              {!pState.solved && pState.attempts >= HINT_EMPHASIS_AFTER && (
+                <button type="button" onClick={next} className="min-h-12 rounded-full px-5 text-lg text-ink-soft underline">
+                  다음 문제로 넘어가기
+                </button>
+              )}
+              {pState.solved ? (
+                <BigButton icon="➡️" onClick={next}>
+                  다음
+                </BigButton>
+              ) : (
+                <BigButton icon="✔️" disabled={!response} onClick={check}>
+                  확인
+                </BigButton>
+              )}
+            </div>
+          </Card>
+        </div>
+      )}
+
+      {state.phase === "stage-done" && (
+        <Card className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
+          <p className="text-6xl" aria-hidden="true">{state.lastStagePassed ? "🎉" : "🌱"}</p>
+          <h2 className="text-3xl font-bold">
+            {STAGE_LABEL[stage].label} 단계 {state.lastStagePassed ? "통과!" : "끝!"}
+          </h2>
+          {!state.lastStagePassed && <p className="text-xl">조금 어려웠지? 다음에 복습으로 한 번 더 만나자.</p>}
+          <BigButton icon="➡️" onClick={next}>
+            계속하기
+          </BigButton>
+        </Card>
+      )}
+
+      {state.phase === "break" && state.pendingBreaks[0] && (
+        <Card className="flex flex-1 flex-col gap-6">
+          <p className="text-lg font-semibold text-change">☕ 쉬어가기</p>
+          <h2 className="text-2xl font-bold">{state.pendingBreaks[0].title}</h2>
+          <div className="flex items-start gap-3">
+            <MathText md={state.pendingBreaks[0].md} className="flex-1 text-xl" />
+            <ListenButton text={state.pendingBreaks[0].md} />
+          </div>
+          <div className="mt-auto flex justify-end">
+            <BigButton icon="➡️" onClick={next}>
+              계속하기
+            </BigButton>
+          </div>
+        </Card>
+      )}
+
+      {state.phase === "deepen-offer" && (
+        <Card className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
+          <p className="text-6xl" aria-hidden="true">🚀</p>
+          <h2 className="text-3xl font-bold">도전 문제에 도전해 볼래?</h2>
+          <p className="text-xl">어려울 수 있지만, 건너뛰어도 괜찮아.</p>
+          <div className="flex items-center gap-4">
+            <button type="button" onClick={() => dispatch({ type: "skip-deepen" })} className="min-h-12 rounded-full px-6 text-lg text-ink-soft underline">
+              다음에 할래
+            </button>
+            <BigButton icon="🚀" onClick={() => { dispatch({ type: "accept-deepen" }); resetInput(); }}>
+              도전!
+            </BigButton>
+          </div>
+        </Card>
+      )}
+    </main>
+  );
+}

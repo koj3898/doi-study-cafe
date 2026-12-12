@@ -49,7 +49,7 @@ export function FractionInput({ onChange, disabled = false }: Props) {
             type="button"
             disabled={disabled}
             onClick={() => (k === "↕" ? setSlot(slot === "num" ? "den" : "num") : press(k))}
-            aria-label={k === "⌫" ? "지우기" : k === "↕" ? "분자 분모 칸 바꾸기" : k}
+            aria-label={k === "⌫" ? "지우기" : k === "↕" ? "입력 칸 바꾸기" : k}
             className="size-14 rounded-xl border border-line bg-white text-2xl font-semibold shadow-sm active:scale-95 disabled:opacity-40"
           >
             {k}

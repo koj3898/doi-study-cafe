@@ -81,6 +81,8 @@ function gradeCore(answer: Answer, response: Response): GradeResult {
       return isEquivalent(to, response.value) ? ok : wrong();
     }
     case "self-check":
+      // 설명을 쓰지 않았으면(checked 가 빈 배열) 입력 안내
+      if (response.kind !== "self-check" || response.checked.length === 0) return invalid;
       return { status: "self", feedbackKey: "self-check" };
   }
 }
