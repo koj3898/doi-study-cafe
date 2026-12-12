@@ -6,3 +6,8 @@ export function supabaseEnv() {
   }
   return { url, anonKey };
 }
+
+/** Supabase 연결값이 있는지. 없으면 로그인 없이 미리보기로 동작한다. */
+export function isSupabaseConfigured(): boolean {
+  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+}

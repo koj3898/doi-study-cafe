@@ -1,0 +1,201 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
+import { BigButton } from "@/components/ui/BigButton";
+import { ListenButton } from "@/components/ui/ListenButton";
+import { chooseNode, moveCard, type CardKind, type HomeCard, type HomeData } from "@/lib/home/cards";
+import { vocative } from "@/lib/home/greeting";
+
+const KIND: Record<CardKind, { label: string; icon: string; color: string; soft: string }> = {
+  new: { label: "새 개념", icon: "🌱", color: "border-success", soft: "bg-success-soft" },
+  review: { label: "복습", icon: "🔁", color: "border-number", soft: "bg-blue-50" },
+  challenge: { label: "도전", icon: "🚀", color: "border-change", soft: "bg-purple-50" },
+};
+
+export const GOAL_OPTIONS = [20, 30, 40] as const;
+const GOAL_KEY = "doi-study-cafe:goal-minutes";
+const DEFAULT_GOAL = 30;
+
+function readGoal(): number {
+  const v = Number(window.localStorage.getItem(GOAL_KEY));
+  return (GOAL_OPTIONS as readonly number[]).includes(v) ? v : DEFAULT_GOAL;
+}
+const goalListeners = new Set<() => void>();
+function subscribeGoal(cb: () => void) {
+  goalListeners.add(cb);
+  window.addEventListener("storage", cb);
+  return () => {
+    goalListeners.delete(cb);
+    window.removeEventListener("storage", cb);
+  };
+}
+function writeGoal(v: number) {
+  window.localStorage.setItem(GOAL_KEY, String(v));
+  goalListeners.forEach((cb) => cb());
+}
+
+const DRAG_THRESHOLD = 12;
+
+export function HomeScreen({ data }: { data: HomeData }) {
+  const router = useRouter();
+  const [cards, setCards] = useState<HomeCard[]>(data.cards);
+  const [picking, setPicking] = useState(false);
+  const goal = useSyncExternalStore(subscribeGoal, readGoal, () => DEFAULT_GOAL);
+  const drag = useRef<{ from: number; x: number; y: number; moved: boolean } | null>(null);
+  const [dragOver, setDragOver] = useState<number | null>(null);
+
+  const greeting = `${vocative(data.nickname)}, 오늘은 뭘 해 볼까?`;
+  const first = cards[0];
+
+  const indexAt = (x: number, y: number) => {
+    const el = document.elementFromPoint(x, y)?.closest<HTMLElement>("[data-card-idx]");
+    return el ? Number(el.dataset.cardIdx) : null;
+  };
+
+  const onPointerDown = (idx: number) => (e: PointerEvent<HTMLElement>) => {
+    drag.current = { from: idx, x: e.clientX, y: e.clientY, moved: false };
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+  const onPointerMove = (e: PointerEvent<HTMLElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < DRAG_THRESHOLD) return;
+    d.moved = true;
+    setDragOver(indexAt(e.clientX, e.clientY));
+  };
+  const onPointerUp = (e: PointerEvent<HTMLElement>) => {
+    const d = drag.current;
+    drag.current = null;
+    setDragOver(null);
+    if (!d) return;
+    if (!d.moved) {
+      // 누르기만 하면 그 카드를 맨 앞(오늘 처음 할 것)으로
+      setCards((c) => moveCard(c, d.from, 0));
+      return;
+    }
+    const to = indexAt(e.clientX, e.clientY);
+    if (to !== null) setCards((c) => moveCard(c, d.from, to));
+  };
+
+  return (
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 p-8">
+      <header className="flex flex-wrap items-center gap-4">
+        <h1 className="text-3xl font-bold">{greeting}</h1>
+        <ListenButton text={greeting} />
+        {data.streak > 0 && (
+          <span className="ml-auto rounded-full bg-retry-soft px-4 py-2 text-xl font-bold" aria-label={`${data.streak}일 연속 공부`}>
+            🔥 {data.streak}일 연속
+          </span>
+        )}
+      </header>
+
+      {cards.length > 0 ? (
+        <section aria-label="오늘의 추천" className="flex flex-col gap-3">
+          <p className="text-lg text-ink-soft">카드를 누르면 맨 앞으로 와요. 끌어서 순서를 바꿀 수도 있어요.</p>
+          <ol className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {cards.map((card, idx) => {
+              const k = KIND[card.kind];
+              return (
+                <li key={`${card.kind}-${card.nodeId}`}>
+                  <button
+                    type="button"
+                    data-card-idx={idx}
+                    aria-label={`${idx + 1}번째: ${k.label} ${card.title}`}
+                    onPointerDown={onPointerDown(idx)}
+                    onPointerMove={onPointerMove}
+                    onPointerUp={onPointerUp}
+                    onPointerCancel={() => {
+                      drag.current = null;
+                      setDragOver(null);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setCards((c) => moveCard(c, idx, 0));
+                      }
+                    }}
+                    className={`flex min-h-56 w-full touch-none select-none flex-col gap-3 rounded-[var(--radius-card)] border-4 bg-white p-6 text-left shadow-sm transition ${k.color} ${idx === 0 ? "ring-4 ring-brand/40" : "opacity-90"} ${dragOver === idx ? "scale-105" : ""}`}
+                  >
+                    <span className="flex items-center justify-between">
+                      <span className={`rounded-full px-3 py-1 text-lg font-bold ${k.soft}`}>
+                        <span aria-hidden="true">{k.icon}</span> {k.label}
+                      </span>
+                      <span className="text-2xl font-bold text-ink-soft" aria-hidden="true">
+                        {idx === 0 ? "▶ 먼저" : idx + 1}
+                      </span>
+                    </span>
+                    <span className="text-2xl font-bold">{card.title}</span>
+                    <span className="text-lg text-ink-soft">{card.summary}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ) : (
+        <p className="text-2xl">오늘 추천은 다 했어! 아래에서 하고 싶은 개념을 골라 볼까?</p>
+      )}
+
+      <div className="flex flex-wrap items-center gap-6">
+        <button
+          type="button"
+          onClick={() => setPicking((v) => !v)}
+          aria-expanded={picking}
+          className="min-h-12 rounded-full border-2 border-line bg-white px-6 text-xl"
+        >
+          🔍 다른 개념 고르기
+        </button>
+
+        <fieldset className="flex items-center gap-2">
+          <legend className="sr-only">오늘 목표 시간</legend>
+          <span className="mr-2 text-xl" aria-hidden="true">
+            ⏰ 오늘 목표
+          </span>
+          {GOAL_OPTIONS.map((m) => (
+            <label
+              key={m}
+              className={`flex min-h-12 min-w-20 cursor-pointer items-center justify-center rounded-full border-2 px-4 text-xl ${goal === m ? "border-brand bg-brand text-white" : "border-line bg-white"}`}
+            >
+              <input type="radio" name="goal" value={m} checked={goal === m} onChange={() => writeGoal(m)} className="sr-only" />
+              {m}분
+            </label>
+          ))}
+        </fieldset>
+      </div>
+
+      {picking && (
+        <section aria-label="개념 목록" className="rounded-[var(--radius-card)] border border-line bg-white p-4">
+          {data.choices.length === 0 ? (
+            <p className="text-lg">아직 고를 수 있는 개념이 없어요.</p>
+          ) : (
+            <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              {data.choices.map((c) => (
+                <li key={c.nodeId}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCards((cur) => chooseNode(cur, c));
+                      setPicking(false);
+                    }}
+                    className="flex min-h-14 w-full items-center gap-3 rounded-xl border-2 border-line px-4 text-left text-xl"
+                  >
+                    <span aria-hidden="true">{c.status === "learning" ? "🌱" : "⭐"}</span>
+                    {c.title}
+                    <span className="ml-auto text-base text-ink-soft">{c.status === "learning" ? "배우는 중" : "익힘"}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+
+      <div className="mt-auto flex justify-center">
+        <BigButton icon="▶" disabled={!first} onClick={() => first && router.push(`/learn/${first.nodeId}`)}>
+          시작
+        </BigButton>
+      </div>
+    </main>
+  );
+}

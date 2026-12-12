@@ -8,7 +8,7 @@ export default defineConfig({
     environment: "node",
     coverage: {
       provider: "v8",
-      include: ["src/lib/engine/**", "src/lib/content/**", "src/lib/learn/**", "src/lib/progress/**"],
+      include: ["src/lib/engine/**", "src/lib/content/**", "src/lib/learn/**", "src/lib/progress/**", "src/lib/home/**", "src/lib/auth/accounts.ts"],
       exclude: ["src/lib/content/types.ts", "src/lib/progress/store.ts"],
       thresholds: { lines: 90, functions: 90, branches: 90, statements: 90 },
     },

@@ -33,3 +33,11 @@
 
 `npm test` 가 `tests/unit/rls.test.ts` 에서 마이그레이션을 메모리 Postgres(PGlite)에 적용하고 RLS 정책을 확인합니다.
 Supabase 고유 부분(`auth.uid()`, `anon`/`authenticated` 역할)은 `tests/db/supabase-shim.sql` 로 흉내 냅니다. 이 파일은 실제 프로젝트에 적용하지 않습니다.
+
+## 5. 로그인 (T07)
+
+- 보호자: `/parent` 에서 이메일·비밀번호로 가입·로그인. 가입은 `.env.local`(배포 시 Vercel 환경변수)의 `PARENT_EMAILS` 에 적힌 이메일만 됩니다.
+- 아이: 보호자가 `/parent` 에서 별명 + PIN 4자리로 계정을 만들고, 아이는 `/login` 에서 별명과 PIN 을 눌러 들어갑니다.
+  - 내부적으로 `child-<id>@kids.doi-study-cafe.local` 이메일과 PIN 기반 비밀번호로 Supabase 계정을 만듭니다(메일 발송 없음).
+  - 별명으로 계정을 찾으므로 아이 별명은 서로 달라야 합니다.
+- Supabase 대시보드 Authentication → Providers → Email 에서 "Confirm email" 을 켜 두면 보호자 가입 때 확인 메일이 갑니다(아이 계정은 확인 없이 생성).

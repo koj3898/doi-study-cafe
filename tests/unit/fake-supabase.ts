@@ -18,6 +18,7 @@ export class FakeSupabase {
 
 class Query implements PromiseLike<Result> {
   private filters: [string, unknown][] = [];
+  private ranges: [string, unknown][] = [];
   private op: "select" | "insert" | "upsert" | "update" = "select";
   private payload: Row | Row[] | null = null;
   private orderBy: { col: string; asc: boolean } | null = null;
@@ -51,6 +52,10 @@ class Query implements PromiseLike<Result> {
     this.filters.push([col, val]);
     return this;
   }
+  gte(col: string, val: unknown) {
+    this.ranges.push([col, val]);
+    return this;
+  }
   order(col: string, opts: { ascending: boolean }) {
     this.orderBy = { col, asc: opts.ascending };
     return this;
@@ -67,7 +72,8 @@ class Query implements PromiseLike<Result> {
   private run(): Result {
     if (this.db.failOn === `${this.op}:${this.table}`) return { data: null, error: new Error("fail") };
     const rows = (this.db.tables[this.table] ??= []);
-    const match = (r: Row) => this.filters.every(([c, v]) => r[c] === v);
+    const match = (r: Row) =>
+      this.filters.every(([c, v]) => r[c] === v) && this.ranges.every(([c, v]) => String(r[c]) >= String(v));
     if (this.op === "insert") {
       this.db.insertRow(this.table, this.payload as Row);
       return { data: null, error: null };

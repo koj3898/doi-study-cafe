@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { LearnSession } from "@/components/learn/LearnSession";
+import { LearnWithStore } from "@/components/learn/LearnWithStore";
 import { loadAllNodes, loadNode } from "@/lib/content/loader";
 
 export function generateStaticParams() {
@@ -23,5 +23,5 @@ export default async function LearnPage({ params }: PageProps<"/learn/[nodeId]">
   } catch {
     notFound();
   }
-  return <LearnSession node={node} />;
+  return <LearnWithStore node={node} />;
 }
