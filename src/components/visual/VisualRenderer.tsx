@@ -1,0 +1,19 @@
+"use client";
+
+import type { VisualBlock } from "@/lib/content/types";
+import { AreaModel, type AreaModelConfig } from "./AreaModel";
+import { FractionBar, type FractionBarConfig } from "./FractionBar";
+import { NumberLine, type NumberLineConfig } from "./NumberLine";
+
+/** 콘텐츠 JSON의 visual 블록을 알맞은 시각 도구로 그린다. */
+export function VisualRenderer({ block, onChange }: { block: VisualBlock; onChange?: (state: unknown) => void }) {
+  const config = (block.config ?? {}) as Record<string, unknown>;
+  switch (block.tool) {
+    case "fraction-bar":
+      return <FractionBar config={config as FractionBarConfig} onChange={onChange} />;
+    case "number-line":
+      return <NumberLine config={config as NumberLineConfig} onChange={onChange} />;
+    case "area-model":
+      return <AreaModel config={config as AreaModelConfig} onChange={onChange} />;
+  }
+}
