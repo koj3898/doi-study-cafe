@@ -21,12 +21,12 @@ test("나의 진도: 레벨·이번 주·개념 지도, 노드 시트에서 시�
   await expect(page.getByRole("region", { name: "이번 주" })).toBeVisible();
   const map = page.getByRole("region", { name: "개념 지도" });
   await expect(map.getByText("초5 · 수와 연산")).toBeVisible();
-  await map.getByRole("button", { name: /약분: 배우는 중/ }).click();
-  const sheet = page.getByRole("dialog", { name: "약분" });
+  await map.getByRole("button", { name: /약수: 배우는 중/ }).click();
+  const sheet = page.getByRole("dialog", { name: "약수" });
   await expect(sheet).toBeVisible();
   await expect(sheet.getByRole("link", { name: "개념 단계부터 하기" })).toBeVisible();
   await sheet.getByRole("link", { name: /시작하기/ }).click();
-  await expect(page).toHaveURL(new RegExp(`/learn/${NODE}$`));
+  await expect(page).toHaveURL(/\/learn\/m\.e5\.divisor\.meaning$/);
 });
 
 test("다시 풀기: 비었으면 안내, 이동 막대로 화면 이동", async ({ page }) => {

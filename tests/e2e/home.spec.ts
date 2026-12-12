@@ -1,13 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-const NODE = "m.e5.frac.simplify";
+// 교육과정 순서의 첫 노드 (선수 노드가 없는 노드부터 열린다)
+const NODE = "m.e5.divisor.meaning";
 
 test("처음 시작: 새 개념 카드 하나, 시작 한 번으로 학습 화면", async ({ page }) => {
   await page.goto("/dev/home/new");
   await expect(page.getByRole("heading", { name: "도이야, 오늘은 뭘 해 볼까?" })).toBeVisible();
   const cards = page.getByRole("region", { name: "오늘의 추천" }).getByRole("button");
   await expect(cards).toHaveCount(1);
-  await expect(cards.first()).toHaveAccessibleName(/새 개념 약분/);
+  await expect(cards.first()).toHaveAccessibleName(/새 개념 약수/);
   await expect(page.getByText(/일 연속/)).toHaveCount(0);
   await page.getByRole("button", { name: /시작/ }).click(); // 터치 1번
   await expect(page).toHaveURL(new RegExp(`/learn/${NODE}$`));
@@ -16,20 +17,20 @@ test("처음 시작: 새 개념 카드 하나, 시작 한 번으로 학습 화�
 test("학습 중: 연속 학습일과 이어 하기 카드, 멈춘 단계부터 시작", async ({ page }) => {
   await page.goto("/dev/home/learning");
   await expect(page.getByText("🔥 3일 연속")).toBeVisible();
-  await expect(page.getByRole("region", { name: "오늘의 추천" }).getByRole("button").first()).toHaveAccessibleName(/이어 하기 약분/);
+  await expect(page.getByRole("region", { name: "오늘의 추천" }).getByRole("button").first()).toHaveAccessibleName(/이어 하기 약수/);
   await expect(page.getByText("실생활 단계부터")).toBeVisible();
   await page.getByRole("button", { name: /이어 하기/ }).last().click();
   await expect(page).toHaveURL(new RegExp(`/learn/${NODE}\\?stage=reallife$`));
-  await expect(page.getByRole("heading", { name: /약분 · 실생활/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /약수 · 실생활/ })).toBeVisible();
 });
 
 test("복습 있음: 복습 카드, 다른 개념 고르기로 바꿔 3번 안에 학습 시작", async ({ page }) => {
   await page.goto("/dev/home/review");
   const region = page.getByRole("region", { name: "오늘의 추천" });
-  await expect(region.getByRole("button").first()).toHaveAccessibleName(/복습 약분/);
+  await expect(region.getByRole("button", { name: /복습 약수/ })).toBeVisible();
   await page.getByRole("button", { name: /다른 개념 고르기/ }).click(); // 1
-  await page.getByRole("region", { name: "개념 목록" }).getByRole("button", { name: /약분/ }).click(); // 2
-  await expect(region.getByRole("button").first()).toHaveAccessibleName(/약분/);
+  await page.getByRole("region", { name: "개념 목록" }).getByRole("button", { name: /^약수(?!와)/ }).click(); // 2
+  await expect(region.getByRole("button").first()).toHaveAccessibleName(/약수/);
   await page.getByRole("button", { name: /시작/ }).click(); // 3
   await expect(page).toHaveURL(new RegExp(`/learn/${NODE}$`));
 });
