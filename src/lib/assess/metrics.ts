@@ -77,13 +77,37 @@ export function applyPassDays(node: ConceptNode, attempts: AssessAttempt[]): num
 }
 
 /**
+ * 응용 통과 횟수를 날짜별로 어림한 목록 (오래된 순, 통과 한 번에 한 칸).
+ * 하루에 맞힌 응용 문제 수를 통과 기준으로 나눠, 같은 날 두 번 통과한 경우도 두 칸으로 센다.
+ */
+export function applyPasses(node: ConceptNode, attempts: AssessAttempt[]): number[] {
+  const byDay = new Map<number, { ids: Set<string>; right: number }>();
+  for (const a of attempts) {
+    if (a.node_id !== node.id || a.stage !== "apply" || !isRight(a.result)) continue;
+    const d = kstDay(a.created_at);
+    const e = byDay.get(d) ?? { ids: new Set<string>(), right: 0 };
+    e.ids.add(a.problem_id);
+    e.right += 1;
+    byDay.set(d, e);
+  }
+  const need = Math.max(1, node.stages.apply.pass.minCorrect);
+  const out: number[] = [];
+  for (const [d, e] of [...byDay.entries()].sort(([x], [y]) => x - y)) {
+    if (e.ids.size < need) continue;
+    const n = Math.max(1, Math.floor(e.right / need));
+    for (let i = 0; i < n; i += 1) out.push(d);
+  }
+  return out;
+}
+
+/**
  * 익힘이 된 날. 저장된 masteredAt 이 있으면 그 날,
- * 없으면(T13-2 전 기록) 익힘에 필요한 응용 2회 통과 중 두 번째 통과일로 어림한다 (같은 날 두 번이면 그날).
+ * 없으면(T13-2 전 기록) 익힘에 필요한 응용 2회 통과 중 두 번째 통과의 날로 어림한다 (같은 날 두 번 통과면 그날).
  */
 export function masteredDay(node: ConceptNode, p: NodeProgress, attempts: AssessAttempt[]): number | undefined {
   if (p.masteredAt) return kstDay(p.masteredAt);
-  const days = applyPassDays(node, attempts);
-  return days[1] ?? days[0];
+  const passes = applyPasses(node, attempts);
+  return passes[1] ?? passes[0];
 }
 
 export type MetricsInput = {

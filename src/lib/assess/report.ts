@@ -61,11 +61,11 @@ function nodeFirstTry(attempts: AssessAttempt[], nodeId: string, since: number) 
 
 /**
  * 최근에 레벨이 내려갔는지 (보호자 화면에만 표시).
- * 이번 주 기록은 보통 지금 판정과 같으므로, 이번 주 기록이 없을 때만 지금 판정을 붙인다.
+ * 기록 끝에 지금 판정을 붙이고(이번 주 기록 뒤에 달라졌을 수 있음),
  * 같은 레벨이 이어지면 하나로 합친 뒤 마지막 두 값을 비교한다.
  */
 export function levelDropped(weeks: (LevelOrUnknown | null)[], now: LevelOrUnknown): boolean {
-  const seq = [...weeks, ...(weeks.at(-1) == null ? [now] : [])].filter((l): l is Exclude<LevelOrUnknown, "unknown"> => l != null && l !== "unknown");
+  const seq = [...weeks, now].filter((l): l is Exclude<LevelOrUnknown, "unknown"> => l != null && l !== "unknown");
   const runs = seq.filter((l, i) => i === 0 || l !== seq[i - 1]);
   const [prev, last] = runs.slice(-2);
   return prev !== undefined && last !== undefined && levelRank(last) < levelRank(prev);

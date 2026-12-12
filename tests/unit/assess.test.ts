@@ -93,6 +93,17 @@ describe("근거 지표", () => {
     expect(masteredDay(node, prog({ status: "mastered" }), [])).toBeUndefined();
   });
 
+  it("예전 기록: 같은 날 두 번 통과하면 그날 익힘으로 본다 (Codex P2)", () => {
+    const pass = (d: number, t = "10:00") => ["a1", "a2", "a3", "a4"].map((p) => att({ stage: "apply", problem_id: p, created_at: at(d, t) }));
+    const need = node.stages.apply.pass.minCorrect;
+    const twice = [...pass(5), ...pass(5, "11:00")];
+    // 월요일 두 번 통과 → 목요일 복습은 익힌 뒤의 복습
+    expect(masteredDay(node, prog({ status: "mastered" }), [...twice, ...pass(2)])).toBe(masteredDay(node, prog({ status: "mastered" }), twice));
+    const r = computeMetrics({ attempts: [...twice, att({ problem_id: "c1", created_at: at(2) })], progress: [prog({ status: "mastered" })], nodes: [node], now: NOW });
+    expect(r.reviewCount).toBe(1);
+    expect(need).toBeGreaterThan(0);
+  });
+
   it("층·심화·단원 도전, 영역 필터", () => {
     const other: ConceptNode = { ...node, id: "m.e5.other", domain: "change-relation" };
     const progress = [prog({ status: "mastered", deepenDone: true, giftedTier: 3 }), { ...prog({ status: "review", giftedTier: 2 }), nodeId: other.id }];
@@ -238,6 +249,9 @@ describe("영역별 평가와 주간 리포트", () => {
     expect(levelDropped(["L3", null, null, null], "L2")).toBe(true);
     expect(levelDropped([null, null, null, null], "L2")).toBe(false);
     expect(levelDropped(["L3", "unknown", "L3", "L3"], "L3")).toBe(false);
+    // 이번 주 기록 뒤 판정이 내려간 경우도 표시 (Codex P2)
+    expect(levelDropped([null, null, null, "L3"], "L2")).toBe(true);
+    expect(levelDropped([null, null, "L3", "L2"], "L3")).toBe(false);
   });
 
   it("빈 리포트", () => {
