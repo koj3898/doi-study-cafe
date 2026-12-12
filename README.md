@@ -7,15 +7,23 @@
 - 학습 콘텐츠 형식: [docs/content-schema.md](docs/content-schema.md)
 - 1단계 작업 명세: [docs/tasks/](docs/tasks/)
 
+## 로컬 실행
+
+1. `npm ci`
+2. `.env.example` 을 `.env.local` 로 복사하고 Supabase 값을 채웁니다(T05부터 필요).
+3. `npm run dev` 후 http://localhost:3000
+
+검사: `npm run lint`, `npm run typecheck`, `npm test`, `npm run validate:content`
+
 ## 작업 방식
 
-1. Claude가 `docs/tasks/` 에 작업 명세(T-번호)를 올립니다.
-2. 담당 도구(Codex 또는 Antigravity)에 "docs/tasks/T01-....md 명세대로 구현하고 PR을 열어 줘"라고 요청합니다.
-3. Claude가 PR을 리뷰하고, 보호자가 병합을 승인합니다.
+1. Claude가 `docs/tasks/` 의 명세(T-번호) 단위로 구현하고 PR을 엽니다.
+2. Codex가 PR을 리뷰하고(`@codex review`), Antigravity로 화면을 점검합니다.
+3. 보호자가 병합을 승인합니다.
 
 ## 1단계 작업 순서
 
-| 순서 | 명세 | 담당 | 먼저 끝나야 하는 작업 |
+| 순서 | 명세 | 원래 담당 | 먼저 끝나야 하는 작업 |
 | --- | --- | --- | --- |
 | 1 | T01 프로젝트 뼈대 | Codex | - |
 | 2 | T02 디자인 시스템·공통 UI | Antigravity | T01 |

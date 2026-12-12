@@ -10,11 +10,13 @@ Codex와 Antigravity는 이 파일을 자동으로 읽는다. Claude는 CLAUDE.m
 
 ## 2. 역할 분담
 
-| 도구 | 맡는 일 | 손대지 않는 것 |
-| --- | --- | --- |
-| Claude | 교육 설계, `content/` 학습 콘텐츠, AI 튜터 규칙, 작업 명세(`docs/tasks/`), PR 리뷰 | — |
-| Codex | 데이터 구조, 채점 엔진, 숙달도·복습 계산, 서버 API, 자동 테스트 | `content/` 내용 수정 (형식 오류 보고만) |
-| Antigravity | 화면, 시각 조작 도구, 반응형 레이아웃, 내장 브라우저로 화면 검증 | 채점·숙달도 로직 |
+2026-12-12 보호자 결정으로 1단계부터 구현은 Claude가 직접 맡는다. 명세의 "담당" 표기는 원래 계획이며, 실제 구현자는 아래 표를 따른다.
+
+| 도구 | 맡는 일 |
+| --- | --- |
+| Claude | 교육 설계, `content/` 학습 콘텐츠, 작업 명세(`docs/tasks/`), **모든 작업의 구현과 PR 작성** |
+| Codex | PR 코드 리뷰 (`@codex review`) |
+| Antigravity | 화면 점검: 내장 브라우저로 태블릿·노트북 해상도 화면 확인, 문제 보고 |
 
 작업은 반드시 `docs/tasks/` 의 명세 하나(T-번호)를 단위로 한다. 명세에 없는 기능을 임의로 추가하지 않는다.
 명세가 모호하면 구현하지 말고 PR 또는 이슈에 질문을 남긴다.
@@ -62,3 +64,21 @@ Codex와 Antigravity는 이 파일을 자동으로 읽는다. Claude는 CLAUDE.m
 | 5단계 | concept(개념) → principle(원리) → reallife(실생활) → apply(응용) → deepen(심화) |
 | 쉬어가기 카드 (break card) | 역사·인물·현장·퍼즐 참조학습 카드 |
 | 숙달도 (mastery) | 노드별 0~100 점수. 80 이상 + 연속 2회 통과 시 "익힘" |
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
