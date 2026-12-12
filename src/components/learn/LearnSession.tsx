@@ -10,7 +10,9 @@ import { ListenButton } from "@/components/ui/ListenButton";
 import { MathText } from "@/components/ui/MathText";
 import { STAGE_LABEL, StageStepper } from "@/components/ui/StageStepper";
 import { VisualRenderer } from "@/components/visual/VisualRenderer";
-import type { ConceptNode, IntroBlock, VisualBlock } from "@/lib/content/types";
+import type { ConceptNode, IntroBlock, StageName, VisualBlock } from "@/lib/content/types";
+import type { NodeProgress } from "@/lib/engine/mastery";
+import { reachableStages } from "@/lib/learn/tools";
 import { grade, type Response } from "@/lib/engine/grade";
 import { HINT_EMPHASIS_AFTER, currentProblem, initSession, reduce, stageName, stageOutcome } from "@/lib/learn/session";
 import { localProgressStore, type ProgressStore } from "@/lib/progress/store";
@@ -23,6 +25,10 @@ type Props = {
   store?: ProgressStore;
   /** 저장 뒤 포인트·레벨 요약을 받아 온다 (로그인했을 때만) */
   afterSave?: () => Promise<RewardSummary | null>;
+  /** 이 단계부터 시작 (이어 하기·단계 고르기) */
+  startStage?: StageName;
+  /** 저장된 진도 (지나온 단계 계산용). 없으면 이번 세션 기준 */
+  progress?: NodeProgress;
 };
 
 function IntroBlocks({ blocks }: { blocks: IntroBlock[] }) {
@@ -42,8 +48,12 @@ function IntroBlocks({ blocks }: { blocks: IntroBlock[] }) {
   );
 }
 
-export function LearnSession({ node, store = localProgressStore, afterSave }: Props) {
-  const [state, dispatch] = useReducer((s: ReturnType<typeof initSession>, a: Parameters<typeof reduce>[2]) => reduce(node, s, a), undefined, initSession);
+export function LearnSession({ node, store = localProgressStore, afterSave, startStage, progress }: Props) {
+  const [state, dispatch] = useReducer(
+    (s: ReturnType<typeof initSession>, a: Parameters<typeof reduce>[2]) => reduce(node, s, a),
+    startStage,
+    (start?: StageName) => initSession(start),
+  );
   const [response, setResponse] = useState<Response | null>(null);
   const startedAt = useRef(0);
   const [inputKey, setInputKey] = useState(0);
@@ -91,7 +101,15 @@ export function LearnSession({ node, store = localProgressStore, afterSave }: Pr
   const header = (
     <header className="flex items-center gap-4">
       <div className="flex-1">
-        <StageStepper current={stage} passed={state.passed} />
+        <StageStepper
+          current={stage}
+          passed={state.passed}
+          reachable={reachableStages(progress, state)}
+          onSelect={(s) => {
+            dispatch({ type: "goto-stage", stage: s });
+            resetInput();
+          }}
+        />
       </div>
       <Link href="/" aria-label="나가기" className="flex size-12 items-center justify-center rounded-full border-2 border-line bg-white text-xl">
         ✕

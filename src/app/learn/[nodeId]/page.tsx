@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { LearnWithStore } from "@/components/learn/LearnWithStore";
 import { loadAllNodes, loadNode } from "@/lib/content/loader";
 
@@ -23,5 +24,9 @@ export default async function LearnPage({ params }: PageProps<"/learn/[nodeId]">
   } catch {
     notFound();
   }
-  return <LearnWithStore node={node} />;
+  return (
+    <Suspense fallback={<main className="flex flex-1 items-center justify-center text-2xl">불러오는 중…</main>}>
+      <LearnWithStore node={node} />
+    </Suspense>
+  );
 }

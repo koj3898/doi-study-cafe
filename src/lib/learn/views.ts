@@ -1,0 +1,81 @@
+import "server-only";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { ConceptNode } from "@/lib/content/types";
+import { curriculumOrder, unlockReady } from "@/lib/engine/mastery";
+import { loadProgress } from "@/lib/progress/supabase-store";
+import { levelFromXp, type LevelInfo } from "@/lib/rewards/level";
+import { loadRewardStatus } from "@/lib/rewards/server";
+import { buildConceptMap, buildPracticeView, dueReviews, pickRetryProblems, weekSummary, type AttemptLite, type MapGroup, type PracticeView, type WeekSummary } from "./tools";
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const RETRY_WINDOW_DAYS = 14;
+
+export type ProgressView = {
+  nickname: string;
+  level: LevelInfo;
+  available: number;
+  badges: number;
+  week: WeekSummary;
+  groups: MapGroup[];
+  /** 보호자가 보는 중이면 true (버튼 없이 읽기만) */
+  readOnly: boolean;
+};
+
+async function must<T>(q: PromiseLike<{ data: unknown; error: unknown }>): Promise<T> {
+  const { data, error } = await q;
+  if (error) throw error;
+  return data as T;
+}
+
+/** /progress 화면 데이터. client 는 아이 본인 또는 그 보호자의 로그인 클라이언트 (RLS로 막힘) */
+export async function loadProgressView(
+  client: SupabaseClient,
+  child: { id: string; nickname: string },
+  nodes: ConceptNode[],
+  readOnly: boolean,
+  now = new Date(),
+): Promise<ProgressView> {
+  const since = new Date(now.getTime() - 14 * DAY_MS).toISOString();
+  const [progress, status, times, badges] = await Promise.all([
+    loadProgress({ client, childId: child.id }),
+    loadRewardStatus(client, child.id),
+    must<{ created_at: string }[]>(client.from("attempts").select("created_at").eq("child_id", child.id).gte("created_at", since)),
+    must<{ badge_id: string }[]>(client.from("badges_earned").select("badge_id").eq("child_id", child.id)),
+  ]);
+  return {
+    nickname: child.nickname,
+    level: status.level,
+    available: status.available,
+    badges: badges.length,
+    week: weekSummary(
+      times.map((t) => t.created_at),
+      now,
+    ),
+    groups: buildConceptMap(unlockReady(progress, nodes), nodes, curriculumOrder(nodes), now),
+    readOnly,
+  };
+}
+
+/** Supabase 연결 전 미리보기 */
+export function guestProgressView(nodes: ConceptNode[], now = new Date()): ProgressView {
+  return {
+    nickname: "친구",
+    level: levelFromXp(0),
+    available: 0,
+    badges: 0,
+    week: weekSummary([], now),
+    groups: buildConceptMap(unlockReady([], nodes), nodes, curriculumOrder(nodes), now),
+    readOnly: false,
+  };
+}
+
+export async function loadPracticeView(client: SupabaseClient, childId: string, nodes: ConceptNode[], now = new Date()): Promise<PracticeView> {
+  const since = new Date(now.getTime() - RETRY_WINDOW_DAYS * DAY_MS).toISOString();
+  const [progress, attempts] = await Promise.all([
+    loadProgress({ client, childId }),
+    must<AttemptLite[]>(
+      client.from("attempts").select("node_id, stage, problem_id, result, created_at").eq("child_id", childId).gte("created_at", since),
+    ),
+  ]);
+  return buildPracticeView(dueReviews(progress, now), pickRetryProblems(attempts, nodes), nodes);
+}

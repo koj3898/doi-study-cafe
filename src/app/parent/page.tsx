@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { signOut } from "@/app/actions/auth";
 import { decideRequest, setRewardActive } from "@/app/actions/rewards";
@@ -53,8 +54,11 @@ async function ParentContent() {
         {kids.length > 0 ? (
           <ul className="mt-2 flex flex-col gap-2 text-xl">
             {kids.map((k, i) => (
-              <li key={k.id}>
+              <li key={k.id} className="flex flex-wrap items-center gap-3">
                 {k.nickname} · 레벨 {statuses[i]?.level.level} {statuses[i]?.level.name} · 쓸 수 있는 포인트 {statuses[i]?.available}점
+                <Link href={`/progress?child=${k.id}`} className="flex min-h-12 items-center rounded-full border-2 border-line bg-white px-4 text-lg font-semibold">
+                  🗺️ 진도 보기
+                </Link>
               </li>
             ))}
           </ul>

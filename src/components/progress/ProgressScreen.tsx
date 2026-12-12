@@ -1,0 +1,197 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { ChildNav } from "@/components/nav/ChildNav";
+import { LevelBadge } from "@/components/rewards/LevelBadge";
+import { ListenButton } from "@/components/ui/ListenButton";
+import { STAGE_LABEL } from "@/components/ui/StageStepper";
+import { STAGE_ORDER } from "@/lib/content/types";
+import { nodeAction, type MapNode } from "@/lib/learn/tools";
+import type { ProgressView } from "@/lib/learn/views";
+
+const STATUS: Record<MapNode["status"] | "due", { label: string; icon: string; card: string; chip: string }> = {
+  locked: { label: "잠김", icon: "🔒", card: "border-line bg-line/40 text-ink-soft", chip: "bg-line" },
+  learning: { label: "배우는 중", icon: "✏️", card: "border-data bg-white", chip: "bg-retry-soft" },
+  mastered: { label: "익힘", icon: "⭐", card: "border-success bg-white", chip: "bg-success-soft" },
+  review: { label: "익힘", icon: "⭐", card: "border-success bg-white", chip: "bg-success-soft" },
+  due: { label: "복습할 때", icon: "⏰", card: "border-number bg-white", chip: "bg-blue-50" },
+};
+const DAYS = ["월", "화", "수", "목", "금", "토", "일"];
+
+function look(n: MapNode) {
+  return STATUS[n.due ? "due" : n.status];
+}
+
+function StageDots({ done }: { done: number }) {
+  return (
+    <span className="flex gap-1" aria-label={`5단계 중 ${done}단계 지남`}>
+      {STAGE_ORDER.map((s, i) => (
+        <span key={s} aria-hidden="true" className={`size-3 rounded-full ${i < done ? "bg-success" : "bg-line"}`} />
+      ))}
+    </span>
+  );
+}
+
+function NodeSheet({ node, readOnly, onClose }: { node: MapNode; readOnly: boolean; onClose: () => void }) {
+  const l = look(node);
+  const action = readOnly ? null : nodeAction(node);
+  const opened = node.status === "locked" ? 0 : Math.max(node.stagesDone, STAGE_ORDER.indexOf(node.currentStage));
+  return (
+    <div role="dialog" aria-modal="true" aria-label={node.title} className="fixed inset-0 z-20 flex items-end justify-center bg-ink/30" onClick={onClose}>
+      <div className="flex w-full max-w-3xl flex-col gap-5 rounded-t-[var(--radius-card)] bg-paper p-8" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-start gap-3">
+          <div className="flex flex-1 flex-col gap-2">
+            <span className={`w-fit rounded-full px-3 py-1 text-lg font-bold ${l.chip}`}>
+              <span aria-hidden="true">{l.icon}</span> {l.label}
+            </span>
+            <h2 className="text-3xl font-bold">{node.title}</h2>
+            <p className="text-xl text-ink-soft">{node.summary}</p>
+          </div>
+          <ListenButton text={`${node.title}. ${node.summary}`} />
+          <button type="button" onClick={onClose} aria-label="닫기" className="flex size-12 items-center justify-center rounded-full border-2 border-line bg-white text-xl">
+            ✕
+          </button>
+        </div>
+
+        {node.status === "locked" ? (
+          <p className="rounded-2xl bg-line/50 p-4 text-xl">🔑 먼저 {node.needs.join(", ")}를 익히면 열려요.</p>
+        ) : (
+          <>
+            <div className="flex items-center gap-3 text-lg">
+              숙달도
+              <div className="h-3 flex-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-label="숙달도" aria-valuemin={0} aria-valuemax={100} aria-valuenow={node.mastery}>
+                <div className="h-full rounded-full bg-success" style={{ width: `${node.mastery}%` }} />
+              </div>
+              <span className="font-bold">{node.mastery}</span>
+            </div>
+            <ol className="grid grid-cols-5 gap-2" aria-label="단계 고르기">
+              {STAGE_ORDER.map((s, i) => {
+                const open = i <= opened || (s === "deepen" && node.stagesDone >= 4);
+                const { icon, label } = STAGE_LABEL[s];
+                return (
+                  <li key={s}>
+                    {open && !readOnly ? (
+                      <Link
+                        href={s === "concept" ? `/learn/${node.nodeId}` : `/learn/${node.nodeId}?stage=${s}`}
+                        className="flex min-h-14 flex-col items-center justify-center rounded-2xl border-2 border-line bg-white text-lg font-semibold"
+                        aria-label={`${label} 단계부터 하기`}
+                      >
+                        <span aria-hidden="true">{i < node.stagesDone ? "✓" : icon}</span>
+                        {label}
+                      </Link>
+                    ) : (
+                      <span className="flex min-h-14 flex-col items-center justify-center rounded-2xl border-2 border-line bg-line/40 text-lg text-ink-soft">
+                        <span aria-hidden="true">{open ? icon : "🔒"}</span>
+                        {label}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </>
+        )}
+
+        {action && (
+          <Link href={action.href} className="mx-auto flex min-h-16 items-center gap-3 rounded-full bg-brand px-10 text-2xl font-bold text-white shadow-md">
+            <span aria-hidden="true">▶</span> {action.label}
+          </Link>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function ProgressScreen({ view }: { view: ProgressView }) {
+  const [open, setOpen] = useState<MapNode | null>(null);
+  const title = view.readOnly ? `${view.nickname}의 진도` : "나의 진도";
+  return (
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 p-8">
+      <header className="flex items-center gap-3">
+        {view.readOnly && (
+          <Link href="/parent" aria-label="보호자 화면으로" className="flex size-12 items-center justify-center rounded-full border-2 border-line bg-white text-xl">
+            ←
+          </Link>
+        )}
+        <h1 className="text-3xl font-bold">🗺️ {title}</h1>
+        <ListenButton text={title} />
+      </header>
+
+      <section className="flex flex-col gap-3" aria-label="레벨">
+        <LevelBadge level={view.level} available={view.available} />
+        <p className="text-lg text-ink-soft">🏅 받은 배지 {view.badges}개</p>
+      </section>
+
+      <section className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-line bg-white p-6" aria-label="이번 주">
+        <div className="flex items-center gap-3">
+          <h2 className="text-2xl font-bold">이번 주</h2>
+          <ListenButton text={view.week.message} />
+        </div>
+        <ol className="flex gap-3" aria-label={`이번 주 ${view.week.studiedDays}일 공부`}>
+          {view.week.days.map((d, i) => (
+            <li key={DAYS[i]} className="flex flex-col items-center gap-1 text-lg">
+              <span aria-hidden="true" className={`flex size-11 items-center justify-center rounded-full text-xl ${d ? "bg-success text-white" : "bg-line"}`}>
+                {d ? "✓" : ""}
+              </span>
+              {DAYS[i]}
+            </li>
+          ))}
+        </ol>
+        <p className="text-xl">{view.week.message}</p>
+      </section>
+
+      <section className="flex flex-col gap-6" aria-label="개념 지도">
+        <h2 className="text-2xl font-bold">개념 지도</h2>
+        <ul className="flex flex-wrap gap-4 text-lg text-ink-soft" aria-label="색 안내">
+          {(["learning", "mastered", "due", "locked"] as const).map((k) => (
+            <li key={k} className="flex items-center gap-2">
+              <span aria-hidden="true">{STATUS[k].icon}</span>
+              {STATUS[k].label}
+            </li>
+          ))}
+        </ul>
+        {view.groups.map((g) => (
+          <div key={g.key} className="flex flex-col gap-3">
+            <h3 className="text-xl font-bold text-ink-soft">{g.label}</h3>
+            <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {g.nodes.map((n, i) => {
+                const l = look(n);
+                return (
+                  <li key={n.nodeId} className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setOpen(n)}
+                      aria-label={`${n.title}: ${l.label}`}
+                      className={`flex min-h-28 w-full flex-col gap-2 rounded-[var(--radius-card)] border-4 p-4 text-left ${l.card}`}
+                    >
+                      <span className="flex items-center gap-2 text-lg">
+                        <span aria-hidden="true">{l.icon}</span>
+                        <span className="font-semibold">{l.label}</span>
+                        {n.status !== "locked" && (
+                          <span className="ml-auto">
+                            <StageDots done={n.stagesDone} />
+                          </span>
+                        )}
+                      </span>
+                      <span className="text-xl font-bold">{n.title}</span>
+                      {n.status !== "locked" && (
+                        <span className="h-2 w-full overflow-hidden rounded-full bg-line" aria-hidden="true">
+                          <span className="block h-full rounded-full bg-success" style={{ width: `${n.mastery}%` }} />
+                        </span>
+                      )}
+                    </button>
+                    {i < g.nodes.length - 1 && <span aria-hidden="true" className="hidden text-ink-soft lg:inline">→</span>}
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        ))}
+      </section>
+
+      {open && <NodeSheet node={open} readOnly={view.readOnly} onClose={() => setOpen(null)} />}
+      {!view.readOnly && <ChildNav current="progress" />}
+    </main>
+  );
+}
