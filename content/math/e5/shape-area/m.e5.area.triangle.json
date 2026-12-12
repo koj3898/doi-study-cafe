@@ -1,0 +1,587 @@
+{
+  "id": "m.e5.area.triangle",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "geometry-measurement",
+  "title": "삼각형의 넓이",
+  "summary": "똑같은 삼각형 두 개로 평행사변형을 만들 수 있으므로 삼각형의 넓이 = 밑변 × 높이 ÷ 2. 밑변과 높이가 같으면 모양이 달라도 넓이가 같다.",
+  "prerequisites": [
+    "m.e5.area.parallelogram"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "똑같은 삼각형 **두 개**를 돌려 붙이면 **평행사변형**이 돼. 그래서 삼각형의 넓이는 그 평행사변형의 **절반**이야."
+        },
+        {
+          "type": "text",
+          "md": "삼각형의 넓이 = **밑변 × 높이 ÷ 2**. 높이는 꼭짓점에서 밑변에 수직으로 내린 선의 길이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "밑변이 8 cm, 높이가 5 cm 인 삼각형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "같은 삼각형 2개면 넓이 8 × 5 인 평행사변형.",
+            "삼각형은 그 절반.",
+            "40 ÷ 2 는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 40,
+              "misconception": "forgot-half"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "똑같은 삼각형 2개를 변끼리 맞붙여 항상 만들 수 있는 도형을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "평행사변형",
+              "원",
+              "오각형"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "밑변이 10 cm, 높이가 7 cm 인 삼각형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 35
+          },
+          "hints": [
+            "밑변 × 높이 = 70.",
+            "삼각형은 그 절반.",
+            "70 ÷ 2 는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 70,
+              "misconception": "forgot-half"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "높이는 **수직인 거리**야. 기울어진 변의 길이와 헷갈리지 마. 둔각삼각형은 높이가 삼각형 바깥에 그려지기도 해."
+        },
+        {
+          "type": "text",
+          "md": "밑변과 높이가 같은 삼각형은 모양이 달라도 넓이가 **같아**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "밑변이 12 cm, 높이가 9 cm 이고 나머지 한 변이 10 cm 인 삼각형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 54
+          },
+          "hints": [
+            "10 cm 는 높이가 아니야.",
+            "12 × 9 = 108.",
+            "108 ÷ 2 는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 108,
+              "misconception": "forgot-half"
+            },
+            {
+              "value": 60,
+              "misconception": "slant-as-height"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "밑변이 6 cm, 높이가 4 cm 인 삼각형을 여러 모양으로 그렸어. 넓이에 대해 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "모두 넓이가 같다.",
+              "뾰족할수록 넓다.",
+              "둔각삼각형이 가장 넓다."
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "삼각형의 넓이를 구할 때 밑변 × 높이를 2 로 나누는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "똑같은 삼각형 2개로 평행사변형을 만들 수 있다고 했나요?",
+              "삼각형이 평행사변형의 절반이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "깃발, 땅, 샌드위치처럼 삼각형 모양은 어디에나 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "삼각형 깃발의 밑변이 30 cm, 높이가 40 cm 야. 깃발의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 600
+          },
+          "hints": [
+            "30 × 40 = 1200.",
+            "삼각형은 절반.",
+            "1200 ÷ 2 는?"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "삼각형 모양 땅의 밑변이 50 m, 높이가 26 m 야. 땅의 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 650
+          },
+          "hints": [
+            "50 × 26 = 1300.",
+            "절반을 구해.",
+            "1300 ÷ 2 는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1300,
+              "misconception": "forgot-half"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "직각삼각형 모양 샌드위치의 세 변이 6 cm, 8 cm, 10 cm 이고, 6 cm 와 8 cm 인 변이 직각을 이뤄. 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "직각을 이루는 두 변이 밑변과 높이야.",
+            "6 × 8 = 48.",
+            "48 ÷ 2 는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 40,
+              "misconception": "slant-as-height"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이에서 거꾸로 밑변이나 높이를 구하고, 다른 도형과 비교해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "넓이가 42 cm² 이고 밑변이 12 cm 인 삼각형의 높이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "밑변 × 높이 = 42 × 2.",
+            "84 ÷ 12 를 계산해.",
+            "7 일까?"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "넓이가 45 cm² 이고 높이가 9 cm 인 삼각형의 밑변은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "한 변이 10 cm 인 정사각형을 대각선으로 잘라 만든 삼각형 하나의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 50
+          }
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "밑변 16 cm, 높이 9 cm 인 평행사변형의 아랫변을 밑변으로 하고 윗변 위의 한 점을 꼭짓점으로 하는 삼각형을 그렸어. 삼각형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 72
+          },
+          "wrongAnswers": [
+            {
+              "value": 144,
+              "misconception": "forgot-half"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "직각삼각형의 세 변이 5 cm, 12 cm, 13 cm 이고 5 cm 와 12 cm 인 변이 직각을 이뤄. 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "직사각형 안의 삼각형은 바깥 부분을 빼서 구할 수도 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "넓이가 14 cm² 인 삼각형의 높이는 그대로 두고 밑변을 3배로 늘렸어. 넓이는 몇 cm² 가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 42
+          },
+          "hints": [
+            "밑변이 3배면 넓이도 3배.",
+            "14 × 3 을 계산해.",
+            "42 일까?"
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "가로 10 cm, 세로 8 cm 인 직사각형이 있어. 왼쪽 아래 꼭짓점, 오른쪽 변의 가운데 점, 위쪽 변의 가운데 점을 이어 삼각형을 그렸어. 이 삼각형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "직사각형 넓이 80 에서 바깥 삼각형 3개를 빼.",
+            "바깥 삼각형은 10 × 4 ÷ 2, 4 × 5 ÷ 2, 5 × 8 ÷ 2.",
+            "80 − 20 − 10 − 20 은?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "2000년 전 중국의 밭 넓이 계산",
+      "md": "2000년쯤 전에 엮인 중국의 수학책 『구장산술』의 첫 장은 '방전', 곧 밭의 넓이를 다뤄. 여기에는 삼각형 모양 밭의 넓이를 '밑변의 절반에 높이를 곱한다'는 방법이 나와. 우리가 배우는 방법과 같지?",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Nine_Chapters_on_the_Mathematical_Art"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "칠교판 조각의 넓이",
+      "md": "칠교판은 정사각형 하나를 큰 삼각형 2개, 중간 삼각형 1개, 작은 삼각형 2개, 정사각형 1개, 평행사변형 1개로 나눈 거야. 작은 삼각형 2개를 붙이면 어떤 조각들과 넓이가 같아질까? 직접 만들어 비교해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "forgot-half",
+      "description": "삼각형·마름모 넓이에서 ÷ 2 를 빠뜨림",
+      "hint": "똑같은 도형 두 개를 붙인 그림을 떠올려 반으로 나누게 한다."
+    },
+    {
+      "id": "slant-as-height",
+      "description": "기울어진 변의 길이를 높이로 씀",
+      "hint": "높이는 밑변과 수직인 거리임을 직각 표시와 함께 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "삼각형을 **나누고 합쳐서** 넓이를 생각해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "넓이가 12 cm² 인 삼각형의 밑변과 높이가 모두 자연수(cm)야. (밑변, 높이)의 짝은 몇 가지일까? (밑변 4, 높이 6 과 밑변 6, 높이 4 는 다른 것으로 봐.)",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "밑변 × 높이 = 24.",
+              "24 의 약수를 모두 써 봐.",
+              "약수 하나를 밑변으로 고르면 높이가 정해져."
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "밑변 × 높이 = 24 → 24 의 약수 **8**개만큼."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "한 변이 12 cm 인 정사각형의 위쪽 변 위에 아무 점 P 를 찍고, P 와 아래쪽 두 꼭짓점을 이어 삼각형을 그렸어. 이 삼각형의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 72
+            },
+            "hints": [
+              "밑변은 아래쪽 변 12 cm.",
+              "P 가 어디 있든 높이는 12 cm.",
+              "12 × 12 ÷ 2 는?"
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "밑변 12, 높이 12 → **72** cm² (P 의 위치와 상관없어)."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "넓이가 36 cm² 인 삼각형의 밑변을 4등분 하는 점들과 맞은편 꼭짓점을 이었더니 작은 삼각형 4개가 생겼어. 작은 삼각형 하나의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "작은 삼각형들은 높이가 모두 같아.",
+              "밑변은 모두 같은 길이야.",
+              "36 ÷ 4 는?"
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "밑변과 높이가 같으니 넓이도 같아 → 36 ÷ 4 = **9** cm²."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**어느 변을 밑변**으로 할지 골라 생각해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "직각삼각형의 세 변이 15 cm, 20 cm, 25 cm 이고, 15 cm 와 20 cm 인 변이 직각을 이뤄. 25 cm 인 변을 밑변으로 할 때 높이는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "넓이는 15 × 20 ÷ 2 = 150.",
+              "25 × 높이 ÷ 2 = 150 이어야 해.",
+              "300 ÷ 25 는?"
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "넓이 150 = 25 × 높이 ÷ 2 → 높이 **12** cm."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "가로 12 cm, 세로 8 cm 인 직사각형의 위쪽 변 위에 점 P 가 있어. P 와 아래쪽 두 꼭짓점을 이으면 직사각형이 삼각형 3개로 나뉘어. 가운데 삼각형을 뺀 나머지 두 삼각형의 넓이의 합은 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 48
+            },
+            "hints": [
+              "가운데 삼각형의 넓이는 12 × 8 ÷ 2.",
+              "직사각형 넓이는 96.",
+              "96 − 48 은?"
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "가운데 삼각형이 48 이므로 나머지 두 개의 합도 96 − 48 = **48** cm²."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "넓이가 60 cm² 인 삼각형 ABC 의 변 BC 를 5등분 했어. B 에서 2칸째 점을 D 라고 할 때 삼각형 ABD 의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24
+            },
+            "hints": [
+              "5등분 한 칸마다 꼭짓점 A 와 이으면 작은 삼각형 5개.",
+              "작은 삼각형 하나는 60 ÷ 5.",
+              "ABD 는 그런 삼각형 2개."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "12 × 2 = **24** cm²."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 보이지 않는 **관계**를 찾아 넓이를 구해 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "넓이가 54 cm² 인 삼각형의 세 변을 각각 3등분 했어. 등분한 점 6개를 차례로 이어 육각형을 만들면, 육각형의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 36
+            },
+            "hints": [
+              "등분한 점끼리 선을 더 그으면 똑같은 작은 삼각형 9개로 나뉘어.",
+              "작은 삼각형 하나는 54 ÷ 9 = 6 cm².",
+              "육각형은 세 귀퉁이의 작은 삼각형 3개를 뺀 부분이야."
+            ],
+            "tags": [
+              "geometry",
+              "proof"
+            ],
+            "solution": "54 − 6 × 3 = **36** cm²."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "가로 12 cm, 세로 10 cm 인 직사각형 안에 점 P 를 찍고 네 꼭짓점과 이어 삼각형 4개를 만들었어. 위쪽 삼각형이 18 cm², 아래쪽 삼각형이 42 cm², 오른쪽 삼각형이 25 cm² 일 때 왼쪽 삼각형은 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 35
+            },
+            "hints": [
+              "왼쪽과 오른쪽 삼각형은 밑변이 세로 10 cm 로 같아.",
+              "두 삼각형의 높이를 더하면 가로 12 cm.",
+              "왼쪽 + 오른쪽 = 120 ÷ 2 = 60."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "왼쪽 + 오른쪽 = 60 → 60 − 25 = **35** cm²."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "가로·세로 1 cm 간격으로 점 9개(가로 3줄, 세로 3줄)가 있어. 이 중 세 점을 꼭짓점으로 하는 삼각형 가운데 넓이가 2 cm² 인 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "점 9개가 만드는 가장 큰 정사각형의 넓이는 4 cm².",
+              "넓이 2 인 삼각형은 밑변 2 cm, 높이 2 cm 인 경우야.",
+              "정사각형의 한 변을 밑변으로, 맞은편 변 위의 점을 꼭짓점으로 하는 경우를 세어 봐. 같은 것을 두 번 세지 않게 조심해."
+            ],
+            "tags": [
+              "combinatorics",
+              "geometry"
+            ],
+            "solution": "네 변 중 하나를 밑변으로, 맞은편 변 가운데 점을 꼭짓점으로 하면 4개, 큰 정사각형의 대각선으로 자른 삼각형이 4개 → **8**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

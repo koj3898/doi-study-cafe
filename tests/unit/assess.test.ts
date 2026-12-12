@@ -212,7 +212,7 @@ describe("영역별 평가와 주간 리포트", () => {
   it("콘텐츠가 있는 영역만, 보호자 지정 반영", () => {
     const r = assessChild({ attempts: many(12), progress: [prog()], nodes, now: NOW, override: { all: "L4" } });
     // 데이터·도형 영역은 아직 콘텐츠가 없어 빠진다 (변화와 관계는 T17 규칙과 대응부터)
-    expect(r.map((a) => a.domain)).toEqual(["all", "number-operation", "change-relation"]);
+    expect(r.map((a) => a.domain)).toEqual(["all", "number-operation", "change-relation", "geometry-measurement"]);
     expect(r[0]).toMatchObject({ level: "L4", overridden: true });
     expect(r[1]).toMatchObject({ level: "L2", overridden: false, goal: { key: "L2-first" } });
     expect(r[2].domain).toBe("change-relation");

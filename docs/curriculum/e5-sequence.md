@@ -59,3 +59,13 @@
 | 1 | m.e5.rule.relation | 두 양 사이의 관계 ✓ | (초4) |
 | 2 | m.e5.rule.expression | 대응 관계를 식으로 나타내기 ✓ | 1 |
 | 3 | m.e5.rule.pattern | 모양 배열의 규칙과 대응 ✓ | 2 |
+
+## 6단원 다각형의 둘레와 넓이 노드 (5개, T18)
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.e5.area.perimeter | 정다각형과 사각형의 둘레 ✓ | (초4 다각형) |
+| 2 | m.e5.area.rectangle | 넓이의 단위와 직사각형의 넓이 ✓ | 1 |
+| 3 | m.e5.area.parallelogram | 평행사변형의 넓이 ✓ | 2 |
+| 4 | m.e5.area.triangle | 삼각형의 넓이 ✓ | 3 |
+| 5 | m.e5.area.trapezoid-rhombus | 사다리꼴과 마름모의 넓이 ✓ | 4 |
