@@ -1,0 +1,699 @@
+{
+  "id": "m.e5.frac.common-denominator",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "number-operation",
+  "title": "통분",
+  "summary": "분모가 다른 분수들을 크기를 바꾸지 않고 분모가 같게 만드는 것을 통분이라고 한다.",
+  "prerequisites": [
+    "m.e5.multiple.lcm",
+    "m.e5.frac.equivalent"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$\\frac{1}{2}$ 과 $\\frac{1}{3}$ 은 조각 크기가 달라서 바로 비교하거나 더하기 어려워."
+        },
+        {
+          "type": "visual",
+          "tool": "fraction-bar",
+          "config": {
+            "bars": [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                2,
+                6
+              ]
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "둘 다 6조각으로 나누면 $\\frac{3}{6}$ 과 $\\frac{2}{6}$ 이 돼. 이렇게 분모를 같게 하는 것을 **통분**, 같게 만든 분모를 **공통분모**라고 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "$\\frac{1}{2}$ 과 $\\frac{1}{3}$ 을 분모 6으로 통분할 때, $\\frac{1}{2}$ 은 어떤 분수가 될까?",
+          "visual": {
+            "type": "visual",
+            "tool": "fraction-bar",
+            "config": {
+              "bars": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  6
+                ]
+              ],
+              "interactive": true
+            }
+          },
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              6
+            ],
+            "acceptEquivalent": false
+          },
+          "hints": [
+            "분모 2를 6으로 만들려면 몇을 곱해야 할까?",
+            "분모에 3을 곱했으면 분자에도 3을 곱해야 해.",
+            "1 × 3 = 3 이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                6
+              ],
+              "misconception": "denominator-only"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "fraction",
+          "prompt": "같은 방법으로 $\\frac{1}{3}$ 을 분모 6으로 통분해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              6
+            ],
+            "acceptEquivalent": false
+          },
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                6
+              ],
+              "misconception": "denominator-only"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "$\\frac{3}{4}$ 와 $\\frac{1}{6}$ 의 공통분모가 될 수 있는 수를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "10",
+              "12",
+              "18",
+              "20"
+            ],
+            "correct": [
+              1
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "공통분모는 두 분모의 **공배수**야. 두 분모를 곱해도 되지만, **최소공배수**를 쓰면 수가 작아서 계산이 쉬워."
+        },
+        {
+          "type": "text",
+          "md": "예: $\\frac{5}{6}$, $\\frac{3}{8}$ → 6과 8의 최소공배수 24 → $\\frac{20}{24}$, $\\frac{9}{24}$"
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$\\frac{5}{6}$ 과 $\\frac{3}{8}$ 을 가장 작은 공통분모로 통분할 때 공통분모는 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "wrongAnswers": [
+            {
+              "value": 48,
+              "misconception": "product-as-lcm"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "multi-answer",
+          "prompt": "$\\frac{2}{3}$ 과 $\\frac{3}{4}$ 을 가장 작은 공통분모로 통분한 두 분수를 써 봐.",
+          "answer": {
+            "kind": "fraction-set",
+            "values": [
+              [
+                8,
+                12
+              ],
+              [
+                9,
+                12
+              ]
+            ],
+            "exact": true
+          },
+          "hints": [
+            "3과 4의 최소공배수는?",
+            "2/3 의 분모와 분자에 4를 곱해 봐.",
+            "3/4 의 분모와 분자에 3을 곱해 봐."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "공통분모로 두 분모의 최소공배수를 쓰면 좋은 점을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "다른 공배수보다 수가 작다고 했나요?",
+              "그래서 계산이 쉽고 약분할 일이 줄어든다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "시간, 들이처럼 단위가 같은 양을 비교하거나 더할 때 통분을 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "multi-answer",
+          "prompt": "우유 $\\frac{1}{4}$ L 와 주스 $\\frac{1}{6}$ L 를 분모 12로 통분해서 써 봐.",
+          "answer": {
+            "kind": "fraction-set",
+            "values": [
+              [
+                3,
+                12
+              ],
+              [
+                2,
+                12
+              ]
+            ],
+            "exact": true
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "$\\frac{1}{3}$ 시간을 분모 60인 분수 □/60 시간으로 나타내면 □ 는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          }
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "피자 두 판을 하나는 8조각, 하나는 12조각으로 잘랐어. 두 판을 모두 같은 크기 조각으로 다시 자르려고 해. 조각이 가장 클 때, 한 판을 몇 조각으로 자르게 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "새 조각 수는 8조각으로도, 12조각으로도 딱 맞게 나뉘어야 해.",
+            "8과 12의 공배수를 찾아봐.",
+            "가장 큰 조각 = 가장 적은 조각 수 = 최소공배수."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "가장 작은 공통분모로 통분하는 연습을 해 보자. 답은 통분한 분수 그대로 써 줘."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "multi-answer",
+          "prompt": "$\\frac{1}{4}$ 과 $\\frac{5}{6}$ 을 가장 작은 공통분모로 통분해 봐.",
+          "answer": {
+            "kind": "fraction-set",
+            "values": [
+              [
+                3,
+                12
+              ],
+              [
+                10,
+                12
+              ]
+            ],
+            "exact": true
+          },
+          "wrongAnswers": [
+            {
+              "value": [
+                [
+                  1,
+                  12
+                ],
+                [
+                  5,
+                  12
+                ]
+              ],
+              "misconception": "denominator-only"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "multi-answer",
+          "prompt": "$\\frac{3}{5}$ 와 $\\frac{1}{2}$ 을 가장 작은 공통분모로 통분해 봐.",
+          "answer": {
+            "kind": "fraction-set",
+            "values": [
+              [
+                6,
+                10
+              ],
+              [
+                5,
+                10
+              ]
+            ],
+            "exact": true
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$\\frac{4}{9}$ 와 $\\frac{5}{12}$ 를 가장 작은 공통분모로 통분할 때 공통분모는?",
+          "answer": {
+            "kind": "number",
+            "value": 36
+          },
+          "wrongAnswers": [
+            {
+              "value": 108,
+              "misconception": "product-as-lcm"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "multi-answer",
+          "prompt": "$\\frac{7}{10}$ 과 $\\frac{4}{15}$ 를 가장 작은 공통분모로 통분해 봐.",
+          "answer": {
+            "kind": "fraction-set",
+            "values": [
+              [
+                21,
+                30
+              ],
+              [
+                8,
+                30
+              ]
+            ],
+            "exact": true
+          }
+        },
+        {
+          "id": "a5",
+          "type": "multi-answer",
+          "prompt": "$\\frac{1}{2}$, $\\frac{2}{3}$, $\\frac{3}{4}$ 세 분수를 가장 작은 공통분모로 통분해 봐.",
+          "answer": {
+            "kind": "fraction-set",
+            "values": [
+              [
+                6,
+                12
+              ],
+              [
+                8,
+                12
+              ],
+              [
+                9,
+                12
+              ]
+            ],
+            "exact": true
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "공통분모가 될 수 있는 수는 몇 개나 될까?"
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "분모가 6과 9인 두 분수를 통분할 때, 100보다 작은 공통분모는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "□/8 과 $\\frac{5}{12}$ 를 가장 작은 공통분모로 통분했더니 앞의 분수의 분자가 21이 되었어. □ 는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "8과 12의 최소공배수는 24야.",
+            "□/8 을 분모 24로 만들려면 분모와 분자에 3을 곱해.",
+            "□ × 3 = 21."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "음악의 박자",
+      "md": "악보에서 4분음표 하나는 8분음표 두 개와 길이가 같아. 음악가들은 박자를 맞출 때 머릿속으로 통분을 하고 있는 셈이야.",
+      "sources": [],
+      "reviewed": false
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "시계 퍼즐",
+      "md": "$\\frac{1}{3}$ 시간과 $\\frac{1}{4}$ 시간을 모두 '분'으로 바꾸면 각각 몇 분일까? 60이 왜 편리한 수인지 생각해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "denominator-only",
+      "description": "통분할 때 분모만 바꾸고 분자는 그대로 둠",
+      "hint": "분모에 곱한 수를 분자에도 곱해야 크기가 같음을 막대로 보여 준다."
+    },
+    {
+      "id": "product-as-lcm",
+      "description": "두 분모를 곱한 수가 가장 작은 공통분모라고 생각함",
+      "hint": "분모의 배수를 나열해 더 작은 공배수가 있는지 찾게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "통분을 **거꾸로** 생각해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "분모가 4와 6인 두 분수를 통분할 때, 공통분모가 될 수 있는 두 자리 수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "공통분모는 4와 6의 공배수야.",
+              "4와 6의 최소공배수는 12야.",
+              "두 자리 수인 12의 배수를 세어 봐."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "12, 24, …, 96 → **8개**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "$\\frac{3}{4}$ 와 $\\frac{5}{6}$ 을 통분했더니 공통분모가 60이 되었어. 이때 $\\frac{3}{4}$ 는 어떤 분수가 되었을까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                45,
+                60
+              ],
+              "acceptEquivalent": false
+            },
+            "hints": [
+              "4를 60으로 만들려면 몇을 곱해야 할까?",
+              "60 ÷ 4 = 15.",
+              "분자에도 15를 곱해."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "60 ÷ 4 = 15 이므로 3 × 15 = 45 → 45/60."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "□/6 과 $\\frac{4}{9}$ 를 분모 18로 통분했더니 두 분자의 합이 23이었어. □ 는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "4/9 = 8/18 이야.",
+              "□/6 = (3 × □)/18 이야.",
+              "3 × □ + 8 = 23."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "3 × □ + 8 = 23 → □ = **5**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "여러 분수를 한꺼번에, 또 **사이에 있는 분수**를 찾아보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "분모가 2, 3, 4, 5, 6 인 분수를 모두 한 번에 통분하려고 해. 가장 작은 공통분모는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 60
+            },
+            "hints": [
+              "2, 3, 4, 5, 6 의 최소공배수를 구하면 돼.",
+              "4와 6의 최소공배수는 12야.",
+              "12와 5의 최소공배수는?"
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "2, 3, 4, 5, 6 의 최소공배수 **60**."
+          },
+          {
+            "id": "g2-2",
+            "type": "multi-answer",
+            "prompt": "$\\frac{1}{3}$ 보다 크고 $\\frac{1}{2}$ 보다 작은 분수 중에서 분모가 24인 것을 모두 써 봐. (분모 24 그대로 써 줘)",
+            "answer": {
+              "kind": "fraction-set",
+              "values": [
+                [
+                  9,
+                  24
+                ],
+                [
+                  10,
+                  24
+                ],
+                [
+                  11,
+                  24
+                ]
+              ],
+              "exact": true
+            },
+            "hints": [
+              "1/3 과 1/2 을 분모 24로 통분해 봐.",
+              "1/3 = 8/24, 1/2 = 12/24 야.",
+              "8과 12 사이의 분자를 찾아봐."
+            ],
+            "tags": [
+              "number-theory",
+              "logic"
+            ],
+            "solution": "8/24 과 12/24 사이 → 9/24, 10/24, 11/24."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "세 분수 $\\frac{1}{2}$, $\\frac{2}{3}$, $\\frac{3}{5}$ 를 가장 작은 공통분모로 통분했어. 세 분자의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 53
+            },
+            "hints": [
+              "2, 3, 5 의 최소공배수는 30이야.",
+              "각 분수를 분모 30으로 바꿔 봐.",
+              "15 + 20 + 18 은?"
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "15/30, 20/30, 18/30 → 15 + 20 + 18 = **53**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 문제야. 경우를 **빠짐없이** 나누고 이유도 써 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "2 이상 12 이하의 서로 다른 두 자연수 □ < △ 에 대해, 1/□ 과 1/△ 의 가장 작은 공통분모가 12가 되는 경우는 모두 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "가장 작은 공통분모 = □ 와 △ 의 최소공배수야.",
+              "□ 와 △ 는 모두 12의 약수여야 해: 2, 3, 4, 6, 12.",
+              "이 중 두 수를 골라 최소공배수가 12인지 확인해 봐."
+            ],
+            "tags": [
+              "combinatorics",
+              "number-theory"
+            ],
+            "solution": "(2,12) (3,4) (3,12) (4,6) (4,12) (6,12) → **6가지**."
+          },
+          {
+            "id": "g3-2",
+            "type": "multi-answer",
+            "prompt": "서로 다른 세 단위분수 1/□, 1/△, 1/○ 를 분모 12로 통분했더니 세 분자의 합이 12가 되었어. □, △, ○ 를 모두 써 봐.",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                2,
+                3,
+                6
+              ],
+              "exact": true
+            },
+            "hints": [
+              "세 분수의 합이 12/12 = 1 이라는 뜻이야.",
+              "분모 12로 통분되려면 □, △, ○ 는 12의 약수야: 2, 3, 4, 6, 12.",
+              "분자는 12 ÷ □, 12 ÷ △, 12 ÷ ○ 야. 합이 12가 되는 셋을 찾아봐."
+            ],
+            "tags": [
+              "logic",
+              "number-theory"
+            ],
+            "solution": "12 ÷ □ + 12 ÷ △ + 12 ÷ ○ = 12. 12의 약수 중 서로 다른 셋을 확인하면 6 + 4 + 2 = 12 → **2, 3, 6**."
+          },
+          {
+            "id": "g3-3",
+            "type": "explain",
+            "prompt": "두 분모를 곱한 수가 가장 작은 공통분모가 되는 것은 어떤 경우일까? 예를 들고 이유를 설명해 봐.",
+            "answer": {
+              "kind": "self-check",
+              "rubric": [
+                "두 분모의 공약수가 1뿐일 때라고 썼다",
+                "예(3과 4 → 12, 4와 6 → 12 ≠ 24)를 들었다",
+                "공약수가 있으면 곱을 그 공약수로 나눈 수도 공배수가 된다고 설명했다"
+              ]
+            },
+            "hints": [
+              "3과 4, 4와 6 의 곱과 최소공배수를 비교해 봐.",
+              "4와 6은 공약수 2가 있어. 4 × 6 ÷ 2 도 공배수일까?",
+              "공약수가 1뿐이면 어떨까?"
+            ],
+            "tags": [
+              "proof",
+              "number-theory"
+            ],
+            "solution": "두 분모에 1보다 큰 공약수 □ 가 있으면 (곱) ÷ □ 도 공배수라서 곱은 최소가 아니다. 공약수가 1뿐일 때만 곱이 최소공배수, 즉 가장 작은 공통분모가 된다."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

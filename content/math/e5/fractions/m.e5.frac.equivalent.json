@@ -1,0 +1,675 @@
+{
+  "id": "m.e5.frac.equivalent",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "number-operation",
+  "title": "크기가 같은 분수",
+  "summary": "분모와 분자에 0이 아닌 같은 수를 곱하거나 같은 수로 나누면 크기가 같은 분수가 된다.",
+  "prerequisites": [],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "세 막대에서 색칠한 부분의 길이를 비교해 보자."
+        },
+        {
+          "type": "visual",
+          "tool": "fraction-bar",
+          "config": {
+            "bars": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                4,
+                8
+              ]
+            ],
+            "interactive": true
+          }
+        },
+        {
+          "type": "text",
+          "md": "$\\frac{1}{2}$, $\\frac{2}{4}$, $\\frac{4}{8}$ 은 나타내는 크기가 같아. 이런 분수를 **크기가 같은 분수**라고 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "아래 두 번째 막대를 6조각으로 나누었어. $\\frac{1}{3}$ 과 크기가 같게 색칠하면 분모가 6인 어떤 분수가 될까?",
+          "visual": {
+            "type": "visual",
+            "tool": "fraction-bar",
+            "config": {
+              "bars": [
+                [
+                  1,
+                  3
+                ],
+                [
+                  0,
+                  6
+                ]
+              ],
+              "interactive": true
+            }
+          },
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              6
+            ],
+            "acceptEquivalent": false
+          },
+          "hints": [
+            "두 번째 막대의 조각을 눌러 색칠해 봐.",
+            "첫 번째 막대의 1조각은 두 번째 막대의 몇 조각과 길이가 같을까?",
+            "1조각이 2조각과 같으니까 분자는 2야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                6
+              ],
+              "misconception": "add-same"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "$\\frac{3}{4}$ 과 크기가 같은 분수를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "6/8",
+              "3/8",
+              "4/5",
+              "6/4"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "add-same"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "fraction",
+          "prompt": "$\\frac{2}{5}$ 와 크기가 같고 분모가 10인 분수를 써 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              4,
+              10
+            ],
+            "acceptEquivalent": false
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "분모와 분자에 **0이 아닌 같은 수를 곱하면** 조각은 더 잘게, 조각 수는 더 많아져서 크기가 그대로야. 같은 수로 나누어도 마찬가지야."
+        },
+        {
+          "type": "text",
+          "md": "하지만 분모와 분자에 같은 수를 **더하거나 빼면** 크기가 달라져."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "$\\frac{2}{3}$ 의 분모와 분자에 각각 4를 곱한 분수를 써 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              8,
+              12
+            ],
+            "acceptEquivalent": false
+          }
+        },
+        {
+          "id": "p2",
+          "type": "fraction",
+          "prompt": "준호는 $\\frac{2}{3}$ 과 크기가 같은 분수로 $\\frac{3}{4}$ 를 썼어. 분모와 분자에 1씩 더한 거야. $\\frac{2}{3}$ 과 크기가 같은 분수를 바르게 하나 써 봐. ($\\frac{2}{3}$ 자신은 빼고)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              4,
+              6
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": false,
+            "rejectValues": [
+              [
+                2,
+                3
+              ]
+            ]
+          },
+          "hints": [
+            "분모와 분자에 같은 수를 **곱해** 봐.",
+            "2 × 2 = 4, 3 × 2 = 6 이야.",
+            "분수 막대로 그려서 확인해도 좋아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                3,
+                4
+              ],
+              "misconception": "add-same"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "분모와 분자에 같은 수를 곱해도 분수의 크기가 변하지 않는 이유를 분수 막대를 떠올리며 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "조각이 더 잘게 나뉜다고 말했나요?",
+              "색칠한 조각 수도 같은 배만큼 늘어난다고 말했나요?",
+              "그래서 색칠한 길이는 그대로라고 말했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "피자 조각, 물의 양, 케이크처럼 **나누는 방법이 달라도 양이 같은 경우**를 찾아보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "fraction",
+          "prompt": "4조각으로 자른 피자에서 1조각을 먹은 양과 같은 양을, 8조각으로 자른 피자에서 먹으려고 해. 먹을 양을 분모가 8인 분수로 써 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              8
+            ],
+            "acceptEquivalent": false
+          }
+        },
+        {
+          "id": "r2",
+          "type": "fraction",
+          "prompt": "물 $\\frac{3}{5}$ L 와 같은 양을 분모가 10인 분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              6,
+              10
+            ],
+            "acceptEquivalent": false
+          }
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "케이크를 6조각으로 나누어 4조각을 먹은 양과 같은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "3조각 중 2조각",
+              "3조각 중 1조각",
+              "12조각 중 6조각",
+              "8조각 중 4조각"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "곱하거나 나누어서 빈칸에 알맞은 수를 찾아보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "$\\frac{3}{7}$ 과 크기가 같고 분모가 21인 분수를 써 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              9,
+              21
+            ],
+            "acceptEquivalent": false
+          }
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "$\\frac{4}{6}$ 과 크기가 같고 분자가 2인 분수를 써 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              3
+            ],
+            "acceptEquivalent": false
+          }
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "$\\frac{5}{8}$ 과 크기가 같고 분자가 15인 분수를 써 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              15,
+              24
+            ],
+            "acceptEquivalent": false
+          }
+        },
+        {
+          "id": "a4",
+          "type": "fraction",
+          "prompt": "$\\frac{12}{16}$ 과 크기가 같고 분모가 4인 분수를 써 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              4
+            ],
+            "acceptEquivalent": false
+          }
+        },
+        {
+          "id": "a5",
+          "type": "multi-answer",
+          "prompt": "$\\frac{1}{4}$ 과 크기가 같은 분수 중에서 분모가 10보다 크고 20보다 작은 것을 모두 써 봐.",
+          "answer": {
+            "kind": "fraction-set",
+            "values": [
+              [
+                3,
+                12
+              ],
+              [
+                4,
+                16
+              ]
+            ],
+            "exact": true
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "거꾸로 생각해 보자. 조건에 맞는 크기가 같은 분수를 모두 찾을 수 있을까?"
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "multi-answer",
+          "prompt": "$\\frac{2}{3}$ 과 크기가 같은 분수 중에서 분모와 분자의 합이 20 이하인 것을 모두 써 봐. ($\\frac{2}{3}$ 자신은 빼고)",
+          "answer": {
+            "kind": "fraction-set",
+            "values": [
+              [
+                4,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                8,
+                12
+              ]
+            ],
+            "exact": true
+          }
+        },
+        {
+          "id": "d2",
+          "type": "create",
+          "prompt": "$\\frac{3}{5}$ 와 크기가 같은 분수를 나만의 방법으로 하나 만들어 봐. 큰 수를 써도 좋아!",
+          "answer": {
+            "kind": "rule",
+            "rule": "equivalent-fraction",
+            "params": {
+              "to": [
+                3,
+                5
+              ],
+              "notEqual": true
+            }
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "분수 가로선의 역사",
+      "md": "분수를 위아래로 쓰는 방법은 옛날 인도에서 시작되었고, 가운데 가로선은 나중에 아라비아 지역 수학자들이 더했다고 해. 가로선이 없으면 어떤 점이 헷갈릴까?",
+      "sources": [],
+      "reviewed": false
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "끝없는 친구들",
+      "md": "$\\frac{1}{2}$ 과 크기가 같은 분수 중에서 분모가 100 이하인 것은 모두 몇 개일까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "add-same",
+      "description": "분모와 분자에 같은 수를 더해도 크기가 같다고 생각함",
+      "hint": "분수 막대로 2/3과 3/4을 나란히 놓고 비교하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "크기가 같은 분수를 **조건으로 찾는** 문제야."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "분모가 두 자리 수인 분수 중에서 $\\frac{2}{7}$ 과 크기가 같은 분수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 13
+            },
+            "hints": [
+              "$\\frac{2}{7}$ 과 크기가 같은 분수는 분모가 7의 배수야.",
+              "두 자리 수인 7의 배수를 세어 봐: 14, 21, …",
+              "14부터 98까지 7의 배수는 몇 개?"
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "분모는 7 × □ 이고 두 자리 수여야 하므로 □ = 2, 3, …, 14 → **13개**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "$\\frac{3}{8}$ 과 크기가 같고, 분모에서 분자를 빼면 25인 분수를 써 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                15,
+                40
+              ],
+              "acceptEquivalent": false
+            },
+            "hints": [
+              "찾는 분수는 $\\frac{3 \\times \\square}{8 \\times \\square}$ 꼴이야.",
+              "분모 − 분자 = 5 × □ 야.",
+              "5 × □ = 25 에서 □ 는?"
+            ],
+            "tags": [
+              "logic",
+              "number-theory"
+            ],
+            "solution": "(8 × □) − (3 × □) = 5 × □ = 25, □ = 5. 분수는 15/40."
+          },
+          {
+            "id": "g1-3",
+            "type": "fraction",
+            "prompt": "$\\frac{4}{9}$ 와 크기가 같고, 분자와 분모의 합이 65인 분수를 써 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                20,
+                45
+              ],
+              "acceptEquivalent": false
+            },
+            "hints": [
+              "분자 + 분모 = 4 × □ + 9 × □ = 13 × □ 야.",
+              "13 × □ = 65 를 풀어 봐.",
+              "□ = 5 이면 분자와 분모는?"
+            ],
+            "tags": [
+              "logic",
+              "number-theory"
+            ],
+            "solution": "13 × □ = 65, □ = 5 → 20/45."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "같은 수를 더하면 크기가 **달라진다**는 것도 이용해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "분자와 분모가 모두 1부터 20까지의 자연수인 분수 중에서 $\\frac{3}{4}$ 과 크기가 같은 분수는 몇 개일까? ($\\frac{3}{4}$ 자신도 센다)",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "3 × □ / 4 × □ 꼴이야.",
+              "분모 4 × □ 가 20 이하여야 해.",
+              "□ = 1, 2, 3, 4, 5."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "4 × □ ≤ 20 이므로 □ = 1~5 → **5개**."
+          },
+          {
+            "id": "g2-2",
+            "type": "multi-answer",
+            "prompt": "분모가 12인 분수 중에서 $\\frac{1}{3}$ 보다 크고 $\\frac{3}{4}$ 보다 작은 **기약분수**를 모두 써 봐.",
+            "answer": {
+              "kind": "fraction-set",
+              "values": [
+                [
+                  5,
+                  12
+                ],
+                [
+                  7,
+                  12
+                ]
+              ],
+              "exact": true
+            },
+            "hints": [
+              "$\\frac{1}{3}$ = $\\frac{4}{12}$, $\\frac{3}{4}$ = $\\frac{9}{12}$ 야.",
+              "분자는 5, 6, 7, 8 이 될 수 있어.",
+              "그중 더 약분할 수 없는 것만 골라."
+            ],
+            "tags": [
+              "number-theory",
+              "logic"
+            ],
+            "solution": "분자 5, 6, 7, 8 중 12와 공약수가 1뿐인 것은 5, 7 → 5/12, 7/12."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "$\\frac{2}{5}$ 의 분모와 분자에 **같은 수**를 더했더니 $\\frac{3}{4}$ 과 크기가 같아졌어. 더한 수는 무엇일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "더한 수를 □ 라고 하면 (2 + □) / (5 + □) 야.",
+              "이 분수가 3/4 과 크기가 같으려면 4 × (2 + □) = 3 × (5 + □).",
+              "□ 를 1, 2, 3, … 넣어 확인해도 돼."
+            ],
+            "tags": [
+              "logic",
+              "pattern"
+            ],
+            "solution": "4 × (2 + □) = 3 × (5 + □) → 8 + 4□ = 15 + 3□ → □ = **7**. (9/12 = 3/4)"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 문제야. 조건을 식으로 바꾸고 **왜 그런지**도 설명해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$\\frac{1}{2}$ 과 크기가 같은 분수 중에서 분자와 분모가 **모두 두 자리 수**인 분수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 40
+            },
+            "hints": [
+              "분수는 □/(2 × □) 꼴이야.",
+              "분자 □ 는 두 자리 수, 분모 2 × □ 도 두 자리 수여야 해.",
+              "□ 는 10부터 49까지."
+            ],
+            "tags": [
+              "combinatorics",
+              "number-theory"
+            ],
+            "solution": "10 ≤ □ 이고 2 × □ ≤ 99 → □ = 10~49 → **40개**."
+          },
+          {
+            "id": "g3-2",
+            "type": "fraction",
+            "prompt": "$\\frac{3}{4}$ 과 크기가 같고, 분자와 분모를 **곱하면** 108인 분수를 써 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                9,
+                12
+              ],
+              "acceptEquivalent": false
+            },
+            "hints": [
+              "분수는 (3 × □)/(4 × □) 꼴이야.",
+              "분자 × 분모 = 12 × □ × □ 야.",
+              "□ × □ = 9 가 되는 □ 는?"
+            ],
+            "tags": [
+              "logic",
+              "number-theory"
+            ],
+            "solution": "12 × □ × □ = 108, □ × □ = 9, □ = 3 → 9/12."
+          },
+          {
+            "id": "g3-3",
+            "type": "explain",
+            "prompt": "$\\frac{1}{2}$, $\\frac{2}{3}$, $\\frac{3}{4}$, $\\frac{4}{5}$, … 처럼 분자가 분모보다 1 작은 분수는 크기가 모두 다르고 점점 커져. 그 이유를 설명해 봐.",
+            "answer": {
+              "kind": "self-check",
+              "rubric": [
+                "각 분수가 1에서 얼마가 모자라는지(1/2, 1/3, 1/4, …)로 생각했다",
+                "모자라는 부분이 점점 작아진다고 했다",
+                "그래서 분수는 점점 커지고 서로 같을 수 없다고 했다"
+              ]
+            },
+            "hints": [
+              "3/4 은 1보다 얼마만큼 작을까?",
+              "4/5 는 1보다 얼마만큼 작을까?",
+              "1/4 과 1/5 중 어느 것이 더 작아?"
+            ],
+            "tags": [
+              "proof",
+              "pattern"
+            ],
+            "solution": "□/(□+1) 은 1보다 1/(□+1) 만큼 작다. 분모가 커질수록 1/(□+1) 은 작아지므로 분수는 점점 커지고, 모자라는 양이 모두 다르니 같은 크기도 없다."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
