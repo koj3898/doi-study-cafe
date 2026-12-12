@@ -1,0 +1,665 @@
+{
+  "id": "m.e5.frac.add-proper",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "number-operation",
+  "title": "분모가 다른 진분수의 덧셈",
+  "summary": "분모가 다른 진분수는 통분한 뒤 분자끼리 더하고, 결과를 기약분수(1보다 크면 대분수)로 나타낸다.",
+  "prerequisites": [
+    "m.e5.frac.simplify",
+    "m.e5.frac.common-denominator"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$\\frac{1}{2}$ + $\\frac{1}{3}$ 은 얼마일까? 조각 크기가 달라서 바로 더할 수 없어."
+        },
+        {
+          "type": "visual",
+          "tool": "fraction-bar",
+          "config": {
+            "bars": [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                5,
+                6
+              ]
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "통분하면 $\\frac{3}{6}$ + $\\frac{2}{6}$ = $\\frac{5}{6}$. 조각 크기를 같게 만든 다음 **조각 수(분자)를 더하면** 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "$\\frac{1}{2}$ + $\\frac{1}{3}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              5,
+              6
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "먼저 6으로 통분해 봐.",
+            "1/2 = 3/6, 1/3 = 2/6.",
+            "3/6 + 2/6 = ?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                2,
+                5
+              ],
+              "misconception": "add-across"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "fraction",
+          "prompt": "$\\frac{1}{4}$ + $\\frac{1}{2}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              4
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "wrongAnswers": [
+            {
+              "value": [
+                2,
+                6
+              ],
+              "misconception": "add-across"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "fraction",
+          "prompt": "$\\frac{1}{3}$ + $\\frac{1}{6}$ 을 계산하고 기약분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              2
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "wrongAnswers": [
+            {
+              "value": [
+                2,
+                9
+              ],
+              "misconception": "add-across"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "① 통분한다 → ② 분자끼리 더한다 → ③ 약분해서 기약분수로, 1보다 크면 **대분수**로 나타낸다."
+        },
+        {
+          "type": "text",
+          "md": "예: $\\frac{3}{4}$ + $\\frac{2}{3}$ = $\\frac{9}{12}$ + $\\frac{8}{12}$ = $\\frac{17}{12}$ = $1\\frac{5}{12}$"
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "$\\frac{2}{3}$ + $\\frac{1}{4}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              11,
+              12
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "wrongAnswers": [
+            {
+              "value": [
+                3,
+                7
+              ],
+              "misconception": "add-across"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "fraction",
+          "prompt": "$\\frac{3}{4}$ + $\\frac{2}{3}$ 을 계산해 봐. 대분수로 답하고, 분수 부분은 기약분수로 써 줘.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              17,
+              12
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "hints": [
+            "12로 통분해 봐.",
+            "9/12 + 8/12 = 17/12.",
+            "17/12 은 12/12(= 1)와 5/12 야."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "분모가 다른 분수를 더할 때 분모끼리 더하면 안 되는 이유를 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "분모는 조각의 크기를 나타낸다고 했나요?",
+              "조각 크기가 다르면 먼저 같게(통분) 해야 조각 수를 셀 수 있다고 했나요?",
+              "1/2 + 1/2 = 2/4 가 이상하다는 예를 들었나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "양을 합칠 때 분수의 덧셈을 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "fraction",
+          "prompt": "우유 $\\frac{1}{2}$ L 와 $\\frac{1}{3}$ L 를 합하면 모두 몇 L일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              5,
+              6
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          }
+        },
+        {
+          "id": "r2",
+          "type": "fraction",
+          "prompt": "집에서 학교까지 $\\frac{3}{5}$ km, 학교에서 도서관까지 $\\frac{1}{4}$ km야. 집에서 학교를 거쳐 도서관까지는 몇 km일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              17,
+              20
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          }
+        },
+        {
+          "id": "r3",
+          "type": "fraction",
+          "prompt": "밀가루를 $\\frac{3}{4}$ 컵 넣고 $\\frac{5}{6}$ 컵 더 넣었어. 모두 몇 컵일까? 대분수로 답하고, 분수 부분은 기약분수로 써 줘.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              19,
+              12
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "통분, 더하기, 약분까지 한 번에 해 보자. 1보다 크면 대분수로!"
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "$\\frac{3}{10}$ + $\\frac{1}{6}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              7,
+              15
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "10과 6의 최소공배수는 30.",
+            "9/30 + 5/30 = 14/30.",
+            "약분하면?"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "$\\frac{5}{8}$ + $\\frac{1}{12}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              17,
+              24
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          }
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "$\\frac{4}{9}$ + $\\frac{5}{6}$ 을 계산해 봐. 대분수로 답하고, 분수 부분은 기약분수로 써 줘.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              23,
+              18
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        },
+        {
+          "id": "a4",
+          "type": "fraction",
+          "prompt": "$\\frac{7}{12}$ + $\\frac{3}{8}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              23,
+              24
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "wrongAnswers": [
+            {
+              "value": [
+                10,
+                20
+              ],
+              "misconception": "add-across"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "fraction",
+          "prompt": "$\\frac{2}{5}$ + $\\frac{3}{4}$ 을 계산해 봐. 대분수로 답하고, 분수 부분은 기약분수로 써 줘.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              23,
+              20
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "세 분수도 더할 수 있고, 빈칸을 거꾸로 찾을 수도 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$\\frac{1}{2}$ + $\\frac{1}{3}$ + $\\frac{1}{6}$ 은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "□/4 + $\\frac{1}{6}$ = $\\frac{11}{12}$ 일 때 □ 에 알맞은 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "12로 통분해 봐.",
+            "□/4 = (3 × □)/12, 1/6 = 2/12.",
+            "3 × □ + 2 = 11."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "피보나치의 분수 책",
+      "md": "800여 년 전 이탈리아의 수학자 피보나치는 계산 방법을 모은 책에서, 분수를 분자가 1인 분수 여러 개의 합으로 나타내는 방법을 소개했대. 예를 들어 3/4 = 1/2 + 1/4 처럼!",
+      "sources": [],
+      "reviewed": false
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "반의반의반",
+      "md": "$\\frac{1}{2}$ + $\\frac{1}{4}$ + $\\frac{1}{8}$ + $\\frac{1}{16}$ + … 처럼 계속 더하면 1을 넘을까? 그림으로 그려 생각해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "add-across",
+      "description": "분모는 분모끼리, 분자는 분자끼리 더함",
+      "hint": "1/2 + 1/2 = 2/4 가 되는지 막대로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "더하는 순서를 바꾸거나 **나누어 생각하면** 쉬워지는 덧셈이야."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "fraction",
+            "prompt": "$\\frac{1}{2}$ + $\\frac{1}{6}$ + $\\frac{1}{12}$ + $\\frac{1}{20}$ 을 계산해 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                4,
+                5
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
+            },
+            "hints": [
+              "앞에서부터 차례로 더해 봐: 1/2 + 1/6 = 2/3.",
+              "2/3 + 1/12 = 3/4.",
+              "규칙이 보이니? 다음은?"
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "1/2 → 2/3 → 3/4 → 4/5 로 늘어난다. 답 4/5."
+          },
+          {
+            "id": "g1-2",
+            "type": "multi-answer",
+            "prompt": "1/□ + 1/△ = $\\frac{1}{3}$ 이 되는 자연수 □, △ (□ ≤ △) 가 있어. □ 가 될 수 있는 수를 모두 써 봐.",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                4,
+                6
+              ],
+              "exact": true
+            },
+            "hints": [
+              "□ 는 3보다 커야 해. 왜일까?",
+              "□ 가 같은 수 두 개일 때: 1/6 + 1/6 = 1/3. 그래서 □ 는 6 이하야.",
+              "□ = 4, 5 를 넣어 △ 가 자연수가 되는지 확인해 봐."
+            ],
+            "tags": [
+              "number-theory",
+              "logic"
+            ],
+            "solution": "□ ≤ △ 이므로 1/□ ≥ 1/6, □ ≤ 6. □ = 4 → △ = 12, □ = 5 → △ 가 자연수 아님, □ = 6 → △ = 6. 답 4, 6."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$\\frac{3}{4}$ + □/6 이 1보다 작게 되는 가장 큰 자연수 □ 는?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "12로 통분해 봐: 9/12 + (2 × □)/12.",
+              "9 + 2 × □ < 12.",
+              "2 × □ < 3."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "9 + 2 × □ < 12 → □ = **1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "덧셈 속에 숨은 **규칙**을 찾아보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "fraction",
+            "prompt": "$\\frac{1}{1 \\times 2}$ + $\\frac{1}{2 \\times 3}$ + $\\frac{1}{3 \\times 4}$ + … + $\\frac{1}{9 \\times 10}$ 을 계산해 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                9,
+                10
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
+            },
+            "hints": [
+              "앞의 두 개, 세 개를 더해 보고 규칙을 찾아봐.",
+              "1/2, 2/3, 3/4, … 로 커져.",
+              "9개를 더하면?"
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "1/(1×2) + … + 1/(n×(n+1)) = n/(n+1). n = 9 → 9/10."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$\\frac{1}{2}$ + $\\frac{1}{3}$ + $\\frac{1}{7}$ + 1/□ = 1 이 되는 자연수 □ 는?",
+            "answer": {
+              "kind": "number",
+              "value": 42
+            },
+            "hints": [
+              "1/2 + 1/3 = 5/6.",
+              "5/6 + 1/7 = 41/42.",
+              "1에서 41/42 을 빼면?"
+            ],
+            "tags": [
+              "number-theory",
+              "logic"
+            ],
+            "solution": "1/2 + 1/3 + 1/7 = 41/42, 남은 1/42 → □ = **42**."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "$\\frac{1}{2}$ + $\\frac{2}{3}$ + $\\frac{3}{4}$ + $\\frac{4}{5}$ 를 계산해 봐. 대분수로 답하고, 분수 부분은 기약분수로 써 줘.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                163,
+                60
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "mixed": true
+            },
+            "hints": [
+              "2, 3, 4, 5 의 최소공배수는 60이야.",
+              "30/60 + 40/60 + 45/60 + 48/60.",
+              "163/60 을 대분수로."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "(30 + 40 + 45 + 48)/60 = 163/60 = 2 43/60."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 문제야. 경우를 **빠짐없이** 찾고 규칙을 설명해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "1/□ + 1/△ = $\\frac{1}{6}$ 이 되는 자연수 □, △ (□ ≤ △) 의 짝은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "□ 는 6보다 크고 12 이하야. 왜일까?",
+              "□ = 7, 8, 9, 10, 11, 12 를 하나씩 넣어 △ 를 구해 봐.",
+              "△ 가 자연수인 경우만 세어."
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "□ = 7 (△ = 42), 8 (24), 9 (18), 10 (15), 12 (12) → **5개**."
+          },
+          {
+            "id": "g3-2",
+            "type": "fraction",
+            "prompt": "$\\frac{1}{3}$ + $\\frac{1}{15}$ + $\\frac{1}{35}$ + $\\frac{1}{63}$ + $\\frac{1}{99}$ 를 계산해 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                5,
+                11
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
+            },
+            "hints": [
+              "분모를 보자: 3 = 1 × 3, 15 = 3 × 5, 35 = 5 × 7, …",
+              "앞에서부터 차례로 더해 봐: 1/3 + 1/15 = 2/5.",
+              "2/5 + 1/35 = 3/7. 규칙은?"
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "1/3 → 2/5 → 3/7 → 4/9 → 5/11. 답 5/11."
+          },
+          {
+            "id": "g3-3",
+            "type": "explain",
+            "prompt": "분자가 1인 두 분수의 합 1/□ + 1/△ 은 언제나 (□ + △)/(□ × △) 야. 1/3 + 1/5 로 확인하고 이유를 설명해 봐.",
+            "answer": {
+              "kind": "self-check",
+              "rubric": [
+                "1/3 + 1/5 = 5/15 + 3/15 = 8/15 이고 (3 + 5)/(3 × 5) 와 같음을 확인했다",
+                "□ × △ 로 통분하면 1/□ = △/(□ × △), 1/△ = □/(□ × △) 라고 썼다",
+                "분자를 더하면 △ + □ 가 된다고 설명했다"
+              ]
+            },
+            "hints": [
+              "3 × 5 = 15 로 통분해 봐.",
+              "1/3 = 5/15 에서 분자 5는 어디서 왔을까?",
+              "1/5 = 3/15 의 분자 3은?"
+            ],
+            "tags": [
+              "proof",
+              "pattern"
+            ],
+            "solution": "□ × △ 로 통분하면 1/□ = △/(□×△), 1/△ = □/(□×△). 더하면 (△ + □)/(□ × △)."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

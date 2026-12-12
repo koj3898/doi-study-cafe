@@ -13,6 +13,11 @@ export function AnswerInput({ problem, disabled, onChange }: Props) {
   const { answer } = problem;
   switch (answer.kind) {
     case "fraction":
+      return answer.mixed ? (
+        <FractionInput mixed disabled={disabled} onChange={(value, mixed) => onChange({ kind: "fraction", value, mixed })} />
+      ) : (
+        <FractionInput disabled={disabled} onChange={(value) => onChange({ kind: "fraction", value })} />
+      );
     case "rule":
       return <FractionInput disabled={disabled} onChange={(value) => onChange({ kind: "fraction", value })} />;
     case "number":

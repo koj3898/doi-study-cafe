@@ -36,6 +36,8 @@ export type FractionAnswer = {
   acceptEquivalent?: boolean;
   requireSimplest?: boolean;
   rejectValues?: Fraction[];
+  /** 대분수로 답하기: 자연수 칸이 있는 입력. value 는 가분수로 저장 (T14 §4) */
+  mixed?: boolean;
 };
 export type ChoiceAnswer = { kind: "choice"; options: string[]; correct: number[] };
 export type FractionSetAnswer = { kind: "fraction-set"; values: Fraction[]; exact?: boolean };

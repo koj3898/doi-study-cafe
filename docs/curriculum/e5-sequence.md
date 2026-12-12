@@ -35,9 +35,9 @@
 | 7 | m.e5.frac.simplify | 약분 ✓ | 4, 6 |
 | 8 | m.e5.frac.common-denominator | 통분 ✓ | 5, 6 |
 | 9 | m.e5.frac.compare | 분모가 다른 분수의 크기 비교 ✓ | 8 |
-| 10 | m.e5.frac.add-proper | 분모가 다른 진분수의 덧셈 | 7, 8 |
-| 11 | m.e5.frac.add-mixed | 분모가 다른 대분수의 덧셈 | 10 |
-| 12 | m.e5.frac.sub-proper | 분모가 다른 진분수의 뺄셈 | 7, 8 |
-| 13 | m.e5.frac.sub-mixed | 분모가 다른 대분수의 뺄셈 | 12 |
+| 10 | m.e5.frac.add-proper | 분모가 다른 진분수의 덧셈 ✓ | 7, 8 |
+| 11 | m.e5.frac.add-mixed | 분모가 다른 대분수의 덧셈 ✓ | 10 |
+| 12 | m.e5.frac.sub-proper | 분모가 다른 진분수의 뺄셈 ✓ | 7, 8 |
+| 13 | m.e5.frac.sub-mixed | 분모가 다른 대분수의 뺄셈 ✓ | 12 |
 
 초4 선수 내용(나눗셈, 곱셈, 분수의 뜻, 분모가 같은 분수의 덧셈·뺄셈)은 MVP에서는 짧은 진단 문제로만 확인하고, 노드는 3단계에서 만든다.

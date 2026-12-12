@@ -1,0 +1,635 @@
+{
+  "id": "m.e5.frac.add-mixed",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "number-operation",
+  "title": "분모가 다른 대분수의 덧셈",
+  "summary": "자연수 부분끼리, 분수 부분끼리 통분하여 더하고, 분수 부분이 1보다 크면 자연수로 받아올린다.",
+  "prerequisites": [
+    "m.e5.frac.add-proper"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$1\\frac{1}{2}$ + $2\\frac{1}{3}$ 은 **자연수끼리** 1 + 2 = 3, **분수끼리** $\\frac{1}{2}$ + $\\frac{1}{3}$ = $\\frac{5}{6}$."
+        },
+        {
+          "type": "text",
+          "md": "그래서 답은 $3\\frac{5}{6}$. 답 칸에는 자연수 칸, 분자 칸, 분모 칸이 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "$1\\frac{1}{4}$ + $2\\frac{1}{3}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              43,
+              12
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "hints": [
+            "자연수끼리 더해 봐: 1 + 2.",
+            "분수끼리 더해 봐: 1/4 + 1/3 = 7/12.",
+            "자연수 칸에 3, 분수 칸에 7/12."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                7,
+                12
+              ],
+              "misconception": "whole-forget"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "fraction",
+          "prompt": "$2\\frac{1}{4}$ + $1\\frac{1}{2}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              15,
+              4
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "wrongAnswers": [
+            {
+              "value": [
+                3,
+                4
+              ],
+              "misconception": "whole-forget"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "fraction",
+          "prompt": "$1\\frac{2}{3}$ + $1\\frac{1}{6}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              17,
+              6
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "분수 부분의 합이 1보다 크면 1을 **자연수로 받아올려**.\n\n$1\\frac{3}{4}$ + $2\\frac{2}{3}$ = 3 + $\\frac{17}{12}$ = 3 + $1\\frac{5}{12}$ = $4\\frac{5}{12}$"
+        },
+        {
+          "type": "text",
+          "md": "가분수로 바꿔서 더한 다음 대분수로 바꾸는 방법도 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "$1\\frac{3}{4}$ + $2\\frac{2}{3}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              53,
+              12
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "hints": [
+            "분수끼리: 3/4 + 2/3 = 17/12.",
+            "17/12 = 1과 5/12.",
+            "3 + 1 = 4, 답은 4와 5/12."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "fraction",
+          "prompt": "$2\\frac{5}{6}$ + $1\\frac{1}{2}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              13,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "대분수의 덧셈에서 자연수로 받아올림이 필요한 때는 언제인지, 예를 들어 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "분수 부분끼리 더한 값이 1 이상일 때라고 했나요?",
+              "1만큼을 자연수 부분으로 옮긴다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "시간, 길이, 무게를 합칠 때 대분수 덧셈을 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "fraction",
+          "prompt": "책을 어제 $1\\frac{1}{2}$ 시간, 오늘 $1\\frac{1}{4}$ 시간 읽었어. 모두 몇 시간일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              11,
+              4
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        },
+        {
+          "id": "r2",
+          "type": "fraction",
+          "prompt": "리본 $2\\frac{2}{5}$ m 와 $1\\frac{3}{4}$ m 를 이으면(겹치는 부분 없이) 모두 몇 m일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              83,
+              20
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        },
+        {
+          "id": "r3",
+          "type": "fraction",
+          "prompt": "고구마를 $3\\frac{1}{3}$ kg, 감자를 $2\\frac{5}{6}$ kg 캤어. 모두 몇 kg일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              37,
+              6
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "받아올림까지 꼼꼼하게 해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "$1\\frac{1}{6}$ + $2\\frac{3}{8}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              85,
+              24
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "$2\\frac{4}{5}$ + $1\\frac{1}{2}$ 를 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              43,
+              10
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "$3\\frac{5}{9}$ + $1\\frac{2}{3}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              47,
+              9
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        },
+        {
+          "id": "a4",
+          "type": "fraction",
+          "prompt": "$1\\frac{7}{10}$ + $2\\frac{5}{6}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              68,
+              15
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "hints": [
+            "10과 6의 최소공배수 30으로 통분해.",
+            "21/30 + 25/30 = 46/30 = 1과 16/30.",
+            "16/30 을 약분하는 것도 잊지 마."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "fraction",
+          "prompt": "$4\\frac{3}{4}$ + $3\\frac{5}{12}$ 를 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              49,
+              6
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "세 대분수 더하기와 거꾸로 생각하기에 도전!"
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$1\\frac{1}{2}$ + $2\\frac{1}{3}$ + $3\\frac{1}{6}$ 은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          }
+        },
+        {
+          "id": "d2",
+          "type": "fraction",
+          "prompt": "어떤 대분수에 $1\\frac{2}{3}$ 을 더했더니 $4\\frac{1}{4}$ 이 되었어. 어떤 대분수는?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              31,
+              12
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "hints": [
+            "거꾸로: 4와 1/4 에서 1과 2/3 을 빼면 돼.",
+            "가분수로 바꾸면 17/4 − 5/3.",
+            "51/12 − 20/12."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "목수의 자",
+      "md": "어떤 나라의 목수들은 인치 단위 자를 쓰는데, 눈금이 1/2, 1/4, 1/8, 1/16 인치로 나뉘어 있어. 판자 길이를 더할 때 대분수 덧셈을 자주 한대.",
+      "sources": [],
+      "reviewed": false
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "카드 대분수",
+      "md": "숫자 카드 1, 2, 3, 4 중 세 장으로 대분수를 만들어. 만들 수 있는 가장 큰 대분수와 가장 작은 대분수는 무엇일까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "whole-forget",
+      "description": "대분수 덧셈에서 자연수 부분을 빠뜨림",
+      "hint": "자연수 부분과 분수 부분을 따로 적고 각각 더하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "대분수 계산을 **거꾸로**, 또 **조건**으로 생각해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "fraction",
+            "prompt": "$1\\frac{1}{2}$ + $2\\frac{1}{3}$ + $3\\frac{1}{4}$ 를 계산해 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                85,
+                12
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "mixed": true
+            },
+            "hints": [
+              "자연수끼리: 1 + 2 + 3 = 6.",
+              "분수끼리: 1/2 + 1/3 + 1/4 = 13/12.",
+              "13/12 = 1과 1/12, 받아올려."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "6 + 13/12 = 7 1/12."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "□$\\frac{1}{3}$ + $2\\frac{3}{4}$ 가 7보다 작게 되는 가장 큰 자연수 □ 는?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "□와 1/3 은 대분수 □ 1/3 이야.",
+              "분수끼리: 1/3 + 3/4 = 13/12 = 1과 1/12.",
+              "합은 (□ + 3)과 1/12. 이것이 7보다 작아야 해."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "합 = (□ + 3) + 1/12 < 7 → □ + 3 ≤ 6 → □ = **3**."
+          },
+          {
+            "id": "g1-3",
+            "type": "fraction",
+            "prompt": "어떤 수에 $1\\frac{3}{5}$ 를 한 번 더해야 하는데, 실수로 두 번 더했더니 $6\\frac{1}{2}$ 이 되었어. 바르게 계산한 값은?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                49,
+                10
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "mixed": true
+            },
+            "hints": [
+              "바른 값 = 틀린 값 − 1과 3/5.",
+              "6과 1/2 − 1과 3/5 을 계산해 봐.",
+              "가분수로: 13/2 − 8/5 = 65/10 − 16/10."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "바른 값은 6 1/2 − 1 3/5 = 49/10 = 4 9/10."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "카드와 규칙으로 대분수를 **만들어** 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "fraction",
+            "prompt": "숫자 카드 2, 3, 5 를 한 번씩 모두 써서 대분수를 만들어. 만들 수 있는 가장 큰 대분수와 가장 작은 대분수의 합은?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                124,
+                15
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "mixed": true
+            },
+            "hints": [
+              "대분수는 자연수 하나와 진분수(분자 < 분모)로 만들어.",
+              "가장 크려면 자연수가 가장 커야 해: 5와 2/3.",
+              "가장 작으려면 자연수가 가장 작아야 해: 2와 3/5."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "5 2/3 + 2 3/5 = 7 + 10/15 + 9/15 = 8 4/15."
+          },
+          {
+            "id": "g2-2",
+            "type": "fraction",
+            "prompt": "$1\\frac{1}{2}$ + $1\\frac{1}{6}$ + $1\\frac{1}{12}$ + $1\\frac{1}{20}$ + $1\\frac{1}{30}$ 을 계산해 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                35,
+                6
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "mixed": true
+            },
+            "hints": [
+              "자연수끼리 더하면 5.",
+              "분수 부분 1/2 + 1/6 + 1/12 + 1/20 + 1/30 의 규칙: 1/2, 2/3, 3/4, …",
+              "분수 부분의 합은 5/6."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "5 + 5/6 = 5 5/6."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "□$\\frac{3}{4}$ + △$\\frac{1}{6}$ 의 자연수 부분이 7이 되는 자연수 □, △ 의 짝 (□, △) 은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "분수끼리: 3/4 + 1/6 = 11/12, 1보다 작아서 받아올림이 없어.",
+              "그래서 □ + △ = 7 이어야 해.",
+              "(1, 6), (2, 5), … 를 세어 봐."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "□ + △ = 7, □, △ ≥ 1 → (1,6)~(6,1) **6개**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 문제야. 긴 덧셈을 **규칙**으로 한 번에!"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "fraction",
+            "prompt": "$1\\frac{1}{2}$ + $2\\frac{1}{6}$ + $3\\frac{1}{12}$ + $4\\frac{1}{20}$ + $5\\frac{1}{30}$ + $6\\frac{1}{42}$ 를 계산해 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                153,
+                7
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "mixed": true
+            },
+            "hints": [
+              "자연수 부분의 합: 1 + 2 + … + 6.",
+              "분수 부분 1/2, 1/6, 1/12, … 은 1/(1×2), 1/(2×3), … 이야.",
+              "분수 부분 6개의 합은 6/7."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "21 + 6/7 = 21 6/7."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "□$\\frac{1}{2}$ + △$\\frac{1}{3}$ + ○$\\frac{1}{6}$ = 10 이 되는 자연수 □, △, ○ 의 순서쌍 (□, △, ○) 은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 28
+            },
+            "hints": [
+              "분수끼리: 1/2 + 1/3 + 1/6 = 1.",
+              "그래서 □ + △ + ○ + 1 = 10, 즉 □ + △ + ○ = 9.",
+              "□ 를 정하면 △ + ○ 의 경우가 몇 가지인지 세어 봐."
+            ],
+            "tags": [
+              "combinatorics",
+              "number-theory"
+            ],
+            "solution": "□ + △ + ○ = 9 (각 1 이상). □ = 1 → 7가지, □ = 2 → 6가지, …, □ = 7 → 1가지. 7 + 6 + … + 1 = **28개**."
+          },
+          {
+            "id": "g3-3",
+            "type": "explain",
+            "prompt": "대분수 두 개를 더하면, 답의 자연수 부분은 '자연수 부분끼리의 합'이거나 그보다 1 커. 2 이상 커질 수 없는 이유를 설명해 봐.",
+            "answer": {
+              "kind": "self-check",
+              "rubric": [
+                "진분수는 1보다 작다고 했다",
+                "진분수 두 개의 합은 2보다 작다고 했다",
+                "그래서 받아올림은 많아야 1이라고 했다"
+              ]
+            },
+            "hints": [
+              "대분수의 분수 부분은 진분수야. 진분수는 1보다 클 수 있을까?",
+              "1보다 작은 수 두 개를 더하면 얼마보다 작을까?",
+              "받아올리는 수는 분수 부분의 합에 들어 있는 1의 개수야."
+            ],
+            "tags": [
+              "proof"
+            ],
+            "solution": "분수 부분은 각각 1보다 작으므로 합은 2보다 작다. 받아올림은 0 또는 1이므로 답의 자연수 부분은 자연수끼리의 합이거나 1 크다."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
