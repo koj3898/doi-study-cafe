@@ -31,10 +31,10 @@
 | 3 | m.e5.divisor.relation | 약수와 배수의 관계 ✓ | 1, 2 |
 | 4 | m.e5.divisor.gcd | 공약수와 최대공약수 ✓ | 1 |
 | 5 | m.e5.multiple.lcm | 공배수와 최소공배수 ✓ | 2 |
-| 6 | m.e5.frac.equivalent | 크기가 같은 분수 | (초4 분수) |
+| 6 | m.e5.frac.equivalent | 크기가 같은 분수 ✓ | (초4 분수) |
 | 7 | m.e5.frac.simplify | 약분 ✓ | 4, 6 |
-| 8 | m.e5.frac.common-denominator | 통분 | 5, 6 |
-| 9 | m.e5.frac.compare | 분모가 다른 분수의 크기 비교 | 8 |
+| 8 | m.e5.frac.common-denominator | 통분 ✓ | 5, 6 |
+| 9 | m.e5.frac.compare | 분모가 다른 분수의 크기 비교 ✓ | 8 |
 | 10 | m.e5.frac.add-proper | 분모가 다른 진분수의 덧셈 | 7, 8 |
 | 11 | m.e5.frac.add-mixed | 분모가 다른 대분수의 덧셈 | 10 |
 | 12 | m.e5.frac.sub-proper | 분모가 다른 진분수의 뺄셈 | 7, 8 |

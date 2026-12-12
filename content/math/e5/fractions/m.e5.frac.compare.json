@@ -1,0 +1,644 @@
+{
+  "id": "m.e5.frac.compare",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "number-operation",
+  "title": "분모가 다른 분수의 크기 비교",
+  "summary": "분모가 다른 분수는 통분하여 분자를 비교하거나, 분자를 같게 하여 분모를 비교한다.",
+  "prerequisites": [
+    "m.e5.frac.common-denominator"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$\\frac{2}{3}$ 과 $\\frac{3}{4}$ 중 어느 것이 클까? 막대로 보면 알 수 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "fraction-bar",
+          "config": {
+            "bars": [
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "통분하면 $\\frac{8}{12}$ 와 $\\frac{9}{12}$. 분모가 같으면 **분자가 큰 쪽이 커.**"
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "$\\frac{2}{3}$ 과 $\\frac{3}{4}$ 중 더 큰 분수를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "2/3",
+              "3/4",
+              "크기가 같다"
+            ],
+            "correct": [
+              1
+            ]
+          }
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "$\\frac{3}{5}$ 와 $\\frac{4}{7}$ 중 더 큰 분수를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "3/5",
+              "4/7",
+              "크기가 같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "5와 7의 최소공배수는 35야.",
+            "3/5 = 21/35, 4/7 = 20/35.",
+            "분자를 비교해 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "bigger-numbers"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "$\\frac{1}{4}$ 과 $\\frac{2}{8}$ 의 크기를 비교해 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "1/4 이 더 크다",
+              "2/8 이 더 크다",
+              "크기가 같다"
+            ],
+            "correct": [
+              2
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "방법 1: **통분해서 분자 비교.**\n\n방법 2: **분자를 같게 해서 분모 비교** — 분자가 같으면 분모가 작을수록(조각이 클수록) 커."
+        },
+        {
+          "type": "text",
+          "md": "어림도 좋아: $\\frac{5}{8}$ 은 $\\frac{1}{2}$ 보다 크고 $\\frac{3}{7}$ 은 $\\frac{1}{2}$ 보다 작아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "$\\frac{5}{8}$ 과 $\\frac{7}{12}$ 중 더 큰 분수를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "5/8",
+              "7/12",
+              "크기가 같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "bigger-numbers"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "분자가 같은 $\\frac{3}{7}$ 과 $\\frac{3}{10}$ 중 더 큰 분수를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "3/7",
+              "3/10",
+              "크기가 같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "bigger-numbers"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "분자가 같을 때 분모가 작은 분수가 더 큰 이유를 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "분모가 작을수록 한 조각이 크다고 했나요?",
+              "조각 수(분자)가 같으면 조각이 큰 쪽이 더 크다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "누가 더 많이 마셨는지, 무엇을 더 많이 했는지 분수로 비교해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "민지는 우유를 $\\frac{3}{4}$ L, 준호는 $\\frac{5}{6}$ L 마셨어. 누가 더 많이 마셨을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "민지",
+              "준호",
+              "똑같다"
+            ],
+            "correct": [
+              1
+            ]
+          }
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "수학 숙제는 $\\frac{2}{5}$, 국어 숙제는 $\\frac{3}{8}$ 만큼 했어. 어느 숙제를 더 많이 했을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "수학",
+              "국어",
+              "똑같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "bigger-numbers"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "가는 $\\frac{7}{12}$ km, 나는 $\\frac{2}{3}$ km, 다는 $\\frac{3}{4}$ km 걸었어. 가장 많이 걸은 사람의 거리를 분모 12인 분수로 나타내면 분자는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "통분과 어림을 함께 써서 빠르게 비교해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "$\\frac{4}{9}$ 와 $\\frac{5}{12}$ 중 더 큰 분수는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "4/9",
+              "5/12",
+              "크기가 같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "bigger-numbers"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "$\\frac{7}{10}$ 과 $\\frac{11}{15}$ 중 더 큰 분수는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "7/10",
+              "11/15",
+              "크기가 같다"
+            ],
+            "correct": [
+              1
+            ]
+          }
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "$\\frac{5}{6}$ 과 $\\frac{7}{9}$ 중 더 큰 분수는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "5/6",
+              "7/9",
+              "크기가 같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "bigger-numbers"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "fraction",
+          "prompt": "$\\frac{2}{3}$, $\\frac{3}{5}$, $\\frac{5}{8}$ 중에서 가장 큰 분수를 써 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": false
+          }
+        },
+        {
+          "id": "a5",
+          "type": "fraction",
+          "prompt": "$\\frac{3}{4}$, $\\frac{5}{7}$, $\\frac{7}{10}$ 중에서 가장 작은 분수를 써 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              7,
+              10
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": false
+          },
+          "hints": [
+            "세 분수는 모두 1보다 조금 작아. 1에서 얼마가 모자랄까?",
+            "3/4 은 1/4, 5/7 은 2/7, 7/10 은 3/10 이 모자라.",
+            "모자라는 양이 가장 큰 분수가 가장 작아."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 분수 **사이에** 있는 분수를 찾아보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "□/9 가 $\\frac{2}{3}$ 보다 크고 1보다 작게 되는 자연수 □ 는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          }
+        },
+        {
+          "id": "d2",
+          "type": "fraction",
+          "prompt": "분모가 7인 분수 중에서 $\\frac{1}{3}$ 보다 크고 $\\frac{1}{2}$ 보다 작은 분수를 써 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              7
+            ],
+            "acceptEquivalent": false
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "계량컵 속 분수",
+      "md": "요리할 때 쓰는 계량컵에는 $\\frac{1}{4}$ 컵, $\\frac{1}{3}$ 컵, $\\frac{1}{2}$ 컵 같은 눈금이 있어. 어느 컵이 가장 많이 담길지 분자가 같을 때의 비교 방법으로 생각해 봐.",
+      "sources": [],
+      "reviewed": false
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "점점 커질까?",
+      "md": "$\\frac{1}{2}$, $\\frac{2}{3}$, $\\frac{3}{4}$, $\\frac{4}{5}$, … 는 점점 커질까, 작아질까? 1을 넘을 수 있을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "bigger-numbers",
+      "description": "분모·분자가 큰 분수가 더 크다고 생각함",
+      "hint": "통분하거나 막대로 그려서 실제 크기를 비교하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "비교를 이용해서 **조건에 맞는 분수**를 찾아보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "분모가 8인 진분수 중에서 $\\frac{3}{5}$ 보다 큰 분수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "□/8 > 3/5 이 되려면 □ × 5 > 3 × 8 이야.",
+              "□ × 5 > 24.",
+              "□ 는 8보다 작아야 해(진분수)."
+            ],
+            "tags": [
+              "number-theory",
+              "logic"
+            ],
+            "solution": "5 × □ > 24 → □ = 5, 6, 7 → **3개**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "분자가 2이고 $\\frac{1}{3}$ 보다 크고 $\\frac{1}{2}$ 보다 작은 분수를 써 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                2,
+                5
+              ],
+              "acceptEquivalent": false
+            },
+            "hints": [
+              "1/3 = 2/6, 1/2 = 2/4 로 분자를 2로 맞춰 봐.",
+              "분자가 같으면 분모가 작을수록 커.",
+              "분모는 4와 6 사이."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "2/6 < 2/□ < 2/4 → □ = 5 → 2/5."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "□/12 < $\\frac{3}{4}$ 이 되는 가장 큰 자연수 □ 는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "3/4 을 분모 12로 통분해 봐.",
+              "3/4 = 9/12.",
+              "9보다 작은 가장 큰 수는?"
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "3/4 = 9/12 이므로 □ < 9 → **8**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "통분이 어려울 땐 **분자를 맞추거나** 1에서 모자라는 양을 비교해 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "fraction",
+            "prompt": "$\\frac{4}{7}$, $\\frac{5}{9}$, $\\frac{6}{11}$ 중 가장 큰 분수를 써 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                4,
+                7
+              ],
+              "acceptEquivalent": false
+            },
+            "hints": [
+              "세 분수는 모두 1/2 보다 조금 커.",
+              "각 분수가 1/2 보다 얼마나 큰지 비교해 봐: 4/7 − 1/2 = 1/14.",
+              "5/9 − 1/2 = 1/18, 6/11 − 1/2 = 1/22."
+            ],
+            "tags": [
+              "logic",
+              "pattern"
+            ],
+            "solution": "1/2 보다 1/14, 1/18, 1/22 만큼 크므로 4/7 이 가장 크다."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "분모가 10 이하인 기약분수 중에서 $\\frac{1}{2}$ 보다 크고 $\\frac{3}{5}$ 보다 작은 분수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "분모를 2부터 10까지 하나씩 정해서 확인해 봐.",
+              "분모 7이면 1/2 = 3.5/7, 3/5 = 4.2/7 → 분자 4.",
+              "분모 9 도 확인해 봐."
+            ],
+            "tags": [
+              "combinatorics",
+              "number-theory"
+            ],
+            "solution": "4/7, 5/9 → **2개**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "□/20 은 $\\frac{1}{3}$ 보다 크고 $\\frac{2}{5}$ 보다 작아. □ 는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "2/5 = 8/20 이야.",
+              "1/3 은 분모 20으로 딱 맞지 않아. 20 × 1/3 은 6과 7 사이.",
+              "6.6… < □ < 8."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "20 ÷ 3 ≈ 6.67 < □ < 8 → □ = **7**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 문제야. 두 분수 **사이**의 세계를 탐험해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "분모가 2부터 15까지인 기약분수 중에서 $\\frac{2}{5}$ 보다 크고 $\\frac{1}{2}$ 보다 작은 분수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "분모 □ 일 때 분자는 □ × 2/5 보다 크고 □/2 보다 작아.",
+              "분모를 차례로 확인하는 표를 만들어 봐.",
+              "3/7, 4/9, 5/11, 5/12, … 기약분수인지 꼭 확인!"
+            ],
+            "tags": [
+              "combinatorics",
+              "number-theory"
+            ],
+            "solution": "3/7, 4/9, 5/11, 5/12, 6/13, 7/15 → **6개**."
+          },
+          {
+            "id": "g3-2",
+            "type": "fraction",
+            "prompt": "두 분수 사이에 있는 분수를 찾는 재미있는 방법이 있어: 분자끼리, 분모끼리 더하는 거야. $\\frac{2}{5}$ 와 $\\frac{3}{7}$ 로 이렇게 만든 분수를 써 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                5,
+                12
+              ],
+              "acceptEquivalent": false
+            },
+            "hints": [
+              "분자끼리 더하면 2 + 3.",
+              "분모끼리 더하면 5 + 7.",
+              "만든 분수가 정말 두 분수 사이에 있는지 통분해서 확인해 봐."
+            ],
+            "tags": [
+              "pattern",
+              "logic"
+            ],
+            "solution": "(2 + 3)/(5 + 7) = 5/12. 2/5 = 168/420, 5/12 = 175/420, 3/7 = 180/420 이므로 사이에 있다."
+          },
+          {
+            "id": "g3-3",
+            "type": "explain",
+            "prompt": "분자끼리, 분모끼리 더해서 만든 분수가 언제나 두 분수 사이에 있는 이유를 $\\frac{1}{3}$ 과 $\\frac{1}{2}$ 로 예를 들어 설명해 봐.",
+            "answer": {
+              "kind": "self-check",
+              "rubric": [
+                "(1+1)/(3+2) = 2/5 가 1/3 과 1/2 사이에 있음을 확인했다",
+                "두 반의 학생 수와 남학생 수 같은 '합친 비율'로 설명했다",
+                "합친 비율은 두 비율 중 작은 것보다 크고 큰 것보다 작다고 했다"
+              ]
+            },
+            "hints": [
+              "3명 중 1명, 2명 중 1명이 손을 들었다고 생각해 봐.",
+              "두 모둠을 합치면 5명 중 2명이 손을 든 거야.",
+              "합친 비율은 두 모둠의 비율 사이에 있을까?"
+            ],
+            "tags": [
+              "proof",
+              "pattern"
+            ],
+            "solution": "1/3 을 '3명 중 1명', 1/2 을 '2명 중 1명'으로 보면, 두 모둠을 합친 비율은 5명 중 2명 = 2/5. 합친 모둠의 비율은 비율이 낮은 모둠보다 높고 높은 모둠보다 낮으므로 언제나 두 분수 사이에 있다."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
