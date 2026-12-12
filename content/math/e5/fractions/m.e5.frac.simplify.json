@@ -1,0 +1,158 @@
+{
+  "id": "m.e5.frac.simplify",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "number-operation",
+  "title": "약분",
+  "summary": "분모와 분자를 공약수로 나누어 크기가 같은 더 간단한 분수로 만든다.",
+  "prerequisites": ["m.e5.divisor.gcd", "m.e5.frac.equivalent"],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        { "type": "text", "md": "두 막대를 비교해 보자. 색칠한 부분의 길이가 같을까?" },
+        { "type": "visual", "tool": "fraction-bar", "config": { "bars": [[4, 8], [2, 4], [1, 2]], "interactive": true } },
+        { "type": "text", "md": "$\\frac{4}{8}$, $\\frac{2}{4}$, $\\frac{1}{2}$ 은 모두 크기가 같아. 조각을 묶어서 더 큰 조각으로 만들면 분수가 간단해져." }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "$\\frac{6}{8}$ 을 분수 막대로 나타냈어. 두 조각씩 묶으면 분모가 4인 분수로 어떻게 쓸 수 있을까?",
+          "visual": { "type": "visual", "tool": "fraction-bar", "config": { "bars": [[6, 8]], "groupable": true } },
+          "answer": { "kind": "fraction", "value": [3, 4], "acceptEquivalent": false },
+          "hints": [
+            "분모가 4라는 건 막대를 몇 조각으로 나눈다는 뜻일까?",
+            "막대의 조각을 두 개씩 묶어서 다시 세어 봐.",
+            "8조각을 2개씩 묶으면 4묶음이야. 색칠한 6조각은 몇 묶음일까?",
+            "색칠한 조각 6개를 2개씩 묶으면 3묶음이야.",
+            "그래서 분모는 4, 분자는 3이야. 직접 써 볼래?"
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "$\\frac{2}{6}$ 과 크기가 같은 분수를 골라 봐.",
+          "answer": { "kind": "choice", "options": ["1/3", "2/3", "1/6", "3/6"], "correct": [0] },
+          "wrongAnswers": [{ "value": 2, "misconception": "divide-one-part" }]
+        },
+        {
+          "id": "c3",
+          "type": "fraction",
+          "prompt": "$\\frac{10}{15}$ 를 분모가 3인 분수로 나타내 봐.",
+          "answer": { "kind": "fraction", "value": [2, 3], "acceptEquivalent": false }
+        }
+      ],
+      "pass": { "minCorrect": 2, "of": 3 }
+    },
+    "principle": {
+      "intro": [
+        { "type": "text", "md": "분모와 분자를 **같은 수**로 나누면 조각 크기와 조각 수가 함께 바뀌어서 전체 크기는 그대로야. 이렇게 분모와 분자를 공약수로 나누어 간단히 하는 것을 **약분**이라고 해." },
+        { "type": "text", "md": "더 이상 약분할 수 없는 분수(분모와 분자의 공약수가 1뿐인 분수)를 **기약분수**라고 해." }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "$\\frac{12}{18}$ 의 분모와 분자를 6으로 나누면 어떤 분수가 될까?",
+          "answer": { "kind": "fraction", "value": [2, 3], "acceptEquivalent": false }
+        },
+        {
+          "id": "p2",
+          "type": "fraction",
+          "prompt": "민수는 $\\frac{8}{12}$ 을 약분해서 $\\frac{4}{8}$ 이라고 했어. 분자와 분모에서 4씩 뺀 거야. 바르게 약분한 분수를 하나 써 봐.",
+          "answer": { "kind": "fraction", "value": [2, 3], "acceptEquivalent": true, "requireSimplest": false, "rejectValues": [[8, 12]] },
+          "wrongAnswers": [{ "value": [4, 8], "misconception": "subtract-same" }]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "분모와 분자를 같은 수로 나누어도 분수의 크기가 변하지 않는 이유를 분수 막대를 떠올리며 설명해 봐.",
+          "answer": { "kind": "self-check", "rubric": ["조각의 크기가 커진다는 말을 했나요?", "조각의 수가 줄어든다는 말을 했나요?", "전체 크기는 그대로라는 말을 했나요?"] }
+        }
+      ],
+      "pass": { "minCorrect": 2, "of": 3 }
+    },
+    "reallife": {
+      "intro": [
+        { "type": "text", "md": "약분은 생활에서 '몇 분의 몇'을 간단히 말할 때 써. 피자, 시간, 경기 기록에서 찾아보자." }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "fraction",
+          "prompt": "12조각으로 자른 피자에서 8조각을 먹었어. 먹은 양을 기약분수로 나타내 봐.",
+          "answer": { "kind": "fraction", "value": [2, 3], "acceptEquivalent": true, "requireSimplest": true }
+        },
+        {
+          "id": "r2",
+          "type": "fraction",
+          "prompt": "1시간은 60분이야. 45분은 1시간의 몇 분의 몇일까? 기약분수로 답해 봐.",
+          "answer": { "kind": "fraction", "value": [3, 4], "acceptEquivalent": true, "requireSimplest": true }
+        },
+        {
+          "id": "r3",
+          "type": "fraction",
+          "prompt": "슛을 20번 던져서 15번 넣었어. 성공한 비율을 기약분수로 나타내 봐.",
+          "answer": { "kind": "fraction", "value": [3, 4], "acceptEquivalent": true, "requireSimplest": true }
+        }
+      ],
+      "pass": { "minCorrect": 2, "of": 3 }
+    },
+    "apply": {
+      "intro": [
+        { "type": "text", "md": "최대공약수로 한 번에 나누어도 되고, 작은 공약수로 여러 번 나누어도 돼. 어떤 방법이 편한지 비교해 봐." }
+      ],
+      "problems": [
+        { "id": "a1", "type": "fraction", "prompt": "$\\frac{18}{24}$ 을 기약분수로 나타내 봐.", "answer": { "kind": "fraction", "value": [3, 4], "acceptEquivalent": true, "requireSimplest": true } },
+        { "id": "a2", "type": "fraction", "prompt": "$\\frac{15}{35}$ 를 기약분수로 나타내 봐.", "answer": { "kind": "fraction", "value": [3, 7], "acceptEquivalent": true, "requireSimplest": true } },
+        { "id": "a3", "type": "fraction", "prompt": "$\\frac{16}{40}$ 을 기약분수로 나타내 봐.", "answer": { "kind": "fraction", "value": [2, 5], "acceptEquivalent": true, "requireSimplest": true } },
+        { "id": "a4", "type": "fraction", "prompt": "$\\frac{9}{27}$ 을 기약분수로 나타내 봐.", "answer": { "kind": "fraction", "value": [1, 3], "acceptEquivalent": true, "requireSimplest": true } },
+        { "id": "a5", "type": "fraction", "prompt": "$\\frac{28}{42}$ 를 기약분수로 나타내 봐.", "answer": { "kind": "fraction", "value": [2, 3], "acceptEquivalent": true, "requireSimplest": true } }
+      ],
+      "pass": { "minCorrect": 4, "of": 5 }
+    },
+    "deepen": {
+      "intro": [
+        { "type": "text", "md": "거꾸로 생각해 보자. 약분해서 어떤 분수가 되는 분수는 몇 개나 있을까?" }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "multi-answer",
+          "prompt": "약분하면 $\\frac{2}{3}$ 이 되는 분수 중에서 분모가 20보다 작은 것을 모두 찾아봐. ($\\frac{2}{3}$ 자신은 빼고)",
+          "answer": { "kind": "fraction-set", "values": [[4, 6], [6, 9], [8, 12], [10, 15], [12, 18]], "exact": true }
+        },
+        {
+          "id": "d2",
+          "type": "create",
+          "prompt": "약분하면 $\\frac{3}{4}$ 이 되는 분수를 나만의 방법으로 하나 만들어 봐. 친구가 풀기 어려울수록 좋아!",
+          "answer": { "kind": "rule", "rule": "equivalent-fraction", "params": { "to": [3, 4], "notEqual": true } }
+        }
+      ],
+      "pass": { "minCorrect": 0, "of": 2, "optional": true }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "고대 이집트 사람들의 분수",
+      "md": "고대 이집트 사람들은 대부분의 분수를 분자가 1인 분수(단위분수)의 합으로 나타냈어. 예를 들어 $\\frac{3}{4}$ 은 $\\frac{1}{2}+\\frac{1}{4}$ 처럼 썼대. 왜 그랬을지 상상해 볼래?",
+      "sources": [],
+      "reviewed": false
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "숫자 카드 퍼즐",
+      "md": "숫자 카드 1, 2, 3, 6 중 두 장을 골라 분수를 만들면, 기약분수가 아닌 것은 모두 몇 개일까? (분자가 분모보다 작은 분수만)",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    { "id": "subtract-same", "description": "분모와 분자에서 같은 수를 빼면 크기가 같다고 생각함", "hint": "분수 막대로 4/8과 8/12를 나란히 놓고 비교해 보게 한다." },
+    { "id": "divide-one-part", "description": "분모나 분자 한쪽만 나눔", "hint": "조각 크기와 조각 수가 함께 바뀌어야 함을 막대로 보여 준다." }
+  ]
+}
