@@ -46,7 +46,14 @@ describe("단원 도전 포인트·배지", () => {
   const a = (pid: string, result: AttemptLite["result"], t: string): AttemptLite => ({ node_id: ch.id, stage: "challenge", problem_id: pid, result, hint_level: 2, confidence: null, created_at: t });
   const now = new Date("2027-03-10T12:00:00+09:00");
   it("문제당 한 번 80점, 정답·다시 도전 점수는 따로 없다", () => {
-    const ev = deservedEvents({ attempts: [a("c1", "wrong", "2027-03-10T01:00:00Z"), a("c1", "correct", "2027-03-10T01:05:00Z"), a("c1", "correct", "2027-03-11T01:05:00Z")], progress: [], passRules: new Map(), existing: [], now });
+    const ev = deservedEvents({
+      attempts: [a("c1", "wrong", "2027-03-10T01:00:00Z"), a("c1", "correct", "2027-03-10T01:05:00Z"), a("c1", "correct", "2027-03-11T01:05:00Z"), a("made-up", "correct", "2027-03-10T01:06:00Z")],
+      progress: [],
+      passRules: new Map(),
+      existing: [],
+      now,
+      challengeProblems: new Set([`${ch.id}:c1`]),
+    });
     expect(ev.filter((e) => e.kind === "challenge")).toEqual([{ key: `challenge:${ch.id}:c1`, kind: "challenge", points: POINTS.challengeSolved, day: "2027-03-10", node_id: ch.id }]);
     expect(ev.some((e) => e.kind === "correct" || e.kind === "effort")).toBe(false);
     expect(ev.some((e) => e.kind === "daily")).toBe(true);

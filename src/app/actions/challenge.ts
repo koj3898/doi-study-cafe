@@ -35,7 +35,9 @@ export async function submitChallengeAnswer(challengeId: string, problemId: stri
   if (result.status === "invalid") return { status: "invalid", feedbackKey: "invalid" };
   const status = result.status === "correct" ? "correct" : "wrong";
   const feedbackKey: FeedbackKey = status === "correct" ? "correct" : result.feedbackKey === "self-check" ? "wrong" : result.feedbackKey;
-  const { error } = await me.client.from("attempts").insert({
+  // 아이 권한으로는 stage 'challenge' 를 쓸 수 없다 (RLS). 서버가 채점한 결과만 서비스 키로 저장한다.
+  const admin = createServiceClient();
+  const { error } = await admin.from("attempts").insert({
     child_id: me.profile.id,
     node_id: ch.id,
     stage: "challenge",
@@ -47,7 +49,6 @@ export async function submitChallengeAnswer(challengeId: string, problemId: stri
   if (error) return { status: "invalid" };
   if (status === "wrong") return { status, feedbackKey, misconception: result.misconception };
 
-  const admin = createServiceClient();
   const summary = await syncRewards(admin, me.profile.id, nodes);
   const after = await loadChallengeState(me.client, me.profile.id, ch, new Map());
   await awardTogetherBadge(admin, me.profile.id, after.rawTeam);

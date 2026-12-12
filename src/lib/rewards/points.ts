@@ -48,6 +48,8 @@ type Input = {
   /** 이미 받은 포인트 (mastered 날짜를 알기 위해) */
   existing: Pick<PointEvent, "key" | "kind" | "day" | "node_id">[];
   now: Date;
+  /** 콘텐츠에 있는 단원 도전 문제 (`${단원 도전 id}:${문제 id}`). 여기 없는 기록에는 점수를 주지 않는다 */
+  challengeProblems?: Set<string>;
 };
 
 const counted = (a: AttemptLite) => a.result !== "invalid";
@@ -57,7 +59,7 @@ const isRight = (a: AttemptLite) => a.result === "correct" || a.result === "self
  * 기록 전체에서 받을 만한 포인트를 시간 순서로 계산한다 (같은 입력이면 항상 같은 결과).
  * 저장은 selectNewEvents 로 중복·하루 상한을 거른 뒤에 한다.
  */
-export function deservedEvents({ attempts, progress, passRules, existing, now }: Input): PointEvent[] {
+export function deservedEvents({ attempts, progress, passRules, existing, now, challengeProblems = new Set() }: Input): PointEvent[] {
   const day = (t: string) => localDay(new Date(t), TIME_ZONE);
   const sorted = [...attempts].filter(counted).sort((a, b) => a.created_at.localeCompare(b.created_at));
   const out: PointEvent[] = [];
@@ -102,7 +104,7 @@ export function deservedEvents({ attempts, progress, passRules, existing, now }:
 
     if (a.stage === "challenge") {
       // 단원 도전: 문제당 한 번 80점. 다른 포인트(정답·다시 도전)는 주지 않는다 (T12 §6)
-      if (a.result === "correct") push({ key: `challenge:${node}:${a.problem_id}`, kind: "challenge", points: POINTS.challengeSolved, day: d, node_id: node });
+      if (a.result === "correct" && challengeProblems.has(`${node}:${a.problem_id}`)) push({ key: `challenge:${node}:${a.problem_id}`, kind: "challenge", points: POINTS.challengeSolved, day: d, node_id: node });
       continue;
     }
 

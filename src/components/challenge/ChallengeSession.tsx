@@ -58,6 +58,7 @@ export function ChallengeSession({ title, intro, problems, solved: solvedInit, t
   const check = async () => {
     if (!response || busy) return;
     setBusy(true);
+    // 채점 중에는 문제를 바꿀 수 없다 (다른 문제에 결과가 붙지 않게)
     const r = await submit(problem.id, response, hintLevel).catch((): ChallengeSubmit => ({ status: "invalid", feedbackKey: "invalid" }));
     setBusy(false);
     setLast(r);
@@ -95,6 +96,7 @@ export function ChallengeSession({ title, intro, problems, solved: solvedInit, t
             type="button"
             aria-current={i === idx ? "step" : undefined}
             onClick={() => go(i)}
+            disabled={busy}
             className={`min-h-12 min-w-24 rounded-full border-2 px-4 text-lg font-semibold ${i === idx ? "border-brand bg-white" : "border-line bg-paper"}`}
           >
             {solved.includes(p.id) ? "✅" : "🏔️"} 문제 {i + 1}

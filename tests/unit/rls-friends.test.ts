@@ -201,13 +201,16 @@ describe("단원 도전 팀 합계 (T12 §6)", () => {
   const P = ["c1", "c2", "c3"];
   type T = { members: number; solved: number; members_with_any: number };
   const teamCh = (who: string) => as<T>(who, "select * from public.team_challenge($1, $2)", [CH, P]).then((r) => r.rows);
-  it("stage 'challenge' 기록을 쓸 수 있다", async () => {
-    await as(MOON, `insert into public.attempts (child_id, node_id, stage, problem_id, response, result) values ($1, $2, 'challenge', 'c1', '{}', 'correct')`, [MOON, CH]);
-    await expect(as(MOON, `insert into public.attempts (child_id, node_id, stage, problem_id, response, result) values ($1, $2, 'boss', 'c1', '{}', 'correct')`, [MOON, CH])).rejects.toThrow();
+  it("stage 'challenge' 기록은 서버만 쓴다. 아이 브라우저는 직접 쓸 수 없다", async () => {
+    await expect(as(MOON, `insert into public.attempts (child_id, node_id, stage, problem_id, response, result) values ($1, $2, 'challenge', 'c1', '{}', 'correct')`, [MOON, CH])).rejects.toThrow(/row-level security/);
+    await db.query(`insert into public.attempts (child_id, node_id, stage, problem_id, response, result) values ($1, $2, 'challenge', 'c1', '{}', 'correct')`, [MOON, CH]);
+    await expect(db.query(`insert into public.attempts (child_id, node_id, stage, problem_id, response, result) values ($1, $2, 'boss', 'c1', '{}', 'correct')`, [MOON, CH])).rejects.toThrow();
+    // 다른 단계 기록은 지금처럼 아이가 쓸 수 있다
+    await expect(as(MOON, `insert into public.attempts (child_id, node_id, stage, problem_id, response, result) values ($1, 'n', 'concept', 'c1', '{}', 'correct')`, [MOON])).resolves.toBeDefined();
   });
   it("친구끼리는 합계만, 친구 아니면 내 것만", async () => {
     await db.query(`insert into public.friendships (child_a, child_b) values (least($1::uuid, $2::uuid), greatest($1::uuid, $2::uuid)) on conflict do nothing`, [STAR, MOON]);
-    await as(STAR, `insert into public.attempts (child_id, node_id, stage, problem_id, response, result) values ($1, $2, 'challenge', 'c1', '{}', 'correct'), ($1, $2, 'challenge', 'c2', '{}', 'correct'), ($1, $2, 'challenge', 'c3', '{}', 'wrong'), ($1, $2, 'challenge', 'zz', '{}', 'correct')`, [STAR, CH]);
+    await db.query(`insert into public.attempts (child_id, node_id, stage, problem_id, response, result) values ($1, $2, 'challenge', 'c1', '{}', 'correct'), ($1, $2, 'challenge', 'c2', '{}', 'correct'), ($1, $2, 'challenge', 'c3', '{}', 'wrong'), ($1, $2, 'challenge', 'zz', '{}', 'correct')`, [STAR, CH]);
     expect(await teamCh(STAR)).toEqual([{ members: 2, solved: 2, members_with_any: 2 }]);
     expect(await teamCh(MOON)).toEqual([{ members: 2, solved: 2, members_with_any: 2 }]);
     expect((await teamCh(MOM))).toEqual([]);
