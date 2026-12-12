@@ -19,6 +19,5 @@ export function fixtureTogetherView(reached = false): TogetherView {
     row("c-doi", "도이", true, reached ? [0, 1, 2, 4] : [0, 1], 2, 3, 0),
     row("c-moon", "달", false, reached ? [1, 2, 3, 5] : [1], 1, 0, 0),
   ];
-  const lastWeek = [row("c-doi", "도이", true, [0, 2, 4, 6], 4, 5, 1), row("c-star", "별", false, [1, 3, 5], 2, 1, 0), row("c-moon", "달", false, [0, 1, 2, 3, 4], 3, 2, 0)];
-  return buildTogetherView(thisWeek, lastWeek, FIXTURE_NOW)!;
+  return buildTogetherView(thisWeek, { members: 3, total_days: 12 }, FIXTURE_NOW)!;
 }

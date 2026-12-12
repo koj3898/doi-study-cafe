@@ -13,7 +13,10 @@ const AUNT = "00000000-0000-0000-0000-00000000000c";
 const DOI = "00000000-0000-0000-0000-0000000000a1";
 const STAR = "00000000-0000-0000-0000-0000000000b1";
 const MOON = "00000000-0000-0000-0000-0000000000c1";
-const WEEK = "2027-03-08"; // 월요일
+let WEEK = ""; // 이번 주 월요일 (한국 시간), beforeAll 에서 DB로 계산
+/** 이번 주 월요일 + n일의 한국 시간 시각 */
+const kst = (n: number, hm: string) => new Date(Date.parse(`${WEEK}T${hm}+09:00`) + n * 86_400_000).toISOString();
+const dayOf = (n: number) => new Date(Date.parse(`${WEEK}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 
 let db: PGlite;
 
@@ -26,7 +29,7 @@ async function as<T>(userId: string | null, sql: string, params: unknown[] = [])
 }
 
 type TeamRow = { child_id: string; nickname: string; is_me: boolean; study_days: number[]; nodes_done: number; retries: number; gifted_tries: number };
-const team = (who: string, week = WEEK) => as<TeamRow>(who, `select * from public.weekly_team($1::date)`, [week]).then((r) => r.rows);
+const team = (who: string, week?: string) => as<TeamRow>(who, `select * from public.weekly_team($1::date)`, [week ?? WEEK]).then((r) => r.rows);
 const redeem = (who: string, code: string, child: string) =>
   as<{ status: string; friend_nickname: string | null }>(who, `select * from public.redeem_friend_invite($1, $2)`, [code, child]).then((r) => r.rows[0]);
 
@@ -48,22 +51,25 @@ beforeAll(async () => {
     DOI, MOM, STAR, DAD, MOON, AUNT,
   ]);
 
+  WEEK = (await db.query<{ d: string }>("select public.current_week_start()::text as d")).rows[0]!.d;
   // 도이: 월(한국 시간 0시 직후)·수 공부, 수요일에 노드 마침. 일요일 23:59(한국)도 이번 주.
-  await attempt(DOI, "2027-03-07T15:00:30Z"); // 3/8(월) 00:00:30 KST
-  await attempt(DOI, "2027-03-10T01:00:00Z", { confidence: 4 });
-  await attempt(DOI, "2027-03-10T01:05:00Z", { confidence: 5 }); // 같은 날 같은 노드 → 1번
-  await attempt(DOI, "2027-03-14T14:59:00Z", { stage: "gifted1" }); // 3/14(일) 23:59 KST
-  await attempt(DOI, "2027-03-14T14:59:30Z", { stage: "gifted1" }); // 같은 층 → 1번
-  await attempt(DOI, "2027-03-07T14:59:00Z"); // 3/7(일) 23:59 KST → 지난주
-  await attempt(DOI, "2027-03-09T01:00:00Z", { result: "invalid" }); // 무효 입력은 세지 않음
+  await attempt(DOI, kst(0, "00:00:30"));
+  await attempt(DOI, kst(2, "10:00:00"), { confidence: 4 });
+  await attempt(DOI, kst(2, "10:05:00"), { confidence: 5 }); // 같은 날 같은 노드 → 1번
+  await attempt(DOI, kst(6, "23:59:00"), { stage: "gifted1" });
+  await attempt(DOI, kst(6, "23:59:30"), { stage: "gifted1" }); // 같은 층 → 1번
+  await attempt(DOI, kst(-1, "23:59:00")); // 지난주 일요일 23:59 → 지난주
+  await attempt(DOI, kst(-3, "10:00:00")); // 지난주 금요일
+  await attempt(DOI, kst(1, "10:00:00"), { result: "invalid" }); // 무효 입력은 세지 않음
   await db.query(
-    `insert into public.point_events (child_id, key, kind, points, day) values ($1, 'correct:n:p1:2027-03-10', 'effort', 6, '2027-03-10'), ($1, 'correct:n:p2:2027-03-01', 'effort', 6, '2027-03-01')`,
-    [DOI],
+    `insert into public.point_events (child_id, key, kind, points, day) values ($1, 'e1', 'effort', 6, $2), ($1, 'e2', 'effort', 6, $3)`,
+    [DOI, dayOf(2), dayOf(-7)],
   );
-  // 별: 화요일 하루
-  await attempt(STAR, "2027-03-09T03:00:00Z");
+  // 별: 화요일 하루, 지난주 월요일 하루
+  await attempt(STAR, kst(1, "12:00:00"));
+  await attempt(STAR, kst(-7, "12:00:00"));
   // 달: 친구 아님
-  await attempt(MOON, "2027-03-09T03:00:00Z");
+  await attempt(MOON, kst(1, "12:00:00"));
 }, 60_000);
 
 afterAll(async () => {
@@ -142,10 +148,15 @@ describe("주간 도전 지표", () => {
     expect(rows[1]).toMatchObject({ is_me: false, study_days: [1], nodes_done: 0, retries: 0, gifted_tries: 0 });
     expect(Object.keys(doi).sort()).toEqual(["child_id", "gifted_tries", "is_me", "nickname", "nodes_done", "retries", "study_days"]);
   });
-  it("지난주를 물으면 지난주 기록만 센다", async () => {
-    const rows = await team(DOI, "2027-03-01");
-    expect(rows.find((r) => r.is_me)?.study_days).toEqual([6]);
-    expect(rows.find((r) => r.is_me)?.retries).toBe(1);
+  it("이번 주가 아닌 날짜로는 개인별 지표를 받을 수 없다", async () => {
+    expect(await team(DOI, dayOf(-7))).toEqual([]);
+    expect(await team(DOI, "2020-01-06")).toEqual([]);
+    expect(await team(DOI, dayOf(1))).toEqual([]);
+  });
+  it("지난주는 팀 합계 한 줄만 (인원·공부한 날 합계)", async () => {
+    const r = await as<{ members: number; total_days: number }>(DOI, "select * from public.last_week_team_summary()");
+    expect(r.rows).toEqual([{ members: 2, total_days: 3 }]); // 도이 금·일 + 별 월
+    expect((await as(MOM, "select * from public.last_week_team_summary()")).rows).toEqual([]);
   });
   it("친구 아닌 아이는 보이지 않고, 보호자가 부르면 빈 결과다", async () => {
     expect((await team(MOON)).map((r) => r.nickname)).toEqual(["달"]);
@@ -169,7 +180,7 @@ describe("주간 도전 지표", () => {
     expect((await as<{ ok: boolean }>(DAD, "select public.remove_friend($1, $2) as ok", [STAR, DOI])).rows[0]?.ok).toBe(true);
     expect((await team(DOI)).map((r) => r.nickname)).toEqual(["도이"]);
     expect((await team(STAR)).map((r) => r.nickname)).toEqual(["별"]);
-    expect((await db.query("select * from public.attempts where child_id = $1", [STAR])).rows).toHaveLength(1);
+    expect((await db.query("select * from public.attempts where child_id = $1", [STAR])).rows).toHaveLength(2);
   });
   it("친구는 한 아이당 10명까지", async () => {
     const ids: string[] = [];

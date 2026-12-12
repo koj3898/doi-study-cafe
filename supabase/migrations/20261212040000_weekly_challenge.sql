@@ -206,7 +206,19 @@ $$;
 revoke all on function public.my_challenge_friend_count() from public;
 grant execute on function public.my_challenge_friend_count() to authenticated;
 
--- 아이: 한 주(월~일, 한국 시간)의 노력 지표. 나와 주간 도전을 켠 친구만.
+-- 한국 시간 기준 이번 주 월요일
+create function public.current_week_start()
+returns date
+language sql
+stable
+set search_path = ''
+as $$
+  select date_trunc('week', now() at time zone 'Asia/Seoul')::date;
+$$;
+grant execute on function public.current_week_start() to authenticated, service_role;
+
+-- 아이: 이번 주(월~일, 한국 시간)의 친구별 노력 지표. 나와 주간 도전을 켠 친구만.
+-- 이번 주가 아닌 날짜를 넣으면 빈 결과다 (지난 기록은 개인별로 보여 주지 않는다).
 -- 레벨·포인트·정답률·숙달도·학습 시간 길이는 돌려주지 않는다.
 create function public.weekly_team(p_week_start date)
 returns table (
@@ -226,6 +238,7 @@ as $$
   with me as (
     select p.id from public.profiles p
     where p.id = (select auth.uid()) and p.role = 'child' and p.challenge_enabled
+      and p_week_start = public.current_week_start()
   ),
   team as (
     select id from me
@@ -260,6 +273,41 @@ $$;
 revoke all on function public.weekly_team(date) from public;
 grant execute on function public.weekly_team(date) to authenticated;
 
+-- 아이: 지난주 우리 팀 한 줄 요약 (인원·공부한 날 합계만, 개인별 값 없음).
+-- 친구 구성은 지금 기준이다.
+create function public.last_week_team_summary()
+returns table (members integer, total_days integer)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  with me as (
+    select p.id from public.profiles p
+    where p.id = (select auth.uid()) and p.role = 'child' and p.challenge_enabled
+  ),
+  team as (
+    select id from me
+    union
+    select fid from me
+    cross join lateral public.friends_of(me.id) fid
+    join public.profiles p on p.id = fid
+    where p.challenge_enabled
+  ),
+  bounds as (select public.current_week_start() - 7 as s)
+  select
+    (select count(*)::integer from team),
+    (select count(distinct (a.child_id, (a.created_at at time zone 'Asia/Seoul')::date))::integer
+       from public.attempts a, bounds b
+      where a.child_id in (select id from team)
+        and a.result <> 'invalid'
+        and a.created_at >= (b.s::timestamp at time zone 'Asia/Seoul')
+        and a.created_at < ((b.s + 7)::timestamp at time zone 'Asia/Seoul'))
+  where exists (select 1 from me);
+$$;
+revoke all on function public.last_week_team_summary() from public;
+grant execute on function public.last_week_team_summary() to authenticated;
+
 grant execute on function
   public.friends_of(uuid),
   public.create_friend_invite(uuid, text),
@@ -268,5 +316,6 @@ grant execute on function
   public.remove_friend(uuid, uuid),
   public.set_challenge_enabled(uuid, boolean),
   public.my_challenge_friend_count(),
-  public.weekly_team(date)
+  public.weekly_team(date),
+  public.last_week_team_summary()
 to service_role;

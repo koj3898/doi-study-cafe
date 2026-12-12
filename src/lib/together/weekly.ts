@@ -17,6 +17,9 @@ export type TeamRow = {
   gifted_tries: number;
 };
 
+/** last_week_team_summary 서버 함수 결과 (지난주는 팀 합계만) */
+export type LastWeekSummary = { members: number; total_days: number };
+
 export type MemberView = {
   id: string;
   nickname: string;
@@ -112,15 +115,17 @@ export function dayIndex(now: Date, timeZone = TIME_ZONE): number {
 }
 
 /** 서버 함수 결과로 화면에 쓸 값을 만든다. 친구가 없으면 null */
-export function buildTogetherView(thisWeek: TeamRow[], lastWeek: TeamRow[], now: Date): TogetherView | null {
+export function buildTogetherView(thisWeek: TeamRow[], lastWeek: LastWeekSummary | null, now: Date): TogetherView | null {
   const members = byNickname(thisWeek.map(toMember));
   if (members.filter((m) => !m.isMe).length === 0) return null;
-  const last = lastWeek.map(toMember);
   return {
     weekStart: weekStart(now),
     members,
     goal: teamGoal(members),
     cheer: cheerFor(members, dayIndex(now)),
-    lastWeek: last.length > 1 ? teamGoal(last) : null,
+    lastWeek:
+      lastWeek && lastWeek.members > 1
+        ? { total: lastWeek.total_days, goal: lastWeek.members * DAYS_PER_MEMBER, reached: lastWeek.total_days >= lastWeek.members * DAYS_PER_MEMBER }
+        : null,
   };
 }

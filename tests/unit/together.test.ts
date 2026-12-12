@@ -1,4 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+vi.mock("server-only", () => ({}));
+
 import { fixtureTogetherView } from "@/lib/together/fixtures";
 import { addDays, avatarOf, buildTogetherView, byNickname, cheerFor, dayIndex, teamGoal, toMember, weekStart, type TeamRow } from "@/lib/together/weekly";
 
@@ -81,17 +83,17 @@ describe("응원 문구 (앞섬·뒤처짐 표현 없음)", () => {
 describe("화면 값 만들기", () => {
   const now = new Date("2027-03-10T09:00:00+09:00");
   it("친구가 없으면 null", () => {
-    expect(buildTogetherView([row("1", "도이", true, [0])], [], now)).toBeNull();
+    expect(buildTogetherView([row("1", "도이", true, [0])], null, now)).toBeNull();
   });
   it("이번 주와 지난주 팀 목표를 함께 만든다", () => {
-    const v = buildTogetherView([row("2", "별", false, [0]), row("1", "도이", true, [2])], [row("1", "도이", true, [0, 1, 2, 3]), row("2", "별", false, [0, 1, 2, 3])], now)!;
+    const v = buildTogetherView([row("2", "별", false, [0]), row("1", "도이", true, [2])], { members: 2, total_days: 8 }, now)!;
     expect(v.weekStart).toBe("2027-03-08");
     expect(v.members.map((m) => m.nickname)).toEqual(["도이", "별"]);
     expect(v.goal).toEqual({ total: 2, goal: 8, reached: false });
     expect(v.lastWeek).toEqual({ total: 8, goal: 8, reached: true });
   });
   it("지난주에 혼자였으면 지난주 줄은 없다", () => {
-    expect(buildTogetherView([row("2", "별", false, [0]), row("1", "도이", true, [2])], [row("1", "도이", true, [0])], now)?.lastWeek).toBeNull();
+    expect(buildTogetherView([row("2", "별", false, [0]), row("1", "도이", true, [2])], { members: 1, total_days: 3 }, now)?.lastWeek).toBeNull();
   });
   it("예시 화면 데이터", () => {
     expect(fixtureTogetherView().goal.reached).toBe(false);
@@ -117,5 +119,19 @@ describe("초대 코드", () => {
     expect(redeemMessage("ok", "도이").message).toContain("도이와 친구");
     expect(redeemMessage("ok").message).toContain("친구와 친구");
     for (const s of ["used", "expired", "own", "already", "full", "not_guardian", "invalid", "???"]) expect(redeemMessage(s).error).toBeTruthy();
+  });
+});
+
+describe("팀 도전 성공 배지", () => {
+  it("이번 주나 지난주에 목표를 이뤘으면 준다", async () => {
+    const { awardTeamBadge } = await import("@/lib/together/server");
+    const calls: unknown[] = [];
+    const admin = { from: () => ({ upsert: async (row: unknown) => (calls.push(row), { error: null }) }) } as never;
+    const base = fixtureTogetherView();
+    expect(await awardTeamBadge(admin, "c1", null)).toBe(false);
+    expect(await awardTeamBadge(admin, "c1", { ...base, lastWeek: null })).toBe(false);
+    expect(await awardTeamBadge(admin, "c1", base)).toBe(true); // 지난주 성공
+    expect(await awardTeamBadge(admin, "c1", { ...fixtureTogetherView(true), lastWeek: null })).toBe(true);
+    expect(calls).toEqual([{ child_id: "c1", badge_id: "team-week" }, { child_id: "c1", badge_id: "team-week" }]);
   });
 });

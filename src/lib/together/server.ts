@@ -1,6 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { addDays, buildTogetherView, weekStart, type TeamRow, type TogetherView } from "./weekly";
+import { buildTogetherView, weekStart, type LastWeekSummary, type TeamRow, type TogetherView } from "./weekly";
 
 export const TEAM_BADGE = "team-week";
 
@@ -10,23 +10,24 @@ export async function hasTogether(client: SupabaseClient): Promise<boolean> {
   return !error && typeof data === "number" && data > 0;
 }
 
-/** 아이: 이번 주·지난주 팀 지표 */
+/** 아이: 이번 주 친구별 지표 + 지난주 팀 합계. 서버 함수가 이번 주가 아닌 날짜는 거절한다. */
 export async function loadTogether(client: SupabaseClient, now = new Date()): Promise<TogetherView | null> {
   const start = weekStart(now);
   const [thisWeek, lastWeek] = await Promise.all([
     client.rpc("weekly_team", { p_week_start: start }),
-    client.rpc("weekly_team", { p_week_start: addDays(start, -7) }),
+    client.rpc("last_week_team_summary"),
   ]);
   if (thisWeek.error) throw thisWeek.error;
-  return buildTogetherView((thisWeek.data ?? []) as TeamRow[], (lastWeek.data ?? []) as TeamRow[], now);
+  return buildTogetherView((thisWeek.data ?? []) as TeamRow[], ((lastWeek.data ?? []) as LastWeekSummary[])[0] ?? null, now);
 }
 
 /**
- * 팀 목표를 이루면 "팀 도전 성공" 배지를 준다 (포인트는 주지 않는다, T12 §5).
+ * 이번 주나 지난주에 팀 목표를 이뤘으면 "팀 도전 성공" 배지를 준다 (포인트는 주지 않는다, T12 §5).
+ * 일요일에 목표를 이루고 월요일에 처음 들어와도 지난주 기준으로 받는다.
  * admin = 서비스 키 클라이언트. 배지는 한 번만 저장된다.
  */
 export async function awardTeamBadge(admin: SupabaseClient, childId: string, view: TogetherView | null): Promise<boolean> {
-  if (!view?.goal.reached) return false;
+  if (!view?.goal.reached && !view?.lastWeek?.reached) return false;
   const { error } = await admin.from("badges_earned").upsert({ child_id: childId, badge_id: TEAM_BADGE }, { onConflict: "child_id,badge_id", ignoreDuplicates: true });
   return !error;
 }
