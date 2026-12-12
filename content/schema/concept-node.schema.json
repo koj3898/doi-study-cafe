@@ -3,167 +3,642 @@
   "$id": "https://doi-study-cafe/schema/concept-node.schema.json",
   "title": "ConceptNode",
   "type": "object",
-  "required": ["id", "version", "subject", "grade", "domain", "title", "summary", "prerequisites", "estimatedMinutes", "stages"],
+  "required": [
+    "id",
+    "version",
+    "subject",
+    "grade",
+    "domain",
+    "title",
+    "summary",
+    "prerequisites",
+    "estimatedMinutes",
+    "stages"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z]+\\.[a-z0-9]+(\\.[a-z0-9-]+)+$" },
-    "version": { "const": "0.1" },
-    "subject": { "enum": ["math", "science", "english", "korean"] },
-    "grade": { "enum": ["e4", "e5", "e6", "m1", "m2", "m3", "h1", "h2", "h3"] },
-    "domain": { "enum": ["number-operation", "change-relation", "geometry-measurement", "data-probability"] },
-    "title": { "type": "string", "minLength": 1 },
-    "summary": { "type": "string", "minLength": 1 },
-    "prerequisites": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
-    "estimatedMinutes": { "type": "integer", "minimum": 5, "maximum": 120 },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z]+\\.[a-z0-9]+(\\.[a-z0-9-]+)+$"
+    },
+    "version": {
+      "enum": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    "subject": {
+      "enum": [
+        "math",
+        "science",
+        "english",
+        "korean"
+      ]
+    },
+    "grade": {
+      "enum": [
+        "e4",
+        "e5",
+        "e6",
+        "m1",
+        "m2",
+        "m3",
+        "h1",
+        "h2",
+        "h3"
+      ]
+    },
+    "domain": {
+      "enum": [
+        "number-operation",
+        "change-relation",
+        "geometry-measurement",
+        "data-probability"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "estimatedMinutes": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 120
+    },
     "stages": {
       "type": "object",
-      "required": ["concept", "principle", "reallife", "apply", "deepen"],
+      "required": [
+        "concept",
+        "principle",
+        "reallife",
+        "apply",
+        "deepen"
+      ],
       "additionalProperties": false,
       "properties": {
-        "concept": { "$ref": "#/$defs/stage" },
-        "principle": { "$ref": "#/$defs/stage" },
-        "reallife": { "$ref": "#/$defs/stage" },
-        "apply": { "$ref": "#/$defs/stage" },
-        "deepen": { "$ref": "#/$defs/stage" }
+        "concept": {
+          "$ref": "#/$defs/stage"
+        },
+        "principle": {
+          "$ref": "#/$defs/stage"
+        },
+        "reallife": {
+          "$ref": "#/$defs/stage"
+        },
+        "apply": {
+          "$ref": "#/$defs/stage"
+        },
+        "deepen": {
+          "$ref": "#/$defs/stage"
+        }
       }
     },
-    "breakCards": { "type": "array", "items": { "$ref": "#/$defs/breakCard" } },
+    "breakCards": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/breakCard"
+      }
+    },
     "misconceptions": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "description"],
+        "required": [
+          "id",
+          "description"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "string" },
-          "description": { "type": "string" },
-          "hint": { "type": "string" }
+          "id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "hint": {
+            "type": "string"
+          }
         }
       }
+    },
+    "gifted": {
+      "$ref": "#/$defs/gifted"
     }
   },
   "$defs": {
     "fraction": {
       "type": "array",
-      "prefixItems": [{ "type": "integer" }, { "type": "integer", "minimum": 1 }],
+      "prefixItems": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        }
+      ],
       "minItems": 2,
       "maxItems": 2
     },
     "visual": {
       "type": "object",
-      "required": ["type", "tool"],
+      "required": [
+        "type",
+        "tool"
+      ],
       "properties": {
-        "type": { "const": "visual" },
-        "tool": { "enum": ["fraction-bar", "number-line", "area-model"] },
-        "config": { "type": "object" }
+        "type": {
+          "const": "visual"
+        },
+        "tool": {
+          "enum": [
+            "fraction-bar",
+            "number-line",
+            "area-model"
+          ]
+        },
+        "config": {
+          "type": "object"
+        }
       }
     },
     "textBlock": {
       "type": "object",
-      "required": ["type", "md"],
+      "required": [
+        "type",
+        "md"
+      ],
       "additionalProperties": false,
-      "properties": { "type": { "const": "text" }, "md": { "type": "string" } }
+      "properties": {
+        "type": {
+          "const": "text"
+        },
+        "md": {
+          "type": "string"
+        }
+      }
     },
     "stage": {
       "type": "object",
-      "required": ["intro", "problems", "pass"],
+      "required": [
+        "intro",
+        "problems",
+        "pass"
+      ],
       "additionalProperties": false,
       "properties": {
-        "intro": { "type": "array", "items": { "oneOf": [{ "$ref": "#/$defs/textBlock" }, { "$ref": "#/$defs/visual" }] } },
-        "problems": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/problem" } },
+        "intro": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/textBlock"
+              },
+              {
+                "$ref": "#/$defs/visual"
+              }
+            ]
+          }
+        },
+        "problems": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/problem"
+          }
+        },
         "pass": {
           "type": "object",
-          "required": ["minCorrect", "of"],
+          "required": [
+            "minCorrect",
+            "of"
+          ],
           "additionalProperties": false,
           "properties": {
-            "minCorrect": { "type": "integer", "minimum": 0 },
-            "of": { "type": "integer", "minimum": 1 },
-            "optional": { "type": "boolean" }
+            "minCorrect": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "of": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "optional": {
+              "type": "boolean"
+            }
           }
         }
       }
     },
     "problem": {
       "type": "object",
-      "required": ["id", "type", "prompt", "answer"],
+      "required": [
+        "id",
+        "type",
+        "prompt",
+        "answer"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string" },
-        "type": { "enum": ["number", "fraction", "choice", "multi-answer", "explain", "create"] },
-        "prompt": { "type": "string" },
-        "visual": { "$ref": "#/$defs/visual" },
-        "answer": { "$ref": "#/$defs/answer" },
-        "hints": { "type": "array", "items": { "type": "string" }, "maxItems": 5 },
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "number",
+            "fraction",
+            "choice",
+            "multi-answer",
+            "explain",
+            "create"
+          ]
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "visual": {
+          "$ref": "#/$defs/visual"
+        },
+        "answer": {
+          "$ref": "#/$defs/answer"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5
+        },
         "wrongAnswers": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["value", "misconception"],
-            "properties": { "value": {}, "misconception": { "type": "string" } }
+            "required": [
+              "value",
+              "misconception"
+            ],
+            "properties": {
+              "value": {},
+              "misconception": {
+                "type": "string"
+              }
+            }
           }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "number-theory",
+              "combinatorics",
+              "pattern",
+              "geometry",
+              "logic",
+              "proof"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "solution": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },
     "answer": {
       "oneOf": [
         {
-          "type": "object", "required": ["kind", "value"], "additionalProperties": false,
-          "properties": { "kind": { "const": "number" }, "value": { "type": "number" } }
-        },
-        {
-          "type": "object", "required": ["kind", "value"], "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
           "properties": {
-            "kind": { "const": "fraction" },
-            "value": { "$ref": "#/$defs/fraction" },
-            "acceptEquivalent": { "type": "boolean" },
-            "requireSimplest": { "type": "boolean" },
-            "rejectValues": { "type": "array", "items": { "$ref": "#/$defs/fraction" } }
+            "kind": {
+              "const": "number"
+            },
+            "value": {
+              "type": "number"
+            }
           }
         },
         {
-          "type": "object", "required": ["kind", "options", "correct"], "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
           "properties": {
-            "kind": { "const": "choice" },
-            "options": { "type": "array", "items": { "type": "string" }, "minItems": 2 },
-            "correct": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 1 }
+            "kind": {
+              "const": "fraction"
+            },
+            "value": {
+              "$ref": "#/$defs/fraction"
+            },
+            "acceptEquivalent": {
+              "type": "boolean"
+            },
+            "requireSimplest": {
+              "type": "boolean"
+            },
+            "rejectValues": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/fraction"
+              }
+            }
           }
         },
         {
-          "type": "object", "required": ["kind", "values"], "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "kind",
+            "options",
+            "correct"
+          ],
+          "additionalProperties": false,
           "properties": {
-            "kind": { "const": "fraction-set" },
-            "values": { "type": "array", "items": { "$ref": "#/$defs/fraction" }, "minItems": 1 },
-            "exact": { "type": "boolean" }
+            "kind": {
+              "const": "choice"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2
+            },
+            "correct": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 1
+            }
           }
         },
         {
-          "type": "object", "required": ["kind", "rule"], "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "kind",
+            "values"
+          ],
+          "additionalProperties": false,
           "properties": {
-            "kind": { "const": "rule" },
-            "rule": { "enum": ["equivalent-fraction"] },
-            "params": { "type": "object" }
+            "kind": {
+              "const": "fraction-set"
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/fraction"
+              },
+              "minItems": 1
+            },
+            "exact": {
+              "type": "boolean"
+            }
           }
         },
         {
-          "type": "object", "required": ["kind", "rubric"], "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "kind",
+            "rule"
+          ],
+          "additionalProperties": false,
           "properties": {
-            "kind": { "const": "self-check" },
-            "rubric": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+            "kind": {
+              "const": "rule"
+            },
+            "rule": {
+              "enum": [
+                "equivalent-fraction"
+              ]
+            },
+            "params": {
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "rubric"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "self-check"
+            },
+            "rubric": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "values"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "number-set"
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 1
+            },
+            "exact": {
+              "type": "boolean"
+            }
           }
         }
       ]
     },
     "breakCard": {
       "type": "object",
-      "required": ["after", "type", "title", "md", "reviewed"],
+      "required": [
+        "after",
+        "type",
+        "title",
+        "md",
+        "reviewed"
+      ],
       "additionalProperties": false,
       "properties": {
-        "after": { "enum": ["principle", "apply"] },
-        "type": { "enum": ["history", "person", "field", "puzzle"] },
-        "title": { "type": "string" },
-        "md": { "type": "string" },
-        "sources": { "type": "array", "items": { "type": "string" } },
-        "reviewed": { "type": "boolean" }
+        "after": {
+          "enum": [
+            "principle",
+            "apply"
+          ]
+        },
+        "type": {
+          "enum": [
+            "history",
+            "person",
+            "field",
+            "puzzle"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "md": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "giftedProblem": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/problem"
+        },
+        {
+          "type": "object",
+          "required": [
+            "tags",
+            "hints",
+            "solution"
+          ],
+          "properties": {
+            "hints": {
+              "type": "array",
+              "minItems": 3
+            }
+          }
+        }
+      ]
+    },
+    "giftedTier": {
+      "type": "object",
+      "required": [
+        "tier",
+        "intro",
+        "problems",
+        "pass"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tier": {
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "intro": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/textBlock"
+              },
+              {
+                "$ref": "#/$defs/visual"
+              }
+            ]
+          }
+        },
+        "problems": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/giftedProblem"
+          }
+        },
+        "pass": {
+          "type": "object",
+          "required": [
+            "minCorrect",
+            "of"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "minCorrect": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "of": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "gifted": {
+      "type": "object",
+      "required": [
+        "tiers"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tiers": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/giftedTier"
+          }
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "preview": {
+          "type": "object",
+          "required": [
+            "md"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "nodeId": {
+              "type": "string"
+            },
+            "md": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
       }
     }
   }

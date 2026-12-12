@@ -9,6 +9,8 @@ export const POINTS = {
   mastered: 50,
   firstStudyOfDay: 10,
   streak: { 3: 30, 7: 70, 14: 150, 30: 300 } as Record<number, number>,
+  giftedTried: 10, // 영재 트랙 층 처음 도전 (T11)
+  giftedPassed: { 1: 20, 2: 30, 3: 50 } as Record<number, number>,
   dailyCap: 400,
 } as const;
 

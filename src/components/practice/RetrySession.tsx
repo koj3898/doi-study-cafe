@@ -8,12 +8,12 @@ import { FeedbackBubble } from "@/components/ui/FeedbackBubble";
 import { ListenButton } from "@/components/ui/ListenButton";
 import { MathText } from "@/components/ui/MathText";
 import { VisualRenderer } from "@/components/visual/VisualRenderer";
-import type { Problem, StageName } from "@/lib/content/types";
+import type { AttemptStage, Problem } from "@/lib/content/types";
 import { grade, type GradeResult, type Response } from "@/lib/engine/grade";
 import { HINT_EMPHASIS_AFTER } from "@/lib/learn/session";
 import type { ProgressStore } from "@/lib/progress/store";
 
-export type RetryProblem = { nodeId: string; nodeTitle: string; stage: StageName; problem: Problem };
+export type RetryProblem = { nodeId: string; nodeTitle: string; stage: AttemptStage; problem: Problem };
 
 type Props = { items: RetryProblem[]; store: ProgressStore; onDone: (solved: number) => void };
 

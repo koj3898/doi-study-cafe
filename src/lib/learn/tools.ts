@@ -1,4 +1,5 @@
-import { STAGE_ORDER, type ConceptNode, type Problem, type StageName } from "@/lib/content/types";
+import { STAGE_ORDER, tierOfStage, type AttemptStage, type ConceptNode, type Problem, type StageName } from "@/lib/content/types";
+import { findGiftedProblem, tierAccess } from "./gifted";
 import type { NodeProgress } from "@/lib/engine/mastery";
 
 const idx = (s: StageName) => STAGE_ORDER.indexOf(s);
@@ -30,9 +31,9 @@ export function pickResume(progress: NodeProgress[]): NodeProgress | undefined {
     .sort((a, b) => (b.lastStudiedAt ?? "").localeCompare(a.lastStudiedAt ?? ""))[0];
 }
 
-export type AttemptLite = { node_id: string; stage: StageName; problem_id: string; result: string; created_at: string };
+export type AttemptLite = { node_id: string; stage: AttemptStage; problem_id: string; result: string; created_at: string };
 
-export type RetryItem = { nodeId: string; stage: StageName; problemId: string };
+export type RetryItem = { nodeId: string; stage: AttemptStage; problemId: string };
 
 /**
  * 다시 도전할 문제 (T10 §3): 틀린 적이 있고, 마지막으로 틀린 뒤 한 번도 맞히지 못한 문제.
@@ -51,7 +52,9 @@ export function pickRetryProblems(attempts: AttemptLite[], nodes: ConceptNode[])
 }
 
 export function findProblem(nodes: ConceptNode[], item: RetryItem): Problem | undefined {
-  return nodes.find((n) => n.id === item.nodeId)?.stages[item.stage]?.problems.find((p) => p.id === item.problemId);
+  const node = nodes.find((n) => n.id === item.nodeId);
+  if (tierOfStage(item.stage) !== null) return findGiftedProblem(node, item.stage, item.problemId);
+  return node?.stages[item.stage as StageName]?.problems.find((p) => p.id === item.problemId);
 }
 
 /** 오늘 복습할 노드: 익힌 노드 중 복습 시각이 지난 것, 오래된 순 */
@@ -127,6 +130,11 @@ export type MapNode = {
   due: boolean;
   /** 잠겨 있을 때 먼저 익힐 노드 이름 */
   needs: string[];
+  /** 영재 트랙 층 수 (0이면 트랙 없음)와 통과한 가장 높은 층 (T11) */
+  giftedTiers: number;
+  giftedTier: number;
+  /** 지금 열려 있는 가장 높은 층 (0 = 아직 안 열림) */
+  giftedOpen: number;
 };
 
 export type MapGroup = { key: string; label: string; nodes: MapNode[] };
@@ -139,6 +147,7 @@ export function buildConceptMap(progress: NodeProgress[], nodes: ConceptNode[], 
     const s = prog.get(id)?.status;
     return s === "mastered" || s === "review";
   };
+  const titles = new Map(nodes.map((n) => [n.id, n.title]));
   const groups: MapGroup[] = [];
   for (const id of order) {
     const node = byId.get(id);
@@ -158,6 +167,9 @@ export function buildConceptMap(progress: NodeProgress[], nodes: ConceptNode[], 
       stagesDone,
       due: p !== undefined && dueReviews([p], now).length > 0,
       needs: status === "locked" ? node.prerequisites.filter((r) => !mastered(r)).map((r) => byId.get(r)?.title ?? r) : [],
+      giftedTiers: node.gifted?.tiers.length ?? 0,
+      giftedTier: p?.giftedTier ?? 0,
+      giftedOpen: ([3, 2, 1] as const).find((t) => tierAccess(node, t, p, progress, titles).open) ?? 0,
     };
     const key = `${node.grade}:${node.domain}`;
     let g = groups.find((x) => x.key === key);

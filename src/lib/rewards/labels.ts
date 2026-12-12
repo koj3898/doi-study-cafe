@@ -15,6 +15,10 @@ export const KIND_LABEL: Record<EventKind, string> = {
   streak7: "7일 연속 공부",
   streak14: "14일 연속 공부",
   streak30: "30일 연속 공부",
+  gifted_try: "영재 트랙 첫 도전",
+  gifted1: "🧩 생각 넓히기 통과",
+  gifted2: "🚀 도전 문제 통과",
+  gifted3: "🏔️ 영재 문제 통과",
 };
 
 /** 같은 종류끼리 묶어 "스스로 맞힌 문제 ×5 +50" 처럼 보여 준다 */

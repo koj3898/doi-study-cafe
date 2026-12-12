@@ -1,4 +1,4 @@
-import type { StageName } from "@/lib/content/types";
+import type { AttemptStage, StageName } from "@/lib/content/types";
 import type { NodeProgress, NodeStatus } from "@/lib/engine/mastery";
 import type { AttemptRecord } from "./store";
 
@@ -14,12 +14,14 @@ export type NodeProgressRow = {
   next_review_at: string | null;
   review_step: number;
   deepen_done: boolean;
+  /** T11 마이그레이션 전 행에는 없을 수 있다 */
+  gifted_tier?: number;
 };
 
 export type AttemptRow = {
   child_id: string;
   node_id: string;
-  stage: StageName;
+  stage: AttemptStage;
   problem_id: string;
   response: unknown;
   result: AttemptRecord["result"];
@@ -41,6 +43,8 @@ export function progressFromRow(r: NodeProgressRow): NodeProgress {
     nextReviewAt: iso(r.next_review_at),
     reviewStep: r.review_step,
     deepenDone: r.deepen_done,
+    // 마이그레이션 전 DB(열 없음)와도 맞도록, 열이 있을 때만 옮긴다
+    ...(r.gifted_tier !== undefined ? { giftedTier: r.gifted_tier } : {}),
   };
 }
 
@@ -56,6 +60,7 @@ export function progressToRow(childId: string, p: NodeProgress): NodeProgressRow
     next_review_at: p.nextReviewAt,
     review_step: p.reviewStep,
     deepen_done: p.deepenDone,
+    ...(p.giftedTier !== undefined ? { gifted_tier: p.giftedTier } : {}),
   };
 }
 

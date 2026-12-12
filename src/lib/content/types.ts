@@ -1,4 +1,4 @@
-/** content/schema/concept-node.schema.json 과 일치하는 타입 (v0.1) */
+/** content/schema/concept-node.schema.json 과 일치하는 타입 (v0.2: 영재 심화 트랙 T11) */
 
 export type Fraction = [numerator: number, denominator: number];
 
@@ -7,6 +7,22 @@ export type Grade = "e4" | "e5" | "e6" | "m1" | "m2" | "m3" | "h1" | "h2" | "h3"
 export type Domain = "number-operation" | "change-relation" | "geometry-measurement" | "data-probability";
 export type StageName = "concept" | "principle" | "reallife" | "apply" | "deepen";
 export const STAGE_ORDER: readonly StageName[] = ["concept", "principle", "reallife", "apply", "deepen"];
+
+/** 영재 심화 트랙 층 (T11) */
+export type GiftedTier = 1 | 2 | 3;
+export const GIFTED_TIERS: readonly GiftedTier[] = [1, 2, 3];
+export type GiftedStage = "gifted1" | "gifted2" | "gifted3";
+/** attempts.stage 에 들어가는 값: 교과 5단계 + 트랙 3층 */
+export type AttemptStage = StageName | GiftedStage;
+export const giftedStage = (tier: GiftedTier): GiftedStage => `gifted${tier}`;
+export function tierOfStage(stage: string): GiftedTier | null {
+  const m = /^gifted([123])$/.exec(stage);
+  return m ? (Number(m[1]) as GiftedTier) : null;
+}
+
+/** 사고력 주제 태그 */
+export type ThinkingTag = "number-theory" | "combinatorics" | "pattern" | "geometry" | "logic" | "proof";
+export const THINKING_TAGS: readonly ThinkingTag[] = ["number-theory", "combinatorics", "pattern", "geometry", "logic", "proof"];
 
 export type VisualTool = "fraction-bar" | "number-line" | "area-model";
 export type VisualBlock = { type: "visual"; tool: VisualTool; config?: Record<string, unknown> };
@@ -25,7 +41,8 @@ export type ChoiceAnswer = { kind: "choice"; options: string[]; correct: number[
 export type FractionSetAnswer = { kind: "fraction-set"; values: Fraction[]; exact?: boolean };
 export type RuleAnswer = { kind: "rule"; rule: "equivalent-fraction"; params?: Record<string, unknown> };
 export type SelfCheckAnswer = { kind: "self-check"; rubric: string[] };
-export type Answer = NumberAnswer | FractionAnswer | ChoiceAnswer | FractionSetAnswer | RuleAnswer | SelfCheckAnswer;
+export type NumberSetAnswer = { kind: "number-set"; values: number[]; exact?: boolean };
+export type Answer = NumberAnswer | FractionAnswer | ChoiceAnswer | FractionSetAnswer | RuleAnswer | SelfCheckAnswer | NumberSetAnswer;
 
 export type ProblemType = "number" | "fraction" | "choice" | "multi-answer" | "explain" | "create";
 
@@ -37,6 +54,10 @@ export type Problem = {
   answer: Answer;
   hints?: string[];
   wrongAnswers?: { value: unknown; misconception: string }[];
+  /** 사고력 주제 (트랙 문제는 필수) */
+  tags?: ThinkingTag[];
+  /** 풀이 (트랙 문제는 필수). 맞히거나 힌트를 다 본 뒤에 보여 준다 */
+  solution?: string;
 };
 
 export type Stage = {
@@ -54,11 +75,21 @@ export type BreakCard = {
   reviewed: boolean;
 };
 
+export type GiftedTierData = { tier: GiftedTier; intro: IntroBlock[]; problems: Problem[]; pass: { minCorrect: number; of: number } };
+
+export type Gifted = {
+  tiers: GiftedTierData[];
+  /** 3층을 열려면 함께 익혀야 하는 다른 노드 */
+  requires?: string[];
+  /** 다음 학년 미리 보기 한 줄 */
+  preview?: { nodeId?: string; md: string };
+};
+
 export type Misconception = { id: string; description: string; hint?: string };
 
 export type ConceptNode = {
   id: string;
-  version: "0.1";
+  version: "0.1" | "0.2";
   subject: Subject;
   grade: Grade;
   domain: Domain;
@@ -69,4 +100,5 @@ export type ConceptNode = {
   stages: Record<StageName, Stage>;
   breakCards?: BreakCard[];
   misconceptions?: Misconception[];
+  gifted?: Gifted;
 };

@@ -7,7 +7,8 @@ export type Response =
   | { kind: "fraction"; value: Fraction | null }
   | { kind: "choice"; selected: number[] }
   | { kind: "fraction-set"; values: Fraction[] }
-  | { kind: "self-check"; checked: boolean[] };
+  | { kind: "self-check"; checked: boolean[] }
+  | { kind: "number-set"; values: number[] };
 
 /** correct/wrong 은 시도로 센다. invalid 는 입력 안내만, self 는 자기 점검(자동 채점 없음). */
 export type GradeStatus = "correct" | "wrong" | "invalid" | "self";
@@ -80,6 +81,15 @@ function gradeCore(answer: Answer, response: Response): GradeResult {
       if (answer.params?.notEqual === true && isSame(to, response.value)) return wrong("rejected");
       return isEquivalent(to, response.value) ? ok : wrong();
     }
+    case "number-set": {
+      if (response.kind !== "number-set" || response.values.length === 0) return invalid;
+      if (!response.values.every((v) => Number.isInteger(v))) return invalid;
+      const given = [...new Set(response.values)];
+      const want = new Set(answer.values);
+      if (!given.every((g) => want.has(g))) return wrong();
+      if (answer.exact === false) return ok;
+      return given.length === want.size ? ok : wrong();
+    }
     case "self-check":
       // 설명을 쓰지 않았으면(checked 가 빈 배열) 입력 안내
       if (response.kind !== "self-check" || response.checked.length === 0) return invalid;
@@ -92,6 +102,7 @@ function responseValue(response: Response): unknown {
     case "choice":
       return response.selected.length === 1 ? response.selected[0] : response.selected;
     case "fraction-set":
+    case "number-set":
       return response.values;
     case "self-check":
       return response.checked;

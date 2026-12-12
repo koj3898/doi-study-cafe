@@ -22,6 +22,7 @@ export function safeStore(store: ProgressStore): ProgressStore {
     recordAttempt: (r) => guard(() => store.recordAttempt(r)),
     completeStage: (r) => guard(() => store.completeStage(r)),
     saveNodeResult: (r) => guard(() => store.saveNodeResult(r)),
+    completeGiftedTier: (r) => guard(() => store.completeGiftedTier(r)),
   };
 }
 

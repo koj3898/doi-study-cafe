@@ -1,11 +1,11 @@
-import type { StageName } from "@/lib/content/types";
+import { tierOfStage, type AttemptStage } from "@/lib/content/types";
 import { localDay } from "@/lib/home/streak";
 import { POINTS, TIME_ZONE } from "./config";
 
 /** attempts 테이블에서 필요한 열 */
 export type AttemptLite = {
   node_id: string;
-  stage: StageName;
+  stage: AttemptStage;
   problem_id: string;
   result: "correct" | "wrong" | "invalid" | "self";
   hint_level: number;
@@ -28,7 +28,11 @@ export type EventKind =
   | "streak3"
   | "streak7"
   | "streak14"
-  | "streak30";
+  | "streak30"
+  | "gifted_try"
+  | "gifted1"
+  | "gifted2"
+  | "gifted3";
 
 /** 받을 만한 포인트 하나. key 가 같으면 한 번만 준다. */
 export type PointEvent = { key: string; kind: EventKind; points: number; day: string; node_id: string | null };
@@ -39,7 +43,7 @@ type Input = {
   attempts: AttemptLite[];
   progress: ProgressLite[];
   /** 노드 id → 단계 → 통과 기준 */
-  passRules: Map<string, Partial<Record<StageName, PassRule>>>;
+  passRules: Map<string, Partial<Record<AttemptStage, PassRule>>>;
   /** 이미 받은 포인트 (mastered 날짜를 알기 위해) */
   existing: Pick<PointEvent, "key" | "kind" | "day" | "node_id">[];
   now: Date;
@@ -83,6 +87,7 @@ export function deservedEvents({ attempts, progress, passRules, existing, now }:
   const tries = new Map<string, number>(); // `${node}|${stage}|${problem}|${day}` 시도 수
   const stageOk = new Map<string, Set<string>>(); // `${node}|${stage}|${day}` → 2번 안에 맞힌 문제
   const stagePerfect = new Map<string, Set<string>>(); // 힌트 없이 첫 시도에 맞힌 문제
+  const giftedSolved = new Map<string, Set<string>>(); // `${node}|${tier}` → 맞힌 트랙 문제 (날짜 무관)
 
   for (const a of sorted) {
     const d = day(a.created_at);
@@ -95,6 +100,8 @@ export function deservedEvents({ attempts, progress, passRules, existing, now }:
     }
 
     if (a.stage === "deepen") push({ key: `deepen:${node}:${d}`, kind: "deepen", points: POINTS.deepenStarted, day: d, node_id: node });
+    const tier = tierOfStage(a.stage);
+    if (tier !== null) push({ key: `gifted_try:${node}:${tier}`, kind: "gifted_try", points: POINTS.giftedTried, day: d, node_id: node });
 
     const tryKey = `${node}|${a.stage}|${a.problem_id}|${d}`;
     const n = (tries.get(tryKey) ?? 0) + 1;
@@ -115,7 +122,15 @@ export function deservedEvents({ attempts, progress, passRules, existing, now }:
       if (n <= 2) stageOk.set(sKey, (stageOk.get(sKey) ?? new Set()).add(a.problem_id));
       if (n === 1 && a.hint_level === 0) stagePerfect.set(sKey, (stagePerfect.get(sKey) ?? new Set()).add(a.problem_id));
       const rule = passRules.get(node)?.[a.stage];
-      if (rule && a.stage !== "deepen" && (stageOk.get(sKey)?.size ?? 0) >= Math.max(1, rule.minCorrect)) {
+      if (tier !== null) {
+        // 영재 트랙: 층 통과는 한 번만 (날짜와 무관, T11 §6)
+        const gKey = `${node}|${tier}`;
+        const set = (giftedSolved.get(gKey) ?? new Set<string>()).add(a.problem_id);
+        giftedSolved.set(gKey, set);
+        if (rule && set.size >= Math.max(1, rule.minCorrect)) {
+          push({ key: `gifted_pass:${node}:${tier}`, kind: `gifted${tier}`, points: POINTS.giftedPassed[tier], day: d, node_id: node });
+        }
+      } else if (rule && a.stage !== "deepen" && (stageOk.get(sKey)?.size ?? 0) >= Math.max(1, rule.minCorrect)) {
         const perfect = (stagePerfect.get(sKey)?.size ?? 0) >= Math.max(1, rule.minCorrect);
         push({
           key: `stage:${node}:${a.stage}:${d}`,
@@ -167,7 +182,7 @@ export function selectNewEvents(candidates: PointEvent[], existing: Pick<PointEv
   return out;
 }
 
-export type BadgeId = "first-node" | "first-mastered" | "streak-7" | "stage-perfect" | "retry-10" | "review-5" | "deepen-first";
+export type BadgeId = "first-node" | "first-mastered" | "streak-7" | "stage-perfect" | "retry-10" | "review-5" | "deepen-first" | "thinker-5" | "summit";
 
 /** 받을 만한 배지 (하루 상한과 무관하게 모든 후보 기준) */
 export function earnedBadges(events: Pick<PointEvent, "kind">[]): BadgeId[] {
@@ -180,6 +195,8 @@ export function earnedBadges(events: Pick<PointEvent, "kind">[]): BadgeId[] {
   if (count("effort") >= 10) out.push("retry-10");
   if (count("review") >= 5) out.push("review-5");
   if (count("deepen") >= 1) out.push("deepen-first");
+  if (count("gifted1") >= 5) out.push("thinker-5");
+  if (count("gifted3") >= 1) out.push("summit");
   return out;
 }
 

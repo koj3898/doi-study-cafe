@@ -1,27 +1,75 @@
 {
   "id": "m.e5.frac.simplify",
-  "version": "0.1",
+  "version": "0.2",
   "subject": "math",
   "grade": "e5",
   "domain": "number-operation",
   "title": "약분",
   "summary": "분모와 분자를 공약수로 나누어 크기가 같은 더 간단한 분수로 만든다.",
-  "prerequisites": ["m.e5.divisor.gcd", "m.e5.frac.equivalent"],
+  "prerequisites": [
+    "m.e5.divisor.gcd",
+    "m.e5.frac.equivalent"
+  ],
   "estimatedMinutes": 40,
   "stages": {
     "concept": {
       "intro": [
-        { "type": "text", "md": "두 막대를 비교해 보자. 색칠한 부분의 길이가 같을까?" },
-        { "type": "visual", "tool": "fraction-bar", "config": { "bars": [[4, 8], [2, 4], [1, 2]], "interactive": true } },
-        { "type": "text", "md": "$\\frac{4}{8}$, $\\frac{2}{4}$, $\\frac{1}{2}$ 은 모두 크기가 같아. 조각을 묶어서 더 큰 조각으로 만들면 분수가 간단해져." }
+        {
+          "type": "text",
+          "md": "두 막대를 비교해 보자. 색칠한 부분의 길이가 같을까?"
+        },
+        {
+          "type": "visual",
+          "tool": "fraction-bar",
+          "config": {
+            "bars": [
+              [
+                4,
+                8
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "interactive": true
+          }
+        },
+        {
+          "type": "text",
+          "md": "$\\frac{4}{8}$, $\\frac{2}{4}$, $\\frac{1}{2}$ 은 모두 크기가 같아. 조각을 묶어서 더 큰 조각으로 만들면 분수가 간단해져."
+        }
       ],
       "problems": [
         {
           "id": "c1",
           "type": "fraction",
           "prompt": "$\\frac{6}{8}$ 을 분수 막대로 나타냈어. 두 조각씩 묶으면 분모가 4인 분수로 어떻게 쓸 수 있을까?",
-          "visual": { "type": "visual", "tool": "fraction-bar", "config": { "bars": [[6, 8]], "groupable": true } },
-          "answer": { "kind": "fraction", "value": [3, 4], "acceptEquivalent": false },
+          "visual": {
+            "type": "visual",
+            "tool": "fraction-bar",
+            "config": {
+              "bars": [
+                [
+                  6,
+                  8
+                ]
+              ],
+              "groupable": true
+            }
+          },
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              4
+            ],
+            "acceptEquivalent": false
+          },
           "hints": [
             "분모가 4라는 건 막대를 몇 조각으로 나눈다는 뜻일까?",
             "막대의 조각을 두 개씩 묶어서 다시 세어 봐.",
@@ -34,104 +82,318 @@
           "id": "c2",
           "type": "choice",
           "prompt": "$\\frac{2}{6}$ 과 크기가 같은 분수를 골라 봐.",
-          "answer": { "kind": "choice", "options": ["1/3", "2/3", "1/6", "3/6"], "correct": [0] },
-          "wrongAnswers": [{ "value": 2, "misconception": "divide-one-part" }]
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "1/3",
+              "2/3",
+              "1/6",
+              "3/6"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "divide-one-part"
+            }
+          ]
         },
         {
           "id": "c3",
           "type": "fraction",
           "prompt": "$\\frac{10}{15}$ 를 분모가 3인 분수로 나타내 봐.",
-          "answer": { "kind": "fraction", "value": [2, 3], "acceptEquivalent": false }
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              3
+            ],
+            "acceptEquivalent": false
+          }
         }
       ],
-      "pass": { "minCorrect": 2, "of": 3 }
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
     },
     "principle": {
       "intro": [
-        { "type": "text", "md": "분모와 분자를 **같은 수**로 나누면 조각 크기와 조각 수가 함께 바뀌어서 전체 크기는 그대로야. 이렇게 분모와 분자를 공약수로 나누어 간단히 하는 것을 **약분**이라고 해." },
-        { "type": "text", "md": "더 이상 약분할 수 없는 분수(분모와 분자의 공약수가 1뿐인 분수)를 **기약분수**라고 해." }
+        {
+          "type": "text",
+          "md": "분모와 분자를 **같은 수**로 나누면 조각 크기와 조각 수가 함께 바뀌어서 전체 크기는 그대로야. 이렇게 분모와 분자를 공약수로 나누어 간단히 하는 것을 **약분**이라고 해."
+        },
+        {
+          "type": "text",
+          "md": "더 이상 약분할 수 없는 분수(분모와 분자의 공약수가 1뿐인 분수)를 **기약분수**라고 해."
+        }
       ],
       "problems": [
         {
           "id": "p1",
           "type": "fraction",
           "prompt": "$\\frac{12}{18}$ 의 분모와 분자를 6으로 나누면 어떤 분수가 될까?",
-          "answer": { "kind": "fraction", "value": [2, 3], "acceptEquivalent": false }
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              3
+            ],
+            "acceptEquivalent": false
+          }
         },
         {
           "id": "p2",
           "type": "fraction",
           "prompt": "민수는 $\\frac{8}{12}$ 을 약분해서 $\\frac{4}{8}$ 이라고 했어. 분자와 분모에서 4씩 뺀 거야. 바르게 약분한 분수를 하나 써 봐.",
-          "answer": { "kind": "fraction", "value": [2, 3], "acceptEquivalent": true, "requireSimplest": false, "rejectValues": [[8, 12]] },
-          "wrongAnswers": [{ "value": [4, 8], "misconception": "subtract-same" }]
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": false,
+            "rejectValues": [
+              [
+                8,
+                12
+              ]
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": [
+                4,
+                8
+              ],
+              "misconception": "subtract-same"
+            }
+          ]
         },
         {
           "id": "p3",
           "type": "explain",
           "prompt": "분모와 분자를 같은 수로 나누어도 분수의 크기가 변하지 않는 이유를 분수 막대를 떠올리며 설명해 봐.",
-          "answer": { "kind": "self-check", "rubric": ["조각의 크기가 커진다는 말을 했나요?", "조각의 수가 줄어든다는 말을 했나요?", "전체 크기는 그대로라는 말을 했나요?"] }
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "조각의 크기가 커진다는 말을 했나요?",
+              "조각의 수가 줄어든다는 말을 했나요?",
+              "전체 크기는 그대로라는 말을 했나요?"
+            ]
+          }
         }
       ],
-      "pass": { "minCorrect": 2, "of": 3 }
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
     },
     "reallife": {
       "intro": [
-        { "type": "text", "md": "약분은 생활에서 '몇 분의 몇'을 간단히 말할 때 써. 피자, 시간, 경기 기록에서 찾아보자." }
+        {
+          "type": "text",
+          "md": "약분은 생활에서 '몇 분의 몇'을 간단히 말할 때 써. 피자, 시간, 경기 기록에서 찾아보자."
+        }
       ],
       "problems": [
         {
           "id": "r1",
           "type": "fraction",
           "prompt": "12조각으로 자른 피자에서 8조각을 먹었어. 먹은 양을 기약분수로 나타내 봐.",
-          "answer": { "kind": "fraction", "value": [2, 3], "acceptEquivalent": true, "requireSimplest": true }
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          }
         },
         {
           "id": "r2",
           "type": "fraction",
           "prompt": "1시간은 60분이야. 45분은 1시간의 몇 분의 몇일까? 기약분수로 답해 봐.",
-          "answer": { "kind": "fraction", "value": [3, 4], "acceptEquivalent": true, "requireSimplest": true }
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              4
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          }
         },
         {
           "id": "r3",
           "type": "fraction",
           "prompt": "슛을 20번 던져서 15번 넣었어. 성공한 비율을 기약분수로 나타내 봐.",
-          "answer": { "kind": "fraction", "value": [3, 4], "acceptEquivalent": true, "requireSimplest": true }
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              4
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          }
         }
       ],
-      "pass": { "minCorrect": 2, "of": 3 }
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
     },
     "apply": {
       "intro": [
-        { "type": "text", "md": "최대공약수로 한 번에 나누어도 되고, 작은 공약수로 여러 번 나누어도 돼. 어떤 방법이 편한지 비교해 봐." }
+        {
+          "type": "text",
+          "md": "최대공약수로 한 번에 나누어도 되고, 작은 공약수로 여러 번 나누어도 돼. 어떤 방법이 편한지 비교해 봐."
+        }
       ],
       "problems": [
-        { "id": "a1", "type": "fraction", "prompt": "$\\frac{18}{24}$ 을 기약분수로 나타내 봐.", "answer": { "kind": "fraction", "value": [3, 4], "acceptEquivalent": true, "requireSimplest": true } },
-        { "id": "a2", "type": "fraction", "prompt": "$\\frac{15}{35}$ 를 기약분수로 나타내 봐.", "answer": { "kind": "fraction", "value": [3, 7], "acceptEquivalent": true, "requireSimplest": true } },
-        { "id": "a3", "type": "fraction", "prompt": "$\\frac{16}{40}$ 을 기약분수로 나타내 봐.", "answer": { "kind": "fraction", "value": [2, 5], "acceptEquivalent": true, "requireSimplest": true } },
-        { "id": "a4", "type": "fraction", "prompt": "$\\frac{9}{27}$ 을 기약분수로 나타내 봐.", "answer": { "kind": "fraction", "value": [1, 3], "acceptEquivalent": true, "requireSimplest": true } },
-        { "id": "a5", "type": "fraction", "prompt": "$\\frac{28}{42}$ 를 기약분수로 나타내 봐.", "answer": { "kind": "fraction", "value": [2, 3], "acceptEquivalent": true, "requireSimplest": true } }
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "$\\frac{18}{24}$ 을 기약분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              4
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          }
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "$\\frac{15}{35}$ 를 기약분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              7
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          }
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "$\\frac{16}{40}$ 을 기약분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              5
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          }
+        },
+        {
+          "id": "a4",
+          "type": "fraction",
+          "prompt": "$\\frac{9}{27}$ 을 기약분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          }
+        },
+        {
+          "id": "a5",
+          "type": "fraction",
+          "prompt": "$\\frac{28}{42}$ 를 기약분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          }
+        }
       ],
-      "pass": { "minCorrect": 4, "of": 5 }
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
     },
     "deepen": {
       "intro": [
-        { "type": "text", "md": "거꾸로 생각해 보자. 약분해서 어떤 분수가 되는 분수는 몇 개나 있을까?" }
+        {
+          "type": "text",
+          "md": "거꾸로 생각해 보자. 약분해서 어떤 분수가 되는 분수는 몇 개나 있을까?"
+        }
       ],
       "problems": [
         {
           "id": "d1",
           "type": "multi-answer",
           "prompt": "약분하면 $\\frac{2}{3}$ 이 되는 분수 중에서 분모가 20보다 작은 것을 모두 찾아봐. ($\\frac{2}{3}$ 자신은 빼고)",
-          "answer": { "kind": "fraction-set", "values": [[4, 6], [6, 9], [8, 12], [10, 15], [12, 18]], "exact": true }
+          "answer": {
+            "kind": "fraction-set",
+            "values": [
+              [
+                4,
+                6
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                8,
+                12
+              ],
+              [
+                10,
+                15
+              ],
+              [
+                12,
+                18
+              ]
+            ],
+            "exact": true
+          }
         },
         {
           "id": "d2",
           "type": "create",
           "prompt": "약분하면 $\\frac{3}{4}$ 이 되는 분수를 나만의 방법으로 하나 만들어 봐. 친구가 풀기 어려울수록 좋아!",
-          "answer": { "kind": "rule", "rule": "equivalent-fraction", "params": { "to": [3, 4], "notEqual": true } }
+          "answer": {
+            "kind": "rule",
+            "rule": "equivalent-fraction",
+            "params": {
+              "to": [
+                3,
+                4
+              ],
+              "notEqual": true
+            }
+          }
         }
       ],
-      "pass": { "minCorrect": 0, "of": 2, "optional": true }
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
     }
   },
   "breakCards": [
@@ -152,7 +414,260 @@
     }
   ],
   "misconceptions": [
-    { "id": "subtract-same", "description": "분모와 분자에서 같은 수를 빼면 크기가 같다고 생각함", "hint": "분수 막대로 4/8과 8/12를 나란히 놓고 비교해 보게 한다." },
-    { "id": "divide-one-part", "description": "분모나 분자 한쪽만 나눔", "hint": "조각 크기와 조각 수가 함께 바뀌어야 함을 막대로 보여 준다." }
-  ]
+    {
+      "id": "subtract-same",
+      "description": "분모와 분자에서 같은 수를 빼면 크기가 같다고 생각함",
+      "hint": "분수 막대로 4/8과 8/12를 나란히 놓고 비교해 보게 한다."
+    },
+    {
+      "id": "divide-one-part",
+      "description": "분모나 분자 한쪽만 나눔",
+      "hint": "조각 크기와 조각 수가 함께 바뀌어야 함을 막대로 보여 준다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "약분을 거꾸로, 또 여러 개를 한꺼번에 생각해 보자. 정답보다 **어떻게 찾았는지**가 더 중요해!"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "분모가 12인 진분수 $\\frac{1}{12}, \\frac{2}{12}, \\cdots, \\frac{11}{12}$ 중에서 더 이상 약분할 수 없는 분수(기약분수)는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "number-theory"
+            ],
+            "hints": [
+              "12의 약수 중 1이 아닌 것(2, 3, 4, 6, 12)으로 분자와 분모를 함께 나눌 수 있으면 약분이 돼.",
+              "분자가 2의 배수이거나 3의 배수이면 약분할 수 있어. 1부터 11까지 그런 수를 지워 봐.",
+              "남는 분자는 2의 배수도, 3의 배수도 아닌 수야. 1, 5, …"
+            ],
+            "solution": "12 = 2 × 2 × 3 이므로 분자가 2나 3의 배수이면 약분된다. 1부터 11 중 2의 배수도 3의 배수도 아닌 수는 1, 5, 7, 11 → **4개**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "어떤 분수를 약분했더니 $\\frac{3}{5}$ 이 되었어. 원래 분수의 분자와 분모를 더하면 48이야. 원래 분수는 무엇일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                18,
+                30
+              ]
+            },
+            "tags": [
+              "logic",
+              "number-theory"
+            ],
+            "hints": [
+              "원래 분수는 $\\frac{3 \\times \\square}{5 \\times \\square}$ 꼴이야.",
+              "분자와 분모의 합은 $3 \\times \\square + 5 \\times \\square = 8 \\times \\square$ 이야.",
+              "$8 \\times \\square = 48$ 이 되는 $\\square$ 를 찾아봐."
+            ],
+            "solution": "원래 분수를 $\\frac{3 \\times k}{5 \\times k}$ 라 하면 합은 $8 \\times k = 48$, $k = 6$. 원래 분수는 $\\frac{18}{30}$."
+          },
+          {
+            "id": "g1-3",
+            "type": "fraction",
+            "prompt": "약분하면 $\\frac{2}{7}$ 이 되고, 분모에서 분자를 빼면 15인 분수는 무엇일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                6,
+                21
+              ]
+            },
+            "tags": [
+              "logic",
+              "number-theory"
+            ],
+            "hints": [
+              "원래 분수는 $\\frac{2 \\times \\square}{7 \\times \\square}$ 꼴이야.",
+              "분모 − 분자 = $7 \\times \\square - 2 \\times \\square = 5 \\times \\square$.",
+              "$5 \\times \\square = 15$ 를 풀어 봐."
+            ],
+            "solution": "$\\frac{2k}{7k}$ 에서 $7k - 2k = 5k = 15$, $k = 3$. 원래 분수는 $\\frac{6}{21}$."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "이번엔 **빠짐없이 세는 힘**이 필요해. 표를 그리거나 규칙을 찾아서 정리해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "분모가 30인 진분수 $\\frac{1}{30}$ 부터 $\\frac{29}{30}$ 까지 중에서 기약분수는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "hints": [
+              "30 = 2 × 3 × 5 야. 분자가 2, 3, 5 중 하나의 배수이면 약분돼.",
+              "1부터 29까지 2의 배수, 3의 배수, 5의 배수를 모두 지워 봐. 겹치는 수는 한 번만!",
+              "남는 수: 1, 7, 11, 13, …"
+            ],
+            "solution": "30 = 2 × 3 × 5. 1~29 중 2, 3, 5 어느 것의 배수도 아닌 수는 1, 7, 11, 13, 17, 19, 23, 29 → **8개**."
+          },
+          {
+            "id": "g2-2",
+            "type": "multi-answer",
+            "prompt": "$\\frac{1}{60}, \\frac{2}{60}, \\cdots, \\frac{59}{60}$ 를 모두 기약분수로 고쳤어. 이때 분모가 될 수 있는 수를 모두 써 봐.",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                10,
+                12,
+                15,
+                20,
+                30,
+                60
+              ],
+              "exact": true
+            },
+            "tags": [
+              "number-theory",
+              "pattern"
+            ],
+            "hints": [
+              "예를 들어 $\\frac{30}{60} = \\frac{1}{2}$ 이니까 2는 분모가 될 수 있어.",
+              "약분해서 생기는 분모는 언제나 60의 약수야.",
+              "60의 약수 중 1만 빼고 모두 나올 수 있는지 하나씩 확인해 봐. 분모가 $d$ 이려면 $\\frac{1}{d}$ 을 만들어 보면 돼."
+            ],
+            "solution": "약분한 분모는 60의 약수이고, 60의 약수 $d$ (1 제외)는 $\\frac{60 \\div d}{60} = \\frac{1}{d}$ 로 항상 나온다. 1은 진분수라 안 나온다. 답: 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "분자와 분모가 모두 1부터 9까지의 자연수인 분수 중에서, 약분하면 $\\frac{1}{2}$ 이 되는 분수는 몇 개일까? ($\\frac{1}{2}$ 자신도 센다)",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "combinatorics"
+            ],
+            "hints": [
+              "$\\frac{1}{2}$ 과 크기가 같은 분수는 분모가 분자의 2배야.",
+              "분모가 9 이하여야 하니까 분자는 얼마까지 될 수 있을까?",
+              "분자 1, 2, 3, … 을 차례로 써 봐."
+            ],
+            "solution": "분모 = 분자 × 2 ≤ 9 이므로 분자는 1, 2, 3, 4. $\\frac{1}{2}, \\frac{2}{4}, \\frac{3}{6}, \\frac{4}{8}$ → **4개**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 문제야. 한 번에 안 풀려도 괜찮아. 작은 수로 먼저 실험하고, **규칙을 찾아 일반화**해 보자. 오른쪽 메모 칸에 펜으로 마음껏 써도 돼."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "분모가 2부터 12까지인 진분수 중에서 **기약분수만** 모두 세면 몇 개일까? (분모 2 → $\\frac{1}{2}$ 1개, 분모 3 → $\\frac{1}{3}, \\frac{2}{3}$ 2개, …)",
+            "answer": {
+              "kind": "number",
+              "value": 45
+            },
+            "tags": [
+              "number-theory",
+              "pattern"
+            ],
+            "hints": [
+              "분모마다 기약분수가 몇 개인지 표로 써 보자. 분모 2: 1개, 3: 2개, 4: 2개, …",
+              "분모가 소수(2, 3, 5, 7, 11)이면 분모보다 1 작은 수만큼 있어. 왜일까?",
+              "분모별 개수: 1, 2, 2, 4, 2, 6, 4, 6, 4, 10, 4. 모두 더해 봐."
+            ],
+            "solution": "분모별 기약분수 개수는 2:1, 3:2, 4:2, 5:4, 6:2, 7:6, 8:4, 9:6, 10:4, 11:10, 12:4. 합은 **45개**. (중학교에서 배우는 소인수분해를 쓰면 더 빨리 셀 수 있다.)"
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "자연수 $n$ 을 1부터 30까지 바꿔 가며 분수 $\\frac{n}{n+6}$ 을 만들었어. 이 중에서 **약분할 수 있는** 분수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "tags": [
+              "number-theory",
+              "logic"
+            ],
+            "hints": [
+              "$n = 1, 2, 3, 4$ 일 때 분수를 직접 써 보고 약분되는지 확인해 봐.",
+              "$n$ 과 $n + 6$ 을 동시에 나누는 수는 둘의 차인 6도 나눠야 해.",
+              "그래서 $n$ 이 2의 배수이거나 3의 배수이면 약분돼. 1~30 중에서 그런 수를 세어 봐."
+            ],
+            "solution": "$n$ 과 $n+6$ 의 공약수는 6의 약수여야 하므로, $n$ 이 2나 3의 배수일 때만 약분된다. 1~30 중 2의 배수 15개 + 3의 배수 10개 − 6의 배수 5개 = **20개**."
+          },
+          {
+            "id": "g3-3",
+            "type": "explain",
+            "prompt": "분모가 7, 11, 13처럼 **소수**인 진분수는 모두 기약분수야. 왜 그런지 설명해 봐. 그리고 분모가 $5 \\times 5 = 25$ 인 진분수 중 약분되는 것은 몇 개인지, 그 이유와 함께 써 봐.",
+            "answer": {
+              "kind": "self-check",
+              "rubric": [
+                "소수의 약수는 1과 자기 자신뿐이라는 것을 썼다",
+                "진분수의 분자는 분모보다 작아서 분모(소수)로 나눌 수 없다는 것을 썼다",
+                "25로 약분되는 분자는 5의 배수(5, 10, 15, 20)뿐이라 4개라고 답했다"
+              ]
+            },
+            "tags": [
+              "proof",
+              "number-theory"
+            ],
+            "hints": [
+              "약분하려면 분자와 분모를 1이 아닌 같은 수로 나눌 수 있어야 해.",
+              "분모가 소수 7이면, 7을 나누는 1이 아닌 수는 무엇무엇일까?",
+              "분모 25의 약수는 1, 5, 25야. 분자가 무엇이어야 5로 나눌 수 있을까?"
+            ],
+            "solution": "소수의 약수는 1과 자기 자신뿐이다. 진분수의 분자는 분모보다 작으므로 분모로 나누어떨어지지 않는다. 그래서 1이 아닌 공약수가 없어 항상 기약분수다. 분모 25의 경우 공약수가 될 수 있는 수는 5뿐이므로, 분자가 5의 배수인 $\\frac{5}{25}, \\frac{10}{25}, \\frac{15}{25}, \\frac{20}{25}$ **4개**가 약분된다."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "nodeId": "m.m1.prime.factorization",
+      "md": "중1에서 배울 **소인수분해**를 쓰면 기약분수를 훨씬 빨리 셀 수 있어요."
+    }
+  }
 }
