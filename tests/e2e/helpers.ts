@@ -11,6 +11,7 @@ type Ans =
 type Prob = { id: string; answer: Ans };
 export const node = JSON.parse(readFileSync(join(process.cwd(), "content/math/e5/fractions/m.e5.frac.simplify.json"), "utf8")) as {
   stages: Record<string, { problems: Prob[] }>;
+  breakCards?: { after: string; type: string; title: string; reviewed: boolean }[];
 };
 
 export async function typeFraction(page: Page, [n, d]: [number, number]) {
@@ -56,8 +57,11 @@ export async function completeSimplifyNode(page: Page) {
     }
     await expect(page.getByRole("heading", { name: /통과!/ })).toBeVisible();
     await page.getByRole("button", { name: /계속하기/ }).click();
-    if (stage === "apply") {
+    // 검수된 쉬어가기 카드는 그 단계 뒤에 한 장씩 나온다
+    for (const card of (node.breakCards ?? []).filter((c) => c.after === stage && c.reviewed)) {
       await expect(page.getByText("쉬어가기")).toBeVisible();
+      await expect(page.getByText(card.title)).toBeVisible();
+      if (card.type === "history") await page.screenshot({ path: "test-results/break-history.png" });
       await page.getByRole("button", { name: /계속하기/ }).click();
     }
   }
