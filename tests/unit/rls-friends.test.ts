@@ -1,0 +1,197 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { PGlite } from "@electric-sql/pglite";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+/**
+ * T12 친구·주간 도전: 마이그레이션을 PGlite 에 적용하고 RLS·서버 함수를 확인한다.
+ * 가족 셋: 엄마(도이), 아빠(별), 이모(달). 친구는 보호자끼리 초대 코드로 맺는다.
+ */
+const MOM = "00000000-0000-0000-0000-00000000000a";
+const DAD = "00000000-0000-0000-0000-00000000000b";
+const AUNT = "00000000-0000-0000-0000-00000000000c";
+const DOI = "00000000-0000-0000-0000-0000000000a1";
+const STAR = "00000000-0000-0000-0000-0000000000b1";
+const MOON = "00000000-0000-0000-0000-0000000000c1";
+const WEEK = "2027-03-08"; // 월요일
+
+let db: PGlite;
+
+async function as<T>(userId: string | null, sql: string, params: unknown[] = []) {
+  return db.transaction(async (tx) => {
+    await tx.query(`select set_config('request.jwt.claim.sub', $1, true)`, [userId ?? ""]);
+    await tx.exec(userId ? "set local role authenticated" : "set local role anon");
+    return tx.query<T>(sql, params);
+  });
+}
+
+type TeamRow = { child_id: string; nickname: string; is_me: boolean; study_days: number[]; nodes_done: number; retries: number; gifted_tries: number };
+const team = (who: string, week = WEEK) => as<TeamRow>(who, `select * from public.weekly_team($1::date)`, [week]).then((r) => r.rows);
+const redeem = (who: string, code: string, child: string) =>
+  as<{ status: string; friend_nickname: string | null }>(who, `select * from public.redeem_friend_invite($1, $2)`, [code, child]).then((r) => r.rows[0]);
+
+async function attempt(child: string, at: string, extra: { stage?: string; confidence?: number; result?: string; node?: string } = {}) {
+  await db.query(
+    `insert into public.attempts (child_id, node_id, stage, problem_id, response, result, confidence, created_at) values ($1, $2, $3, 'p1', '{}', $4, $5, $6)`,
+    [child, extra.node ?? "m.e5.frac.simplify", extra.stage ?? "concept", extra.result ?? "correct", extra.confidence ?? null, at],
+  );
+}
+
+beforeAll(async () => {
+  db = new PGlite();
+  await db.exec(readFileSync(join(process.cwd(), "tests/db/supabase-shim.sql"), "utf8"));
+  const dir = join(process.cwd(), "supabase/migrations");
+  for (const file of readdirSync(dir).sort()) await db.exec(readFileSync(join(dir, file), "utf8"));
+  for (const id of [MOM, DAD, AUNT, DOI, STAR, MOON]) await db.query("insert into auth.users (id) values ($1)", [id]);
+  await db.query(`insert into public.profiles (id, nickname, role) values ($1, '엄마', 'parent'), ($2, '아빠', 'parent'), ($3, '이모', 'parent')`, [MOM, DAD, AUNT]);
+  await db.query(`insert into public.profiles (id, nickname, role, guardian_id) values ($1, '도이', 'child', $2), ($3, '별', 'child', $4), ($5, '달', 'child', $6)`, [
+    DOI, MOM, STAR, DAD, MOON, AUNT,
+  ]);
+
+  // 도이: 월(한국 시간 0시 직후)·수 공부, 수요일에 노드 마침. 일요일 23:59(한국)도 이번 주.
+  await attempt(DOI, "2027-03-07T15:00:30Z"); // 3/8(월) 00:00:30 KST
+  await attempt(DOI, "2027-03-10T01:00:00Z", { confidence: 4 });
+  await attempt(DOI, "2027-03-10T01:05:00Z", { confidence: 5 }); // 같은 날 같은 노드 → 1번
+  await attempt(DOI, "2027-03-14T14:59:00Z", { stage: "gifted1" }); // 3/14(일) 23:59 KST
+  await attempt(DOI, "2027-03-14T14:59:30Z", { stage: "gifted1" }); // 같은 층 → 1번
+  await attempt(DOI, "2027-03-07T14:59:00Z"); // 3/7(일) 23:59 KST → 지난주
+  await attempt(DOI, "2027-03-09T01:00:00Z", { result: "invalid" }); // 무효 입력은 세지 않음
+  await db.query(
+    `insert into public.point_events (child_id, key, kind, points, day) values ($1, 'correct:n:p1:2027-03-10', 'effort', 6, '2027-03-10'), ($1, 'correct:n:p2:2027-03-01', 'effort', 6, '2027-03-01')`,
+    [DOI],
+  );
+  // 별: 화요일 하루
+  await attempt(STAR, "2027-03-09T03:00:00Z");
+  // 달: 친구 아님
+  await attempt(MOON, "2027-03-09T03:00:00Z");
+}, 60_000);
+
+afterAll(async () => {
+  await db.close();
+});
+
+describe("친구 초대 코드", () => {
+  it("보호자만, 자기 아이에 대해 코드를 만든다", async () => {
+    await expect(as(MOM, `select public.create_friend_invite($1, 'DOIABC23')`, [DOI])).resolves.toBeDefined();
+    await expect(as(MOM, `select public.create_friend_invite($1, 'STARAB23')`, [STAR])).rejects.toThrow(/not_guardian/);
+    await expect(as(DOI, `select public.create_friend_invite($1, 'DOIABC24')`, [DOI])).rejects.toThrow(/not_guardian/);
+    await expect(as(MOM, `select public.create_friend_invite($1, 'bad')`, [DOI])).rejects.toThrow();
+  });
+  it("코드는 만든 보호자만 본다. 브라우저에서 직접 쓰지 못한다", async () => {
+    expect((await as(MOM, "select code from public.friend_invites")).rows).toHaveLength(1);
+    expect((await as(DAD, "select code from public.friend_invites")).rows).toHaveLength(0);
+    await expect(as(MOM, `insert into public.friend_invites (code, guardian_id, child_id) values ('ZZZZZZZ2', $1, $2)`, [MOM, DOI])).rejects.toThrow(/permission denied/);
+    await expect(as(MOM, `update public.friend_invites set expires_at = now() + interval '1 year'`)).rejects.toThrow(/permission denied/);
+  });
+  it("자기 코드·없는 코드·남의 아이로는 맺을 수 없다", async () => {
+    expect((await redeem(MOM, "DOIABC23", DOI))?.status).toBe("own");
+    expect((await redeem(DAD, "NOPE2345", STAR))?.status).toBe("invalid");
+    expect((await redeem(DAD, "DOIABC23", MOON))?.status).toBe("not_guardian");
+  });
+  it("친구 보호자가 코드를 넣으면 친구가 되고, 코드는 다시 못 쓴다", async () => {
+    expect(await redeem(DAD, " doiabc23 ", STAR)).toEqual({ status: "ok", friend_nickname: "도이" });
+    expect((await redeem(AUNT, "DOIABC23", MOON))?.status).toBe("used");
+    const r = await as<{ child_a: string; child_b: string }>(DAD, "select child_a, child_b from public.friendships");
+    expect(r.rows).toEqual([{ child_a: DOI, child_b: STAR }]);
+  });
+  it("기간이 지난 코드는 쓸 수 없다", async () => {
+    await as(AUNT, `select public.create_friend_invite($1, 'MOONAB23')`, [MOON]);
+    await db.query(`update public.friend_invites set expires_at = now() - interval '1 minute' where code = 'MOONAB23'`);
+    expect((await redeem(MOM, "MOONAB23", DOI))?.status).toBe("expired");
+  });
+  it("이미 친구면 다시 맺지 않는다", async () => {
+    await as(MOM, `select public.create_friend_invite($1, 'DOIABC25')`, [DOI]);
+    expect((await redeem(DAD, "DOIABC25", STAR))?.status).toBe("already");
+  });
+});
+
+describe("친구 목록", () => {
+  it("보호자와 아이 본인은 별명만 본다. 친구 아닌 집은 못 본다", async () => {
+    const mom = await as<{ friend_id: string; nickname: string }>(MOM, `select friend_id, nickname from public.friend_list($1)`, [DOI]);
+    expect(mom.rows).toEqual([{ friend_id: STAR, nickname: "별" }]);
+    const doi = await as<{ nickname: string }>(DOI, `select nickname from public.friend_list($1)`, [DOI]);
+    expect(doi.rows.map((x) => x.nickname)).toEqual(["별"]);
+    expect((await as(AUNT, `select * from public.friend_list($1)`, [DOI])).rows).toEqual([]);
+    expect((await as(MOON, `select * from public.friend_list($1)`, [DOI])).rows).toEqual([]);
+  });
+  it("친구가 되어도 친구의 기록·진도·프로필을 직접 읽을 수 없다", async () => {
+    const a = await as<{ child_id: string }>(DOI, "select distinct child_id from public.attempts");
+    expect(a.rows.map((x) => x.child_id)).toEqual([DOI]);
+    expect((await as(DOI, "select * from public.node_progress where child_id = $1", [STAR])).rows).toEqual([]);
+    expect((await as(DOI, "select * from public.profiles where id = $1", [STAR])).rows).toEqual([]);
+    expect((await as(DOI, "select * from public.point_events where child_id = $1", [STAR])).rows).toEqual([]);
+    // 보호자도 친구 아이의 기록은 못 본다
+    expect((await as(MOM, "select * from public.attempts where child_id = $1", [STAR])).rows).toEqual([]);
+  });
+  it("아이는 친구를 만들거나 지울 수 없다", async () => {
+    await expect(as(MOON, `insert into public.friendships (child_a, child_b) values ($1, $2)`, [DOI, MOON])).rejects.toThrow(/permission denied/);
+    expect((await as<{ remove_friend: boolean }>(DOI, `select public.remove_friend($1, $2)`, [DOI, STAR])).rows[0]?.remove_friend).toBe(false);
+  });
+});
+
+describe("주간 도전 지표", () => {
+  it("나와 친구의 이번 주 노력만, 별명 가나다순으로 돌려준다", async () => {
+    const rows = await team(DOI);
+    expect(rows.map((r) => r.nickname)).toEqual(["도이", "별"]);
+    const doi = rows[0]!;
+    expect(doi.is_me).toBe(true);
+    expect([...doi.study_days].sort()).toEqual([0, 2, 6]); // 월·수·일 (한국 시간)
+    expect(doi.nodes_done).toBe(1);
+    expect(doi.retries).toBe(1);
+    expect(doi.gifted_tries).toBe(1);
+    expect(rows[1]).toMatchObject({ is_me: false, study_days: [1], nodes_done: 0, retries: 0, gifted_tries: 0 });
+    expect(Object.keys(doi).sort()).toEqual(["child_id", "gifted_tries", "is_me", "nickname", "nodes_done", "retries", "study_days"]);
+  });
+  it("지난주를 물으면 지난주 기록만 센다", async () => {
+    const rows = await team(DOI, "2027-03-01");
+    expect(rows.find((r) => r.is_me)?.study_days).toEqual([6]);
+    expect(rows.find((r) => r.is_me)?.retries).toBe(1);
+  });
+  it("친구 아닌 아이는 보이지 않고, 보호자가 부르면 빈 결과다", async () => {
+    expect((await team(MOON)).map((r) => r.nickname)).toEqual(["달"]);
+    expect(await team(MOM)).toEqual([]);
+    expect((await as<{ n: number }>(MOON, "select public.my_challenge_friend_count() as n")).rows[0]?.n).toBe(0);
+    expect((await as<{ n: number }>(DOI, "select public.my_challenge_friend_count() as n")).rows[0]?.n).toBe(1);
+  });
+  it("보호자가 주간 도전을 끄면 그 아이는 친구에게 안 보이고, 자기 화면도 비어 있다", async () => {
+    expect((await as<{ ok: boolean }>(DAD, "select public.set_challenge_enabled($1, false) as ok", [DOI])).rows[0]?.ok).toBe(false);
+    expect((await as<{ ok: boolean }>(DAD, "select public.set_challenge_enabled($1, false) as ok", [STAR])).rows[0]?.ok).toBe(true);
+    expect((await team(DOI)).map((r) => r.nickname)).toEqual(["도이"]);
+    expect(await team(STAR)).toEqual([]);
+    expect((await as<{ n: number }>(DOI, "select public.my_challenge_friend_count() as n")).rows[0]?.n).toBe(0);
+    await as(DAD, "select public.set_challenge_enabled($1, true)", [STAR]);
+    expect((await team(DOI)).map((r) => r.nickname)).toEqual(["도이", "별"]);
+  });
+  it("아이는 challenge_enabled 를 직접 바꿀 수 없다", async () => {
+    await expect(as(STAR, "update public.profiles set challenge_enabled = false where id = $1", [STAR])).rejects.toThrow(/permission denied/);
+  });
+  it("한쪽 보호자가 끊으면 바로 서로 안 보이고, 기록은 남는다", async () => {
+    expect((await as<{ ok: boolean }>(DAD, "select public.remove_friend($1, $2) as ok", [STAR, DOI])).rows[0]?.ok).toBe(true);
+    expect((await team(DOI)).map((r) => r.nickname)).toEqual(["도이"]);
+    expect((await team(STAR)).map((r) => r.nickname)).toEqual(["별"]);
+    expect((await db.query("select * from public.attempts where child_id = $1", [STAR])).rows).toHaveLength(1);
+  });
+  it("친구는 한 아이당 10명까지", async () => {
+    const ids: string[] = [];
+    for (let i = 0; i < 10; i += 1) {
+      const id = `00000000-0000-0000-0000-0000000001${String(i).padStart(2, "0")}`;
+      ids.push(id);
+      await db.query("insert into auth.users (id) values ($1)", [id]);
+      await db.query(`insert into public.profiles (id, nickname, role, guardian_id) values ($1, $2, 'child', $3)`, [id, `친구${i}`, AUNT]);
+      await db.query(`insert into public.friendships (child_a, child_b) values (least($1::uuid, $2::uuid), greatest($1::uuid, $2::uuid))`, [DOI, id]);
+    }
+    await as(MOM, `select public.create_friend_invite($1, 'DOIFULL2')`, [DOI]);
+    expect((await redeem(DAD, "DOIFULL2", STAR))?.status).toBe("full");
+  });
+});
+
+describe("service_role 권한", () => {
+  it("새 표와 함수를 서버 관리자 역할이 쓸 수 있다", async () => {
+    const r = await db.query<{ t: boolean; f: boolean }>(
+      `select has_table_privilege('service_role', 'public.friendships', 'select,insert,update,delete')
+          and has_table_privilege('service_role', 'public.friend_invites', 'select,insert,update,delete') as t,
+              has_function_privilege('service_role', 'public.weekly_team(date)', 'execute') as f`,
+    );
+    expect(r.rows[0]).toEqual({ t: true, f: true });
+  });
+});

@@ -8,6 +8,7 @@ import { isSupabaseConfigured } from "@/lib/db/env";
 import { createServiceClient } from "@/lib/db/server";
 import { guestHomeData, loadHomeData } from "@/lib/home/data";
 import { loadRewardStatus, syncRewards } from "@/lib/rewards/server";
+import { hasTogether } from "@/lib/together/server";
 
 export default function Home() {
   return (
@@ -27,6 +28,6 @@ async function HomeLoader() {
   if (me.profile.role === "parent") redirect("/parent");
   const data = await loadHomeData(me.client, me.profile, nodes);
   await syncRewards(createServiceClient(), me.profile.id, nodes); // 놓친 포인트(익힘 등)를 채운다
-  const status = await loadRewardStatus(me.client, me.profile.id);
-  return <HomeScreen data={{ ...data, reward: { level: status.level, available: status.available } }} />;
+  const [status, together] = await Promise.all([loadRewardStatus(me.client, me.profile.id), hasTogether(me.client)]);
+  return <HomeScreen data={{ ...data, reward: { level: status.level, available: status.available } }} together={together} />;
 }

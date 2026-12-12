@@ -10,9 +10,9 @@ import { ListenButton } from "@/components/ui/ListenButton";
 import type { PracticeView } from "@/lib/learn/tools";
 import { RetrySession, type RetryProblem } from "./RetrySession";
 
-type Props = { view: Omit<PracticeView, "retry">; problems: RetryProblem[] };
+type Props = { view: Omit<PracticeView, "retry">; problems: RetryProblem[]; together?: boolean };
 
-export function PracticeScreen({ view, problems }: Props) {
+export function PracticeScreen({ view, problems, together = false }: Props) {
   const [mode, setMode] = useState<"list" | "retry" | "done">("list");
   const [solved, setSolved] = useState(0);
   const store = useChildStore();
@@ -116,7 +116,7 @@ export function PracticeScreen({ view, problems }: Props) {
           )}
         </>
       )}
-      <ChildNav current="practice" />
+      <ChildNav current="practice" together={together} />
     </main>
   );
 }
