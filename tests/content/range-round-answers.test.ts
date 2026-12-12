@@ -218,7 +218,9 @@ describe("어림하기의 활용", () => {
     expect(Math.floor((600 - 70 * 5) / 40)).toBe(num(N, "g2-1"));
     expect(Math.floor(250 / 12) * 1500).toBe(num(N, "g2-2"));
     expect(up(1500 * 23, 10000)).toBe(num(N, "g2-3"));
+    // 남은 조각을 다시 쓰지 않으므로 가로·세로를 따로 올림한다 (다시 쓰면 넓이 하한 29장)
     expect(Math.ceil(250 / 40) * Math.ceil(180 / 40)).toBe(num(N, "g3-1"));
+    expect(find(N, "g3-1").prompt).toContain("다시 쓰지 않아");
     expect(Math.ceil(30 / 8) * 8 - 30).toBe(num(N, "g3-2"));
     expect(count((n) => half(n, 100) === 1200 && up(n, 100) === 1200 && down(n, 10) === 1150)).toBe(num(N, "g3-3"));
   });
