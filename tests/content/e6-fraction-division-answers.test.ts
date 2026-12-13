@@ -12,6 +12,11 @@ const frac = (id: string) => { const a = find(id).answer; if (a.kind !== "fracti
 const num = (id: string) => { const a = find(id).answer; if (a.kind !== "number") throw new Error(id); return a.value; };
 
 describe("T25 (분수)÷(자연수) 정답", () => {
+  it("분수 막대가 렌더러의 bars 설정을 사용한다", () => {
+    const visual = node.stages.concept.intro.find((block) => block.type === "visual");
+    expect(visual?.config).toEqual({ bars: [[3, 4]] });
+  });
+
   it("교과 문제를 유리수 계산으로 검증한다", () => {
     expect(div([1, 2], 3)).toEqual(frac("c1")); expect(div([3, 4], 2)).toEqual(frac("c2")); expect(div([5, 7], 3)).toEqual(frac("c3"));
     expect(div([5, 6], 4)).toEqual(frac("p1")); expect(div([3, 8], 6)).toEqual(frac("p2"));
