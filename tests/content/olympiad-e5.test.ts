@@ -135,7 +135,7 @@ describe("초5 올림피아드 4층", () => {
   it("10 소수의 곱셈", () => {
     const v = Fr.mul(Fr.pow(fr(1, 4), 10), Fr.pow(fr(2, 5), 5));
     // 분모가 10의 거듭제곱이 되게 하는 가장 작은 자릿수
-    const places = range(0, 40).find((k) => (10n ** BigInt(k)) % BigInt(v.d) === 0n);
+    const places = range(0, 40).find((k) => BigInt(10) ** BigInt(k) % BigInt(v.d) === BigInt(0));
     expect(a("m.e5.dmul.point-position", "g4-1")).toBe(places);
     expect(a("m.e5.dmul.point-position", "g4-2")).toBe(range(1, 99).filter((k) => (k * k) % 10 === 9 && k * k < 2000).length);
     let x = fr(1), n = 0;

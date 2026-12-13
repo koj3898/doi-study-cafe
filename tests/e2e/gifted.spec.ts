@@ -56,3 +56,22 @@ test("영재 문제가 바뀌면 모눈 그림도 새 문제 그림으로 바뀐
   await expect(page.getByRole("img", { name: /모눈 2×5칸 중 6칸 색칠/ })).toBeVisible();
   await expect(page.getByTestId(/^grid-cell-/)).toHaveCount(10);
 });
+
+test("올림피아드 4층(T60)은 3층을 통과해야 열리고, 열리면 문제를 풀 수 있다", async ({ page }) => {
+  await page.goto("/learn/m.e5.multiple.lcm/gifted?tier=4");
+  await expect(page.getByText("🏔️ 영재 문제를 통과하면 열려요.")).toBeVisible();
+
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "doi-study-cafe:progress:v0",
+      JSON.stringify({ attempts: [], stages: [], results: [], gifted: [1, 2, 3].map((tier) => ({ nodeId: "m.e5.multiple.lcm", tier, passed: true })) }),
+    );
+  });
+  await page.goto("/learn/m.e5.multiple.lcm/gifted?tier=4");
+  await expect(page.getByText(/올림피아드 층이야/)).toBeVisible();
+  await page.getByRole("button", { name: /도전 시작/ }).click();
+  await expect(page.getByText("1 / 3")).toBeVisible();
+  await page.getByLabel("답", { exact: true }).fill("16");
+  await page.getByRole("button", { name: /확인/ }).click();
+  await expect(page.getByText("맞았어!")).toBeVisible();
+});
