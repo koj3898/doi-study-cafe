@@ -31,4 +31,5 @@
 | # | 노드 ID | 이름 | 선수 노드 |
 | --- | --- | --- | --- |
 | 1 | m.e6.solid.prism-pyramid | 각기둥과 각뿔 ✓ | m.e5.cuboid.faces |
+| 2 | m.e6.solid.nets | 각기둥과 각뿔의 전개도 ✓ | m.e6.solid.prism-pyramid |
 
