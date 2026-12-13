@@ -26,3 +26,9 @@
 | 1 | m.e6.fdiv.by-whole | (분수)÷(자연수) ✓ | m.e5.fmul.mixed |
 | 2 | m.e6.fdiv.by-fraction | (분수)÷(분수) ✓ | m.e6.fdiv.by-whole |
 
+## 2단원 각기둥과 각뿔 노드
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.e6.solid.prism-pyramid | 각기둥과 각뿔 ✓ | m.e5.cuboid.faces |
+
