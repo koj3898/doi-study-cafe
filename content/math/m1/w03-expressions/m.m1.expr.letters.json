@@ -1,0 +1,604 @@
+{
+  "id": "m.m1.expr.letters",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "change-relation",
+  "title": "문자를 사용한 식",
+  "summary": "문자를 사용하면 수량 사이의 관계를 간단한 식으로 나타낼 수 있다. 곱셈 기호는 생략하고 수를 문자 앞에 쓰며, 1 이나 −1 과 문자의 곱에서는 1 을 생략한다. 문자는 보통 알파벳 순서로 쓰고, 같은 문자의 곱은 거듭제곱으로 나타낸다. 나눗셈 기호는 생략하고 분수 꼴로 나타낸다.",
+  "prerequisites": [
+    "m.e5.rule.expression"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**곱셈 기호 생략**: 수는 문자 앞에, 1 은 생략, 문자는 알파벳 순. $a \\times 3 = 3a$, $y \\times x \\times (-1) = -xy$."
+        },
+        {
+          "type": "text",
+          "md": "**나눗셈 기호 생략**: 분수 꼴로. $a \\div 4 = \\frac{a}{4}$."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "$a \\times 3$ 을 기호를 생략하여 나타낸 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "3a",
+              "a3",
+              "3 + a"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "omit-sign-wrong"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "$y \\times x \\times (-1)$ 을 기호를 생략하여 나타낸 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "−xy",
+              "−1xy",
+              "xy − 1"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "omit-sign-wrong"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "$a \\div 4$ 를 기호를 생략하여 나타낸 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$\\frac{a}{4}$",
+              "$\\frac{4}{a}$",
+              "4a"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "곱셈과 나눗셈이 섞이면 **앞에서부터** 차례로. 나눗셈은 역수의 곱셈으로 고쳐: $a \\div b \\times c = a \\times \\frac{1}{b} \\times c = \\frac{ac}{b}$."
+        },
+        {
+          "type": "text",
+          "md": "같은 문자의 곱은 거듭제곱: $x \\times x \\times y \\times 2 = 2x^2y$."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "$a \\div b \\times c$ 를 기호를 생략하여 나타낸 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$\\frac{ac}{b}$",
+              "$\\frac{a}{bc}$",
+              "abc"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "$\\div b$ 를 $\\times \\frac{1}{b}$ 로 고쳐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "division-omit-wrong"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "$x \\times x \\times y \\times 2$ 를 기호를 생략하여 나타낸 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$2x^2y$",
+              "$2xy^2$",
+              "$x^22y$"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "omit-sign-wrong"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "$a \\div b \\times c$ 가 $\\frac{a}{bc}$ 가 아닌 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "앞에서부터 차례로 계산한다고 했나요?",
+              "$\\div b$ 를 $\\times \\frac{1}{b}$ 로 바꾸면 c 는 분자에 간다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "값이 바뀌는 수량을 문자로 나타내 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "한 자루에 a 원인 연필 5 자루의 값을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "5a 원",
+              "(a + 5) 원",
+              "$\\frac{a}{5}$ 원"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "시속 x km 로 3 시간 동안 간 거리를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "3x km",
+              "$\\frac{x}{3}$ km",
+              "(x + 3) km"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "정가가 a 원인 물건을 20 % 할인한 가격을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "0.8a 원",
+              "0.2a 원",
+              "(a − 20) 원"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "20 % 를 빼면 정가의 80 %."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "식으로 나타낸 다음 계수를 읽어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "한 변의 길이가 a cm 인 정삼각형의 둘레는 □a cm 야. □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          }
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "x 원의 30 % 를 기호를 생략하여 나타낸 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$\\frac{3}{10}x$ 원",
+              "30x 원",
+              "$\\frac{x}{30}$ 원"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$(-2) \\times a \\times b \\times a$ 를 기호를 생략하여 $ka^2b$ 로 나타낼 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          }
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "가로 a cm, 세로 b cm 인 직사각형의 둘레를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "2(a + b) cm",
+              "ab cm",
+              "(a + b) cm"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "10 원짜리 동전 x 개와 100 원짜리 동전 y 개의 금액은 (□x + □y) 원이야. 두 □ 안의 수의 합은?",
+          "answer": {
+            "kind": "number",
+            "value": 110
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "괄호가 있는 나눗셈도 생각해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "$a \\div (b \\div c)$ 를 기호를 생략하여 나타낸 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$\\frac{ac}{b}$",
+              "$\\frac{a}{bc}$",
+              "$\\frac{ab}{c}$"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "괄호 안 먼저: $b \\div c = \\frac{b}{c}$.",
+            "$a \\div \\frac{b}{c} = a \\times \\frac{c}{b}$."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "'x 의 3 배보다 2 작은 수'를 ax + b 꼴로 나타낼 때 a + b 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "3x − 2.",
+            "a = 3, b = −2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "문자를 쓰기 시작한 비에트",
+      "md": "약 400 년 전 프랑스의 비에트는 모르는 수와 아는 수를 모두 글자로 나타내는 방법을 널리 썼어. 덕분에 문장으로 길게 쓰던 계산 방법을 짧은 식 하나로 나타낼 수 있게 되었지.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Vi%C3%A8te"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "성냥개비 규칙 찾기",
+      "md": "성냥개비로 정사각형을 옆으로 이어 붙여 봐. 정사각형이 1 개, 2 개, 3 개일 때 성냥개비는 몇 개일까? 정사각형이 n 개일 때 개수를 n 을 써서 나타내 보자.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "omit-sign-wrong",
+      "description": "곱셈 기호를 생략할 때 수를 문자 뒤에 쓰거나 1 을 남김",
+      "hint": "수는 문자 앞에, 1 과 −1 의 1 은 생략한다는 약속을 예시로 확인하게 한다."
+    },
+    {
+      "id": "division-omit-wrong",
+      "description": "나눗셈과 곱셈이 섞인 식에서 기호를 생략할 때 순서를 지키지 않음",
+      "hint": "앞에서부터 차례로 나눗셈을 역수의 곱셈으로 고친 다음 기호를 생략하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "규칙을 **문자**로 나타내 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "연속하는 세 자연수 중 가운데 수가 n 일 때, 세 수의 합은 □n 이야. □ 안의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "세 수는 n − 1, n, n + 1.",
+              "더하면 −1 과 +1 이 지워져.",
+              "n 이 3 개."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**3**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "성냥개비로 정사각형을 옆으로 이어 붙일 때 정사각형 n 개에 필요한 성냥개비는 (3n + 1) 개야. 정사각형 10 개에는 성냥개비가 몇 개 필요할까?",
+            "answer": {
+              "kind": "number",
+              "value": 31
+            },
+            "hints": [
+              "처음 정사각형은 4 개.",
+              "하나 늘 때마다 3 개씩 더해.",
+              "3 × 10 + 1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**31** 개."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "십의 자리 숫자가 a, 일의 자리 숫자가 b 인 두 자리 수와 두 숫자를 바꾼 수의 합은 □(a + b) 야. □ 안의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 11
+            },
+            "hints": [
+              "두 자리 수는 10a + b.",
+              "바꾼 수는 10b + a.",
+              "더하면 11a + 11b."
+            ],
+            "tags": [
+              "number-theory",
+              "proof"
+            ],
+            "solution": "**11**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "그림의 **규칙**을 식으로."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "성냥개비로 정삼각형을 한 줄로 이어 붙이면 정삼각형 n 개에 성냥개비 (2n + 1) 개가 필요해. 정삼각형 20 개에는 몇 개가 필요할까?",
+            "answer": {
+              "kind": "number",
+              "value": 41
+            },
+            "hints": [
+              "처음 삼각형은 3 개.",
+              "하나 늘 때마다 2 개씩.",
+              "2 × 20 + 1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**41** 개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "세 자리 수의 백의 자리 숫자가 a, 일의 자리 숫자가 c 일 때, 이 수에서 백의 자리와 일의 자리 숫자를 바꾼 수를 빼면 □(a − c) 야. □ 안의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 99
+            },
+            "hints": [
+              "수는 100a + 10b + c.",
+              "바꾼 수는 100c + 10b + a.",
+              "빼면 99a − 99c."
+            ],
+            "tags": [
+              "number-theory",
+              "proof"
+            ],
+            "solution": "**99**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "바둑돌을 정사각형 모양 테두리로 늘어놓았어. 한 변에 놓인 바둑돌이 n 개일 때 모두 (4n − 4) 개야. 한 변에 10 개씩이면 바둑돌은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 36
+            },
+            "hints": [
+              "네 변을 따로 세면 4n.",
+              "꼭짓점 4 개를 두 번 셌어.",
+              "4 × 10 − 4."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**36** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 문자로 **증명**하기."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "1 + 3 + 5 + … + (2n − 1) = n² 이라는 규칙이 있어. 1 + 3 + 5 + … + 39 는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 400
+            },
+            "hints": [
+              "39 = 2n − 1 에서 n 을 구해.",
+              "n = 20.",
+              "20²."
+            ],
+            "tags": [
+              "pattern",
+              "proof"
+            ],
+            "solution": "**400**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "원가 x 원인 물건에 원가의 20 % 이익을 붙여 정가를 정하고, 정가에서 10 % 할인하여 팔았어. 판매 가격은 원가의 몇 % 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 108
+            },
+            "hints": [
+              "정가 = 1.2x.",
+              "판매 가격 = 0.9 × 1.2x.",
+              "1.08x."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**108** %."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "달력에서 가로 3 칸, 세로 3 칸으로 9 개의 날짜를 묶었어. 가운데 날짜를 n 이라 하면 9 개 날짜의 합은 9n 이야. 가운데 날짜가 15 일 때 9 개 날짜의 합은?",
+            "answer": {
+              "kind": "number",
+              "value": 135
+            },
+            "hints": [
+              "위아래는 n − 7, n + 7.",
+              "왼쪽·오른쪽은 n − 1, n + 1.",
+              "마주 보는 수끼리 더하면 2n."
+            ],
+            "tags": [
+              "pattern",
+              "proof"
+            ],
+            "solution": "9 × 15 = **135**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

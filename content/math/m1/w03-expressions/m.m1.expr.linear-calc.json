@@ -1,0 +1,580 @@
+{
+  "id": "m.m1.expr.linear-calc",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "change-relation",
+  "title": "일차식의 계산",
+  "summary": "일차식과 수의 곱셈은 분배법칙으로 각 항에 수를 곱하고, 일차식을 수로 나눌 때는 나누는 수의 역수를 곱한다. 일차식의 덧셈과 뺄셈은 괄호를 풀고 동류항끼리 모아서 계산한다. 괄호 앞에 − 가 있으면 괄호 안 모든 항의 부호를 바꾸어 괄호를 푼다.",
+  "prerequisites": [
+    "m.m1.expr.terms",
+    "m.m1.int.mixed"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**수 × 일차식**: 분배법칙으로 각 항에 곱해. $3(2x - 1) = 6x - 3$."
+        },
+        {
+          "type": "text",
+          "md": "**일차식 ÷ 수**: 역수를 곱해. $(6x - 9) \\div 3 = 2x - 3$."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "3(2x − 1) 을 계산한 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "6x − 3",
+              "6x − 1",
+              "5x − 3"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "distribute-partial"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "(−2)(x + 4) 를 계산했을 때 상수항은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -8,
+            "signed": true
+          },
+          "hints": [
+            "(−2) × 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "distribute-partial"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "(6x − 9) ÷ 3 을 계산했을 때 x 의 계수는?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "괄호 앞에 **−** 가 있으면 괄호 안 **모든 항의 부호를 바꿔**: $-(x - 3) = -x + 3$."
+        },
+        {
+          "type": "text",
+          "md": "괄호를 푼 다음 동류항끼리 모아: $(3x + 2) - (x - 5) = 3x + 2 - x + 5 = 2x + 7$."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "−(x − 3) 의 상수항은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "wrongAnswers": [
+            {
+              "value": -3,
+              "misconception": "distribute-minus-wrong"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "(3x + 2) − (x − 5) 를 계산했을 때 상수항은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "wrongAnswers": [
+            {
+              "value": -3,
+              "misconception": "distribute-minus-wrong"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "(3x + 2) − (x − 5) 에서 −5 앞의 부호가 + 로 바뀌는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "괄호 앞의 − 는 괄호 안 모든 항에 −1 을 곱하는 것이라고 했나요?",
+              "(−1) × (−5) = +5 라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "값을 식으로 나타내고 정리해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "한 권에 x 원인 공책 3 권과 한 개에 (x − 200) 원인 지우개 2 개의 값은 (□x − 400) 원이야. □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "3x + 2(x − 200)."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "가로가 (x + 3) cm, 세로가 4 cm 인 직사각형의 둘레를 간단히 하면 (2x + □) cm 야. □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 14
+          },
+          "hints": [
+            "2 × {(x + 3) + 4}."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "사과를 x 개씩 담은 봉지 2 개와, x 개보다 3 개 적게 담은 봉지 1 개가 있어. 사과는 모두 (□x − 3) 개야. □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "괄호가 여러 개인 식, 분수 꼴 식도 계산해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "2(3x − 1) − 3(x − 4) 를 계산했을 때 상수항은?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "6x − 2 − 3x + 12."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -14,
+              "misconception": "distribute-minus-wrong"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "$\\frac{x + 1}{2} + \\frac{x - 1}{3}$ 을 계산했을 때 x 의 계수를 기약분수로 써 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              5,
+              6
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "분모를 6 으로 통분.",
+            "$\\frac{3x + 3 + 2x - 2}{6}$."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "4(x − 2) − (5x − 1) 을 계산했을 때 상수항은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -7,
+            "signed": true
+          },
+          "wrongAnswers": [
+            {
+              "value": -9,
+              "misconception": "distribute-minus-wrong"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "어떤 일차식에 2x − 3 을 더해야 할 것을 잘못하여 뺐더니 x + 4 가 되었어. 바르게 계산한 식의 상수항은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "어떤 식 = (x + 4) + (2x − 3) = 3x + 1.",
+            "바른 계산: (3x + 1) + (2x − 3)."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "A = 2x − 1, B = −x + 3 일 때 2A − B 를 계산했을 때 x 의 계수는?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "4x − 2 + x − 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "distribute-minus-wrong"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "겹겹의 괄호를 안쪽부터 풀어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "3x − [2x − {x − (4 − x)}] 를 계산했을 때 상수항은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -4,
+            "signed": true
+          },
+          "hints": [
+            "안쪽부터: x − (4 − x) = 2x − 4.",
+            "2x − (2x − 4) = 4."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$\\frac{6x - 4}{2} - \\frac{9x + 3}{3}$ 을 계산한 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          },
+          "hints": [
+            "3x − 2 − (3x + 1)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "표 계산 프로그램의 식",
+      "md": "표 계산 프로그램에 '=3*(A1-2)' 처럼 식을 넣으면 A1 칸의 값이 바뀔 때마다 결과가 저절로 바뀌어. 회사에서 비용을 계산할 때 이런 식을 분배법칙으로 정리해 두면 실수가 줄어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "생각한 수 맞히기",
+      "md": "친구에게 수를 하나 생각하게 하고 '2 를 더해 → 3 배 해 → 처음 수의 3 배를 빼' 라고 말해 봐. 누구든 답이 6 이 돼! 생각한 수를 x 로 두고 까닭을 식으로 밝혀 보자.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "distribute-partial",
+      "description": "분배법칙에서 괄호 안 일부 항에만 수를 곱함",
+      "hint": "괄호 밖의 수에서 괄호 안 각 항으로 화살표를 그려 빠짐없이 곱하게 한다."
+    },
+    {
+      "id": "distribute-minus-wrong",
+      "description": "괄호 앞의 − 를 괄호 안 첫째 항에만 적용함",
+      "hint": "괄호 앞이 − 이면 괄호 안 모든 항의 부호를 바꾼다는 것을 −1 을 곱하는 것으로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "괄호를 **깔끔하게** 풀어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "(x + 1) + (x + 3) + (x + 5) + … + (x + 19) 를 간단히 했을 때 x 의 계수와 상수항의 합은?",
+            "answer": {
+              "kind": "number",
+              "value": 110
+            },
+            "hints": [
+              "괄호는 모두 10 개.",
+              "x 의 계수 10.",
+              "1 + 3 + … + 19 = 100."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "10 + 100 = **110**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "2x − {3 − (x − 2)} 를 계산했을 때 상수항은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -5,
+              "signed": true
+            },
+            "hints": [
+              "안쪽: 3 − (x − 2) = 5 − x.",
+              "2x − (5 − x).",
+              "3x − 5."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**−5**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "A = 3x − 2, B = x + 4 일 때 A − 2B + 3(B − A) 를 계산했을 때 상수항은?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "먼저 A, B 로 정리: −2A + B.",
+              "−2(3x − 2) + (x + 4).",
+              "−5x + 8."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**8**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**잘못한 계산**을 되돌려 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "어떤 일차식에서 3x − 5 를 빼야 할 것을 잘못하여 더했더니 7x + 1 이 되었어. 바르게 계산한 식의 상수항은?",
+            "answer": {
+              "kind": "number",
+              "value": 11
+            },
+            "hints": [
+              "어떤 식 = (7x + 1) − (3x − 5) = 4x + 6.",
+              "바른 계산: (4x + 6) − (3x − 5).",
+              "x + 11."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**11**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "성냥개비로 정사각형 x 개를 이어 붙이면 (3x + 1) 개, 정삼각형 x 개를 이어 붙이면 (2x + 1) 개가 필요해. 둘을 모두 만들 때 필요한 성냥개비 수를 식으로 나타내면 x 의 계수는?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "두 식을 더해.",
+              "(3x + 1) + (2x + 1).",
+              "5x + 2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**5**."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "$\\frac{x - 1}{2} - \\frac{2x - 3}{3}$ 을 계산했을 때 x 의 계수를 기약분수로 써 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                -1,
+                6
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "signed": true
+            },
+            "hints": [
+              "분모 6 으로 통분.",
+              "$\\frac{3(x - 1) - 2(2x - 3)}{6}$.",
+              "분자: −x + 3."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "$-\\frac{1}{6}$."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 식을 **세우고** 계산해."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "x 의 계수가 2, 상수항이 −3 인 일차식 A 와, x 의 계수가 −1, 상수항이 5 인 일차식 B 가 있어. 3A − 2B 의 x 의 계수는?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "A = 2x − 3, B = −x + 5.",
+              "3A = 6x − 9, 2B = −2x + 10.",
+              "6x − (−2x)."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**8**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "x = −2 일 때 2(3x − 1) − 5(x + 2) 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -14,
+              "signed": true
+            },
+            "hints": [
+              "먼저 간단히: x − 12.",
+              "그다음 대입.",
+              "−2 − 12."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**−14**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "$\\frac{1}{2}(4x - 6) - \\frac{2}{3}(3x - 9)$ 를 계산한 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "2x − 3.",
+              "2x − 6.",
+              "x 가 지워져."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "(2x − 3) − (2x − 6) = **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
