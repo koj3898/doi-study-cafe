@@ -1,0 +1,637 @@
+{
+  "id": "m.e5.fmul.proper",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "number-operation",
+  "title": "진분수의 곱셈",
+  "summary": "(진분수) × (진분수)는 분자끼리, 분모끼리 곱한다. 곱하기 전에 약분하면 편하고, 세 분수의 곱도 같은 방법으로 구한다.",
+  "prerequisites": [
+    "m.e5.fmul.whole-frac"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이 모형으로 $\\frac{2}{3}$ × $\\frac{3}{4}$ 를 나타내 보자. 가로를 4 등분해 3 칸, 세로를 3 등분해 2 칸을 색칠하면 겹친 부분이 답이야."
+        },
+        {
+          "type": "visual",
+          "tool": "area-model",
+          "config": {
+            "rows": 3,
+            "cols": 4,
+            "shadedRows": 2,
+            "shadedCols": 3
+          }
+        },
+        {
+          "type": "text",
+          "md": "전체 칸 수는 **분모끼리 곱한 수**, 색칠한 칸 수는 **분자끼리 곱한 수**야. 그래서 진분수의 곱셈은 분자끼리, 분모끼리 곱해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "그림은 $\\frac{2}{3}$ × $\\frac{3}{4}$ 를 나타낸 거야. 전체 12 칸 중 색칠한 칸은 몇 칸일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "색칠한 부분은 가로 3 칸, 세로 2 칸.",
+            "3 × 2.",
+            "6 칸."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "$\\frac{1}{3}$ × $\\frac{1}{5}$ 의 계산 결과는 $\\frac{1}{3}$ 과 비교하면 어떨까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$\\frac{1}{3}$ 보다 작다.",
+              "$\\frac{1}{3}$ 보다 크다.",
+              "$\\frac{1}{3}$ 과 같다."
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "product-always-bigger"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "fraction",
+          "prompt": "$\\frac{2}{5}$ × $\\frac{3}{7}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              6,
+              35
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "분자끼리: 2 × 3.",
+            "분모끼리: 5 × 7.",
+            "$\\frac{6}{35}$ 일까?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "곱하기 전에 분자와 분모를 **약분**하면 수가 작아져서 편해. 예: $\\frac{3}{10}$ × $\\frac{5}{6}$ → 3 과 6, 5 와 10 을 약분하면 $\\frac{1}{2}$ × $\\frac{1}{2}$ = $\\frac{1}{4}$."
+        },
+        {
+          "type": "text",
+          "md": "세 분수의 곱도 분자끼리, 분모끼리 곱해. **단위분수끼리의 곱**은 분모끼리만 곱하면 돼: $\\frac{1}{2}$ × $\\frac{1}{5}$ = $\\frac{1}{10}$."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "$\\frac{4}{9}$ × $\\frac{3}{8}$ 을 계산해 봐. (기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              6
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "4 와 8 을 4 로 약분해.",
+            "3 과 9 를 3 으로 약분해.",
+            "$\\frac{1}{3}$ × $\\frac{1}{2}$."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "fraction",
+          "prompt": "$\\frac{1}{2}$ × $\\frac{1}{3}$ × $\\frac{1}{4}$ 를 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              24
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "단위분수끼리의 곱이야.",
+            "분모끼리 곱해.",
+            "2 × 3 × 4."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "$\\frac{1}{2}$ × $\\frac{1}{3}$ 이 $\\frac{1}{2}$ 보다 작은 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "$\\frac{1}{2}$ 의 $\\frac{1}{3}$ 만큼만 가져간다고 했나요?",
+              "1 보다 작은 수를 곱하면 작아진다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "'남은 것의 몇 분의 몇', '넓이'를 구할 때 진분수의 곱셈을 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "fraction",
+          "prompt": "피자가 $\\frac{3}{4}$ 판 남았는데 그중 $\\frac{2}{3}$ 를 먹었어. 먹은 피자는 한 판의 몇 분의 몇일까? (기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              2
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "$\\frac{3}{4}$ × $\\frac{2}{3}$.",
+            "약분하면 1/2 × 1/1.",
+            "$\\frac{1}{2}$ 일까?"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "fraction",
+          "prompt": "밭의 $\\frac{4}{5}$ 에 채소를 심었고, 채소를 심은 곳의 $\\frac{3}{8}$ 에 배추를 심었어. 배추를 심은 곳은 밭 전체의 몇 분의 몇일까? (기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              10
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "$\\frac{4}{5}$ × $\\frac{3}{8}$.",
+            "4 와 8 을 약분해.",
+            "$\\frac{1}{5}$ × $\\frac{3}{2}$."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "fraction",
+          "prompt": "가로 $\\frac{5}{6}$ m, 세로 $\\frac{3}{4}$ m 인 직사각형의 넓이는 몇 m² 일까? (기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              5,
+              8
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "넓이 = 가로 × 세로.",
+            "3 과 6 을 약분해.",
+            "$\\frac{5}{2}$ × $\\frac{1}{4}$."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "약분과 세 분수의 곱을 활용해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "$\\frac{7}{10}$ × $\\frac{5}{14}$ 를 계산해 봐. (기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              4
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          }
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "$\\frac{2}{3}$ × $\\frac{3}{4}$ × $\\frac{4}{5}$ 를 계산해 봐. (기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              5
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$\\frac{1}{□}$ × $\\frac{1}{4}$ 가 $\\frac{1}{30}$ 보다 클 때, □ 안에 들어갈 수 있는 가장 큰 자연수는?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "$\\frac{1}{□}$ × $\\frac{1}{4}$ = $\\frac{1}{□ × 4}$.",
+            "분자가 같으면 분모가 작을수록 커.",
+            "□ × 4 가 30 보다 작아야 해."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "어떤 수의 $\\frac{2}{3}$ 의 $\\frac{3}{4}$ 가 6 이야. 어떤 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "$\\frac{2}{3}$ × $\\frac{3}{4}$ = $\\frac{1}{2}$.",
+            "어떤 수의 1/2 이 6.",
+            "12 일까?"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "계산 결과가 가장 작은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$\\frac{1}{2}$ × $\\frac{1}{3}$",
+              "$\\frac{1}{2}$ × $\\frac{2}{3}$",
+              "$\\frac{1}{2}$ × $\\frac{1}{2}$"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "곱이 계속 이어지는 문제야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "fraction",
+          "prompt": "공을 떨어뜨리면 떨어진 높이의 $\\frac{2}{3}$ 만큼 튀어 올라. 1 m 높이에서 떨어뜨렸을 때 두 번째로 튀어 오른 높이는 몇 m 일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              4,
+              9
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "첫 번째: $\\frac{2}{3}$ m.",
+            "두 번째: $\\frac{2}{3}$ × $\\frac{2}{3}$.",
+            "$\\frac{4}{9}$ 일까?"
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "fraction",
+          "prompt": "$\\frac{1}{2}$ × $\\frac{2}{3}$ × $\\frac{3}{4}$ × $\\frac{4}{5}$ 를 계산해 봐. (기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              5
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "이웃한 분자와 분모가 서로 약분돼.",
+            "남는 것은 첫 분자와 마지막 분모.",
+            "$\\frac{1}{5}$ 일까?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "요리책의 '절반만 만들기'",
+      "md": "요리책에 '버터 3/4 컵'이라고 적혀 있는데 절반만 만들고 싶다면? 3/4 × 1/2 = 3/8 컵이 필요해. 요리할 때도 분수의 곱셈을 쓰고 있었던 거야!",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "종이 접기 분수",
+      "md": "색종이를 반으로 접고, 다시 반의 1/3 이 되게 접어 봐. 펼쳤을 때 접힌 칸 하나는 전체의 몇 분의 몇일까? 1/2 × 1/3 과 비교해 봐. 다른 방법으로 접어 1/12 조각을 만들 수도 있을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "product-always-bigger",
+      "description": "곱하면 언제나 처음 수보다 커진다고 생각함",
+      "hint": "1보다 작은 수를 곱하면 '몇 분의 몇만큼'만 남아 작아짐을 그림으로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "단위분수의 곱을 **거꾸로** 생각해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$\\frac{1}{□}$ × $\\frac{1}{□}$ = $\\frac{1}{36}$ 일 때, □ 에 알맞은 자연수는? (두 □ 에는 같은 수가 들어가.)",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "□ × □ = 36.",
+              "같은 수를 두 번 곱해 36.",
+              "6 × 6."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**6**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$\\frac{1}{a}$ × $\\frac{1}{b}$ = $\\frac{1}{12}$ 이 되는 자연수 (a, b) 의 짝은 몇 가지일까? (a = 2, b = 6 과 a = 6, b = 2 는 다른 것으로 봐.)",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "a × b = 12.",
+              "12 의 약수를 a 로 고르면 b 가 정해져.",
+              "12 의 약수는 6 개."
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "**6**가지."
+          },
+          {
+            "id": "g1-3",
+            "type": "fraction",
+            "prompt": "$\\frac{2}{3}$ × $\\frac{3}{4}$ × $\\frac{4}{5}$ × … × $\\frac{9}{10}$ 을 계산해 봐. (기약분수로 써 줘.)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                5
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
+            },
+            "hints": [
+              "이웃한 분자와 분모가 서로 약분돼.",
+              "남는 것은 첫 분자 2 와 마지막 분모 10.",
+              "$\\frac{2}{10}$ 을 약분해."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**$\\frac{1}{5}$**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "곱셈 속 **규칙**을 찾아 간단히 해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "fraction",
+            "prompt": "(1 − $\\frac{1}{2}$) × (1 − $\\frac{1}{3}$) × (1 − $\\frac{1}{4}$) × … × (1 − $\\frac{1}{10}$) 을 계산해 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                10
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
+            },
+            "hints": [
+              "괄호 안을 계산하면 $\\frac{1}{2}$, $\\frac{2}{3}$, $\\frac{3}{4}$, ….",
+              "이웃한 분자와 분모가 약분돼.",
+              "남는 것은 1 과 10."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**$\\frac{1}{10}$**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$\\frac{1}{a}$ × $\\frac{1}{b}$ = $\\frac{1}{24}$ 이고 a 와 b 는 2 이상의 자연수, a 가 b 보다 작아. (a, b) 의 짝은 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "a × b = 24.",
+              "a 는 2 이상이고 b 보다 작아.",
+              "(2, 12), (3, 8), (4, 6)."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "**3**가지."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "어떤 분수에 $\\frac{3}{4}$ 를 곱하고, 그 결과에 다시 $\\frac{2}{3}$ 를 곱했더니 $\\frac{1}{5}$ 가 되었어. 어떤 분수는? (기약분수로 써 줘.)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                2,
+                5
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
+            },
+            "hints": [
+              "$\\frac{3}{4}$ × $\\frac{2}{3}$ = $\\frac{1}{2}$.",
+              "어떤 분수의 $\\frac{1}{2}$ 이 $\\frac{1}{5}$.",
+              "어떤 분수 = $\\frac{1}{5}$ × 2."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**$\\frac{2}{5}$**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 계속 줄어드는 양을 **곱**으로 나타내 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "fraction",
+            "prompt": "길이 1 m 인 끈에서 매번 남은 끈의 1/3 을 잘라 내. 4 번 잘라 낸 뒤 남은 끈의 길이는 몇 m 일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                16,
+                81
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
+            },
+            "hints": [
+              "한 번 자르면 남은 것은 2/3.",
+              "두 번: 2/3 × 2/3.",
+              "네 번: 2/3 을 네 번 곱해."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**$\\frac{16}{81}$** m."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$\\frac{□}{4}$ × $\\frac{□}{9}$ 가 $\\frac{1}{4}$ 보다 크고 $\\frac{1}{2}$ 보다 작게 되는 자연수 □ 는? (두 □ 에는 같은 수가 들어가.)",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "$\\frac{□ × □}{36}$ 이야.",
+              "$\\frac{1}{4}$ = $\\frac{9}{36}$, $\\frac{1}{2}$ = $\\frac{18}{36}$.",
+              "□ × □ 가 9 보다 크고 18 보다 작아."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "4 × 4 = 16 → **4**."
+          },
+          {
+            "id": "g3-3",
+            "type": "fraction",
+            "prompt": "정사각형 모양 종이에서 가로를 반으로, 세로를 3 등분으로 잘라 한 조각을 가져. 그 조각을 똑같은 방법으로 두 번 더 잘라 한 조각을 가지면, 마지막 조각은 처음 종이의 몇 분의 몇일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                216
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
+            },
+            "hints": [
+              "한 번 자르면 1/2 × 1/3 = 1/6.",
+              "세 번 자르면 1/6 을 세 번 곱해.",
+              "6 × 6 × 6."
+            ],
+            "tags": [
+              "pattern",
+              "geometry"
+            ],
+            "solution": "**$\\frac{1}{216}$**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

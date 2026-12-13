@@ -1,0 +1,575 @@
+{
+  "id": "m.e5.fmul.whole-frac",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "number-operation",
+  "title": "(자연수) × (분수)",
+  "summary": "(자연수) × (분수)는 자연수의 '몇 분의 몇'을 구하는 것이다. 진분수를 곱하면 처음 수보다 작아지고, 1 보다 큰 분수를 곱하면 커진다.",
+  "prerequisites": [
+    "m.e5.fmul.frac-whole"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "12 × $\\frac{3}{4}$ 는 '12 의 $\\frac{3}{4}$'이야. 12 를 똑같이 4 묶음으로 나누면 한 묶음은 3, 그중 3 묶음은 9."
+        },
+        {
+          "type": "text",
+          "md": "계산은 **자연수와 분자를 곱하고 분모는 그대로** 둔 뒤 약분하면 돼: 12 × 3 ÷ 4 = 9."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "10 × $\\frac{1}{5}$ 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "10 의 1/5 이야.",
+            "10 을 5 묶음으로 나누면 한 묶음은?",
+            "2 일까?"
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "8 × $\\frac{3}{4}$ 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "8 을 4 묶음으로 나누면 한 묶음은 2.",
+            "그중 3 묶음.",
+            "2 × 3 은?"
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "fraction",
+          "prompt": "3 × $\\frac{2}{7}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              6,
+              7
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "3 × 2 = 6.",
+            "분모 7 은 그대로.",
+            "$\\frac{6}{7}$ 일까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                2,
+                21
+              ],
+              "misconception": "mul-den"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "곱하는 분수가 **1 보다 작으면** 결과는 처음 수보다 **작아져**. 9 × $\\frac{2}{3}$ = 6 처럼."
+        },
+        {
+          "type": "text",
+          "md": "곱하는 분수가 **1 보다 크면** 결과는 처음 수보다 **커져**. 대분수는 가분수로 바꾸어 곱해: 6 × $1\\frac{1}{2}$ = 6 × $\\frac{3}{2}$ = 9."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "4 × $2\\frac{1}{3}$ 을 계산해 봐. (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              28,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "hints": [
+            "$2\\frac{1}{3}$ = $\\frac{7}{3}$.",
+            "4 × 7 = 28.",
+            "$\\frac{28}{3}$ 를 대분수로."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "9 × $\\frac{4}{5}$ 의 계산 결과는 9 와 비교하면 어떨까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "9 보다 작다.",
+              "9 보다 크다.",
+              "9 와 같다."
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "product-always-bigger"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "자연수에 진분수를 곱하면 왜 처음 수보다 작아지는지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "'몇 분의 몇만큼만' 가져가는 것이라고 했나요?",
+              "1 보다 작은 수를 곱한다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "'전체의 몇 분의 몇'을 구할 때 (자연수) × (분수)를 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "학생 30명 중 $\\frac{2}{5}$ 가 안경을 썼어. 안경을 쓴 학생은 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "30 × $\\frac{2}{5}$.",
+            "30 을 5 묶음으로 나누면 한 묶음은 6.",
+            "6 × 2."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "1 m 의 $\\frac{3}{4}$ 는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 75
+          },
+          "hints": [
+            "1 m = 100 cm.",
+            "100 × $\\frac{3}{4}$.",
+            "75 일까?"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "하루 24시간 중 $\\frac{1}{3}$ 을 잠을 잤어. 몇 시간 잤을까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "24 × $\\frac{1}{3}$.",
+            "24 ÷ 3.",
+            "8 시간."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "단위를 바꾸거나 거꾸로 생각해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "1 시간의 $\\frac{5}{12}$ 는 몇 분일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "15 × $1\\frac{2}{5}$ 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 21
+          }
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "7 × $\\frac{5}{14}$ 를 계산해 봐. (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              5,
+              2
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "어떤 수의 $\\frac{3}{8}$ 이 15 야. 어떤 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "hints": [
+            "어떤 수의 $\\frac{1}{8}$ 은 15 ÷ 3 = 5.",
+            "어떤 수는 5 × 8.",
+            "40 일까?"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "사과 36개 중 $\\frac{1}{4}$ 을 먹고, 남은 사과의 $\\frac{2}{3}$ 를 이웃에게 주었어. 남은 사과는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "먹은 사과는 9개, 남은 사과 27개.",
+            "27 × $\\frac{2}{3}$ = 18 개를 주었어.",
+            "27 − 18."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속 문제를 해결해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "철사 2 m 중 $\\frac{3}{5}$ 를 썼어. 쓴 철사는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 120
+          },
+          "hints": [
+            "2 m = 200 cm.",
+            "200 × $\\frac{3}{5}$.",
+            "120 일까?"
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "2400원의 $\\frac{5}{8}$ 는 몇 원일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1500
+          },
+          "hints": [
+            "2400 ÷ 8 = 300.",
+            "300 × 5.",
+            "1500 원."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "가게의 '정가의 몇 분의 몇'",
+      "md": "가게에서 '오늘만 정가의 3/4 가격!' 같은 안내를 볼 수 있어. 8000원짜리 물건이라면 8000 × 3/4 = 6000원이야. 곱하는 분수가 1 보다 작으니 값이 내려가지!",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "몇 분의 몇 탐정",
+      "md": "사탕 24개가 있어. 친구에게 전체의 1/2, 동생에게 남은 것의 1/3 을 주면 몇 개가 남을까? 순서를 바꿔 동생에게 먼저 1/3, 친구에게 남은 것의 1/2 을 주면 어떻게 될까? 결과를 비교해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mul-den",
+      "description": "자연수를 분모에 곱함",
+      "hint": "'몇 개의 몇 배인지'를 말로 바꾸어 분자(조각 수)가 늘어남을 확인하게 한다."
+    },
+    {
+      "id": "product-always-bigger",
+      "description": "곱하면 언제나 처음 수보다 커진다고 생각함",
+      "hint": "1보다 작은 수를 곱하면 '몇 분의 몇만큼'만 남아 작아짐을 그림으로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "'몇 분의 몇'을 **여러 번** 생각해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "두 자리 자연수 중에서 그 수의 2/3 도 자연수가 되는 수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "2 × □ 가 3 으로 나누어떨어져야 해.",
+              "□ 는 3 의 배수.",
+              "10 ~ 99 의 3 의 배수: 12, 15, …, 99."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**30**개."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "48 의 $\\frac{3}{4}$ 의 $\\frac{5}{6}$ 은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "48 의 $\\frac{3}{4}$ = 36.",
+              "36 의 $\\frac{5}{6}$ 은?",
+              "36 ÷ 6 × 5."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**30**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "어떤 자연수 □ 에 $\\frac{3}{5}$ 를 곱했더니 □ 보다 6 작아졌어. □ 는?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "줄어든 만큼은 □ 의 $\\frac{2}{5}$.",
+              "□ 의 $\\frac{2}{5}$ = 6.",
+              "□ 의 1/5 = 3."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**15**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "'남은 것의 몇 분의 몇'을 **차례로** 따라가 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "어느 반 학생의 $\\frac{3}{5}$ 는 여학생이고, 여학생의 $\\frac{1}{3}$ 이 안경을 썼어. 안경을 쓴 여학생이 4명이면 반 학생은 몇 명일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "안경 쓴 여학생은 반 전체의 $\\frac{3}{5}$ × $\\frac{1}{3}$.",
+              "= $\\frac{1}{5}$.",
+              "반 전체의 1/5 이 4명."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**20**명."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "공을 떨어뜨리면 떨어진 높이의 $\\frac{3}{4}$ 만큼 튀어 올라. 64 cm 높이에서 떨어뜨렸을 때, 세 번째로 튀어 오른 높이는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 27
+            },
+            "hints": [
+              "첫 번째: 48 cm.",
+              "두 번째: 36 cm.",
+              "세 번째: 36 의 3/4."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**27** cm."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "어떤 수에 $1\\frac{1}{2}$ 를 곱한 값과 $\\frac{2}{3}$ 를 곱한 값의 차가 25 야. 어떤 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "$1\\frac{1}{2}$ − $\\frac{2}{3}$ = $\\frac{5}{6}$.",
+              "어떤 수의 $\\frac{5}{6}$ = 25.",
+              "어떤 수의 1/6 = 5."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**30**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 분수의 곱 속 **배수 관계**를 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "구슬 120개 중 1/2 을 형에게 주고, 남은 구슬의 1/3 을 동생에게 주고, 다시 남은 구슬의 1/4 을 친구에게 주었어. 남은 구슬은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "형에게 주고 남은 것: 120 × 1/2 = 60.",
+              "동생에게 주고 남은 것: 60 × 2/3 = 40.",
+              "친구에게 주고 남은 것: 40 × 3/4."
+            ],
+            "tags": [
+              "pattern",
+              "logic"
+            ],
+            "solution": "120 × 1/2 × 2/3 × 3/4 = **30**개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "100 이하의 자연수 □ 중에서 □ × $\\frac{5}{8}$ 과 □ × $\\frac{3}{4}$ 가 모두 자연수가 되는 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "□ × 5 가 8 로 나누어떨어지려면 □ 는 8 의 배수.",
+              "□ × 3 이 4 로 나누어떨어지려면 □ 는 4 의 배수.",
+              "8 의 배수이면 4 의 배수야."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "100 이하 8 의 배수 **12**개."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "어떤 수의 1/3 과 그 수의 1/4 의 차가 5 야. 어떤 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 60
+            },
+            "hints": [
+              "1/3 − 1/4 = 1/12.",
+              "어떤 수의 1/12 = 5.",
+              "5 × 12."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**60**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
