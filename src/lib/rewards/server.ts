@@ -39,16 +39,18 @@ async function must<T>(p: PromiseLike<{ data: T | null; error: unknown }>): Prom
  * 같은 기록으로 여러 번 불러도 결과가 같다 (중복 지급 없음).
  */
 export async function syncRewards(admin: SupabaseClient, childId: string, nodes: ConceptNode[], now = new Date()): Promise<RewardSummary> {
-  const [attempts, progress, existing, badgesHave] = await Promise.all([
-    must<AttemptLite[]>(admin.from("attempts").select("node_id, stage, problem_id, result, hint_level, confidence, created_at").eq("child_id", childId)),
+  const [attempts, progress, existing, badgesHave, requests] = await Promise.all([
+    must<AttemptLite[]>(admin.from("attempts").select("node_id, stage, problem_id, result, hint_level, confidence, created_at, duration_ms").eq("child_id", childId)),
     must<ProgressLite[]>(admin.from("node_progress").select("node_id, status").eq("child_id", childId)),
     must<PointEvent[]>(admin.from("point_events").select("key, kind, points, day, node_id").eq("child_id", childId)),
     must<{ badge_id: string }[]>(admin.from("badges_earned").select("badge_id").eq("child_id", childId)),
+    must<{ cost: number; status: "pending" | "approved" | "declined" }[]>(admin.from("reward_requests").select("cost, status").eq("child_id", childId)),
   ]);
   const challenges = loadChallenges();
   const challengeProblems = new Set(challenges.flatMap((c) => c.problems.map((p) => `${c.id}:${p.id}`)));
   const candidates = deservedEvents({ attempts, progress, passRules: passRulesOf(nodes), existing, now, challengeProblems });
-  const fresh = selectNewEvents(candidates, existing);
+  const used = balance([], requests);
+  const fresh = selectNewEvents(candidates, existing, used.spent + used.held);
   if (fresh.length > 0) {
     await must(admin.from("point_events").upsert(fresh.map((e) => ({ ...e, child_id: childId })), { onConflict: "child_id,key", ignoreDuplicates: true }));
   }
@@ -60,13 +62,15 @@ export async function syncRewards(admin: SupabaseClient, childId: string, nodes:
     await must(admin.from("badges_earned").upsert(badgeIds.map((badge_id) => ({ child_id: childId, badge_id })), { onConflict: "child_id,badge_id", ignoreDuplicates: true }));
   }
   const defs = loadBadges();
-  const before = existing.reduce((s, e) => s + e.points, 0);
-  const gainedTotal = fresh.reduce((s, e) => s + e.points, 0);
+  // 레벨(XP)은 받은 점수만 센다: 차감해도 레벨은 내려가지 않는다 (T63)
+  const plus = (list: { points: number }[]) => list.reduce((s, e) => s + Math.max(0, e.points), 0);
+  const before = plus(existing);
+  const shown = fresh.filter((e) => e.points !== 0);
   return {
-    gained: fresh.map((e) => ({ kind: e.kind, points: e.points })),
-    gainedTotal,
+    gained: shown.map((e) => ({ kind: e.kind, points: e.points })),
+    gainedTotal: shown.reduce((s, e) => s + e.points, 0),
     levelBefore: levelFromXp(before),
-    levelAfter: levelFromXp(before + gainedTotal),
+    levelAfter: levelFromXp(before + plus(fresh)),
     newBadges: defs.filter((d) => badgeIds.includes(d.id)),
   };
 }

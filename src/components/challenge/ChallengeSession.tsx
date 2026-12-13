@@ -1,7 +1,8 @@
 "use client";
 
+import { hasSummary } from "@/lib/rewards/labels";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ChallengeSubmit } from "@/app/actions/challenge";
 import { ScratchPad } from "@/components/gifted/ScratchPad";
 import { AnswerInput } from "@/components/learn/AnswerInput";
@@ -22,7 +23,7 @@ type Props = {
   problems: Problem[];
   solved: string[];
   team: string | null;
-  submit: (problemId: string, response: Response, hintLevel: number) => Promise<ChallengeSubmit>;
+  submit: (problemId: string, response: Response, hintLevel: number, durationMs: number) => Promise<ChallengeSubmit>;
 };
 
 /**
@@ -41,6 +42,10 @@ export function ChallengeSession({ title, intro, problems, solved: solvedInit, t
   const [wrongKey, setWrongKey] = useState(0);
   const [busy, setBusy] = useState(false);
   const [summary, setSummary] = useState<RewardSummary | null>(null);
+  const startedAt = useRef(0);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, [idx]);
 
   const problem = problems[idx];
   if (summary) return <RewardSummaryView summary={summary} onDone={() => setSummary(null)} />;
@@ -59,13 +64,15 @@ export function ChallengeSession({ title, intro, problems, solved: solvedInit, t
     if (!response || busy) return;
     setBusy(true);
     // 채점 중에는 문제를 바꿀 수 없다 (다른 문제에 결과가 붙지 않게)
-    const r = await submit(problem.id, response, hintLevel).catch((): ChallengeSubmit => ({ status: "invalid", feedbackKey: "invalid" }));
+    const r = await submit(problem.id, response, hintLevel, startedAt.current ? Date.now() - startedAt.current : 0).catch((): ChallengeSubmit => ({ status: "invalid", feedbackKey: "invalid" }));
+    // 서버에 시도가 저장된 경우만 다음 풀이 시간을 새로 잰다. invalid 는 앞서 공부한 시간을 유지한다.
+    if (r.status === "correct" || r.status === "wrong") startedAt.current = Date.now();
     setBusy(false);
     setLast(r);
     if (r.status === "correct") {
       setSolved((s) => [...new Set([...s, problem.id])]);
       if (r.solution) setSolutions((m) => ({ ...m, [problem.id]: r.solution as string }));
-      if (r.summary && (r.summary.gainedTotal > 0 || r.summary.newBadges.length > 0)) setSummary(r.summary);
+      if (r.summary && hasSummary(r.summary)) setSummary(r.summary);
     } else if (r.status === "wrong") {
       setResponse(null);
       setWrongKey((k) => k + 1);

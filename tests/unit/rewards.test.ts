@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { POINTS } from "@/lib/rewards/config";
+import { DAILY_GOAL, POINTS } from "@/lib/rewards/config";
+import { isValidRewardCost } from "@/lib/rewards/cost";
 import { levelFromXp, xpToReach } from "@/lib/rewards/level";
-import { balance, deservedEvents, earnedBadges, selectNewEvents, type AttemptLite, type PointEvent } from "@/lib/rewards/points";
+import { hasSummary } from "@/lib/rewards/labels";
+import { balance, dailyProgress, deservedEvents, earnedBadges, selectNewEvents, type AttemptLite, type PointEvent } from "@/lib/rewards/points";
 
 const at = (day: string, hm = "10:00") => new Date(`${day}T${hm}:00+09:00`).toISOString();
 const a = (over: Partial<AttemptLite>): AttemptLite => ({
@@ -24,8 +26,8 @@ describe("포인트 규칙", () => {
   it("그날 첫 학습 +10, 힌트 없이 첫 시도 정답 +10", () => {
     expect(kinds(run([a({})]))).toEqual(["daily:10", "correct:10"]);
   });
-  it("틀린 뒤 다시 맞히거나 힌트를 보면 +6, 오답은 0", () => {
-    expect(kinds(run([a({ result: "wrong" }), a({ created_at: at("2027-03-10", "10:01") })]))).toEqual(["daily:10", "effort:6"]);
+  it("틀리면 −20(T63), 다시 맞히거나 힌트를 보면 +6", () => {
+    expect(kinds(run([a({ result: "wrong" }), a({ created_at: at("2027-03-10", "10:01") })]))).toEqual(["daily:10", "wrong:-20", "effort:6"]);
     expect(kinds(run([a({ hint_level: 2 })]))).toEqual(["daily:10", "effort:6"]);
   });
   it("invalid 는 무시", () => {
@@ -128,6 +130,87 @@ describe("잔액", () => {
         { cost: 100, status: "pending" },
         { cost: 300, status: "declined" },
       ]),
-    ).toEqual({ earned: 600, spent: 200, held: 100, available: 300 });
+    ).toEqual({ earned: 600, deducted: 0, spent: 200, held: 100, available: 300 });
+  });
+  it("깎인 점수는 쓸 수 있는 점수에서만 빠지고 레벨(earned)은 줄지 않는다, 0 아래로 내려가지 않음 (T63)", () => {
+    expect(balance([{ points: 100 }, { points: -20 }], [])).toEqual({ earned: 100, deducted: 20, spent: 0, held: 0, available: 80 });
+    expect(balance([{ points: 100 }, { points: -20 }], [{ cost: 100, status: "pending" }]).available).toBe(0);
+  });
+});
+
+describe("오답 차감 (T63)", () => {
+  it("정책 시행 전 오답은 소급해서 깎지 않는다", () => {
+    const es = run([a({ result: "wrong", created_at: "2026-12-13T14:59:59.999Z" })]);
+    expect(es.some((e) => e.kind === "wrong")).toBe(false);
+  });
+  it("같은 문제를 여러 번 틀려도 그날 처음 한 번만 깎는다", () => {
+    const es = run([a({ result: "wrong" }), a({ result: "wrong", created_at: at("2027-03-10", "10:01") }), a({ result: "wrong", created_at: at("2027-03-10", "10:02") })]);
+    expect(es.filter((e) => e.kind === "wrong")).toHaveLength(1);
+    expect(POINTS.wrongPenalty).toBeGreaterThan(POINTS.correctFirstTry);
+  });
+  it("다른 노드의 같은 문제 id 는 다른 문제라서 각각 깎는다", () => {
+    const es = run([a({ result: "wrong" }), a({ node_id: "m.other.node", result: "wrong", created_at: at("2027-03-10", "10:01") })]);
+    expect(es.filter((e) => e.kind === "wrong")).toHaveLength(2);
+  });
+  it("심화·영재·올림피아드·단원 도전은 깎지 않는다", () => {
+    for (const stage of ["deepen", "gifted1", "gifted4", "challenge"] as const) {
+      expect(run([a({ stage, result: "wrong" })]).some((e) => e.kind === "wrong"), stage).toBe(false);
+    }
+  });
+  it("지갑이 0 아래로 내려가지 않게 깎고, 깎을 것이 없으면 0점으로 기록", () => {
+    const wrong = (k: string): PointEvent => ({ key: k, kind: "wrong", points: -20, day: "2027-03-10", node_id: "n" });
+    const daily: PointEvent = { key: "daily:2027-03-10", kind: "daily", points: 10, day: "2027-03-10", node_id: null };
+    const out = selectNewEvents([daily, wrong("w1"), wrong("w2")], []);
+    expect(out.map((e) => e.points)).toEqual([10, -10, 0]);
+    // 보상 신청으로 묶인 점수도 지갑에서 뺀다
+    expect(selectNewEvents([wrong("w3")], [{ ...daily, points: 50 }], 40).map((e) => e.points)).toEqual([-10]);
+  });
+  it("차감은 하루 상한 계산에 섞이지 않는다", () => {
+    const big = Array.from({ length: 40 }, (_, i): PointEvent => ({ key: `c${i}`, kind: "correct", points: 10, day: "2027-03-10", node_id: "n" }));
+    const out = selectNewEvents([...big, { key: "w", kind: "wrong", points: -20, day: "2027-03-10", node_id: "n" }], []);
+    expect(out.filter((e) => e.points > 0).reduce((s, e) => s + e.points, 0)).toBe(POINTS.dailyCap);
+  });
+});
+
+describe("오늘 목표 (T63)", () => {
+  const timed = (i: number, minutes: number, day = "2027-03-10"): AttemptLite =>
+    a({ problem_id: `p${i}`, duration_ms: minutes * 60_000, created_at: new Date(Date.parse(`${day}T10:00:00+09:00`) + i * 60_000).toISOString() });
+  it("문제당 최대 5분까지만 시간을 센다", () => {
+    const p = dailyProgress([timed(0, 3), timed(1, 30)], "2027-03-10");
+    expect(p).toMatchObject({ minutes: 8, problems: 2, goalMinutes: DAILY_GOAL.minutes, goalProblems: DAILY_GOAL.problems, reached: false });
+  });
+  it("같은 문제를 여러 번 풀어도 그 문제 시간은 합쳐서 5분까지만, 목표 보너스도 같다", () => {
+    const again = (i: number, minutes: number, k: number) => ({ ...timed(i, minutes), created_at: new Date(Date.parse("2027-03-10T12:00:00+09:00") + k * 60_000).toISOString() });
+    expect(dailyProgress([timed(0, 3), again(0, 4, 1), again(0, 5, 2), timed(1, 2)], "2027-03-10")).toMatchObject({ minutes: 7, problems: 2 });
+    // 6문제를 5분씩 두 번(재시도 시간은 안 셈) + 시간 0인 14문제 → 30분, 20문제: 목표 아님
+    const capped = Array.from({ length: 6 }, (_, i) => [timed(i, 5), again(i, 5, 30 + i)]).flat().concat(Array.from({ length: 14 }, (_, i) => again(50 + i, 0, 60 + i)));
+    expect(dailyProgress(capped, "2027-03-10")).toMatchObject({ minutes: 30, problems: 20, reached: false });
+    expect(run(capped).some((e) => e.kind === "goal")).toBe(false);
+  });
+  it("다른 날 기록과 invalid 는 세지 않는다", () => {
+    expect(dailyProgress([timed(0, 3, "2027-03-09"), a({ result: "invalid", duration_ms: 60_000 })], "2027-03-10")).toMatchObject({ minutes: 0, problems: 0 });
+  });
+  it("60분·20문제를 모두 채우면 그날 한 번 +100, 하루 상한과 무관", () => {
+    const atts = Array.from({ length: 20 }, (_, i) => timed(i, 3)); // 60분, 20문제
+    const es = run(atts);
+    expect(es.filter((e) => e.kind === "goal")).toEqual([{ key: "goal:2027-03-10", kind: "goal", points: POINTS.goalReached, day: "2027-03-10", node_id: null }]);
+    expect(dailyProgress(atts, "2027-03-10").reached).toBe(true);
+    expect(run(atts.slice(0, 19)).some((e) => e.kind === "goal")).toBe(false);
+    const full = Array.from({ length: 40 }, (_, i): PointEvent => ({ key: `c${i}`, kind: "correct", points: 10, day: "2027-03-10", node_id: "n" }));
+    expect(selectNewEvents([...full, ...es.filter((e) => e.kind === "goal")], []).some((e) => e.kind === "goal")).toBe(true);
+  });
+});
+
+describe("보상 가격 (T63)", () => {
+  it("1,000점 단위만", () => {
+    expect([1000, 2000, 100000].every(isValidRewardCost)).toBe(true);
+    expect([0, 300, 1500, 999, 101000, 1000.5].some(isValidRewardCost)).toBe(false);
+  });
+});
+
+describe("완료 화면 (T63)", () => {
+  it("깎이기만 해서 합계가 0 이하여도 점수 변화가 있으면 보여 준다", () => {
+    expect(hasSummary({ gained: [{ kind: "wrong", points: -20 }], newBadges: [] })).toBe(true);
+    expect(hasSummary({ gained: [], newBadges: [] })).toBe(false);
   });
 });

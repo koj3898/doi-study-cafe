@@ -33,6 +33,8 @@ export type HomeData = {
   /** 학습 레벨이 내려갔을 때: 레벨 얘기 없이 기초 복습 추천 한 줄 */
   suggestion?: string;
   streak: number;
+  /** 오늘 공부한 시간·문제 수와 목표 (T63) */
+  today?: import("@/lib/rewards/points").DailyProgress;
   cards: HomeCard[];
   choices: NodeChoice[];
 };

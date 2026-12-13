@@ -1,8 +1,9 @@
 "use client";
 
+import { hasSummary } from "@/lib/rewards/labels";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnswerInput } from "@/components/learn/AnswerInput";
 import { RewardSummaryView } from "@/components/rewards/RewardSummaryView";
 import { BigButton } from "@/components/ui/BigButton";
@@ -44,6 +45,11 @@ export function GiftedSession({ node, tier, data, store, afterSave }: Props) {
   const [summary, setSummary] = useState<RewardSummary | null>(null);
   const [saving, setSaving] = useState(false);
   const startedAt = useRef(0);
+  // 문제가 화면에 나온 때부터 잰다: 답을 적기 전에 생각한 시간도 공부 시간 (T63)
+  useEffect(() => {
+    // 소개 화면에 머문 시간은 세지 않는다: 문제 화면일 때만 시작
+    startedAt.current = phase === "problem" ? Date.now() : 0;
+  }, [idx, phase]);
   const { icon, label } = TIER_LABEL[tier];
 
   const problem = data.problems[idx];
@@ -65,6 +71,8 @@ export function GiftedSession({ node, tier, data, store, afterSave }: Props) {
       durationMs: startedAt.current ? Date.now() - startedAt.current : 0,
       createdAt: new Date().toISOString(),
     });
+    // 다음 기록은 이번 확인 뒤부터 잰다: 다시 도전한 시간이 겹쳐 세지지 않게 (T63)
+    startedAt.current = Date.now();
     if (result.status === "correct" || result.status === "self") setSolvedIds((s) => [...s, problem.id]);
     if (result.status === "wrong") {
       setResponse(null);
@@ -80,7 +88,6 @@ export function GiftedSession({ node, tier, data, store, afterSave }: Props) {
       setAttempts(0);
       setHintLevel(0);
       setShowSolution(false);
-      startedAt.current = 0;
       return;
     }
     setPhase("done");
@@ -155,7 +162,7 @@ export function GiftedSession({ node, tier, data, store, afterSave }: Props) {
           onClick={async () => {
             setSaving(true);
             const result = afterSave ? await afterSave().catch(() => null) : null;
-            if (result && (result.gainedTotal > 0 || result.newBadges.length > 0)) setSummary(result);
+            if (result && hasSummary(result)) setSummary(result);
             else router.push("/progress");
           }}
         >

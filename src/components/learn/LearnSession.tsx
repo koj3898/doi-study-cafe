@@ -1,5 +1,6 @@
 "use client";
 
+import { hasSummary } from "@/lib/rewards/labels";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useReducer, useRef, useState } from "react";
@@ -7,6 +8,7 @@ import { BigButton } from "@/components/ui/BigButton";
 import { Card } from "@/components/ui/Card";
 import { FeedbackBubble } from "@/components/ui/FeedbackBubble";
 import { ListenButton } from "@/components/ui/ListenButton";
+import { StudyTimer } from "./StudyTimer";
 import { MathText } from "@/components/ui/MathText";
 import { STAGE_LABEL, StageStepper } from "@/components/ui/StageStepper";
 import { VisualRenderer } from "@/components/visual/VisualRenderer";
@@ -141,6 +143,7 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
           }}
         />
       </div>
+      <StudyTimer />
       <Link href="/" aria-label="나가기" className="flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-line bg-white text-xl">
         ✕
       </Link>
@@ -192,7 +195,7 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
             setSaving(true);
             await store.saveNodeResult({ nodeId: node.id, passedStages: state.passed, confidence: state.confidence ?? null, finishedAt: new Date().toISOString() });
             const result = afterSave ? await afterSave().catch(() => null) : null;
-            if (result && (result.gainedTotal > 0 || result.newBadges.length > 0)) setSummary(result);
+            if (result && hasSummary(result)) setSummary(result);
             else router.push("/");
           }}
         >

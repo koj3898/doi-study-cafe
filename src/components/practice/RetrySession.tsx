@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnswerInput } from "@/components/learn/AnswerInput";
 import { BigButton } from "@/components/ui/BigButton";
 import { Card } from "@/components/ui/Card";
@@ -26,6 +26,10 @@ export function RetrySession({ items, store, onDone }: Props) {
   const [hintLevel, setHintLevel] = useState(0);
   const [solvedCount, setSolvedCount] = useState(0);
   const startedAt = useRef(0);
+  // 문제가 화면에 나온 때부터 잰다: 답을 적기 전에 생각한 시간도 공부 시간 (T63)
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, [idx]);
 
   const item = items[idx];
   if (!item) return null;
@@ -48,6 +52,8 @@ export function RetrySession({ items, store, onDone }: Props) {
       durationMs: startedAt.current ? Date.now() - startedAt.current : 0,
       createdAt: new Date().toISOString(),
     });
+    // 다음 기록은 이번 확인 뒤부터 잰다: 다시 도전한 시간이 겹쳐 세지지 않게 (T63)
+    startedAt.current = Date.now();
     if (result.status === "correct" || result.status === "self") setSolvedCount((n) => n + 1);
   };
 
@@ -58,7 +64,6 @@ export function RetrySession({ items, store, onDone }: Props) {
     setLast(null);
     setAttempts(0);
     setHintLevel(0);
-    startedAt.current = 0;
   };
 
   return (

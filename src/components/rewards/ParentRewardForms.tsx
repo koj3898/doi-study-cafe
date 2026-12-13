@@ -18,8 +18,8 @@ export function CreateRewardForm() {
         <input name="title" required maxLength={40} placeholder="예) 주말 게임 30분" className={input} />
       </label>
       <label className="flex flex-col gap-1 text-lg">
-        필요 포인트
-        <input name="cost" required type="number" min={1} max={100000} placeholder="300" className={`${input} w-32`} />
+        필요 포인트 (1,000점 단위)
+        <input name="cost" required type="number" min={1000} max={100000} step={1000} placeholder="1000" className={`${input} w-32`} />
       </label>
       <button type="submit" disabled={pending} className="min-h-12 rounded-full bg-brand px-6 text-xl font-bold text-white disabled:opacity-40">
         추가
