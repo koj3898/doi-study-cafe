@@ -1,0 +1,512 @@
+{
+  "id": "m.m1.stat.stem-leaf",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "data-probability",
+  "title": "줄기와 잎 그림과 도수분포표",
+  "summary": "자료를 수량으로 나타낸 것을 변량이라 한다. 줄기와 잎 그림은 변량을 줄기와 잎으로 나누어 나타낸 그림이다. 변량을 일정한 간격으로 나눈 구간을 계급, 구간의 너비를 계급의 크기, 각 계급에 속하는 변량의 수를 도수라 하고, 계급별 도수를 나타낸 표를 도수분포표라 한다. 계급은 '이상 ~ 미만'으로 나눈다.",
+  "prerequisites": [
+    "m.m1.stat.average"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**줄기와 잎 그림**: 십의 자리를 줄기, 일의 자리를 잎으로 나누어 나타내. 잎 하나가 자료 하나."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "다음은 어느 반 학생들의 수학 점수를 나타낸 줄기와 잎 그림이야(5|2 는 52 점).\n\n$$\n\\begin{array}{c|l}\\text{줄기} & \\text{잎} \\\\ \\hline 5 & 2\\;\\;6\\;\\;8 \\\\ 6 & 0\\;\\;3\\;\\;5\\;\\;5\\;\\;9 \\\\ 7 & 1\\;\\;4\\;\\;4\\;\\;7 \\\\ 8 & 0\\;\\;3 \\end{array}\n$$\n\n학생은 모두 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 14
+          },
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "stem-leaf-count-stems"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "다음은 어느 반 학생들의 수학 점수를 나타낸 줄기와 잎 그림이야(5|2 는 52 점).\n\n$$\n\\begin{array}{c|l}\\text{줄기} & \\text{잎} \\\\ \\hline 5 & 2\\;\\;6\\;\\;8 \\\\ 6 & 0\\;\\;3\\;\\;5\\;\\;5\\;\\;9 \\\\ 7 & 1\\;\\;4\\;\\;4\\;\\;7 \\\\ 8 & 0\\;\\;3 \\end{array}\n$$\n\n점수가 60 점대인 학생은 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          }
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "다음은 어느 반 학생들의 수학 점수를 나타낸 줄기와 잎 그림이야(5|2 는 52 점).\n\n$$\n\\begin{array}{c|l}\\text{줄기} & \\text{잎} \\\\ \\hline 5 & 2\\;\\;6\\;\\;8 \\\\ 6 & 0\\;\\;3\\;\\;5\\;\\;5\\;\\;9 \\\\ 7 & 1\\;\\;4\\;\\;4\\;\\;7 \\\\ 8 & 0\\;\\;3 \\end{array}\n$$\n\n가장 높은 점수는 몇 점일까?",
+          "answer": {
+            "kind": "number",
+            "value": 83
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**계급**: 변량을 나눈 구간, '이상 ~ 미만'. **계급의 크기**: 구간의 너비. **도수**: 계급에 속한 변량의 수."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "다음은 어느 반 학생 20 명의 통학 시간을 나타낸 도수분포표야.\n\n$$\n\\begin{array}{c|c}\\text{통학 시간(분)} & \\text{학생 수(명)} \\\\ \\hline 0^{\\text{이상}}\\sim 10^{\\text{미만}} & 3 \\\\ 10\\sim 20 & 7 \\\\ 20\\sim 30 & A \\\\ 30\\sim 40 & 4 \\\\ \\hline \\text{합계} & 20 \\end{array}\n$$\n\nA 에 알맞은 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          }
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "다음은 어느 반 학생 20 명의 통학 시간을 나타낸 도수분포표야.\n\n$$\n\\begin{array}{c|c}\\text{통학 시간(분)} & \\text{학생 수(명)} \\\\ \\hline 0^{\\text{이상}}\\sim 10^{\\text{미만}} & 3 \\\\ 10\\sim 20 & 7 \\\\ 20\\sim 30 & A \\\\ 30\\sim 40 & 4 \\\\ \\hline \\text{합계} & 20 \\end{array}\n$$\n\n계급의 크기는 몇 분일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "class-width-count"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "도수분포표로 나타내면 좋은 점과 아쉬운 점을 하나씩 말해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "좋은 점: 자료가 많아도 분포를 한눈에 볼 수 있다고 했나요?",
+              "아쉬운 점: 각 변량의 정확한 값을 알 수 없다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속 자료 정리."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "다음은 어느 반 학생들의 수학 점수를 나타낸 줄기와 잎 그림이야(5|2 는 52 점).\n\n$$\n\\begin{array}{c|l}\\text{줄기} & \\text{잎} \\\\ \\hline 5 & 2\\;\\;6\\;\\;8 \\\\ 6 & 0\\;\\;3\\;\\;5\\;\\;5\\;\\;9 \\\\ 7 & 1\\;\\;4\\;\\;4\\;\\;7 \\\\ 8 & 0\\;\\;3 \\end{array}\n$$\n\n70 점 이상인 학생은 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "오래 매달리기 기록(초)이 28, 30, 35, 40, 33, 39, 41, 30 이야. 30 초 이상 40 초 미만인 계급의 도수는?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "class-boundary-wrong"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "다음은 어느 반 학생들의 수학 점수를 나타낸 줄기와 잎 그림이야(5|2 는 52 점).\n\n$$\n\\begin{array}{c|l}\\text{줄기} & \\text{잎} \\\\ \\hline 5 & 2\\;\\;6\\;\\;8 \\\\ 6 & 0\\;\\;3\\;\\;5\\;\\;5\\;\\;9 \\\\ 7 & 1\\;\\;4\\;\\;4\\;\\;7 \\\\ 8 & 0\\;\\;3 \\end{array}\n$$\n\n점수의 중앙값을 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 67
+          },
+          "hints": [
+            "14 명이니 7 번째와 8 번째 점수의 평균."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "표와 그림에서 필요한 값을 찾아보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "다음은 어느 반 학생 20 명의 통학 시간을 나타낸 도수분포표야.\n\n$$\n\\begin{array}{c|c}\\text{통학 시간(분)} & \\text{학생 수(명)} \\\\ \\hline 0^{\\text{이상}}\\sim 10^{\\text{미만}} & 3 \\\\ 10\\sim 20 & 7 \\\\ 20\\sim 30 & A \\\\ 30\\sim 40 & 4 \\\\ \\hline \\text{합계} & 20 \\end{array}\n$$\n\n통학 시간이 20 분 이상인 학생은 전체의 몇 % 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 50
+          }
+        },
+        {
+          "id": "a2",
+          "type": "multi-answer",
+          "prompt": "다음은 어느 반 학생들의 수학 점수를 나타낸 줄기와 잎 그림이야(5|2 는 52 점).\n\n$$\n\\begin{array}{c|l}\\text{줄기} & \\text{잎} \\\\ \\hline 5 & 2\\;\\;6\\;\\;8 \\\\ 6 & 0\\;\\;3\\;\\;5\\;\\;5\\;\\;9 \\\\ 7 & 1\\;\\;4\\;\\;4\\;\\;7 \\\\ 8 & 0\\;\\;3 \\end{array}\n$$\n\n점수의 최빈값을 모두 써 봐.",
+          "answer": {
+            "kind": "number-set",
+            "values": [
+              65,
+              74
+            ],
+            "exact": true
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "다음은 어느 반 학생 20 명의 통학 시간을 나타낸 도수분포표야.\n\n$$\n\\begin{array}{c|c}\\text{통학 시간(분)} & \\text{학생 수(명)} \\\\ \\hline 0^{\\text{이상}}\\sim 10^{\\text{미만}} & 3 \\\\ 10\\sim 20 & 7 \\\\ 20\\sim 30 & A \\\\ 30\\sim 40 & 4 \\\\ \\hline \\text{합계} & 20 \\end{array}\n$$\n\n통학 시간이 짧은 쪽에서 10 번째인 학생이 속하는 계급은 몇 분 이상일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          }
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "도수분포표만 보고는 알 수 없는 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "각 학생의 정확한 기록",
+              "계급별 학생 수",
+              "전체 학생 수"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "다음은 어느 반 학생들의 수학 점수를 나타낸 줄기와 잎 그림이야(5|2 는 52 점).\n\n$$\n\\begin{array}{c|l}\\text{줄기} & \\text{잎} \\\\ \\hline 5 & 2\\;\\;6\\;\\;8 \\\\ 6 & 0\\;\\;3\\;\\;5\\;\\;5\\;\\;9 \\\\ 7 & 1\\;\\;4\\;\\;4\\;\\;7 \\\\ 8 & 0\\;\\;3 \\end{array}\n$$\n\n점수가 높은 쪽에서 3 번째인 학생의 점수는?",
+          "answer": {
+            "kind": "number",
+            "value": 77
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "비와 평균으로 풀어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "학생 40 명의 기록을 계급 4 개로 나눈 도수분포표에서, 도수의 비가 1 : 3 : 4 : 2 야. 도수가 가장 큰 계급의 도수는?",
+          "answer": {
+            "kind": "number",
+            "value": 16
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "다음은 어느 반 학생들의 수학 점수를 나타낸 줄기와 잎 그림이야(5|2 는 52 점).\n\n$$\n\\begin{array}{c|l}\\text{줄기} & \\text{잎} \\\\ \\hline 5 & 2\\;\\;6\\;\\;8 \\\\ 6 & 0\\;\\;3\\;\\;5\\;\\;5\\;\\;9 \\\\ 7 & 1\\;\\;4\\;\\;4\\;\\;7 \\\\ 8 & 0\\;\\;3 \\end{array}\n$$\n\n줄기가 7 인 학생들의 점수의 평균은?",
+          "answer": {
+            "kind": "number",
+            "value": 74
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "줄기와 잎 그림을 만든 사람",
+      "md": "줄기와 잎 그림은 미국의 통계학자 존 튜키가 1970 년대에 널리 알렸어. 손으로 빠르게 자료를 정리하면서도 원래 값을 잃지 않는 방법이라 '탐색적 자료 분석'의 대표 도구가 되었지.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Stem-and-leaf_display"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "우리 가족 줄기와 잎",
+      "md": "가족과 친척의 나이를 모아 줄기와 잎 그림을 그려 봐. 줄기를 무엇으로 정하면 좋을까? 잎이 가장 많은 줄기는 어디일까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "stem-leaf-count-stems",
+      "description": "줄기와 잎 그림에서 줄기의 개수를 자료의 개수로 셈",
+      "hint": "잎 하나가 자료 하나라는 것을 잎에 번호를 붙이며 확인하게 한다."
+    },
+    {
+      "id": "class-boundary-wrong",
+      "description": "계급의 끝 값(미만)을 그 계급에 넣음",
+      "hint": "'이상'은 포함하고 '미만'은 포함하지 않는다는 것을 수직선에 ●, ○ 로 표시하게 한다."
+    },
+    {
+      "id": "class-width-count",
+      "description": "계급의 크기 대신 계급의 개수를 답함",
+      "hint": "계급의 크기는 한 계급의 폭(끝 값 − 처음 값)임을 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "빈칸 **채우기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "줄기와 잎 그림에서 줄기 2 의 잎이 3, □ 이고 줄기 3 의 잎이 1, 5 야(2|3 은 23). 네 값의 평균이 29 일 때 □ 에 알맞은 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "네 값: 23, 20 + □, 31, 35.",
+              "합은 116.",
+              "109 + □ = 116."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**7**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "계급의 크기가 5 이고 첫 계급이 10 이상 15 미만인 도수분포표에 계급이 5 개 있어. 마지막 계급은 몇 이상일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "계급이 하나 늘 때마다 5 씩.",
+              "10, 15, 20, 25, …",
+              "5 번째 계급."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**30** 이상 35 미만."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "자료 30 개를 계급 4 개로 나눈 도수분포표에서 도수가 차례로 a, 2a, 3a, 4a 야. 가장 큰 도수는?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "10a = 30.",
+              "a = 3.",
+              "4a."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**12**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "도수분포표로 **어림**하기."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "도수분포표에서 0 이상 10 미만 2 명, 10 이상 20 미만 5 명, 20 이상 30 미만 3 명이야. 각 계급의 가운데 값(계급값)으로 평균을 어림하면?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "계급값 5, 15, 25.",
+              "5 × 2 + 15 × 5 + 25 × 3.",
+              "10 명으로 나눠."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "160 ÷ 10 = **16**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "도수분포표에서 0 이상 10 미만 2 명, 10 이상 20 미만 5 명, 20 이상 30 미만 3 명이야. 중앙값이 속하는 계급은 몇 이상일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "10 명: 5 번째와 6 번째.",
+              "누적: 2, 7, 10.",
+              "둘 다 두 번째 계급."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**10** 이상 20 미만."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "다음은 어느 반 학생들의 수학 점수를 나타낸 줄기와 잎 그림이야(5|2 는 52 점).\n\n$$\n\\begin{array}{c|l}\\text{줄기} & \\text{잎} \\\\ \\hline 5 & 2\\;\\;6\\;\\;8 \\\\ 6 & 0\\;\\;3\\;\\;5\\;\\;5\\;\\;9 \\\\ 7 & 1\\;\\;4\\;\\;4\\;\\;7 \\\\ 8 & 0\\;\\;3 \\end{array}\n$$\n\n72 점을 받은 학생이 한 명 전학 왔어. 15 명의 점수의 중앙값은?",
+            "answer": {
+              "kind": "number",
+              "value": 69
+            },
+            "hints": [
+              "15 명이면 8 번째 값.",
+              "72 는 69 보다 커.",
+              "작은 쪽부터 8 번째."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**69** 점."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 표 뒤에 숨은 **자료**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "다음 도수분포표의 변량은 모두 자연수야.\n\n$$\n\\begin{array}{c|c}\\text{계급} & \\text{도수} \\\\ \\hline 0^{\\text{이상}}\\sim 4^{\\text{미만}} & 3 \\\\ 4\\sim 8 & 4 \\\\ 8\\sim 12 & 3 \\end{array}\n$$\n\n평균이 될 수 있는 값 중 가장 큰 것은?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "각 계급에서 가장 큰 자연수를 써.",
+              "3, 7, 11.",
+              "3 × 3 + 7 × 4 + 11 × 3 을 10 으로 나눠."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "70 ÷ 10 = **7**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "다음 도수분포표의 변량은 모두 자연수야.\n\n$$\n\\begin{array}{c|c}\\text{계급} & \\text{도수} \\\\ \\hline 0^{\\text{이상}}\\sim 4^{\\text{미만}} & 3 \\\\ 4\\sim 8 & 4 \\\\ 8\\sim 12 & 3 \\end{array}\n$$\n\n평균이 될 수 있는 값 중 가장 작은 것은? (소수로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 4.3
+            },
+            "hints": [
+              "각 계급에서 가장 작은 자연수를 써.",
+              "1, 4, 8.",
+              "1 × 3 + 4 × 4 + 8 × 3 을 10 으로 나눠."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "43 ÷ 10 = **4.3**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "다음 도수분포표의 변량은 모두 자연수야.\n\n$$\n\\begin{array}{c|c}\\text{계급} & \\text{도수} \\\\ \\hline 0^{\\text{이상}}\\sim 4^{\\text{미만}} & 3 \\\\ 4\\sim 8 & 4 \\\\ 8\\sim 12 & 3 \\end{array}\n$$\n\n중앙값이 될 수 있는 값 중 가장 큰 것은?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "10 개: 5 번째와 6 번째의 평균.",
+              "둘 다 4 이상 8 미만 계급에 있어.",
+              "가장 큰 자연수 7."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**7**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

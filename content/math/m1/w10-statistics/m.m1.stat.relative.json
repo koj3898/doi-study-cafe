@@ -1,0 +1,533 @@
+{
+  "id": "m.m1.stat.relative",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "data-probability",
+  "title": "상대도수와 그 그래프",
+  "summary": "도수의 총합에 대한 각 계급의 도수의 비율을 그 계급의 상대도수라 한다. (상대도수) = (그 계급의 도수) ÷ (도수의 총합) 이고, 상대도수의 총합은 항상 1 이다. 도수의 총합이 다른 두 집단의 분포를 비교할 때 상대도수를 쓰면 편리하다.",
+  "prerequisites": [
+    "m.m1.stat.histogram",
+    "m.e6.ratio.percent"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**상대도수** = (그 계급의 도수) ÷ (도수의 총합). 0 이상 1 이하이고, 모두 더하면 **1**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "학생 20 명 중 5 명이 속한 계급의 상대도수를 소수로 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.25
+          },
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "relative-inverse"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "도수분포표의 모든 계급의 상대도수를 더하면 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          }
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "도수의 총합이 40 이고 어떤 계급의 상대도수가 0.3 이야. 이 계급의 도수는?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**도수 = 상대도수 × 도수의 총합**. 전체 수가 다른 집단은 상대도수로 비교해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "어떤 계급의 도수가 6 이고 상대도수가 0.15 야. 도수의 총합은?",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          }
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "A 중학교 1 학년 200 명 중 50 명, B 중학교 1 학년 150 명 중 45 명이 안경을 써. 안경을 쓴 학생의 비율이 더 높은 학교를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "B 중학교",
+              "A 중학교",
+              "같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "50 ÷ 200 과 45 ÷ 150 을 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "relative-compare-count"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "전체 수가 다른 두 집단을 비교할 때 도수보다 상대도수를 쓰는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "전체 수가 다르면 도수가 커도 비율은 작을 수 있다고 했나요?",
+              "상대도수는 전체를 1 로 맞춰 비교한다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속 상대도수."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "설문에 답한 50 명 중 '찬성'의 상대도수가 0.62 야. 찬성한 사람은 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 31
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "관람객 120 명 중 청소년의 상대도수가 0.35 야. 청소년은 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 42
+          }
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "어떤 계급의 상대도수가 0.08 이야. 이 계급은 전체의 몇 % 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "상대도수의 분포표를 읽어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "다음은 어느 반 학생들의 기록을 나타낸 상대도수의 분포표야.\n\n$$\n\\begin{array}{c|c}\\text{계급} & \\text{상대도수} \\\\ \\hline \\text{가} & 0.1 \\\\ \\text{나} & 0.25 \\\\ \\text{다} & A \\\\ \\text{라} & 0.3 \\\\ \\text{마} & 0.15 \\end{array}\n$$\n\nA 에 알맞은 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 0.2
+          },
+          "wrongAnswers": [
+            {
+              "value": 0.8,
+              "misconception": "relative-sum-not-one"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "다음은 학생 40 명의 기록을 나타낸 상대도수의 분포표야.\n\n$$\n\\begin{array}{c|c}\\text{계급} & \\text{상대도수} \\\\ \\hline \\text{가} & 0.1 \\\\ \\text{나} & 0.25 \\\\ \\text{다} & A \\\\ \\text{라} & 0.3 \\\\ \\text{마} & 0.15 \\end{array}\n$$\n\n계급 '다' 의 도수는?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "먼저 A 를 구해.",
+            "40 × A."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "계급의 크기가 5 인 상대도수의 분포를 나타낸 그래프(히스토그램 모양)의 직사각형 넓이의 합은?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "넓이의 합 = 계급의 크기 × 상대도수의 합."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "A 반 25 명 중 5 명, B 반 20 명 중 5 명이 같은 계급에 속해. 두 반의 이 계급의 상대도수의 차는?",
+          "answer": {
+            "kind": "number",
+            "value": 0.05
+          }
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "상대도수에 대해 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "0 이상 1 이하의 값이다",
+              "1 보다 클 수도 있다",
+              "도수가 같으면 집단이 달라도 상대도수가 같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "relative-inverse"
+            },
+            {
+              "value": 2,
+              "misconception": "relative-compare-count"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "비로 생각하기."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "두 집단의 도수의 총합의 비가 3 : 2 이고, 어떤 계급의 도수의 비가 2 : 3 이야. 이 계급의 상대도수는 두 번째 집단이 첫 번째 집단의 몇 배일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2.25
+          },
+          "hints": [
+            "상대도수의 비 = $\\frac{2}{3}$ : $\\frac{3}{2}$."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "상대도수가 0.25 인 계급의 도수가 8 이야. 같은 표에서 상대도수가 0.375 인 계급의 도수는?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "여론 조사와 상대도수",
+      "md": "여론 조사는 조사한 사람 수가 매번 달라서 '몇 명'보다 '몇 %'로 발표해. 상대도수를 백분율로 바꾼 것이지.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "전체는 이기는데 부분은 진다?",
+      "md": "두 반을 남학생·여학생으로 나눠 비교했을 때 A 반이 두 쪽 모두 더 높아도, 합쳐 보면 B 반이 더 높을 수 있을까? 영재 3 층 첫 문제에서 직접 확인해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "relative-sum-not-one",
+      "description": "상대도수의 합이 1 이 아니라고 생각함",
+      "hint": "상대도수를 모두 더하면 (도수의 합) ÷ (도수의 합) 이라는 것을 확인하게 한다."
+    },
+    {
+      "id": "relative-compare-count",
+      "description": "전체 수가 다른 두 집단을 도수만으로 비교함",
+      "hint": "전체에 대한 비율(상대도수)로 바꿔 비교하게 한다."
+    },
+    {
+      "id": "relative-inverse",
+      "description": "상대도수를 (도수의 총합) ÷ (그 계급의 도수) 로 계산함",
+      "hint": "상대도수는 1 보다 클 수 없다는 것으로 답을 점검하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "상대도수로 **도수** 찾기."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "도수의 총합이 40 이고 어떤 계급의 상대도수가 0.2 야. 이 계급의 도수는?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "도수 = 상대도수 × 총합.",
+              "40 × 0.2.",
+              "8."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**8**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "상대도수가 0.15 인 계급의 도수가 6 이야. 같은 표에서 상대도수가 0.4 인 계급의 도수는?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "먼저 총합: 6 ÷ 0.15.",
+              "총합 40.",
+              "40 × 0.4."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**16**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "A 반 30 명 중 x 명의 상대도수가 B 반 20 명 중 8 명의 상대도수와 같아. x 는?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "B 반 상대도수 0.4.",
+              "30 × 0.4.",
+              "12."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**12**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "두 집단 **합치기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "남학생 120 명 중 상대도수 0.25, 여학생 80 명 중 상대도수 0.4 인 계급이 있어. 남녀 전체 200 명에서 이 계급의 상대도수는?",
+            "answer": {
+              "kind": "number",
+              "value": 0.31
+            },
+            "hints": [
+              "남학생 30 명.",
+              "여학생 32 명.",
+              "62 ÷ 200."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**0.31**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "상대도수가 0.35 인 계급의 도수가 14 야. 같은 표에서 상대도수가 0.15 인 계급의 도수는?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "총합: 14 ÷ 0.35.",
+              "40.",
+              "40 × 0.15."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**6**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "A 반 25 명, B 반 40 명에서 60 점대 계급의 상대도수가 같고, 두 반의 60 점대 학생을 합하면 13 명이야. A 반의 60 점대 학생은 몇 명일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "상대도수를 r 이라 하면 25r + 40r = 13.",
+              "r = 0.2.",
+              "25 × 0.2."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**5** 명."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **뒤집히는** 비교."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "A 반은 남학생 10 명 중 8 명, 여학생 30 명 중 12 명이 합격했고, B 반은 남학생 30 명 중 21 명, 여학생 10 명 중 3 명이 합격했어. 반 전체의 합격 상대도수는 B 반이 A 반보다 얼마나 클까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.1
+            },
+            "hints": [
+              "A 반: 남 0.8, 여 0.4 로 둘 다 B 반(0.7, 0.3)보다 높아.",
+              "A 반 전체: 20 ÷ 40.",
+              "B 반 전체: 24 ÷ 40."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "0.6 − 0.5 = **0.1**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "50 명인 집단과 200 명인 집단에서 어떤 계급의 상대도수가 모두 0.2 야. 두 집단의 이 계급 도수의 차는?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "10 명.",
+              "40 명.",
+              "차."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**30**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "어떤 도수분포표에서 상대도수가 0.125 인 계급과 0.375 인 계급이 있고 도수는 모두 자연수야. 도수의 총합이 될 수 있는 가장 작은 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "0.125 = $\\frac{1}{8}$.",
+              "0.375 = $\\frac{3}{8}$.",
+              "총합은 8 의 배수."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**8**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

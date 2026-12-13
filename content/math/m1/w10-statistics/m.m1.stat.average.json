@@ -1,0 +1,548 @@
+{
+  "id": "m.m1.stat.average",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "data-probability",
+  "title": "대푯값",
+  "summary": "자료 전체의 중심 경향이나 특징을 대표하는 값을 대푯값이라 하고, 평균·중앙값·최빈값이 있다. 중앙값은 자료를 작은 값부터 크기순으로 나열했을 때 한가운데 있는 값(짝수 개면 가운데 두 값의 평균)이고, 최빈값은 자료에서 가장 많이 나타나는 값이다. 극단적인 값이 있으면 평균보다 중앙값이, 수로 나타낼 수 없거나 가장 많은 것을 찾을 때는 최빈값이 알맞다.",
+  "prerequisites": [
+    "m.e5.avg.use"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**대푯값**: 자료 전체를 대표하는 값. 평균, 중앙값, 최빈값."
+        },
+        {
+          "type": "text",
+          "md": "**중앙값**: 작은 값부터 크기순으로 늘어놓았을 때 한가운데 값. **최빈값**: 가장 많이 나타나는 값."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "자료 3, 7, 5, 9, 6 의 평균을 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          }
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "자료 3, 7, 5, 9, 6 의 중앙값을 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "먼저 작은 값부터 늘어놓아 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "median-unsorted"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "자료 2, 4, 4, 5, 4, 7, 5 의 최빈값을 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "mode-as-frequency"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "자료가 **짝수 개**이면 중앙값은 가운데 두 값의 평균."
+        },
+        {
+          "type": "text",
+          "md": "**극단적인 값**이 있으면 평균은 그 값에 끌려가. 이때는 중앙값이 더 알맞은 대푯값이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "자료 8, 2, 6, 10, 4, 12 의 중앙값을 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "작은 값부터: 2, 4, 6, 8, 10, 12."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "median-even-pick"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "자료 1, 2, 2, 3, 100 을 대표하는 값으로 더 알맞은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "중앙값",
+              "평균"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "평균을 구하면 21.6 이야. 자료를 잘 나타낼까?"
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "극단적인 값이 있을 때 평균보다 중앙값이 대푯값으로 알맞은 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "평균은 모든 값을 더하므로 아주 큰 값에 끌려간다고 했나요?",
+              "중앙값은 순서만 보므로 끝 값이 커져도 그대로라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속 대푯값."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "신발 가게에서 가장 많이 준비할 신발 치수를 정할 때 쓰기 알맞은 대푯값을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "최빈값",
+              "평균",
+              "중앙값"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "학생 5 명의 하루 독서 시간(분)이 20, 30, 25, 120, 35 야. 중앙값은 몇 분일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "wrongAnswers": [
+            {
+              "value": 25,
+              "misconception": "median-unsorted"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "학생 5 명의 하루 독서 시간(분)이 20, 30, 25, 120, 35 야. 평균은 몇 분일까?",
+          "answer": {
+            "kind": "number",
+            "value": 46
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "대푯값으로 모르는 값을 찾아보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "자료 5, 8, x, 11 의 평균이 9 일 때 x 는?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "작은 값부터 늘어놓은 자료 1, 3, 5, x, 9, 11 의 중앙값이 6 일 때 x 는?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "가운데 두 값은 5 와 x."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "자료 3, 5, 5, 7, 7, x 의 최빈값이 7 하나뿐일 때 x 는?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          }
+        },
+        {
+          "id": "a4",
+          "type": "multi-answer",
+          "prompt": "자료 2, 3, 3, 4, 5, 5 의 최빈값을 모두 써 봐.",
+          "answer": {
+            "kind": "number-set",
+            "values": [
+              3,
+              5
+            ],
+            "exact": true
+          },
+          "hints": [
+            "가장 많이 나온 값이 둘일 수도 있어."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "학생 3 명의 평균 점수는 70 점, 다른 학생 2 명의 평균 점수는 80 점이야. 5 명 전체의 평균 점수는?",
+          "answer": {
+            "kind": "number",
+            "value": 74
+          },
+          "hints": [
+            "점수의 합: 210 + 160."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "잘못 적은 값, 바뀌는 중앙값."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "자료 5 개의 평균이 10 이었는데, 20 을 10 으로 잘못 적었다는 것을 알았어. 바르게 고친 평균은?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "자료 1, 2, 3, 4, 5, 6, x 의 중앙값이 4 가 되게 하는 자연수 x 중 가장 작은 값은?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "평균 연봉과 중앙값",
+      "md": "한 회사에 사장 한 명의 연봉이 아주 높으면 직원 평균 연봉이 크게 올라가. 그래서 소득이나 집값 통계는 평균과 함께 중앙값을 발표하는 경우가 많아.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "세 대푯값 맞추기",
+      "md": "자연수 5 개로 평균·중앙값·최빈값이 모두 5 인 자료를 만들어 봐. 가장 큰 값을 얼마나 크게 할 수 있을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "median-unsorted",
+      "description": "자료를 크기순으로 늘어놓지 않고 가운데 값을 중앙값으로 답함",
+      "hint": "먼저 작은 값부터 다시 적은 뒤 가운데를 찾게 한다."
+    },
+    {
+      "id": "median-even-pick",
+      "description": "자료가 짝수 개일 때 가운데 두 값 중 하나를 중앙값으로 답함",
+      "hint": "가운데 두 값을 동그라미 치고 그 평균을 구하게 한다."
+    },
+    {
+      "id": "mode-as-frequency",
+      "description": "최빈값 대신 가장 많이 나온 횟수를 답함",
+      "hint": "최빈값은 '어떤 값'이고 횟수가 아니라는 것을 표로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "대푯값으로 **자료** 만들기."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "자연수 5 개로 이루어진 자료의 평균, 중앙값, 최빈값이 모두 5 이고 최빈값은 하나뿐이야. 가장 큰 값이 될 수 있는 수 중 가장 큰 것은?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "합은 25, 가운데 값은 5.",
+              "5 가 두 번 이상, 다른 값은 겹치지 않게.",
+              "작은 두 값을 1, 2 로."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "1, 2, 5, 5, 12 → **12**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "자료 10 개의 평균이 6 이야. 여기에 자료 하나를 더했더니 평균이 7 이 되었어. 더한 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 17
+            },
+            "hints": [
+              "처음 합 60.",
+              "11 개의 합 77.",
+              "77 − 60."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**17**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "서로 다른 자연수 4 개의 중앙값과 평균이 모두 5 야. 가장 큰 수가 될 수 있는 수 중 가장 큰 것은?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "가운데 두 수의 합 10, 전체 합 20.",
+              "가장 작은 수와 가장 큰 수의 합 10.",
+              "가장 작은 수를 1 로."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "1, 2, 8, 9 → **9**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "조건을 모두 **만족**하는 자료."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "자연수 5 개로 이루어진 자료의 최빈값은 7 하나뿐, 중앙값은 6, 평균은 5 야. 가장 작은 값이 될 수 있는 수 중 가장 큰 것은?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "가운데 값 6, 큰 두 값은 7, 7.",
+              "작은 두 값의 합은 5.",
+              "두 값이 같으면 최빈값이 둘이 돼."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "2, 3, 6, 7, 7 → **2**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "A 반 20 명의 평균 점수는 60 점, B 반 30 명의 평균 점수는 70 점이야. 두 반 전체의 평균 점수는?",
+            "answer": {
+              "kind": "number",
+              "value": 66
+            },
+            "hints": [
+              "점수의 합: 1200 + 2100.",
+              "50 명.",
+              "3300 ÷ 50."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**66** 점."
+          },
+          {
+            "id": "g2-3",
+            "type": "multi-answer",
+            "prompt": "자료 1, 3, 5, 7, x 의 평균과 중앙값이 같게 되는 자연수 x 를 모두 써 봐.",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                4,
+                9
+              ],
+              "exact": true
+            },
+            "hints": [
+              "평균은 (16 + x) ÷ 5.",
+              "x 의 크기에 따라 중앙값이 3, x, 5 중 하나.",
+              "경우를 나눠 식을 세워 봐."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "x = **4**, **9**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **극단**을 찾아라."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "자연수 7 개로 이루어진 자료의 중앙값과 평균이 모두 10 이고, 최빈값은 12 하나뿐이야. 가장 큰 값이 될 수 있는 수 중 가장 큰 것은?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "합은 70, 4 번째 값은 10.",
+              "12 는 두 번, 작은 세 값은 서로 다르게 가장 작게.",
+              "1 + 2 + 3 + 10 + 12 + 12 + □ = 70."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**30**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "자연수 3 개로 이루어진 자료의 평균이 7, 중앙값이 8 이야. 가장 큰 값이 될 수 있는 수 중 가장 작은 것은?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "합 21, 가운데 8.",
+              "나머지 두 값의 합 13.",
+              "가장 큰 값은 8 이상."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "5, 8, 8 → **8**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "자연수 자료 3, 8, 8, 9, x, y (x < y) 의 평균이 7 이고 최빈값은 8 하나뿐이야. y 가 될 수 있는 수 중 가장 큰 것은?",
+            "answer": {
+              "kind": "number",
+              "value": 13
+            },
+            "hints": [
+              "x + y = 14.",
+              "x 가 3 이나 9 이면 최빈값이 둘이 돼.",
+              "x = 1 부터 확인해."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "x = 1, y = **13**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
