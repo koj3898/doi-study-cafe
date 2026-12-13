@@ -38,7 +38,8 @@ export type EventKind =
   | "gifted4"
   | "challenge"
   | "wrong"
-  | "goal";
+  | "goal"
+  | "unittest";
 
 /** 받을 만한 포인트 하나. key 가 같으면 한 번만 준다. */
 export type PointEvent = { key: string; kind: EventKind; points: number; day: string; node_id: string | null };
@@ -228,7 +229,7 @@ export function deservedEvents({ attempts, progress, passRules, existing, now, c
   return out;
 }
 
-const CAP_FREE = new Set<EventKind>(["challenge", "goal"]);
+const CAP_FREE = new Set<EventKind>(["challenge", "goal", "unittest"]);
 
 /**
  * 이미 받은 것은 빼고, 하루 상한을 넘는 것은 그날 더 주지 않는다.
