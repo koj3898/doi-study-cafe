@@ -1,0 +1,626 @@
+{
+  "id": "m.m2.func.meaning",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "change-relation",
+  "title": "함수와 일차함수",
+  "summary": "x 의 값이 하나 정해지면 y 의 값이 오직 하나 정해지는 관계가 있을 때 y 를 x 의 함수라 하고 y = f(x) 로 나타낸다. x 의 값에 대응하는 y 의 값 f(x) 를 함숫값이라 한다. y = ax + b (a ≠ 0) 처럼 y 가 x 에 대한 일차식으로 나타내어지는 함수를 일차함수라고 한다.",
+  "prerequisites": [
+    "m.m1.coord.direct"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "x 의 값 하나에 y 의 값이 **오직 하나** 정해지면 y 를 x 의 **함수**라고 하고 y = f(x) 로 나타내. f(2) 는 x = 2 일 때의 y 값(**함숫값**)이야."
+        },
+        {
+          "type": "text",
+          "md": "y = ax + b (a ≠ 0) 처럼 y 가 x 의 **일차식**이면 **일차함수**야. 예: y = 2x − 1"
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "다음 중 y 가 x 의 함수인 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "자연수 x 의 약수 y",
+              "자연수 x 보다 작은 자연수 y",
+              "한 개 500 원인 지우개 x 개의 값 y 원"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "x = 6 일 때 약수는 몇 개일까?",
+            "지우개 3 개의 값은 하나로 정해져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "function-one-to-many"
+            },
+            {
+              "value": 1,
+              "misconception": "function-one-to-many"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "f(x) = −2x + 5 일 때 f(−3) 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 11,
+            "signed": true
+          },
+          "hints": [
+            "f(−3) = −2 × (−3) + 5.",
+            "(−2) × (−3) = 6."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -1,
+              "misconception": "function-value-substitute-wrong"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "다음 중 일차함수인 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "y = 3",
+              "y = 2x − 1",
+              "$y = \\frac{2}{x}$"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "x 의 차수가 1 인 식을 찾아.",
+            "x 가 분모에 있으면 일차식이 아니야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "linear-form-check"
+            },
+            {
+              "value": 2,
+              "misconception": "linear-form-check"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "함숫값을 알면 식 속 **모르는 수**를 찾을 수 있어. f(2) = 7 이면 x 에 2, f(x) 에 7 을 넣어."
+        },
+        {
+          "type": "text",
+          "md": "일차함수인지는 식을 **정리한 뒤** 판단해. y = 2(x − 1) − 2x + 3 은 정리하면 y = 1 이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "f(x) = ax + 1 에서 f(2) = 7 일 때 a 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "2a + 1 = 7."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "y = 2(x − 1) − 2x + 3 은 일차함수일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "일차함수이다",
+              "일차함수가 아니다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "괄호를 풀고 정리해 봐.",
+            "2x − 2x = 0."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "linear-form-check"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "자연수 x 의 약수의 개수를 y 라 할 때, y 가 x 의 함수인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "x 를 하나 정하면 약수의 개수는 하나로 정해진다고 했나요?",
+              "예를 들어 x = 6 이면 y = 4 처럼 보였나요?",
+              "'약수' 는 여러 개지만 '약수의 개수' 는 하나라는 차이를 말했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "일정하게 늘거나 줄어드는 양은 일차함수로 나타내. **처음 양**이 b, **1 만큼마다 변하는 양**이 a 야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "물 20 L 가 든 물통에서 1 분에 2 L 씩 물이 빠져. x 분 후 남은 물의 양을 y L 라 하면 y = 20 − 2x 야. 6 분 후 남은 물은 몇 L 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "x = 6 을 넣어.",
+            "20 − 12."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "지면의 기온이 20 °C 이고 1 km 올라갈 때마다 기온이 6 °C 씩 낮아져. 높이 x km 에서의 기온 y °C 는 y = 20 − 6x 야. 높이 5 km 에서의 기온은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -10,
+            "signed": true
+          },
+          "hints": [
+            "x = 5 를 넣어.",
+            "20 − 30."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "휴대폰 배터리가 100 % 에서 1 시간에 8 % 씩 줄어. x 시간 후 남은 양을 y % 라 하면 y = 100 − 8x 야. 배터리가 20 % 남는 것은 몇 시간 후일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "100 − 8x = 20.",
+            "8x = 80."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "함숫값 조건이 두 개면 식의 문자 **두 개**도 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "f(x) = −3x + 2 일 때 f(1) + f(−1) 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "f(1) = −1.",
+            "f(−1) = 5."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "f(x) = ax − 4 에서 f(−2) = 2 일 때 f(3) 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -13,
+            "signed": true
+          },
+          "hints": [
+            "−2a − 4 = 2 → a = −3.",
+            "f(3) = −9 − 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "function-value-substitute-wrong"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "f(x) = 2x + b 에서 f(1) = 5 일 때 f(b) 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 9,
+            "signed": true
+          },
+          "hints": [
+            "2 + b = 5 → b = 3.",
+            "f(3) 을 구해."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "y = (a − 2)x + 3 이 일차함수가 아닐 때 a 의 값은?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "x 의 계수가 0 이면 일차함수가 아니야.",
+            "a − 2 = 0."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "f(x) = 4x − 1 에서 f(a) = 11 일 때 a 의 값은?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "4a − 1 = 11."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "함숫값을 다시 함수에 넣을 수도 있어. f(g(1)) 은 g(1) 을 먼저 구한 뒤 f 에 넣어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "f(x) = 2x + 1, g(x) = −x + 4 일 때 f(g(1)) 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "g(1) = 3.",
+            "f(3)."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "일차함수 f(x) = ax + b 에서 f(0) = 3, f(2) = −1 일 때 f(5) 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -7,
+            "signed": true
+          },
+          "hints": [
+            "f(0) = b = 3.",
+            "2a + 3 = −1 → a = −2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "f(x) 기호의 탄생",
+      "md": "함숫값을 f(x) 처럼 쓰는 방법은 1734 년쯤 스위스의 수학자 오일러가 쓰기 시작했어. f 는 '기능' 을 뜻하는 라틴어 functio 의 첫 글자야.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Function_(mathematics)"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "함수 상자 맞히기",
+      "md": "어떤 상자에 2 를 넣으면 7, 5 를 넣으면 13 이 나와. 이 상자가 일차함수라면 10 을 넣으면 몇이 나올까? 넣은 수가 3 커질 때 나온 수가 얼마나 커지는지부터 봐!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "function-one-to-many",
+      "description": "x 하나에 y 가 여러 개 대응하는 관계도 함수라고 봄",
+      "hint": "x 의 값마다 y 의 값이 몇 개인지 표를 만들어 세게 한다."
+    },
+    {
+      "id": "function-value-substitute-wrong",
+      "description": "f(a) 를 구할 때 a 를 괄호 없이 대입해 부호나 계산을 틀림",
+      "hint": "f(x) 의 x 자리에 괄호를 먼저 치고 그 안에 a 를 넣게 한다."
+    },
+    {
+      "id": "linear-form-check",
+      "description": "x 의 계수가 0 이 되거나 x 가 분모에 있는 식도 일차함수로 봄",
+      "hint": "식을 y = (x 의 식) 으로 정리한 뒤 x 의 차수가 1 이고 계수가 0 이 아닌지 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "함숫값을 **계산**해 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "x 의 값이 1, 2, 3, 4, 5 이고, f(x) 는 x 를 3 으로 나눈 나머지야. f(1) + f(2) + f(3) + f(4) + f(5) 의 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "3 을 3 으로 나눈 나머지는 0.",
+              "나머지: 1, 2, 0, 1, 2.",
+              "모두 더해."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "1 + 2 + 0 + 1 + 2 = **6**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "f(x) = 3x − 5 에서 f(a) = a 를 만족하는 a 의 값을 기약분수로 나타내 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                5,
+                2
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "signed": true
+            },
+            "hints": [
+              "f(a) = 3a − 5.",
+              "3a − 5 = a.",
+              "2a = 5."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "a = **$\\frac{5}{2}$**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "일차함수 f(x) = ax + b 에서 f(1) = 2, f(3) = 8 일 때 f(10) 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 29,
+              "signed": true
+            },
+            "hints": [
+              "a + b = 2, 3a + b = 8.",
+              "a = 3, b = −1.",
+              "f(10) = 30 − 1."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**29**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**식을 바꿔** 함숫값을 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "함수 f 가 f(x + 1) = 2x + 5 를 만족할 때 f(3) 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 9,
+              "signed": true
+            },
+            "hints": [
+              "x + 1 = 3 이 되는 x 는?",
+              "x = 2.",
+              "2 × 2 + 5."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**9**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "일차함수 f(x) = ax + b 에서 f(2) − f(−1) = 9, f(0) = −4 일 때 f(−2) 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -10,
+              "signed": true
+            },
+            "hints": [
+              "f(2) − f(−1) = 3a.",
+              "a = 3, b = −4.",
+              "f(−2) = −6 − 4."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**−10**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "f(x) = 2x − 3 일 때 f(1) + f(2) + f(3) + ⋯ + f(10) 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 80,
+              "signed": true
+            },
+            "hints": [
+              "2 × (1 + 2 + ⋯ + 10) − 3 × 10.",
+              "1 + ⋯ + 10 = 55.",
+              "110 − 30."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**80**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **함수의 성질**로 추리해."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "일차함수 f(x) = ax + b 가 모든 x 에 대해 f(x + 1) − f(x) = 4 이고 f(f(0)) = 15 일 때 b 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "f(x + 1) − f(x) = a.",
+              "a = 4 이고 f(0) = b.",
+              "f(b) = 4b + b = 15."
+            ],
+            "tags": [
+              "logic",
+              "proof"
+            ],
+            "solution": "5b = 15 → b = **3**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "자연수 x 에 대해 f(x) 는 x 를 4 로 나눈 나머지야. f(1) + f(2) + ⋯ + f(50) 의 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 75
+            },
+            "hints": [
+              "4 개씩 1, 2, 3, 0 이 되풀이, 합 6.",
+              "50 = 4 × 12 + 2.",
+              "6 × 12 + 1 + 2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**75**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "일차함수 f 에 대해 f(1) = 3, f(f(1)) = 7 일 때 f(5) 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 11,
+              "signed": true
+            },
+            "hints": [
+              "f(f(1)) = f(3) = 7.",
+              "f(1) = 3, f(3) = 7 → 기울기 2.",
+              "f(x) = 2x + 1."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**11**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

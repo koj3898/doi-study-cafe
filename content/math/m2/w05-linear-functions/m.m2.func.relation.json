@@ -1,0 +1,762 @@
+{
+  "id": "m.m2.func.relation",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "change-relation",
+  "title": "일차함수와 일차방정식",
+  "summary": "미지수가 두 개인 일차방정식 ax + by + c = 0 (b ≠ 0) 의 그래프는 일차함수 y = −(a/b)x − c/b 의 그래프와 같은 직선이다. x = p 의 그래프는 y 축에 평행한 직선, y = q 의 그래프는 x 축에 평행한 직선이다. 연립방정식의 해는 두 그래프의 교점의 좌표이고, 두 그래프가 평행하면 해가 없으며 일치하면 해가 무수히 많다.",
+  "prerequisites": [
+    "m.m2.func.equation",
+    "m.m2.system.solve"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "일차방정식 2x − y + 3 = 0 은 y = 2x + 3 으로 바꿀 수 있어. 그래서 일차방정식의 그래프도 **직선**이야."
+        },
+        {
+          "type": "text",
+          "md": "x = 2 의 그래프는 점 (2, 0) 을 지나고 **y 축에 평행한** 세로선, y = 2 의 그래프는 **x 축에 평행한** 가로선이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "일차방정식 2x − y + 3 = 0 을 y = ax + b 꼴로 나타낼 때 a + b 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "y = 2x + 3."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "방정식 x = 2 의 그래프를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "점 (2, 0) 을 지나고 y 축에 평행한 직선",
+              "점 (0, 2) 를 지나고 x 축에 평행한 직선",
+              "원점을 지나는 직선"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "x 좌표가 항상 2 인 점들을 찍어 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "vertical-horizontal-confuse"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "그림은 두 일차방정식 x − y = −1, x + y = 3 의 그래프야. 연립방정식 x − y = −1, x + y = 3 의 해에서 y 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "visual": {
+            "type": "visual",
+            "tool": "coord-plane",
+            "config": {
+              "xMin": -6,
+              "xMax": 6,
+              "yMin": -6,
+              "yMax": 6,
+              "polylines": [
+                {
+                  "points": [
+                    [
+                      -6,
+                      -5
+                    ],
+                    [
+                      5.0,
+                      6
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      -3.0,
+                      6
+                    ],
+                    [
+                      6,
+                      -3
+                    ]
+                  ]
+                }
+              ],
+              "points": [
+                {
+                  "x": 1,
+                  "y": 2
+                }
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "두 직선이 만나는 점을 봐.",
+            "교점 (1, 2)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "연립방정식의 해 = 두 그래프의 **교점의 좌표**. 두 그래프가 **평행**하면 해가 없고, **일치**하면 해가 무수히 많아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "연립방정식의 해는 두 일차방정식의 그래프에서 무엇과 같을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "교점의 좌표",
+              "y 절편",
+              "x 절편"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "해는 두 식을 동시에 만족해.",
+            "두 직선 위에 동시에 있는 점은?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "intersection-not-solution"
+            },
+            {
+              "value": 2,
+              "misconception": "intersection-not-solution"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "연립방정식 y = 2x + 1, y = 2x − 3 의 해를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "한 쌍이다",
+              "무수히 많다",
+              "없다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "두 그래프의 기울기를 비교해.",
+            "기울기가 같고 y 절편이 달라 → 평행."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "연립방정식 x + y = 4, 2x − y = 2 의 해를 그래프로 구하는 방법을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "두 식을 y = −x + 4, y = 2x − 2 로 바꿔 직선을 그렸나요?",
+              "두 직선의 교점 (2, 2) 를 찾았나요?",
+              "교점의 좌표가 해 x = 2, y = 2 라고 하고 두 식에 넣어 확인했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 가지 선택의 **비용이나 양을 그래프로 그리면** 교점에서 둘이 같아져."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "데이터 x GB 를 쓸 때 A 요금제는 y = 1000x + 10000 원, B 요금제는 y = 2000x 원이야. 두 요금이 같아지는 데이터 양은 몇 GB 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "1000x + 10000 = 2000x.",
+            "두 그래프의 교점."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "동생이 집에서 분속 40 m 로 출발하고 5 분 뒤 형이 같은 길로 분속 60 m 로 따라갔어. 형이 출발한 지 몇 분 후에 동생을 따라잡을까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "형 출발 후 x 분: 형 60x m, 동생 40(x + 5) m.",
+            "60x = 40x + 200."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "그림은 두 물통 A, B 의 x 분 후 물의 양 y L 를 나타낸 그래프야. A 는 y = 50 − 2x, B 는 y = 20 + x 야. 두 물통의 물의 양이 같아지는 것은 몇 분 후일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "coord-plane",
+            "config": {
+              "xMin": 0,
+              "xMax": 25,
+              "yMin": 0,
+              "yMax": 50,
+              "xStep": 5,
+              "yStep": 10,
+              "xLabel": "시간(분)",
+              "yLabel": "물의 양(L)",
+              "polylines": [
+                {
+                  "points": [
+                    [
+                      0,
+                      50
+                    ],
+                    [
+                      25,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      0,
+                      20
+                    ],
+                    [
+                      25,
+                      45
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "50 − 2x = 20 + x.",
+            "3x = 30."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "교점은 연립방정식으로, **넓이**는 교점과 절편으로 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "두 직선 x + y = 5, 2x − y = 1 의 교점을 (a, b) 라 할 때 a − b 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "더하면 3x = 6.",
+            "(2, 3)."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "일차방정식 ax + 2y = 6 의 그래프의 기울기가 −2 일 때 a 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "y = $-\\frac{a}{2}$x + 3.",
+            "$-\\frac{a}{2} = -2$."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "두 직선 y = x + 2, y = −2x + 8 과 x 축으로 둘러싸인 삼각형의 넓이는?",
+          "visual": {
+            "type": "visual",
+            "tool": "coord-plane",
+            "config": {
+              "xMin": -8,
+              "xMax": 8,
+              "yMin": -8,
+              "yMax": 8,
+              "polylines": [
+                {
+                  "points": [
+                    [
+                      -8,
+                      -6
+                    ],
+                    [
+                      6.0,
+                      8
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      -0.0,
+                      8
+                    ],
+                    [
+                      8,
+                      -8
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "x 절편은 −2 와 4 → 밑변 6.",
+            "교점: x + 2 = −2x + 8 → (2, 4).",
+            "높이 4."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "두 직선 x = −3 과 y = 2 의 교점을 (a, b) 라 할 때 a + b 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "x = −3 위의 점은 x 좌표가 −3.",
+            "y = 2 위의 점은 y 좌표가 2."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "연립방정식 ax − y = 2, 3x + y = b 의 해가 무수히 많을 때 a + b 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -5,
+            "signed": true
+          },
+          "hints": [
+            "y = ax − 2, y = −3x + b.",
+            "두 직선이 일치해야 해.",
+            "a = −3, b = −2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "세로선·가로선과 일반 직선이 함께 있어도 **꼭짓점**을 구하면 넓이를 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "세 직선 x = 1, y = −1, y = x + 2 로 둘러싸인 삼각형의 넓이는?",
+          "visual": {
+            "type": "visual",
+            "tool": "coord-plane",
+            "config": {
+              "xMin": -6,
+              "xMax": 6,
+              "yMin": -6,
+              "yMax": 6,
+              "polylines": [
+                {
+                  "points": [
+                    [
+                      -6,
+                      -4
+                    ],
+                    [
+                      4.0,
+                      6
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      1,
+                      -6
+                    ],
+                    [
+                      1,
+                      6
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      -6,
+                      -1
+                    ],
+                    [
+                      6,
+                      -1
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "꼭짓점: (1, −1), (1, 3), (−3, −1).",
+            "직각삼각형, 두 변 4, 4."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "세 직선 x + y = 3, 2x − y = 0, ax + y = 5 가 한 점에서 만날 때 a 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "앞의 두 직선의 교점: (1, 2).",
+            "a + 2 = 5."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "좌표로 도형을 계산하다",
+      "md": "1637 년 데카르트는 점을 두 수의 짝으로 나타내면 직선과 곡선을 식으로 다룰 수 있다는 생각을 책에 실었어. 덕분에 '두 직선이 만나는 점' 같은 도형 문제를 연립방정식으로 풀 수 있게 되었지.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cartesian_coordinate_system"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "세 직선의 삼각형",
+      "md": "y = x, y = −x, y = 4 를 좌표평면에 그려 봐. 어떤 모양의 삼각형이 생길까? 넓이를 예상한 뒤 꼭짓점을 구해 확인해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "vertical-horizontal-confuse",
+      "description": "x = p 와 y = q 의 그래프를 가로·세로 반대로 생각함",
+      "hint": "x = 2 를 만족하는 점 (2, 0), (2, 1), (2, −3) 을 찍어 세로선이 되는 것을 확인하게 한다."
+    },
+    {
+      "id": "intersection-not-solution",
+      "description": "연립방정식의 해와 두 그래프의 교점을 연결하지 못함",
+      "hint": "교점의 좌표를 두 식에 각각 넣어 둘 다 참인지 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**가로선·세로선**과 교점."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "네 직선 x = 2, x = 5, y = 0, y = 4 로 둘러싸인 도형의 넓이는?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "가로 5 − 2 = 3.",
+              "세로 4.",
+              "직사각형."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "3 × 4 = **12**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "직선 2x + y = k 가 두 직선 y = x, y = −x + 4 의 교점을 지날 때 k 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 6,
+              "signed": true
+            },
+            "hints": [
+              "x = −x + 4 → x = 2.",
+              "교점 (2, 2).",
+              "2 × 2 + 2."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**6**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "연립방정식 x + 2y = 4, 2x + ay = 3 의 해가 없을 때 a 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "두 직선이 평행해야 해.",
+              "첫 식 × 2: 2x + 4y = 8.",
+              "상수항은 다르니 a = 4 이면 평행."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "a = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "교점으로 **넓이와 둘레**를."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "두 직선 y = 2x + 4, y = −x + 7 과 y 축으로 둘러싸인 삼각형의 넓이는?",
+            "answer": {
+              "kind": "number",
+              "value": 1.5
+            },
+            "hints": [
+              "y 축 위의 두 점: (0, 4), (0, 7) → 밑변 3.",
+              "교점: 2x + 4 = −x + 7 → x = 1.",
+              "높이 1."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "3 × 1 ÷ 2 = **1.5**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "두 직선 ax + y = 1, x − y = b 의 교점이 (2, −1) 일 때 a + b 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "2a − 1 = 1.",
+              "2 − (−1) = b.",
+              "a = 1, b = 3."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**4**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "직선 y = −x + 6 위의 제1사분면의 점 P 에서 x 축, y 축에 수선을 내려 만든 직사각형의 둘레는?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "P(a, b) 이면 가로 a, 세로 b.",
+              "b = −a + 6 → a + b = 6.",
+              "둘레 = 2(a + b)."
+            ],
+            "tags": [
+              "geometry",
+              "proof"
+            ],
+            "solution": "**12** (P 가 어디에 있어도 같아)."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **넓이**를 나누는 직선."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "fraction",
+            "prompt": "직선 y = ax 가 두 점 A(2, 6), B(6, 2) 를 잇는 선분과 만날 때, a 의 가장 큰 값과 가장 작은 값의 합을 기약분수로 나타내 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                10,
+                3
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
+            },
+            "hints": [
+              "원점과 A 를 지날 때 a = 3.",
+              "원점과 B 를 지날 때 a = $\\frac{1}{3}$.",
+              "그 사이면 만나."
+            ],
+            "tags": [
+              "logic",
+              "geometry"
+            ],
+            "solution": "3 + $\\frac{1}{3}$ = **$\\frac{10}{3}$**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "세 직선 y = x, y = −x, y = 4 로 둘러싸인 삼각형의 넓이는?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "y = x 와 y = 4 의 교점은 (4, 4).",
+              "y = −x 와 y = 4 의 교점은 (−4, 4), 세 직선은 원점에서도 만나.",
+              "밑변 8, 높이 4."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**16**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "직선 y = −2x + 8 과 x 축, y 축으로 둘러싸인 삼각형의 넓이를 원점을 지나는 직선 y = ax 가 이등분할 때 a 의 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "삼각형의 꼭짓점: (0, 0), (4, 0), (0, 8).",
+              "원점을 지나 넓이를 이등분하려면 마주 보는 변의 중점을 지나.",
+              "중점 (2, 4)."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "a = **2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

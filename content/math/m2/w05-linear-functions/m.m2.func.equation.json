@@ -1,0 +1,626 @@
+{
+  "id": "m.m2.func.equation",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "change-relation",
+  "title": "일차함수의 식 구하기",
+  "summary": "일차함수의 식 y = ax + b 는 기울기와 y 절편, 기울기와 지나는 한 점, 지나는 두 점, x 절편과 y 절편 중 하나가 주어지면 구할 수 있다. 두 점이 주어지면 먼저 기울기를 구한 뒤 한 점을 대입해 b 를 구한다. 일정하게 변하는 두 양의 관계를 일차함수로 나타내 생활 문제를 해결한다.",
+  "prerequisites": [
+    "m.m2.func.graph"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**기울기 a, y 절편 b** → 바로 y = ax + b."
+        },
+        {
+          "type": "text",
+          "md": "**기울기 a 와 한 점** → y = ax + b 에 점의 좌표를 넣어 b 를 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "기울기가 3 이고 y 절편이 −2 인 직선을 y = ax + b 라 할 때 a + b 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "a = 3, b = −2."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "기울기가 −2 이고 점 (1, 5) 를 지나는 직선의 y 절편은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "5 = −2 × 1 + b."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "두 점 (0, 1), (2, 7) 을 지나는 직선의 기울기는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "$\\frac{7 - 1}{2 - 0}$."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**두 점**이 주어지면 ① 기울기를 구하고 ② 한 점을 넣어 b 를 구해."
+        },
+        {
+          "type": "text",
+          "md": "**x 절편 p, y 절편 q** 는 두 점 (p, 0), (0, q) 를 지나는 것과 같아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "두 점 (1, 2), (3, 8) 을 지나는 직선을 y = ax + b 라 할 때 b 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "기울기 $\\frac{8 - 2}{3 - 1} = 3$.",
+            "2 = 3 + b."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "slope-sign-order"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "x 절편이 2, y 절편이 −4 인 직선의 기울기는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "두 점 (2, 0), (0, −4).",
+            "$\\frac{-4 - 0}{0 - 2}$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.5,
+              "misconception": "slope-inverted"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "두 점 (1, 1), (3, 5) 를 지나는 일차함수의 식을 구하는 과정을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "기울기를 $\\frac{5 - 1}{3 - 1} = 2$ 로 구했나요?",
+              "y = 2x + b 에 (1, 1) 을 넣어 b = −1 을 구했나요?",
+              "y = 2x − 1 이라고 답하고 (3, 5) 로 확인했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 순간의 값을 알면 **일차함수 식**을 세워 다른 순간도 예측할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "용수철에 x g 의 추를 달면 길이가 y cm 가 되고 y 는 x 의 일차함수야. 아무것도 달지 않으면 10 cm, 20 g 을 달면 14 cm 야. 50 g 을 달면 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "1 g 마다 $\\frac{4}{20} = 0.2$ cm 늘어.",
+            "y = 0.2x + 10."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "어떤 택시의 요금 y 원은 거리 x km 에 대한 일차함수야. 2 km 에 5000 원, 6 km 에 9000 원이면 10 km 에는 몇 원일까?",
+          "answer": {
+            "kind": "number",
+            "value": 13000
+          },
+          "hints": [
+            "4 km 에 4000 원 → 1 km 에 1000 원.",
+            "y = 1000x + 3000."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "물을 데우기 시작한 지 2 분 후 30 °C, 5 분 후 48 °C 였어. 온도가 일정하게 오른다면 처음 물의 온도는 몇 °C 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "3 분에 18 °C → 1 분에 6 °C.",
+            "30 − 2 × 6."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "intercept-swap"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**평행**하면 기울기가 같고, **y 축 위에서 만나면** y 절편이 같아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "y = 2x + 3 의 그래프와 평행하고 점 (2, 1) 을 지나는 직선의 y 절편은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          },
+          "hints": [
+            "기울기 2.",
+            "1 = 4 + b."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "y 절편이 y = −x + 5 의 그래프와 같고, x 절편이 −5 인 직선의 기울기는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "두 점 (0, 5), (−5, 0).",
+            "$\\frac{0 - 5}{-5 - 0}$."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "그림의 직선을 y = ax + b 라 할 때 ab 의 값은? (직선은 두 점 (−2, 0), (0, 4) 를 지나.)",
+          "visual": {
+            "type": "visual",
+            "tool": "coord-plane",
+            "config": {
+              "xMin": -6,
+              "xMax": 6,
+              "yMin": -6,
+              "yMax": 6,
+              "polylines": [
+                {
+                  "points": [
+                    [
+                      -5.0,
+                      -6
+                    ],
+                    [
+                      1.0,
+                      6
+                    ]
+                  ]
+                }
+              ],
+              "points": [
+                {
+                  "x": -2,
+                  "y": 0
+                },
+                {
+                  "x": 0,
+                  "y": 4
+                }
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "기울기 $\\frac{4 - 0}{0 - (-2)} = 2$.",
+            "y 절편 4."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "길이 30 cm 인 양초에 불을 붙이면 5 분마다 2 cm 씩 일정하게 짧아져. 남은 길이가 10 cm 가 되는 것은 불을 붙이고 몇 분 후일까?",
+          "answer": {
+            "kind": "number",
+            "value": 50
+          },
+          "hints": [
+            "1 분에 0.4 cm.",
+            "y = 30 − 0.4x = 10."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "세 점 (1, 2), (3, 6), (−1, k) 가 한 직선 위에 있을 때 k 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "기울기 $\\frac{6 - 2}{3 - 1} = 2$.",
+            "y = 2x."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "일차함수로 나타내면 **0 이 되는 때**(x 절편)나 **만나는 때**를 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "400 m 떨어진 A, B 가 서로를 향해 동시에 출발해. A 는 분속 60 m, B 는 분속 40 m 로 걸어. x 분 후 두 사람 사이 거리를 y m 라 하면 y = 400 − 100x 야. 두 사람은 몇 분 후 만날까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "y = 0 이 되는 x.",
+            "100x = 400."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "물탱크의 물 높이 y cm 는 물을 빼기 시작한 지 x 분 후에 대한 일차함수야. 3 분 후 27 cm, 7 분 후 15 cm 였어. 물이 다 빠지는 것은 몇 분 후일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "4 분에 12 cm → 기울기 −3.",
+            "y = −3x + 36.",
+            "y = 0."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "실험 그래프로 예측하기",
+      "md": "과학 시간에 측정한 점들이 거의 한 직선 위에 있으면, 그 직선의 식을 구해 측정하지 않은 값도 예측해. 용수철 저울은 늘어난 길이가 무게에 대한 일차함수라는 성질로 무게를 재.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "직선 두 개로 지름길",
+      "md": "좌표평면에서 (0, 6) 과 (6, 0) 을 잇는 직선과 (0, 0), (6, 6) 을 잇는 직선의 식을 구하고, 두 직선이 어디서 만나는지 맞혀 봐. 그림을 그려 확인해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "slope-inverted",
+      "description": "기울기를 (x 의 증가량) ÷ (y 의 증가량) 으로 거꾸로 구함",
+      "hint": "그래프에서 오른쪽으로 1 칸 갈 때 위아래로 몇 칸 움직이는지 세게 한다."
+    },
+    {
+      "id": "slope-sign-order",
+      "description": "두 점으로 기울기를 구할 때 분자와 분모의 빼는 순서를 다르게 함",
+      "hint": "분자와 분모 모두 '둘째 점 − 첫째 점' 순서로 쓰게 한다."
+    },
+    {
+      "id": "intercept-swap",
+      "description": "x 절편과 y 절편을 바꿔 구함",
+      "hint": "x 절편은 y = 0 일 때의 x, y 절편은 x = 0 일 때의 y 라는 것을 좌표 (□, 0), (0, □) 로 쓰게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "조건으로 **식**을 완성해 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "두 점 (−1, 4), (2, −2) 를 지나는 직선과 평행하고 점 (3, 1) 을 지나는 직선의 y 절편은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 7,
+              "signed": true
+            },
+            "hints": [
+              "평행하면 기울기가 같아.",
+              "기울기 $\\frac{-2 - 4}{2 - (-1)} = -2$.",
+              "1 = −2 × 3 + b."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "b = **7**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "네 점 (0, 0), (6, 0), (6, 4), (0, 4) 를 꼭짓점으로 하는 직사각형의 넓이를 이등분하고 원점을 지나는 직선의 기울기를 기약분수로 나타내 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                2,
+                3
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "signed": true
+            },
+            "hints": [
+              "직사각형의 넓이를 이등분하는 직선은 중심을 지나.",
+              "중심은 (3, 2).",
+              "$\\frac{2}{3}$."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**$\\frac{2}{3}$**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "일차함수 y = ax + b 의 그래프가 점 (2, 5) 를 지나고 x 절편이 −3 일 때 a + b 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "두 점 (−3, 0), (2, 5).",
+              "기울기 1.",
+              "b = 3."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "생활 문제를 **식**으로."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "어떤 요금제에서 한 달 통화 시간 x 분에 대한 요금 y 원은 일차함수야. 100 분에 23000 원, 300 분에 29000 원이면 기본요금(0 분일 때)은 몇 원일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20000
+            },
+            "hints": [
+              "200 분 늘 때 6000 원 늘어.",
+              "1 분에 30 원.",
+              "100 분 요금 23000 원에서 100 × 30 을 빼."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**20000** 원."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "높이 x km 에서의 기온 y °C 가 일차함수야. 높이 1 km 에서 14 °C, 3 km 에서 2 °C 일 때, 기온이 −10 °C 인 곳은 높이 몇 km 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "2 km 에 12 °C 내려감 → 기울기 −6.",
+              "y = −6x + 20.",
+              "−6x + 20 = −10."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**5** km."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "y = 3x − 6 의 그래프와 x 축 위에서 만나고, y = −x + 1 의 그래프와 y 축 위에서 만나는 직선의 기울기를 기약분수로 나타내 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                -1,
+                2
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "signed": true
+            },
+            "hints": [
+              "x 축 위의 점: (2, 0).",
+              "y 축 위의 점: (0, 1).",
+              "$\\frac{1 - 0}{0 - 2}$."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**$-\\frac{1}{2}$**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **넓이를 나누는** 직선."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "fraction",
+            "prompt": "세 점 A(1, 1), B(5, 3), C(1, 7) 을 꼭짓점으로 하는 삼각형에서, 점 C 를 지나고 삼각형의 넓이를 이등분하는 직선의 y 절편을 기약분수로 나타내 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                19,
+                2
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "signed": true
+            },
+            "hints": [
+              "꼭짓점을 지나 넓이를 이등분하려면 마주 보는 변의 중점을 지나야 해.",
+              "AB 의 중점은 (3, 2).",
+              "(1, 7) 과 (3, 2) 를 지나는 직선: 기울기 $-\\frac{5}{2}$."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "7 = $-\\frac{5}{2}$ + b → b = **$\\frac{19}{2}$**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "점 P(a, b) 는 직선 y = 2x − 1 위에, 점 Q(b, a) 는 직선 y = −x + 7 위에 있어. a + b 의 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "b = 2a − 1.",
+              "Q 의 좌표를 넣으면 a = −b + 7.",
+              "곧 a + b = 7."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**7** (a = $\\frac{8}{3}$, b = $\\frac{13}{3}$)."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "기울기가 10 이하의 자연수이고 점 (2, 3) 을 지나며 y 절편이 음수인 직선은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "기울기 a 이면 y 절편은 3 − 2a.",
+              "3 − 2a < 0 → a ≥ 2.",
+              "a = 2, 3, …, 10."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "**9** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
