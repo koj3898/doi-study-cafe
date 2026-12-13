@@ -11,4 +11,8 @@ describe("toSpeech", () => {
     expect(toSpeech("(20 + 5) × 3")).toBe("(20 더하기 5) 곱하기 3");
     expect(toSpeech("54 ÷ □ × 4 = 24")).toBe("54 나누기 네모 곱하기 4 은 24");
   });
+
+  it("거듭제곱을 '의 몇 제곱'으로 읽는다", () => {
+    expect(toSpeech("$2^3 \\times 3^{2}$")).toBe("2의 3제곱 곱하기 3의 2제곱");
+  });
 });
