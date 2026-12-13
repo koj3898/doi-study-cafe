@@ -119,7 +119,7 @@ describe("T36 공간과 입체 정답", () => {
     const h = grid(N, "r2");
     expect(num(N, "r2")).toBe(3 * 2 * 4 - count(h));
     expect(num(N, "r3")).toBe(layer(grid(N, "r3"), 3) + layer(grid(N, "r3"), 4));
-    expect(num(N, "a2")).toBe(layer(grid(N, "a2"), 1));
+    expect(num(N, "a2")).toBe(layer(grid(N, "a2"), 2) + layer(grid(N, "a2"), 3));
     expect(num(N, "a3")).toBe(27 - count(grid(N, "a3")));
     const opts = [[4, 2, 1], [5, 1], [3, 3, 2]].map(sum);
     expect(choice(N, "a4").correct).toEqual([opts.indexOf(max(opts))]);
