@@ -65,7 +65,8 @@ export function ChallengeSession({ title, intro, problems, solved: solvedInit, t
     setBusy(true);
     // 채점 중에는 문제를 바꿀 수 없다 (다른 문제에 결과가 붙지 않게)
     const r = await submit(problem.id, response, hintLevel, startedAt.current ? Date.now() - startedAt.current : 0).catch((): ChallengeSubmit => ({ status: "invalid", feedbackKey: "invalid" }));
-    startedAt.current = Date.now();
+    // 서버에 시도가 저장된 경우만 다음 풀이 시간을 새로 잰다. invalid 는 앞서 공부한 시간을 유지한다.
+    if (r.status === "correct" || r.status === "wrong") startedAt.current = Date.now();
     setBusy(false);
     setLast(r);
     if (r.status === "correct") {
