@@ -96,7 +96,8 @@ function SignedNumberAnswer({ disabled, onChange }: { disabled: boolean; onChang
 export function parseNumberList(text: string): number[] | null {
   const parts = text.split(/[,\s]+/).filter(Boolean);
   if (parts.length === 0) return [];
-  const nums = parts.map(Number);
+  // 유니코드 빼기표(−, –)도 음수로 읽는다 (T41)
+  const nums = parts.map((p) => Number(p.replace(/^[−–]/, "-")));
   return nums.every((n) => Number.isFinite(n)) ? nums : null;
 }
 

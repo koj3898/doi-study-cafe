@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applySign, parseNumberInput } from "@/components/learn/AnswerInput";
+import { applySign, parseNumberInput, parseNumberList } from "@/components/learn/AnswerInput";
 
 describe("수 하나 입력 읽기 (T19)", () => {
   it("자연수와 소수", () => {
@@ -33,5 +33,14 @@ describe("수직선 글자 (T41)", () => {
     expect(formatMark([3, 4])).toBe("3/4");
     expect(formatMark([-2, 1])).toBe("−2");
     expect(formatMark([-5, 2])).toBe("−5/2");
+  });
+});
+
+describe("parseNumberList (T41 음수)", () => {
+  it("유니코드 빼기표가 섞인 목록도 읽는다", () => {
+    expect(parseNumberList("−3, 3")).toEqual([-3, 3]);
+    expect(parseNumberList("–2 -1 0")).toEqual([-2, -1, 0]);
+    expect(parseNumberList("1, 2")).toEqual([1, 2]);
+    expect(parseNumberList("3, x")).toBeNull();
   });
 });
