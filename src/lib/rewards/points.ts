@@ -73,13 +73,15 @@ export type AttemptTime = Pick<AttemptLite, "node_id" | "stage" | "problem_id" |
 
 export function dailyProgress(attempts: AttemptTime[], day: string): DailyProgress {
   const capMs = DAILY_GOAL.maxMinutesPerProblem * 60_000;
-  let ms = 0;
-  const problems = new Set<string>();
+  // 같은 문제를 여러 번 풀어도 그 문제의 시간은 합쳐서 최대 capMs 까지만
+  const perProblem = new Map<string, number>();
   for (const a of attempts) {
     if (!counted(a) || localDay(new Date(a.created_at), TIME_ZONE) !== day) continue;
-    ms += Math.min(Math.max(0, a.duration_ms ?? 0), capMs);
-    problems.add(`${a.node_id}|${a.stage}|${a.problem_id}`);
+    const k = `${a.node_id}|${a.stage}|${a.problem_id}`;
+    perProblem.set(k, Math.min(capMs, (perProblem.get(k) ?? 0) + Math.max(0, a.duration_ms ?? 0)));
   }
+  const problems = perProblem;
+  const ms = [...perProblem.values()].reduce((x, y) => x + y, 0);
   const minutes = Math.floor(ms / 60_000);
   return {
     day,
@@ -124,6 +126,7 @@ export function deservedEvents({ attempts, progress, passRules, existing, now, c
   // 오늘 목표 달성 판정용 (날짜별 누적)
   const goalMs = new Map<string, number>();
   const goalProblems = new Map<string, Set<string>>();
+  const problemMs = new Map<string, number>();
   const capMs = DAILY_GOAL.maxMinutesPerProblem * 60_000;
 
   // 문제별·날짜별 상태
@@ -143,9 +146,14 @@ export function deservedEvents({ attempts, progress, passRules, existing, now, c
       if (bonus) push({ key: `streak${n}:${d}`, kind: `streak${n}` as EventKind, points: bonus, day: d, node_id: null });
     }
 
-    const ms = (goalMs.get(d) ?? 0) + Math.min(Math.max(0, a.duration_ms ?? 0), capMs);
+    // 한 문제의 시간은 그날 여러 번 풀어도 합쳐서 capMs 까지만 (T63)
+    const pKey = `${node}|${a.stage}|${a.problem_id}`;
+    const used = problemMs.get(`${d}|${pKey}`) ?? 0;
+    const add = Math.min(Math.max(0, a.duration_ms ?? 0), capMs - used);
+    problemMs.set(`${d}|${pKey}`, used + add);
+    const ms = (goalMs.get(d) ?? 0) + add;
     goalMs.set(d, ms);
-    const gp = (goalProblems.get(d) ?? new Set<string>()).add(`${node}|${a.stage}|${a.problem_id}`);
+    const gp = (goalProblems.get(d) ?? new Set<string>()).add(pKey);
     goalProblems.set(d, gp);
     if (ms >= DAILY_GOAL.minutes * 60_000 && gp.size >= DAILY_GOAL.problems) {
       push({ key: `goal:${d}`, kind: "goal", points: POINTS.goalReached, day: d, node_id: null });
@@ -164,12 +172,13 @@ export function deservedEvents({ attempts, progress, passRules, existing, now, c
     const tryKey = `${node}|${a.stage}|${a.problem_id}|${d}`;
     const n = (tries.get(tryKey) ?? 0) + 1;
     tries.set(tryKey, n);
-    const probDay = `${a.problem_id}|${d}`;
+    // 노드·단계까지 같은 문제만 같은 문제로 본다 (다른 노드의 같은 id 는 다른 문제)
+    const probDay = tryKey;
 
     if (a.result === "wrong") {
       // 처음 틀린 한 번만 깎는다: 다시 도전하는 것은 손해가 없게 (T63)
       if (PENALTY_STAGES.has(a.stage) && !wrongBefore.has(probDay)) {
-        push({ key: `wrong:${node}:${a.problem_id}:${d}`, kind: "wrong", points: -POINTS.wrongPenalty, day: d, node_id: node });
+        push({ key: `wrong:${node}:${a.stage}:${a.problem_id}:${d}`, kind: "wrong", points: -POINTS.wrongPenalty, day: d, node_id: node });
       }
       wrongBefore.add(probDay);
     }

@@ -143,6 +143,10 @@ describe("오답 차감 (T63)", () => {
     expect(es.filter((e) => e.kind === "wrong")).toHaveLength(1);
     expect(POINTS.wrongPenalty).toBeGreaterThan(POINTS.correctFirstTry);
   });
+  it("다른 노드의 같은 문제 id 는 다른 문제라서 각각 깎는다", () => {
+    const es = run([a({ result: "wrong" }), a({ node_id: "m.other.node", result: "wrong", created_at: at("2027-03-10", "10:01") })]);
+    expect(es.filter((e) => e.kind === "wrong")).toHaveLength(2);
+  });
   it("심화·영재·올림피아드·단원 도전은 깎지 않는다", () => {
     for (const stage of ["deepen", "gifted1", "gifted4", "challenge"] as const) {
       expect(run([a({ stage, result: "wrong" })]).some((e) => e.kind === "wrong"), stage).toBe(false);
@@ -169,6 +173,14 @@ describe("오늘 목표 (T63)", () => {
   it("문제당 최대 5분까지만 시간을 센다", () => {
     const p = dailyProgress([timed(0, 3), timed(1, 30)], "2027-03-10");
     expect(p).toMatchObject({ minutes: 8, problems: 2, goalMinutes: DAILY_GOAL.minutes, goalProblems: DAILY_GOAL.problems, reached: false });
+  });
+  it("같은 문제를 여러 번 풀어도 그 문제 시간은 합쳐서 5분까지만, 목표 보너스도 같다", () => {
+    const again = (i: number, minutes: number, k: number) => ({ ...timed(i, minutes), created_at: new Date(Date.parse("2027-03-10T12:00:00+09:00") + k * 60_000).toISOString() });
+    expect(dailyProgress([timed(0, 3), again(0, 4, 1), again(0, 5, 2), timed(1, 2)], "2027-03-10")).toMatchObject({ minutes: 7, problems: 2 });
+    // 6문제를 5분씩 두 번(재시도 시간은 안 셈) + 시간 0인 14문제 → 30분, 20문제: 목표 아님
+    const capped = Array.from({ length: 6 }, (_, i) => [timed(i, 5), again(i, 5, 30 + i)]).flat().concat(Array.from({ length: 14 }, (_, i) => again(50 + i, 0, 60 + i)));
+    expect(dailyProgress(capped, "2027-03-10")).toMatchObject({ minutes: 30, problems: 20, reached: false });
+    expect(run(capped).some((e) => e.kind === "goal")).toBe(false);
   });
   it("다른 날 기록과 invalid 는 세지 않는다", () => {
     expect(dailyProgress([timed(0, 3, "2027-03-09"), a({ result: "invalid", duration_ms: 60_000 })], "2027-03-10")).toMatchObject({ minutes: 0, problems: 0 });
