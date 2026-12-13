@@ -21,10 +21,10 @@ export type CoordPlaneConfig = {
   curves?: CoordCurve[];
 };
 
-const BOX = 520;
+const BOX = 400;
 const PAD = 56;
-/** 학습 화면에서 줄어들어도 18px 이상이 되게 viewBox 단위 22 로 쓴다. */
-const FONT = 22;
+/** 1024px 태블릿 2단 화면(그림 칸 약 470px)에서도 글자가 18px 이상이 되게 그림 폭을 줄이고 글자를 viewBox 단위 24 로 쓴다. */
+const FONT = 24;
 
 /** 음수는 − 로 쓴다. */
 export function formatCoord(v: number): string {
