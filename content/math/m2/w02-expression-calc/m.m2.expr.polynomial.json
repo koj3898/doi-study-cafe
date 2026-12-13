@@ -1,11 +1,11 @@
 {
   "id": "m.m2.expr.polynomial",
-  "version": "0.1",
+  "version": "0.2",
   "subject": "math",
   "grade": "m2",
   "domain": "change-relation",
   "title": "다항식의 덧셈과 뺄셈",
-  "summary": "다항식은 괄호를 풀고 동류항끼리 계수를 더하거나 빼서 정리한다.",
+  "summary": "다항식의 덧셈과 뺄셈은 괄호를 풀고 동류항끼리 모아 계산한다. 괄호 앞이 − 이면 괄호 안 모든 항의 부호를 바꾼다. 차수가 가장 큰 항의 차수가 2 인 다항식을 이차식이라 하고, 차수가 다른 항은 동류항이 아니다.",
   "prerequisites": [
     "m.m1.expr.terms"
   ],
@@ -15,50 +15,66 @@
       "intro": [
         {
           "type": "text",
-          "md": "동류항끼리 모으고, 괄호 앞이 음수이면 괄호 안 모든 항의 부호를 바꿔."
+          "md": "다항식끼리 더하거나 뺄 때는 괄호를 풀고 **동류항**(문자와 차수가 같은 항)끼리 모아."
+        },
+        {
+          "type": "text",
+          "md": "$x^2 - 3x + 2$ 처럼 차수가 가장 큰 항의 차수가 2 인 다항식을 **이차식**이라고 해."
         }
       ],
       "problems": [
         {
           "id": "c1",
           "type": "number",
-          "prompt": "$(3x+2)+(5x-1)=ax+1$일 때 a는?",
+          "prompt": "$(3x + 2y) + (5x - 4y) = 8x + ky$ 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
           "answer": {
             "kind": "number",
-            "value": 8
+            "value": -2,
+            "signed": true
           },
           "hints": [
-            "계산 순서를 따라 식을 정리해 봐."
-          ],
-          "wrongAnswers": [
-            {
-              "value": 9,
-              "misconception": "polynomial-sign-distribute"
-            }
+            "y 의 동류항: 2y 와 −4y.",
+            "2 − 4."
           ]
         },
         {
           "id": "c2",
           "type": "number",
-          "prompt": "$(7a-4)-(2a+3)=ka-7$일 때 k는?",
+          "prompt": "$(7a - 4b) - (2a - 3b) = 5a + kb$ 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
           "answer": {
             "kind": "number",
-            "value": 5
+            "value": -1,
+            "signed": true
           },
           "hints": [
-            "계산 순서를 따라 식을 정리해 봐."
+            "괄호 앞이 − 라서 −3b 는 +3b 가 돼.",
+            "−4b + 3b."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -7,
+              "misconception": "polynomial-sign-distribute"
+            }
           ]
         },
         {
           "id": "c3",
-          "type": "number",
-          "prompt": "$4x+3x-2x=kx$일 때 k는?",
+          "type": "choice",
+          "prompt": "다음 중 x 에 대한 이차식을 골라 봐.",
           "answer": {
-            "kind": "number",
-            "value": 5
+            "kind": "choice",
+            "options": [
+              "2x + 1",
+              "$x^2 - 3x + 2$",
+              "$x^2 - x^2 + 5$"
+            ],
+            "correct": [
+              1
+            ]
           },
           "hints": [
-            "계산 순서를 따라 식을 정리해 봐."
+            "정리한 뒤 가장 큰 차수가 2 인지 봐.",
+            "$x^2 - x^2 = 0$."
           ]
         }
       ],
@@ -71,43 +87,73 @@
       "intro": [
         {
           "type": "text",
-          "md": "계산 법칙을 말로 설명하며 확인해 보자."
+          "md": "괄호 앞이 − 이면 괄호 안 **모든 항**의 부호가 바뀌어. $-(x^2 - 5x + 4) = -x^2 + 5x - 4$"
+        },
+        {
+          "type": "text",
+          "md": "$x^2$ 과 $x$ 는 문자는 같아도 차수가 달라서 **동류항이 아니야**."
         }
       ],
       "problems": [
         {
           "id": "p1",
           "type": "number",
-          "prompt": "$(2x+5)+(x-8)=kx-3$일 때 k는?",
+          "prompt": "$(2x^2 - 3x + 1) - (x^2 - 5x + 4) = x^2 + kx - 3$ 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
           "answer": {
             "kind": "number",
-            "value": 3
+            "value": 2,
+            "signed": true
           },
           "hints": [
-            "계산 순서를 따라 식을 정리해 봐."
+            "$-(x^2 - 5x + 4) = -x^2 + 5x - 4$.",
+            "−3x + 5x."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -8,
+              "misconception": "polynomial-sign-distribute"
+            }
           ]
         },
         {
           "id": "p2",
-          "type": "number",
-          "prompt": "$(6a-1)-(4a-5)=ka+4$일 때 k는?",
+          "type": "choice",
+          "prompt": "$3x^2 + 2x$ 를 간단히 한 것으로 옳은 것을 골라 봐.",
           "answer": {
-            "kind": "number",
-            "value": 2
+            "kind": "choice",
+            "options": [
+              "$5x^3$",
+              "$5x^2$",
+              "더 간단히 할 수 없다"
+            ],
+            "correct": [
+              2
+            ]
           },
           "hints": [
-            "계산 순서를 따라 식을 정리해 봐."
+            "$3x^2$ 과 $2x$ 는 차수가 같을까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "unlike-terms-combined"
+            },
+            {
+              "value": 1,
+              "misconception": "unlike-terms-combined"
+            }
           ]
         },
         {
           "id": "p3",
           "type": "explain",
-          "prompt": "이 계산에서 사용한 법칙을 설명해 봐.",
+          "prompt": "$(4x - 3y) - (x - 5y)$ 를 계산하는 과정을 설명해 봐.",
           "answer": {
             "kind": "self-check",
             "rubric": [
-              "괄호와 부호를 확인했나요?",
-              "같은 문자와 동류항을 올바르게 계산했나요?"
+              "괄호 앞이 − 라서 x − 5y 의 두 항 부호가 모두 바뀌어 −x + 5y 가 된다고 했나요?",
+              "동류항끼리 4x − x = 3x, −3y + 5y = 2y 로 모았나요?",
+              "답이 3x + 2y 라고 했나요?"
             ]
           }
         }
@@ -121,44 +167,56 @@
       "intro": [
         {
           "type": "text",
-          "md": "식의 값을 구해 실제 수량을 확인해 보자."
+          "md": "값이 정해지지 않은 물건값, 길이도 다항식으로 더하고 뺄 수 있어."
         }
       ],
       "problems": [
         {
           "id": "r1",
           "type": "number",
-          "prompt": "$(3x+4)+(2x-1)$에 x=2를 대입한 값은?",
+          "prompt": "공책은 한 권에 a 원, 연필은 한 자루에 b 원이야. 공책 3 권과 연필 5 자루 값에서 공책 1 권과 연필 2 자루 값을 빼면 (ka + 3b) 원이야. k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
           "answer": {
             "kind": "number",
-            "value": 13
+            "value": 2,
+            "signed": true
           },
           "hints": [
-            "계산 순서를 따라 식을 정리해 봐."
+            "(3a + 5b) − (a + 2b).",
+            "3a − a."
           ]
         },
         {
           "id": "r2",
           "type": "number",
-          "prompt": "$(5a+2)-(a-6)$에 a=3을 대입한 값은?",
+          "prompt": "가로가 (3x + 2) m, 세로가 (x + 4) m 인 직사각형 모양 화단의 둘레는 (kx + 12) m 야. k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
           "answer": {
             "kind": "number",
-            "value": 20
+            "value": 8,
+            "signed": true
           },
           "hints": [
-            "계산 순서를 따라 식을 정리해 봐."
+            "둘레 = 2 × (가로 + 세로).",
+            "가로 + 세로 = 4x + 6."
           ]
         },
         {
           "id": "r3",
           "type": "number",
-          "prompt": "$2x^2+3x^2-x^2$에 x=2를 대입한 값은?",
+          "prompt": "민지는 사탕을 (5a − 2) 개 가졌고, 준호는 민지보다 (a + 3) 개 적게 가졌어. 준호의 사탕이 (4a + k) 개일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
           "answer": {
             "kind": "number",
-            "value": 16
+            "value": -5,
+            "signed": true
           },
           "hints": [
-            "계산 순서를 따라 식을 정리해 봐."
+            "(5a − 2) − (a + 3).",
+            "−2 − 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "polynomial-sign-distribute"
+            }
           ]
         }
       ],
@@ -171,73 +229,109 @@
       "intro": [
         {
           "type": "text",
-          "md": "여러 계산 법칙을 함께 적용해 보자."
+          "md": "괄호가 여러 겹이면 **안쪽부터** 풀고, 분수 꼴이면 **통분**해서 계산해."
         }
       ],
       "problems": [
         {
           "id": "a1",
           "type": "number",
-          "prompt": "$(4x^2+3x)-(x^2-2x)=ax^2+5x$일 때 a는?",
+          "prompt": "$2(3x - y) - 3(x - 2y) = 3x + ky$ 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
           "answer": {
             "kind": "number",
-            "value": 3
+            "value": 4,
+            "signed": true
           },
           "hints": [
-            "계산 순서를 따라 식을 정리해 봐."
+            "$-3(x - 2y) = -3x + 6y$.",
+            "−2y + 6y."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -8,
+              "misconception": "polynomial-sign-distribute"
+            }
           ]
         },
         {
           "id": "a2",
           "type": "number",
-          "prompt": "$(2a^2-a+1)+(3a^2+4a-5)$의 $a$의 계수는?",
+          "prompt": "$4x - \\{2x - (3x - 1)\\} = kx - 1$ 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
           "answer": {
             "kind": "number",
-            "value": 3
+            "value": 5,
+            "signed": true
           },
           "hints": [
-            "계산 순서를 따라 식을 정리해 봐."
+            "안쪽부터: 2x − (3x − 1) = −x + 1.",
+            "4x − (−x + 1)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -1,
+              "misconception": "nested-bracket-order"
+            }
           ]
         },
         {
           "id": "a3",
           "type": "number",
-          "prompt": "$(7x^2-2x)-(3x^2+5x)$의 $x$의 계수는?",
+          "prompt": "어떤 식 A 에 $2x^2 - x + 3$ 을 더했더니 $5x^2 + 2x - 1$ 이 되었어. $A = 3x^2 + kx - 4$ 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
           "answer": {
             "kind": "number",
-            "value": -7
+            "value": 3,
+            "signed": true
           },
           "hints": [
-            "계산 순서를 따라 식을 정리해 봐."
+            "A = $(5x^2 + 2x - 1) - (2x^2 - x + 3)$.",
+            "2x − (−x) = 3x."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "polynomial-sign-distribute"
+            }
           ]
         },
         {
           "id": "a4",
           "type": "number",
-          "prompt": "$3(x+2)+2(x-1)=kx+4$일 때 k는?",
+          "prompt": "어떤 식에서 $x^2 - 3x + 2$ 를 빼야 할 것을 잘못하여 더했더니 $4x^2 + x - 5$ 가 되었어. 바르게 계산한 식이 $2x^2 + kx - 9$ 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
           "answer": {
             "kind": "number",
-            "value": 5
+            "value": 7,
+            "signed": true
           },
           "hints": [
-            "계산 순서를 따라 식을 정리해 봐."
+            "먼저 어떤 식 = $(4x^2 + x - 5) - (x^2 - 3x + 2) = 3x^2 + 4x - 7$.",
+            "바르게: $(3x^2 + 4x - 7) - (x^2 - 3x + 2)$.",
+            "4x + 3x."
           ]
         },
         {
           "id": "a5",
           "type": "number",
-          "prompt": "$5(a-1)-2(a+3)=ka-11$일 때 k는?",
+          "prompt": "$\\frac{x - 1}{2} - \\frac{2x - 3}{3} = \\frac{-x + k}{6}$ 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
           "answer": {
             "kind": "number",
-            "value": 3
+            "value": 3,
+            "signed": true
           },
           "hints": [
-            "계산 순서를 따라 식을 정리해 봐."
+            "통분: $\\frac{3(x - 1) - 2(2x - 3)}{6}$.",
+            "$-2(2x - 3) = -4x + 6$.",
+            "−3 + 6."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -9,
+              "misconception": "polynomial-sign-distribute"
+            }
           ]
         }
       ],
       "pass": {
-        "minCorrect": 3,
+        "minCorrect": 4,
         "of": 5
       }
     },
@@ -245,42 +339,80 @@
       "intro": [
         {
           "type": "text",
-          "md": "복잡한 식도 한 단계씩 정리해 보자."
+          "md": "식을 문자 A, B 로 놓으면 먼저 **A, B 로 간단히** 한 뒤 대입하는 게 편해."
         }
       ],
       "problems": [
         {
           "id": "d1",
           "type": "number",
-          "prompt": "$2x^2-(x^2-3x+1)$의 $x$의 계수는?",
+          "prompt": "$A = x^2 - 2x + 3$, $B = 2x^2 + x - 1$ 일 때 $2A - (A - B)$ 를 x 의 식으로 나타내면 $3x^2 + kx + 2$ 야. k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
           "answer": {
             "kind": "number",
-            "value": 3
+            "value": -1,
+            "signed": true
           },
           "hints": [
-            "계산 순서를 따라 식을 정리해 봐."
+            "2A − (A − B) = A + B.",
+            "−2x + x."
           ]
         },
         {
           "id": "d2",
           "type": "number",
-          "prompt": "$(x^2+2x+3)+(-x^2+4x-1)$의 상수항은?",
+          "prompt": "$(ax^2 + 3x - 2) - (2x^2 - bx + 5)$ 를 간단히 하면 $x^2 + 7x + c$ 야. a + b + c 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
           "answer": {
             "kind": "number",
-            "value": 2
+            "value": 0,
+            "signed": true
           },
           "hints": [
-            "계산 순서를 따라 식을 정리해 봐."
+            "$x^2$ 의 계수: a − 2 = 1.",
+            "x 의 계수: 3 + b = 7.",
+            "상수항: −2 − 5 = c."
           ]
         }
       ],
       "pass": {
-        "minCorrect": 1,
+        "minCorrect": 0,
         "of": 2,
         "optional": true
       }
     }
   },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "가게 장부와 다항식",
+      "md": "가게에서는 물건 종류별로 들어온 수와 나간 수를 따로 더하고 빼. 사과는 사과끼리, 배는 배끼리 정리하는 것처럼 다항식도 동류항끼리만 모아 계산해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "거꾸로 써도 99 의 배수",
+      "md": "세 자리 수를 하나 고르고, 숫자를 거꾸로 쓴 수와의 차를 구해 봐(예: 752 − 257). 여러 번 해 보면 결과가 늘 어떤 수의 배수야. 100a + 10b + c 로 놓고 까닭을 찾아봐!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "polynomial-sign-distribute",
+      "description": "괄호 앞의 음수를 괄호 안 일부 항에만 적용함",
+      "hint": "괄호를 풀 때 괄호 안 모든 항 위에 바뀐 부호를 하나씩 적게 한다."
+    },
+    {
+      "id": "unlike-terms-combined",
+      "description": "차수가 다른 항(x^2 과 x)을 동류항으로 보고 계산함",
+      "hint": "문자와 차수가 모두 같은 항에만 같은 색 밑줄을 긋게 한다."
+    },
+    {
+      "id": "nested-bracket-order",
+      "description": "여러 겹 괄호를 풀다가 안쪽 괄호의 부호를 놓침",
+      "hint": "가장 안쪽 괄호 ( ) 부터 { } 순서로 한 겹씩 풀어 새 줄에 적게 한다."
+    }
+  ],
   "gifted": {
     "tiers": [
       {
@@ -288,66 +420,69 @@
         "intro": [
           {
             "type": "text",
-            "md": "1단계 문자식 도전!"
+            "md": "식을 **세워서** 성질을 찾아봐."
           }
         ],
         "problems": [
           {
             "id": "g1-1",
             "type": "number",
-            "prompt": "$(8a^2-3a+2)-(5a^2+a-4)$의 $a^2$의 계수는?",
+            "prompt": "연속하는 세 홀수 2n − 1, 2n + 1, 2n + 3 의 합은 kn + 3 이야. k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
             "answer": {
               "kind": "number",
-              "value": 3
+              "value": 6,
+              "signed": true
             },
             "hints": [
-              "식을 한 단계씩 정리해.",
-              "계수와 지수를 따로 확인해.",
-              "계산 결과는 3이야."
+              "세 식을 더해.",
+              "n 의 계수: 2 + 2 + 2.",
+              "상수항: −1 + 1 + 3 = 3."
             ],
             "tags": [
-              "logic",
-              "pattern"
+              "pattern",
+              "proof"
             ],
-            "solution": "식을 정리하면 **3**."
+            "solution": "6n + 3 → **6**."
           },
           {
             "id": "g1-2",
             "type": "number",
-            "prompt": "$2(x^2+x)-3(x^2-x)$의 $x$의 계수는?",
+            "prompt": "두 자리 자연수의 십의 자리 숫자를 a, 일의 자리 숫자를 b 라 하자. 이 수와 두 숫자의 자리를 바꾼 수의 합은 k(a + b) 야. k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
             "answer": {
               "kind": "number",
-              "value": 5
+              "value": 11,
+              "signed": true
             },
             "hints": [
-              "식을 한 단계씩 정리해.",
-              "계수와 지수를 따로 확인해.",
-              "계산 결과는 5이야."
+              "처음 수 = 10a + b.",
+              "바꾼 수 = 10b + a.",
+              "합 = 11a + 11b."
             ],
             "tags": [
-              "logic",
-              "pattern"
+              "proof",
+              "number-theory"
             ],
-            "solution": "식을 정리하면 **5**."
+            "solution": "11(a + b) → **11**."
           },
           {
             "id": "g1-3",
             "type": "number",
-            "prompt": "$4a-(2a-(a-3))=ka-3$일 때 k는?",
+            "prompt": "두 자리 자연수에서 두 숫자의 자리를 바꾼 수를 빼면(십의 자리 숫자 a 가 일의 자리 숫자 b 보다 큼) 결과는 항상 어떤 수의 배수야. 그 수 중 가장 큰 것은? (a − b 는 1 부터 8 까지 모두 될 수 있어.) (음수는 부호 버튼 −, 양수는 + 로 답해.)",
             "answer": {
               "kind": "number",
-              "value": 3
+              "value": 9,
+              "signed": true
             },
             "hints": [
-              "식을 한 단계씩 정리해.",
-              "계수와 지수를 따로 확인해.",
-              "계산 결과는 3이야."
+              "(10a + b) − (10b + a).",
+              "= 9a − 9b.",
+              "= 9(a − b)."
             ],
             "tags": [
-              "logic",
-              "pattern"
+              "proof",
+              "number-theory"
             ],
-            "solution": "식을 정리하면 **3**."
+            "solution": "9(a − b) 이고 a − b = 1 일 수도 있으니 **9**."
           }
         ],
         "pass": {
@@ -360,66 +495,67 @@
         "intro": [
           {
             "type": "text",
-            "md": "2단계 문자식 도전!"
+            "md": "여러 식을 **한꺼번에** 다뤄 봐."
           }
         ],
         "problems": [
           {
             "id": "g2-1",
             "type": "number",
-            "prompt": "$(3x^2-2x+1)+(2x^2+x-4)$의 상수항은?",
+            "prompt": "$A + B = 3x^2 - x + 4$, $A - B = x^2 + 5x - 2$ 일 때 $B = x^2 + kx + 3$ 이야. k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
             "answer": {
               "kind": "number",
-              "value": -3
+              "value": -3,
+              "signed": true
             },
             "hints": [
-              "식을 한 단계씩 정리해.",
-              "계수와 지수를 따로 확인해.",
-              "계산 결과는 -3이야."
+              "두 식을 빼면 2B.",
+              "$2B = 2x^2 - 6x + 6$.",
+              "2 로 나눠."
             ],
             "tags": [
-              "logic",
-              "pattern"
+              "logic"
             ],
-            "solution": "식을 정리하면 **-3**."
+            "solution": "$B = x^2 - 3x + 3$ → **−3**."
           },
           {
             "id": "g2-2",
             "type": "number",
-            "prompt": "$6a^2-(2a^2-3a+5)$의 $a$의 계수는?",
+            "prompt": "세 자리 자연수에서 숫자를 거꾸로 쓴 수를 빼면 늘 어떤 수의 배수가 돼. 백의 자리 숫자를 a, 일의 자리 숫자를 c 라 할 때 그 차는 k(a − c) 야. k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
             "answer": {
               "kind": "number",
-              "value": 3
+              "value": 99,
+              "signed": true
             },
             "hints": [
-              "식을 한 단계씩 정리해.",
-              "계수와 지수를 따로 확인해.",
-              "계산 결과는 3이야."
+              "처음 수 = 100a + 10b + c.",
+              "거꾸로 쓴 수 = 100c + 10b + a.",
+              "10b 는 지워져."
             ],
             "tags": [
-              "logic",
-              "pattern"
+              "proof",
+              "number-theory"
             ],
-            "solution": "식을 정리하면 **3**."
+            "solution": "99a − 99c = 99(a − c) → **99**."
           },
           {
             "id": "g2-3",
             "type": "number",
-            "prompt": "$(ax+2)+(3x-1)=8x+1$일 때 a는?",
+            "prompt": "$(x^2 + 2x + 3) + (2x^2 + 4x + 6) + (3x^2 + 6x + 9) + \\cdots + (10x^2 + 20x + 30)$ 을 간단히 했을 때 x 의 계수는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
             "answer": {
               "kind": "number",
-              "value": 5
+              "value": 110,
+              "signed": true
             },
             "hints": [
-              "식을 한 단계씩 정리해.",
-              "계수와 지수를 따로 확인해.",
-              "계산 결과는 5이야."
+              "n 번째 식은 $nx^2 + 2nx + 3n$.",
+              "x 의 계수 = 2 × (1 + 2 + ⋯ + 10).",
+              "1 + 2 + ⋯ + 10 = 55."
             ],
             "tags": [
-              "logic",
               "pattern"
             ],
-            "solution": "식을 정리하면 **5**."
+            "solution": "2 × 55 = **110**."
           }
         ],
         "pass": {
@@ -432,66 +568,66 @@
         "intro": [
           {
             "type": "text",
-            "md": "3단계 문자식 도전!"
+            "md": "영재 도전! **짝지어** 정리해 봐."
           }
         ],
         "problems": [
           {
             "id": "g3-1",
             "type": "number",
-            "prompt": "$(7x+b)-(2x+3)=5x+4$일 때 b는?",
+            "prompt": "$(x - 1) - (x - 2) + (x - 3) - (x - 4) + \\cdots + (x - 99) - (x - 100)$ 을 간단히 했을 때 상수항은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
             "answer": {
               "kind": "number",
-              "value": 7
+              "value": 50,
+              "signed": true
             },
             "hints": [
-              "식을 한 단계씩 정리해.",
-              "계수와 지수를 따로 확인해.",
-              "계산 결과는 7이야."
+              "두 개씩 묶어 봐: (x − 1) − (x − 2).",
+              "한 묶음 = 1.",
+              "묶음은 50 개."
             ],
             "tags": [
-              "logic",
               "pattern"
             ],
-            "solution": "식을 정리하면 **7**."
+            "solution": "한 묶음마다 1, 50 묶음 → **50** (x 는 모두 지워져)."
           },
           {
             "id": "g3-2",
             "type": "number",
-            "prompt": "$k(x+2)-2x=3x+10$일 때 k는?",
+            "prompt": "다항식 P 에 $x^2 - 3x + 1$ 을 두 번 더한 뒤 $2x^2 + x$ 를 세 번 뺐더니 0 이 되었어. P 의 x 의 계수는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
             "answer": {
               "kind": "number",
-              "value": 5
+              "value": 9,
+              "signed": true
             },
             "hints": [
-              "식을 한 단계씩 정리해.",
-              "계수와 지수를 따로 확인해.",
-              "계산 결과는 5이야."
+              "$P + 2(x^2 - 3x + 1) - 3(2x^2 + x) = 0$.",
+              "P = $3(2x^2 + x) - 2(x^2 - 3x + 1)$.",
+              "3x + 6x."
             ],
             "tags": [
-              "logic",
-              "pattern"
+              "logic"
             ],
-            "solution": "식을 정리하면 **5**."
+            "solution": "$P = 4x^2 + 9x - 2$ → **9**."
           },
           {
             "id": "g3-3",
             "type": "number",
-            "prompt": "$2(x^2+ax)+3x^2=5x^2+8x$일 때 a는?",
+            "prompt": "a + b = 5, b + c = 7, c + a = 8 일 때 a + b + c 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
             "answer": {
               "kind": "number",
-              "value": 4
+              "value": 10,
+              "signed": true
             },
             "hints": [
-              "식을 한 단계씩 정리해.",
-              "계수와 지수를 따로 확인해.",
-              "계산 결과는 4이야."
+              "세 식을 모두 더해 봐.",
+              "2(a + b + c) = 20.",
+              "2 로 나눠."
             ],
             "tags": [
-              "logic",
-              "pattern"
+              "logic"
             ],
-            "solution": "식을 정리하면 **4**."
+            "solution": "2(a + b + c) = 20 → **10**."
           }
         ],
         "pass": {
@@ -500,28 +636,5 @@
         }
       }
     ]
-  },
-  "breakCards": [
-    {
-      "after": "principle",
-      "type": "field",
-      "title": "문자식은 과학의 언어",
-      "md": "움직임과 넓이처럼 변하는 양의 관계를 문자식 하나로 나타내면 여러 경우를 한꺼번에 설명할 수 있어.",
-      "reviewed": true
-    },
-    {
-      "after": "apply",
-      "type": "puzzle",
-      "title": "계수 맞히기",
-      "md": "빈 계수를 넣어 왼쪽 식과 오른쪽 식이 항상 같아지게 만들어 봐. 한 값만 대입하지 말고 여러 값을 넣어 확인해 보자.",
-      "reviewed": true
-    }
-  ],
-  "misconceptions": [
-    {
-      "id": "polynomial-sign-distribute",
-      "description": "식의 계산 법칙을 잘못 적용함",
-      "hint": "계수, 지수, 부호를 한 단계씩 나누어 확인한다."
-    }
-  ]
+  }
 }
