@@ -1,0 +1,546 @@
+{
+  "id": "m.e6.cuboid.volume",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e6",
+  "domain": "geometry-measurement",
+  "title": "직육면체의 부피",
+  "summary": "입체도형이 차지하는 공간의 크기를 부피라 한다. 한 모서리가 1 cm 인 정육면체의 부피를 1 cm³ 라 하고, 직육면체의 부피 = 가로 × 세로 × 높이 = (밑면의 넓이) × (높이) 이다.",
+  "prerequisites": [
+    "m.e6.cuboid.surface"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**부피**는 입체도형이 차지하는 공간의 크기야. 한 모서리가 1 cm 인 쌓기나무의 부피를 **1 cm³** (1 세제곱센티미터)라고 해."
+        },
+        {
+          "type": "text",
+          "md": "직육면체의 부피 = **가로 × 세로 × 높이**. 쌓기나무가 한 층에 가로 × 세로 개, 그 층이 높이만큼 쌓인 거야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "가로 4 cm, 세로 3 cm, 높이 2 cm 인 직육면체의 부피는 몇 cm³ 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "한 층에 4 × 3 = 12개.",
+            "2층."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9,
+              "misconception": "volume-add-edges"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "한 모서리가 5 cm 인 정육면체의 부피는 몇 cm³ 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 125
+          },
+          "wrongAnswers": [
+            {
+              "value": 15,
+              "misconception": "volume-add-edges"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "부피가 1 cm³ 인 쌓기나무를 가로 3개, 세로 2개씩 4층으로 쌓았어. 쌓은 직육면체의 부피는 몇 cm³ 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "wrongAnswers": [
+            {
+              "value": 9,
+              "misconception": "volume-add-edges"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "가로 × 세로는 **밑면의 넓이**야. 그래서 부피 = (밑면의 넓이) × (높이)."
+        },
+        {
+          "type": "text",
+          "md": "부피와 두 모서리를 알면 나머지 모서리는 나눗셈으로 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "가로 6 cm, 세로 5 cm 인 직육면체의 부피가 120 cm³ 야. 높이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "밑면의 넓이는 30 cm².",
+            "120 ÷ 30."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "밑면의 넓이가 18 cm² 이고 높이가 7 cm 인 직육면체의 부피는 몇 cm³ 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 126
+          }
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "직육면체의 부피를 왜 가로 × 세로 × 높이로 구하는지 쌓기나무로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "한 층에 가로 × 세로 개가 들어간다고 했나요?",
+              "그 층이 높이만큼 쌓인다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "수조에 담기는 물, 상자에 들어가는 물건의 양이 부피야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "가로 40 cm, 세로 25 cm, 높이 30 cm 인 수조에 물을 가득 채우면 물의 부피는 몇 cm³ 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30000
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "가로 20 cm, 세로 10 cm, 높이 5 cm 인 벽돌 한 장의 부피는 몇 cm³ 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1000
+          },
+          "wrongAnswers": [
+            {
+              "value": 35,
+              "misconception": "volume-add-edges"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "상자 A 는 가로 9 cm, 세로 2 cm, 높이 2 cm 이고, 상자 B 는 가로 4 cm, 세로 4 cm, 높이 3 cm 야. 부피가 더 큰 상자는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "A",
+              "B",
+              "같다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "모서리 길이를 더하면 A 가 더 길지만, 부피는 곱해서 구해.",
+            "A: 36 cm³.",
+            "B: 48 cm³."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "volume-add-edges"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "물에 잠긴 물체의 부피, 모양을 나누어 구하는 부피도 생각해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "가로 30 cm, 세로 20 cm 인 수조에 돌을 넣었더니 물의 높이가 2 cm 올라갔어. 돌의 부피는 몇 cm³ 일까? (돌은 물에 완전히 잠겼어.)",
+          "answer": {
+            "kind": "number",
+            "value": 1200
+          },
+          "hints": [
+            "올라간 물의 부피가 돌의 부피.",
+            "30 × 20 × 2."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "부피가 64 cm³ 인 정육면체의 한 모서리는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "안치수가 가로 10 cm, 세로 6 cm, 높이 5 cm 인 상자에 한 모서리가 1 cm 인 쌓기나무를 빈틈없이 채우면 몇 개가 들어갈까?",
+          "answer": {
+            "kind": "number",
+            "value": 300
+          }
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "직육면체의 가로, 세로, 높이를 각각 2배로 늘리면 부피는 몇 배가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "가로 6 cm, 세로 4 cm, 높이 5 cm 인 직육면체의 한쪽 위 모서리를 따라 가로 2 cm, 세로 4 cm, 높이 2 cm 인 직육면체를 잘라 냈어. 남은 입체도형의 부피는 몇 cm³ 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 104
+          },
+          "hints": [
+            "처음 부피는 120 cm³.",
+            "잘라 낸 부피는 16 cm³."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "겉넓이와 부피를 함께 써 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "겉넓이가 150 cm² 인 정육면체의 부피는 몇 cm³ 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 125
+          },
+          "hints": [
+            "한 면은 25 cm².",
+            "한 모서리는 5 cm."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "안치수가 가로 12 cm, 세로 8 cm, 높이 6 cm 인 상자에 한 모서리가 2 cm 인 정육면체를 빈틈없이 넣으면 몇 개가 들어갈까?",
+          "answer": {
+            "kind": "number",
+            "value": 72
+          },
+          "hints": [
+            "가로로 6개, 세로로 4개, 높이로 3개."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "물이 넘친 아르키메데스",
+      "md": "고대 그리스의 아르키메데스는 목욕탕에 들어갔다가 물이 넘치는 것을 보고, 모양이 복잡한 물체도 물에 넣어 넘친 물의 양으로 부피를 잴 수 있다는 것을 깨달았다고 전해져. 이 생각으로 왕관이 순금인지 알아냈다는 이야기가 유명해.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Archimedes"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "물로 부피 재기",
+      "md": "네모난 통에 물을 담고 높이를 표시한 뒤 장난감이나 돌을 넣어 봐. 물의 높이가 얼마나 올라갔는지 재고 통의 가로·세로를 곱하면 물체의 부피를 알 수 있어. 여러 물건의 부피를 재서 기록해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "volume-add-edges",
+      "description": "부피를 가로·세로·높이를 더해서 구함",
+      "hint": "1 cm³ 쌓기나무가 몇 개 들어가는지 세어 곱셈이 필요함을 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "부피가 같은 **여러 직육면체**를 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "가로, 세로, 높이가 모두 자연수(cm)이고 부피가 36 cm³ 인 직육면체는 크기만 따지면 모두 몇 가지일까? (가로·세로·높이를 바꾼 것은 같은 것으로 봐.)",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "세 수의 곱이 36.",
+              "가장 작은 수가 1, 2, 3 일 때로 나누어 세어 봐.",
+              "1 × 1 × 36, 1 × 2 × 18, …"
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "(1,1,36) (1,2,18) (1,3,12) (1,4,9) (1,6,6) (2,2,9) (2,3,6) (3,3,4) → **8**가지."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "가로 4 cm, 세로 3 cm, 높이 5 cm 인 직육면체와 부피가 같고, 가로 6 cm, 높이 5 cm 인 직육면체의 세로는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "먼저 처음 직육면체의 부피를 구해.",
+              "부피는 60 cm³.",
+              "60 ÷ 6 ÷ 5."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**2** cm."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "가로 20 cm, 세로 15 cm, 높이 10 cm 인 수조에 물이 가득 있어. 물 1200 cm³ 를 퍼내면 물의 높이는 몇 cm 가 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "처음 물은 3000 cm³.",
+              "남은 물은 1800 cm³.",
+              "1800 ÷ (20 × 15)."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**6** cm."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "조건에 맞는 직육면체를 **빠짐없이** 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "한 모서리가 4 cm 인 정육면체의 겉면을 모두 칠한 뒤 한 모서리가 1 cm 인 쌓기나무 64개로 잘랐어. 한 면에만 색이 칠해진 쌓기나무는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24
+            },
+            "hints": [
+              "한 면에서 모서리에 닿지 않은 가운데 칸.",
+              "한 면에 2 × 2 = 4개.",
+              "면은 6개."
+            ],
+            "tags": [
+              "geometry",
+              "combinatorics"
+            ],
+            "solution": "4 × 6 = **24**개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "가로, 세로, 높이가 자연수(cm)이고 그 합이 12 cm 인 직육면체 중 부피가 가장 클 때의 부피는 몇 cm³ 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 64
+            },
+            "hints": [
+              "여러 경우를 곱해 봐: 2 × 4 × 6, 3 × 4 × 5, …",
+              "합이 같으면 세 수가 고를수록 곱이 커.",
+              "4, 4, 4."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "4 × 4 × 4 = **64** cm³."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "가로, 세로, 높이가 자연수(cm)이고 부피가 60 cm³, 겉넓이가 94 cm² 인 직육면체가 있어. 가장 긴 모서리는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "곱이 60 인 세 수를 찾아봐.",
+              "세 면의 넓이의 합이 47.",
+              "3, 4, 5: 12 + 20 + 15."
+            ],
+            "tags": [
+              "number-theory",
+              "logic"
+            ],
+            "solution": "3 × 4 × 5 → 가장 긴 모서리 **5** cm."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **공간**을 머릿속으로 그려 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "한 모서리가 1 cm 인 쌓기나무 27개로 만든 정육면체에서, 윗면 한가운데부터 아랫면 한가운데까지 한 줄로 이어진 쌓기나무를 모두 빼냈어. 남은 입체도형의 부피는 몇 cm³ 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24
+            },
+            "hints": [
+              "빼낸 줄은 몇 개일까?",
+              "3개.",
+              "27 − 3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**24** cm³."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "모든 모서리의 길이의 합이 48 cm 인 정육면체의 부피는 몇 cm³ 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 64
+            },
+            "hints": [
+              "정육면체의 모서리는 12개.",
+              "길이가 모두 같아.",
+              "한 모서리는 48 ÷ 12 = 4 cm."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "4 × 4 × 4 = **64** cm³."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "한 모서리의 길이가 자연수(cm)인 정육면체의 겉넓이(cm²)와 부피(cm³)를 나타내는 수가 같아. 한 모서리는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "겉넓이 = 6 × □ × □.",
+              "부피 = □ × □ × □.",
+              "6 × □ × □ = □ × □ × □."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "□ = **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

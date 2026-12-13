@@ -1,0 +1,549 @@
+{
+  "id": "m.e6.cuboid.surface",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e6",
+  "domain": "geometry-measurement",
+  "title": "직육면체의 겉넓이",
+  "summary": "직육면체의 여섯 면의 넓이의 합을 겉넓이라 한다. 마주 보는 면은 넓이가 같으므로 겉넓이 = (한 꼭짓점에서 만나는 세 면의 넓이의 합) × 2 이다. 정육면체의 겉넓이는 (한 면의 넓이) × 6 이다.",
+  "prerequisites": [
+    "m.e5.cuboid.net",
+    "m.e5.area.rectangle"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "직육면체의 **겉넓이**는 여섯 면의 넓이를 모두 더한 값이야."
+        },
+        {
+          "type": "text",
+          "md": "마주 보는 면은 넓이가 같아. 그래서 겉넓이 = (세 면의 넓이의 합) × **2**. 정육면체는 (한 면의 넓이) × **6**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "가로 4 cm, 세로 3 cm, 높이 2 cm 인 직육면체의 겉넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 52
+          },
+          "hints": [
+            "세 면: 4 × 3, 3 × 2, 4 × 2.",
+            "12 + 6 + 8 = 26.",
+            "마주 보는 면까지 × 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 26,
+              "misconception": "surface-missing-faces"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "한 모서리가 3 cm 인 정육면체의 겉넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 54
+          },
+          "hints": [
+            "한 면은 9 cm².",
+            "면은 6개."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 27,
+              "misconception": "surface-missing-faces"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "가로 5 cm, 세로 2 cm, 높이 1 cm 인 직육면체의 겉넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 34
+          },
+          "wrongAnswers": [
+            {
+              "value": 17,
+              "misconception": "surface-missing-faces"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "전개도에서 옆면 네 개를 이으면 큰 직사각형 하나가 돼. 이 직사각형의 가로는 **밑면의 둘레**, 세로는 **높이**야."
+        },
+        {
+          "type": "text",
+          "md": "겉넓이 = (밑면의 넓이) × 2 + (밑면의 둘레) × (높이) 로도 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "직육면체에서 서로 마주 보는 면은 모두 몇 쌍일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          }
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "가로 6 cm, 세로 4 cm, 높이 5 cm 인 직육면체에서 옆면 네 개의 넓이의 합은 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "밑면의 둘레는 (6 + 4) × 2 = 20 cm.",
+            "20 × 5."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "직육면체의 겉넓이를 구하는 방법을 두 가지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "세 면의 넓이의 합을 2배 한다고 했나요?",
+              "밑면 두 개와 옆면(밑면의 둘레 × 높이)을 더한다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "상자를 포장하거나 겉면에 칠을 할 때 겉넓이가 필요해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "가로 20 cm, 세로 10 cm, 높이 8 cm 인 상자를 포장지로 겹치지 않게 빈틈없이 감싸려면 포장지가 적어도 몇 cm² 필요할까?",
+          "answer": {
+            "kind": "number",
+            "value": 880
+          },
+          "wrongAnswers": [
+            {
+              "value": 440,
+              "misconception": "surface-missing-faces"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "가로 10 cm, 세로 10 cm, 높이 5 cm 인 뚜껑 없는 상자의 바깥 면에 색종이를 붙이려고 해. 바닥과 옆면에 붙일 색종이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 300
+          },
+          "hints": [
+            "뚜껑이 없으니 윗면은 빼.",
+            "바닥 100 + 옆면 4개."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "한 모서리가 5 cm 인 정육면체 주사위의 겉넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 150
+          },
+          "wrongAnswers": [
+            {
+              "value": 75,
+              "misconception": "surface-missing-faces"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "겉넓이에서 거꾸로 모서리의 길이를 구하거나, 붙이고 자를 때 겉넓이가 어떻게 변하는지 생각해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "겉넓이가 96 cm² 인 정육면체의 한 모서리는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "한 면의 넓이는 96 ÷ 6.",
+            "16 = □ × □."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "가로 8 cm, 세로 5 cm 인 직육면체의 겉넓이가 158 cm² 야. 높이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "세 면의 넓이의 합은 79 cm².",
+            "8 × 5 = 40 이니 나머지 두 면은 39 cm².",
+            "5 × □ + 8 × □ = 13 × □."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "한 모서리가 2 cm 인 정육면체 두 개를 면끼리 꼭 맞게 붙여 직육면체를 만들었어. 이 직육면체의 겉넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "hints": [
+            "가로 4 cm, 세로 2 cm, 높이 2 cm.",
+            "붙인 두 면은 겉에서 사라져."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "가로 6 cm, 세로 4 cm, 높이 3 cm 인 직육면체를 가로가 반이 되도록 잘라 직육면체 두 개를 만들었어. 두 직육면체의 겉넓이의 합은 처음보다 몇 cm² 늘었을까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "자른 면이 두 개 새로 생겨.",
+            "자른 면은 세로 4 cm, 높이 3 cm 인 직사각형."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "한 모서리가 1 cm 인 쌓기나무 8개로 만든 정육면체의 겉넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "모서리의 길이가 바뀔 때 겉넓이가 어떻게 바뀌는지 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "정육면체의 한 모서리를 2배로 늘리면 겉넓이는 몇 배가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "가로 2 cm, 세로 2 cm 인 직육면체의 겉넓이가 한 모서리 4 cm 인 정육면체의 겉넓이와 같아. 이 직육면체의 높이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 11
+          },
+          "hints": [
+            "정육면체의 겉넓이는 96 cm².",
+            "밑면 두 개는 8 cm².",
+            "옆면의 합 88 = 밑면의 둘레 8 × 높이."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "상자를 설계하는 포장 디자이너",
+      "md": "포장 디자이너는 물건을 담을 상자의 전개도를 그려. 같은 물건을 담더라도 겉넓이가 작은 상자를 만들면 종이를 덜 쓰고 쓰레기도 줄일 수 있어서 크기를 여러 번 바꿔 가며 계산해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "과자 상자 펼치기",
+      "md": "다 먹은 과자 상자를 조심히 펼쳐 전개도로 만들어 봐. 각 면의 가로·세로를 재서 겉넓이를 계산하고, 접는 날개 부분은 빼야 하는지 생각해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "surface-missing-faces",
+      "description": "겉넓이를 구할 때 마주 보는 면을 빼고 세 면만 더함",
+      "hint": "직육면체는 같은 면이 두 개씩 세 쌍이라는 것을 전개도로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "쌓기나무로 **겉넓이**를 따져 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "한 모서리가 1 cm 인 쌓기나무 3개를 일렬로 붙였어. 이 모양의 겉넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 14
+            },
+            "hints": [
+              "가로 3 cm, 세로 1 cm, 높이 1 cm 인 직육면체.",
+              "세 면: 3, 1, 3.",
+              "× 2."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "(3 + 1 + 3) × 2 = **14** cm²."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "한 모서리가 1 cm 인 쌓기나무 4개를 모두 붙여 직육면체를 만들어. 겉넓이가 가장 작을 때는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "만들 수 있는 모양: 1 × 1 × 4, 1 × 2 × 2.",
+              "각각 겉넓이를 구해.",
+              "정육면체에 가까울수록 작아."
+            ],
+            "tags": [
+              "geometry",
+              "combinatorics"
+            ],
+            "solution": "1 × 1 × 4 는 18, 1 × 2 × 2 는 **16** cm²."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "가로, 세로, 높이가 모두 자연수(cm)이고 겉넓이가 22 cm² 인 직육면체는 크기만 따지면 모두 몇 가지일까? (가로·세로·높이를 바꾼 것은 같은 것으로 봐.)",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "세 면의 넓이의 합은 11.",
+              "가장 짧은 모서리가 1 일 때부터 따져 봐.",
+              "1 × 1 × 5 와 1 × 2 × 3."
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "1 × 1 × 5, 1 × 2 × 3 → **2**가지."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "잘게 자른 정육면체의 **색칠된 면**을 세어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "한 모서리가 1 cm 인 쌓기나무 12개를 모두 써서 직육면체를 만들어. 겉넓이가 가장 작을 때는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 32
+            },
+            "hints": [
+              "12 = 1 × 1 × 12 = 1 × 2 × 6 = 1 × 3 × 4 = 2 × 2 × 3.",
+              "각각 겉넓이를 구해.",
+              "2 × 2 × 3."
+            ],
+            "tags": [
+              "geometry",
+              "combinatorics"
+            ],
+            "solution": "2 × 2 × 3 → (4 + 6 + 6) × 2 = **32** cm²."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "한 모서리가 3 cm 인 정육면체의 겉면을 모두 칠한 뒤 한 모서리가 1 cm 인 쌓기나무 27개로 잘랐어. 두 면에만 색이 칠해진 쌓기나무는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "꼭짓점에 있는 것은 세 면이 칠해져.",
+              "모서리 가운데에 있는 것이 두 면.",
+              "모서리는 12개."
+            ],
+            "tags": [
+              "geometry",
+              "combinatorics"
+            ],
+            "solution": "모서리마다 1개 × 12 = **12**개."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "한 모서리가 4 cm 인 정육면체의 겉면을 모두 칠한 뒤 한 모서리가 1 cm 인 쌓기나무 64개로 잘랐어. 한 면도 칠해지지 않은 쌓기나무는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "겉에 닿지 않은 안쪽만 칠해지지 않아.",
+              "안쪽은 한 모서리가 2 cm 인 정육면체.",
+              "2 × 2 × 2."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**8**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **잘라 내도** 겉넓이는?"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "한 모서리가 3 cm 인 정육면체의 한 꼭짓점에서 한 모서리가 1 cm 인 정육면체를 잘라 냈어. 남은 입체도형의 겉넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 54
+            },
+            "hints": [
+              "잘라 낸 곳에서 사라진 면은 세 개.",
+              "새로 드러난 면도 세 개.",
+              "넓이가 모두 1 cm²."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "사라진 만큼 새로 생겨서 그대로 **54** cm²."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "한 모서리가 1 cm 인 쌓기나무를 일렬로 붙여 만든 모양의 겉넓이가 82 cm² 야. 쌓기나무는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "1개 6, 2개 10, 3개 14, …",
+              "하나 늘 때마다 4 씩 늘어.",
+              "4 × □ + 2 = 82."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "(82 − 2) ÷ 4 = **20**개."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "한 모서리가 1 cm 인 쌓기나무 27개로 만든 정육면체에서, 각 면의 한가운데 쌓기나무와 정육면체 한가운데 쌓기나무, 모두 7개를 빼냈어. 남은 입체도형의 겉넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 72
+            },
+            "hints": [
+              "남은 쌓기나무는 20개.",
+              "겉에서 사라진 면은 각 면의 가운데 1칸씩 6칸.",
+              "빼낸 자리마다 안쪽으로 새 면이 생겨: 구멍 하나에 4면씩 … 겹치는 곳에 주의."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "바깥 54 − 6 = 48, 구멍 안쪽 면 24 → **72** cm²."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
