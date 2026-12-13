@@ -125,6 +125,24 @@ describe("삼각형의 닮음 조건", () => {
     const F = meet(A, sub(E, A), Dd, sub(C, Dd));
     close(dist(C, F), num(n, "a5"));
   });
+  it("SSA 는 닮음 조건이 아님 (a2)", () => {
+    // 각의 이웃 변 adj, 맞은편 변 opp 로 만들 수 있는 삼각형의 다른 한 각(가능한 모든 값)
+    const otherAngles = (adj: number, opp: number, deg: number) => {
+      const s = (adj * Math.sin((deg * Math.PI) / 180)) / opp;
+      if (s > 1 + 1e-9) return [];
+      const c = (Math.asin(Math.min(1, s)) * 180) / Math.PI;
+      return [c, 180 - c].filter((x, i, arr) => x + deg < 180 - 1e-9 && arr.findIndex((y) => Math.abs(y - x) < 1e-9) === i);
+    };
+    const p = find(n, "a2");
+    expect(p.prompt).toContain("AB = 5, BC = 4, ∠A = 50°");
+    expect(p.prompt).toContain("DE = 10, EF = 8, ∠D = 50°");
+    // 두 삼각형 모두 모양이 두 가지 가능 → 서로 닮지 않은 짝을 만들 수 있음
+    const abc = otherAngles(5, 4, 50), def = otherAngles(10, 8, 50);
+    expect(abc.length).toBe(2);
+    expect(def.length).toBe(2);
+    expect(Math.abs(abc[0] - def[1])).toBeGreaterThan(1);
+    expect(p.answer).toMatchObject({ kind: "choice", correct: [0] });
+  });
   it("d1, d2", () => {
     close(Math.sqrt(4 * 9), num(n, "d1"));
     const A: Pt = [0, 2], B: Pt = [0, 0], C: Pt = [2, 0], D: Pt = [2, 2];
