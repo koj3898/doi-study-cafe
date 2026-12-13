@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { FigureCaption } from "./FigureCaption";
 
 export type GridFigureConfig = {
   rows: number;
@@ -15,6 +16,8 @@ export type GridFigureConfig = {
   labels?: [number, number, string][];
   /** 칸을 눌러 색칠할 수 있게 한다 (대칭 도형 완성하기) */
   interactive?: boolean;
+  /** 그림 위 안내 문구 (콘텐츠에서 준다). 없고 interactive 면 기본 문구 "칸을 눌러 색칠해 봐." */
+  caption?: string;
 };
 
 const S = 420;
@@ -24,7 +27,7 @@ type Props = { config: GridFigureConfig; onChange?: (state: { shaded: number; to
 
 /** 모눈 도형: 모눈 위에 칸을 색칠하고 대칭축·대칭의 중심을 표시한다. */
 export function GridFigure({ config, onChange }: Props) {
-  const { rows, cols, cells: initial = [], axes = [], center, labels = [], interactive = false } = config;
+  const { rows, cols, cells: initial = [], axes = [], center, labels = [], interactive = false, caption } = config;
   const patternId = useId();
   const shapeKey = JSON.stringify([rows, cols, initial]);
   const fresh = () => {
@@ -60,6 +63,7 @@ export function GridFigure({ config, onChange }: Props) {
 
   return (
     <div className="flex flex-col gap-3">
+      <FigureCaption text={caption} interactive={interactive} />
       <svg viewBox={`0 0 ${width + PAD * 2} ${height + PAD * 2}`} className="w-full max-w-[440px]" role="img" aria-label={label}>
         <defs>
           <pattern id={patternId} width="12" height="12" patternUnits="userSpaceOnUse">
@@ -79,7 +83,7 @@ export function GridFigure({ config, onChange }: Props) {
             stroke="var(--color-ink-soft)"
             strokeWidth={1}
             onClick={() => toggle(i)}
-            style={{ cursor: interactive ? "pointer" : "default" }}
+            style={{ cursor: interactive ? "pointer" : "default", touchAction: "manipulation" }}
           />
         ))}
         {labels.map(([r, c, t], k) => (
@@ -99,9 +103,11 @@ export function GridFigure({ config, onChange }: Props) {
         )}
         <rect x={PAD} y={PAD} width={width} height={height} fill="none" stroke="var(--color-ink)" strokeWidth={2} pointerEvents="none" />
       </svg>
-      <p className="text-lg text-ink-soft" data-testid="grid-status">
-        색칠한 칸 <strong className="text-ink">{count}칸</strong>
-      </p>
+      {(interactive || count > 0) && (
+        <p className="text-lg text-ink-soft" data-testid="grid-status">
+          색칠한 칸 <strong className="text-ink">{count}칸</strong>
+        </p>
+      )}
     </div>
   );
 }

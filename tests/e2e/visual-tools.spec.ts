@@ -86,3 +86,28 @@ test("좌표평면: 모눈·축 없이 도형 그림으로 쓴다 (T45)", async 
   await expect(demo.getByTestId("coord-text")).toHaveText("40°");
   await expect(demo.getByTestId("coord-plane")).toHaveAttribute("aria-label", /^도형 그림/);
 });
+
+test("넓이 모형: 누를 수 있으면 안내가 보이고, 누를 수 없는 빈 그림은 색칠 개수를 보이지 않는다", async ({ page }) => {
+  const demo = page.getByTestId("demo-area-model");
+  await expect(demo.getByTestId("figure-caption")).toContainText("칸을 눌러");
+  const plain = page.getByTestId("demo-area-plain");
+  await expect(plain.getByTestId("cell-0")).toBeVisible();
+  await expect(plain.getByTestId("figure-caption")).toHaveCount(0);
+  await expect(plain.getByTestId("area-status")).toHaveCount(0);
+});
+
+test("단계 표시: 휴대폰 폭에서도 단계 버튼 글자가 한 줄로 보인다", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const stepper = page.getByTestId("stage-stepper");
+  await expect(stepper).toBeVisible();
+  const items = stepper.locator(":scope > li > span:first-child, :scope > li > button");
+  const n = await items.count();
+  expect(n).toBe(5);
+  for (let i = 0; i < n; i++) {
+    const box = await items.nth(i).boundingBox();
+    expect(box?.height ?? 0).toBeLessThan(64); // 한 줄이면 48px 안팎, 글자가 세로로 깨지면 훨씬 커진다
+    expect(box?.width ?? 0).toBeGreaterThanOrEqual(48);
+  }
+  await expect(stepper.getByText("실생활")).toBeVisible(); // 지금 단계 이름은 보인다
+  await page.screenshot({ path: "test-results/stepper-phone.png" });
+});
