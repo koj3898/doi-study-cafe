@@ -171,7 +171,7 @@ export function GiftedSession({ node, tier, data, store, afterSave }: Props) {
       {header}
       <div className="grid flex-1 grid-cols-1 gap-6 lg:grid-cols-[55fr_45fr]">
         <Card className="flex flex-col gap-4">
-          {problem.visual && <VisualRenderer block={problem.visual} />}
+          {problem.visual && <VisualRenderer key={problem.id} block={problem.visual} />}
           <ScratchPad />
         </Card>
         <Card className="flex flex-col gap-5">

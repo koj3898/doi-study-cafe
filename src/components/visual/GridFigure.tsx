@@ -26,11 +26,19 @@ type Props = { config: GridFigureConfig; onChange?: (state: { shaded: number; to
 export function GridFigure({ config, onChange }: Props) {
   const { rows, cols, cells: initial = [], axes = [], center, labels = [], interactive = false } = config;
   const patternId = useId();
-  const [cells, setCells] = useState<boolean[]>(() => {
+  const shapeKey = JSON.stringify([rows, cols, initial]);
+  const fresh = () => {
     const on = Array.from({ length: rows * cols }, () => false);
     for (const [r, c] of initial) if (r >= 0 && r < rows && c >= 0 && c < cols) on[r * cols + c] = true;
     return on;
-  });
+  };
+  const [cells, setCells] = useState<boolean[]>(fresh);
+  // 같은 자리에서 다른 문제 그림으로 바뀌면 색칠 상태를 새 그림 기준으로 다시 맞춘다
+  const [seenKey, setSeenKey] = useState(shapeKey);
+  if (seenKey !== shapeKey) {
+    setSeenKey(shapeKey);
+    setCells(fresh());
+  }
   const unit = S / Math.max(rows, cols);
   const width = unit * cols;
   const height = unit * rows;
