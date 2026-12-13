@@ -1,0 +1,648 @@
+{
+  "id": "m.m2.expr.exponent",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "change-relation",
+  "title": "지수법칙",
+  "summary": "같은 밑의 거듭제곱을 곱할 때 지수는 더하고(a^m × a^n = a^{m+n}), 거듭제곱의 거듭제곱은 지수를 곱한다((a^m)^n = a^{mn}). 나눌 때는 지수의 크기를 비교해 a^{m−n}, 1, 1/a^{n−m} 중 하나가 된다. 곱이나 분수의 거듭제곱은 각각을 거듭제곱한다((ab)^n = a^n b^n).",
+  "prerequisites": [
+    "m.m1.prime.factorize",
+    "m.m1.expr.linear-calc"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "같은 수를 여러 번 곱한 **거듭제곱**끼리 계산하는 규칙을 **지수법칙**이라고 해."
+        },
+        {
+          "type": "text",
+          "md": "$a^m \\times a^n = a^{m+n}$ (지수끼리 더해)  \n$(a^m)^n = a^{mn}$ (지수끼리 곱해)  \n$a^m \\div a^n = a^{m-n}$ (m 이 n 보다 클 때, 지수끼리 빼)"
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$2^3 \\times 2^4 = 2^{□}$ 일 때 □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "$2^3 \\times 2^4 = (2 \\times 2 \\times 2) \\times (2 \\times 2 \\times 2 \\times 2)$.",
+            "2 가 모두 몇 개인지 세어 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 12,
+              "misconception": "exponent-multiply-product"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$(5^2)^3 = 5^{□}$ 일 때 □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "$(5^2)^3 = 5^2 \\times 5^2 \\times 5^2$.",
+            "5 가 2 개씩 3 묶음이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "power-of-power-add"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$3^8 \\div 3^4 = 3^{□}$ 일 때 □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "분수로 쓰면 $\\frac{3^8}{3^4}$.",
+            "위의 3 여덟 개 중 네 개가 약분돼."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "exponent-divide-quotient"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "나눗셈은 지수의 크기에 따라 세 가지야. $a^5 \\div a^2 = a^3$, $a^3 \\div a^3 = 1$, $a^2 \\div a^5 = \\frac{1}{a^3}$."
+        },
+        {
+          "type": "text",
+          "md": "곱이나 분수의 거듭제곱은 **각각** 거듭제곱해. $(2x)^3 = 2^3 x^3 = 8x^3$, $\\left(\\frac{2}{3}\\right)^2 = \\frac{2^2}{3^2}$."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$(2x)^3 = kx^3$ 일 때 k 는?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "$(2x)^3 = 2x \\times 2x \\times 2x$.",
+            "2 도 세 번 곱해져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "power-coef-missed"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "$x^3 \\div x^7 = \\frac{1}{x^{□}}$ 일 때 □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "나누는 쪽의 지수가 더 커.",
+            "분모에 x 가 7 − 3 개 남아."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "$2^3 \\times 2^4 = 2^7$ 이 되는 까닭을 2 를 하나하나 늘어놓아 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "$2^3$ 은 2 를 3 번, $2^4$ 는 2 를 4 번 곱한 것이라고 했나요?",
+              "두 식을 곱하면 2 를 3 + 4 = 7 번 곱한 것이라서 지수를 더한다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "세균이 늘어나는 수, 컴퓨터 저장 용량처럼 **두 배씩 커지는** 양은 거듭제곱으로 나타내."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "처음에 $2^3$ 마리였던 세균이 20 분마다 2 배로 늘어나. 1 시간 40 분 뒤 세균은 $2^{□}$ 마리야. □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "1 시간 40 분 = 100 분, 20 분이 5 번.",
+            "$2^3 \\times 2^5$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 15,
+              "misconception": "exponent-multiply-product"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "컴퓨터 저장 단위에서 1 KB = $2^{10}$ B, 1 MB = $2^{10}$ KB, 1 GB = $2^{10}$ MB 야. 1 GB 는 $2^{□}$ B 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "1 GB = $2^{10} \\times 2^{10} \\times 2^{10}$ B.",
+            "$(2^{10})^3$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 13,
+              "misconception": "power-of-power-add"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "가로·세로·높이가 모두 $2^4$ cm 인 정육면체 상자에, 한 모서리가 2 cm 인 정육면체 블록을 빈틈없이 채웠어. 블록은 모두 $2^{□}$ 개야. □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "한 줄에 블록이 $2^4 \\div 2 = 2^3$ 개.",
+            "$(2^3)^3$."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "밑이 다르면 **같은 밑**으로 바꿔서 지수법칙을 써. 예: $4 = 2^2$, $27 = 3^3$."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "$3^2 \\times 3^5$ 과 같은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$3^7$",
+              "$9^7$",
+              "$3^{10}$"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "밑 3 은 그대로 둬.",
+            "3 이 2 + 5 개."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "exponent-add-base"
+            },
+            {
+              "value": 2,
+              "misconception": "exponent-multiply-product"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$9^4 \\div 27^2 = 3^{□}$ 일 때 □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "$9^4 = 3^8$, $27^2 = 3^6$.",
+            "$3^8 \\div 3^6$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "exponent-divide-quotient"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$(x^2 y^3)^4 = x^a y^b$ 일 때 a + b 의 값은?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "$x^2$ 과 $y^3$ 을 각각 4 제곱해.",
+            "$x^8 y^{12}$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9,
+              "misconception": "power-of-power-add"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "$2^x \\times 2^3 = 64$ 일 때 자연수 x 의 값은?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "64 를 2 의 거듭제곱으로 나타내 봐.",
+            "$64 = 2^6$."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "$\\left(\\frac{2}{3}\\right)^4 = \\frac{16}{a}$ 일 때 a 의 값은?",
+          "answer": {
+            "kind": "number",
+            "value": 81
+          },
+          "hints": [
+            "분자와 분모를 각각 4 제곱해.",
+            "$3^4 = 81$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "power-coef-missed"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**같은 거듭제곱을 여러 번 더하면** 곱셈으로 바꿀 수 있어. $2^5 + 2^5 = 2 \\times 2^5$."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$2^{10} + 2^{10} = 2^{□}$ 일 때 □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 11
+          },
+          "hints": [
+            "$2^{10} + 2^{10} = 2 \\times 2^{10}$.",
+            "$2^1 \\times 2^{10}$."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$3^5 + 3^5 + 3^5 = 3^{□}$ 일 때 □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "$3 \\times 3^5$.",
+            "$3^1 \\times 3^5$."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "지수를 위에 작게 쓰기까지",
+      "md": "같은 수를 여러 번 곱한 것을 $x^3$ 처럼 오른쪽 위에 작은 숫자로 쓰는 방법은 1637 년 프랑스의 데카르트가 책 『기하학』에서 쓰면서 널리 퍼졌어. 그 전에는 xxx 처럼 길게 쓰거나 기호를 따로 만들어 썼대.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Exponentiation"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "2 의 거듭제곱으로 된 컴퓨터 세상",
+      "md": "컴퓨터는 0 과 1 두 가지로 모든 것을 나타내. 그래서 저장 단위, 화면 색의 가짓수처럼 컴퓨터 속 수에는 $2^8 = 256$, $2^{10} = 1024$ 같은 2 의 거듭제곱이 자주 나와.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "체스판의 쌀알",
+      "md": "체스판 첫 칸에 쌀 1 알, 둘째 칸에 2 알, 셋째 칸에 4 알 … 처럼 칸마다 2 배씩 놓으면 64 번째 칸에는 $2^{□}$ 알이 놓여. □ 는 얼마일까? 첫 칸이 $2^0 = 1$ 이라는 데 주의해!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "exponent-add-base",
+      "description": "같은 밑의 거듭제곱을 곱할 때 밑끼리도 더하거나 곱함(2^3 × 2^4 를 4^7 로)",
+      "hint": "밑은 그대로 두고 2 가 모두 몇 번 곱해졌는지만 세게 한다."
+    },
+    {
+      "id": "exponent-multiply-product",
+      "description": "a^m × a^n 에서 지수를 곱함(2^3 × 2^4 = 2^12)",
+      "hint": "2^3 × 2^4 를 2 × 2 × 2 × 2 × 2 × 2 × 2 로 풀어 써서 2 의 개수를 세게 한다."
+    },
+    {
+      "id": "power-of-power-add",
+      "description": "(a^m)^n 에서 지수를 더함((5^2)^3 = 5^5)",
+      "hint": "(5^2)^3 = 5^2 × 5^2 × 5^2 로 풀어 쓰게 한다."
+    },
+    {
+      "id": "exponent-divide-quotient",
+      "description": "a^m ÷ a^n 에서 지수를 나눔(3^8 ÷ 3^4 = 3^2)",
+      "hint": "3^8 ÷ 3^4 를 분수로 쓰고 위아래의 3 을 하나씩 약분해 남는 개수를 세게 한다."
+    },
+    {
+      "id": "power-coef-missed",
+      "description": "(2x)^3 이나 (2/3)^4 처럼 곱이나 분수의 거듭제곱에서 한쪽에만 지수를 적용함",
+      "hint": "(2x)^3 = 2x × 2x × 2x 로 풀어 써서 2 도 세 번 곱해지는 것을 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "거듭제곱의 **끝자리**를 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$2^{20}$ 의 일의 자리 숫자는?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "$2^1, 2^2, 2^3, 2^4, 2^5$ 의 일의 자리를 적어 봐.",
+              "2, 4, 8, 6 이 되풀이돼.",
+              "20 을 4 로 나눈 나머지는 0."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "일의 자리는 2, 4, 8, 6 이 4 개씩 되풀이되고 20 은 4 의 배수 → **6**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$3^{15}$ 의 일의 자리 숫자는?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "3, 9, 7, 1 이 되풀이돼.",
+              "15 를 4 로 나눈 나머지는 3.",
+              "세 번째 숫자를 찾아."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "3, 9, 7, 1 되풀이, 15 = 4 × 3 + 3 → **7**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$7^{2026}$ 의 일의 자리 숫자는?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "7, 9, 3, 1 이 되풀이돼.",
+              "2026 을 4 로 나눈 나머지는 2.",
+              "두 번째 숫자."
+            ],
+            "tags": [
+              "pattern",
+              "number-theory"
+            ],
+            "solution": "7, 9, 3, 1 되풀이, 2026 = 4 × 506 + 2 → **9**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "밑을 맞추어 **크기**와 **값**을 구해 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "$2^{30}$, $3^{20}$, $5^{10}$ 중에서 가장 큰 수를 골라 봐.",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "$2^{30}$",
+                "$3^{20}$",
+                "$5^{10}$"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "hints": [
+              "지수를 10 으로 맞춰 봐.",
+              "$2^{30} = (2^3)^{10} = 8^{10}$.",
+              "$3^{20} = 9^{10}$."
+            ],
+            "tags": [
+              "number-theory",
+              "logic"
+            ],
+            "solution": "$8^{10}$, $9^{10}$, $5^{10}$ 을 비교하면 **$3^{20}$** 이 가장 커."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$2^{x+2} + 2^x = 80$ 일 때 자연수 x 의 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "$2^{x+2} = 4 \\times 2^x$.",
+              "$5 \\times 2^x = 80$.",
+              "$2^x = 16$."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "$2^x(4 + 1) = 80$, $2^x = 16$ → x = **4**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "$4^5 + 4^5 + 4^5 + 4^5 = 2^{□}$ 일 때 □ 안의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "$4 \\times 4^5 = 4^6$.",
+              "$4^6 = (2^2)^6$.",
+              "지수끼리 곱해."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "$4^6 = 2^{12}$ → **12**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **아주 큰 수**를 다뤄 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$2^{15} \\times 5^{12}$ 은 몇 자리 자연수일까?",
+            "answer": {
+              "kind": "number",
+              "value": 13
+            },
+            "hints": [
+              "$2 \\times 5 = 10$ 을 최대한 많이 만들어.",
+              "$2^{15} \\times 5^{12} = 2^3 \\times (2 \\times 5)^{12}$.",
+              "$8 \\times 10^{12}$."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "$8 \\times 10^{12}$ 은 8 뒤에 0 이 12 개 → **13** 자리."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$3^{100}$ 을 4 로 나눈 나머지는?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "$3^1, 3^2, 3^3, 3^4$ 를 4 로 나눈 나머지를 적어 봐.",
+              "3, 1, 3, 1 이 되풀이돼.",
+              "지수가 짝수일 때 나머지는?"
+            ],
+            "tags": [
+              "number-theory",
+              "pattern"
+            ],
+            "solution": "나머지는 3, 1 이 번갈아 나오고 100 은 짝수 → **1**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "자연수 a, b 가 $a^3 = 2^{12}$, $b^2 = 3^6$ 을 만족할 때 a + b 의 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 43
+            },
+            "hints": [
+              "$2^{12} = (2^4)^3$.",
+              "$3^6 = (3^3)^2$.",
+              "a = 16, b = 27."
+            ],
+            "tags": [
+              "number-theory",
+              "logic"
+            ],
+            "solution": "a = $2^4$ = 16, b = $3^3$ = 27 → **43**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

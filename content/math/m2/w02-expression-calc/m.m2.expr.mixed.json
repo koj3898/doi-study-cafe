@@ -1,0 +1,616 @@
+{
+  "id": "m.m2.expr.mixed",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "change-relation",
+  "title": "단항식과 다항식의 혼합 계산",
+  "summary": "단항식과 다항식의 곱셈은 분배법칙으로 괄호 안 모든 항에 곱하고, 다항식을 단항식으로 나눌 때는 각 항을 나누거나 역수를 곱한다. 혼합 계산은 거듭제곱 → 괄호 → 곱셈·나눗셈 → 덧셈·뺄셈 순서로 하고 동류항을 정리한다.",
+  "prerequisites": [
+    "m.m2.expr.monomial",
+    "m.m2.expr.polynomial"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "단항식 × 다항식은 **분배법칙**으로 괄호 안 **모든 항**에 곱해. $2x(3x + 4) = 6x^2 + 8x$"
+        },
+        {
+          "type": "text",
+          "md": "다항식 ÷ 단항식은 **각 항**을 나눠. $(12x^3 + 6x^2) \\div 3x = 4x^2 + 2x$"
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$2x(3x + 4) = 6x^2 + kx$ 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "2x 를 4 에도 곱해.",
+            "2x × 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "mixed-cancel-term"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$(12x^3 + 6x^2) \\div 3x = 4x^2 + kx$ 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "$6x^2$ 도 3x 로 나눠.",
+            "$6x^2 \\div 3x$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "mixed-cancel-term"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$-3a(2a - 5) = -6a^2 + ka$ 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 15,
+            "signed": true
+          },
+          "hints": [
+            "(−3a) × (−5).",
+            "음수 × 음수 = 양수."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -15,
+              "misconception": "polynomial-sign-distribute"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "분수 계수로 나눌 때는 **역수**를 곱하고, 여러 계산이 섞이면 **곱셈·나눗셈을 먼저** 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$(6x^2y - 9xy^2) \\div \\frac{3}{2}xy = 4x + ky$ 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -6,
+            "signed": true
+          },
+          "hints": [
+            "$\\div \\frac{3}{2}xy$ 는 $\\times \\frac{2}{3xy}$.",
+            "$-9xy^2 \\times \\frac{2}{3xy}$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -13.5,
+              "misconception": "divide-no-reciprocal"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "$x(x + 3) - 2x(x - 1) = -x^2 + kx$ 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "$-2x(x - 1) = -2x^2 + 2x$.",
+            "3x + 2x."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "polynomial-sign-distribute"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "$3x(x - 2) - (6x^3 + 4x^2) \\div 2x$ 를 계산하는 과정을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "곱셈과 나눗셈을 먼저 해서 $3x^2 - 6x$ 와 $3x^2 + 2x$ 를 구했나요?",
+              "괄호 앞 − 때문에 $3x^2 + 2x$ 의 두 항 부호를 모두 바꿨나요?",
+              "답이 −8x 라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "땅의 넓이, 상자의 높이처럼 **길이가 식으로 주어질 때** 혼합 계산을 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "가로가 2a, 세로가 (3a + 4) 인 직사각형 모양 땅의 넓이는 $6a^2 + ka$ 야. k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "넓이 = 2a × (3a + 4).",
+            "2a × 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "mixed-cancel-term"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "밑면이 가로 3x, 세로 2y 인 직육면체 모양 상자의 부피가 $12x^2y + 18xy^2$ 일 때, 높이는 2x + ky 야. k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "밑넓이 = 6xy.",
+            "높이 = $(12x^2y + 18xy^2) \\div 6xy$."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "가로가 4x, 세로가 3x 인 직사각형 종이의 네 귀퉁이에서 한 변이 y 인 정사각형을 하나씩 잘라 냈어. 남은 종이의 넓이가 $12x^2 + ky^2$ 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -4,
+            "signed": true
+          },
+          "hints": [
+            "처음 넓이 = 4x × 3x.",
+            "잘라 낸 넓이 = 4 × $y^2$."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "각 부분을 따로 계산해 **줄을 바꿔 적은 뒤** 동류항을 모으면 실수가 줄어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$3x(2x + 1) - x(4x - 5) = 2x^2 + kx$ 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "$-x(4x - 5) = -4x^2 + 5x$.",
+            "3x + 5x."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -2,
+              "misconception": "polynomial-sign-distribute"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$(8a^2b - 4ab^2) \\div 4ab + (6a^2 - 3ab) \\div 3a = ka - 2b$ 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "앞: 2a − b.",
+            "뒤: 2a − b."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "x = 2, y = −1 일 때 $(x^2y - 3xy^2) \\div xy$ 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "먼저 식을 간단히: x − 3y.",
+            "2 − 3 × (−1)."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "$2x(x - 3y) - (9x^3y - 6x^2y^2) \\div 3xy = -x^2 + kxy$ 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -4,
+            "signed": true
+          },
+          "hints": [
+            "나눗셈: $3x^2 - 2xy$.",
+            "$2x^2 - 6xy - 3x^2 + 2xy$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -8,
+              "misconception": "polynomial-sign-distribute"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "$A \\div \\frac{2}{3}x = 6x - 9$ 일 때 $A = 4x^2 + kx$ 야. k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -6,
+            "signed": true
+          },
+          "hints": [
+            "A = $(6x - 9) \\times \\frac{2}{3}x$.",
+            "$-9 \\times \\frac{2}{3}$."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "잘못 계산한 결과에서 **처음 식을 되찾은 뒤** 바르게 계산해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "a = 2b 일 때 $(a^2b + ab^2) \\div ab$ 를 b 에 대한 식으로 나타내면 kb 야. k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "먼저 간단히: a + b.",
+            "a 자리에 2b."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "어떤 식에 −2x 를 곱해야 할 것을 잘못하여 나누었더니 $3x^2 - 4x$ 가 되었어. 바르게 계산한 결과가 $kx^4 - 16x^3$ 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 12,
+            "signed": true
+          },
+          "hints": [
+            "어떤 식 = $(3x^2 - 4x) \\times (-2x) = -6x^3 + 8x^2$.",
+            "바르게: $(-6x^3 + 8x^2) \\times (-2x)$."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "건축 도면 속 문자식",
+      "md": "건축가는 방의 크기를 정하기 전에 가로를 x, 세로를 (x + 2) 처럼 식으로 두고 넓이와 재료의 양을 미리 계산해. 크기가 바뀌어도 x 만 바꾸면 돼.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "생각한 수 맞히기",
+      "md": "어떤 수 x 를 생각하고 ① 2 를 더해 ② x 를 곱하고 ③ $x^2$ 을 빼고 ④ x 로 나눠 봐. 무슨 수를 생각해도 결과는 같아. 식 $\\{(x + 2) \\times x - x^2\\} \\div x$ 를 정리해 까닭을 찾아봐!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mixed-cancel-term",
+      "description": "단항식으로 다항식을 곱하거나 나눌 때 일부 항을 빠뜨림",
+      "hint": "단항식에서 괄호 안 모든 항으로 화살표를 그어 하나씩 계산하게 한다."
+    },
+    {
+      "id": "polynomial-sign-distribute",
+      "description": "괄호 앞의 음수를 괄호 안 일부 항에만 적용함",
+      "hint": "괄호를 풀 때 괄호 안 모든 항 위에 바뀐 부호를 하나씩 적게 한다."
+    },
+    {
+      "id": "divide-no-reciprocal",
+      "description": "분수 계수로 나눌 때 역수를 곱하지 않고 그대로 곱함",
+      "hint": "나누는 식을 역수로 바꾼 곱셈식으로 먼저 다시 써 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "넓이와 부피를 **식**으로."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "가로 5x, 세로 4y 인 직사각형에서 가로 2x, 세로 y 인 직사각형 하나를 잘라 냈어. 남은 넓이는 kxy 야. k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 18,
+              "signed": true
+            },
+            "hints": [
+              "큰 직사각형 = 20xy.",
+              "잘라 낸 것 = 2xy.",
+              "20 − 2."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "20xy − 2xy = 18xy → **18**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "밑면의 반지름이 3r 인 원기둥의 부피가 $18\\pi r^3 + 27\\pi r^2$ 일 때, 높이는 2r + k 야. k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "밑넓이 = $9\\pi r^2$.",
+              "높이 = 부피 ÷ 밑넓이.",
+              "$27\\pi r^2 \\div 9\\pi r^2$."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "높이 = 2r + 3 → **3**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "x + y = 4, xy = 3 일 때 $x^2y + xy^2$ 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 12,
+              "signed": true
+            },
+            "hints": [
+              "$x^2y + xy^2 = xy(x + y)$ 인지 분배법칙으로 확인해.",
+              "xy 와 x + y 를 대입.",
+              "3 × 4."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "xy(x + y) = 3 × 4 = **12**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "식을 **통째로** 보고 정리해."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "$a(b - c) + b(c - a) + c(a - b)$ 를 간단히 한 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 0,
+              "signed": true
+            },
+            "hints": [
+              "모두 풀어 써: ab − ac + bc − ab + ca − bc.",
+              "같은 항끼리 지워져.",
+              "ac 와 ca 는 같은 항."
+            ],
+            "tags": [
+              "proof"
+            ],
+            "solution": "모두 지워져 **0**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "x = −2 일 때 $(x^3 - 2x^2) \\div x^2 \\times 3x$ 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 24,
+              "signed": true
+            },
+            "hints": [
+              "먼저 간단히: $(x - 2) \\times 3x = 3x^2 - 6x$.",
+              "x = −2 대입.",
+              "12 + 12."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "$3 \\times 4 - 6 \\times (-2) = 24$ → **24**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "어떤 다항식을 2a 로 나누었더니 몫이 3a − 2b + 1 이었어. 이 다항식을 −a 로 나눈 몫이 ka + 4b − 2 일 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -6,
+              "signed": true
+            },
+            "hints": [
+              "다항식 = $2a(3a - 2b + 1) = 6a^2 - 4ab + 2a$.",
+              "각 항을 −a 로 나눠.",
+              "$6a^2 \\div (-a)$."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "−6a + 4b − 2 → **−6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **규칙**을 찾아 한 번에."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$(1 \\times 2 - 0 \\times 1) + (2 \\times 3 - 1 \\times 2) + (3 \\times 4 - 2 \\times 3) + \\cdots + (50 \\times 51 - 49 \\times 50)$ 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 2550,
+              "signed": true
+            },
+            "hints": [
+              "한 묶음은 n(n + 1) − (n − 1)n.",
+              "= 2n.",
+              "2 × (1 + 2 + ⋯ + 50)."
+            ],
+            "tags": [
+              "pattern",
+              "proof"
+            ],
+            "solution": "2 × 1275 = **2550** (앞뒤가 지워져 50 × 51 만 남는다고 봐도 돼)."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$x^2 + 3x = 5$ 일 때 $4x(x + 3) - 2x^2 - 6x$ 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 10,
+              "signed": true
+            },
+            "hints": [
+              "먼저 간단히: $4x^2 + 12x - 2x^2 - 6x$.",
+              "$2x^2 + 6x = 2(x^2 + 3x)$.",
+              "2 × 5."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "$2(x^2 + 3x) = 10$ → **10**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "$2x(ax + 3) - bx(x - 1) = x^2 + 11x$ 일 때 정수 a, b 에 대해 ab 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 15,
+              "signed": true
+            },
+            "hints": [
+              "좌변 = $(2a - b)x^2 + (6 + b)x$.",
+              "6 + b = 11.",
+              "2a − b = 1."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "b = 5, a = 3 → **15**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
