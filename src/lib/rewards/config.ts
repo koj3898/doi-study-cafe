@@ -3,6 +3,7 @@ export const POINTS = {
   correctFirstTry: 10, // 힌트 없이 첫 시도 정답
   correctWithEffort: 6, // 힌트를 보거나 다시 도전해서 정답
   wrongPenalty: 20, // 교과 단계 문제를 틀림 (문제·날짜당 처음 한 번만, 잔액 0 아래로는 안 깎음, T63)
+  unitTestDone: 50, // 단원 평가 한 회를 처음 끝냄 (T64, 회차마다 한 번, 하루 상한 예외)
   goalReached: 100, // 오늘 목표(시간·문제 수) 달성 (T63, 하루 상한 예외)
   stagePassed: 20,
   nodeCompleted: 30,

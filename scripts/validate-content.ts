@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { challengeIssues } from "../src/lib/content/challenges";
+import { unitTestIssues } from "../src/lib/content/unit-tests";
 import { validateConceptNode } from "../src/lib/content/validate";
 
 const root = join(process.cwd(), "content");
@@ -29,9 +30,12 @@ for (const file of files) {
     continue;
   }
   // 단원 도전 파일(content/math/<학년>/challenges/)은 단원 도전 형식으로 검사한다 (T12 §6)
-  const result = file.split(/[\\/]/).includes("challenges")
+  // 단원 평가 파일(content/math/<학년>/unit-tests/)은 단원 평가 형식으로 검사한다 (T64)
+  const parts = file.split(/[\\/]/);
+  const special = parts.includes("challenges") ? challengeIssues : parts.includes("unit-tests") ? unitTestIssues : null;
+  const result = special
     ? (() => {
-        const issues = challengeIssues(data);
+        const issues = special(data);
         return { valid: issues.length === 0, issues: issues.map((message) => ({ path: "/", message })) };
       })()
     : validateConceptNode(data);

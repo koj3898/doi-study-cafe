@@ -108,6 +108,25 @@ export type ConceptNode = {
   gifted?: Gifted;
 };
 
+/** 단원 평가 문제 수준 (T64) */
+export const UNIT_TEST_LEVELS = ["basic", "apply", "composite", "gifted", "olympiad"] as const;
+export type UnitTestLevel = (typeof UNIT_TEST_LEVELS)[number];
+/** 한 회(25문항)의 수준별 문항 수 (T64) */
+export const UNIT_TEST_MIX: Record<UnitTestLevel, number> = { basic: 8, apply: 7, composite: 5, gifted: 3, olympiad: 2 };
+
+export type UnitTestProblem = Problem & { level: UnitTestLevel };
+
+/** 단원 평가: 단원마다 25문항 × 3회 (T64) */
+export type UnitTest = {
+  id: string;
+  grade: Grade;
+  unit: string;
+  title: string;
+  /** 이 단원에 속한 개념 노드. 모두 익히면 평가가 열린다 */
+  nodes: string[];
+  rounds: { round: 1 | 2 | 3; problems: UnitTestProblem[] }[];
+};
+
 /** 단원 도전 문제 (T12 §6). content/math/<학년>/challenges/<id>.json */
 export type UnitChallenge = {
   id: string;

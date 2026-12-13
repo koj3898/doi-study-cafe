@@ -23,6 +23,7 @@ export const KIND_LABEL: Record<EventKind, string> = {
   challenge: "🏆 단원 도전 해결",
   wrong: "다시 생각해 볼 문제",
   goal: "🎯 오늘 목표 달성",
+  unittest: "📝 단원 평가 완료",
 };
 
 /** +10, −20 처럼 부호를 붙인다 */

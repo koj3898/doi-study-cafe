@@ -166,6 +166,11 @@ export function ProgressScreen({ view, together = false }: { view: ProgressView;
             <span aria-hidden="true">🏆</span> 단원 도전
           </Link>
         )}
+        {!view.readOnly && (
+          <Link href="/unit-test" className="flex min-h-12 items-center gap-2 rounded-full border-2 border-line bg-white px-5 text-lg font-semibold">
+            <span aria-hidden="true">📝</span> 단원 평가
+          </Link>
+        )}
       </header>
 
       <section className="flex flex-col gap-3" aria-label="레벨">
