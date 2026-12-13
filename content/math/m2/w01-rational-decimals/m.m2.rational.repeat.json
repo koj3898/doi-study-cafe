@@ -1,11 +1,11 @@
 {
   "id": "m.m2.rational.repeat",
-  "version": "0.1",
+  "version": "0.2",
   "subject": "math",
   "grade": "m2",
   "domain": "number-operation",
   "title": "유한소수와 순환소수",
-  "summary": "기약분수의 분모를 소인수분해했을 때 소인수가 2와 5뿐이면 유한소수이고, 다른 소인수가 있으면 순환소수이다.",
+  "summary": "기약분수의 분모를 소인수분해했을 때 소인수가 2 나 5 뿐이면 분모를 10 의 거듭제곱으로 만들 수 있어 유한소수가 되고, 2 와 5 이외의 소인수가 있으면 순환소수가 된다. 판단하기 전에 반드시 기약분수로 고친다. 정수가 아닌 유리수는 유한소수 또는 순환소수로 나타낼 수 있다.",
   "prerequisites": [
     "m.m2.rational.decimal",
     "m.m1.prime.factorize"
@@ -16,44 +16,55 @@
       "intro": [
         {
           "type": "text",
-          "md": "기약분수의 분모가 $2^m\\times5^n$ 꼴이면 분모를 10의 거듭제곱으로 만들 수 있어 유한소수가 돼."
+          "md": "$\\frac{3}{8} = \\frac{3 \\times 125}{2^3 \\times 125} = \\frac{375}{1000} = 0.375$ 처럼 분모를 **10, 100, 1000 …** 으로 만들 수 있으면 유한소수야."
+        },
+        {
+          "type": "text",
+          "md": "10 = 2 × 5 이니까, **기약분수**의 분모에 소인수가 **2 와 5 뿐**이면 유한소수가 돼."
         }
       ],
       "problems": [
         {
           "id": "c1",
           "type": "number",
-          "prompt": "$\\frac{3}{8}$의 기약분수 분모를 소인수분해할 때 2의 지수는?",
+          "prompt": "$\\frac{3}{8}$ 을 소수로 나타내면 소수점 아래 몇째 자리까지 나올까?",
           "answer": {
             "kind": "number",
             "value": 3
           },
           "hints": [
-            "8=2³."
+            "8 = $2^3$.",
+            "분모를 1000 으로 만들 수 있어."
           ]
         },
         {
           "id": "c2",
-          "type": "number",
-          "prompt": "$\\frac{7}{40}$의 분모 $40=2^a\\times5$일 때 a는?",
+          "type": "choice",
+          "prompt": "$\\frac{2}{3}$ 을 소수로 나타내면 어떤 소수가 될까?",
           "answer": {
-            "kind": "number",
-            "value": 3
+            "kind": "choice",
+            "options": [
+              "유한소수",
+              "순환소수"
+            ],
+            "correct": [
+              1
+            ]
           },
           "hints": [
-            "40=8×5."
+            "분모 3 은 2 나 5 가 아니야."
           ]
         },
         {
           "id": "c3",
           "type": "number",
-          "prompt": "$\\frac{5}{12}$의 분모에 있는 2, 5 이외의 소인수는?",
+          "prompt": "$\\frac{5}{12}$ 는 기약분수야. 분모를 소인수분해했을 때 2, 5 이외의 소인수는?",
           "answer": {
             "kind": "number",
             "value": 3
           },
           "hints": [
-            "12=2²×3."
+            "12 = $2^2 \\times 3$."
           ]
         }
       ],
@@ -66,49 +77,67 @@
       "intro": [
         {
           "type": "text",
-          "md": "반드시 먼저 약분해 기약분수로 만든 뒤 분모의 소인수를 확인해."
+          "md": "**반드시 먼저 약분**해. $\\frac{9}{12}$ 는 분모에 3 이 있지만 $\\frac{3}{4}$ 로 약분되니 유한소수야."
+        },
+        {
+          "type": "text",
+          "md": "분모에 2 나 5 가 있어도 **다른 소인수가 섞여 있으면** 순환소수야. 예: $\\frac{1}{6} = 0.1\\dot{6}$"
         }
       ],
       "problems": [
         {
           "id": "p1",
-          "type": "number",
-          "prompt": "$\\frac{6}{15}$를 기약분수로 만들었을 때 분모는?",
+          "type": "choice",
+          "prompt": "다음 중 유한소수로 나타낼 수 있는 분수를 골라 봐.",
           "answer": {
-            "kind": "number",
-            "value": 5
+            "kind": "choice",
+            "options": [
+              "$\\frac{7}{12}$",
+              "$\\frac{9}{12}$",
+              "$\\frac{5}{6}$"
+            ],
+            "correct": [
+              1
+            ]
           },
           "hints": [
-            "3으로 약분해."
+            "먼저 약분해 봐.",
+            "$\\frac{9}{12} = \\frac{3}{4}$."
           ],
           "wrongAnswers": [
             {
-              "value": 15,
-              "misconception": "finite-check-before-reduce"
+              "value": 0,
+              "misconception": "finite-even-denominator"
+            },
+            {
+              "value": 2,
+              "misconception": "finite-even-denominator"
             }
           ]
         },
         {
           "id": "p2",
           "type": "number",
-          "prompt": "$\\frac{14}{35}$를 기약분수로 만들었을 때 분모는?",
+          "prompt": "$\\frac{3}{2^2 \\times 5 \\times 7}$ 에 자연수를 곱해 유한소수가 되게 하려고 해. 곱할 수 있는 가장 작은 자연수는?",
           "answer": {
             "kind": "number",
-            "value": 5
+            "value": 7
           },
           "hints": [
-            "7로 약분해."
+            "분모에서 없애야 할 소인수는?",
+            "분자 3 으로는 7 이 약분되지 않아."
           ]
         },
         {
           "id": "p3",
           "type": "explain",
-          "prompt": "$\\frac{6}{15}$가 유한소수인지 판단할 때 먼저 약분해야 하는 까닭을 설명해 봐.",
+          "prompt": "$\\frac{6}{15}$ 의 분모 15 에는 3 이 있는데도 유한소수인 까닭을 설명해 봐.",
           "answer": {
             "kind": "self-check",
             "rubric": [
-              "기약분수의 분모를 확인한다고 했나요?",
-              "약분 전 분모의 3은 없어질 수 있다고 했나요?"
+              "$\\frac{6}{15}$ 를 약분하면 $\\frac{2}{5}$ 라고 했나요?",
+              "기약분수의 분모 5 에는 2, 5 이외의 소인수가 없다고 했나요?",
+              "그래서 $\\frac{4}{10}$ = 0.4 처럼 유한소수가 된다고 했나요?"
             ]
           }
         }
@@ -122,44 +151,54 @@
       "intro": [
         {
           "type": "text",
-          "md": "정확한 소수 기록이 필요한 양은 유한소수로 나타나는지 미리 판단할 수 있어."
+          "md": "물건을 똑같이 나눌 때 한 사람 몫이 깔끔한 소수가 될지 **나누기 전에** 알 수 있어."
         }
       ],
       "problems": [
         {
           "id": "r1",
           "type": "number",
-          "prompt": "3 kg을 16봉지에 똑같이 나누면 한 봉지는 몇 kg일까?",
+          "prompt": "1 L 짜리 우유를 몇 명이 똑같이 나누어 마시려고 해. 2 명부터 10 명까지 중에서 한 사람 몫(L)을 유한소수로 나타낼 수 있는 경우는 모두 몇 가지일까?",
           "answer": {
             "kind": "number",
-            "value": 0.1875
+            "value": 5
           },
           "hints": [
-            "3/16, 분모는 2⁴."
+            "한 사람 몫은 $\\frac{1}{n}$ L.",
+            "n 의 소인수가 2, 5 뿐인 경우.",
+            "2, 4, 5, 8, 10."
           ]
         },
         {
           "id": "r2",
           "type": "number",
-          "prompt": "7 L를 20병에 똑같이 나누면 한 병은 몇 L일까?",
+          "prompt": "3 kg 을 16 봉지에 똑같이 나누면 한 봉지는 몇 kg 일까?",
           "answer": {
             "kind": "number",
-            "value": 0.35
+            "value": 0.1875
           },
           "hints": [
-            "7/20."
+            "3 ÷ 16.",
+            "16 = $2^4$ 이라 유한소수야."
           ]
         },
         {
           "id": "r3",
-          "type": "number",
-          "prompt": "2 m를 6명이 나누면 한 명의 몫 $\\frac{1}{3}$ m에서 순환마디 숫자는?",
+          "type": "choice",
+          "prompt": "피자 1 판을 3 명이 똑같이 나누면 한 사람 몫은 $\\frac{1}{3}$ 판이야. 계산기에 1 ÷ 3 을 넣으면 0.3333333 처럼 화면 끝까지 3 이 나와. 그 까닭으로 알맞은 것을 골라 봐.",
           "answer": {
-            "kind": "number",
-            "value": 3
+            "kind": "choice",
+            "options": [
+              "$\\frac{1}{3}$ 은 순환소수라서 화면에 다 담을 수 없다",
+              "계산기가 고장 났다",
+              "$\\frac{1}{3}$ 은 유한소수이다"
+            ],
+            "correct": [
+              0
+            ]
           },
           "hints": [
-            "2/6=1/3=0.333…"
+            "분모 3 의 소인수를 생각해 봐."
           ]
         }
       ],
@@ -172,73 +211,99 @@
       "intro": [
         {
           "type": "text",
-          "md": "분모에 필요한 2나 5를 곱하면 유한소수의 자릿수도 알 수 있어."
+          "md": "**분자에 어떤 수가 와야** 유한소수가 되는지도 거꾸로 찾을 수 있어. 분모의 다른 소인수가 분자로 약분되어야 해."
         }
       ],
       "problems": [
         {
           "id": "a1",
           "type": "number",
-          "prompt": "$\\frac{7}{2^3\\times5^2}$를 유한소수로 나타낼 때 소수 자릿수는?",
+          "prompt": "$\\frac{a}{2 \\times 3 \\times 5}$ 가 유한소수가 되게 하는 두 자리 자연수 a 중 가장 작은 수는?",
           "answer": {
             "kind": "number",
-            "value": 3
+            "value": 12
           },
           "hints": [
-            "2와 5의 지수 중 큰 값."
+            "분모의 3 이 약분되어야 해.",
+            "a 는 3 의 배수.",
+            "가장 작은 두 자리 3 의 배수."
           ]
         },
         {
           "id": "a2",
           "type": "number",
-          "prompt": "$\\frac{3}{2\\times5^4}$의 소수 자릿수는?",
+          "prompt": "$\\frac{a}{42}$ 가 유한소수가 되게 하는 자연수 a 중 가장 작은 수는?",
           "answer": {
             "kind": "number",
-            "value": 4
+            "value": 21
           },
           "hints": [
-            "부족한 2를 곱해 10⁴."
+            "42 = 2 × 3 × 7.",
+            "3 과 7 을 모두 약분해야 해.",
+            "a 는 21 의 배수."
           ]
         },
         {
           "id": "a3",
           "type": "number",
-          "prompt": "$\\frac{11}{24}$의 분모에 있는 2, 5 이외의 가장 작은 소인수는?",
+          "prompt": "$\\frac{a}{60}$ (a 는 1 이상 59 이하인 자연수) 중에서 유한소수로 나타낼 수 있는 것은 모두 몇 개일까?",
           "answer": {
             "kind": "number",
-            "value": 3
+            "value": 19
           },
           "hints": [
-            "24=2³×3."
+            "60 = $2^2 \\times 3 \\times 5$.",
+            "a 가 3 의 배수여야 해.",
+            "3, 6, …, 57."
           ]
         },
         {
           "id": "a4",
-          "type": "number",
-          "prompt": "$\\frac{9}{30}$을 기약분수로 만들었을 때 분모는?",
+          "type": "choice",
+          "prompt": "다음 중 옳은 것을 골라 봐.",
           "answer": {
-            "kind": "number",
-            "value": 10
+            "kind": "choice",
+            "options": [
+              "분모가 짝수인 분수는 모두 유한소수로 나타낼 수 있다",
+              "기약분수의 분모의 소인수가 2 나 5 뿐이면 유한소수로 나타낼 수 있다",
+              "$\\frac{3}{12}$ 은 분모에 3 이 있으므로 유한소수로 나타낼 수 없다"
+            ],
+            "correct": [
+              1
+            ]
           },
           "hints": [
-            "3으로 약분해."
+            "$\\frac{1}{6}$ 을 생각해 봐.",
+            "$\\frac{3}{12} = \\frac{1}{4}$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "finite-even-denominator"
+            },
+            {
+              "value": 2,
+              "misconception": "finite-check-before-reduce"
+            }
           ]
         },
         {
           "id": "a5",
           "type": "number",
-          "prompt": "$\\frac{21}{70}$을 소수로 나타내면 얼마일까?",
+          "prompt": "$\\frac{x}{2^3 \\times 7}$ 을 기약분수로 나타내면 $\\frac{1}{y}$ 이고, 유한소수로 나타낼 수 있어. x 가 20 보다 크고 50 보다 작은 자연수일 때 x + y 의 값은?",
           "answer": {
             "kind": "number",
-            "value": 0.3
+            "value": 30
           },
           "hints": [
-            "3/10으로 약분해."
+            "분모 56 의 7 이 약분되어야 하니 x 는 7 의 배수.",
+            "$\\frac{x}{56}$ 이 분자 1 이 되려면 x 는 56 의 약수.",
+            "x = 28."
           ]
         }
       ],
       "pass": {
-        "minCorrect": 3,
+        "minCorrect": 4,
         "of": 5
       }
     },
@@ -246,44 +311,72 @@
       "intro": [
         {
           "type": "text",
-          "md": "어떤 수를 곱해 유한소수가 되게 하려면 약분 뒤 분모의 다른 소인수를 없애야 해."
+          "md": "유한소수의 **자릿수**는 분모를 10 의 거듭제곱으로 만들 때 필요한 지수로 알 수 있어."
         }
       ],
       "problems": [
         {
           "id": "d1",
           "type": "number",
-          "prompt": "$\\frac{7}{30}$에 가장 작은 자연수 n을 곱해 유한소수가 되게 할 때 n은?",
+          "prompt": "$\\frac{1}{2^4 \\times 5^2}$ 을 소수로 나타내면 소수점 아래 몇째 자리까지 나올까?",
           "answer": {
             "kind": "number",
-            "value": 3
+            "value": 4
           },
           "hints": [
-            "분모 30=2×3×5.",
-            "분자의 7n이 3을 없애야 해."
+            "분모를 $10^4$ 으로 만들려면 $5^2$ 을 더 곱해.",
+            "$\\frac{25}{10000}$."
           ]
         },
         {
           "id": "d2",
           "type": "number",
-          "prompt": "$\\frac{11}{42}$에 가장 작은 자연수 n을 곱해 유한소수가 되게 할 때 n은?",
+          "prompt": "$\\frac{7}{80}$ 을 분모가 10 의 거듭제곱인 분수로 고치려고 해. 분자와 분모에 곱할 가장 작은 자연수는?",
           "answer": {
             "kind": "number",
-            "value": 21
+            "value": 125
           },
           "hints": [
-            "42=2×3×7.",
-            "3과 7을 약분으로 없애."
+            "80 = $2^4 \\times 5$.",
+            "$5^3$ 을 더 곱하면 $10^4$."
           ]
         }
       ],
       "pass": {
-        "minCorrect": 2,
+        "minCorrect": 0,
         "of": 2,
         "optional": true
       }
     }
   },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "돈 계산과 유한소수",
+      "md": "원, 달러처럼 돈은 1 원, 1 센트보다 작게 나눌 수 없어. 10000 원을 3 명이 나누면 3333.333… 원이 되어 딱 나눌 수 없으니, 은행과 가게는 반올림하거나 남는 돈을 한 사람에게 더하는 규칙을 정해 둬.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "분모 탐정",
+      "md": "분모가 1 부터 30 까지인 단위분수 $\\frac{1}{n}$ 중에서 유한소수가 되는 것을 모두 찾아봐. 찾은 분모들은 어떤 수들의 곱으로만 되어 있을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "finite-check-before-reduce",
+      "description": "약분하지 않은 분모로 유한소수 여부를 판단함",
+      "hint": "먼저 약분해 기약분수로 만든 다음 분모를 소인수분해하게 한다."
+    },
+    {
+      "id": "finite-even-denominator",
+      "description": "분모가 짝수이거나 2, 5 가 들어 있기만 하면 유한소수라고 생각함",
+      "hint": "기약분수 분모의 소인수가 2 와 5 '뿐'인지, 3·7 같은 다른 소인수가 섞여 있지 않은지 확인하게 한다."
+    }
+  ],
   "gifted": {
     "tiers": [
       {
@@ -291,66 +384,63 @@
         "intro": [
           {
             "type": "text",
-            "md": "1단계 도전! 규칙을 찾아 차근차근 풀어 보자."
+            "md": "유한소수가 되는 **분모**를 찾아봐."
           }
         ],
         "problems": [
           {
             "id": "g1-1",
             "type": "number",
-            "prompt": "$\\frac{1}{2^4\\times5^6}$의 소수 자릿수는?",
+            "prompt": "2 부터 50 까지의 자연수 n 중에서 $\\frac{1}{n}$ 이 유한소수가 되는 n 은 모두 몇 개일까?",
             "answer": {
               "kind": "number",
-              "value": 6
+              "value": 11
             },
             "hints": [
-              "지수 중 큰 것.",
-              "6.",
-              "10⁶."
+              "n 의 소인수가 2, 5 뿐이어야 해.",
+              "2, 4, 5, 8, 10, 16, 20, 25, 32, 40, 50.",
+              "세어 봐."
             ],
             "tags": [
-              "number-theory",
-              "pattern"
+              "number-theory"
             ],
-            "solution": "계산하면 **6**."
+            "solution": "**11** 개."
           },
           {
             "id": "g1-2",
             "type": "number",
-            "prompt": "$\\frac{13}{75}$의 분모에서 2,5 이외의 소인수는?",
-            "answer": {
-              "kind": "number",
-              "value": 3
-            },
-            "hints": [
-              "75=3×5².",
-              "3.",
-              "순환소수."
-            ],
-            "tags": [
-              "number-theory",
-              "pattern"
-            ],
-            "solution": "계산하면 **3**."
-          },
-          {
-            "id": "g1-3",
-            "type": "number",
-            "prompt": "$\\frac{18}{45}$의 기약분수 분모는?",
+            "prompt": "$\\frac{1}{2^5}$ 을 소수로 나타냈을 때 소수점 아래 마지막 자리 숫자는?",
             "answer": {
               "kind": "number",
               "value": 5
             },
             "hints": [
-              "9로 약분.",
-              "2/5.",
-              "분모 5."
+              "$\\frac{1}{32}$ = 1 ÷ 32.",
+              "$\\frac{5^5}{10^5}$.",
+              "0.03125."
             ],
             "tags": [
-              "number-theory",
-              "pattern"
+              "number-theory"
             ],
-            "solution": "계산하면 **5**."
+            "solution": "0.03125 → **5**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "분모가 12 이고 분자가 1 부터 11 까지인 분수 중에서 유한소수로 나타낼 수 있는 분수의 분자를 모두 더하면?",
+            "answer": {
+              "kind": "number",
+              "value": 18
+            },
+            "hints": [
+              "12 = $2^2 \\times 3$.",
+              "분자가 3 의 배수여야 해.",
+              "3 + 6 + 9."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**18**."
           }
         ],
         "pass": {
@@ -363,66 +453,69 @@
         "intro": [
           {
             "type": "text",
-            "md": "2단계 도전! 규칙을 찾아 차근차근 풀어 보자."
+            "md": "조건에 맞는 **분자**를 찾아봐."
           }
         ],
         "problems": [
           {
             "id": "g2-1",
             "type": "number",
-            "prompt": "$\\frac{1}{2^7\\times5^3}$의 소수 자릿수는?",
+            "prompt": "$\\frac{n}{2 \\times 3^2 \\times 5}$ 가 유한소수가 되는 100 이하의 자연수 n 은 모두 몇 개일까?",
             "answer": {
               "kind": "number",
-              "value": 7
+              "value": 11
             },
             "hints": [
-              "큰 지수.",
-              "2의 지수 7.",
-              "7자리."
+              "분모의 $3^2 = 9$ 가 약분되어야 해.",
+              "n 은 9 의 배수.",
+              "9, 18, …, 99."
             ],
             "tags": [
-              "number-theory",
-              "pattern"
+              "number-theory"
             ],
-            "solution": "계산하면 **7**."
+            "solution": "99 ÷ 9 = **11** 개."
           },
           {
             "id": "g2-2",
             "type": "number",
-            "prompt": "$\\frac{7n}{60}$이 유한소수가 되는 가장 작은 n은?",
+            "prompt": "$\\frac{21}{2^2 \\times a}$ 가 유한소수가 되는 한 자리 자연수 a 를 모두 더하면?",
             "answer": {
               "kind": "number",
-              "value": 3
+              "value": 36
             },
             "hints": [
-              "60=2²×3×5.",
-              "3을 없애.",
-              "n=3."
+              "21 = 3 × 7 이라 a 의 3 이나 7 은 약분돼.",
+              "a = 9 이면 3 이 하나 남아.",
+              "9 만 빼면 돼."
             ],
             "tags": [
               "number-theory",
-              "pattern"
+              "logic"
             ],
-            "solution": "계산하면 **3**."
+            "solution": "1 + 2 + ⋯ + 8 = **36**."
           },
           {
             "id": "g2-3",
-            "type": "number",
-            "prompt": "$\\frac{13n}{66}$이 유한소수가 되는 가장 작은 n은?",
+            "type": "multi-answer",
+            "prompt": "$\\frac{a}{150}$ 이 유한소수이고, 기약분수로 나타내면 $\\frac{7}{b}$ 이야. a 가 될 수 있는 두 자리 자연수를 모두 써 봐.",
             "answer": {
-              "kind": "number",
-              "value": 33
+              "kind": "number-set",
+              "values": [
+                21,
+                42
+              ],
+              "exact": true
             },
             "hints": [
-              "66=2×3×11.",
-              "3×11.",
-              "33."
+              "150 = 2 × 3 × $5^2$ 이라 a 는 3 의 배수, 분자가 7 이 되려면 7 의 배수.",
+              "a 는 21 의 배수: 21, 42, 63, 84.",
+              "약분했을 때 분자가 정확히 7 인지 확인해."
             ],
             "tags": [
               "number-theory",
-              "pattern"
+              "logic"
             ],
-            "solution": "계산하면 **33**."
+            "solution": "21/150 = 7/50, 42/150 = 7/25, 63/150 = 21/50, 84/150 = 14/25 → **21, 42**."
           }
         ],
         "pass": {
@@ -435,66 +528,65 @@
         "intro": [
           {
             "type": "text",
-            "md": "3단계 도전! 규칙을 찾아 차근차근 풀어 보자."
+            "md": "영재 도전! 유한소수의 **자릿수**."
           }
         ],
         "problems": [
           {
             "id": "g3-1",
             "type": "number",
-            "prompt": "1부터 20까지 자연수 n 중 $\\frac1n$이 유한소수인 n의 개수는?",
+            "prompt": "$\\frac{1}{n}$ 이 소수점 아래 셋째 자리에서 끝나는 유한소수가 되는 자연수 n 은 모두 몇 개일까?",
             "answer": {
               "kind": "number",
-              "value": 8
+              "value": 7
             },
             "hints": [
-              "n의 소인수는 2,5뿐.",
-              "1,2,4,5,8,10,16,20.",
-              "8개."
+              "n = $2^a \\times 5^b$ 일 때 자릿수는 a, b 중 큰 값.",
+              "a, b 중 큰 값이 3.",
+              "(3, 0~3) 4 가지 + (0~2, 3) 3 가지."
             ],
             "tags": [
               "number-theory",
-              "pattern"
+              "combinatorics"
             ],
-            "solution": "계산하면 **8**."
+            "solution": "8, 40, 200, 1000, 125, 250, 500 → **7** 개."
           },
           {
             "id": "g3-2",
             "type": "number",
-            "prompt": "1부터 100까지 n 중 $\\frac1n$이 유한소수이고 n이 10보다 큰 수의 개수는?",
+            "prompt": "$\\frac{1}{2^{10}}$ 을 소수로 나타낼 때, 소수점 아래에서 0 이 아닌 숫자가 처음 나오는 것은 몇째 자리일까?",
             "answer": {
               "kind": "number",
-              "value": 9
+              "value": 4
             },
             "hints": [
-              "2^a5^b 꼴.",
-              "100 이하를 적어.",
-              "16,20,25,32,40,50,64,80,100의 9개."
+              "$2^{10} = 1024$.",
+              "$\\frac{1}{10000} < \\frac{1}{1024} < \\frac{1}{1000}$.",
+              "0.000976…"
             ],
             "tags": [
-              "number-theory",
-              "pattern"
+              "number-theory"
             ],
-            "solution": "계산하면 **9**."
+            "solution": "0.0009765625 → **4** 번째 자리."
           },
           {
             "id": "g3-3",
             "type": "number",
-            "prompt": "$\\frac{1}{2^a5^b}$가 소수 8자리일 때 a,b 중 큰 값은?",
+            "prompt": "2 부터 100 까지의 자연수 n 중에서 $\\frac{1}{n}$ 이 순환소수가 되는 n 은 모두 몇 개일까?",
             "answer": {
               "kind": "number",
-              "value": 8
+              "value": 85
             },
             "hints": [
-              "소수 자릿수는 큰 지수.",
-              "8자리.",
-              "8."
+              "전체 99 개에서 유한소수인 것을 빼.",
+              "n 의 소인수가 2, 5 뿐인 수: 2, 4, 5, 8, 10, 16, 20, 25, 32, 40, 50, 64, 80, 100.",
+              "14 개."
             ],
             "tags": [
               "number-theory",
-              "pattern"
+              "combinatorics"
             ],
-            "solution": "계산하면 **8**."
+            "solution": "99 − 14 = **85**."
           }
         ],
         "pass": {
@@ -503,28 +595,5 @@
         }
       }
     ]
-  },
-  "breakCards": [
-    {
-      "after": "principle",
-      "type": "field",
-      "title": "화폐와 유한소수",
-      "md": "원처럼 가장 작은 단위가 정해진 화폐는 유한소수 계산과 잘 맞아. 다만 1원을 3명이 똑같이 나누는 것처럼 순환소수가 생기면 반올림 규칙이 필요해.",
-      "reviewed": true
-    },
-    {
-      "after": "apply",
-      "type": "puzzle",
-      "title": "분모 탐정",
-      "md": "1부터 50까지의 수 중 소인수가 2와 5뿐인 수를 모두 찾아 색칠해 봐. 곱셈표에서 어떤 무늬가 생길까?",
-      "reviewed": true
-    }
-  ],
-  "misconceptions": [
-    {
-      "id": "finite-check-before-reduce",
-      "description": "약분하지 않은 분모로 유한소수 여부를 판단함",
-      "hint": "먼저 기약분수로 만든 뒤 분모의 소인수를 확인한다."
-    }
-  ]
+  }
 }

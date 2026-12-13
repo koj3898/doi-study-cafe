@@ -67,7 +67,7 @@
 | --- | --- | --- | --- |
 | 1 | m.m2.tri.isosceles | 이등변삼각형의 성질 | m.m1.cong.congruence |
 | 2 | m.m2.tri.right | 직각삼각형의 합동 | 1 |
-| 3 | m.m2.tri.center | 삼각형의 외심과 내심 | 1, m.m1.fig.position |
+| 3 | m.m2.tri.center | 삼각형의 외심과 내심 | 2, m.m1.fig.position |
 | 4 | m.m2.quad.properties | 평행사변형과 여러 사각형 | 2, m.m1.fig.parallel |
 
 ## 7단원 도형의 닮음

@@ -105,6 +105,9 @@ export default function UiGallery() {
         <Card data-testid="demo-area-model">
           <VisualRenderer block={{ type: "visual", tool: "area-model", config: { rows: 3, cols: 4, shadedRows: 2, shadedCols: 3, overlay: { rows: 3, cols: 2 }, interactive: true } }} />
         </Card>
+        <Card data-testid="demo-area-plain">
+          <VisualRenderer block={{ type: "visual", tool: "area-model", config: { rows: 3, cols: 4 } }} />
+        </Card>
       </Section>
 
       <Section title="시각 도구: 모눈 도형 (대칭)">

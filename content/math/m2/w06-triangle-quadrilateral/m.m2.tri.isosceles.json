@@ -1,0 +1,780 @@
+{
+  "id": "m.m2.tri.isosceles",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "geometry-measurement",
+  "title": "이등변삼각형의 성질",
+  "summary": "두 변의 길이가 같은 삼각형을 이등변삼각형이라 한다. AB = AC 일 때 ∠A 를 꼭지각, 변 BC 를 밑변, ∠B 와 ∠C 를 밑각이라 한다. 이등변삼각형의 두 밑각의 크기는 같고, 꼭지각의 이등분선은 밑변을 수직이등분한다. 거꾸로 두 내각의 크기가 같은 삼각형은 그 두 각을 밑각으로 하는 이등변삼각형이다.",
+  "prerequisites": [
+    "m.m1.cong.congruence"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**이등변삼각형**: 두 변의 길이가 같은 삼각형. AB = AC 일 때 두 변 사이의 각 ∠A 가 **꼭지각**, 꼭지각의 맞은편 변 BC 가 **밑변**, 밑변의 양 끝 각 ∠B, ∠C 가 **밑각**이야."
+        },
+        {
+          "type": "text",
+          "md": "**성질 1** 두 밑각의 크기가 같아: ∠B = ∠C.  \n**성질 2** 꼭지각의 이등분선 AD 는 밑변을 수직이등분해: BD = CD, AD ⊥ BC."
+        },
+        {
+          "type": "visual",
+          "tool": "coord-plane",
+          "config": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 5.6,
+            "grid": false,
+            "axes": false,
+            "polylines": [
+              {
+                "points": [
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    1.5,
+                    0.6
+                  ],
+                  [
+                    8.5,
+                    0.6
+                  ],
+                  [
+                    5,
+                    5
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    5,
+                    0.6
+                  ]
+                ],
+                "dashed": true
+              }
+            ],
+            "points": [
+              {
+                "x": 5,
+                "y": 5,
+                "label": "A"
+              },
+              {
+                "x": 1.5,
+                "y": 0.6,
+                "label": "B"
+              },
+              {
+                "x": 8.5,
+                "y": 0.6,
+                "label": "C"
+              },
+              {
+                "x": 5,
+                "y": 0.6,
+                "label": "D"
+              }
+            ],
+            "texts": [
+              {
+                "x": 2.6,
+                "y": 1.0,
+                "text": "밑각"
+              },
+              {
+                "x": 7.4,
+                "y": 1.0,
+                "text": "밑각"
+              },
+              {
+                "x": 5,
+                "y": 4.0,
+                "text": "꼭지각"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "이등변삼각형 ABC 에서 AB = AC 이고 밑각 ∠B 가 50° 야. 꼭지각 ∠A 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 80
+          },
+          "hints": [
+            "∠B = ∠C = 50°.",
+            "세 각의 합은 180°."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 65,
+              "misconception": "isosceles-apex-base-swap"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "이등변삼각형 ABC 에서 AB = AC 이고 꼭지각 ∠A 가 40° 야. 밑각 ∠C 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 70
+          },
+          "hints": [
+            "∠B = ∠C 이고 둘의 합은 180° − 40°."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "AB = AC 인 이등변삼각형 ABC 에서 꼭지각 ∠A 의 이등분선이 밑변 BC 와 만나는 점을 D 라 해. 옳은 것을 모두 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "BD = CD",
+              "AD ⊥ BC",
+              "AD = BD",
+              "∠B = ∠C"
+            ],
+            "correct": [
+              0,
+              1,
+              3
+            ]
+          },
+          "hints": [
+            "꼭지각의 이등분선은 밑변을 수직이등분해.",
+            "AD 와 BD 의 길이는 삼각형마다 달라."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**왜 밑각이 같을까?** ∠A 의 이등분선 AD 를 그으면 △ABD 와 △ACD 에서 AB = AC, ∠BAD = ∠CAD, AD 는 공통이야. 두 변과 그 끼인각이 같으니 **SAS 합동**, 그래서 ∠B = ∠C, BD = CD, ∠ADB = ∠ADC = 90° 야."
+        },
+        {
+          "type": "text",
+          "md": "**거꾸로** ∠B = ∠C 이면 ∠A 의 이등분선을 그어 △ABD ≡ △ACD (ASA 합동) 를 보일 수 있어. 그래서 AB = AC: **같은 두 각의 맞은편 변**끼리 길이가 같아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "∠B = ∠C 인 삼각형 ABC 에서 AB = 7 cm, BC = 5 cm 야. 변 AC 의 길이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "∠B 의 맞은편 변은 AC, ∠C 의 맞은편 변은 AB.",
+            "같은 두 각의 맞은편 변끼리 길이가 같아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "isosceles-converse-side"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "AB = AC 인 이등변삼각형 ABC 에서 꼭지각 ∠A 의 이등분선이 밑변 BC 와 만나는 점을 D 라 해. BC = 12 cm, AD = 8 cm 일 때 삼각형 ABD 의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "BD = CD = 6 cm.",
+            "AD ⊥ BC 라서 AD 가 높이야."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "AB = AC 인 이등변삼각형 ABC 에서 ∠B = ∠C 인 까닭을, ∠A 의 이등분선 AD 를 그어 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "△ABD 와 △ACD 가 합동이라고 했나요?",
+              "같은 것 세 가지(AB = AC, ∠BAD = ∠CAD, AD 공통)와 SAS 합동을 말했나요?",
+              "합동인 도형의 대응각이라 ∠B = ∠C 라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "지붕, 사다리, 종이접기에 숨은 이등변삼각형을 찾아보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "길이가 같은 두 사다리 AB, AC 의 꼭대기 A 를 맞대어 A 자 모양으로 세웠어. 바닥과 사다리가 이루는 각 ∠B 가 70° 일 때 꼭대기 각 ∠A 는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "hints": [
+            "AB = AC 라서 ∠B = ∠C = 70°.",
+            "180° − 70° × 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 55,
+              "misconception": "isosceles-apex-base-swap"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "지붕 틀이 AB = AC 인 이등변삼각형 모양이야. 꼭대기 A 에서 밑변 BC 에 수직으로 기둥 AD 를 세웠더니 BD 가 3.5 m 였어. 밑변 BC 의 길이는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "꼭짓점 A 에서 밑변에 내린 수선은 꼭지각의 이등분선과 같아.",
+            "그래서 D 는 BC 의 중점이야."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "폭이 일정한 긴 종이띠를 한 번 비스듬히 접었더니 겹친 부분이 삼각형이 되었어. 접은 선과 종이띠의 가장자리가 이루는 각이 65° 일 때, 겹친 삼각형의 세 각 중 가장 작은 각은 몇 도일까? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 50
+          },
+          "hints": [
+            "접기 전과 접은 뒤의 각은 같아: 접은 선 쪽 한 각이 65°.",
+            "종이띠의 두 가장자리는 평행해서 엇각으로 또 한 각이 65°.",
+            "두 각이 같으니 이등변삼각형, 나머지 각은 180° − 130°."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "이등변삼각형을 찾으면 각이 풀려. **같은 변 표시 → 같은 각 표시** 순서로!"
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "AB = AC 인 이등변삼각형 ABC 에서 ∠A = 36° 야. 변 BC 를 C 쪽으로 늘인 직선과 변 AC 가 이루는 외각의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 108
+          },
+          "hints": [
+            "∠C = (180° − 36°) ÷ 2 = 72°.",
+            "외각은 180° − ∠C, 또는 ∠A + ∠B."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 72,
+              "misconception": "exterior-angle-adjacent"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "그림처럼 세 점 B, C, D 가 이 순서로 한 직선 위에 있고, AC = BC, CD = AC 야. ∠ABC = 32° 일 때 ∠ADC 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "visual": {
+            "type": "visual",
+            "tool": "coord-plane",
+            "config": {
+              "xMin": 0,
+              "xMax": 9,
+              "yMin": 0,
+              "yMax": 4.6,
+              "grid": false,
+              "axes": false,
+              "polylines": [
+                {
+                  "points": [
+                    [
+                      0.5,
+                      0.5
+                    ],
+                    [
+                      8.5,
+                      0.5
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      0.5,
+                      0.5
+                    ],
+                    [
+                      6.25,
+                      4.1
+                    ],
+                    [
+                      4.5,
+                      0.5
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      6.25,
+                      4.1
+                    ],
+                    [
+                      8.5,
+                      0.5
+                    ]
+                  ]
+                }
+              ],
+              "points": [
+                {
+                  "x": 6.25,
+                  "y": 4.1,
+                  "label": "A"
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.5,
+                  "label": "B"
+                },
+                {
+                  "x": 4.5,
+                  "y": 0.5,
+                  "label": "C"
+                },
+                {
+                  "x": 8.5,
+                  "y": 0.5,
+                  "label": "D"
+                }
+              ],
+              "texts": [
+                {
+                  "x": 1.5,
+                  "y": 0.85,
+                  "text": "32°"
+                }
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 58
+          },
+          "hints": [
+            "AC = BC 이니 ∠CAB = 32°.",
+            "∠ACD 는 △ABC 의 외각: 32° + 32° = 64°.",
+            "△ACD 는 CA = CD 인 이등변삼각형: (180° − 64°) ÷ 2."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "∠B = ∠C = 65° 인 삼각형 ABC 에서 AB = (3x − 1) cm, AC = (x + 7) cm 야. x 의 값은?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "∠B 와 ∠C 의 맞은편 변은 AC 와 AB.",
+            "3x − 1 = x + 7."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "∠B = ∠C 인 삼각형 ABC 에 대해 항상 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "AB = AC",
+              "AB = BC",
+              "BC = CA",
+              "세 변의 길이가 모두 같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "같은 두 각의 맞은편 변을 찾아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "isosceles-converse-side"
+            },
+            {
+              "value": 2,
+              "misconception": "isosceles-converse-side"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "multi-answer",
+          "prompt": "이등변삼각형의 한 내각의 크기가 50° 야. 꼭지각의 크기가 될 수 있는 값을 모두 답해. (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number-set",
+            "values": [
+              50,
+              80
+            ],
+            "exact": true
+          },
+          "hints": [
+            "50° 가 꼭지각일 수도 있고, 밑각일 수도 있어.",
+            "밑각이면 꼭지각은 180° − 100°."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "각의 이등분선과 넓이로 한 걸음 더."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "AB = AC 인 이등변삼각형 ABC 에서 ∠A = 36° 야. ∠B 의 이등분선이 변 AC 와 만나는 점을 D 라 할 때 ∠BDC 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 72
+          },
+          "hints": [
+            "∠B = ∠C = 72°, ∠DBC = 36°.",
+            "△DBC 에서 180° − 36° − 72°."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "AB = AC = 10 cm 인 이등변삼각형 ABC 의 넓이가 40 cm² 야. 밑변 BC 위의 한 점 P 에서 두 변 AB, AC 에 내린 수선의 길이의 합은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "△ABC = △ABP + △ACP.",
+            "10 × (첫째 수선) ÷ 2 + 10 × (둘째 수선) ÷ 2 = 40."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "탈레스와 밑각",
+      "md": "고대 그리스의 탈레스는 '이등변삼각형의 두 밑각은 같다'는 사실을 처음 증명한 사람으로 전해져. 측정 대신 논리로 도형의 성질을 보인 것이 증명하는 수학의 출발점이 되었어.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Thales_of_Miletus"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "황금 삼각형 접기",
+      "md": "꼭지각이 36° 인 이등변삼각형에서 한 밑각을 이등분하면, 원래 삼각형과 모양이 같은 작은 이등변삼각형이 생겨. 종이로 그려 확인하고, 몇 번까지 계속 나눌 수 있는지 해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "isosceles-apex-base-swap",
+      "description": "주어진 각이 꼭지각인지 밑각인지 구별하지 않고 계산함",
+      "hint": "같은 두 변 사이의 각이 꼭지각이라는 것을 그림에 표시하고, 밑각 두 개에 같은 표시를 하게 한다."
+    },
+    {
+      "id": "isosceles-converse-side",
+      "description": "두 내각이 같을 때 그 각들의 맞은편 변이 아닌 다른 변을 같다고 봄",
+      "hint": "같은 두 각에서 각각 맞은편 변을 화살표로 이어 보게 한다."
+    },
+    {
+      "id": "exterior-angle-adjacent",
+      "description": "삼각형의 외각을 이웃한 내각과 같다고 봄",
+      "hint": "외각과 이웃한 내각이 한 직선 위에서 합이 180° 라는 것, 외각은 이웃하지 않은 두 내각의 합이라는 것을 그림으로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "이등변삼각형을 **찾아** 각을 쫓아가 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "AB = AC 인 이등변삼각형 ABC 의 변 AC 위에 점 D 를 BD = BC 가 되게 잡았어. ∠A = 40° 일 때 ∠ABD 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "∠ABC = ∠C = 70°.",
+              "BD = BC 라서 ∠BDC = ∠C = 70°, 그래서 ∠DBC = 40°.",
+              "70° − 40°."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "∠DBC = 180° − 70° − 70° = 40°, ∠ABD = 70° − 40° = **30°**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "∠XAY = 20° 의 변 AX 위에 점 B, D 를, 변 AY 위에 점 C, E 를 잡아 AB = BC = CD = DE 가 되게 했어 (A 에서 가까운 순서로 B, D 와 C, E). ∠DEC 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 60
+            },
+            "hints": [
+              "△ABC: ∠BCA = 20°, 외각 ∠CBD = 40°.",
+              "△BCD: ∠BDC = 40°, △ACD 의 외각 ∠DCE = 20° + 40° = 60°.",
+              "△CDE 는 DC = DE 인 이등변삼각형."
+            ],
+            "tags": [
+              "pattern",
+              "geometry"
+            ],
+            "solution": "각이 20°, 40°, 60° 로 커져서 ∠DEC = ∠DCE = **60°**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "두 내각의 크기의 비가 1 : 2 인 이등변삼각형은 두 종류가 있어. 두 경우의 꼭지각의 크기를 더하면 몇 도일까? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 126
+            },
+            "hints": [
+              "밑각이 x, 꼭지각이 2x 인 경우: 4x = 180°.",
+              "밑각이 2x, 꼭지각이 x 인 경우: 5x = 180°.",
+              "90° 와 36°."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "90° + 36° = **126°**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**넓이**와 **경우**로 생각하기."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "정삼각형 ABC 의 내부의 한 점 P 에서 세 변까지의 거리의 합이 9 cm 야. 정삼각형 ABC 의 높이는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "△ABC 를 △PAB, △PBC, △PCA 로 나눠.",
+              "세 삼각형의 밑변은 모두 한 변의 길이 a 야.",
+              "a × 9 ÷ 2 = a × (높이) ÷ 2."
+            ],
+            "tags": [
+              "geometry",
+              "proof"
+            ],
+            "solution": "넓이를 두 가지로 나타내면 높이 = 거리의 합 = **9** cm (P 가 어디 있어도 같아)."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "AB = AC 이고 ∠A = 100° 인 삼각형 ABC 의 변 BC 위에 점 D, E 를 BD = BA, CE = CA 가 되게 잡았어. ∠DAE 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 40
+            },
+            "hints": [
+              "∠B = ∠C = 40°.",
+              "△BAD 는 이등변삼각형: ∠BAD = 70°. 같은 방법으로 ∠CAE = 70°.",
+              "두 각을 더하면 ∠DAE 를 두 번 센 셈: 70° + 70° − 100°."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**40°**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "둘레가 20 cm 이고 세 변의 길이가 모두 자연수(cm)인 이등변삼각형은 모두 몇 가지일까? (세 변의 길이의 짝이 같으면 같은 것으로 세.)",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "같은 두 변을 a, 나머지 변을 b 라 하면 2a + b = 20.",
+              "삼각형이 되려면 b < a + a.",
+              "a = 6, 7, 8, 9."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "(6, 6, 8), (7, 7, 6), (8, 8, 4), (9, 9, 2): **4** 가지."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **보조선**이 필요한 각."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "AB = AC 이고 ∠A = 20° 인 이등변삼각형 ABC 의 변 AC 위에 점 D 를 AD = BC 가 되게 잡았어. ∠ABD 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "∠B = ∠C = 80°.",
+              "△ABC 안쪽에 BC 를 한 변으로 하는 정삼각형 BCE 를 그려 봐.",
+              "AE 는 ∠A 를 이등분해 ∠BAE = 10°. 이제 △ABE 와 △BAD 를 비교해 봐 (BE = BC = AD)."
+            ],
+            "tags": [
+              "geometry",
+              "proof"
+            ],
+            "solution": "정삼각형 BCE 를 그리면 △ABE ≡ △ACE (SSS) 라 ∠BAE = 10°. △ABE 와 △BAD 에서 AB 공통, ∠ABE = 80° − 60° = 20° = ∠BAD, BE = BC = AD 이므로 SAS 합동. 그래서 ∠ABD = ∠BAE = **10°**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "정삼각형 ABC 의 변 BC 위의 점 D 와 변 CA 위의 점 E 를 BD = CE 가 되게 잡고, AD 와 BE 의 교점을 P 라 해. ∠APE 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 60
+            },
+            "hints": [
+              "△ABD 와 △BCE 를 비교해 봐.",
+              "AB = BC, ∠ABD = ∠BCE = 60°, BD = CE → SAS 합동.",
+              "∠APE 는 △ABP 의 외각: ∠BAD + ∠ABE = ∠CBE + ∠ABE."
+            ],
+            "tags": [
+              "proof",
+              "geometry"
+            ],
+            "solution": "∠APE = ∠BAD + ∠ABE = ∠CBE + ∠ABE = ∠ABC = **60°**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "AB = AC 인 삼각형 ABC 에서 ∠B 의 이등분선과 ∠C 의 외각의 이등분선이 만나는 점을 D 라 해. ∠A = 52° 일 때 ∠BDC 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 26
+            },
+            "hints": [
+              "∠C 의 외각 = ∠A + ∠B, 그 절반 = ∠A ÷ 2 + ∠B ÷ 2.",
+              "△DBC 에서 ∠C 의 외각의 절반은 ∠DBC + ∠BDC.",
+              "∠BDC = ∠A ÷ 2."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "∠BDC = ½∠A = **26°** (이등변이 아니어도 성립해)."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
