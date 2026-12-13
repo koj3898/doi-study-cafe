@@ -138,7 +138,7 @@ export function computeMetrics({ attempts, progress, nodes, challenges = [], now
   }
   const firsts = [...first.values()];
   const giftedKeys = new Set(
-    recent.filter((a) => byId.has(a.node_id) && /^gifted[123]$/.test(a.stage)).map((a) => `${a.node_id}|${a.stage}|${a.problem_id}|${kstDay(a.created_at)}`),
+    recent.filter((a) => byId.has(a.node_id) && /^gifted[1-4]$/.test(a.stage)).map((a) => `${a.node_id}|${a.stage}|${a.problem_id}|${kstDay(a.created_at)}`),
   );
 
   const right = curriculum.filter((a) => isRight(a.result));

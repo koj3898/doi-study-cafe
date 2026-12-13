@@ -6,6 +6,7 @@ export const TIER_LABEL: Record<GiftedTier, { icon: string; label: string }> = {
   1: { icon: "🧩", label: "생각 넓히기" },
   2: { icon: "🚀", label: "도전 문제" },
   3: { icon: "🏔️", label: "영재 문제" },
+  4: { icon: "🌟", label: "올림피아드" },
 };
 
 export const TAG_LABEL: Record<ThinkingTag, string> = {
@@ -18,7 +19,7 @@ export const TAG_LABEL: Record<ThinkingTag, string> = {
 };
 
 export function parseTier(raw: string | null | undefined): GiftedTier | undefined {
-  return raw === "1" || raw === "2" || raw === "3" ? (Number(raw) as GiftedTier) : undefined;
+  return raw === "1" || raw === "2" || raw === "3" || raw === "4" ? (Number(raw) as GiftedTier) : undefined;
 }
 
 export function tierData(node: ConceptNode, tier: GiftedTier): GiftedTierData | undefined {
@@ -32,6 +33,7 @@ export type TierAccess = { open: true } | { open: false; reason: string };
 /**
  * 층이 열렸는지 (T11 §1).
  * 1층: 그 노드 응용(apply) 통과 · 2층: 1층 통과 · 3층: 2층 통과 + 그 노드 익힘 + requires 노드 모두 익힘.
+ * 4층(올림피아드, T60): 3층 통과.
  * `others` 는 다른 노드의 진도 (requires 확인용).
  */
 export function tierAccess(node: ConceptNode, tier: GiftedTier, p: NodeProgress | undefined, others: NodeProgress[] = [], titles: Map<string, string> = new Map()): TierAccess {
@@ -42,6 +44,7 @@ export function tierAccess(node: ConceptNode, tier: GiftedTier, p: NodeProgress 
     return applyPassed ? { open: true } : { open: false, reason: "응용 단계를 통과하면 열려요." };
   }
   if (tier === 2) return done >= 1 ? { open: true } : { open: false, reason: "🧩 생각 넓히기를 통과하면 열려요." };
+  if (tier === 4) return done >= 3 ? { open: true } : { open: false, reason: "🏔️ 영재 문제를 통과하면 열려요." };
   if (done < 2) return { open: false, reason: "🚀 도전 문제를 통과하면 열려요." };
   if (!masteredStatus(p)) return { open: false, reason: "이 개념을 익히면 열려요." };
   const missing = (node.gifted?.requires ?? []).filter((id) => !masteredStatus(others.find((o) => o.nodeId === id)));

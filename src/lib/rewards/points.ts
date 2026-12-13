@@ -33,6 +33,7 @@ export type EventKind =
   | "gifted1"
   | "gifted2"
   | "gifted3"
+  | "gifted4"
   | "challenge";
 
 /** 받을 만한 포인트 하나. key 가 같으면 한 번만 준다. */
@@ -207,6 +208,7 @@ export type BadgeId =
   | "deepen-first"
   | "thinker-5"
   | "summit"
+  | "olympiad"
   | "team-week"
   | "together-conquer"
   | `ch-${string}`;
@@ -226,7 +228,8 @@ export function earnedBadges(events: (Pick<PointEvent, "kind"> & { key?: string 
   if (count("review") >= 5) out.push("review-5");
   if (count("deepen") >= 1) out.push("deepen-first");
   if (count("gifted1") >= 5) out.push("thinker-5");
-  if (count("gifted3") >= 1) out.push("summit");
+  if (count("gifted3", "gifted4") >= 1) out.push("summit");
+  if (count("gifted4") >= 1) out.push("olympiad");
   const keys = new Set(events.map((e) => e.key));
   for (const c of challenges) {
     if (c.problemIds.length > 0 && c.problemIds.every((pid) => keys.has(`challenge:${c.id}:${pid}`))) out.push(c.badgeId as BadgeId);

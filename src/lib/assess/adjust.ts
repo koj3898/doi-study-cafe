@@ -74,7 +74,7 @@ export function adaptivePlan(
     for (const p of sorted) {
       const node = byId.get(p.nodeId);
       if (!node?.gifted) continue;
-      const tier = Math.min(3, (p.giftedTier ?? 0) + 1) as GiftedTier;
+      const tier = Math.min(4, (p.giftedTier ?? 0) + 1) as GiftedTier;
       if ((p.giftedTier ?? 0) >= node.gifted.tiers.length) continue;
       if (tierAccess(node, tier, p, sorted).open) {
         gifted = { nodeId: node.id, tier };
