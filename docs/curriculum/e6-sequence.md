@@ -74,3 +74,13 @@
 | 1 | m.e6.cuboid.surface | 직육면체의 겉넓이 ✓ | m.e5.cuboid.net, m.e5.area.rectangle |
 | 2 | m.e6.cuboid.volume | 직육면체의 부피 ✓ | 1 |
 | 3 | m.e6.cuboid.unit | 1 m³ 와 부피의 단위 ✓ | 2 |
+
+## 9단원 공간과 입체 노드
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.e6.space.views | 위, 앞, 옆에서 본 모양 ✓ | m.e5.cuboid.meaning |
+| 2 | m.e6.space.count | 쌓기나무의 개수 구하기 ✓ | 1 |
+| 3 | m.e6.space.from-views | 앞, 옆에서 본 모양으로 쌓기나무 추리하기 ✓ | 2 |
+
+위에서 본 모양은 기존 시각 도구 `grid-figure` 의 칸 글자(labels)로 층수를 쓴다.
