@@ -13,9 +13,12 @@ const num = (id: string) => { const a = find(id).answer; if (a.kind !== "number"
 
 describe("T26 (분수)÷(분수) 정답", () => {
   it("교과 문제를 독립 계산한다", () => {
-    expect(D([2,3],[1,3])[0]).toBe(num("c1")); expect(D([3,4],[1,2])).toEqual(frac("c2")); expect(D([2,5],[3,7])).toEqual(frac("c3"));
+    expect(D([2,3],[1,4])).toEqual(frac("c1")); expect(find("c1").wrongAnswers?.[0]?.value).toEqual([1,6]);
+    expect(D([3,4],[1,2])).toEqual(frac("c2")); expect(D([2,5],[3,7])).toEqual(frac("c3"));
+    expect(find("c3").wrongAnswers?.[0]?.value).toEqual([15,14]);
     expect(D([5,6],[10,9])).toEqual(frac("p1")); expect(D([3,4],[1,8])[0]).toBe(num("r1")); expect(D([5,2],[5,6])[0]).toBe(num("r2"));
     expect(D([7,12],[14,15])).toEqual(frac("a1")); expect(D([9,4],[3,2])).toEqual(frac("a2")); expect(D([3,5],[9,10])).toEqual(frac("a3"));
+    expect(find("a3").wrongAnswers?.[0]?.value).toEqual([3,2]);
     expect(D(D([1,2],[2,3]),[3,4])[0]).toBe(num("d1"));
   });
   it("영재 조건 문제를 완전 탐색한다", () => {
