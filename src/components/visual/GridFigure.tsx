@@ -11,6 +11,8 @@ export type GridFigureConfig = {
   axes?: { dir: "vertical" | "horizontal"; at: number }[];
   /** 대칭의 중심 [x, y] (격자선 좌표, 칸 가운데는 0.5 단위) */
   center?: [number, number];
+  /** 칸 안에 쓸 글자 [행, 열, 글자] (전개도의 면 이름·주사위 눈) */
+  labels?: [number, number, string][];
   /** 칸을 눌러 색칠할 수 있게 한다 (대칭 도형 완성하기) */
   interactive?: boolean;
 };
@@ -22,13 +24,21 @@ type Props = { config: GridFigureConfig; onChange?: (state: { shaded: number; to
 
 /** 모눈 도형: 모눈 위에 칸을 색칠하고 대칭축·대칭의 중심을 표시한다. */
 export function GridFigure({ config, onChange }: Props) {
-  const { rows, cols, cells: initial = [], axes = [], center, interactive = false } = config;
+  const { rows, cols, cells: initial = [], axes = [], center, labels = [], interactive = false } = config;
   const patternId = useId();
-  const [cells, setCells] = useState<boolean[]>(() => {
+  const shapeKey = JSON.stringify([rows, cols, initial]);
+  const fresh = () => {
     const on = Array.from({ length: rows * cols }, () => false);
     for (const [r, c] of initial) if (r >= 0 && r < rows && c >= 0 && c < cols) on[r * cols + c] = true;
     return on;
-  });
+  };
+  const [cells, setCells] = useState<boolean[]>(fresh);
+  // 같은 자리에서 다른 문제 그림으로 바뀌면 색칠 상태를 새 그림 기준으로 다시 맞춘다
+  const [seenKey, setSeenKey] = useState(shapeKey);
+  if (seenKey !== shapeKey) {
+    setSeenKey(shapeKey);
+    setCells(fresh());
+  }
   const unit = S / Math.max(rows, cols);
   const width = unit * cols;
   const height = unit * rows;
@@ -45,6 +55,7 @@ export function GridFigure({ config, onChange }: Props) {
     `모눈 ${rows}×${cols}칸 중 ${count}칸 색칠`,
     ...axes.map((a) => (a.dir === "vertical" ? "세로 대칭축" : "가로 대칭축")),
     ...(center ? ["대칭의 중심"] : []),
+    ...labels.map(([r, c, t]) => `${r + 1}행 ${c + 1}열 칸에 ${t}`),
   ].join(", ");
 
   return (
@@ -70,6 +81,11 @@ export function GridFigure({ config, onChange }: Props) {
             onClick={() => toggle(i)}
             style={{ cursor: interactive ? "pointer" : "default" }}
           />
+        ))}
+        {labels.map(([r, c, t], k) => (
+          <text key={`lb${k}`} data-testid="grid-label" x={PAD + (c + 0.5) * unit} y={PAD + (r + 0.5) * unit} textAnchor="middle" dominantBaseline="central" fontSize={Math.min(unit * 0.5, 48)} fontWeight={700} fill="var(--color-ink)" stroke="white" strokeWidth={4} paintOrder="stroke" pointerEvents="none">
+            {t}
+          </text>
         ))}
         {axes.map((a, k) =>
           a.dir === "vertical" ? (

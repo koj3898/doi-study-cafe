@@ -134,7 +134,7 @@ export function TestOutGate({ node, store, text, onDone }: Props) {
       </header>
       <div className="grid flex-1 grid-cols-1 gap-6 lg:grid-cols-[55fr_45fr]">
         <Card className="flex flex-col gap-5">
-          {item.problem.visual ? <VisualRenderer block={item.problem.visual} /> : introVisuals.map((b, i) => <VisualRenderer key={i} block={b} />)}
+          {item.problem.visual ? <VisualRenderer key={`${idx}-${item.problem.id}`} block={item.problem.visual} /> : introVisuals.map((b, i) => <VisualRenderer key={`${idx}-${i}`} block={b} />)}
         </Card>
         <Card className="flex flex-col gap-5">
           <div className="flex items-start gap-3">

@@ -37,3 +37,22 @@ test("나의 진도 노드 시트에 영재 심화 줄", async ({ page }) => {
   await expect(rows.getByLabel("생각 넓히기: 아직 잠김")).toBeVisible();
   await expect(rows.getByLabel("영재 문제: 아직 잠김")).toBeVisible();
 });
+
+test("영재 문제가 바뀌면 모눈 그림도 새 문제 그림으로 바뀐다", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "doi-study-cafe:progress:v0",
+      JSON.stringify({ attempts: [], stages: [], results: [], gifted: [{ nodeId: "m.e5.cuboid.net", tier: 1, passed: true }] }),
+    );
+  });
+  await page.goto("/learn/m.e5.cuboid.net/gifted?tier=2");
+  await page.getByRole("button", { name: /도전 시작/ }).click();
+  await expect(page.getByRole("img", { name: /모눈 3×4칸 중 6칸 색칠/ })).toBeVisible();
+  await page.getByLabel("답", { exact: true }).fill("5");
+  await page.getByRole("button", { name: /확인/ }).click();
+  await expect(page.getByText("맞았어!")).toBeVisible();
+  await page.getByRole("button", { name: /다음/ }).click();
+  await expect(page.getByText("2 / 3")).toBeVisible();
+  await expect(page.getByRole("img", { name: /모눈 2×5칸 중 6칸 색칠/ })).toBeVisible();
+  await expect(page.getByTestId(/^grid-cell-/)).toHaveCount(10);
+});

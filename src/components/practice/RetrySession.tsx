@@ -65,7 +65,7 @@ export function RetrySession({ items, store, onDone }: Props) {
     <div className="grid flex-1 grid-cols-1 gap-6 lg:grid-cols-[55fr_45fr]">
       <Card className="flex flex-col gap-4">
         <p className="text-lg font-semibold text-retry">🔁 다시 도전 · {item.nodeTitle}</p>
-        {problem.visual ? <VisualRenderer block={problem.visual} /> : <p className="text-xl text-ink-soft">천천히 다시 생각해 보자.</p>}
+        {problem.visual ? <VisualRenderer key={`${idx}-${problem.id}`} block={problem.visual} /> : <p className="text-xl text-ink-soft">천천히 다시 생각해 보자.</p>}
       </Card>
       <Card className="flex flex-col gap-5">
         <p className="text-base text-ink-soft">
