@@ -2,6 +2,7 @@
 
 import type { VisualBlock } from "@/lib/content/types";
 import { AreaModel, type AreaModelConfig } from "./AreaModel";
+import { GridFigure, type GridFigureConfig } from "./GridFigure";
 import { FractionBar, type FractionBarConfig } from "./FractionBar";
 import { NumberLine, type NumberLineConfig } from "./NumberLine";
 
@@ -15,5 +16,7 @@ export function VisualRenderer({ block, onChange }: { block: VisualBlock; onChan
       return <NumberLine config={config as NumberLineConfig} onChange={onChange} />;
     case "area-model":
       return <AreaModel config={config as AreaModelConfig} onChange={onChange} />;
+    case "grid-figure":
+      return <GridFigure config={config as GridFigureConfig} onChange={onChange} />;
   }
 }

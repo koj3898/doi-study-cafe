@@ -39,3 +39,11 @@ test("넓이 모형: 칸을 누르면 색칠 개수가 바뀐다", async ({ page
   await demo.getByTestId("cell-11").click();
   await expect(demo.getByTestId("area-status")).toContainText("7칸");
 });
+
+test("모눈 도형: 대칭축이 보이고, 칸을 누르면 색칠한 칸이 늘어난다", async ({ page }) => {
+  const demo = page.getByTestId("demo-grid-figure");
+  await expect(demo.getByTestId("grid-axis")).toHaveCount(1);
+  await expect(demo.getByTestId("grid-status")).toContainText("4칸");
+  await demo.getByTestId("grid-cell-9").click(); // 1행 3열 = 1행 2열의 대칭 칸
+  await expect(demo.getByTestId("grid-status")).toContainText("5칸");
+});
