@@ -62,3 +62,13 @@ test("띠그래프·원그래프: 항목마다 조각과 백분율이 보인다"
   await expect(circle.getByTestId("percent-graph-part")).toHaveCount(4);
   await expect(circle.getByTestId("percent-graph")).toHaveAttribute("aria-label", /원그래프: 사과 35%/);
 });
+
+test("좌표평면: 점 이름과 좌표, 그래프가 보인다 (T44)", async ({ page }) => {
+  const demo = page.getByTestId("demo-coord-plane");
+  await expect(demo.getByTestId("coord-point")).toHaveCount(2);
+  await expect(demo.getByTestId("coord-plane")).toHaveAttribute("aria-label", /A\(2, 3\), B\(−3, −1\)/);
+  await expect(demo.getByTestId("coord-curve")).toHaveCount(1);
+  const life = page.getByTestId("demo-coord-life");
+  await expect(life.getByTestId("coord-polyline")).toHaveCount(1);
+  await expect(life.getByText("시간(분)")).toBeVisible();
+});

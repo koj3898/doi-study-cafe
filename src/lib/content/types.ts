@@ -24,7 +24,7 @@ export function tierOfStage(stage: string): GiftedTier | null {
 export type ThinkingTag = "number-theory" | "combinatorics" | "pattern" | "geometry" | "logic" | "proof";
 export const THINKING_TAGS: readonly ThinkingTag[] = ["number-theory", "combinatorics", "pattern", "geometry", "logic", "proof"];
 
-export type VisualTool = "fraction-bar" | "number-line" | "area-model" | "grid-figure" | "percent-graph";
+export type VisualTool = "fraction-bar" | "number-line" | "area-model" | "grid-figure" | "percent-graph" | "coord-plane";
 export type VisualBlock = { type: "visual"; tool: VisualTool; config?: Record<string, unknown> };
 export type TextBlock = { type: "text"; md: string };
 export type IntroBlock = TextBlock | VisualBlock;

@@ -59,3 +59,14 @@
 | 2 | m.m1.eq.properties | 등식의 성질 | 1 |
 | 3 | m.m1.eq.solve | 일차방정식의 풀이 | 2, m.m1.expr.linear-calc |
 | 4 | m.m1.eq.apply | 일차방정식의 활용 | 3 |
+
+## 5단원 좌표평면과 그래프 노드
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.m1.coord.plane | 순서쌍과 좌표 | m.m1.int.order |
+| 2 | m.m1.coord.graph | 그래프와 그 해석 | 1, m.e5.rule.relation |
+| 3 | m.m1.coord.direct | 정비례 관계와 그래프 | 1, m.e6.prop.proportion |
+| 4 | m.m1.coord.inverse | 반비례 관계와 그래프 | 3 |
+
+좌표평면 그림은 시각 도구 `coord-plane` 으로 그린다(점·꺾은선·정비례/반비례 곡선, 생활 그래프는 축 이름과 눈금 간격).
