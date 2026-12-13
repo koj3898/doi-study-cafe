@@ -61,8 +61,8 @@ ID는 한 번 정하면 바꾸지 않는다(학습 기록이 ID에 묶인다).
 
 | kind | 예 | 채점 방법 |
 | --- | --- | --- |
-| `number` | `{ "kind": "number", "value": 12 }` | 값 일치 |
-| `fraction` | `{ "kind": "fraction", "value": [2,3], "acceptEquivalent": true, "requireSimplest": false, "rejectValues": [[8,12]] }` | `acceptEquivalent`면 크기가 같으면 정답, `requireSimplest`면 기약분수만 정답, `rejectValues`는 오답 처리. `"mixed": true` 면 자연수 칸이 있는 대분수 입력(정답 `value`는 가분수로, 예: 2⅓ → `[7,3]`). 분수 부분이 분모 이상이면 다시 쓰기 안내(T14) |
+| `number` | `{ "kind": "number", "value": 12 }` | 값 일치. `"signed": true` 면 입력칸 옆에 부호(+/−) 버튼이 생겨 음수를 답할 수 있다(T41) |
+| `fraction` | `{ "kind": "fraction", "value": [2,3], "acceptEquivalent": true, "requireSimplest": false, "rejectValues": [[8,12]] }` | `acceptEquivalent`면 크기가 같으면 정답, `requireSimplest`면 기약분수만 정답, `rejectValues`는 오답 처리. `"mixed": true` 면 자연수 칸이 있는 대분수 입력(정답 `value`는 가분수로, 예: 2⅓ → `[7,3]`). 분수 부분이 분모 이상이면 다시 쓰기 안내(T14). `"signed": true` 면 부호(+/−) 버튼이 있어 음수 분수도 답할 수 있다(T41) |
 | `choice` | `{ "kind": "choice", "options": ["..."], "correct": [0] }` | 선택 인덱스 집합 일치 |
 | `fraction-set` | `{ "kind": "fraction-set", "values": [[4,6],[6,9]], "exact": true }` | 아이 답의 집합 = 정답 집합 (여러 답 찾기) |
 | `rule` | `{ "kind": "rule", "rule": "equivalent-fraction", "params": { "to": [3,4], "notEqual": true } }` | 규칙 함수로 판정 (문제 만들기·열린 문제) |

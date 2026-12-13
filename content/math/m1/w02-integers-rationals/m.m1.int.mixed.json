@@ -1,0 +1,572 @@
+{
+  "id": "m.m1.int.mixed",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "number-operation",
+  "title": "정수와 유리수의 혼합 계산",
+  "summary": "괄호가 있으면 소괄호, 중괄호 순으로 괄호 안을 먼저 계산하고(괄호 안에서도 같은 순서), 그다음 거듭제곱, 그다음 곱셈과 나눗셈, 마지막으로 덧셈과 뺄셈을 계산한다. 분배법칙 a × (b + c) = a × b + a × c 를 이용하면 계산이 편해진다. −2² 과 (−2)² 은 다르다.",
+  "prerequisites": [
+    "m.m1.int.mul-div",
+    "m.e5.mixed.all"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "계산 순서: **괄호 안 → 거듭제곱 → 곱셈·나눗셈 → 덧셈·뺄셈**. 괄호 안에서도 같은 순서로 계산하고, 괄호가 여러 겹이면 소괄호, 중괄호 순으로 안쪽부터 계산해."
+        },
+        {
+          "type": "text",
+          "md": "$(-2)^2 = (-2) \\times (-2) = 4$ 이지만 $-2^2 = -(2 \\times 2) = -4$ 야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$(-2)^2$ 을 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "wrongAnswers": [
+            {
+              "value": -4,
+              "misconception": "neg-power-paren"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$-2^2$ 을 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -4,
+            "signed": true
+          },
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "neg-power-paren"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$3 + (-4) \\times 2$ 를 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -5,
+            "signed": true
+          },
+          "hints": [
+            "곱셈 먼저: (−4) × 2 = −8."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -2,
+              "misconception": "addsub-before-muldiv"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**분배법칙**: $a \\times (b + c) = a \\times b + a \\times c$. 거꾸로 묶을 수도 있어."
+        },
+        {
+          "type": "text",
+          "md": "예: $13 \\times (-8) + 13 \\times (-2) = 13 \\times (-10) = -130$."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$(-3)^2 - 4 \\times (-2)$ 를 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 17,
+            "signed": true
+          },
+          "hints": [
+            "9 − (−8)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -1,
+              "misconception": "neg-power-paren"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "$12 \\div (-3) - (-2)^3$ 을 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "−4 − (−8)."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "분배법칙을 이용하면 $99 \\times (-7)$ 을 쉽게 계산할 수 있어. 어떻게 하는지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "99 를 100 − 1 로 생각했나요?",
+              "100 × (−7) − 1 × (−7) = −700 + 7 = −693 처럼 계산했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "점수, 기온처럼 여러 단계 계산이 필요한 상황이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "퀴즈에서 맞히면 +3 점, 틀리면 −2 점이야. 7 문제 맞히고 5 문제 틀렸다면 점수는 몇 점일까?",
+          "answer": {
+            "kind": "number",
+            "value": 11
+          },
+          "hints": [
+            "7 × 3 + 5 × (−2)."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "지면 기온이 5 ℃ 이고, 1 km 높아질 때마다 기온이 6 ℃ 씩 내려가. 지면에서 3 km 높이의 기온은? (수만) (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -13,
+            "signed": true
+          },
+          "hints": [
+            "5 + 3 × (−6)."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "분배법칙을 이용하여 $99 \\times (-7)$ 을 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -693,
+            "signed": true
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "괄호가 여러 겹인 식도 차근차근 풀어 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$-1^4 + (-1)^3 \\times 2$ 를 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          },
+          "hints": [
+            "$-1^4 = -1$.",
+            "$(-1)^3 \\times 2 = -2$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -1,
+              "misconception": "neg-power-paren"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$\\{(-2)^3 + 4\\} \\div (-2)$ 를 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "중괄호 안: −8 + 4 = −4."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "$\\left(-\\frac12\\right)^2 - \\frac34$ 을 기약분수로 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              -1,
+              2
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "signed": true
+          },
+          "hints": [
+            "$\\frac{1}{4} - \\frac{3}{4}$."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "분배법칙을 이용하여 $13 \\times (-8) + 13 \\times (-2)$ 를 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -130,
+            "signed": true
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "$2 \\times \\{(-3) + 5^2 \\div (-5)\\}$ 를 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -16,
+            "signed": true
+          },
+          "hints": [
+            "$5^2 \\div (-5) = -5$.",
+            "2 × (−8)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "부호와 거듭제곱을 함께 다뤄 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$(-1)^{100} - (-1)^{99}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$-3^2 \\times \\left(-\\frac13\\right)^2$ 을 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "$-3^2 = -9$, $\\left(-\\frac{1}{3}\\right)^2 = \\frac{1}{9}$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "neg-power-paren"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "계산기의 순서",
+      "md": "공학용 계산기에 −2^2 을 누르면 −4 가 나와. 계산기도 '부호보다 거듭제곱 먼저' 라는 약속을 지키기 때문이야. 약속이 같아야 누가 계산해도 같은 답이 나와.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "4 개의 4",
+      "md": "4 를 네 번만 쓰고 +, −, ×, ÷, 괄호, 거듭제곱을 써서 −1, 0, 1, 2 … 를 만들어 봐. 예: 4 − 4 + 4 − 4 = 0. 몇까지 만들 수 있을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "neg-power-paren",
+      "description": "−2² 과 (−2)² 을 같게 계산함",
+      "hint": "괄호가 없으면 2 만 거듭제곱하고, 괄호가 있으면 −2 전체를 거듭제곱한다는 것을 곱셈식으로 풀어 쓰게 한다."
+    },
+    {
+      "id": "addsub-before-muldiv",
+      "description": "곱셈·나눗셈보다 앞에 있는 덧셈·뺄셈을 먼저 계산함",
+      "hint": "곱셈·나눗셈 부분에 먼저 밑줄을 긋게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "계산 순서를 **지켜** 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "(−2) □ 3 □ (−4) 의 두 □ 에 +, −, × 중 하나씩을 넣어(같은 것을 넣어도 돼) 계산할 때, 결과가 가장 큰 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24
+            },
+            "hints": [
+              "곱셈을 먼저 계산하는 것을 잊지 마.",
+              "× 를 두 번 넣으면 (−2) × 3 × (−4).",
+              "다른 경우와 비교해 봐."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "(−2) × 3 × (−4) = **24**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$1 - 2 \\times 3 + 4 - 5 \\times 6 + 7$ 을 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -24,
+              "signed": true
+            },
+            "hints": [
+              "곱셈 먼저: 2 × 3 = 6, 5 × 6 = 30.",
+              "1 − 6 + 4 − 30 + 7.",
+              "양수끼리 12, 음수끼리 −36."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**−24**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$(-2)^1 + (-2)^2 + (-2)^3 + (-2)^4 + (-2)^5 + (-2)^6$ 을 계산해 봐.",
+            "answer": {
+              "kind": "number",
+              "value": 42
+            },
+            "hints": [
+              "−2, 4, −8, 16, −32, 64.",
+              "양수끼리: 84.",
+              "음수끼리: −42."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**42**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "새로운 **약속**으로 계산해 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "두 수 a, b 에 대하여 a ★ b = a × b − (a + b) 라고 약속해. (−2) ★ 3 은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -7,
+              "signed": true
+            },
+            "hints": [
+              "a × b = −6.",
+              "a + b = 1.",
+              "−6 − 1."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**−7**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "같은 약속 a ★ b = a × b − (a + b) 에서 (−3) ★ {(−1) ★ 2} 는?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "안쪽 먼저 계산해.",
+              "(−1) ★ 2 = −2 − 1 = −3.",
+              "(−3) ★ (−3) = 9 − (−6)."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**15**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "−1, 2, −3, 4 를 한 번씩 써서 (□ + □) × (□ + □) 를 만들 때 가장 큰 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "두 묶음으로 나누는 방법은 3 가지.",
+              "(−1 + 2) × (−3 + 4) = 1.",
+              "(−1 + 4) × (2 − 3) = −3, (−1 − 3) × (2 + 4) = −24."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "**1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **부호 넣기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "1 □ 2 □ 3 □ 4 □ 5 □ 6 □ 7 의 □ 에 + 또는 − 를 넣어 계산 결과가 0 이 되게 하는 방법은 모두 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "1 부터 7 까지의 합은 28.",
+              "− 를 붙인 수들의 합이 14 가 되어야 해.",
+              "2 부터 7 중에서 합이 14 인 묶음을 찾아."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "{2,5,7}, {3,4,7}, {3,5,6}, {2,3,4,5} → **4** 가지."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$\\left(-\\frac12\\right)^3 \\div \\left(-\\frac14\\right)^2$ 을 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -2,
+              "signed": true
+            },
+            "hints": [
+              "$\\left(-\\frac{1}{2}\\right)^3 = -\\frac{1}{8}$.",
+              "$\\left(-\\frac{1}{4}\\right)^2 = \\frac{1}{16}$.",
+              "$-\\frac{1}{8} \\times 16$."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**−2**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "$1 \\times 2 - 3 \\times 4 + 5 \\times 6 - 7 \\times 8 + 9 \\times 10$ 을 계산해 봐.",
+            "answer": {
+              "kind": "number",
+              "value": 54
+            },
+            "hints": [
+              "곱셈 먼저: 2, 12, 30, 56, 90.",
+              "2 − 12 + 30 − 56 + 90.",
+              "양수끼리, 음수끼리 모아."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**54**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

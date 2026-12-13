@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Fraction } from "@/lib/content/types";
+import { SignButton } from "@/components/ui/SignButton";
 import type { MixedParts } from "@/lib/engine/grade";
 
 type Slot = "whole" | "num" | "den";
@@ -10,6 +11,8 @@ type Props = {
   disabled?: boolean;
   /** 대분수 입력: 자연수 칸을 하나 더 둔다. 값은 가분수로 넘긴다 (T14 §4) */
   mixed?: boolean;
+  /** 부호(+/−) 버튼을 두어 음수 분수도 쓰게 한다 (T41) */
+  signed?: boolean;
 };
 
 /** 대분수 칸 값을 가분수로 바꾼다. 분수 칸이 비면 자연수만 (예: 3 → 3/1) */
@@ -23,18 +26,20 @@ export function mixedToFraction(whole: string, num: string, den: string): { valu
 }
 
 /** 분자·분모 두 칸(대분수면 자연수 칸까지 세 칸) + 숫자 패드. 펜·손가락으로 누르기 쉽게 큰 버튼. */
-export function FractionInput({ onChange, disabled = false, mixed = false }: Props) {
+export function FractionInput({ onChange, disabled = false, mixed = false, signed = false }: Props) {
+  const [negative, setNegative] = useState(false);
   const [whole, setWhole] = useState("");
   const [num, setNum] = useState("");
   const [den, setDen] = useState("");
   const [slot, setSlot] = useState<Slot>(mixed ? "whole" : "num");
   const order: Slot[] = mixed ? ["whole", "num", "den"] : ["num", "den"];
 
-  const emit = (w: string, n: string, d: string) => {
+  const emit = (w: string, n: string, d: string, neg = negative) => {
+    const sign = (f: Fraction | null): Fraction | null => (f && neg ? [-f[0], f[1]] : f);
     if (mixed) {
       const r = mixedToFraction(w, n, d);
-      onChange(r ? r.value : null, r?.parts);
-    } else onChange(n !== "" && d !== "" ? [Number(n), Number(d)] : null);
+      onChange(r ? sign(r.value) : null, r?.parts);
+    } else onChange(sign(n !== "" && d !== "" ? [Number(n), Number(d)] : null));
   };
 
   const press = (key: string) => {
@@ -62,6 +67,16 @@ export function FractionInput({ onChange, disabled = false, mixed = false }: Pro
   return (
     <div className="flex items-center gap-6">
       <div className="flex items-center gap-3" aria-label={mixed ? "대분수 입력" : "분수 입력"}>
+        {signed && (
+          <SignButton
+            negative={negative}
+            disabled={disabled}
+            onToggle={() => {
+              setNegative(!negative);
+              emit(whole, num, den, !negative);
+            }}
+          />
+        )}
         {mixed && slotButton("whole", "h-24 w-20")}
         <div className="flex flex-col items-center gap-2">
           {slotButton("num", "h-16 w-24")}

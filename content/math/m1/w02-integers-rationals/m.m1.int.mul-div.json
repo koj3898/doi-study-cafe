@@ -1,0 +1,608 @@
+{
+  "id": "m.m1.int.mul-div",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "number-operation",
+  "title": "정수와 유리수의 곱셈과 나눗셈",
+  "summary": "부호가 같은 두 수의 곱과 몫은 절댓값의 곱과 몫에 + 를, 부호가 다른 두 수의 곱과 몫은 − 를 붙인다. 셋 이상의 수를 곱할 때는 음수가 짝수 개이면 +, 홀수 개이면 − 이다. 어떤 수로 나누는 것은 그 수의 역수를 곱하는 것과 같으며, 역수는 부호가 같다.",
+  "prerequisites": [
+    "m.m1.int.add-sub",
+    "m.e6.fdiv.by-fraction"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**부호가 같은** 두 수의 곱·몫은 **+**, **부호가 다른** 두 수의 곱·몫은 **−**."
+        },
+        {
+          "type": "text",
+          "md": "$(-5) \\times (-6) = +30$, $(+3) \\times (-4) = -12$, $(-24) \\div (+6) = -4$."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$(+3) \\times (-4)$ 를 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -12,
+            "signed": true
+          },
+          "wrongAnswers": [
+            {
+              "value": 12,
+              "misconception": "product-sign-wrong"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$(-5) \\times (-6)$ 을 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 30,
+            "signed": true
+          },
+          "hints": [
+            "부호가 같아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -30,
+              "misconception": "product-sign-wrong"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$(-24) \\div (+6)$ 을 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -4,
+            "signed": true
+          },
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "product-sign-wrong"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "여러 수를 곱할 때는 **음수의 개수**를 세어. 짝수 개면 +, 홀수 개면 −."
+        },
+        {
+          "type": "text",
+          "md": "나누기는 **역수를 곱하기**로 고쳐. $-\\frac{2}{3}$ 의 역수는 $-\\frac{3}{2}$ (곱해서 1 이 되니 부호가 같아)."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$(-2) \\times (-3) \\times (-5)$ 를 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -30,
+            "signed": true
+          },
+          "hints": [
+            "음수가 3 개."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 30,
+              "misconception": "product-sign-wrong"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "fraction",
+          "prompt": "$-\\frac23$ 의 역수를 구해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              -3,
+              2
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "signed": true
+          },
+          "hints": [
+            "곱해서 1 이 되는 수."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                3,
+                2
+              ],
+              "misconception": "reciprocal-sign"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "음수를 세 번 곱하면 음수가 되는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "음수 두 개의 곱은 양수라고 했나요?",
+              "그 양수에 음수를 하나 더 곱하면 음수가 된다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "일정하게 줄어드는 양을 곱셈으로 나타내 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "기온이 1 시간에 2 ℃ 씩 내려가. 내려가는 것을 − 로 나타낼 때, 4 시간 동안의 기온 변화는? (수만) (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -8,
+            "signed": true
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "물통의 물이 1 분에 0.5 L 씩 줄어. 줄어드는 것을 − 로 나타낼 때, 6 분 동안의 변화는? (수만) (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          }
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "5 일 동안 기온 변화가 −2, +3, −4, +1, −3 (℃) 이었어. 하루 평균 변화는? (수만) (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "모두 더하면 −5.",
+            "5 로 나누어."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "거듭제곱의 부호와 섞인 계산을 해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$(-2)^3$ 을 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -8,
+            "signed": true
+          },
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "product-sign-wrong"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$(-1)^{101}$ 을 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "−1 을 홀수 번 곱해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "product-sign-wrong"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "$\\left(-\\frac34\\right) \\div \\left(+\\frac98\\right)$ 을 기약분수로 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              -2,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "signed": true
+          },
+          "hints": [
+            "$-\\frac{3}{4} \\times \\frac{8}{9}$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                2,
+                3
+              ],
+              "misconception": "product-sign-wrong"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "$(-6) \\times \\left(+\\frac12\\right) \\div \\left(-\\frac34\\right)$ 을 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "음수가 2 개.",
+            "6 × 1/2 × 4/3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -4,
+              "misconception": "product-sign-wrong"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "네 수 −3, 4, −5, 2 중에서 서로 다른 세 수를 골라 곱한 값 중 가장 큰 값은?",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "음수 두 개를 고르면 곱이 양수.",
+            "(−3) × (−5) × 4."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "−1 의 거듭제곱 규칙을 써 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$(-1) + (-1)^2 + (-1)^3 + \\cdots + (-1)^{10}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0
+          },
+          "hints": [
+            "−1 과 +1 이 번갈아 나와."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$-2^2$ 을 계산해 봐. (괄호가 없는 것에 주의) (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -4,
+            "signed": true
+          },
+          "hints": [
+            "2 만 제곱한 다음 − 를 붙여."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "빚을 지우면 재산이 늘어",
+      "md": "장부에서 빚(−)을 줄이는 일은 재산이 느는 일과 같아. 예를 들어 −3000 원짜리 빚 2 개를 없애 주면 (−2) × (−3000) = +6000 원만큼 나아진 셈이야. 음수 × 음수가 양수인 것을 이렇게 떠올릴 수 있어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "부호 카드 뒤집기",
+      "md": "+ 와 − 가 적힌 카드 5 장을 늘어놓고, 한 번에 이웃한 두 장을 함께 뒤집을 수 있어. 모든 카드를 곱한 부호가 바뀔 수 있을까? 직접 뒤집어 보며 까닭을 찾아보자.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "product-sign-wrong",
+      "description": "곱셈에서 음수의 개수로 부호를 정하지 않음(음수 × 음수 = 음수 등)",
+      "hint": "곱하는 음수의 개수를 먼저 세어 짝수면 +, 홀수면 − 를 붙이게 한다."
+    },
+    {
+      "id": "reciprocal-sign",
+      "description": "음수의 역수를 구할 때 부호까지 바꿈",
+      "hint": "역수는 곱해서 1 이 되는 수라서 부호가 같아야 한다는 것을 곱셈으로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "부호를 **세어** 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$(-1)^1 \\times (-1)^2 \\times (-1)^3 \\times \\cdots \\times (-1)^{10}$ 을 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "−1 을 모두 몇 번 곱했을까?",
+              "1 + 2 + … + 10 = 55.",
+              "홀수 번."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**−1**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "네 수 −2, 3, −4, 5 중에서 서로 다른 세 수를 골라 곱한 값 중 가장 작은 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -60,
+              "signed": true
+            },
+            "hints": [
+              "가장 작으려면 음수가 되어야 해.",
+              "음수 1 개와 양수 2 개.",
+              "절댓값이 가장 큰 음수 −4."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "(−4) × 3 × 5 = **−60**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "두 정수의 곱이 −12 이고 합이 1 이야. 두 수 중 큰 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "부호가 다른 두 수.",
+              "절댓값의 곱이 12, 차가 1.",
+              "3 과 4."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "−3 과 4 → **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "길게 **곱하고** 거꾸로 **찾아** 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "fraction",
+            "prompt": "$\\left(-\\frac12\\right) \\times \\left(-\\frac23\\right) \\times \\left(-\\frac34\\right) \\times \\cdots \\times \\left(-\\frac{9}{10}\\right)$ 을 기약분수로 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                -1,
+                10
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "signed": true
+            },
+            "hints": [
+              "음수는 9 개.",
+              "분자와 분모가 서로 지워져.",
+              "절댓값은 $\\frac{1}{10}$."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "$-\\frac{1}{10}$."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "두 정수 a, b 의 곱이 −6 일 때 순서쌍 (a, b) 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "|a| 는 6 의 약수 1, 2, 3, 6.",
+              "a 의 부호를 정하면 b 의 부호도 정해져.",
+              "4 × 2."
+            ],
+            "tags": [
+              "combinatorics",
+              "number-theory"
+            ],
+            "solution": "**8** 개."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "a ÷ b = −3 이고 a − b = 8 이야. a 는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "a = −3 × b.",
+              "−3b − b = 8.",
+              "b = −2."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **최댓값**과 **개수**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "다섯 수 2, −3, 4, −5, 6 중에서 서로 다른 세 수를 골라 곱한 값 중 가장 큰 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 90
+            },
+            "hints": [
+              "양수 셋의 곱은 48.",
+              "음수 둘과 가장 큰 양수.",
+              "(−3) × (−5) × 6."
+            ],
+            "tags": [
+              "logic",
+              "combinatorics"
+            ],
+            "solution": "**90**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$(-1)^1 + (-1)^2 + \\cdots + (-1)^{99}$ 을 계산해 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "두 개씩 묶으면 0.",
+              "묶음 49 개와 하나가 남아.",
+              "남은 것은 $(-1)^{99}$."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**−1**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "−3 이상 3 이하의 정수 a, b 에 대하여 a × b 가 음수인 순서쌍 (a, b) 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 18
+            },
+            "hints": [
+              "한 수는 양수, 한 수는 음수.",
+              "양수 3 개, 음수 3 개.",
+              "a 가 양수일 때와 음수일 때 2 가지."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "3 × 3 × 2 = **18** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

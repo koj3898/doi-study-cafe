@@ -29,3 +29,15 @@
 | 2 | m.m1.prime.factorize | 거듭제곱과 소인수분해 | 1, m.e5.mixed.mul-div |
 | 3 | m.m1.prime.divisors | 소인수분해를 이용해 약수 구하기 | 2, m.e5.divisor.relation |
 | 4 | m.m1.prime.gcd-lcm | 소인수분해를 이용한 최대공약수와 최소공배수 | 2, m.e5.divisor.gcd, m.e5.multiple.lcm |
+
+## 2단원 정수와 유리수 노드
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.m1.int.meaning | 양수와 음수, 정수와 유리수 | m.e5.frac.compare |
+| 2 | m.m1.int.order | 수직선과 절댓값, 수의 대소 관계 | 1 |
+| 3 | m.m1.int.add-sub | 정수와 유리수의 덧셈과 뺄셈 | 2 |
+| 4 | m.m1.int.mul-div | 정수와 유리수의 곱셈과 나눗셈 | 3, m.e6.fdiv.by-fraction |
+| 5 | m.m1.int.mixed | 정수와 유리수의 혼합 계산 | 4, m.e5.mixed.all |
+
+음수가 답이 될 수 있는 수·분수 문제는 답에 `signed: true` 를 달아 입력칸에 부호(+/−) 버튼을 보여 준다. 답이 양수인 문제에도 같은 단원이면 달아 부호 버튼이 정답의 부호를 알려 주지 않게 한다.

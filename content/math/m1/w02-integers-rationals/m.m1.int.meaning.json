@@ -1,0 +1,589 @@
+{
+  "id": "m.m1.int.meaning",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "number-operation",
+  "title": "양수와 음수, 정수와 유리수",
+  "summary": "0 보다 큰 수를 양수, 0 보다 작은 수를 음수라 하며 각각 + 와 − 부호를 붙여 나타낸다. 0 은 양수도 음수도 아니다. 양의 정수, 0, 음의 정수를 통틀어 정수라 하고, 분자와 분모가 정수(분모는 0 이 아님)인 분수로 나타낼 수 있는 수를 유리수라고 한다. 정수도 유리수이다.",
+  "prerequisites": [
+    "m.e5.frac.compare"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "기준보다 큰 쪽은 **+(양의 부호)**, 작은 쪽은 **−(음의 부호)** 를 붙여 나타내. 영상 5 ℃ 는 +5 ℃, 영하 3 ℃ 는 −3 ℃."
+        },
+        {
+          "type": "text",
+          "md": "0 보다 큰 수는 **양수**, 0 보다 작은 수는 **음수**. **0 은 양수도 음수도 아니야.** 답할 때 음수는 입력칸 옆 **부호 버튼**을 눌러 − 로 바꿔."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "영하 3 ℃ 를 부호를 써서 나타낸 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "−3 ℃",
+              "+3 ℃",
+              "3 ℃"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "0 은 어떤 수일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "양수",
+              "음수",
+              "양수도 음수도 아니다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "zero-sign"
+            },
+            {
+              "value": 1,
+              "misconception": "zero-sign"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "해수면보다 200 m 낮은 곳의 높이를 해수면을 0 으로 하여 부호를 써서 나타내 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -200,
+            "signed": true
+          },
+          "hints": [
+            "해수면보다 낮으면 − 부호."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "양의 정수(+1, +2, …), 0, 음의 정수(−1, −2, …)를 통틀어 **정수**라고 해."
+        },
+        {
+          "type": "text",
+          "md": "$\\frac{a}{b}$ (a, b 는 정수, b 는 0 이 아님) 꼴로 나타낼 수 있는 수를 **유리수**라고 해. −4 = $\\frac{-4}{1}$ 이니 **정수도 유리수**야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "다음 수 중 음수는 모두 몇 개일까?  −2,  +1/3,  0,  5,  −0.4,  +7",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "− 부호가 붙은 수만 세어.",
+            "0 은 음수가 아니야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "zero-sign"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "−4 는 유리수일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "유리수이다",
+              "정수이므로 유리수가 아니다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "−4 를 분수 꼴로 나타낼 수 있을까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "integer-not-rational"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "0 이 양수도 음수도 아닌 까닭과, 정수가 유리수인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "0 은 양수와 음수를 나누는 기준이라고 했나요?",
+              "정수를 분모가 1 인 분수로 나타낼 수 있다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속에서 기준과 반대 방향을 나타낼 때 부호를 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "통장에 들어온 돈을 + , 나간 돈을 − 로 적어. 3000 원이 나갔다면 어떻게 적을까? (원 단위는 빼고 수만) (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -3000,
+            "signed": true
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "영하 5.5 ℃ 를 부호를 써서 나타내면? (℃ 는 빼고 수만) (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -5.5,
+            "signed": true
+          }
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "엘리베이터에서 지상 1 층을 +1, 지하 1 층을 −1 로 나타내. 지하 3 층은 어떻게 나타낼까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "수 사이에 있는 정수, 정수가 아닌 유리수를 찾아봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "−2.5 와 3.2 사이에 있는 정수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "−2, −1, 0, 1, 2, 3."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "다음 수 중 정수가 아닌 유리수는 모두 몇 개일까?  −3,  2/5,  0,  −1.7,  8/4,  +6",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "8/4 = 2 는 정수야."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "양의 정수도 음의 정수도 아닌 정수를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "0",
+              "1",
+              "−1"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "$-\\frac{10}{3}$ 보다 크고 $\\frac{9}{4}$ 보다 작은 정수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "$-\\frac{10}{3} = -3.33\\cdots$, $\\frac{9}{4} = 2.25$.",
+            "−3, −2, −1, 0, 1, 2."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "음의 정수 중에서 가장 큰 수는 무엇일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "0 에 가장 가까운 음의 정수."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "정수와 유리수를 세어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "−5 이상 5 이하인 정수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 11
+          },
+          "hints": [
+            "0 도 정수야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "zero-sign"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "분모가 3 인 분수 꼴 $\\frac{a}{3}$ (a 는 정수) 로 나타낼 수 있는 수 중 −1 보다 크고 1 보다 작은 수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "a 는 −2, −1, 0, 1, 2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "빨간 막대와 검은 막대",
+      "md": "약 2000 년 전 중국의 수학책 『구장산술』에는 셈 막대로 계산할 때 빨간 막대는 양수, 검은 막대는 음수를 나타내는 방법이 나와. 음수를 계산에 쓴 아주 오래된 기록 가운데 하나야.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Negative_number"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "부호 빙고",
+      "md": "3 × 3 칸에 −4 부터 +4 까지의 정수를 한 번씩 적어 봐. 친구나 가족이 '양수', '음수', '0', '짝수' 같은 조건을 부르면 맞는 칸에 표시해. 가로·세로·대각선 한 줄을 먼저 채울 수 있게 배치를 궁리해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "zero-sign",
+      "description": "0 을 양수나 음수로 분류함",
+      "hint": "0 은 수직선에서 기준점이라 양수도 음수도 아니라는 것을 수직선에 표시하게 한다."
+    },
+    {
+      "id": "integer-not-rational",
+      "description": "정수는 유리수가 아니라고 생각함",
+      "hint": "−4 = −4/1 처럼 정수도 분수 꼴로 나타낼 수 있다는 것을 써 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "정수를 **세고 더해** 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "−4.2 와 $\\frac{7}{3}$ 사이에 있는 정수 중에서 음수는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "$\\frac{7}{3} = 2.33\\cdots$.",
+              "−4.2 보다 큰 가장 작은 정수는 −4.",
+              "−4, −3, −2, −1."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**4** 개."
+          },
+          {
+            "id": "g1-2",
+            "type": "multi-answer",
+            "prompt": "−3 보다 크고 2 이하인 정수를 모두 써 봐. (음수는 −2 처럼 써.)",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                -2,
+                -1,
+                0,
+                1,
+                2
+              ],
+              "exact": true
+            },
+            "hints": [
+              "−3 은 들어가지 않아.",
+              "2 는 들어가.",
+              "0 도 정수야."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**−2, −1, 0, 1, 2**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "분모가 6 인 기약분수 중에서 −1 보다 크고 1 보다 작은 수는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "분자는 −5 부터 5 까지.",
+              "6 과 최대공약수가 1 인 분자만.",
+              "±1, ±5."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "$\\pm\\frac{1}{6}, \\pm\\frac{5}{6}$ → **4** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "유리수의 **촘촘함**을 느껴 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "분모가 4 인 분수 꼴 $\\frac{a}{4}$ (a 는 정수) 로 나타낼 수 있는 수 중에서 −2 보다 크고 2 보다 작은 수 가운데 정수가 아닌 것은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "a 는 −7 부터 7 까지 15 개.",
+              "그중 정수가 되는 a 는 −4, 0, 4.",
+              "15 − 3."
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "**12** 개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "정수 a 에 대하여 $\\frac{a}{2}$ 가 −3 보다 크고 3 보다 작을 때, a 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 11
+            },
+            "hints": [
+              "$\\frac{a}{2}$ 의 2 배를 생각해 봐.",
+              "−6 < a < 6.",
+              "−5 부터 5 까지."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**11** 개."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "다음 중 옳은 것을 골라 봐.",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "서로 다른 두 정수 사이에는 항상 다른 정수가 있다",
+                "서로 다른 두 유리수 사이에는 항상 다른 유리수가 있다",
+                "가장 작은 양의 유리수가 있다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "hints": [
+              "1 과 2 사이에 정수가 있을까?",
+              "두 유리수의 한가운데 수를 생각해 봐.",
+              "아무리 작은 양수도 반으로 나눌 수 있어."
+            ],
+            "tags": [
+              "logic",
+              "proof"
+            ],
+            "solution": "두 유리수의 평균은 그 사이의 유리수 → 두 번째."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 기약분수를 **빠짐없이** 세어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "분모가 10 이하의 자연수인 기약분수 중에서 −1 보다 크고 1 보다 작으며 0 이 아닌 수는 모두 몇 개일까? (분모가 1 인 것은 빼.)",
+            "answer": {
+              "kind": "number",
+              "value": 62
+            },
+            "hints": [
+              "양수만 세고 2 배 해.",
+              "분모 q 일 때 1 부터 q − 1 중 q 와 서로소인 분자의 개수.",
+              "1 + 2 + 2 + 4 + 2 + 6 + 4 + 6 + 4."
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "양수 31 개 × 2 = **62** 개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "분모가 2 인 분수 꼴 $\\frac{a}{2}$ (a 는 정수) 로 나타낼 수 있는 수 중에서 −3 이상 2 미만인 수는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "−6 ≤ a < 4.",
+              "a = −6, −5, …, 3.",
+              "개수를 세어 봐."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**10** 개."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "$-\\frac{7}{2}$ 와 $\\frac{5}{3}$ 사이에 있는 정수 중 가장 큰 수와 가장 작은 수를 수직선에 나타냈어. 두 점 사이의 거리는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "$-\\frac{7}{2} = -3.5$, $\\frac{5}{3} = 1.66\\cdots$.",
+              "가장 큰 정수 1, 가장 작은 정수 −3.",
+              "−3 에서 1 까지 눈금을 세어 봐."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "−3 에서 1 까지 **4** 칸."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

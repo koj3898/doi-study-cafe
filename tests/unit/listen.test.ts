@@ -15,4 +15,11 @@ describe("toSpeech", () => {
   it("거듭제곱을 '의 몇 제곱'으로 읽는다", () => {
     expect(toSpeech("$2^3 \\times 3^{2}$")).toBe("2의 3제곱 곱하기 3의 2제곱");
   });
+
+  it("부호와 절댓값을 읽는다 (T41)", () => {
+    expect(toSpeech("$(-3) + (+5)$")).toBe("(마이너스 3) 더하기 (플러스 5)");
+    expect(toSpeech("(+4) − (−7) 을 계산해 봐.")).toBe("(플러스 4) 빼기 (마이너스 7) 을 계산해 봐.");
+    expect(toSpeech("$|-6|$ 의 값")).toBe("절댓값 마이너스 6 의 값");
+    expect(toSpeech("−2 보다 큰 수")).toBe("마이너스 2 보다 큰 수");
+  });
 });

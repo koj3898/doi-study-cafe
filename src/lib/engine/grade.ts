@@ -1,5 +1,5 @@
 import type { Answer, Fraction, Problem } from "@/lib/content/types";
-import { isEquivalent, isSame, isSimplest, isValidFraction } from "./fraction";
+import { isEquivalent, isSame, isSignedFraction, isSimplest, isValidFraction } from "./fraction";
 
 /** 대분수 입력칸에 쓴 그대로의 값 (자연수 칸을 비우면 whole 0) */
 export type MixedParts = { whole: number; num: number; den: number };
@@ -62,10 +62,13 @@ function gradeCore(answer: Answer, response: Response): GradeResult {
       return response.value === answer.value ? ok : wrong();
     }
     case "fraction": {
-      if (response.kind !== "fraction" || !isValidFraction(response.value)) return invalid;
+      if (response.kind !== "fraction") return invalid;
+      const value = response.value;
+      const valid = answer.signed ? isSignedFraction(value) : isValidFraction(value);
+      if (!valid || value === null) return invalid;
       // 대분수 문제에서 분수 부분이 분모 이상이면 대분수로 다시 쓰게 안내 (시도로 세지 않음)
       if (answer.mixed && response.mixed && response.mixed.num >= response.mixed.den && response.mixed.num > 0) return { status: "invalid", feedbackKey: "not-mixed" };
-      return gradeFraction(answer, response.value);
+      return gradeFraction(answer, value);
     }
     case "choice": {
       if (response.kind !== "choice" || response.selected.length === 0) return invalid;

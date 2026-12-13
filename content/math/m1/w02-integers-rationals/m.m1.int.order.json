@@ -1,0 +1,601 @@
+{
+  "id": "m.m1.int.order",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "number-operation",
+  "title": "수직선과 절댓값, 수의 대소 관계",
+  "summary": "수직선에서 0 을 나타내는 점을 원점이라 하고, 원점의 오른쪽에 양수, 왼쪽에 음수를 나타낸다. 수직선에서 어떤 수를 나타내는 점과 원점 사이의 거리를 그 수의 절댓값이라고 한다. 수직선에서 오른쪽에 있는 수가 더 크므로 양수는 0 보다 크고, 음수는 0 보다 작으며, 음수끼리는 절댓값이 작은 수가 더 크다.",
+  "prerequisites": [
+    "m.m1.int.meaning"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "수직선에서 0 을 나타내는 점이 **원점**이야. 원점의 오른쪽에 양수, 왼쪽에 음수를 나타내."
+        },
+        {
+          "type": "text",
+          "md": "원점에서 어떤 수까지의 **거리**를 그 수의 **절댓값**이라고 해. $|-7| = 7$, $|+7| = 7$. 거리라서 절댓값은 음수가 될 수 없어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "수직선에서 점 A 가 나타내는 수는 무엇일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "visual": {
+            "type": "visual",
+            "tool": "number-line",
+            "config": {
+              "min": -5,
+              "max": 5,
+              "divisions": 1,
+              "marks": [
+                [
+                  -3,
+                  1
+                ]
+              ],
+              "markLabels": [
+                "A"
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          },
+          "hints": [
+            "원점에서 왼쪽으로 3 칸."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$|-7|$ 의 값은 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "−7 은 원점에서 7 만큼 떨어져 있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -7,
+              "misconception": "abs-keeps-sign"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "−4 와 −1 중에서 더 큰 수를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "−1",
+              "−4"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "수직선에서 더 오른쪽에 있는 수."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "negative-compare-abs"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "수직선에서 **오른쪽에 있는 수가 더 커.** (음수) < 0 < (양수)."
+        },
+        {
+          "type": "text",
+          "md": "음수끼리는 **절댓값이 작을수록** 원점에 가까워 더 커. 예: −2 > −5."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "multi-answer",
+          "prompt": "절댓값이 3 인 수를 모두 써 봐. (음수는 −3 처럼 써.)",
+          "answer": {
+            "kind": "number-set",
+            "values": [
+              -3,
+              3
+            ],
+            "exact": true
+          },
+          "hints": [
+            "원점에서 3 만큼 떨어진 점은 양쪽에 하나씩."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "다음 중 가장 작은 수를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "−1",
+              "−0.5",
+              "$-\\frac{2}{3}$"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "음수끼리는 절댓값이 큰 수가 더 작아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "negative-compare-abs"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "−5 가 −2 보다 작은 까닭을 수직선이나 절댓값으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "수직선에서 −5 가 −2 보다 왼쪽에 있다고 했나요?",
+              "또는 음수끼리는 절댓값이 큰 수가 더 작다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "기온, 높이처럼 부호가 있는 값을 비교해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "어느 날 아침 기온이 서울 −3 ℃, 부산 2 ℃, 철원 −8 ℃ 였어. 가장 추운 곳을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "철원",
+              "서울",
+              "부산"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "negative-compare-abs"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "해수면을 0 으로 할 때 세 지점의 높이가 −1.5 m, +2.3 m, −4 m 야. 가장 낮은 곳의 높이는? (m 는 빼고 수만) (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -4,
+            "signed": true
+          }
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "수직선에서 −3 을 나타내는 점과 5 를 나타내는 점 사이의 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "−3 에서 0 까지 3, 0 에서 5 까지 5."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "절댓값과 대소 관계를 함께 써 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "절댓값이 4 이하인 정수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "−4 부터 4 까지."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "절댓값이 같고 부호가 반대인 두 수를 수직선에 나타냈더니 두 점 사이의 거리가 10 이야. 두 수 중 작은 수는 무엇일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -5,
+            "signed": true
+          },
+          "hints": [
+            "두 점은 원점에서 똑같이 떨어져 있어.",
+            "원점까지 거리는 10 ÷ 2."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "수직선에서 −2 를 나타내는 점에서 오른쪽으로 7 만큼 간 점이 나타내는 수는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          }
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "큰 수부터 차례로 나열한 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "3, 0, −2, −5",
+              "3, 0, −5, −2",
+              "−5, −2, 0, 3"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "negative-compare-abs"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "절댓값이 3.5 보다 작은 정수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "−3 부터 3 까지."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "수직선 위에서 한가운데 점을 찾아보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "수직선에서 −3 과 5 를 나타내는 두 점의 한가운데 점이 나타내는 수는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "두 점 사이 거리는 8.",
+            "−3 에서 오른쪽으로 4."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "절댓값이 2 보다 작은 정수 중에서 가장 작은 수는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "바다 밑 높이 재기",
+      "md": "지도에서 산의 높이는 해수면보다 높은 만큼, 바다의 깊이는 해수면보다 낮은 만큼 적어. 바다 지도를 만드는 사람들은 해수면을 0 으로 두고 −10 m, −50 m 처럼 음수로 깊이를 나타내기도 해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "수직선 숨바꼭질",
+      "md": "한 사람이 −10 부터 10 사이의 정수 하나를 몰래 정해. 다른 사람이 수를 말하면 '더 커', '더 작아', '절댓값이 같아' 로만 답해 줘. 몇 번 만에 찾을 수 있는지 작전을 세워 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "abs-keeps-sign",
+      "description": "절댓값에 음의 부호를 그대로 남김",
+      "hint": "절댓값은 수직선에서 0 까지의 거리라서 0 또는 양수라는 것을 눈금을 세어 확인하게 한다."
+    },
+    {
+      "id": "negative-compare-abs",
+      "description": "음수끼리 비교할 때 절댓값이 큰 수가 더 크다고 생각함",
+      "hint": "수직선에 두 수를 찍고 오른쪽에 있는 수가 더 크다는 것을 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "절댓값으로 **점을 세어** 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "절댓값이 5 이하인 정수는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 11
+            },
+            "hints": [
+              "양의 정수 5 개.",
+              "음의 정수 5 개.",
+              "0 도 있어."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**11** 개."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "수직선에서 −4 와 8 을 나타내는 두 점 사이를 3 등분 하는 두 점 중 왼쪽 점이 나타내는 수는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 0,
+              "signed": true
+            },
+            "hints": [
+              "두 점 사이 거리는 12.",
+              "한 칸은 12 ÷ 3 = 4.",
+              "−4 에서 오른쪽으로 4."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**0**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "|a| + |b| = 3 을 만족하는 정수 a, b 의 순서쌍 (a, b) 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "(|a|, |b|) = (0, 3), (1, 2), (2, 1), (3, 0).",
+              "0 이 아닌 수는 부호가 두 가지.",
+              "2 + 4 + 4 + 2."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "**12** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "조건으로 수를 **찾아내** 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "a 는 음수, b 는 양수이고 a 의 절댓값은 b 의 절댓값의 2 배야. 수직선에서 두 점 사이 거리가 9 일 때 b 는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "a 는 원점 왼쪽, b 는 오른쪽.",
+              "거리 = |a| + |b| = 3 × |b|.",
+              "3 × |b| = 9."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**3**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "두 수 a, b 의 절댓값이 같고, 수직선에서 a 가 b 보다 왼쪽으로 6 만큼 떨어져 있어. a 는 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -3,
+              "signed": true
+            },
+            "hints": [
+              "절댓값이 같으면 원점에서 같은 거리.",
+              "a 와 b 는 원점의 양쪽에 있어.",
+              "한쪽 거리는 3."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**−3**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "정수 b 의 절댓값이 6 이하이고, −4 의 절댓값보다 b 의 절댓값이 더 커. 이런 b 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "|b| 는 5 또는 6.",
+              "부호가 두 가지.",
+              "2 × 2."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "±5, ±6 → **4** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 절댓값 **순서쌍**과 **거리**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "|a| + |b| < 3 을 만족하는 정수 a, b 의 순서쌍 (a, b) 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 13
+            },
+            "hints": [
+              "|a| + |b| 가 0, 1, 2 인 경우로 나눠.",
+              "합 0: 1 개, 합 1: 4 개.",
+              "합 2: (0, ±2), (±2, 0), (±1, ±1)."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "1 + 4 + 8 = **13** 개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "수직선에서 −6 과의 거리가 4 인 점을 P, 2 와의 거리가 3 인 점을 Q 라고 해. 두 점 P, Q 사이의 거리가 될 수 있는 가장 큰 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "P 는 −10 또는 −2.",
+              "Q 는 −1 또는 5.",
+              "가장 멀리 떨어진 짝을 골라."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "−10 과 5 → **15**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "절댓값이 3 이하인 정수 a, b 에 대하여 a < b 인 순서쌍 (a, b) 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 21
+            },
+            "hints": [
+              "정수는 −3 부터 3 까지 7 개.",
+              "서로 다른 두 수를 고르면 작은 쪽이 a.",
+              "7 개에서 2 개를 고르는 방법."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "7 × 6 ÷ 2 = **21** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

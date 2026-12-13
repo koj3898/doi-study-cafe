@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { FractionInput } from "@/components/ui/FractionInput";
+import { SignButton } from "@/components/ui/SignButton";
 import { MathText } from "@/components/ui/MathText";
 import type { Fraction, Problem } from "@/lib/content/types";
 import type { Response } from "@/lib/engine/grade";
@@ -14,14 +15,14 @@ export function AnswerInput({ problem, disabled, onChange }: Props) {
   switch (answer.kind) {
     case "fraction":
       return answer.mixed ? (
-        <FractionInput mixed disabled={disabled} onChange={(value, mixed) => onChange({ kind: "fraction", value, mixed })} />
+        <FractionInput mixed signed={answer.signed} disabled={disabled} onChange={(value, mixed) => onChange({ kind: "fraction", value, mixed })} />
       ) : (
-        <FractionInput disabled={disabled} onChange={(value) => onChange({ kind: "fraction", value })} />
+        <FractionInput signed={answer.signed} disabled={disabled} onChange={(value) => onChange({ kind: "fraction", value })} />
       );
     case "rule":
       return <FractionInput disabled={disabled} onChange={(value) => onChange({ kind: "fraction", value })} />;
     case "number":
-      return <NumberAnswer disabled={disabled} onChange={onChange} />;
+      return answer.signed ? <SignedNumberAnswer disabled={disabled} onChange={onChange} /> : <NumberAnswer disabled={disabled} onChange={onChange} />;
     case "choice":
       return <ChoiceAnswer options={answer.options} multiple={answer.correct.length > 1} disabled={disabled} onChange={onChange} />;
     case "fraction-set":
@@ -35,7 +36,8 @@ export function AnswerInput({ problem, disabled, onChange }: Props) {
 
 /** 수 하나 입력: "25,000"처럼 세 자리마다 쓴 쉼표는 빼고 읽는다. 소수점도 받는다. */
 export function parseNumberInput(text: string): number | null {
-  const v = text.trim();
+  // 키보드에 따라 빼기표가 −(유니코드)로 들어온다 (T41)
+  const v = text.trim().replace(/^[−–]/, "-");
   if (v === "") return null;
   const plain = /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(v) ? v.replace(/,/g, "") : v;
   const n = Number(plain);
@@ -55,11 +57,47 @@ function NumberAnswer({ disabled, onChange }: { disabled: boolean; onChange: (r:
   );
 }
 
+/** 부호 버튼 + 수 입력. 입력칸에 직접 − 를 써도 된다 (부호 버튼과 곱해진다). */
+export function applySign(negative: boolean, value: number | null): number | null {
+  if (value === null) return null;
+  return negative ? -value : value;
+}
+
+function SignedNumberAnswer({ disabled, onChange }: { disabled: boolean; onChange: (r: Response) => void }) {
+  const [negative, setNegative] = useState(false);
+  const [text, setText] = useState("");
+  const emit = (neg: boolean, t: string) => onChange({ kind: "number", value: applySign(neg, parseNumberInput(t)) });
+  return (
+    <div className="flex items-center gap-3">
+      <SignButton
+        negative={negative}
+        disabled={disabled}
+        onToggle={() => {
+          setNegative(!negative);
+          emit(!negative, text);
+        }}
+      />
+      <input
+        type="text"
+        inputMode="decimal"
+        aria-label="답"
+        disabled={disabled}
+        className="h-16 w-48 rounded-xl border-2 border-line px-4 text-3xl font-bold"
+        onChange={(e) => {
+          setText(e.target.value);
+          emit(negative, e.target.value);
+        }}
+      />
+    </div>
+  );
+}
+
 /** "1, 2, 4" 처럼 쉼표나 띄어쓰기로 여러 수를 쓴다 */
 export function parseNumberList(text: string): number[] | null {
   const parts = text.split(/[,\s]+/).filter(Boolean);
   if (parts.length === 0) return [];
-  const nums = parts.map(Number);
+  // 유니코드 빼기표(−, –)도 음수로 읽는다 (T41)
+  const nums = parts.map((p) => Number(p.replace(/^[−–]/, "-")));
   return nums.every((n) => Number.isFinite(n)) ? nums : null;
 }
 

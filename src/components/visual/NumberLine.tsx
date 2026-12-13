@@ -9,8 +9,17 @@ export type NumberLineConfig = {
   /** 1을 몇 칸으로 나눌지 */
   divisions: number;
   marks?: Fraction[];
+  /** 점 위에 값 대신 쓸 이름 (예: ["A", "B"]). marks 와 같은 순서 (T41) */
+  markLabels?: string[];
   draggable?: boolean;
 };
+
+/** 수직선 위 글자: 분모가 1 이면 정수로, 음수는 − 로 쓴다 */
+export function formatMark([n, d]: Fraction): string {
+  const sign = n < 0 ? "−" : "";
+  const a = Math.abs(n);
+  return d === 1 ? `${sign}${a}` : `${sign}${a}/${d}`;
+}
 
 const W = 640;
 const PAD = 40;
@@ -20,7 +29,7 @@ type Props = { config: NumberLineConfig; onChange?: (value: Fraction) => void };
 
 /** 수직선: 눈금과 분수 점을 보여 주고, 점을 끌어 가장 가까운 눈금에 놓는다. */
 export function NumberLine({ config, onChange }: Props) {
-  const { min = 0, max = 1, divisions, marks = [], draggable = false } = config;
+  const { min = 0, max = 1, divisions, marks = [], markLabels, draggable = false } = config;
   const totalTicks = (max - min) * divisions;
   const xOf = (value: number) => PAD + ((value - min) / (max - min)) * W;
   const svgRef = useRef<SVGSVGElement>(null);
@@ -68,17 +77,17 @@ export function NumberLine({ config, onChange }: Props) {
               <line x1={xOf(v)} x2={xOf(v)} y1={Y - (isWhole ? 16 : 9)} y2={Y + (isWhole ? 16 : 9)} stroke="var(--color-ink)" strokeWidth={isWhole ? 3 : 1.5} />
               {isWhole && (
                 <text x={xOf(v)} y={Y + 40} textAnchor="middle" fontSize={20} fill="var(--color-ink)">
-                  {v}
+                  {v < 0 ? `−${-v}` : v}
                 </text>
               )}
             </g>
           );
         })}
-        {marks.map(([n, d]) => (
+        {marks.map(([n, d], i) => (
           <g key={`${n}/${d}`}>
             <circle cx={xOf(n / d)} cy={Y} r={9} fill="var(--color-geometry)" stroke="white" strokeWidth={2} />
             <text x={xOf(n / d)} y={Y - 22} textAnchor="middle" fontSize={18} fill="var(--color-geometry)" fontWeight={700}>
-              {n}/{d}
+              {markLabels?.[i] ?? formatMark([n, d])}
             </text>
           </g>
         ))}

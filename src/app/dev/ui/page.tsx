@@ -10,6 +10,7 @@ import { VisualRenderer } from "@/components/visual/VisualRenderer";
 import { loadNode } from "@/lib/content/loader";
 import type { VisualBlock } from "@/lib/content/types";
 import { FractionDemo } from "./FractionDemo";
+import { SignedDemo } from "./SignedDemo";
 
 export const metadata = { title: "UI 견본 | DOI STUDY CAFE" };
 
@@ -26,6 +27,9 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function UiGallery() {
   const node = loadNode("m.e5.frac.simplify");
+  // 부호 있는 답 견본은 콘텐츠의 실제 문제를 쓴다(화면 코드에 정답을 두지 않음).
+  const signedNumber = loadNode("m.m1.int.add-sub").stages.concept.problems.find((p) => p.id === "c3")!;
+  const signedFraction = loadNode("m.m1.int.mul-div").stages.principle.problems.find((p) => p.id === "p2")!;
   const nodeVisuals: VisualBlock[] = [
     ...node.stages.concept.intro.filter((b): b is VisualBlock => b.type === "visual"),
     ...node.stages.concept.problems.flatMap((p) => (p.visual ? [p.visual] : [])),
@@ -68,6 +72,12 @@ export default function UiGallery() {
       <Section title="분수 입력 (FractionInput)">
         <Card>
           <FractionDemo />
+        </Card>
+      </Section>
+
+      <Section title="부호 있는 답 입력 (T41)">
+        <Card>
+          <SignedDemo numberProblem={signedNumber} fractionProblem={signedFraction} />
         </Card>
       </Section>
 

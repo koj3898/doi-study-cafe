@@ -29,7 +29,8 @@ export type VisualBlock = { type: "visual"; tool: VisualTool; config?: Record<st
 export type TextBlock = { type: "text"; md: string };
 export type IntroBlock = TextBlock | VisualBlock;
 
-export type NumberAnswer = { kind: "number"; value: number };
+/** signed: 음수도 답할 수 있게 입력칸에 부호(+/−) 버튼을 둔다 (T41). 답이 양수여도 같은 단원이면 함께 켠다. */
+export type NumberAnswer = { kind: "number"; value: number; signed?: boolean };
 export type FractionAnswer = {
   kind: "fraction";
   value: Fraction;
@@ -38,6 +39,8 @@ export type FractionAnswer = {
   rejectValues?: Fraction[];
   /** 대분수로 답하기: 자연수 칸이 있는 입력. value 는 가분수로 저장 (T14 §4) */
   mixed?: boolean;
+  /** 음수 분수도 답할 수 있게 부호(+/−) 버튼을 둔다 (T41) */
+  signed?: boolean;
 };
 export type ChoiceAnswer = { kind: "choice"; options: string[]; correct: number[] };
 export type FractionSetAnswer = { kind: "fraction-set"; values: Fraction[]; exact?: boolean };
