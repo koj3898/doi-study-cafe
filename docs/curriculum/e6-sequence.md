@@ -84,3 +84,11 @@
 | 1 | m.e6.fdiv.same-denom | 분모가 같은 (분수)÷(분수) ✓ | m.e6.fdiv.by-whole |
 | 2 | m.e6.fdiv.whole-by-frac | (자연수)÷(분수) ✓ | 1 |
 | 3 | m.e6.fdiv.by-fraction | (분수)÷(분수) ✓ (T26) | 2 |
+
+## 10단원 비례식과 비례배분 노드
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.e6.prop.ratio-property | 비의 성질과 간단한 자연수의 비 ✓ | m.e6.ratio.rate, m.e5.frac.simplify |
+| 2 | m.e6.prop.proportion | 비례식과 비례식의 성질 ✓ | 1 |
+| 3 | m.e6.prop.distribute | 비례배분 ✓ | 2 |

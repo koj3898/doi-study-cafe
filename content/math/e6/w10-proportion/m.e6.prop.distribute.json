@@ -1,0 +1,528 @@
+{
+  "id": "m.e6.prop.distribute",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e6",
+  "domain": "change-relation",
+  "title": "비례배분",
+  "summary": "전체를 주어진 비로 나누는 것을 비례배분이라고 한다. 전체를 (전항 + 후항) 몫으로 나누고, 각 항만큼의 몫을 갖는다: 전체 × 전항/(전항 + 후항).",
+  "prerequisites": [
+    "m.e6.prop.proportion"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "사탕 20 개를 3 : 2 로 나누면 전체를 3 + 2 = **5 몫**으로 나눠. 한 몫은 4 개, 앞 사람은 3 몫 = **12** 개."
+        },
+        {
+          "type": "text",
+          "md": "식으로 쓰면 20 × $\\frac{3}{5}$ = 12, 20 × $\\frac{2}{5}$ = 8."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "사탕 20 개를 3 : 2 로 나누면 앞 사람은 몇 개를 가질까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "wrongAnswers": [
+            {
+              "value": 30,
+              "misconception": "distribute-wrong-total"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "35 를 2 : 5 로 나누면 뒤의 수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "wrongAnswers": [
+            {
+              "value": 14,
+              "misconception": "distribute-wrong-total"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "48 을 1 : 3 으로 나누면 앞의 수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "wrongAnswers": [
+            {
+              "value": 16,
+              "misconception": "distribute-wrong-total"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "비례배분: **전체 ÷ (항의 합) × 그 항**. 세 수의 비도 같은 방법이야."
+        },
+        {
+          "type": "text",
+          "md": "나눈 수를 모두 더하면 전체가 되는지 확인해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "60 을 7 : 5 로 나누면 앞의 수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 35
+          },
+          "wrongAnswers": [
+            {
+              "value": 84,
+              "misconception": "distribute-wrong-total"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "90 을 2 : 3 : 4 로 나누면 가장 큰 수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "hints": [
+            "2 + 3 + 4 = 9 몫.",
+            "한 몫은 10."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "20 을 3 : 2 로 나눌 때 20 × $\\frac{3}{5}$ 로 계산하는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "전체를 3 + 2 = 5 몫으로 나눈다고 했나요?",
+              "그중 3 몫을 갖는다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "용돈이나 물건을 정한 비로 나눌 때 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "용돈 15000 원을 형과 동생이 3 : 2 로 나누면 형은 몇 원을 받을까?",
+          "answer": {
+            "kind": "number",
+            "value": 9000
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "둘레가 48 cm 이고 가로와 세로의 비가 5 : 3 인 직사각형의 가로는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "가로 + 세로 = 24 cm."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "두 사람이 4000 원과 6000 원을 모아 산 사과 30 개를 낸 돈의 비로 나누면, 많이 낸 사람은 몇 개를 가질까?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "비를 먼저 간단한 자연수의 비로 바꾼 뒤 나눠."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "72 를 0.5 : 0.7 로 나누면 앞의 수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "56 을 $\\frac{1}{3}$ : $\\frac{1}{4}$ 로 나누면 앞의 수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 32
+          },
+          "hints": [
+            "$\\frac{1}{3}$ : $\\frac{1}{4}$ = 4 : 3."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "넓이가 120 m² 인 밭을 3 : 5 로 나누면 넓은 쪽은 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 75
+          }
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "200 을 가 : 나 = 3 : 2 로 나눌 때 가의 몫을 구하는 식을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "200 × $\\frac{3}{5}$",
+              "200 × $\\frac{3}{2}$",
+              "200 ÷ 3 × 2"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "distribute-wrong-total"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "빨간 구슬과 파란 구슬의 수의 비가 4 : 7 이고 모두 66 개야. 파란 구슬은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 42
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "연결 비와 차로 비례배분을 해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "가 : 나 = 2 : 3, 나 : 다 = 4 : 5 이고 세 수의 합이 245 야. 다는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 105
+          },
+          "hints": [
+            "가 : 나 : 다 = 8 : 12 : 15."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "어떤 수를 5 : 3 으로 나누었더니 두 수의 차가 18 이야. 어떤 수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 72
+          },
+          "hints": [
+            "차는 2 몫."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "이익을 나누는 동업자",
+      "md": "가게를 함께 차린 사람들은 처음에 낸 돈의 비에 따라 이익을 나누기로 약속하기도 해. 3 : 2 로 냈다면 이익도 3 : 2 로 비례배분해서 공평하게 나눠.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "과일 화채 만들기",
+      "md": "수박, 사과, 배를 2 : 1 : 1 의 비로 넣어 화채 600 g 을 만든다면 과일마다 몇 g 이 필요할지 계산해 보자. 직접 저울로 재어 만들어 보면 더 좋아!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "distribute-wrong-total",
+      "description": "비례배분에서 전체를 두 항의 합이 아닌 다른 항으로 나눔",
+      "hint": "비례배분은 전체를 (전항 + 후항) 몫으로 나눈 뒤 그중 몇 몫인지 구한다는 것을 그림으로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "몫의 **차**와 **합**을 이용해."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "돈을 형과 동생이 5 : 3 으로 나누었더니 형이 동생보다 600 원 많았어. 나눈 돈은 모두 몇 원일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2400
+            },
+            "hints": [
+              "형과 동생의 차는 2 몫.",
+              "한 몫은 300 원.",
+              "전체는 8 몫."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**2400**원."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "삼각형의 세 각의 크기의 비가 2 : 3 : 4 야. 가장 큰 각은 몇 도일까?",
+            "answer": {
+              "kind": "number",
+              "value": 80
+            },
+            "hints": [
+              "세 각의 합은 180°.",
+              "9 몫으로 나누면 한 몫 20°.",
+              "가장 큰 각은 4 몫."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**80**°."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "1 부터 100 까지의 자연수 중 3 : 5 로 나누었을 때 두 수가 모두 자연수가 되는 수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "전체가 8 몫으로 똑같이 나누어져야 해.",
+              "8 의 배수.",
+              "100 ÷ 8."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**12**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "일한 만큼, **주고받은** 뒤를 생각해."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "가는 3 일, 나는 5 일 일했어. 품삯 40000 원을 일한 날수의 비로 나누면 나는 몇 원을 받을까?",
+            "answer": {
+              "kind": "number",
+              "value": 25000
+            },
+            "hints": [
+              "3 : 5 로 비례배분.",
+              "8 몫 중 5 몫.",
+              "40000 × $\\frac{5}{8}$."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**25000**원."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "구슬을 가, 나, 다 세 사람이 1 : 2 : 3 으로 나눈 뒤, 다가 나에게 10 개를 주었더니 나와 다의 구슬 수가 같아졌어. 구슬은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 120
+            },
+            "hints": [
+              "나 = 2 몫 + 10, 다 = 3 몫 − 10.",
+              "두 값이 같아.",
+              "한 몫 = 20."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "6 몫 = **120**개."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "둘레가 60 cm 이고 가로와 세로의 비가 3 : 2 인 직사각형의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 216
+            },
+            "hints": [
+              "가로 + 세로 = 30 cm.",
+              "가로 18, 세로 12.",
+              "곱해."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**216**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 잘못 나눈 것과 **변하는 비**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "구슬을 가 : 나 = 3 : 4 로 나누어야 하는데 잘못하여 4 : 3 으로 나누었더니 가가 원래보다 6 개 더 받았어. 구슬은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 42
+            },
+            "hints": [
+              "전체를 7 몫이라 해.",
+              "가는 3 몫 대신 4 몫을 받았어.",
+              "한 몫이 6 개."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**42**개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "두 사람의 저금액의 비는 5 : 3 이야. 두 사람이 각자 2000 원씩 더 저금하면 비가 3 : 2 가 돼. 처음 두 사람의 저금액의 합은 몇 원일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16000
+            },
+            "hints": [
+              "처음 5 × □, 3 × □.",
+              "(5 × □ + 2000) × 2 = (3 × □ + 2000) × 3.",
+              "□ = 2000."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "8 × 2000 = **16000**원."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "세 수의 비가 2 : 3 : 5 이고 가장 큰 수와 가장 작은 수의 차가 36 이야. 세 수의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 120
+            },
+            "hints": [
+              "차는 3 몫.",
+              "한 몫 12.",
+              "합은 10 몫."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**120**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
