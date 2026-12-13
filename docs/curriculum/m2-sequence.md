@@ -15,7 +15,6 @@
 | 7 | 도형의 닮음 | 도형과 측정 | `w07-similarity` |
 | 8 | 피타고라스 정리 | 도형과 측정 | `w08-pythagorean` |
 | 9 | 경우의 수와 확률 | 자료와 가능성 | `w09-probability` |
-| 10 | 자료의 산포와 상관관계 | 자료와 가능성 | `w10-statistics` |
 
 - 노드 ID는 `m.m2.<주제>.<이름>` 형식이다.
 - 음수 답은 중1과 같이 `signed: true` 입력을 사용한다.
@@ -96,11 +95,5 @@
 | 2 | m.m2.prob.basic | 확률의 뜻과 성질 | 1 |
 | 3 | m.m2.prob.calc | 확률의 계산 | 2, m.m1.int.add-sub |
 
-## 10단원 자료의 산포와 상관관계
 
-| # | 노드 ID | 이름 | 선수 노드 |
-| --- | --- | --- | --- |
-| 1 | m.m2.stat.spread | 산포도와 편차 | m.m1.stat.average, m.m1.int.add-sub |
-| 2 | m.m2.stat.variance | 분산과 표준편차 | 1, m.m2.expr.monomial |
-| 3 | m.m2.stat.scatter | 산점도 | m.m1.coord.plane, m.m1.stat.relative |
-| 4 | m.m2.stat.correlation | 상관관계 | 3 |
+자료의 산포와 상관관계는 제곱근과 실수를 배운 뒤 다루는 중3 과정이므로 중3 순서 문서에서 선수 관계를 연결한다.
