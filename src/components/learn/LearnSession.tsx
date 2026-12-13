@@ -130,7 +130,7 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
 
   const header = (
     <header className="flex items-center gap-4">
-      <div className="flex-1">
+      <div className="min-w-0 flex-1">
         <StageStepper
           current={stage}
           passed={state.passed}
@@ -141,7 +141,7 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
           }}
         />
       </div>
-      <Link href="/" aria-label="나가기" className="flex size-12 items-center justify-center rounded-full border-2 border-line bg-white text-xl">
+      <Link href="/" aria-label="나가기" className="flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-line bg-white text-xl">
         ✕
       </Link>
     </header>
