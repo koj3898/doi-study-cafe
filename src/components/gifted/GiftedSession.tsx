@@ -47,8 +47,9 @@ export function GiftedSession({ node, tier, data, store, afterSave }: Props) {
   const startedAt = useRef(0);
   // 문제가 화면에 나온 때부터 잰다: 답을 적기 전에 생각한 시간도 공부 시간 (T63)
   useEffect(() => {
-    startedAt.current = Date.now();
-  }, [idx]);
+    // 소개 화면에 머문 시간은 세지 않는다: 문제 화면일 때만 시작
+    startedAt.current = phase === "problem" ? Date.now() : 0;
+  }, [idx, phase]);
   const { icon, label } = TIER_LABEL[tier];
 
   const problem = data.problems[idx];
