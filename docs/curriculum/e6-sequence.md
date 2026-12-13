@@ -112,3 +112,11 @@
 | 1 | m.e6.prop.ratio-property | 비의 성질과 간단한 자연수의 비 ✓ | m.e6.ratio.rate, m.e5.frac.simplify |
 | 2 | m.e6.prop.proportion | 비례식과 비례식의 성질 ✓ | 1 |
 | 3 | m.e6.prop.distribute | 비례배분 ✓ | 2 |
+
+## 11단원 원의 넓이 노드
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.e6.circle.circumference | 원주와 원주율 ✓ | m.e5.area.perimeter, m.e6.ddiv.dec-dec |
+| 2 | m.e6.circle.area | 원의 넓이 ✓ | 1, m.e5.area.rectangle |
+| 3 | m.e6.circle.composite | 원을 이용한 여러 가지 넓이 ✓ | 2 |

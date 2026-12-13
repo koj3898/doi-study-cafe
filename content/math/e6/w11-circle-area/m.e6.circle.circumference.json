@@ -1,0 +1,542 @@
+{
+  "id": "m.e6.circle.circumference",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e6",
+  "domain": "geometry-measurement",
+  "title": "원주와 원주율",
+  "summary": "원의 둘레를 원주라고 한다. 원의 크기와 상관없이 원주 ÷ 지름은 일정하며 이 값을 원주율이라고 한다. 원주율은 3.1415… 로 끝없이 이어지므로 3.14 나 3.1 로 어림해 쓴다. 원주 = 지름 × 원주율.",
+  "prerequisites": [
+    "m.e5.area.perimeter",
+    "m.e6.ddiv.dec-dec"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "원의 둘레를 **원주**라고 해."
+        },
+        {
+          "type": "text",
+          "md": "원주 ÷ 지름 은 원의 크기와 상관없이 늘 같아. 이 값을 **원주율**이라 하고 3.1415… 로 끝없이 이어져서 **3.14** 로 어림해 써. 그래서 **원주 = 지름 × 원주율**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "지름이 10 cm 인 원의 원주는 몇 cm 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 31.4
+          },
+          "wrongAnswers": [
+            {
+              "value": 15.7,
+              "misconception": "diameter-radius-swap"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "반지름이 3 cm 인 원의 원주는 몇 cm 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 18.84
+          },
+          "hints": [
+            "지름은 반지름의 2배.",
+            "6 × 3.14."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9.42,
+              "misconception": "diameter-radius-swap"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "원주율에 대해 바르게 말한 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "원의 크기와 상관없이 원주 ÷ 지름 은 일정하다",
+              "큰 원일수록 원주율이 크다",
+              "원주율은 정확히 3 이다"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "원주율 = 원주 ÷ 지름. 거꾸로 **지름 = 원주 ÷ 원주율** 로 지름을 구할 수 있어."
+        },
+        {
+          "type": "text",
+          "md": "원 안에 꼭 맞는 정육각형의 둘레는 지름의 3배, 원 밖에 꼭 맞는 정사각형의 둘레는 지름의 4배라서 원주는 지름의 3배와 4배 사이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "원주가 25.12 cm 인 원의 지름은 몇 cm 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "지름 = 원주 ÷ 원주율.",
+            "25.12 ÷ 3.14."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "diameter-radius-swap"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "원주가 37.68 cm 인 원의 반지름은 몇 cm 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "먼저 지름을 구해: 37.68 ÷ 3.14 = 12.",
+            "반지름은 지름의 반."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 12,
+              "misconception": "diameter-radius-swap"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "원주가 지름의 3배보다 길고 4배보다 짧은 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "원 안의 정육각형 둘레(지름의 3배)보다 길다고 했나요?",
+              "원 밖의 정사각형 둘레(지름의 4배)보다 짧다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "바퀴가 한 바퀴 구르면 원주만큼 앞으로 가."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "지름이 60 cm 인 바퀴가 한 바퀴 구르면 몇 cm 를 갈까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 188.4
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "지름이 60 cm 인 바퀴가 10 바퀴 구르면 몇 m 를 갈까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 18.84
+          }
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "둘레가 314 m 인 원 모양 호수의 지름은 몇 m 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "원주와 지름 중 무엇을 아는지 먼저 확인해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "반지름이 7 cm 인 원의 원주는 몇 cm 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 43.96
+          },
+          "wrongAnswers": [
+            {
+              "value": 21.98,
+              "misconception": "diameter-radius-swap"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "원주율을 3.1 로 할 때 지름이 20 cm 인 원의 원주는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 62
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "지름이 10 cm 인 반원의 둘레(곡선 부분과 지름을 합한 길이)는 몇 cm 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 25.7
+          },
+          "hints": [
+            "곡선 부분은 원주의 반: 15.7 cm.",
+            "지름 10 cm 도 더해."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "원주가 가장 긴 원을 골라 봐. (원주율 3.14)",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "반지름 6 cm 인 원",
+              "지름 11 cm 인 원",
+              "원주 36 cm 인 원"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "반지름 6 cm → 원주 37.68 cm.",
+            "지름 11 cm → 원주 34.54 cm."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "어떤 바퀴가 5 바퀴 굴러서 942 cm 를 갔어. 이 바퀴의 지름은 몇 cm 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "원주와 지름의 관계를 이용해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "한 변이 8 cm 인 정사각형 안에 꼭 맞게 그린 원의 원주는 몇 cm 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 25.12
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "원의 원주가 처음의 2 배가 되면 지름은 처음의 몇 배가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "바퀴로 거리를 재는 측량사",
+      "md": "측량사는 바퀴 달린 거리 측정기를 굴려 길이를 재. 바퀴의 원주가 1 m 가 되도록 만들어서, 바퀴가 몇 바퀴 돌았는지 세면 바로 몇 m 인지 알 수 있어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "우리 집 원주율 재기",
+      "md": "컵, 접시, 냄비 뚜껑처럼 둥근 물건의 둘레를 실로 재고 지름도 재 봐. 둘레 ÷ 지름 을 계산하면 모두 3 보다 조금 큰 수가 나오는지 확인해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "diameter-radius-swap",
+      "description": "원주나 넓이를 구할 때 반지름과 지름을 바꾸어 씀",
+      "hint": "원주는 지름 × 원주율, 넓이는 반지름 × 반지름 × 원주율이라는 것을 그림에 반지름·지름을 표시하며 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "지름이 변하면 원주는 **얼마나** 변할까?"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "원의 지름이 1 cm 늘어나면 원주는 몇 cm 늘어날까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 3.14
+            },
+            "hints": [
+              "원주 = 지름 × 3.14.",
+              "지름이 1 늘면 원주는 1 × 3.14 늘어.",
+              "처음 크기와 상관없어."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**3.14** cm."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "반지름이 5 cm 인 원 두 개를 한 점에서 맞닿게 붙인 8자 모양의 둘레는 몇 cm 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 62.8
+            },
+            "hints": [
+              "원 하나의 원주는 31.4 cm.",
+              "맞닿은 점에서 겹치는 길이는 없어.",
+              "두 배."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**62.8** cm."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "지름이 12 cm 인 반원의 곡선 길이와, 그 지름 위에 지름 6 cm 인 반원 두 개를 이어 그린 곡선 길이의 차는 몇 cm 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 0
+            },
+            "hints": [
+              "큰 반원의 곡선: 12 × 3.14 ÷ 2.",
+              "작은 반원 하나: 6 × 3.14 ÷ 2.",
+              "두 개를 합하면?"
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "둘 다 18.84 cm → 차 **0**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "끈과 트랙의 **길이 차**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "공 모양 지구의 적도에 꼭 맞게 두른 끈을 땅에서 1 m 높이로 띄워 두르려면 끈은 몇 m 더 필요할까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 6.28
+            },
+            "hints": [
+              "반지름이 1 m 늘어나.",
+              "지름은 2 m 늘어나.",
+              "원주는 2 × 3.14 만큼 늘어."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "지구 크기와 상관없이 **6.28** m."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "원 모양 트랙에서 안쪽 레인의 반지름은 10 m, 바깥 레인의 반지름은 11 m 야. 한 바퀴를 돌 때 바깥 레인이 몇 m 더 길까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 6.28
+            },
+            "hints": [
+              "두 레인의 원주를 각각 구하지 않아도 돼.",
+              "반지름 차 1 m → 지름 차 2 m.",
+              "원주 차 = 지름 차 × 3.14."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**6.28** m."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "바퀴 지름이 50 cm 인 자전거의 바퀴가 1 분에 120 바퀴 돌아. 1 분 동안 몇 m 를 갈까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 188.4
+            },
+            "hints": [
+              "한 바퀴에 50 × 3.14 = 157 cm.",
+              "120 바퀴면 18840 cm.",
+              "m 로 바꿔."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**188.4** m."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 원을 **감싸고 굴려** 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "반지름 1 cm 인 원 세 개가 서로 맞닿아 있어. 세 원을 한꺼번에 팽팽하게 감싼 끈의 길이는 몇 cm 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 12.28
+            },
+            "hints": [
+              "곧은 부분 3 개는 각각 두 원의 중심 사이 거리 2 cm.",
+              "원에 닿은 굽은 부분 3 개를 모으면 원 한 바퀴.",
+              "6 + 2 × 3.14."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**12.28** cm."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "지름 2 cm 인 원 네 개를 정사각형 모양(가로 2 개, 세로 2 개)으로 맞닿게 놓았어. 네 원을 한꺼번에 팽팽하게 감싼 끈의 길이는 몇 cm 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 14.28
+            },
+            "hints": [
+              "곧은 부분 4 개는 각각 2 cm.",
+              "굽은 부분 4 개를 모으면 원 한 바퀴.",
+              "8 + 6.28."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**14.28** cm."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "지름 10 cm 인 동전이 지름 30 cm 인 원판의 바깥 둘레를 따라 미끄러지지 않고 굴러서 한 바퀴 돌아 제자리로 왔어. 동전은 몇 바퀴 돌았을까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "동전의 중심이 그리는 원의 지름은 30 + 10 = 40 cm.",
+              "동전 중심이 간 거리 ÷ 동전 원주.",
+              "40 ÷ 10."
+            ],
+            "tags": [
+              "logic",
+              "geometry"
+            ],
+            "solution": "**4** 바퀴(3 바퀴가 아니야)."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
