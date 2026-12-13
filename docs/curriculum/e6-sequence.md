@@ -35,3 +35,13 @@
 | --- | --- | --- | --- |
 | 1 | m.e6.solid.prism-pyramid | 각기둥과 각뿔 ✓ | m.e5.cuboid.faces |
 
+
+## 3단원 소수의 나눗셈 노드
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.e6.ddiv.dec-whole | (소수) ÷ (자연수) ✓ | m.e5.dmul.dec-whole, m.e6.fdiv.by-whole |
+| 2 | m.e6.ddiv.zero | 몫에 0 이 필요한 (소수) ÷ (자연수) ✓ | 1 |
+| 3 | m.e6.ddiv.whole-whole | (자연수)÷(자연수)의 몫을 소수로, 몫 어림하기 ✓ | 2, m.e6.fdiv.whole-whole |
+
+(소수)÷(소수)는 교과서에서 2학기(소수의 나눗셈 확장)에서 다루므로 2학기 단원에서 만든다.
