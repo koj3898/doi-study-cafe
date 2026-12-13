@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { DAILY_GOAL, POINTS } from "@/lib/rewards/config";
 import { isValidRewardCost } from "@/lib/rewards/cost";
 import { levelFromXp, xpToReach } from "@/lib/rewards/level";
+import { hasSummary } from "@/lib/rewards/labels";
 import { balance, dailyProgress, deservedEvents, earnedBadges, selectNewEvents, type AttemptLite, type PointEvent } from "@/lib/rewards/points";
 
 const at = (day: string, hm = "10:00") => new Date(`${day}T${hm}:00+09:00`).toISOString();
@@ -200,5 +201,12 @@ describe("보상 가격 (T63)", () => {
   it("1,000점 단위만", () => {
     expect([1000, 2000, 100000].every(isValidRewardCost)).toBe(true);
     expect([0, 300, 1500, 999, 101000, 1000.5].some(isValidRewardCost)).toBe(false);
+  });
+});
+
+describe("완료 화면 (T63)", () => {
+  it("깎이기만 해서 합계가 0 이하여도 점수 변화가 있으면 보여 준다", () => {
+    expect(hasSummary({ gained: [{ kind: "wrong", points: -20 }], newBadges: [] })).toBe(true);
+    expect(hasSummary({ gained: [], newBadges: [] })).toBe(false);
   });
 });

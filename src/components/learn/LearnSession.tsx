@@ -1,5 +1,6 @@
 "use client";
 
+import { hasSummary } from "@/lib/rewards/labels";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useReducer, useRef, useState } from "react";
@@ -194,7 +195,7 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
             setSaving(true);
             await store.saveNodeResult({ nodeId: node.id, passedStages: state.passed, confidence: state.confidence ?? null, finishedAt: new Date().toISOString() });
             const result = afterSave ? await afterSave().catch(() => null) : null;
-            if (result && (result.gainedTotal > 0 || result.newBadges.length > 0)) setSummary(result);
+            if (result && hasSummary(result)) setSummary(result);
             else router.push("/");
           }}
         >
