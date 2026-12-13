@@ -24,7 +24,9 @@ describe("층 이름·주소 값", () => {
     expect(tierOfStage("gifted3")).toBe(3);
     expect(tierOfStage("apply")).toBeNull();
     expect(parseTier("2")).toBe(2);
-    expect(parseTier("4")).toBeUndefined();
+    expect(parseTier("4")).toBe(4);
+    expect(tierOfStage("gifted4")).toBe(4);
+    expect(parseTier("5")).toBeUndefined();
     expect(parseTier(null)).toBeUndefined();
   });
 });
@@ -35,6 +37,15 @@ describe("층 열림 조건 (T11 §1)", () => {
     expect(tierAccess(node, 1, prog()).open).toBe(false);
     expect(tierAccess(node, 1, prog({ consecutivePasses: 1 })).open).toBe(true);
     expect(tierAccess(node, 1, prog({ status: "review" })).open).toBe(true);
+  });
+  it("4층(올림피아드, T60): 3층 통과 후에만", () => {
+    const g = node.gifted!;
+    const t3 = g.tiers.find((t) => t.tier === 3)!;
+    const withT4 = { ...node, gifted: { ...g, tiers: [...g.tiers.filter((t) => t.tier !== 4), { ...t3, tier: 4 as const }] } };
+    expect(tierAccess(withT4, 4, prog({ status: "mastered", giftedTier: 2 }))).toEqual({ open: false, reason: "🏔️ 영재 문제를 통과하면 열려요." });
+    expect(tierAccess(withT4, 4, prog({ status: "mastered", giftedTier: 3 })).open).toBe(true);
+    const without = { ...node, gifted: { ...g, tiers: g.tiers.filter((t) => t.tier !== 4) } };
+    expect(tierAccess(without, 4, prog({ status: "mastered", giftedTier: 3 })).open).toBe(false);
   });
   it("2층: 1층 통과 후", () => {
     expect(tierAccess(node, 2, prog({ consecutivePasses: 1 }))).toEqual({ open: false, reason: "🧩 생각 넓히기를 통과하면 열려요." });
@@ -184,5 +195,7 @@ describe("포인트·배지 (T11 §6)", () => {
     expect(earnedBadges(five)).toContain("thinker-5");
     expect(earnedBadges(five.slice(1))).not.toContain("thinker-5");
     expect(earnedBadges([{ kind: "gifted3" }])).toContain("summit");
+    expect(earnedBadges([{ kind: "gifted3" }])).not.toContain("olympiad");
+    expect(earnedBadges([{ kind: "gifted4" }])).toEqual(expect.arrayContaining(["summit", "olympiad"]));
   });
 });

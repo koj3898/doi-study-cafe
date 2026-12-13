@@ -130,7 +130,7 @@ export function GiftedSession({ node, tier, data, store, afterSave }: Props) {
 
   if (phase === "done") {
     const passed = tierPassed(data, solvedIds);
-    const nextTier = tier < 3 && node.gifted?.tiers.some((t) => t.tier === tier + 1) ? ((tier + 1) as GiftedTier) : null;
+    const nextTier = tier < 4 && node.gifted?.tiers.some((t) => t.tier === tier + 1) ? ((tier + 1) as GiftedTier) : null;
     return (
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-6 p-8 text-center">
         <p className="text-6xl" aria-hidden="true">{passed ? "🏅" : "🌱"}</p>

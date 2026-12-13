@@ -633,6 +633,86 @@
           "minCorrect": 1,
           "of": 3
         }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "fraction",
+            "prompt": "$\\frac{3}{1 \\times 4} + \\frac{3}{4 \\times 7} + \\frac{3}{7 \\times 10} + \\cdots + \\frac{3}{19 \\times 22}$ 를 계산해 기약분수로 나타내 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                21,
+                22
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "$\\frac{3}{1 \\times 4} = \\frac{3}{4}$ 이고 이것은 $1 - \\frac{1}{4}$ 과 같아.",
+              "$\\frac{3}{4 \\times 7} = \\frac{1}{4} - \\frac{1}{7}$ 인지 통분해서 확인해 봐.",
+              "모두 이렇게 바꾸면 가운데 분수들이 서로 지워지고 처음과 끝만 남아."
+            ],
+            "tags": [
+              "pattern",
+              "number-theory"
+            ],
+            "solution": "$\\frac{3}{n \\times (n+3)} = \\frac{1}{n} - \\frac{1}{n+3}$ 이므로 합은 $1 - \\frac{1}{4} + \\frac{1}{4} - \\frac{1}{7} + \\cdots + \\frac{1}{19} - \\frac{1}{22} = 1 - \\frac{1}{22} = $ **$\\frac{21}{22}$**."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "$\\frac{1}{a} + \\frac{1}{b} = \\frac{1}{6}$ 을 만족하는 자연수 a, b (a ≤ b) 의 짝은 모두 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "$\\frac{1}{a}$ 와 $\\frac{1}{b}$ 는 둘 다 $\\frac{1}{6}$ 보다 작아야 하니 a 는 7 이상이야.",
+              "a ≤ b 이면 $\\frac{1}{a}$ 이 더 크니 $\\frac{1}{a} \\geq \\frac{1}{12}$, a 는 12 이하야.",
+              "a = 7, 8, 9, 10, 11, 12 일 때 $\\frac{1}{6} - \\frac{1}{a}$ 이 단위분수가 되는지 하나씩 확인해 봐."
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "a = 7 → b = 42, a = 8 → b = 24, a = 9 → b = 18, a = 10 → b = 15, a = 12 → b = 12. a = 11 이면 $\\frac{1}{6} - \\frac{1}{11} = \\frac{5}{66}$ 로 단위분수가 아니야. 모두 **5가지**."
+          },
+          {
+            "id": "g4-3",
+            "type": "fraction",
+            "prompt": "숫자 카드 1~9 중 서로 다른 4장을 골라 진분수 두 개 $\\frac{\\square}{\\square} - \\frac{\\square}{\\square}$ 를 만들어. 계산 결과가 0 보다 클 때 가장 작은 값을 써 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                63
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "두 분수의 차를 통분하면 분모는 두 분모의 곱, 분자는 ‘엇갈려 곱한 수의 차’야.",
+              "차가 작으려면 엇갈려 곱한 차가 1 이고, 두 분모의 곱이 될 수 있는 대로 커야 해.",
+              "분모를 9 와 8, 9 와 7 로 해 보고, 엇갈려 곱한 차가 1 이 되는 분자를 찾아봐."
+            ],
+            "tags": [
+              "combinatorics",
+              "number-theory"
+            ],
+            "solution": "$\\frac{a}{b} - \\frac{c}{d} = \\frac{a \\times d - b \\times c}{b \\times d}$. 분모가 9, 8 이면 차가 $\\frac{1}{72}$ 이 되는 것은 $\\frac{8}{9} - \\frac{7}{8}$ 뿐인데 8 을 두 번 써야 해서 안 돼. 분모 9, 7 이면 $\\frac{4}{7} - \\frac{5}{9} = \\frac{36 - 35}{63} = $ **$\\frac{1}{63}$** 이 돼. 이보다 작은 값은 없어."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
       }
     ]
   }

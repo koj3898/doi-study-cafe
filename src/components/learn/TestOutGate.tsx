@@ -37,7 +37,7 @@ export function TestOutGate({ node, store, text, onDone }: Props) {
   const item = items[idx];
 
   const fromStart = (
-    <button type="button" onClick={() => onDone(false)} className="min-h-12 rounded-full px-6 text-lg text-ink-soft underline">
+    <button type="button" onClick={() => onDone(false)} className="min-h-12 whitespace-nowrap rounded-full px-6 text-lg text-ink-soft underline">
       처음부터 할래
     </button>
   );
@@ -51,7 +51,7 @@ export function TestOutGate({ node, store, text, onDone }: Props) {
           <p className="text-xl">{text.adjust["test-out-offer"]}</p>
           <ListenButton text={text.adjust["test-out-offer"]} />
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-4">
           {fromStart}
           <BigButton
             icon="✏️"
@@ -77,7 +77,7 @@ export function TestOutGate({ node, store, text, onDone }: Props) {
           <h1 className="text-3xl font-bold">{msg}</h1>
           <ListenButton text={msg} />
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-4">
           {passed && fromStart}
           <BigButton icon="➡️" onClick={() => onDone(passed)}>
             {passed ? "실생활 단계 시작" : "개념부터 시작"}

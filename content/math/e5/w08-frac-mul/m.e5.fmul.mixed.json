@@ -630,6 +630,78 @@
           "minCorrect": 2,
           "of": 3
         }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "$\\left(1 + \\frac{1}{2}\\right) \\times \\left(1 + \\frac{1}{3}\\right) \\times \\left(1 + \\frac{1}{4}\\right) \\times \\cdots \\times \\left(1 + \\frac{1}{\\square}\\right) = 8$ 이 되도록 □ 안에 알맞은 자연수를 써 봐.",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "괄호 하나를 가분수로 바꾸면 $\\frac{3}{2}$, $\\frac{4}{3}$, $\\frac{5}{4}$, … 야.",
+              "곱하면 앞 분수의 분자와 다음 분수의 분모가 약분돼.",
+              "끝까지 곱하면 $\\frac{\\square + 1}{2}$ 만 남아."
+            ],
+            "tags": [
+              "pattern",
+              "number-theory"
+            ],
+            "solution": "$\\frac{3}{2} \\times \\frac{4}{3} \\times \\cdots \\times \\frac{\\square + 1}{\\square} = \\frac{\\square + 1}{2} = 8$ 이므로 □ = **15**."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "공을 떨어뜨리면 떨어진 높이의 $\\frac{3}{5}$ 만큼 튀어 올라. 어떤 높이에서 공을 떨어뜨렸더니 세 번째로 튀어 오른 높이가 54 cm 였어. 처음 공을 떨어뜨린 높이는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 250
+            },
+            "hints": [
+              "처음 높이를 □ 라 하면 첫 번째로 튀어 오른 높이는 $\\square \\times \\frac{3}{5}$ 이야.",
+              "세 번째 높이 = $\\square \\times \\frac{3}{5} \\times \\frac{3}{5} \\times \\frac{3}{5} = \\square \\times \\frac{27}{125}$ 야.",
+              "거꾸로 풀어 봐. 54 가 27 의 몇 배인지 생각하면 쉬워."
+            ],
+            "tags": [
+              "logic",
+              "pattern"
+            ],
+            "solution": "$\\square \\times \\frac{27}{125} = 54$ 이므로 $\\square = 54 \\div 27 \\times 125 = $ **250** cm."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "책을 첫날에는 전체의 $\\frac{1}{3}$ 을, 둘째 날에는 남은 쪽수의 $\\frac{1}{4}$ 을, 셋째 날에는 그 나머지의 $\\frac{2}{5}$ 를 읽었더니 54쪽이 남았어. 책은 모두 몇 쪽일까?",
+            "answer": {
+              "kind": "number",
+              "value": 180
+            },
+            "hints": [
+              "날마다 ‘남은 부분’이 얼마나 되는지 분수로 나타내 봐. 첫날 뒤에는 전체의 $\\frac{2}{3}$ 가 남아.",
+              "둘째 날 뒤에는 $\\frac{2}{3} \\times \\frac{3}{4}$, 셋째 날 뒤에는 거기에 $\\frac{3}{5}$ 을 곱한 만큼 남아.",
+              "남은 부분 $\\frac{2}{3} \\times \\frac{3}{4} \\times \\frac{3}{5} = \\frac{3}{10}$ 이 54쪽이야."
+            ],
+            "tags": [
+              "logic",
+              "pattern"
+            ],
+            "solution": "남은 부분은 전체의 $\\frac{2}{3} \\times \\frac{3}{4} \\times \\frac{3}{5} = \\frac{3}{10}$. $\\frac{3}{10}$ 이 54쪽이므로 전체는 $54 \\div 3 \\times 10 = $ **180쪽**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
       }
     ]
   }

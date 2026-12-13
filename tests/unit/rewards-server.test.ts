@@ -67,7 +67,7 @@ describe("표시용 도우미", () => {
   });
   it("점검용 예시 데이터는 배지 콘텐츠와 맞는다", () => {
     const badges = loadBadges();
-    expect(badges).toHaveLength(12);
+    expect(badges).toHaveLength(13);
     expect(fixtureRewardsView(badges).badges.filter((b) => b.earned)).toHaveLength(3);
     const s = fixtureSummary(badges);
     expect(s.gained.reduce((t, g) => t + g.points, 0)).toBe(s.gainedTotal);

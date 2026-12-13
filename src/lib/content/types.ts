@@ -8,15 +8,15 @@ export type Domain = "number-operation" | "change-relation" | "geometry-measurem
 export type StageName = "concept" | "principle" | "reallife" | "apply" | "deepen";
 export const STAGE_ORDER: readonly StageName[] = ["concept", "principle", "reallife", "apply", "deepen"];
 
-/** 영재 심화 트랙 층 (T11) */
-export type GiftedTier = 1 | 2 | 3;
-export const GIFTED_TIERS: readonly GiftedTier[] = [1, 2, 3];
-export type GiftedStage = "gifted1" | "gifted2" | "gifted3";
+/** 영재 심화 트랙 층 (T11). 4층은 올림피아드 (T60, 단원마다 한 노드) */
+export type GiftedTier = 1 | 2 | 3 | 4;
+export const GIFTED_TIERS: readonly GiftedTier[] = [1, 2, 3, 4];
+export type GiftedStage = "gifted1" | "gifted2" | "gifted3" | "gifted4";
 /** attempts.stage 에 들어가는 값: 교과 5단계 + 트랙 3층 + 단원 도전 (node_id 자리에 단원 도전 id) */
 export type AttemptStage = StageName | GiftedStage | "challenge";
 export const giftedStage = (tier: GiftedTier): GiftedStage => `gifted${tier}`;
 export function tierOfStage(stage: string): GiftedTier | null {
-  const m = /^gifted([123])$/.exec(stage);
+  const m = /^gifted([1-4])$/.exec(stage);
   return m ? (Number(m[1]) as GiftedTier) : null;
 }
 

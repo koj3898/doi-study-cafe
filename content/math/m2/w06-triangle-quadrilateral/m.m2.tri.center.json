@@ -1,0 +1,628 @@
+{
+  "id": "m.m2.tri.center",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "geometry-measurement",
+  "title": "삼각형의 외심과 내심",
+  "summary": "삼각형의 세 변의 수직이등분선은 한 점 O 에서 만나고, 이 점을 외심이라 한다. 외심에서 세 꼭짓점까지의 거리는 같아 외접원의 중심이 된다. 직각삼각형의 외심은 빗변의 중점이다. 삼각형의 세 내각의 이등분선은 한 점 I 에서 만나고, 이 점을 내심이라 한다. 내심에서 세 변까지의 거리는 같아 내접원의 중심이 된다. 외심에서 ∠BOC = 2∠A (∠A 가 예각일 때), 내심에서 ∠BIC = 90° + ½∠A 이다.",
+  "prerequisites": [
+    "m.m2.tri.right",
+    "m.m1.fig.position"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**외심 O**: 세 변의 **수직이등분선**의 교점. OA = OB = OC, 그래서 O 를 중심으로 세 꼭짓점을 지나는 **외접원**을 그릴 수 있어."
+        },
+        {
+          "type": "text",
+          "md": "**내심 I**: 세 **내각의 이등분선**의 교점. I 에서 세 변까지의 거리가 같아서 세 변에 닿는 **내접원**을 그릴 수 있어."
+        },
+        {
+          "type": "text",
+          "md": "**직각삼각형의 외심**은 빗변의 중점이야. 그래서 외접원의 반지름은 빗변의 절반."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "삼각형의 외심은 어떤 선들이 만나는 점일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "세 변의 수직이등분선",
+              "세 내각의 이등분선",
+              "세 꼭짓점에서 맞은편 변에 내린 수선"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "circumcenter-incenter-swap"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "∠C = 90° 인 직각삼각형 ABC 에서 빗변 AB 의 길이가 10 cm 야. 이 삼각형의 외접원의 반지름은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "외심은 빗변의 중점이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "circumradius-full-hypotenuse"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "삼각형 ABC 의 내심 I 에 대해 항상 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "I 에서 세 변까지의 거리가 같다",
+              "IA = IB = IC",
+              "I 는 한 변 위에 있다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "circumcenter-incenter-swap"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**외심과 각** OA = OB = OC 라서 △OAB, △OBC, △OCA 가 모두 이등변삼각형이야. **외심 O 가 삼각형 안에 있을 때(예각삼각형)** 각을 정리하면 ∠OAB + ∠OBC + ∠OCA = 90° 이고, ∠A 가 예각이면 **∠BOC = 2∠A** 야. 둔각삼각형은 O 가 밖에 있어서 첫째 식이 성립하지 않아."
+        },
+        {
+          "type": "text",
+          "md": "**내심과 각** IA, IB, IC 가 각을 이등분하니 ∠IAB + ∠IBC + ∠ICA = 90°, 그리고 **∠BIC = 90° + ½∠A**."
+        },
+        {
+          "type": "text",
+          "md": "**내접원과 넓이** 내접원의 반지름을 r, 세 변을 a, b, c 라 하면 넓이 = ½ × r × (a + b + c)."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "삼각형 ABC 의 외심 O 가 삼각형 안에 있고 ∠A = 70° 야. ∠BOC 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 140
+          },
+          "hints": [
+            "외심: ∠BOC = 2∠A."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 125,
+              "misconception": "center-angle-formula-swap"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "삼각형 ABC 의 내심을 I 라 해. ∠A = 70° 일 때 ∠BIC 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 125
+          },
+          "hints": [
+            "∠B + ∠C = 110°, 그 절반은 55°.",
+            "∠BIC = 180° − 55°."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 140,
+              "misconception": "center-angle-formula-swap"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "삼각형 ABC 의 외심 O 에 대해 OA = OB = OC 인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "O 가 변 AB 의 수직이등분선 위에 있어 OA = OB 라고 했나요?",
+              "같은 방법으로 OB = OC 라고 했나요?",
+              "(덤) 수직이등분선 위의 점은 양 끝점에서 같은 거리라는 것을 SAS 합동으로 말했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "세 마을, 세 도로, 세 말뚝."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "세 마을 A, B, C 에서 같은 거리에 물탱크를 지으려고 해. 어디에 지어야 할까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "삼각형 ABC 의 외심",
+              "삼각형 ABC 의 내심",
+              "변 AB 의 중점"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "circumcenter-incenter-swap"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "세 직선 도로로 둘러싸인 삼각형 모양의 땅 안에, 세 도로까지의 거리가 모두 같은 곳에 쉼터를 두려고 해. 어디에 두어야 할까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "삼각형의 외심",
+              "삼각형의 내심",
+              "한 변의 중점"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "circumcenter-incenter-swap"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "직각삼각형 모양 텃밭의 세 꼭짓점에 말뚝이 있어. 직각을 낀 두 변이 6 m, 8 m 이고 빗변이 10 m 야. 세 말뚝을 모두 지나는 원 모양 울타리의 반지름은 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "세 꼭짓점을 지나는 원은 외접원."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "circumradius-full-hypotenuse"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "외심은 **이등변삼각형 세 개**, 내심은 **각의 이등분**으로 풀어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "삼각형 ABC 의 외심 O 가 삼각형 안에 있어. ∠OAB = 25°, ∠OBC = 30° 일 때 ∠OCA 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 35
+          },
+          "hints": [
+            "∠OAB + ∠OBC + ∠OCA = 90°."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "삼각형 ABC 의 내심을 I 라 해. ∠IAB = 30°, ∠IBC = 25° 일 때 ∠ICA 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 35
+          },
+          "hints": [
+            "∠IAB + ∠IBC + ∠ICA = 90°."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "삼각형 ABC 의 내심 I 에 대해 ∠BIC = 128° 야. ∠A 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 76
+          },
+          "hints": [
+            "128° = 90° + ½∠A."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 64,
+              "misconception": "center-angle-formula-swap"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "세 변의 길이가 5 cm, 12 cm, 13 cm 인 직각삼각형의 내접원의 반지름은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "넓이 = 5 × 12 ÷ 2 = 30.",
+            "30 = ½ × r × 30."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "∠C = 90° 인 직각삼각형 ABC 에서 빗변 AB 의 중점을 M 이라 해. ∠A = 34° 일 때 ∠MCB 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 56
+          },
+          "hints": [
+            "M 은 외심이라 MB = MC.",
+            "△MBC 는 이등변삼각형, ∠B = 56°."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "내심을 지나는 평행선, 외심과 내심을 함께."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "삼각형 ABC 의 내심 I 를 지나고 변 BC 에 평행한 직선이 AB, AC 와 만나는 점을 D, E 라 해. AB = 9 cm, AC = 7 cm 일 때 삼각형 ADE 의 둘레는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 16
+          },
+          "hints": [
+            "∠DBI = ∠IBC = ∠DIB (엇각) 라서 DB = DI.",
+            "같은 방법으로 EC = EI.",
+            "둘레 = AD + DI + IE + EA."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "삼각형 ABC 의 외심을 O, 내심을 I 라 해. ∠A 가 예각이고 ∠BOC = 100° 일 때 ∠BIC 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 115
+          },
+          "hints": [
+            "∠A = 50°.",
+            "∠BIC = 90° + 25°."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "오일러 직선",
+      "md": "스위스의 수학자 오일러는 삼각형의 외심, 무게중심, 수심(꼭짓점에서 맞은편 변에 내린 세 수선의 교점)이 언제나 한 직선 위에 있다는 것을 밝혔어. 이 직선을 오일러 직선이라 불러.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Euler_line"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "세 점을 지나는 원",
+      "md": "종이에 한 직선 위에 있지 않은 세 점을 찍고, 두 선분의 수직이등분선을 접어서 찾아 봐. 그 교점에 컴퍼스를 대면 세 점을 모두 지나는 원이 그려지는지 확인해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "circumcenter-incenter-swap",
+      "description": "외심과 내심의 뜻과 성질을 바꿔 씀",
+      "hint": "외심은 꼭짓점(외접원), 내심은 변(내접원)까지 거리가 같다는 것을 원을 그려 확인하게 한다."
+    },
+    {
+      "id": "circumradius-full-hypotenuse",
+      "description": "직각삼각형의 외접원의 반지름을 빗변의 길이 전체로 봄",
+      "hint": "외심이 빗변의 중점이라 반지름은 빗변의 절반이라는 것을 그림으로 확인하게 한다."
+    },
+    {
+      "id": "center-angle-formula-swap",
+      "description": "외심의 ∠BOC = 2∠A 와 내심의 ∠BIC = 90° + ½∠A 를 바꿔 씀",
+      "hint": "외심은 이등변삼각형 세 개, 내심은 각의 이등분으로 식을 직접 다시 이끌어 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "외심·내심의 **공식**을 써 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "세 변의 길이가 6 cm, 8 cm, 10 cm 인 직각삼각형의 외접원의 반지름과 내접원의 반지름의 합은 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "외접원의 반지름은 빗변의 절반: 5.",
+              "넓이 24 = ½ × r × 24.",
+              "r = 2."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "5 + 2 = **7** cm."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "둘레가 36 cm, 넓이가 54 cm² 인 삼각형의 내접원의 반지름은 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "넓이 = ½ × r × (둘레).",
+              "54 = ½ × r × 36.",
+              "r = 54 ÷ 18."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**3** cm."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "삼각형 ABC 의 외심 O 가 삼각형 안에 있고 ∠AOB : ∠BOC : ∠COA = 3 : 4 : 5 야. ∠A 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 60
+            },
+            "hints": [
+              "세 각의 합은 360°: 90°, 120°, 150°.",
+              "∠A 의 맞은편은 ∠BOC.",
+              "∠BOC = 2∠A."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "∠A = 120° ÷ 2 = **60°**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**접선의 길이**가 같다는 사실."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "직각삼각형의 빗변의 길이가 13 cm 이고 내접원의 반지름이 2 cm 야. 이 직각삼각형의 둘레는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "한 꼭짓점에서 내접원에 닿는 두 점까지의 거리는 같아.",
+              "직각인 꼭짓점에서는 그 거리가 r = 2.",
+              "(두 직각변의 합) − (빗변) = 2r."
+            ],
+            "tags": [
+              "geometry",
+              "proof"
+            ],
+            "solution": "두 직각변의 합 = 13 + 4 = 17, 둘레 = 17 + 13 = **30** cm."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "삼각형 ABC 의 내접원이 변 AB, BC, CA 와 닿는 점을 D, E, F 라 해. AB = 8 cm, BC = 9 cm, CA = 7 cm 일 때 BD 의 길이는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "AD = AF = x, BD = BE = y, CE = CF = z.",
+              "x + y = 8, y + z = 9, z + x = 7.",
+              "세 식을 더하면 x + y + z = 12."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "y = 12 − 7 = **5** cm."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "삼각형 ABC 의 외심 O 가 변 BC 위에 있어. ∠B = 35° 일 때 ∠C 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 55
+            },
+            "hints": [
+              "OA = OB = OC 이고 O 는 BC 의 중점.",
+              "∠OAB = 35°, ∠OAC = ∠C.",
+              "∠A = 90°."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "∠C = 90° − 35° = **55°**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 외심과 내심을 **함께**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "AB = AC 이고 ∠A = 40° 인 이등변삼각형 ABC 의 외심을 O, 내심을 I 라 할 때 ∠OBI 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "O 와 I 는 모두 ∠A 의 이등분선 위에 있어.",
+              "∠BOC = 80° 라서 ∠OBC = 50°.",
+              "∠IBC = ∠B ÷ 2 = 35°."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "50° − 35° = **15°**."
+          },
+          {
+            "id": "g3-2",
+            "type": "fraction",
+            "prompt": "세 변의 길이가 6 cm, 8 cm, 10 cm 인 직각삼각형의 외접원의 넓이는 내접원의 넓이의 몇 배일까? 기약분수로 답해.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                25,
+                4
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
+            },
+            "hints": [
+              "외접원의 반지름 5, 내접원의 반지름 2.",
+              "원의 넓이의 비는 반지름의 제곱의 비.",
+              "25 : 4."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**$\\frac{25}{4}$** 배."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "삼각형 ABC 의 내심을 I 라 해. ∠AIB : ∠BIC : ∠CIA = 7 : 8 : 9 일 때 ∠C 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "세 각의 합은 360°: 105°, 120°, 135°.",
+              "∠AIB = 90° + ½∠C.",
+              "105° = 90° + ½∠C."
+            ],
+            "tags": [
+              "logic",
+              "geometry"
+            ],
+            "solution": "∠C = **30°** (∠A = 60°, ∠B = 90°)."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

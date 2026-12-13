@@ -19,6 +19,7 @@ export const KIND_LABEL: Record<EventKind, string> = {
   gifted1: "🧩 생각 넓히기 통과",
   gifted2: "🚀 도전 문제 통과",
   gifted3: "🏔️ 영재 문제 통과",
+  gifted4: "🌟 올림피아드 통과",
   challenge: "🏆 단원 도전 해결",
 };
 
