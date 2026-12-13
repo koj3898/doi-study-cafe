@@ -17,9 +17,11 @@ export type PercentGraphConfig = {
 
 const COLORS = ["#cfe8ff", "#ffe3b3", "#d4f2d2", "#f3d6f5", "#fff3a8", "#d9dcff", "#ffd8cc"];
 const W = 640;
-const BAND_H = 72;
+const BAND_H = 84;
 const PAD = 16;
 const R = 150;
+/** 띠그래프는 학습 화면에서 약 0.83배로 줄어들어 보이므로, 줄어도 18px 이상이 되게 22 로 쓴다. */
+const BAND_FONT = 22;
 
 const text = (it: PercentGraphItem) => `${it.label} ${it.show === false ? "?" : `${it.percent}%`}`;
 
@@ -30,7 +32,7 @@ export function PercentGraph({ config }: { config: PercentGraphConfig }) {
   const aria = `${kind === "band" ? "띠그래프" : "원그래프"}: ${items.map(text).join(", ")}`;
 
   if (kind === "band") {
-    const top = PAD + (ticks ? 24 : 0);
+    const top = PAD + (ticks ? 30 : 0);
     return (
       <svg viewBox={`0 0 ${W + PAD * 2} ${top + BAND_H + PAD}`} className="w-full max-w-[680px]" role="img" aria-label={aria} data-testid="percent-graph">
         {ticks &&
@@ -38,7 +40,7 @@ export function PercentGraph({ config }: { config: PercentGraphConfig }) {
             <g key={k}>
               <line x1={PAD + (W * k) / 10} x2={PAD + (W * k) / 10} y1={top - 10} y2={top} stroke="var(--color-ink-soft)" strokeWidth={2} />
               {k % 5 === 0 && (
-                <text x={PAD + (W * k) / 10} y={top - 14} fontSize={16} textAnchor="middle" fill="var(--color-ink-soft)">
+                <text x={PAD + (W * k) / 10} y={top - 14} fontSize={BAND_FONT} textAnchor="middle" fill="var(--color-ink-soft)">
                   {k * 10}
                 </text>
               )}
@@ -50,10 +52,10 @@ export function PercentGraph({ config }: { config: PercentGraphConfig }) {
           return (
             <g key={i} data-testid="percent-graph-part">
               <rect x={x} y={top} width={w} height={BAND_H} fill={COLORS[i % COLORS.length]} stroke="var(--color-ink)" strokeWidth={1.5} />
-              <text x={x + w / 2} y={top + BAND_H / 2 - 4} fontSize={18} textAnchor="middle" fill="var(--color-ink)">
+              <text x={x + w / 2} y={top + BAND_H / 2 - 6} fontSize={BAND_FONT} textAnchor="middle" fill="var(--color-ink)">
                 {it.label}
               </text>
-              <text x={x + w / 2} y={top + BAND_H / 2 + 20} fontSize={18} fontWeight={700} textAnchor="middle" fill="var(--color-ink)">
+              <text x={x + w / 2} y={top + BAND_H / 2 + 22} fontSize={BAND_FONT} fontWeight={700} textAnchor="middle" fill="var(--color-ink)">
                 {it.show === false ? "?" : `${it.percent}%`}
               </text>
             </g>
