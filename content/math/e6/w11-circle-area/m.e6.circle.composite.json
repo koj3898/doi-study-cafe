@@ -1,0 +1,521 @@
+{
+  "id": "m.e6.circle.composite",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e6",
+  "domain": "geometry-measurement",
+  "title": "원을 이용한 여러 가지 넓이",
+  "summary": "반원·1/4 원·고리 모양처럼 원의 일부로 된 도형의 넓이는 원의 넓이에서 필요한 부분만큼 구하거나, 큰 넓이에서 작은 넓이를 빼거나, 조각을 옮겨 붙여 구한다.",
+  "prerequisites": [
+    "m.e6.circle.area"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "반원은 원 넓이의 $\\frac{1}{2}$, $\\frac{1}{4}$ 원은 원 넓이의 $\\frac{1}{4}$."
+        },
+        {
+          "type": "text",
+          "md": "고리 모양은 **큰 원 넓이 − 작은 원 넓이**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "반지름이 4 cm 인 반원의 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 25.12
+          }
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "반지름이 6 cm 인 원의 $\\frac{1}{4}$ 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 28.26
+          }
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "반지름이 5 cm 인 원에서 같은 중심의 반지름 3 cm 인 원을 뺀 고리 모양의 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 50.24
+          },
+          "hints": [
+            "25 × 3.14 − 9 × 3.14.",
+            "(25 − 9) × 3.14."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 12.56,
+              "misconception": "ring-radius-subtract"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**빼기**: 전체 도형에서 원 부분을 빼. **더하기**: 직사각형과 반원을 합쳐."
+        },
+        {
+          "type": "text",
+          "md": "반지름의 차로 원을 하나 만들어 계산하면 안 돼: (5 − 3) × (5 − 3) × 3.14 는 고리 넓이가 아니야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "한 변이 8 cm 인 정사각형에서 그 안에 꼭 맞게 그린 원을 뺀 나머지 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 13.76
+          }
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "반지름이 10 cm 인 원과 같은 중심의 반지름 7 cm 인 원 사이 고리 모양의 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 160.14
+          },
+          "wrongAnswers": [
+            {
+              "value": 28.26,
+              "misconception": "ring-radius-subtract"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "고리 모양의 넓이를 큰 원의 넓이에서 작은 원의 넓이를 빼서 구하는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "고리는 큰 원에서 작은 원 부분을 뺀 모양이라고 했나요?",
+              "반지름의 차로 원 하나를 만들면 넓이가 달라진다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "운동장이나 쟁반처럼 원과 직사각형이 합쳐진 모양에 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "가로 100 m, 세로 60 m 인 직사각형의 양쪽 세로 변에 지름 60 m 인 반원을 바깥쪽으로 붙인 운동장의 넓이는 몇 m² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 8826.0
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "같은 운동장(가로 100 m 직사각형 양쪽에 지름 60 m 반원)의 둘레는 몇 m 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 388.4
+          }
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "지름 40 cm 인 원 모양 쟁반 둘레에 폭 5 cm 인 테두리를 둘렀어. 테두리의 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 706.5
+          },
+          "hints": [
+            "테두리 바깥 원의 반지름은 25 cm.",
+            "안쪽 원의 반지름은 20 cm."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 78.5,
+              "misconception": "ring-radius-subtract"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "어떤 넓이에서 무엇을 빼거나 더할지 먼저 정해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "한 변이 20 cm 인 정사각형에서 한 꼭짓점을 중심으로 반지름 20 cm 인 원의 $\\frac{1}{4}$ 을 뺀 나머지 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 86.0
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "반지름이 6 cm 인 반원의 둘레(곡선 부분과 지름을 합한 길이)는 몇 cm 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 30.84
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "지름 10 cm 인 원 안에 지름 5 cm 인 원 두 개를 겹치지 않게 그렸어. 큰 원에서 작은 원 두 개를 뺀 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 39.25
+          }
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "넓이가 가장 넓은 것을 골라 봐. (원주율 3.14)",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "반지름 4 cm 인 원",
+              "반지름 6 cm 인 반원",
+              "반지름 8 cm 인 원의 $\\frac{1}{4}$"
+            ],
+            "correct": [
+              1
+            ]
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "바깥 지름이 14 cm, 안쪽 지름이 10 cm 인 고리 모양의 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 75.36
+          },
+          "wrongAnswers": [
+            {
+              "value": 12.56,
+              "misconception": "ring-radius-subtract"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "겹치는 부분이 있는 모양에 도전해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "한 변이 10 cm 인 정사각형의 마주 보는 두 꼭짓점을 중심으로 반지름 10 cm 인 원의 $\\frac{1}{4}$ 을 각각 정사각형 안에 그렸어. 두 조각이 겹친 나뭇잎 모양의 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 57.0
+          },
+          "hints": [
+            "$\\frac{1}{4}$ 원 두 개의 넓이를 더하면 겹친 부분을 두 번 세.",
+            "두 조각의 합 − 정사각형 = 겹친 부분."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "한 변이 12 cm 인 정사각형 안에 반지름 3 cm 인 원 네 개를 가로 2 개, 세로 2 개로 꼭 맞게 그렸어. 원을 뺀 나머지 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 30.96
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "트랙을 만드는 경기장 설계자",
+      "md": "육상 경기장 트랙은 곧은 길 두 개와 반원 두 개로 이루어져 있어. 설계자는 레인마다 반원의 반지름이 달라서 바깥 레인이 더 길다는 걸 계산해 출발선을 앞당겨 그려.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "색종이 나뭇잎 접기",
+      "md": "정사각형 색종이에 마주 보는 두 꼭짓점을 중심으로 $\\frac{1}{4}$ 원을 그려 나뭇잎 모양을 만들어 봐. 오려 내기 전에 넓이를 계산하고, 모눈종이에 대어 어림해 확인해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "ring-radius-subtract",
+      "description": "고리 모양 넓이를 반지름의 차로 원 하나의 넓이를 구해 계산함",
+      "hint": "큰 원 넓이에서 작은 원 넓이를 뺀다는 것을 그림으로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "겹친 부분은 **두 번 센 것**을 빼."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "한 변이 4 cm 인 정사각형의 마주 보는 두 꼭짓점을 중심으로 반지름 4 cm 인 원의 $\\frac{1}{4}$ 을 각각 그렸을 때 생기는 나뭇잎 모양의 넓이는 몇 cm² 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 9.12
+            },
+            "hints": [
+              "$\\frac{1}{4}$ 원 하나는 4 × 4 × 3.14 ÷ 4 = 12.56.",
+              "두 개의 합 25.12.",
+              "정사각형 16 을 빼."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**9.12** cm²."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "반지름이 10 cm 인 원 안에 꼭 맞는 정사각형을 그렸어. 원에서 정사각형을 뺀 넓이는 몇 cm² 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 114.0
+            },
+            "hints": [
+              "정사각형의 대각선은 지름 20 cm.",
+              "정사각형 넓이 = 20 × 20 ÷ 2 = 200.",
+              "314 − 200."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**114** cm²."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "지름이 12 cm 인 반원 안에, 그 지름 위에 지름 6 cm 인 반원 두 개를 나란히 그렸어. 큰 반원에서 작은 반원 두 개를 뺀 넓이는 몇 cm² 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 28.26
+            },
+            "hints": [
+              "큰 반원 36 × 3.14 ÷ 2.",
+              "작은 반원 하나 9 × 3.14 ÷ 2.",
+              "빼."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**28.26** cm²."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "트랙과 **꽃잎** 모양."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "곧은 길이 100 m 씩 두 개이고, 양 끝이 반원인 트랙이 있어. 안쪽 반원의 반지름은 30 m, 바깥 반원의 반지름은 35 m 야. 트랙(안쪽 선과 바깥 선 사이)의 넓이는 몇 m² 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 2020.5
+            },
+            "hints": [
+              "곧은 부분은 폭 5 m, 길이 100 m 직사각형 두 개.",
+              "양 끝 반원 두 개를 모으면 고리 하나.",
+              "(35 × 35 − 30 × 30) × 3.14."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "1000 + 1020.5 = **2020.5** m²."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "반지름이 6 cm 인 원을 똑같이 6 조각으로 나눈 한 조각의 넓이는 몇 cm² 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 18.84
+            },
+            "hints": [
+              "먼저 원 전체의 넓이를 구해.",
+              "원 넓이 36 × 3.14 = 113.04.",
+              "6 으로 나눠."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**18.84** cm²."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "한 변이 12 cm 인 정사각형의 네 변을 각각 지름으로 하는 반원 4 개를 정사각형 안쪽에 그렸어. 반원끼리 겹친 꽃잎 모양 부분 전체의 넓이는 몇 cm² 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 82.08
+            },
+            "hints": [
+              "반원 4 개의 넓이를 모두 더하면 꽃잎 부분을 두 번 세.",
+              "반원 4 개의 합 − 정사각형 = 꽃잎.",
+              "226.08 − 144."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "**82.08** cm²."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 원주율이 **사라지는** 넓이."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "직각을 낀 두 변이 6 cm, 8 cm 이고 빗변이 10 cm 인 직각삼각형이 있어. 직각을 낀 두 변을 지름으로 하는 반원을 삼각형 바깥쪽에 그리고, 빗변을 지름으로 하는 반원을 삼각형을 덮도록 그렸어. 빗변 반원 밖으로 나온 초승달 모양 두 개의 넓이의 합은 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24
+            },
+            "hints": [
+              "작은 반원 두 개 + 삼각형 − 큰 반원.",
+              "작은 반원 두 개의 넓이 합 = 큰 반원 넓이 (9 + 16 = 25).",
+              "남는 건 삼각형 넓이."
+            ],
+            "tags": [
+              "geometry",
+              "proof"
+            ],
+            "solution": "6 × 8 ÷ 2 = **24** cm²."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "반지름이 10 cm 인 원 안에 꼭 맞는 정사각형을 그리고, 그 정사각형 안에 꼭 맞는 원을 그렸어. 안쪽 원의 넓이는 몇 cm² 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 157.0
+            },
+            "hints": [
+              "정사각형 넓이는 20 × 20 ÷ 2 = 200.",
+              "안쪽 원의 반지름 × 반지름 = 정사각형 넓이 ÷ 4 = 50.",
+              "50 × 3.14."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "**157** cm²."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "반지름 2 cm 인 원이 한 변 10 cm 인 정사각형 안쪽을 네 변에 닿으며 한 바퀴 굴렀어. 정사각형 안에서 원이 한 번이라도 지나간 부분의 넓이는 몇 cm² 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 92.56
+            },
+            "hints": [
+              "가운데 한 변 2 cm 인 정사각형에는 닿지 못해.",
+              "네 모서리에도 닿지 못하는 작은 조각이 있어: 2 × 2 − 원의 $\\frac{1}{4}$.",
+              "100 − 4 − 4 × (4 − 3.14)."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**92.56** cm²."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

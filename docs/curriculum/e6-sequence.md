@@ -94,3 +94,11 @@
 | 1 | m.e6.ddiv.dec-dec | (소수) ÷ (소수) ✓ | m.e6.ddiv.whole-whole |
 | 2 | m.e6.ddiv.whole-by-dec | (자연수) ÷ (소수) ✓ | 1 |
 | 3 | m.e6.ddiv.round-remainder | 몫을 반올림하기와 나누어 주고 남는 양 ✓ | 2, m.e5.round.half |
+
+## 11단원 원의 넓이 노드
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.e6.circle.circumference | 원주와 원주율 ✓ | m.e5.area.perimeter, m.e6.ddiv.dec-dec |
+| 2 | m.e6.circle.area | 원의 넓이 ✓ | 1, m.e5.area.rectangle |
+| 3 | m.e6.circle.composite | 원을 이용한 여러 가지 넓이 ✓ | 2 |
