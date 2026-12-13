@@ -1,0 +1,534 @@
+{
+  "id": "m.e6.ddiv.dec-dec",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e6",
+  "domain": "number-operation",
+  "title": "(소수) ÷ (소수)",
+  "summary": "(소수) ÷ (소수)는 나누는 수가 자연수가 되도록 나누어지는 수와 나누는 수의 소수점을 똑같이 옮겨 계산한다. 두 수에 같은 수를 곱해도 몫은 변하지 않는다.",
+  "prerequisites": [
+    "m.e6.ddiv.whole-whole"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "3.6 ÷ 0.4 는 0.1 이 36개를 0.1 이 4개씩 묶는 거야 → 36 ÷ 4 = **9**."
+        },
+        {
+          "type": "text",
+          "md": "두 수에 **똑같이** 10 을 곱해도 몫은 같아: 3.6 ÷ 0.4 = 36 ÷ 4."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "3.6 ÷ 0.4 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "두 수에 10 을 곱해: 36 ÷ 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.9,
+              "misconception": "shift-one-side"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "1.25 ÷ 0.05 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "hints": [
+            "두 수에 100 을 곱해: 125 ÷ 5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.25,
+              "misconception": "shift-one-side"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "4.8 ÷ 1.2 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "wrongAnswers": [
+            {
+              "value": 0.4,
+              "misconception": "shift-one-side"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "나누는 수가 **자연수**가 될 때까지 두 수의 소수점을 똑같이 오른쪽으로 옮겨. 나누어지는 수는 소수로 남아도 괜찮아."
+        },
+        {
+          "type": "text",
+          "md": "2.88 ÷ 0.9 = 28.8 ÷ 9 = **3.2**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "2.88 ÷ 0.9 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 3.2
+          },
+          "hints": [
+            "두 수에 10 을 곱해: 28.8 ÷ 9."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.32,
+              "misconception": "shift-one-side"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "6.3 ÷ 0.21 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "두 수에 100 을 곱해: 630 ÷ 21."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.3,
+              "misconception": "shift-one-side"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "4.5 ÷ 0.5 를 45 ÷ 5 로 바꾸어 계산해도 되는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "두 수에 똑같이 10 을 곱했다고 했나요?",
+              "같은 수를 곱하면 몫이 변하지 않는다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "소수만큼씩 나누거나 1 m, 1 L 에 해당하는 양을 구할 때 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "리본 7.2 m 를 0.6 m 씩 자르면 몇 도막이 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "물 4.5 L 를 0.15 L 씩 컵에 나누어 담으면 몇 컵이 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          }
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "철사 1.2 m 의 무게가 3.6 g 이야. 이 철사 1 m 의 무게는 몇 g 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "소수점을 옮긴 뒤 자연수의 나눗셈처럼 계산하고, 어림으로 확인해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "9.75 ÷ 0.25 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 39
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "0.84 ÷ 0.7 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 1.2
+          },
+          "wrongAnswers": [
+            {
+              "value": 0.12,
+              "misconception": "shift-one-side"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "어떤 수에 0.8 을 곱했더니 5.6 이 되었어. 어떤 수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          }
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "몫이 가장 큰 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "4.2 ÷ 0.7",
+              "4.2 ÷ 0.07",
+              "4.2 ÷ 7"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "나누는 수가 작을수록 몫이 커."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "넓이가 3.24 m² 이고 가로가 1.8 m 인 직사각형의 세로는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1.8
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "나눗셈을 이어서 하거나 빠르기를 구해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "12.6 ÷ 0.3 ÷ 0.7 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "0.3 분 동안 1.5 m 를 걸었어. 같은 빠르기로 1분 동안 몇 m 를 걸을까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "연비를 재는 자동차 연구원",
+      "md": "자동차 연구원은 연료 몇 L 로 몇 km 를 가는지 재. 3.5 L 로 52.5 km 를 갔다면 52.5 ÷ 3.5 = 15 로, 1 L 에 15 km 를 가는 셈이야. 이 값이 클수록 연료를 아껴 쓰는 차야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "우리 집 1 L 값 찾기",
+      "md": "마트 영수증에서 0.5 L, 1.5 L 처럼 양이 다른 음료를 찾아봐. 값 ÷ 양으로 1 L 에 얼마인지 구해서 어느 쪽이 더 알뜰한지 가족과 함께 따져 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "shift-one-side",
+      "description": "나누는 수의 소수점만 옮기고 나누어지는 수의 소수점은 옮기지 않음 (3.6 ÷ 0.4 를 3.6 ÷ 4 로)",
+      "hint": "나누어지는 수와 나누는 수에 똑같이 10배, 100배를 해야 몫이 그대로라는 것을 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "소수점을 옮기며 **몫의 크기**를 따져 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "숫자 카드 2, 4, 6, 8 중 서로 다른 세 장을 골라 □.□ ÷ 0.□ 꼴의 식을 만들어. 몫이 가장 클 때의 몫은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 43
+            },
+            "hints": [
+              "나누는 수는 가장 작은 0.2.",
+              "나누어지는 수는 남은 카드로 가장 크게.",
+              "8.6 ÷ 0.2."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "8.6 ÷ 0.2 = **43**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "1 부터 9 까지의 자연수 □ 중 □.4 ÷ 0.6 의 몫이 자연수가 되는 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "두 수에 10 을 곱하면 □4 ÷ 6.",
+              "□4 가 6 의 배수.",
+              "24, 54, 84."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "□ = 2, 5, 8 → **3**개."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "1 부터 9 까지의 같은 숫자 □ 를 넣어 0.□ ÷ 0.0□ 를 계산하면 몫은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "□ = 3 이면 0.3 ÷ 0.03.",
+              "30 ÷ 3.",
+              "□ 와 상관없이 같아."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**10**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "거꾸로 생각하고 **조건**을 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "어떤 수를 0.4 로 나누어야 할 것을 잘못하여 0.4 를 곱했더니 0.48 이 되었어. 바르게 계산한 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "어떤 수 × 0.4 = 0.48.",
+              "어떤 수 = 1.2.",
+              "1.2 ÷ 0.4."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**3**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "0.1 부터 0.9 까지의 소수 한 자리 수 □ 중 3.6 ÷ □ 의 몫이 자연수가 되는 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "두 수에 10 을 곱하면 36 ÷ (□ × 10).",
+              "1 ~ 9 중 36 의 약수.",
+              "1, 2, 3, 4, 6, 9."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**6**개."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "자동차가 연료 1.5 L 로 18 km 를 가. 같은 빠르기로 연료를 쓰면 42 km 를 가는 데 연료가 몇 L 필요할까?",
+            "answer": {
+              "kind": "number",
+              "value": 3.5
+            },
+            "hints": [
+              "먼저 1 L 로 몇 km 를 가는지 구해.",
+              "1 L 로 18 ÷ 1.5 = 12 km.",
+              "42 ÷ 12."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**3.5** L."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 작은 수로 나누면 **얼마나** 커질까?"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "0.1 ÷ 0.01 ÷ 0.001 을 앞에서부터 계산하면 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10000
+            },
+            "hints": [
+              "0.1 ÷ 0.01 = 10.",
+              "10 ÷ 0.001.",
+              "0.001 로 나누면 1000배."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**10000**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "1 ÷ 0.5 + 1 ÷ 0.25 + 1 ÷ 0.125 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 14
+            },
+            "hints": [
+              "1 ÷ 0.5 = 2.",
+              "나누는 수가 절반이 되면 몫은 2배.",
+              "2 + 4 + 8."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**14**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "가로와 세로의 합이 5.4 m 이고, 가로가 세로의 0.8 배인 직사각형이 있어. 세로는 몇 m 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "세로를 1 이라 하면 가로는 0.8.",
+              "합은 세로의 1.8 배.",
+              "5.4 ÷ 1.8."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**3** m."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
