@@ -89,7 +89,10 @@ describe("부피", () => {
     expect(num("volume", "p2")).toBe(18 * 7);
     expect(num("volume", "r1")).toBe(V(40, 25, 30));
     expect(num("volume", "r2")).toBe(V(20, 10, 5));
-    expect(choice("volume", "r3")).toEqual([V(8, 4, 4) > V(6, 5, 4) ? 1 : 0]);
+    expect(choice("volume", "r3")).toEqual([V(4, 4, 3) > V(9, 2, 2) ? 1 : 0]);
+    // 오답 A 는 모서리를 더했을 때 더 커 보이는 상자
+    expect(9 + 2 + 2).toBeGreaterThan(4 + 4 + 3);
+    expect(wrong("volume", "r3")).toEqual([0]);
     expect(num("volume", "a1")).toBe(V(30, 20, 2));
     expect(num("volume", "a2")).toBe(range(1, 10).find((s) => s ** 3 === 64));
     expect(num("volume", "a3")).toBe(V(10, 6, 5));
