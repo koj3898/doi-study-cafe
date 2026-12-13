@@ -1,0 +1,542 @@
+{
+  "id": "m.e6.ddiv.round-remainder",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e6",
+  "domain": "number-operation",
+  "title": "몫을 반올림하기와 나누어 주고 남는 양",
+  "summary": "나누어떨어지지 않거나 몫이 길어지면 몫을 반올림하여 나타낸다. 소수를 자연수만큼씩 나누어 줄 때는 몫을 자연수까지만 구하고, 남는 양의 소수점은 나누어지는 수의 소수점 자리에 맞춘다.",
+  "prerequisites": [
+    "m.e6.ddiv.whole-by-dec",
+    "m.e5.round.half"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "몫이 끝없이 길어지면 원하는 자리까지 **반올림**해: 2.5 ÷ 0.3 = 8.333… → 소수 첫째 자리까지 **8.3**."
+        },
+        {
+          "type": "text",
+          "md": "반올림은 구하려는 자리 **바로 아래** 숫자를 보고, 5 이상이면 올리고 4 이하면 버려."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "2.5 ÷ 0.3 의 몫을 반올림하여 소수 첫째 자리까지 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 8.3
+          },
+          "hints": [
+            "25 ÷ 3 = 8.33…",
+            "소수 둘째 자리 숫자 3 을 봐."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "10 ÷ 3 의 몫을 반올림하여 소수 둘째 자리까지 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 3.33
+          }
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "물 7.4 L 를 2 L 씩 병에 담으면 병 몇 개를 가득 채울 수 있을까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "나누어 주고 **남는 양**은 나누어지는 수의 소수점 자리에 맞춰 써. 15.8 ÷ 3 → 3 × 5 = 15, 남는 양 **0.8**."
+        },
+        {
+          "type": "text",
+          "md": "검산: (나누는 수) × (몫) + (남는 양) = (나누어지는 수)."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "끈 15.8 m 를 3 m 씩 자르면 남는 끈은 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.8
+          },
+          "hints": [
+            "3 m 씩 5도막.",
+            "15.8 − 15."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "remainder-point"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "11 ÷ 7 의 몫을 반올림하여 소수 첫째 자리까지 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 1.6
+          },
+          "hints": [
+            "11 ÷ 7 = 1.57…",
+            "소수 둘째 자리 숫자 7 을 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1.5,
+              "misconception": "round-truncate"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "나누어 주고 남는 양을 구한 뒤 맞는지 확인하는 방법을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "나누는 수 × 몫 + 남는 양을 계산한다고 했나요?",
+              "그 값이 나누어지는 수와 같은지 본다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "물건을 담고 남는 양, 사람 수처럼 자연수로만 셀 수 있는 몫에 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "설탕 9.5 kg 을 2 kg 씩 봉지에 담으면 봉지 몇 개를 가득 채울 수 있을까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "설탕 9.5 kg 을 2 kg 씩 봉지에 담고 남는 설탕은 몇 kg 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1.5
+          },
+          "wrongAnswers": [
+            {
+              "value": 15,
+              "misconception": "remainder-point"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "주스 2 L 를 0.3 L 씩 컵에 담으면 컵 몇 개를 가득 채울 수 있을까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "2 ÷ 0.3 = 6.66…",
+            "가득 찬 컵만 세어."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "상황에 따라 몫을 반올림할지, 버릴지, 올릴지 판단해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "10 ÷ 0.7 의 몫을 반올림하여 자연수로 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 14
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "1 ÷ 6 의 몫을 반올림하여 소수 둘째 자리까지 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.17
+          },
+          "wrongAnswers": [
+            {
+              "value": 0.16,
+              "misconception": "round-truncate"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "리본 20.5 m 를 3 m 씩 자르면 남는 리본은 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2.5
+          },
+          "wrongAnswers": [
+            {
+              "value": 25,
+              "misconception": "remainder-point"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "물 13.6 L 를 3 L 들이 통에 모두 나누어 담으려면 통이 적어도 몇 개 필요할까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "3 L 통 4개에 12 L.",
+            "남은 1.6 L 도 담아야 해."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "몫을 반올림하여 소수 첫째 자리까지 나타낸 값이 2.3 인 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "7 ÷ 3",
+              "5 ÷ 2",
+              "9 ÷ 5"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "반올림한 몫에서 거꾸로 생각해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "어떤 자연수를 7 로 나눈 몫을 반올림하여 소수 첫째 자리까지 나타냈더니 2.6 이었어. 어떤 자연수는?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "몫은 2.55 이상 2.65 미만.",
+            "7 × 2.55 = 17.85, 7 × 2.65 = 18.55."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "22 ÷ 7 의 몫을 반올림하여 소수 둘째 자리까지 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 3.14
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "강수량을 기록하는 기상청",
+      "md": "기상청은 비가 온 양을 mm 로 재고 소수 첫째 자리까지 반올림해서 발표해. 하루 강수량을 시간마다 나누어 평균을 낼 때도 몫이 길어지면 반올림해서 알기 쉽게 나타내.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "간식 나누기 작전",
+      "md": "과자나 젤리의 무게(예: 250 g)를 보고 한 사람에게 30 g 씩 나누면 몇 명에게 줄 수 있고 얼마가 남는지 먼저 계산해 봐. 그다음 실제로 나눠 보고 남는 양이 맞는지 확인해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "remainder-point",
+      "description": "나머지에 원래 소수점을 찍지 않음 (15.8 ÷ 3 의 나머지를 8 로)",
+      "hint": "나머지는 나누어지는 수의 소수점 자리에 맞춰야 한다는 것을 검산(나누는 수 × 몫 + 나머지)으로 확인하게 한다."
+    },
+    {
+      "id": "round-truncate",
+      "description": "반올림해야 할 때 아랫자리를 그냥 버림",
+      "hint": "구하려는 자리 바로 아래 숫자가 5 이상이면 올린다는 것을 다시 짚어 준다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "반올림한 몫에서 **원래 수**를 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "자연수 □ 를 3 으로 나눈 몫을 반올림하여 자연수로 나타내면 5 야. □ 가 될 수 있는 자연수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "몫은 4.5 이상 5.5 미만.",
+              "□ 는 13.5 이상 16.5 미만.",
+              "14, 15, 16."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**3**개."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "50 ÷ 7 의 몫을 소수 첫째 자리까지만 구하면(반올림하지 않고) 7.1 이야. 이때 남는 수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.3
+            },
+            "hints": [
+              "검산식을 떠올려: 나누는 수 × 몫 + 남는 수.",
+              "7 × 7.1 = 49.7.",
+              "50 − 49.7."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**0.3**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "1 ÷ 7 의 몫을 소수로 계속 구할 때, 소수 여섯째 자리 숫자는?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "10 ÷ 7 부터 차례로 나누어 봐.",
+              "1 ÷ 7 = 0.142857…",
+              "여섯째 자리까지 세어 봐."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "0.142857 → **7**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "되풀이되는 **몫의 규칙**을 써 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "1 ÷ 7 의 몫을 소수로 계속 구할 때, 소수 50번째 자리 숫자는?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "142857 이 되풀이돼.",
+              "6자리마다 반복.",
+              "50 ÷ 6 = 8 … 2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "두 번째 숫자 **4**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "소수 한 자리 수 □ 를 3 으로 나눈 몫을 반올림하여 소수 첫째 자리까지 나타내면 1.5 야. □ 가 될 수 있는 소수 한 자리 수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "몫은 1.45 이상 1.55 미만.",
+              "□ 는 4.35 이상 4.65 미만.",
+              "4.4, 4.5, 4.6."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**3**개."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "버스 한 대에 45명씩 탈 수 있어. 학생 312명이 모두 타려면 버스가 적어도 몇 대 필요할까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "312 ÷ 45 = 6.9…",
+              "6대로는 270명.",
+              "남은 학생도 타야 해."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**7**대."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 나머지와 **반복**을 동시에."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "어떤 수를 0.6 으로 나누었더니 몫이 자연수 7 이고 남는 수가 0.2 였어. 어떤 수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4.4
+            },
+            "hints": [
+              "나누는 수 × 몫 + 남는 수 = 어떤 수.",
+              "검산식: 0.6 × 7 + 0.2.",
+              "4.2 + 0.2."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**4.4**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "1 ÷ 13 의 몫을 소수로 계속 구할 때, 소수 100번째 자리 숫자는?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "1 ÷ 13 = 0.076923076923…",
+              "6자리마다 반복.",
+              "100 ÷ 6 = 16 … 4."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "네 번째 숫자 **9**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "1 부터 30 까지의 자연수 n 중 1 ÷ n 의 몫이 소수로 나누어떨어지는 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "n 을 2 와 5 만 곱해서 만들 수 있어야 해.",
+              "1, 2, 4, 5, 8, 10, …",
+              "16, 20, 25 도."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "1, 2, 4, 5, 8, 10, 16, 20, 25 → **9**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

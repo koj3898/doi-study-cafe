@@ -45,7 +45,7 @@
 | 2 | m.e6.ddiv.zero | 몫에 0 이 필요한 (소수) ÷ (자연수) ✓ | 1 |
 | 3 | m.e6.ddiv.whole-whole | (자연수)÷(자연수)의 몫을 소수로, 몫 어림하기 ✓ | 2, m.e6.fdiv.whole-whole |
 
-(소수)÷(소수)는 교과서에서 2학기(소수의 나눗셈 확장)에서 다루므로 2학기 단원에서 만든다.
+(소수)÷(소수)는 교과서에서 2학기(소수의 나눗셈 확장)에서 다루므로 8단원 표에 있다.
 
 ## 4단원 비와 비율 노드
 
@@ -74,3 +74,13 @@
 | 1 | m.e6.cuboid.surface | 직육면체의 겉넓이 ✓ | m.e5.cuboid.net, m.e5.area.rectangle |
 | 2 | m.e6.cuboid.volume | 직육면체의 부피 ✓ | 1 |
 | 3 | m.e6.cuboid.unit | 1 m³ 와 부피의 단위 ✓ | 2 |
+
+## 8단원 소수의 나눗셈 확장 노드
+
+3단원 폴더(`w03-decimal-division/`)에 이어서 둔다.
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.e6.ddiv.dec-dec | (소수) ÷ (소수) ✓ | m.e6.ddiv.whole-whole |
+| 2 | m.e6.ddiv.whole-by-dec | (자연수) ÷ (소수) ✓ | 1 |
+| 3 | m.e6.ddiv.round-remainder | 몫을 반올림하기와 나누어 주고 남는 양 ✓ | 2, m.e5.round.half |
