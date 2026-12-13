@@ -81,3 +81,11 @@
 | 4 | m.m1.fig.parallel | 동위각과 엇각, 평행선의 성질 | 2 |
 
 도형 그림은 `coord-plane` 에 `grid: false, axes: false` 와 `texts`(각의 크기·직선 이름)를 써서 그린다. 공간 도형은 그림 대신 꼭짓점 이름 약속을 문장에 쓴다(예: 직육면체 ABCD-EFGH, A 아래 E).
+
+## 7단원 작도와 합동 노드
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.m1.cong.construct | 간단한 도형의 작도 | m.m1.fig.angles |
+| 2 | m.m1.cong.triangle | 삼각형의 작도 | 1 |
+| 3 | m.m1.cong.congruence | 삼각형의 합동 조건 | 2, m.e5.sym.congruent-parts |
