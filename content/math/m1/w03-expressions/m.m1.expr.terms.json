@@ -1,0 +1,574 @@
+{
+  "id": "m.m1.expr.terms",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "change-relation",
+  "title": "다항식과 일차식",
+  "summary": "수 또는 문자의 곱으로 이루어진 식을 항이라 하고, 항이 하나 이상인 식을 다항식이라 한다. 수만으로 된 항을 상수항, 문자를 포함한 항에서 문자에 곱해진 수를 계수라고 한다. 문자가 곱해진 개수를 차수라 하며, 차수가 1 인 다항식을 일차식이라고 한다. 문자와 차수가 각각 같은 항을 동류항이라 하고, 동류항끼리만 모아서 간단히 할 수 있다.",
+  "prerequisites": [
+    "m.m1.expr.letters"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$3x - 5 = 3x + (-5)$ 에서 3x, −5 가 **항**이야. 수만 있는 −5 는 **상수항**, x 에 곱해진 3 은 **x 의 계수**."
+        },
+        {
+          "type": "text",
+          "md": "항을 말할 때는 **앞의 부호까지** 함께 말해. $-4x + 7$ 에서 x 의 계수는 −4."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "3x − 5 의 상수항은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -5,
+            "signed": true
+          },
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "coefficient-sign-drop"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "−4x + 7 에서 x 의 계수는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -4,
+            "signed": true
+          },
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "coefficient-sign-drop"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$2x^2 - x + 3$ 의 항은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "항에서 문자가 곱해진 개수가 **차수**, 다항식의 차수는 가장 큰 항의 차수야. 차수가 1 인 다항식이 **일차식**."
+        },
+        {
+          "type": "text",
+          "md": "문자와 차수가 같은 항이 **동류항**. 2x 와 −5x 는 동류항이지만 2x 와 3, 2x 와 $2x^2$ 은 아니야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "다항식 $3x^2 - 2x + 1$ 의 차수는?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          }
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "다음 중 일차식을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "2x − 1",
+              "$x^2 + 1$",
+              "$\\frac{3}{x}$"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "2x + 3 을 5x 로 간단히 할 수 없는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "2x 와 3 은 동류항이 아니라고 했나요?",
+              "x 가 있는 항과 수만 있는 항은 따로 둔다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "물건 값처럼 종류가 같은 것끼리 모아 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "2a 와 동류항인 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "−5a",
+              "2b",
+              "$2a^2$"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "unlike-terms-combine"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "한 상자에 사과가 a 개 든 사과 상자 3 개와 한 상자에 배가 b 개 든 배 상자 2 개를 샀어. 다음 날 같은 사과 상자 5 개를 더 사고, 배 상자 1 개를 이웃에게 주었어. 지금 가진 과일 수 3a + 2b + 5a − b 를 동류항끼리 모아 간단히 하면 a 의 계수는?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          }
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "2x + 3 을 간단히 한 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "더 간단히 할 수 없다",
+              "5x",
+              "5"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "unlike-terms-combine"
+            },
+            {
+              "value": 2,
+              "misconception": "unlike-terms-combine"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "계수, 상수항, 차수를 정확히 찾아보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "$\\frac{x}{3} - 2$ 에서 x 의 계수를 분수로 써 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "다항식 $-x^2 + 4x - 1$ 에서 $x^2$ 의 계수와 상수항의 합은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "coefficient-sign-drop"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "5x − 2 + 3x + 7 을 간단히 하여 ax + b 꼴로 나타낼 때 a + b 는?",
+          "answer": {
+            "kind": "number",
+            "value": 13
+          },
+          "hints": [
+            "8x + 5."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "동류항끼리 짝 지은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "3xy 와 −yx",
+              "$x^2$ 과 x",
+              "2a 와 2"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "unlike-terms-combine"
+            },
+            {
+              "value": 2,
+              "misconception": "unlike-terms-combine"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "다음 중 일차식은 모두 몇 개일까?  2x + 1,  $x^2 - x$,  $\\frac{3}{x}$,  −y,  0.5a − 2,  7",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "2x + 1, −y, 0.5a − 2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "일차식이 되는 조건을 생각해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$ax^2 + 3x - 1$ 이 x 에 대한 일차식이 되려면 a 는 얼마여야 할까?",
+          "answer": {
+            "kind": "number",
+            "value": 0
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$(a - 2)x^2 + bx + 5$ 가 x 에 대한 일차식이고 x 의 계수가 −3 일 때 a + b 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "a − 2 = 0.",
+            "b = −3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "영수증 정리",
+      "md": "장을 본 영수증에서 같은 물건끼리 모아 개수를 세면 정리가 쉬워. 사과 3 개 + 배 2 개 + 사과 5 개 = 사과 8 개 + 배 2 개. 동류항끼리 모으는 것과 같은 생각이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "동류항 짝 맞추기",
+      "md": "카드 12 장에 3x, −x, 5, 2y, $x^2$, −7 같은 항을 적고 뒤집어 섞어 봐. 두 장을 뒤집어 동류항이면 가져가는 짝 맞추기 놀이야. 상수항끼리도 동류항이라는 걸 잊지 마!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "coefficient-sign-drop",
+      "description": "계수나 상수항을 말할 때 앞의 부호를 빼먹음",
+      "hint": "식을 덧셈으로 고쳐 써서 3x + (−5) 처럼 항마다 부호를 붙여 보게 한다."
+    },
+    {
+      "id": "unlike-terms-combine",
+      "description": "동류항이 아닌 항(문자가 다르거나 차수가 다른 항, 상수항)을 하나로 묶음",
+      "hint": "문자와 차수가 모두 같아야 동류항이라는 것을 항마다 표시하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "계수를 **모아** 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "2x + 3y − x + 5 − 4y 를 간단히 했을 때 x 의 계수, y 의 계수, 상수항을 모두 더하면?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "x 끼리: x.",
+              "y 끼리: −y.",
+              "상수항: 5."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "1 + (−1) + 5 = **5**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$(a + 1)x^2 - 3x + a$ 가 x 에 대한 일차식일 때 상수항은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "$x^2$ 의 계수가 0 이어야 해.",
+              "a + 1 = 0.",
+              "상수항은 a."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**−1**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "x 에 대한 이차식 $px^2 + qx + r$ 에서 p, q, r 가 1, 2, 3 중 서로 다른 수야. 이런 식은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "p 를 고르는 방법 3 가지.",
+              "q 는 남은 2 가지.",
+              "r 는 1 가지."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "3 × 2 × 1 = **6** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "길게 늘어선 **동류항**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "1x + 2x + 3x + … + 10x 를 간단히 하면 □x 야. □ 안의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 55
+            },
+            "hints": [
+              "모두 동류항.",
+              "계수를 더해.",
+              "1 + 2 + … + 10."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**55**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "x − 2x + 3x − 4x + … − 100x 를 간단히 하면 □x 야. □ 안의 수는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -50,
+              "signed": true
+            },
+            "hints": [
+              "두 항씩 묶으면 −x.",
+              "묶음은 50 개.",
+              "50 × (−1)."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**−50**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "$x^2 + 3x - 2$ 와 $2x^2 - x + 5$ 를 더해 동류항끼리 정리할 때 x 의 계수는?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "x 의 항끼리 모아.",
+              "3x 와 −x.",
+              "3 − 1."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **조건**에 맞는 다항식."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "x 에 대한 다항식 $ax^3 + (b - 2)x^2 + 3x - c$ 가 일차식이고 상수항이 4 야. a + b + c 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -2,
+              "signed": true
+            },
+            "hints": [
+              "$x^3$, $x^2$ 의 계수가 0.",
+              "a = 0, b = 2.",
+              "−c = 4."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "0 + 2 + (−4) = **−2**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "(x + 1) + (x + 2) + … + (x + 20) 을 간단히 하면 □x + □ 야. 두 □ 안의 수의 합은?",
+            "answer": {
+              "kind": "number",
+              "value": 230
+            },
+            "hints": [
+              "x 는 20 개.",
+              "상수항은 1 + 2 + … + 20.",
+              "20 + 210."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**230**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "−x + 2x − 3x + 4x − … + 50x 를 간단히 하면 □x 야. □ 안의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 25
+            },
+            "hints": [
+              "두 항씩 묶으면 +x.",
+              "묶음은 25 개.",
+              "25 × 1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**25**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

@@ -41,3 +41,12 @@
 | 5 | m.m1.int.mixed | 정수와 유리수의 혼합 계산 | 4, m.e5.mixed.all |
 
 음수가 답이 될 수 있는 수·분수 문제는 답에 `signed: true` 를 달아 입력칸에 부호(+/−) 버튼을 보여 준다. 답이 양수인 문제에도 같은 단원이면 달아 부호 버튼이 정답의 부호를 알려 주지 않게 한다.
+
+## 3단원 문자의 사용과 식 노드
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.m1.expr.letters | 문자를 사용한 식 | m.e5.rule.expression |
+| 2 | m.m1.expr.value | 식의 값 | 1, m.m1.int.mixed |
+| 3 | m.m1.expr.terms | 다항식과 일차식 | 1 |
+| 4 | m.m1.expr.linear-calc | 일차식의 계산 | 3, m.m1.int.mixed |
