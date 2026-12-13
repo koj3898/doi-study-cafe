@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseNumberInput } from "@/components/learn/AnswerInput";
+import { applySign, parseNumberInput } from "@/components/learn/AnswerInput";
 
 describe("수 하나 입력 읽기 (T19)", () => {
   it("자연수와 소수", () => {
@@ -17,5 +17,21 @@ describe("수 하나 입력 읽기 (T19)", () => {
     expect(parseNumberInput("12a")).toBeNull();
     expect(parseNumberInput("")).toBeNull();
     expect(parseNumberInput("   ")).toBeNull();
+  });
+  it("음수: - 와 − 를 모두 읽고, 부호 버튼과 곱한다 (T41)", () => {
+    expect(parseNumberInput("-3")).toBe(-3);
+    expect(parseNumberInput("−2.5")).toBe(-2.5);
+    expect(applySign(true, 4)).toBe(-4);
+    expect(applySign(false, 4)).toBe(4);
+    expect(applySign(true, null)).toBeNull();
+  });
+});
+
+describe("수직선 글자 (T41)", () => {
+  it("정수는 분모 없이, 음수는 − 로", async () => {
+    const { formatMark } = await import("@/components/visual/NumberLine");
+    expect(formatMark([3, 4])).toBe("3/4");
+    expect(formatMark([-2, 1])).toBe("−2");
+    expect(formatMark([-5, 2])).toBe("−5/2");
   });
 });

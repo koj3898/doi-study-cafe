@@ -10,6 +10,7 @@ import { VisualRenderer } from "@/components/visual/VisualRenderer";
 import { loadNode } from "@/lib/content/loader";
 import type { VisualBlock } from "@/lib/content/types";
 import { FractionDemo } from "./FractionDemo";
+import { SignedDemo } from "./SignedDemo";
 
 export const metadata = { title: "UI 견본 | DOI STUDY CAFE" };
 
@@ -68,6 +69,12 @@ export default function UiGallery() {
       <Section title="분수 입력 (FractionInput)">
         <Card>
           <FractionDemo />
+        </Card>
+      </Section>
+
+      <Section title="부호 있는 답 입력 (T41)">
+        <Card>
+          <SignedDemo />
         </Card>
       </Section>
 

@@ -94,6 +94,20 @@ describe("number / choice / fraction-set(exact=false) 규격", () => {
     expect(grade(prob, { kind: "number", value: null }).status).toBe("invalid");
     expect(grade(prob, { kind: "number", value: Number.NaN }).status).toBe("invalid");
   });
+  it("signed number: 음수 답 (T41)", () => {
+    const prob: Problem = { ...base, answer: { kind: "number", value: -7, signed: true } };
+    expect(grade(prob, { kind: "number", value: -7 }).status).toBe("correct");
+    expect(grade(prob, { kind: "number", value: 7 }).status).toBe("wrong");
+  });
+  it("signed fraction: 음수 분수는 부호 있는 문제에서만 받는다 (T41)", () => {
+    const prob: Problem = { ...base, type: "fraction", answer: { kind: "fraction", value: [-3, 4], acceptEquivalent: true, requireSimplest: true, signed: true } };
+    expect(grade(prob, frac(-3, 4)).status).toBe("correct");
+    expect(grade(prob, frac(3, 4)).status).toBe("wrong");
+    expect(grade(prob, frac(-6, 8)).feedbackKey).toBe("not-simplest");
+    expect(grade(prob, frac(-3, 0)).status).toBe("invalid");
+    const plain: Problem = { ...base, type: "fraction", answer: { kind: "fraction", value: [3, 4] } };
+    expect(grade(plain, frac(-3, 4)).status).toBe("invalid");
+  });
   it("복수 선택 choice", () => {
     const prob: Problem = { ...base, type: "choice", answer: { kind: "choice", options: ["a", "b", "c"], correct: [0, 2] } };
     expect(grade(prob, { kind: "choice", selected: [2, 0] }).status).toBe("correct");

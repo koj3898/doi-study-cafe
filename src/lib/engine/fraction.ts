@@ -19,6 +19,11 @@ export function isValidFraction(value: unknown): value is Fraction {
   );
 }
 
+/** 부호 있는 분수: 분자는 정수(음수 가능), 분모는 1 이상 정수 (T41) */
+export function isSignedFraction(value: unknown): value is Fraction {
+  return Array.isArray(value) && value.length === 2 && Number.isInteger(value[0]) && Number.isInteger(value[1]) && value[1] >= 1;
+}
+
 export function isEquivalent(a: Fraction, b: Fraction): boolean {
   return a[0] * b[1] === b[0] * a[1];
 }
