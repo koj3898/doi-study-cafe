@@ -266,9 +266,10 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
             {!pState.solved && problem.hints && problem.hints.length > 0 && (
               <div className="flex flex-col gap-2">
                 {problem.hints.slice(0, pState.hintLevel).map((h, i) => (
-                  <p key={i} className="rounded-xl bg-retry-soft px-4 py-2 text-lg">
-                    💡 {h}
-                  </p>
+                  <div key={i} className="flex items-start gap-2 rounded-xl bg-retry-soft px-4 py-2 text-lg">
+                    <span aria-hidden="true">💡</span>
+                    <MathText md={h} className="flex-1" />
+                  </div>
                 ))}
                 {pState.hintLevel < problem.hints.length && (
                   <button
