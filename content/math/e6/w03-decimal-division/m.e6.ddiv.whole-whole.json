@@ -1,0 +1,567 @@
+{
+  "id": "m.e6.ddiv.whole-whole",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e6",
+  "domain": "number-operation",
+  "title": "(자연수) ÷ (자연수)의 몫을 소수로 나타내기와 몫 어림하기",
+  "summary": "(자연수) ÷ (자연수)의 몫은 나누어지는 수 뒤에 소수점과 0 을 붙여 계속 나누어 소수로 나타낸다. 몫을 어림하면 소수점 위치를 확인할 수 있다.",
+  "prerequisites": [
+    "m.e6.ddiv.zero",
+    "m.e6.fdiv.whole-whole"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "3 ÷ 4 = $\\frac{3}{4}$ = **0.75**. 3 을 3.00 으로 보고 3.00 ÷ 4 로 계산해도 0.75 야."
+        },
+        {
+          "type": "text",
+          "md": "몫이 1 보다 작으면 일의 자리에 0 을 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "1 ÷ 4 의 몫을 소수로 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.25
+          },
+          "hints": [
+            "1 = 1.00.",
+            "100 ÷ 4 = 25."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "divide-reverse"
+            },
+            {
+              "value": 25,
+              "misconception": "quotient-point-misplace"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "7 ÷ 2 의 몫을 소수로 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 3.5
+          }
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "9 ÷ 5 의 몫을 소수로 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 1.8
+          },
+          "wrongAnswers": [
+            {
+              "value": 18,
+              "misconception": "quotient-point-misplace"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**어림**으로 소수점 위치를 확인해: 15.6 ÷ 4 는 16 ÷ 4 = 4 쯤 → 몫은 **3.9** 이지 39 나 0.39 가 아니야."
+        },
+        {
+          "type": "text",
+          "md": "계산한 몫이 어림한 값과 크게 다르면 소수점 위치를 다시 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "19.2 ÷ 6 의 몫으로 알맞은 것을 어림으로 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "0.32",
+              "3.2",
+              "32"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "19.2 는 18 쯤.",
+            "18 ÷ 6 = 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "quotient-point-misplace"
+            },
+            {
+              "value": 2,
+              "misconception": "quotient-point-misplace"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "13 ÷ 4 의 몫을 소수로 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 3.25
+          },
+          "wrongAnswers": [
+            {
+              "value": 325,
+              "misconception": "quotient-point-misplace"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "41.6 ÷ 8 의 몫의 소수점 위치를 어림으로 정하는 방법을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "41.6 을 40 쯤으로 어림했나요?",
+              "40 ÷ 8 = 5 쯤이니 몫은 5.2 라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "나누어떨어지지 않는 자연수 나눗셈도 몫을 소수로 나타낼 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "물 7 L 를 4병에 똑같이 나누어 담으면 한 병에 몇 L 씩 담길까?",
+          "answer": {
+            "kind": "number",
+            "value": 1.75
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "끈 11 m 를 8명이 똑같이 나누어 가지면 한 사람이 몇 m 를 가질까?",
+          "answer": {
+            "kind": "number",
+            "value": 1.375
+          }
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "무게가 21.6 kg 인 쌀을 6봉지에 똑같이 나누면 한 봉지는 몇 kg 쯤일지 어림해 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "약 0.4 kg",
+              "약 4 kg",
+              "약 40 kg"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "quotient-point-misplace"
+            },
+            {
+              "value": 2,
+              "misconception": "quotient-point-misplace"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "몫을 소수로 나타내고, 어림으로 확인하자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "5 ÷ 8 의 몫을 소수로 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.625
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "27 ÷ 6 의 몫을 소수로 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 4.5
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "1 ÷ 25 의 몫을 소수로 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.04
+          },
+          "hints": [
+            "1 = 1.00.",
+            "100 ÷ 25 = 4.",
+            "소수 두 자리 수."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 25,
+              "misconception": "divide-reverse"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "몫이 가장 큰 나눗셈을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "7 ÷ 8",
+              "9 ÷ 10",
+              "4 ÷ 5"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "몫을 소수로 나타내 비교해."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "4 시간 동안 일정한 빠르기로 걸어서 13 km 를 갔어. 한 시간에 몇 km 를 걸었을까?",
+          "answer": {
+            "kind": "number",
+            "value": 3.25
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "몫에서 거꾸로 생각해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "1 ÷ 16 의 몫을 소수로 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.0625
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "□ ÷ 15 의 몫이 0.4 일 때 □ 에 알맞은 자연수를 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "요리사의 레시피 나누기",
+      "md": "요리사는 4인분 레시피를 1인분으로 줄일 때 재료의 양을 4 로 나눠. 설탕 3 큰술이면 3 ÷ 4 = 0.75 큰술이지. 계량스푼에 0.75 가 없을 때는 $\\frac{1}{2}$ 큰술과 $\\frac{1}{4}$ 큰술을 함께 써서 맞춘대.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "우리 집 1인분 계산",
+      "md": "라면 봉지나 과자 상자에 적힌 '총 몇 g, 몇 인분' 정보를 찾아 1인분이 몇 g 인지 나눗셈으로 구해 봐. 먼저 어림한 다음 계산하고, 가족과 함께 결과를 비교해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "quotient-point-misplace",
+      "description": "몫의 소수점을 알맞은 자리에 찍지 않음",
+      "hint": "몫을 먼저 어림해서 소수점 위치를 확인하게 한다."
+    },
+    {
+      "id": "divide-reverse",
+      "description": "나누는 수와 나누어지는 수를 바꾸어 계산함",
+      "hint": "'몇을 몇으로 나누는지' 말로 바꾸어 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "몫을 소수로 나타내 **크기를 비교**해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "3 ÷ 8, 5 ÷ 16, 7 ÷ 20 중 몫이 가장 큰 나눗셈식의 몫은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.375
+            },
+            "hints": [
+              "몫을 소수로 나타내.",
+              "0.375, 0.3125, 0.35.",
+              "가장 큰 것은?"
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "0.375 > 0.35 > 0.3125 → **0.375**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "□ ÷ 8 의 몫이 0.5 보다 크고 0.9 보다 작게 되는 자연수 □ 는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "0.5 × 8 = 4, 0.9 × 8 = 7.2.",
+              "□ 는 4 보다 크고 7.2 보다 작아.",
+              "5, 6, 7."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "5, 6, 7 → **3**개."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "2 ÷ 5 + 3 ÷ 4 + 1 ÷ 8 의 값을 소수로 나타내 봐.",
+            "answer": {
+              "kind": "number",
+              "value": 1.275
+            },
+            "hints": [
+              "0.4 + 0.75 + 0.125.",
+              "자릿수를 맞춰 더해.",
+              "1.275."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "0.4 + 0.75 + 0.125 = **1.275**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "몫이 소수 **몇 자리** 수가 되는지 따져 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "1 ÷ 2, 1 ÷ 4, 1 ÷ 8, 1 ÷ 16, 1 ÷ 32 의 몫 중 소수 다섯 자리 수인 것의 몫은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.03125
+            },
+            "hints": [
+              "0.5, 0.25, 0.125, …",
+              "2 로 나눌 때마다 소수 자리가 하나씩 늘어.",
+              "1 ÷ 32."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "1 ÷ 32 = **0.03125**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "10 부터 30 까지의 자연수 □ 중 7 ÷ □ 의 몫이 소수로 나누어떨어지는 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "□ 를 기약분수 7/□ 의 분모로 생각해.",
+              "분모가 2 와 5 만으로 만들어지면 나누어떨어져.",
+              "10, 14, 16, 20, 25, 28 을 확인해."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "10, 14, 16, 20, 25, 28 → **6**개."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "몫이 0.125 가 되는 나눗셈 □ ÷ 24 에서 □ 는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "□ = 0.125 × 24.",
+              "0.125 = $\\frac{1}{8}$.",
+              "24 ÷ 8."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "24 ÷ 8 = **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 어림과 계산을 **함께** 써 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "1 부터 9 까지의 숫자 중 서로 다른 두 개를 골라 □ ÷ □ 꼴의 나눗셈식을 만들어. 몫이 1 에 가장 가까우면서 1 보다 작을 때의 몫은 얼마일까? (몫은 나누어떨어지지 않으면 안 돼.)",
+            "answer": {
+              "kind": "number",
+              "value": 0.875
+            },
+            "hints": [
+              "몫이 1 보다 작으려면 나누어지는 수 < 나누는 수.",
+              "$\\frac{8}{9}$ 는 0.888… 로 나누어떨어지지 않아.",
+              "7 ÷ 8 = 0.875."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "나누어떨어지는 것 중 7 ÷ 8 = **0.875** 가 1 에 가장 가까워."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "1 ÷ 3 = 0.333… 이고 1 ÷ 9 = 0.111… 이야. 같은 규칙으로 생각하면 8 ÷ 9 의 몫의 소수 50째 자리 숫자는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "2 ÷ 9 = 0.222…",
+              "8 ÷ 9 = 0.888…",
+              "모든 자리가 같은 숫자."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "8 ÷ 9 = 0.888… → **8**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "가로가 9 m, 세로가 4 m 인 직사각형 텃밭을 넓이가 같은 16칸으로 나누었어. 한 칸의 넓이는 몇 m² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2.25
+            },
+            "hints": [
+              "전체 넓이 36 m².",
+              "36 ÷ 16.",
+              "끝까지 나눠."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "36 ÷ 16 = **2.25** m²."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

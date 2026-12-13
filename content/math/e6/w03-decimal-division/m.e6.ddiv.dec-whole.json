@@ -1,0 +1,555 @@
+{
+  "id": "m.e6.ddiv.dec-whole",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e6",
+  "domain": "number-operation",
+  "title": "(소수) ÷ (자연수)",
+  "summary": "(소수) ÷ (자연수)는 자연수의 나눗셈처럼 계산하고, 몫의 소수점은 나누어지는 수의 소수점 바로 위에 찍는다. 몫이 1 보다 작으면 일의 자리에 0 을 쓴다.",
+  "prerequisites": [
+    "m.e5.dmul.dec-whole",
+    "m.e6.fdiv.by-whole"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "6.9 ÷ 3 은 0.1 이 69개를 3묶음으로 나누는 거야 → 0.1 이 23개 → **2.3**."
+        },
+        {
+          "type": "text",
+          "md": "자연수의 나눗셈 69 ÷ 3 = 23 을 이용해. 나누어지는 수가 $\\frac{1}{10}$ 배가 되면 몫도 $\\frac{1}{10}$ 배가 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "8.4 ÷ 2 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 4.2
+          },
+          "hints": [
+            "84 ÷ 2 = 42.",
+            "8.4 는 84 의 $\\frac{1}{10}$ 배."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 42,
+              "misconception": "quotient-point-misplace"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "9.6 ÷ 3 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 3.2
+          },
+          "hints": [
+            "96 ÷ 3 = 32."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 32,
+              "misconception": "quotient-point-misplace"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "48.4 ÷ 4 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 12.1
+          },
+          "hints": [
+            "484 ÷ 4 = 121."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 121,
+              "misconception": "quotient-point-misplace"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "세로셈으로 나눌 때는 몫의 소수점을 나누어지는 수의 소수점 **바로 위**에 찍어."
+        },
+        {
+          "type": "text",
+          "md": "몫이 1 보다 작으면 일의 자리에 0 을 써: 2.45 ÷ 5 = **0.49**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "2.45 ÷ 5 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.49
+          },
+          "hints": [
+            "245 ÷ 5 = 49.",
+            "2.45 는 245 의 $\\frac{1}{100}$ 배."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 49,
+              "misconception": "quotient-point-misplace"
+            },
+            {
+              "value": 4.9,
+              "misconception": "quotient-point-misplace"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "7.56 ÷ 6 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 1.26
+          },
+          "wrongAnswers": [
+            {
+              "value": 126,
+              "misconception": "quotient-point-misplace"
+            },
+            {
+              "value": 12.6,
+              "misconception": "quotient-point-misplace"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "4.8 ÷ 4 를 분수의 나눗셈으로 바꾸어 계산하는 방법을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "4.8 을 48/10 으로 바꾸었나요?",
+              "48/10 ÷ 4 = 12/10 = 1.2 라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "소수만큼의 양을 똑같이 나눌 때 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "리본 6.4 m 를 4명이 똑같이 나누어 가지면 한 사람이 몇 m 를 가질까?",
+          "answer": {
+            "kind": "number",
+            "value": 1.6
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "물 3.6 L 를 컵 9개에 똑같이 나누어 담으면 한 컵에 몇 L 씩 담길까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.4
+          },
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "quotient-point-misplace"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "둘레가 13.2 cm 인 정삼각형의 한 변의 길이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4.4
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "자연수처럼 나누고 소수점은 나누어지는 수의 소수점 위에. 어림으로 한 번 더 확인해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "17.28 ÷ 8 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 2.16
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "0.96 ÷ 4 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.24
+          },
+          "wrongAnswers": [
+            {
+              "value": 24,
+              "misconception": "quotient-point-misplace"
+            },
+            {
+              "value": 2.4,
+              "misconception": "quotient-point-misplace"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "어떤 수에 7 을 곱했더니 25.9 가 되었어. 어떤 수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3.7
+          },
+          "hints": [
+            "어떤 수 = 25.9 ÷ 7."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "5.25 ÷ 7 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.75
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "넓이가 31.5 cm² 이고 가로가 7 cm 인 직사각형의 세로는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4.5
+          },
+          "hints": [
+            "세로 = 넓이 ÷ 가로."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "여러 번 나누거나 거꾸로 생각해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "12.6 ÷ 3 ÷ 2 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 2.1
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "□ × 6 = 8.52 일 때 □ 에 알맞은 수를 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 1.42
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "소수를 널리 알린 스테빈",
+      "md": "네덜란드의 수학자 시몬 스테빈은 1585년에 소수를 쓰는 방법을 설명한 짧은 책을 펴냈어. 그는 분수 대신 소수를 쓰면 상인과 측량사가 계산을 훨씬 쉽게 할 수 있다고 주장했고, 이 책 덕분에 소수가 유럽에 널리 퍼졌어.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Simon_Stevin"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "장보기 한 개 값 어림",
+      "md": "마트 영수증이나 광고지에서 '3개 묶음 4.5 kg' 처럼 여러 개를 묶어 파는 물건을 찾아봐. 한 개의 무게나 값을 먼저 어림한 다음 나눗셈으로 확인하고, 어림이 얼마나 가까웠는지 가족과 이야기해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "quotient-point-misplace",
+      "description": "몫의 소수점을 알맞은 자리에 찍지 않음",
+      "hint": "몫을 먼저 어림해서 소수점 위치를 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "숫자를 바꿔 넣으며 **몫의 크기**를 따져 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "숫자 카드 2, 4, 8 을 한 번씩 모두 써서 □.□ ÷ □ 꼴의 나눗셈식을 만들어. 몫이 가장 클 때의 몫은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4.2
+            },
+            "hints": [
+              "나누는 수는 작을수록 몫이 커.",
+              "나누는 수에 2 를 놓아.",
+              "8.4 ÷ 2 와 4.8 ÷ 2 를 비교해."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "8.4 ÷ 2 = **4.2** 가 가장 커."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "4.□ ÷ 6 의 몫이 소수 한 자리 수로 나누어떨어지게 하는 숫자 □ 를 모두 더하면 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "4.□ 를 0.1 이 몇 개인 수로 봐: 40 + □.",
+              "40 + □ 가 6 의 배수여야 해.",
+              "42 와 48."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "42, 48 이 6 의 배수 → □ = 2, 8 → 2 + 8 = **10**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "어떤 수를 5 로 나누고, 그 몫을 다시 4 로 나누었더니 0.3 이 되었어. 어떤 수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "거꾸로 계산해.",
+              "0.3 × 4 = 1.2.",
+              "1.2 × 5."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "0.3 × 4 × 5 = **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "여러 경우를 **빠짐없이** 따져 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "숫자 카드 2, 4, 5, 8 을 한 번씩 모두 써서 □□.□ ÷ □ 꼴의 나눗셈식을 만들어. 몫이 가장 작을 때의 몫은 얼마일까? (나누어떨어질 때까지 0 을 내려 계산해.)",
+            "answer": {
+              "kind": "number",
+              "value": 3.0625
+            },
+            "hints": [
+              "나누어지는 수는 작게, 나누는 수는 크게.",
+              "나누는 수에 8 을 놓아.",
+              "24.5 ÷ 8 을 끝까지 나눠."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "24.5 ÷ 8 = **3.0625**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "1 부터 9 까지의 자연수 □ 중 7.2 ÷ □ 의 몫이 자연수이거나 소수 한 자리 수가 되는 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "7.2 는 0.1 이 72개.",
+              "72 ÷ □ 가 자연수이면 돼.",
+              "72 의 약수 중 9 이하인 것."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "1, 2, 3, 4, 6, 8, 9 → **7**개."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "길이가 24.6 m 인 곧은 길의 처음부터 끝까지 같은 간격으로 나무 7그루를 심으려고 해. 나무 사이의 간격은 몇 m 로 해야 할까? (나무의 두께는 생각하지 않아.)",
+            "answer": {
+              "kind": "number",
+              "value": 4.1
+            },
+            "hints": [
+              "나무 7그루 사이의 간격은 몇 개일까?",
+              "양 끝에도 나무가 있어.",
+              "24.6 ÷ 6."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "간격은 6개 → 24.6 ÷ 6 = **4.1** m."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 나눗셈으로 **규칙**을 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "0.1 + 0.2 + 0.3 + … + 1.9 를 19 로 나눈 몫은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "0.1 과 1.9, 0.2 와 1.8 … 짝을 지어 봐.",
+              "짝마다 합이 2.",
+              "가운데 수 1.0 이 평균이야."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "합 19 ÷ 19 = **1**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "첫째 수는 25.6 이고, 그다음 수는 바로 앞의 수를 2 로 나눈 수야. 처음으로 1 보다 작아지는 수는 몇째 수일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "25.6, 12.8, 6.4, …",
+              "계속 2 로 나눠 봐.",
+              "1.6 다음 수는?"
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "25.6, 12.8, 6.4, 3.2, 1.6, 0.8 → **6**째."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "가로와 세로의 길이의 합이 9.6 cm 이고, 가로가 세로의 3배인 직사각형이 있어. 세로는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2.4
+            },
+            "hints": [
+              "세로를 한 칸이라 하면 가로는 세 칸.",
+              "합 9.6 은 네 칸.",
+              "9.6 ÷ 4."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "9.6 ÷ 4 = **2.4** cm."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
