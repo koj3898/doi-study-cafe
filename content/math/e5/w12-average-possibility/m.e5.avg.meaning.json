@@ -1,0 +1,577 @@
+{
+  "id": "m.e5.avg.meaning",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "data-probability",
+  "title": "평균의 뜻과 구하기",
+  "summary": "자료의 값을 고르게 했을 때의 값을 평균이라고 한다. 평균은 (자료의 값을 모두 더한 수) ÷ (자료의 수)로 구한다.",
+  "prerequisites": [
+    "m.e5.mixed.all"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "모둠 친구들이 읽은 책이 4권, 6권, 5권, 5권이야. 많은 쪽에서 적은 쪽으로 1권을 옮겨 **고르게** 하면 모두 5권이 돼."
+        },
+        {
+          "type": "text",
+          "md": "이렇게 자료를 고르게 했을 때의 값을 **평균**이라고 해. 이 모둠이 읽은 책의 평균은 5권이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "사탕을 3개, 7개, 5개 가진 세 친구가 사탕을 고르게 나누어 가지면 한 사람이 몇 개씩 갖게 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "7개 가진 친구가 3개 가진 친구에게 몇 개를 주면 될까?",
+            "모두 15개를 3명이 나눠 가져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 15,
+              "misconception": "avg-no-divide"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "높이가 2 cm, 8 cm, 6 cm, 4 cm 인 막대 4개를 고르게 하면 막대 하나의 높이는 몇 cm 가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "높은 막대에서 낮은 막대로 옮겨 봐.",
+            "모두 20 cm 를 4개로 나눠."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20,
+              "misconception": "avg-no-divide"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "평균에 대한 설명으로 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "자료 중에서 가장 큰 값이다.",
+              "자료를 고르게 했을 때의 값이다.",
+              "자료 중에서 가장 많이 나온 값이다."
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "모둠 책 4, 6, 5, 5권을 다시 떠올려 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**평균 = (자료의 값을 모두 더한 수) ÷ (자료의 수)**"
+        },
+        {
+          "type": "text",
+          "md": "예: 12, 15, 9, 16 → 모두 더하면 52, 자료가 4개 → 52 ÷ 4 = **13**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "12, 15, 9, 16 의 평균을 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 13
+          },
+          "hints": [
+            "먼저 모두 더해.",
+            "52 ÷ 4 는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 52,
+              "misconception": "avg-no-divide"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "4일 동안 한 줄넘기 기록이 30 회, 0 회, 27 회, 39 회야. 하루 평균 몇 회를 했을까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "0 회인 날도 하루야.",
+            "합은 96.",
+            "96 ÷ 4 는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 32,
+              "misconception": "avg-skip-zero"
+            },
+            {
+              "value": 96,
+              "misconception": "avg-no-divide"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "평균을 '고르게 하기'로 구한 값과 '합 ÷ 자료의 수'로 구한 값이 같은 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "많은 쪽에서 적은 쪽으로 옮겨도 전체 합은 그대로라고 했나요?",
+              "고르게 하는 것은 합을 자료의 수로 똑같이 나누는 것과 같다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "평균은 하루 평균 공부 시간이나 모둠의 기록을 한 값으로 나타낼 때 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "5일 동안 읽은 쪽수가 20 쪽, 25 쪽, 30 쪽, 15 쪽, 35 쪽이야. 하루 평균 몇 쪽을 읽었을까?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "wrongAnswers": [
+            {
+              "value": 125,
+              "misconception": "avg-no-divide"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "4명의 턱걸이 기록이 3 회, 5 회, 6 회, 2 회야. 턱걸이 기록의 평균은 몇 회일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "wrongAnswers": [
+            {
+              "value": 16,
+              "misconception": "avg-no-divide"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "일주일(7일) 동안 마신 물이 하루에 6 컵, 5 컵, 7 컵, 8 컵, 6 컵, 4 컵, 6 컵이야. 하루 평균 몇 컵을 마셨을까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "모두 더한 다음 자료의 수로 나누자. 0 인 자료도 자료의 수에 넣는 것을 잊지 마."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "6, 9, 7, 10, 8 의 평균을 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "3명의 몸무게의 평균이 35 kg 이야. 3명의 몸무게를 모두 더하면 몇 kg 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 105
+          },
+          "hints": [
+            "평균은 합을 3으로 나눈 값이야.",
+            "35 × 3 은?"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "줄넘기를 월요일 45 회, 화요일 50 회, 수요일 0 회(비가 와서 못 함), 목요일 55 회, 금요일 50 회 했어. 5일 동안 하루 평균 몇 회를 했을까?",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "hints": [
+            "합은 200.",
+            "수요일도 하루로 세."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 50,
+              "misconception": "avg-skip-zero"
+            },
+            {
+              "value": 200,
+              "misconception": "avg-no-divide"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "12, 18, 15, 20, 10 의 평균을 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "어떤 수 4개의 평균이 9 야. 이 4개의 수를 모두 더하면 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 36
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "규칙 있게 늘어선 수의 평균은 더 빨리 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "1 부터 9 까지 자연수 9개의 평균을 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "1 과 9, 2 와 8 … 짝을 지어 봐.",
+            "짝마다 합이 10."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "2, 4, 6, 8, 10, 12 의 평균을 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "2 와 12, 4 와 10, 6 과 8 을 짝지어 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "'평균적인 사람'을 생각한 케틀레",
+      "md": "벨기에의 과학자 아돌프 케틀레(1796~1874)는 많은 사람의 키와 몸무게 같은 자료를 모아 평균을 구했어. 그는 이렇게 구한 값으로 '평균적인 사람'이라는 생각을 내놓았고, 자료를 모아 사회를 살펴보는 통계 연구에 큰 영향을 주었어.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Adolphe_Quetelet"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "우리 가족 평균 재기",
+      "md": "가족의 신발 크기나 손 뼘 길이를 재어 평균을 구해 봐. 평균과 똑같은 사람이 있는지, 평균보다 큰 사람과 작은 사람은 몇 명인지 함께 이야기해 보자. 평균은 누구의 값이 아니어도 될 수 있다는 걸 발견할지도 몰라!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "avg-no-divide",
+      "description": "자료의 값을 모두 더한 합을 평균이라고 답함",
+      "hint": "합을 자료의 수만큼 똑같이 나누었는지 확인하게 한다."
+    },
+    {
+      "id": "avg-skip-zero",
+      "description": "0 인 자료를 자료의 수에서 빼고 나눔",
+      "hint": "기록이 0 인 날도 하루로 세어야 한다는 것을 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "평균을 **바꾸는** 수를 생각해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "4, 8, 6, 10, 7 에 수 하나를 더 넣었더니 6개 수의 평균이 7 이 되었어. 더 넣은 수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "6개 수의 합은 7 × 6.",
+              "처음 5개 수의 합은 35.",
+              "42 − 35 는?"
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "6개의 합 42 − 처음 합 35 = **7**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "연속하는 자연수 5개의 평균이 18 이야. 이 중 가장 큰 수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "연속하는 수 5개의 평균은 가운데 수야.",
+              "가운데 수가 18.",
+              "18 보다 2 큰 수는?"
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "가운데 수가 18 → 16, 17, 18, 19, 20 → **20**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "어떤 수 4개의 평균이 10 이야. 그중 2 를 14 로 바꾸면 평균은 얼마가 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 13
+            },
+            "hints": [
+              "처음 합은 40.",
+              "합이 12 늘어.",
+              "52 ÷ 4 는?"
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "합 40 + 12 = 52 → 52 ÷ 4 = **13**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "평균에서 거꾸로 **모르는 값**을 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "수학 시험 4번의 평균이 85 점이야. 5번째 시험에서 몇 점을 받아야 5번의 평균이 87 점이 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 95
+            },
+            "hints": [
+              "4번의 합은 340.",
+              "5번의 합은 435 가 되어야 해.",
+              "435 − 340 은?"
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "87 × 5 − 85 × 4 = 435 − 340 = **95**점."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "가 모둠 4명의 평균 키는 140 cm, 나 모둠 6명의 평균 키는 145 cm 야. 두 모둠 10명의 평균 키는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 143
+            },
+            "hints": [
+              "두 평균의 가운데 값이 아니야.",
+              "각 모둠의 키의 합을 구해.",
+              "560 + 870 = 1430."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "(140 × 4 + 145 × 6) ÷ 10 = 1430 ÷ 10 = **143** cm."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "1 부터 □ 까지 자연수의 평균이 15 야. □ 는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 29
+            },
+            "hints": [
+              "1 부터 □ 까지의 평균은 1 과 □ 의 가운데 값이야.",
+              "(1 + □) ÷ 2 = 15.",
+              "1 + □ = 30."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "(1 + □) ÷ 2 = 15 → □ = **29**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 평균의 **조건**을 모두 만족하는 경우를 따져 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "서로 다른 자연수 5개의 평균이 10 이야. 가장 큰 수가 될 수 있는 가장 큰 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 40
+            },
+            "hints": [
+              "5개의 합은 50.",
+              "가장 큰 수가 크려면 나머지 4개는 작아야 해.",
+              "서로 다른 가장 작은 자연수 4개는 1, 2, 3, 4."
+            ],
+            "tags": [
+              "logic",
+              "number-theory"
+            ],
+            "solution": "50 − (1 + 2 + 3 + 4) = **40**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "서로 다른 자연수 4개의 평균이 7 이고, 가장 작은 수가 3 이야. 가장 큰 수가 될 수 있는 가장 작은 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "4개의 합은 28 이니 나머지 3개의 합은 25.",
+              "가장 큰 수를 작게 하려면 세 수가 서로 가까워야 해.",
+              "7, 8, 10 처럼 놓아 봐. 9 는 안 될까?"
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "나머지 세 수의 합 25. 가장 큰 수가 9 이면 다른 두 수는 많아야 7 + 8 = 15 라 24 < 25. 10 이면 7, 8, 10 이 돼 → **10**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "1 부터 6 까지 수 카드 6장 중 4장을 골라, 고른 4장의 수의 평균이 자연수가 되도록 하는 방법은 모두 몇 가지일까? (고르는 순서는 생각하지 않아.)",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "4장의 합이 4 의 배수여야 해.",
+              "6장의 합은 21. 고르지 않은 2장의 합을 생각해.",
+              "21 에서 고르지 않은 2장의 합을 뺀 수가 4 의 배수가 되려면, 그 합은 5 또는 9."
+            ],
+            "tags": [
+              "combinatorics",
+              "number-theory"
+            ],
+            "solution": "고르지 않은 2장이 (1, 4), (2, 3), (3, 6), (4, 5) 일 때 → **4**가지."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
