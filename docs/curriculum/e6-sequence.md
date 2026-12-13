@@ -120,3 +120,12 @@
 | 1 | m.e6.circle.circumference | 원주와 원주율 ✓ | m.e5.area.perimeter, m.e6.ddiv.dec-dec |
 | 2 | m.e6.circle.area | 원의 넓이 ✓ | 1, m.e5.area.rectangle |
 | 3 | m.e6.circle.composite | 원을 이용한 여러 가지 넓이 ✓ | 2 |
+
+## 12단원 원기둥, 원뿔, 구 노드
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.e6.round.cylinder | 원기둥과 원기둥의 전개도 ✓ | m.e6.solid.prism-pyramid, m.e6.circle.circumference |
+| 2 | m.e6.round.cone-sphere | 원뿔과 구 ✓ | 1 |
+
+원기둥의 부피·겉넓이 공식, 원뿔·구의 부피는 중학교 과정이라 넣지 않았다.

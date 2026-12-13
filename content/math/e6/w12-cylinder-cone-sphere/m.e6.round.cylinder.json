@@ -1,0 +1,546 @@
+{
+  "id": "m.e6.round.cylinder",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e6",
+  "domain": "geometry-measurement",
+  "title": "원기둥과 원기둥의 전개도",
+  "summary": "두 밑면이 서로 평행하고 합동인 원이며 옆면이 굽은 면인 기둥 모양 입체를 원기둥이라고 한다. 원기둥의 전개도에서 옆면은 직사각형이고, 옆면의 가로는 밑면의 둘레, 세로는 원기둥의 높이와 같다.",
+  "prerequisites": [
+    "m.e6.solid.prism-pyramid",
+    "m.e6.circle.circumference"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 밑면이 서로 평행하고 합동인 **원**이고, 옆면이 **굽은 면**인 입체를 **원기둥**이라고 해."
+        },
+        {
+          "type": "text",
+          "md": "두 밑면에 수직인 선분의 길이가 **높이**야. 직사각형의 한 변을 축으로 한 바퀴 돌려도 원기둥이 생겨."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "원기둥의 밑면은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          }
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "원기둥의 밑면 모양을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "원",
+              "직사각형",
+              "삼각형"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "원기둥이 각기둥과 다른 점을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "원기둥은 옆면이 굽은 면이다",
+              "원기둥은 밑면이 2 개다",
+              "원기둥은 두 밑면이 서로 평행하다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "각기둥도 밑면이 2 개이고 서로 평행해.",
+            "옆면 모양을 비교해 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "원기둥을 펼친 **전개도**는 원 2 개와 직사각형 1 개야."
+        },
+        {
+          "type": "text",
+          "md": "옆면 직사각형의 **가로 = 밑면의 둘레(지름 × 원주율)**, **세로 = 높이**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "밑면의 반지름이 5 cm, 높이가 10 cm 인 원기둥의 전개도에서 옆면의 가로는 몇 cm 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 31.4
+          },
+          "hints": [
+            "옆면의 가로는 밑면의 둘레.",
+            "지름 10 × 3.14."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "cylinder-side-width"
+            },
+            {
+              "value": 5,
+              "misconception": "cylinder-side-width"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "밑면의 지름이 6 cm, 높이가 8 cm 인 원기둥의 옆면 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 150.72
+          },
+          "hints": [
+            "옆면 가로 = 6 × 3.14 = 18.84.",
+            "세로 = 높이 8."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 48,
+              "misconception": "cylinder-side-width"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "원기둥의 전개도에서 옆면의 가로가 밑면의 둘레와 같은 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "옆면을 말면 밑면 둘레를 한 바퀴 감싼다고 했나요?",
+              "그래서 두 길이가 맞닿아 같아야 한다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "통조림 상표, 페인트 롤러처럼 원기둥 옆면을 쓰는 곳이 많아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "지름 8 cm, 높이 12 cm 인 원기둥 모양 통조림의 옆면을 상표 종이로 겹치지 않게 감쌌어. 상표 종이의 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 301.44
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "지름 20 cm, 길이 30 cm 인 원기둥 모양 페인트 롤러를 한 바퀴 굴리면 몇 cm² 가 칠해질까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 1884.0
+          }
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "같은 롤러(지름 20 cm, 길이 30 cm)를 5 바퀴 굴리면 몇 m² 가 칠해질까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 0.942
+          },
+          "hints": [
+            "한 바퀴에 1884 cm².",
+            "1 m² = 10000 cm²."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "전개도의 길이에서 거꾸로 밑면과 높이를 찾아봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "전개도에서 옆면의 가로가 37.68 cm 인 원기둥의 밑면 반지름은 몇 cm 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "옆면의 넓이가 94.2 cm² 이고 높이가 5 cm 인 원기둥의 밑면 지름은 몇 cm 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "옆면 가로 = 94.2 ÷ 5 = 18.84.",
+            "지름 = 18.84 ÷ 3.14."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "밑면의 반지름이 3 cm, 높이가 10 cm 인 원기둥의 전개도 전체 넓이(밑면 두 개와 옆면)는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 244.92
+          }
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "옆면이 가로 31.4 cm, 세로 7 cm 인 직사각형일 때, 원기둥의 전개도가 되려면 밑면 원은 어떤 원이어야 할까? (원주율 3.14)",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "반지름 5 cm 인 원",
+              "반지름 10 cm 인 원",
+              "지름 5 cm 인 원"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "밑면 둘레가 31.4 cm.",
+            "지름 = 31.4 ÷ 3.14 = 10."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "가로 6 cm, 세로 4 cm 인 직사각형을 세로 변을 축으로 한 바퀴 돌려 만든 원기둥의 밑면 지름은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "축에서 떨어진 가로 6 cm 가 반지름이 돼."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "종이를 말아 원기둥을 만들어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "한 변이 10 cm 인 정사각형 종이를 겹치지 않게 말아 원기둥의 옆면을 만들었어. 밑면 지름을 반올림하여 소수 첫째 자리까지 나타내면 몇 cm 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 3.2
+          },
+          "hints": [
+            "밑면 둘레가 10 cm.",
+            "10 ÷ 3.14 = 3.18…"
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "원기둥의 밑면은 그대로 두고 높이만 2 배로 하면 옆면의 넓이는 처음의 몇 배가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "캔을 만드는 공장",
+      "md": "음료 캔 공장에서는 얇은 금속판을 직사각형으로 잘라 둥글게 말고, 위아래에 원 모양 뚜껑을 붙여 원기둥을 만들어. 금속판의 가로가 뚜껑 둘레와 꼭 맞아야 새지 않아.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "종이 두 장, 원기둥 두 개",
+      "md": "같은 크기의 직사각형 종이 두 장을 하나는 가로로, 하나는 세로로 말아 원기둥 두 개를 만들어 봐. 어느 쪽에 콩이나 쌀이 더 많이 들어갈지 먼저 예상하고 직접 담아 비교해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "cylinder-side-width",
+      "description": "원기둥 전개도에서 옆면의 가로를 밑면의 지름(또는 반지름)으로 생각함",
+      "hint": "옆면을 말면 가로가 밑면 둘레를 한 바퀴 감싼다는 것을 종이로 말아 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "원기둥을 **자르고** 펼쳐 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "밑면의 반지름이 4 cm, 높이가 10 cm 인 원기둥을 두 밑면의 중심을 지나는 평면으로 세로로 잘랐어. 자른 면의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 80
+            },
+            "hints": [
+              "자른 면은 직사각형.",
+              "가로는 밑면의 지름 8 cm.",
+              "세로는 높이 10 cm."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**80** cm²."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "밑면의 반지름이 4 cm 인 원기둥을 밑면과 평행하게 잘랐어. 자른 면의 넓이는 몇 cm² 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 50.24
+            },
+            "hints": [
+              "밑면과 평행하게 자르면 밑면과 같은 원.",
+              "반지름 4 cm 원의 넓이.",
+              "4 × 4 × 3.14."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**50.24** cm²."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "전개도의 옆면이 정사각형이고 높이가 31.4 cm 인 원기둥의 밑면 반지름은 몇 cm 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "옆면이 정사각형이면 가로 = 세로.",
+              "밑면 둘레 31.4 cm.",
+              "지름 10 cm."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**5** cm."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "묶고, 바꾸고, **감아** 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "지름 10 cm 인 원기둥 캔 6 개를 2 줄, 한 줄에 3 개씩 맞닿게 세워 놓고 끈으로 한 바퀴 팽팽하게 묶었어. 끈의 길이는 몇 cm 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 91.4
+            },
+            "hints": [
+              "곧은 부분은 20 cm 두 개와 10 cm 두 개.",
+              "네 모서리의 굽은 부분을 모으면 원 한 바퀴.",
+              "60 + 31.4."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**91.4** cm."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "원기둥의 밑면 반지름을 2 배로, 높이를 반으로 하면 옆면의 넓이는 처음의 몇 배가 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "옆면 넓이 = 밑면 둘레 × 높이.",
+              "둘레는 2 배.",
+              "높이는 반."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "2 × $\\frac{1}{2}$ = **1** 배."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "밑면 둘레가 24 cm, 높이가 7 cm 인 원기둥의 옆면 아래쪽 한 점에서 출발해 옆면을 한 바퀴 감아 돌아 바로 위 점까지 가는 가장 짧은 길은 몇 cm 일까? (직각을 낀 두 변이 7 cm, 24 cm 인 직각삼각형의 빗변은 25 cm 야.)",
+            "answer": {
+              "kind": "number",
+              "value": 25
+            },
+            "hints": [
+              "옆면을 펼치면 가로 24 cm, 세로 7 cm 직사각형.",
+              "가장 짧은 길은 펼친 직사각형의 대각선.",
+              "대각선은 직각삼각형의 빗변."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "**25** cm."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 돌리는 축을 **바꿔** 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "가로 4 cm, 세로 6 cm 인 직사각형을 세로 변을 축으로 돌린 원기둥과 가로 변을 축으로 돌린 원기둥이 있어. 두 원기둥의 옆면 넓이의 차는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0
+            },
+            "hints": [
+              "세로 축: 반지름 4, 높이 6 → 8 × 3.14 × 6.",
+              "가로 축: 반지름 6, 높이 4 → 12 × 3.14 × 4.",
+              "두 값을 비교해 봐."
+            ],
+            "tags": [
+              "logic",
+              "proof"
+            ],
+            "solution": "둘 다 48 × 3.14 → 차 **0**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "밑면의 반지름이 2 cm, 높이가 5 cm 인 원기둥 3 개를 밑면끼리 꼭 맞게 위로 쌓아 하나의 원기둥으로 만들었어. 겉넓이는 처음 3 개의 겉넓이의 합보다 몇 cm² 줄어들까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 50.24
+            },
+            "hints": [
+              "맞닿아 가려지는 밑면이 생겨.",
+              "맞닿은 곳 2 군데 × 밑면 2 개 = 4 개.",
+              "4 × (2 × 2 × 3.14)."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**50.24** cm²."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "밑면의 반지름이 6 cm 인 원기둥의 옆면 넓이가 두 밑면 넓이의 합과 같아. 높이는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "옆면: 12 × 원주율 × 높이.",
+              "두 밑면: 2 × 6 × 6 × 원주율.",
+              "12 × 높이 = 72."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**6** cm."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
