@@ -8,8 +8,15 @@ test("분수 막대: 6/8을 2조각씩 묶으면 3/4", async ({ page }) => {
   const demo = page.getByTestId("demo-fraction-bar");
   await expect(demo.getByTestId("bar-status")).toContainText("6/8");
   const slider = demo.getByRole("slider", { name: "몇 조각씩 묶을지" });
-  await slider.fill("1"); // 약수 [1,2,4,8] 중 두 번째 = 2조각씩
-  await expect(demo.getByTestId("group-label")).toHaveText("2조각씩");
+  // 약수 [1,2,4,8] 중 두 번째 = 2조각씩.
+  // 페이지가 서버 HTML 로 먼저 보이고 React 가 붙기(hydration) 전에 fill 하면 input 이벤트가 사라진다.
+  // 그때 슬라이더 칸 값은 이미 "1" 이라 같은 값을 다시 넣어도 React 가 바뀐 줄 모른다.
+  // 그래서 매번 0 으로 되돌렸다가 1 을 넣고, React 가 붙어 반영될 때까지 다시 해 본다.
+  await expect(async () => {
+    await slider.fill("0");
+    await slider.fill("1");
+    await expect(demo.getByTestId("group-label")).toHaveText("2조각씩", { timeout: 1000 });
+  }).toPass({ timeout: 10000 });
   await expect(demo.getByTestId("bar-status")).toContainText("4묶음 중 3묶음 = 3/4");
   await page.screenshot({ path: "test-results/fraction-bar-grouped.png", fullPage: false });
 });

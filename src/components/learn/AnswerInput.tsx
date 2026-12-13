@@ -230,7 +230,7 @@ function SelfCheckAnswer({ rubric, disabled, onChange }: { rubric: string[]; dis
             }}
             className="size-7 accent-[var(--color-success)]"
           />
-          {item}
+          <MathText md={item} className="flex-1" />
         </label>
       ))}
     </div>

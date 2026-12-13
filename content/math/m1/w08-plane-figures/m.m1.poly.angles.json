@@ -1,0 +1,521 @@
+{
+  "id": "m.m1.poly.angles",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "geometry-measurement",
+  "title": "다각형의 내각과 외각",
+  "summary": "삼각형의 세 내각의 크기의 합은 180° 이고, 한 외각의 크기는 그와 이웃하지 않은 두 내각의 크기의 합과 같다. n각형의 내각의 크기의 합은 180° × (n − 2) 이고, 외각의 크기의 합은 항상 360° 이다. 정n각형의 한 외각의 크기는 360° ÷ n 이다.",
+  "prerequisites": [
+    "m.m1.poly.diagonal",
+    "m.m1.fig.parallel"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "삼각형 세 내각의 합 **180°**. 한 외각 = 이웃하지 않은 **두 내각의 합**."
+        },
+        {
+          "type": "text",
+          "md": "n각형은 한 꼭짓점의 대각선으로 삼각형 **(n − 2)** 개로 나뉘니까 내각의 합은 **180° × (n − 2)**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "삼각형의 두 내각의 크기가 50°, 60° 일 때 나머지 한 내각의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 70
+          }
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "삼각형의 두 내각의 크기가 40°, 75° 일 때, 나머지 한 내각에 대한 외각의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 115
+          },
+          "hints": [
+            "이웃하지 않은 두 내각의 합."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "오각형의 내각의 크기의 합은? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 540
+          },
+          "wrongAnswers": [
+            {
+              "value": 900,
+              "misconception": "interior-sum-n180"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "n각형의 (내각 + 외각) 의 합은 180° × n. 여기서 내각의 합을 빼면 외각의 합은 언제나 **360°**."
+        },
+        {
+          "type": "text",
+          "md": "정n각형: 한 외각 360° ÷ n, 한 내각 180° − (한 외각)."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "정육각형의 한 내각의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 120
+          }
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "십각형의 외각의 크기의 합은? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 360
+          },
+          "wrongAnswers": [
+            {
+              "value": 1440,
+              "misconception": "exterior-sum-varies"
+            },
+            {
+              "value": 1800,
+              "misconception": "exterior-sum-varies"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "다각형의 외각의 크기의 합이 변의 수와 관계없이 360° 인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "(내각 + 외각) × n = 180° × n 이라고 했나요?",
+              "내각의 합 180° × (n − 2) 를 빼면 360° 라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속 정다각형의 각."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "축구공 무늬의 정오각형 한 내각의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 108
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "벌집은 정육각형이 빈틈없이 이어져 있어. 한 꼭짓점에 정육각형이 몇 개 모일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "한 내각 120°.",
+            "한 바퀴 360°."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "로봇이 정팔각형 모양 길을 따라 걸어. 꼭짓점마다 방향을 바꿀 때 도는 각의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 45
+          },
+          "hints": [
+            "도는 각은 외각."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "내각과 외각의 관계로 다각형을 찾아보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "내각의 크기의 합이 1260° 인 다각형은 몇 각형일까? 수로 답해.",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "한 외각의 크기가 24° 인 정다각형은 정몇각형일까? 수로 답해.",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "한 내각의 크기가 한 외각의 크기의 4 배인 정다각형은 정몇각형일까? 수로 답해.",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "내각 + 외각 = 180°.",
+            "외각 = 36°."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "사각형의 세 내각의 크기가 80°, 95°, 110° 일 때 나머지 한 내각의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 75
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "△ABC 에서 변 BC 의 연장선 위에 점 D 가 있어. ∠ACD = 120°, ∠A = 45° 일 때 ∠B 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 75
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "별 모양과 대각선."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "오각형의 대각선을 모두 그어 생긴 별 모양에서 별의 다섯 꼭짓점의 각의 크기의 합은? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 180
+          },
+          "hints": [
+            "삼각형의 외각 성질로 각을 모아 봐."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "한 내각의 크기가 140° 인 정다각형의 대각선은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 27
+          },
+          "hints": [
+            "한 외각 40°.",
+            "정구각형."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "벌집이 육각형인 까닭",
+      "md": "같은 정다각형으로 평면을 빈틈없이 덮을 수 있는 것은 정삼각형, 정사각형, 정육각형뿐이야. 그중 정육각형은 같은 넓이를 둘러싸는 데 벽의 길이가 가장 짧아서 꿀벌이 밀랍을 아낄 수 있다고 알려져 있어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "걸어서 한 바퀴",
+      "md": "운동장에 아무 다각형이나 그리고 변을 따라 걸어 봐. 꼭짓점마다 몸을 돌린 각을 모두 더하면 얼마일까? 출발할 때와 같은 방향을 보게 되는 것과 연결해 생각해 보자.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "interior-sum-n180",
+      "description": "n각형의 내각의 합을 180° × n 으로 구함",
+      "hint": "한 꼭짓점에서 대각선을 그어 생기는 삼각형이 (n − 2) 개임을 세어 보게 한다."
+    },
+    {
+      "id": "exterior-sum-varies",
+      "description": "다각형의 외각의 합이 변의 수에 따라 달라진다고 생각함",
+      "hint": "다각형을 따라 걸으며 꼭짓점마다 돈 각을 모두 더하면 한 바퀴(360°)임을 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "내각과 외각으로 **식** 세우기."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "내각의 크기의 합과 외각의 크기의 합을 더하면 1800° 인 다각형은 몇 각형일까? 수로 답해.",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "외각의 합은 360°.",
+              "180 × (n − 2) + 360 = 1800.",
+              "180n = 1800."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**10** 각형."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "한 내각의 크기가 150° 인 정다각형의 대각선은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 54
+            },
+            "hints": [
+              "한 외각 30°.",
+              "정십이각형.",
+              "12 × 9 ÷ 2."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**54** 개."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "삼각형의 세 내각의 크기의 비가 2 : 3 : 4 일 때 가장 큰 내각의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 80
+            },
+            "hints": [
+              "180 을 9 로 나눠.",
+              "한 칸 20°.",
+              "4 칸."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**80**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "정다각형의 **각** 활용."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "정오각형 ABCDE 에서 두 대각선 AC 와 BD 가 만나서 생기는 각 중 작은 쪽의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 72
+            },
+            "hints": [
+              "△ABC 는 이등변삼각형: ∠BAC = ∠BCA = 36°.",
+              "같은 방법으로 ∠CBD = 36°.",
+              "교점에서 삼각형의 외각을 생각해."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "36 + 36 = **72**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "한 내각의 크기와 한 외각의 크기의 차가 100° 인 정다각형은 정몇각형일까? 수로 답해.",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "내각 + 외각 = 180, 내각 − 외각 = 100.",
+              "외각 40°.",
+              "360 ÷ 40."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**9**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "한 종류의 정다각형만 써서 평면을 빈틈없이 덮으려고 해. 이것이 가능한 정다각형은 몇 종류일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "한 꼭짓점에 모인 내각의 합이 360° 여야 해.",
+              "한 내각이 360 의 약수여야 해.",
+              "60°, 90°, 120°."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "**3** 종류."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 각의 **이등분선**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "△ABC 에서 ∠B 와 ∠C 의 이등분선이 만나는 점을 I 라 해. ∠A = 60° 일 때 ∠BIC 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 120
+            },
+            "hints": [
+              "∠B + ∠C = 120°.",
+              "∠IBC + ∠ICB = 60°.",
+              "180 − 60."
+            ],
+            "tags": [
+              "geometry",
+              "proof"
+            ],
+            "solution": "**120**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "△ABC 에서 ∠B 의 외각과 ∠C 의 외각의 이등분선이 만나는 점을 E 라 해. ∠A = 60° 일 때 ∠BEC 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 60
+            },
+            "hints": [
+              "두 외각의 합 = 360° − (∠B + ∠C) = 240°.",
+              "반씩이면 120°.",
+              "180 − 120."
+            ],
+            "tags": [
+              "geometry",
+              "proof"
+            ],
+            "solution": "**60**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "정n각형의 한 내각의 크기가 자연수(°)가 되게 하는 n (n ≥ 3) 은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 22
+            },
+            "hints": [
+              "한 외각 360 ÷ n 이 자연수이면 돼.",
+              "n 은 360 의 약수.",
+              "360 의 약수 24 개 중 1, 2 를 빼."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**22** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

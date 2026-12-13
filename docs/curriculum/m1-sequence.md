@@ -89,3 +89,14 @@
 | 1 | m.m1.cong.construct | 간단한 도형의 작도 | m.m1.fig.angles |
 | 2 | m.m1.cong.triangle | 삼각형의 작도 | 1 |
 | 3 | m.m1.cong.congruence | 삼각형의 합동 조건 | 2, m.e5.sym.congruent-parts |
+
+## 8단원 평면도형의 성질 노드
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.m1.poly.diagonal | 다각형과 대각선 | m.m1.fig.basics |
+| 2 | m.m1.poly.angles | 다각형의 내각과 외각 | 1, m.m1.fig.parallel |
+| 3 | m.m1.circle.sector | 원과 부채꼴 | m.e6.circle.area |
+| 4 | m.m1.circle.measure | 부채꼴의 호의 길이와 넓이 | 3 |
+
+π 가 들어간 답은 "□π 에서 □" 처럼 π 앞의 수만 답하게 한다.

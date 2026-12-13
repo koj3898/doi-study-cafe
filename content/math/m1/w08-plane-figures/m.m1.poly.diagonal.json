@@ -1,0 +1,534 @@
+{
+  "id": "m.m1.poly.diagonal",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "geometry-measurement",
+  "title": "다각형과 대각선",
+  "summary": "선분으로만 둘러싸인 평면도형을 다각형이라 하고, 다각형의 이웃하지 않은 두 꼭짓점을 이은 선분을 대각선이라 한다. n각형의 한 꼭짓점에서 그을 수 있는 대각선은 (n − 3) 개이고 대각선의 총수는 n(n − 3)/2 개이다. 모든 변의 길이가 같고 모든 내각의 크기가 같은 다각형을 정다각형이라 한다.",
+  "prerequisites": [
+    "m.m1.fig.basics"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "다각형에서 이웃한 두 변이 만드는 안쪽 각이 **내각**, 한 변과 이웃한 변의 연장선이 만드는 각이 **외각**. (내각) + (외각) = 180°."
+        },
+        {
+          "type": "text",
+          "md": "**대각선**: 이웃하지 않은 두 꼭짓점을 이은 선분."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "육각형의 한 꼭짓점에서 그을 수 있는 대각선은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "자기 자신과 이웃한 두 꼭짓점은 빼."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "육각형의 대각선은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "꼭짓점마다 3 개씩.",
+            "같은 대각선을 두 번 셌어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 18,
+              "misconception": "diagonal-count-double"
+            },
+            {
+              "value": 15,
+              "misconception": "diagonal-include-sides"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "다각형의 한 내각의 크기가 110° 일 때 이 내각에 대한 외각의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 70
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "n각형의 한 꼭짓점에서 대각선 **(n − 3)** 개. 꼭짓점이 n 개이고 한 대각선을 두 번 세니까 총수는 **n(n − 3) ÷ 2**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "팔각형의 대각선은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "wrongAnswers": [
+            {
+              "value": 40,
+              "misconception": "diagonal-count-double"
+            },
+            {
+              "value": 28,
+              "misconception": "diagonal-include-sides"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "한 꼭짓점에서 그을 수 있는 대각선이 7 개인 다각형은 몇 각형일까? 수로 답해.",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          }
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "대각선의 총수를 구할 때 n(n − 3) 을 2 로 나누는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "대각선 하나를 양 끝 꼭짓점에서 한 번씩 센다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속에서 대각선을 세어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "원탁에 7 명이 둘러앉아, 바로 옆 사람을 뺀 모든 사람과 한 번씩 악수했어. 악수는 모두 몇 번 했을까?",
+          "answer": {
+            "kind": "number",
+            "value": 14
+          },
+          "hints": [
+            "칠각형의 대각선 수와 같아."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "정오각형의 대각선을 모두 그으면 별 모양이 생겨. 그은 대각선은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          }
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "여섯 도시가 육각형 모양으로 있고 이웃한 도시끼리는 이미 도로가 있어. 이웃하지 않은 두 도시마다 직선 도로를 하나씩 새로 놓으면 새 도로는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "대각선의 수로 다각형을 찾아보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "대각선이 모두 35 개인 다각형은 몇 각형일까? 수로 답해.",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "n(n − 3) = 70."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "십이각형의 한 꼭짓점에서 대각선을 모두 그으면 몇 개의 삼각형으로 나뉠까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "대각선 9 개로 나뉜 조각."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "대각선의 총수가 변의 수의 2 배인 다각형의 변은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "n(n − 3) ÷ 2 = 2n.",
+            "n − 3 = 4."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "구각형의 대각선은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 27
+          }
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "정다각형을 바르게 설명한 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "모든 변의 길이가 같고 모든 내각의 크기가 같은 다각형",
+              "모든 변의 길이가 같은 다각형",
+              "모든 내각의 크기가 같은 다각형"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "마름모는 네 변이 같지만 정다각형이 아닐 수 있어."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "대각선과 교점."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "n각형에서 한 꼭짓점에서 그을 수 있는 대각선의 수와 그 대각선으로 나뉘는 삼각형의 수의 합이 13 이야. n 은?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "(n − 3) + (n − 2) = 13."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "볼록한 칠각형에서 어느 세 대각선도 한 점에서 만나지 않을 때, 다각형 안에서 대각선끼리 만나는 점은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 35
+          },
+          "hints": [
+            "꼭짓점 4 개를 고르면 두 대각선이 한 번 만나.",
+            "7 개 중 4 개를 고르는 방법의 수."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "축구공의 무늬",
+      "md": "축구공은 정오각형 12 개와 정육각형 20 개로 이루어진 모양을 본떠 만들었어. 정다각형을 이어 붙이면 공처럼 둥근 입체를 만들 수 있지.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "악수 퍼즐",
+      "md": "친구 n 명이 둘씩 모두 악수하면 n(n − 1) ÷ 2 번이야. 그중 원탁에서 옆자리끼리 한 악수를 빼면 대각선의 수가 돼. 10 명이면 각각 몇 번일까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "diagonal-count-double",
+      "description": "대각선의 총수를 구할 때 같은 대각선을 두 번 셈(2 로 나누지 않음)",
+      "hint": "대각선 AC 와 CA 가 같은 선분임을 그림에서 확인하게 한다."
+    },
+    {
+      "id": "diagonal-include-sides",
+      "description": "대각선을 셀 때 변까지 포함함",
+      "hint": "이웃한 꼭짓점을 이은 선분은 변이라는 것을 색으로 구분하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "대각선 수로 **다각형** 찾기."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "대각선이 모두 44 개인 다각형은 몇 각형일까? 수로 답해.",
+            "answer": {
+              "kind": "number",
+              "value": 11
+            },
+            "hints": [
+              "n(n − 3) = 88.",
+              "연속하지 않은 두 수의 곱: 차가 3.",
+              "11 × 8."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**11** 각형."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "정육각형의 꼭짓점 중 3 개를 골라 만들 수 있는 삼각형은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "6 개 중 3 개를 고르는 방법.",
+              "순서를 생각하면 6 × 5 × 4.",
+              "같은 삼각형이 6 번씩 세어져."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "**20** 개."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "대각선의 수와 변의 수가 같은 다각형은 몇 각형일까? 수로 답해.",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "n(n − 3) ÷ 2 = n.",
+              "양변을 n 으로 나눠.",
+              "n − 3 = 2."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**5** 각형."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "대각선이 **만나는** 점과 나뉘는 부분."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "볼록한 육각형에서 어느 세 대각선도 한 점에서 만나지 않을 때, 대각선끼리 만나는 점은 다각형 안에 몇 개 생길까?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "교점 하나는 꼭짓점 4 개로 정해져.",
+              "4 개를 고르면 그 사각형의 두 대각선이 만나.",
+              "6 개 중 4 개."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "**15** 개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "볼록한 오각형의 대각선을 모두 그으면 오각형 안이 몇 개의 부분으로 나뉠까? (어느 세 대각선도 한 점에서 만나지 않음.)",
+            "answer": {
+              "kind": "number",
+              "value": 11
+            },
+            "hints": [
+              "가운데 작은 오각형 1 개.",
+              "별의 뾰족한 삼각형 5 개.",
+              "변 쪽 삼각형 5 개."
+            ],
+            "tags": [
+              "combinatorics",
+              "geometry"
+            ],
+            "solution": "**11** 개."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "대각선의 수가 변의 수보다 25 개 더 많은 다각형은 몇 각형일까? 수로 답해.",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "n(n − 3) ÷ 2 − n = 25.",
+              "n(n − 5) = 50.",
+              "10 × 5."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**10** 각형."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **세는 방법**을 바꿔."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "십각형의 꼭짓점 중 3 개를 골라 만든 삼각형 중 세 변이 모두 십각형의 대각선인 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 50
+            },
+            "hints": [
+              "전체 삼각형 120 개.",
+              "십각형의 변을 하나라도 가진 삼각형을 빼.",
+              "변 2 개를 가진 것 10 개, 변 1 개만 가진 것 60 개."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "120 − 10 − 60 = **50** 개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "볼록한 육각형의 대각선을 모두 그으면 육각형 안이 최대 몇 개의 부분으로 나뉠까?",
+            "answer": {
+              "kind": "number",
+              "value": 25
+            },
+            "hints": [
+              "교점이 하나 생길 때마다, 대각선이 하나 그어질 때마다 부분이 늘어.",
+              "부분의 수 = 1 + (대각선 수) + (교점 수).",
+              "1 + 9 + 15."
+            ],
+            "tags": [
+              "combinatorics",
+              "pattern"
+            ],
+            "solution": "**25** 개."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "볼록한 팔각형에서 어느 세 대각선도 한 점에서 만나지 않을 때, 대각선끼리 만나는 점은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 70
+            },
+            "hints": [
+              "교점 하나 ↔ 꼭짓점 4 개.",
+              "8 개 중 4 개를 고르는 방법.",
+              "8 × 7 × 6 × 5 ÷ 24."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "**70** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
