@@ -1,0 +1,56 @@
+{
+  "id":"m.e6.solid.prism-pyramid","version":"0.2","subject":"math","grade":"e6","domain":"geometry-measurement","title":"각기둥과 각뿔","summary":"각기둥은 서로 평행하고 합동인 두 밑면을, 각뿔은 한 밑면과 한 꼭짓점을 가진 입체도형이다.","prerequisites":["m.e5.cuboid.faces"],"estimatedMinutes":45,
+  "stages":{
+    "concept":{"intro":[{"type":"text","md":"**각기둥**은 서로 평행하고 합동인 밑면이 2개이고 옆면은 직사각형이야. **각뿔**은 밑면이 1개이고 옆면은 모두 삼각형으로 한 꼭짓점에 모여."}],"problems":[
+      {"id":"c1","type":"choice","prompt":"서로 평행하고 합동인 삼각형 두 개가 밑면인 입체도형의 이름은?","answer":{"kind":"choice","options":["삼각기둥","삼각뿔","사각기둥"],"correct":[0]}},
+      {"id":"c2","type":"choice","prompt":"밑면이 오각형 하나이고 옆면이 삼각형으로 한 점에 모이는 입체도형의 이름은?","answer":{"kind":"choice","options":["오각기둥","오각뿔","삼각뿔"],"correct":[1]},"wrongAnswers":[{"value":2,"misconception":"solid-name-side"}]},
+      {"id":"c3","type":"number","prompt":"육각기둥의 밑면은 몇 개일까?","answer":{"kind":"number","value":2}}
+    ],"pass":{"minCorrect":2,"of":3}},
+    "principle":{"intro":[{"type":"text","md":"n각기둥은 면 n+2개, 모서리 3n개, 꼭짓점 2n개야. n각뿔은 면 n+1개, 모서리 2n개, 꼭짓점 n+1개야."}],"problems":[
+      {"id":"p1","type":"number","prompt":"오각기둥의 면은 몇 개일까?","answer":{"kind":"number","value":7}},
+      {"id":"p2","type":"number","prompt":"육각뿔의 모서리는 몇 개일까?","answer":{"kind":"number","value":12},"wrongAnswers":[{"value":18,"misconception":"prism-pyramid-count"}]},
+      {"id":"p3","type":"explain","prompt":"n각기둥의 모서리가 3n개인 까닭을 설명해 봐.","answer":{"kind":"self-check","rubric":["두 밑면에 모서리가 n개씩 있다고 했나요?","두 밑면을 잇는 모서리가 n개라고 했나요?"]}}
+    ],"pass":{"minCorrect":2,"of":3}},
+    "reallife":{"intro":[{"type":"text","md":"연필, 포장 상자, 텐트와 건물에서 각기둥과 각뿔 모양을 찾을 수 있어."}],"problems":[
+      {"id":"r1","type":"choice","prompt":"밑면이 육각형인 연필의 몸통과 가장 가까운 모양은?","answer":{"kind":"choice","options":["육각기둥","육각뿔","원기둥"],"correct":[0]}},
+      {"id":"r2","type":"choice","prompt":"밑면이 사각형이고 옆면 네 개가 꼭대기 한 점에 모이는 지붕은 어떤 모양일까?","answer":{"kind":"choice","options":["사각기둥","사각뿔","삼각뿔"],"correct":[1]}},
+      {"id":"r3","type":"number","prompt":"삼각기둥 모양 텐트의 면은 모두 몇 개일까?","answer":{"kind":"number","value":5}}
+    ],"pass":{"minCorrect":2,"of":3}},
+    "apply":{"intro":[{"type":"text","md":"구성 요소의 수를 보고 도형 이름을 거꾸로 찾아보자."}],"problems":[
+      {"id":"a1","type":"number","prompt":"칠각기둥의 꼭짓점은 몇 개일까?","answer":{"kind":"number","value":14}},
+      {"id":"a2","type":"number","prompt":"팔각뿔의 면은 몇 개일까?","answer":{"kind":"number","value":9}},
+      {"id":"a3","type":"number","prompt":"모서리가 18개인 각기둥의 밑면은 몇 각형일까?","answer":{"kind":"number","value":6}},
+      {"id":"a4","type":"number","prompt":"꼭짓점이 9개인 각뿔의 밑면은 몇 각형일까?","answer":{"kind":"number","value":8}},
+      {"id":"a5","type":"choice","prompt":"면이 8개인 각기둥을 골라 봐.","answer":{"kind":"choice","options":["오각기둥","육각기둥","칠각기둥"],"correct":[1]}}
+    ],"pass":{"minCorrect":4,"of":5}},
+    "deepen":{"intro":[{"type":"text","md":"두 도형의 구성 요소를 함께 비교해 보자."}],"problems":[
+      {"id":"d1","type":"number","prompt":"오각기둥과 오각뿔의 모서리 수의 합은?","answer":{"kind":"number","value":25}},
+      {"id":"d2","type":"number","prompt":"같은 n에 대해 n각기둥의 꼭짓점 수가 n각뿔보다 7개 많다면 n은?","answer":{"kind":"number","value":8}}
+    ],"pass":{"minCorrect":0,"of":2,"optional":true}}
+  },
+  "breakCards":[
+    {"after":"principle","type":"field","title":"기둥 모양 포장","md":"초콜릿 포장에는 삼각기둥이나 육각기둥 모양도 있어. 밑면의 모양이 같아도 높이를 바꾸면 다른 크기의 포장을 만들 수 있어.","reviewed":true},
+    {"after":"apply","type":"puzzle","title":"구성 요소 탐정","md":"면·모서리·꼭짓점 수 중 두 가지만 알려 주고 친구가 각기둥인지 각뿔인지 맞히게 해 봐. 답이 하나로 정해지는 조건인지 함께 확인해 보자.","reviewed":true}
+  ],
+  "misconceptions":[
+    {"id":"solid-name-side","description":"옆면 모양으로 이름을 정함","hint":"밑면 모양으로 이름을 정한다는 것을 확인한다."},
+    {"id":"prism-pyramid-count","description":"각기둥과 각뿔의 구성 요소 공식을 바꿈","hint":"밑면 수를 표시하고 직접 세게 한다."}
+  ],
+  "gifted":{"tiers":[
+    {"tier":1,"intro":[{"type":"text","md":"규칙을 거꾸로 사용해 보자."}],"problems":[
+      {"id":"g1-1","type":"number","prompt":"면이 12개인 각기둥의 밑면은 몇 각형일까?","answer":{"kind":"number","value":10},"hints":["n+2=12.","양쪽에서 2를 빼.","n=10."],"tags":["logic"],"solution":"n+2=12이므로 **10각형**."},
+      {"id":"g1-2","type":"number","prompt":"모서리가 22개인 각뿔의 밑면은 몇 각형일까?","answer":{"kind":"number","value":11},"hints":["각뿔 모서리는 2n개.","2n=22.","22÷2."],"tags":["logic"],"solution":"n=**11**."},
+      {"id":"g1-3","type":"number","prompt":"구각기둥의 면·모서리·꼭짓점 수의 합은?","answer":{"kind":"number","value":56},"hints":["면 11개.","모서리 27개.","꼭짓점 18개."],"tags":["number-theory"],"solution":"11+27+18=**56**."}
+    ],"pass":{"minCorrect":2,"of":3}},
+    {"tier":2,"intro":[{"type":"text","md":"두 도형의 규칙을 비교해 보자."}],"problems":[
+      {"id":"g2-1","type":"number","prompt":"같은 n에 대해 n각기둥과 n각뿔의 면 수 차는?","answer":{"kind":"number","value":1},"hints":["각기둥 n+2.","각뿔 n+1.","두 식을 빼."],"tags":["pattern"],"solution":"(n+2)-(n+1)=**1**."},
+      {"id":"g2-2","type":"number","prompt":"같은 n에 대해 n각기둥의 모서리가 n각뿔보다 9개 많다면 n은?","answer":{"kind":"number","value":9},"hints":["차는 3n-2n.","차가 n이야.","n=9."],"tags":["logic"],"solution":"3n-2n=n=**9**."},
+      {"id":"g2-3","type":"number","prompt":"어떤 각뿔의 면 수와 꼭짓점 수의 합이 18이야. 밑면은 몇 각형일까?","answer":{"kind":"number","value":8},"hints":["면도 n+1.","꼭짓점도 n+1.","2(n+1)=18."],"tags":["logic"],"solution":"n+1=9이므로 **8각형**."}
+    ],"pass":{"minCorrect":2,"of":3}},
+    {"tier":3,"intro":[{"type":"text","md":"여러 조건을 동시에 만족시켜 보자."}],"problems":[
+      {"id":"g3-1","type":"number","prompt":"면·모서리·꼭짓점 수의 합이 44인 각기둥의 밑면은 몇 각형일까?","answer":{"kind":"number","value":7},"hints":["합은 (n+2)+3n+2n.","6n+2=44.","6n=42."],"tags":["number-theory"],"solution":"n=**7**."},
+      {"id":"g3-2","type":"number","prompt":"면·모서리·꼭짓점 수의 합이 34인 각뿔의 밑면은 몇 각형일까?","answer":{"kind":"number","value":8},"hints":["합은 (n+1)+2n+(n+1).","4n+2=34.","4n=32."],"tags":["number-theory"],"solution":"n=**8**."},
+      {"id":"g3-3","type":"number","prompt":"삼각기둥부터 십각기둥까지 모서리 수를 모두 더하면?","answer":{"kind":"number","value":156},"hints":["각기둥 모서리는 3n.","n은 3부터 10.","3×(3+4+…+10)."],"tags":["pattern"],"solution":"3×52=**156**."}
+    ],"pass":{"minCorrect":2,"of":3}}
+  ]}
+}
