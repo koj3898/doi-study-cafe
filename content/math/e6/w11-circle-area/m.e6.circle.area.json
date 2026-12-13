@@ -1,0 +1,535 @@
+{
+  "id": "m.e6.circle.area",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e6",
+  "domain": "geometry-measurement",
+  "title": "원의 넓이",
+  "summary": "원을 잘게 잘라 엇갈려 붙이면 가로가 원주의 반, 세로가 반지름인 직사각형에 가까워진다. 그래서 원의 넓이 = 반지름 × 반지름 × 원주율.",
+  "prerequisites": [
+    "m.e6.circle.circumference",
+    "m.e5.area.rectangle"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "원을 피자 조각처럼 잘게 잘라 엇갈려 붙이면 **직사각형**에 가까워져."
+        },
+        {
+          "type": "text",
+          "md": "가로는 원주의 반(반지름 × 원주율), 세로는 반지름이라서 **원의 넓이 = 반지름 × 반지름 × 원주율**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "반지름이 5 cm 인 원의 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 78.5
+          },
+          "wrongAnswers": [
+            {
+              "value": 31.4,
+              "misconception": "area-as-circumference"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "반지름이 10 cm 인 원의 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 314.0
+          },
+          "wrongAnswers": [
+            {
+              "value": 62.8,
+              "misconception": "area-as-circumference"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "지름이 8 cm 인 원의 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 50.24
+          },
+          "hints": [
+            "반지름은 4 cm.",
+            "4 × 4 × 3.14."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 200.96,
+              "misconception": "diameter-radius-swap"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "잘라 붙인 직사각형: 가로 = 원주 ÷ 2 = 반지름 × 원주율, 세로 = 반지름."
+        },
+        {
+          "type": "text",
+          "md": "원주를 알면 지름 → 반지름을 먼저 구해 넓이를 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "반지름이 4 cm 인 원을 잘게 잘라 직사각형 모양으로 붙였어. 가로는 몇 cm 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 12.56
+          },
+          "hints": [
+            "가로는 원주의 반.",
+            "원주 = 8 × 3.14."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "원주가 31.4 cm 인 원의 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 78.5
+          },
+          "hints": [
+            "지름 = 31.4 ÷ 3.14 = 10 cm.",
+            "반지름 5 cm."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 314.0,
+              "misconception": "diameter-radius-swap"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "원을 잘라 붙인 모양으로 원의 넓이가 반지름 × 반지름 × 원주율 인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "직사각형의 가로가 원주의 반이라고 했나요?",
+              "세로가 반지름이라서 가로 × 세로 = 반지름 × 원주율 × 반지름 이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "원 모양 화단, 피자, 물 뿌리는 범위의 넓이를 구해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "반지름이 20 m 인 원 모양 화단의 넓이는 몇 m² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 1256.0
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "지름이 30 cm 인 피자의 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 706.5
+          },
+          "wrongAnswers": [
+            {
+              "value": 2826.0,
+              "misconception": "diameter-radius-swap"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "스프링클러가 반지름 3 m 인 원 모양으로 물을 뿌려. 원주율을 3.1 로 할 때 물이 닿는 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 27.9
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이에서 거꾸로 반지름을 찾을 수도 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "반지름이 9 cm 인 원의 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 254.34
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "넓이가 28.26 cm² 인 원의 반지름은 몇 cm 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "28.26 ÷ 3.14 = 9.",
+            "같은 수를 두 번 곱해 9."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "반지름이 6 cm 인 반원의 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 56.52
+          }
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "넓이가 가장 넓은 원을 골라 봐. (원주율 3.14)",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "반지름 5 cm 인 원",
+              "지름 9 cm 인 원",
+              "원주 25.12 cm 인 원"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "한 변이 10 cm 인 정사각형 안에 꼭 맞게 그린 원의 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 78.5
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "반지름이 변하면 넓이는 어떻게 변할까?"
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "원의 반지름이 처음의 2 배가 되면 넓이는 처음의 몇 배가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "반지름이 10 cm 인 원을 4 등분한 조각 하나의 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 78.5
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "원형 무대를 설계하는 무대 감독",
+      "md": "공연장의 원형 무대 바닥에 까는 판의 양을 정할 때 무대 감독은 원의 넓이를 계산해. 반지름이 조금만 커져도 넓이는 훨씬 많이 늘어나서 재료를 넉넉히 준비해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "모눈종이로 원 넓이 어림하기",
+      "md": "모눈종이에 컴퍼스로 반지름 5 칸인 원을 그리고, 원 안에 완전히 들어간 칸과 걸친 칸을 세어 넓이를 어림해 봐. 반지름 × 반지름 × 3.14 와 얼마나 가까운지 비교해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "area-as-circumference",
+      "description": "원의 넓이를 원주 구하는 식(지름 × 원주율)으로 구함",
+      "hint": "원을 잘라 붙인 직사각형의 가로(원주의 반)와 세로(반지름)를 짚으며 넓이 식을 다시 만들게 한다."
+    },
+    {
+      "id": "diameter-radius-swap",
+      "description": "원주나 넓이를 구할 때 반지름과 지름을 바꾸어 씀",
+      "hint": "원주는 지름 × 원주율, 넓이는 반지름 × 반지름 × 원주율이라는 것을 그림에 반지름·지름을 표시하며 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "넓이와 원주를 **함께** 써 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "반지름이 6 cm 인 원과 반지름이 3 cm 인 원의 넓이의 차는 몇 cm² 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 84.78
+            },
+            "hints": [
+              "큰 원 36 × 3.14.",
+              "작은 원 9 × 3.14.",
+              "(36 − 9) × 3.14."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**84.78** cm²."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "넓이가 314 cm² 인 원의 원주는 몇 cm 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 62.8
+            },
+            "hints": [
+              "314 ÷ 3.14 = 100.",
+              "반지름 10 cm.",
+              "원주 = 20 × 3.14."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**62.8** cm."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "원주를 cm 로 잰 수와 넓이를 cm² 로 잰 수가 같은 원의 반지름은 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "반지름 × 2 × 원주율 = 반지름 × 반지름 × 원주율.",
+              "양쪽을 반지름 × 원주율로 나눠.",
+              "2 = 반지름."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**2** cm."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "원을 **빼고 더해** 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "반지름이 10 cm 인 원 안에 반지름이 5 cm 인 원 두 개를 겹치지 않게 그렸어. 큰 원에서 작은 원 두 개를 뺀 넓이는 몇 cm² 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 157.0
+            },
+            "hints": [
+              "큰 원 100 × 3.14.",
+              "작은 원 하나 25 × 3.14.",
+              "작은 원 두 개는 큰 원의 반."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**157** cm²."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "반지름이 1 cm, 2 cm, 3 cm 인 원 세 개의 넓이의 합은 몇 cm² 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 43.96
+            },
+            "hints": [
+              "원마다 반지름 × 반지름을 먼저 구해.",
+              "1 + 4 + 9 = 14.",
+              "14 × 3.14."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**43.96** cm²."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "원의 반지름을 10 cm 에서 11 cm 로 늘리면 넓이는 몇 cm² 늘어날까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 65.94
+            },
+            "hints": [
+              "두 원의 넓이를 각각 식으로 써 봐.",
+              "121 × 3.14 − 100 × 3.14.",
+              "(121 − 100) × 3.14."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**65.94** cm²."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 정사각형과 원이 **번갈아** 들어가."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "한 변이 10 cm 인 정사각형의 네 꼭짓점을 중심으로 반지름 5 cm 인 원의 $\\frac{1}{4}$ 을 정사각형 안쪽에 그렸어. 정사각형에서 이 네 조각을 뺀 넓이는 몇 cm² 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 21.5
+            },
+            "hints": [
+              "$\\frac{1}{4}$ 원 네 개를 모으면 반지름 5 cm 인 원 하나.",
+              "78.5 cm².",
+              "100 에서 빼."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**21.5** cm²."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "반지름이 1 cm, 2 cm, 3 cm 인 원을 같은 중심으로 그린 과녁에서 가장 바깥 고리의 넓이는 몇 cm² 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 15.7
+            },
+            "hints": [
+              "가장 바깥 고리는 어느 두 원 사이일까?",
+              "반지름 3 cm 원에서 반지름 2 cm 원을 빼.",
+              "(9 − 4) × 3.14."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**15.7** cm²."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "한 변이 10 cm 인 정사각형 안에 꼭 맞는 원을 그리고, 그 원 안에 꼭 맞는 정사각형을 그렸어. 안쪽 정사각형의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 50
+            },
+            "hints": [
+              "안쪽 정사각형의 대각선이 원의 지름 10 cm.",
+              "정사각형을 대각선 두 개로 나누면 직각삼각형 4 개.",
+              "10 × 10 ÷ 2."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "**50** cm²."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
