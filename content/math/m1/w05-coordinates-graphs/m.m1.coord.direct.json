@@ -1,0 +1,623 @@
+{
+  "id": "m.m1.coord.direct",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "change-relation",
+  "title": "정비례 관계와 그래프",
+  "summary": "x 의 값이 2 배, 3 배, 4 배, … 로 변할 때 y 의 값도 2 배, 3 배, 4 배, … 로 변하면 y 는 x 에 정비례한다. 이때 관계식은 y = ax (a ≠ 0) 이다. y = ax 의 그래프는 원점을 지나는 직선이고, a > 0 이면 제1·3사분면, a < 0 이면 제2·4사분면을 지난다.",
+  "prerequisites": [
+    "m.m1.coord.plane",
+    "m.e6.prop.proportion"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**정비례**: x 가 2 배, 3 배 … 가 되면 y 도 2 배, 3 배 …. 식은 **y = ax** (a ≠ 0)."
+        },
+        {
+          "type": "text",
+          "md": "y = ax 에서 x ≠ 0 이면 **$\\frac{y}{x} = a$** 로 일정해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "y 가 x 에 정비례하는 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "y = 3x",
+              "y = x + 3",
+              "$y = \\frac{3}{x}$"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "x 가 1, 2 일 때 y 가 2 배가 되는지 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "direct-as-increase"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "y 가 x 에 정비례하고 x = 2 일 때 y = 10 이야. x = 5 일 때 y 는?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "hints": [
+            "a = 10 ÷ 2."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "y = −4x 에서 x = −3 일 때 y 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 12,
+            "signed": true
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**y = ax 의 그래프**: 원점을 지나는 직선. a > 0 이면 오른쪽 위로(제1·3사분면), a < 0 이면 오른쪽 아래로(제2·4사분면)."
+        },
+        {
+          "type": "visual",
+          "tool": "coord-plane",
+          "config": {
+            "xMin": -4,
+            "xMax": 4,
+            "yMin": -4,
+            "yMax": 4,
+            "curves": [
+              {
+                "kind": "direct",
+                "a": 2
+              }
+            ],
+            "points": [
+              {
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "그림은 원점과 점 (1, 2) 를 지나는 직선이야. 이 그래프의 식을 골라 봐.",
+          "visual": {
+            "type": "visual",
+            "tool": "coord-plane",
+            "config": {
+              "xMin": -4,
+              "xMax": 4,
+              "yMin": -4,
+              "yMax": 4,
+              "curves": [
+                {
+                  "kind": "direct",
+                  "a": 2
+                }
+              ],
+              "points": [
+                {
+                  "x": 1,
+                  "y": 2
+                }
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "y = 2x",
+              "y = x + 2",
+              "$y = \\frac{1}{2}x$"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "a = y ÷ x."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "direct-ratio-wrong"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "y = −3x 의 그래프가 지나는 사분면을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "제2사분면과 제4사분면",
+              "제1사분면과 제3사분면",
+              "제1사분면과 제2사분면"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "quadrant-sign-wrong"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "정비례 관계 y = ax 의 그래프가 항상 원점을 지나는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "x = 0 을 넣으면 y = 0 이라고 했나요?",
+              "a 가 무엇이든 그렇다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속 정비례를 찾아보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "휘발유 1 L 로 15 km 를 가는 자동차가 x L 로 y km 를 가. y = ax 일 때 a 는?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "분속 70 m 로 걸을 때 x 분 동안 걸은 거리를 y m 라 해. 40 분 동안 걷는 거리는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2800
+          }
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "굵기가 일정한 철사 3 m 의 무게가 120 g 이야. 무게가 길이에 정비례할 때 이 철사 7 m 의 무게는 몇 g 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 280
+          },
+          "hints": [
+            "1 m 에 40 g."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "점을 지나는 조건으로 a 를 구해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "y 가 x 에 정비례하고 x = 6 일 때 y = −4 야. y = ax 에서 a 를 기약분수로 써 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              -2,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "signed": true
+          },
+          "hints": [
+            "a = y ÷ x = −4 ÷ 6."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "y = ax 의 그래프가 점 (4, 12) 를 지날 때 a 는?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "y = −2x 의 그래프가 점 (a, 8) 을 지날 때 a 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -4,
+            "signed": true
+          },
+          "hints": [
+            "8 = −2a."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "가로가 x cm, 세로가 6 cm 인 직사각형의 넓이를 y cm² 라 하면 y = 6x 야. 넓이가 54 cm² 일 때 가로는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          }
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "y 가 x 에 정비례하지 않는 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "한 변이 x cm 인 정사각형의 넓이 y cm²",
+              "한 개에 500 원인 빵 x 개의 값 y 원",
+              "시속 60 km 로 x 시간 동안 간 거리 y km"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "각각 식으로 써 봐.",
+            "y = x² 은 y = ax 꼴이 아니야."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "한 그래프 위의 두 점."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "y = ax 의 그래프가 두 점 (2, 6), (b, 15) 를 지날 때 b 는?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "a = 3."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "y = ax 의 그래프가 두 점 (−2, 6), (k, −9) 를 지날 때 k 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "a = 6 ÷ (−2) = −3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "요리 재료 늘리기",
+      "md": "2 인분 요리에 쌀 300 g 이 든다면 6 인분에는 900 g 이 들어. 사람 수가 3 배가 되면 재료도 3 배. 요리사는 정비례를 이용해 재료의 양을 정해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "그림자로 높이 재기",
+      "md": "햇빛이 비칠 때 같은 시각, 같은 곳에서는 물체의 높이와 그림자 길이가 정비례해. 1 m 막대의 그림자가 0.8 m 일 때 그림자가 12 m 인 나무의 높이는 얼마일까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "direct-as-increase",
+      "description": "x 가 늘 때 y 가 늘기만 하면 정비례라고 생각함",
+      "hint": "x 가 2 배, 3 배가 될 때 y 도 2 배, 3 배가 되는지 표로 확인하게 한다."
+    },
+    {
+      "id": "direct-ratio-wrong",
+      "description": "y = ax 에서 a 를 x ÷ y 로 구함",
+      "hint": "y = ax 이므로 a = y ÷ x 임을 점 하나를 대입해 확인하게 한다."
+    },
+    {
+      "id": "quadrant-sign-wrong",
+      "description": "사분면마다 x 좌표·y 좌표의 부호를 헷갈림",
+      "hint": "제1사분면부터 시계 반대 방향으로 돌며 (+, +), (−, +), (−, −), (+, −) 를 써 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "그래프와 **도형**을 함께."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "y = 2x 의 그래프 위의 점 A 의 x 좌표가 3 이야. 점 A 에서 x 축에 수선을 그어 만나는 점을 B 라 할 때 삼각형 AOB 의 넓이는? (O 는 원점)",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "A(3, 6).",
+              "B(3, 0).",
+              "밑변 3, 높이 6."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**9**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "물통에 1 분에 a L 씩 물을 넣으면 x 분 후 물의 양 y L 는 y = ax 야. 5 분 후 물이 35 L 였다면 98 L 가 되는 것은 처음 넣은 지 몇 분 후일까?",
+            "answer": {
+              "kind": "number",
+              "value": 14
+            },
+            "hints": [
+              "a = 7.",
+              "98 = 7x.",
+              "x = 14."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**14** 분 후."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "y = ax 의 그래프가 두 점 (2, 3) 과 (2, 9) 를 이은 선분과 만나게 하는 자연수 a 는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "x = 2 일 때 y = 2a.",
+              "3 ≤ 2a ≤ 9.",
+              "a = 2, 3, 4."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**3** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "직선이 **나누는** 넓이."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "두 그래프 y = 3x, y = x 와 x = 4 인 세로선으로 둘러싸인 삼각형의 넓이는?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "꼭짓점 (0, 0), (4, 12), (4, 4).",
+              "세로 변 길이 8.",
+              "높이 4."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "8 × 4 ÷ 2 = **16**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "y = ax 의 그래프가 네 점 (1, 1), (4, 1), (4, 4), (1, 4) 로 만든 정사각형과 만나게 하는 a 의 값 중 가장 큰 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "a 가 클수록 가파른 직선.",
+              "가장 가파르게 지나는 꼭짓점은?",
+              "(1, 4)."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "**4**."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "두 점 A(6, 0), B(6, 8) 이 있어. 원점 O 를 지나는 y = ax 의 그래프가 삼각형 OAB 의 넓이를 이등분할 때 a 를 기약분수로 써 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                2,
+                3
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "signed": true
+            },
+            "hints": [
+              "넓이를 이등분하려면 AB 를 이등분해야 해(높이가 같으니까).",
+              "AB 의 가운데 점 (6, 4).",
+              "a = 4 ÷ 6."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "$a = \\frac{2}{3}$."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 그래프 위의 **정수점**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "y = ax 의 그래프가 점 (3, 2) 를 지나. 이 그래프 위의 점 중 x 좌표, y 좌표가 모두 −30 이상 30 이하의 정수인 점은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 21
+            },
+            "hints": [
+              "y = $\\frac{2}{3}$x.",
+              "x 가 3 의 배수여야 y 가 정수.",
+              "−30, −27, …, 30."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**21** 개."
+          },
+          {
+            "id": "g3-2",
+            "type": "fraction",
+            "prompt": "네 점 O(0, 0), A(12, 0), B(12, 8), C(0, 8) 로 만든 직사각형이 있어. y = ax 의 그래프가 변 AB 와 만나고 직사각형의 넓이를 1 : 3 으로 나눌 때 a 를 기약분수로 써 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                3
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "signed": true
+            },
+            "hints": [
+              "작은 쪽은 삼각형, 넓이 24.",
+              "AB 와 만나는 점 (12, 12a).",
+              "12 × 12a ÷ 2 = 24."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "$a = \\frac{1}{3}$."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "y = ax (a > 0) 의 그래프가 네 점 (2, 2), (6, 2), (6, 6), (2, 6) 으로 만든 정사각형과 만나게 하는 a 의 범위를 p ≤ a ≤ q 라 할 때 p × q 는?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "가장 완만하게 지나는 꼭짓점은 (6, 2).",
+              "가장 가파르게 지나는 꼭짓점은 (2, 6).",
+              "p = $\\frac{1}{3}$, q = 3."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "**1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

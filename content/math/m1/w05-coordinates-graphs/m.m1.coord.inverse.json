@@ -1,0 +1,606 @@
+{
+  "id": "m.m1.coord.inverse",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "change-relation",
+  "title": "반비례 관계와 그래프",
+  "summary": "x 의 값이 2 배, 3 배, 4 배, … 로 변할 때 y 의 값이 1/2 배, 1/3 배, 1/4 배, … 로 변하면 y 는 x 에 반비례한다. 이때 관계식은 y = a/x (a ≠ 0) 이고 xy = a 로 일정하다. 그래프는 좌표축에 가까워지면서 한없이 뻗어 나가는 한 쌍의 곡선이며, a > 0 이면 제1·3사분면, a < 0 이면 제2·4사분면에 있다.",
+  "prerequisites": [
+    "m.m1.coord.direct"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**반비례**: x 가 2 배, 3 배 … 가 되면 y 는 $\\frac{1}{2}$ 배, $\\frac{1}{3}$ 배 …. 식은 **$y = \\frac{a}{x}$** (a ≠ 0)."
+        },
+        {
+          "type": "text",
+          "md": "반비례이면 **xy = a** 로 일정해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "y 가 x 에 반비례하는 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$y = \\frac{6}{x}$",
+              "y = 6 − x",
+              "y = 6x"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "x 와 y 를 곱한 값이 일정한지 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "inverse-as-decrease"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "y 가 x 에 반비례하고 x = 2 일 때 y = 12 야. x = 6 일 때 y 는?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "a = 2 × 12."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$y = -\\frac{12}{x}$ 에서 x = −4 일 때 y 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**$y = \\frac{a}{x}$ 의 그래프**: 원점에 대하여 대칭인 한 쌍의 매끄러운 곡선. 좌표축과 만나지 않아. a > 0 이면 제1·3사분면, a < 0 이면 제2·4사분면."
+        },
+        {
+          "type": "visual",
+          "tool": "coord-plane",
+          "config": {
+            "xMin": -6,
+            "xMax": 6,
+            "yMin": -6,
+            "yMax": 6,
+            "curves": [
+              {
+                "kind": "inverse",
+                "a": 6
+              }
+            ],
+            "points": [
+              {
+                "x": 2,
+                "y": 3
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "그림의 곡선은 점 (2, 3) 을 지나는 반비례 그래프야. 그래프의 식을 골라 봐.",
+          "visual": {
+            "type": "visual",
+            "tool": "coord-plane",
+            "config": {
+              "xMin": -6,
+              "xMax": 6,
+              "yMin": -6,
+              "yMax": 6,
+              "curves": [
+                {
+                  "kind": "inverse",
+                  "a": 6
+                }
+              ],
+              "points": [
+                {
+                  "x": 2,
+                  "y": 3
+                }
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$y = \\frac{6}{x}$",
+              "$y = \\frac{3}{2}x$",
+              "$y = \\frac{3}{2x}$"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "a = x × y."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "inverse-a-wrong"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "$y = -\\frac{8}{x}$ 의 그래프가 지나는 사분면을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "제2사분면과 제4사분면",
+              "제1사분면과 제3사분면",
+              "제3사분면과 제4사분면"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "quadrant-sign-wrong"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "반비례 관계 $y = \\frac{a}{x}$ 의 그래프가 좌표축과 만나지 않는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "x 는 0 이 될 수 없다고 했나요?",
+              "y 도 0 이 될 수 없다고 했나요(xy = a ≠ 0)?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속 반비례를 찾아보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "넓이가 36 cm² 인 직사각형의 가로를 x cm, 세로를 y cm 라 해. 가로가 9 cm 일 때 세로는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "240 km 를 시속 x km 로 가면 y 시간 걸려. 시속 80 km 로 가면 몇 시간 걸릴까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          }
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "톱니가 30 개인 톱니바퀴 A 가 1 분에 8 번 돌 때, A 와 맞물린 톱니가 x 개인 톱니바퀴 B 는 1 분에 y 번 돌아. B 의 톱니가 20 개이면 B 는 1 분에 몇 번 돌까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "맞물린 톱니 수는 같아: 30 × 8 = 20 × y."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "점을 지나는 조건과 xy = a 를 이용해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$y = \\frac{a}{x}$ 의 그래프가 점 (3, 4) 를 지날 때 a 는?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$y = -\\frac{18}{x}$ 의 그래프가 점 (a, 6) 을 지날 때 a 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$y = \\frac{24}{x}$ 의 그래프 위의 점 중 x 좌표, y 좌표가 모두 자연수인 점은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "x 는 24 의 약수."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "물탱크에 1 시간에 20 L 씩 물을 넣으면 가득 채우는 데 12 시간 걸려. 8 시간 만에 가득 채우려면 1 시간에 몇 L 씩 넣어야 할까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "물탱크 전체는 240 L.",
+            "넣는 양 × 시간 = 240."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "y 가 x 에 반비례하지 않는 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "둘레가 20 cm 인 직사각형의 가로 x cm 와 세로 y cm",
+              "넓이가 20 cm² 인 직사각형의 가로 x cm 와 세로 y cm",
+              "20 km 를 시속 x km 로 갈 때 걸리는 시간 y 시간"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "각각 식으로 써 봐.",
+            "둘레가 20 이면 y = 10 − x."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "한 그래프 위의 점과 넓이."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$y = \\frac{a}{x}$ 의 그래프가 두 점 (2, 9), (b, 3) 을 지날 때 b 는?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "a = 18."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$y = \\frac{12}{x}$ 의 그래프 위의 제1사분면의 점 P 에서 x 축, y 축에 각각 수선을 그었을 때, 두 수선과 두 좌표축으로 둘러싸인 직사각형의 넓이는?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "P(x, y) 이면 넓이는 x × y."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "보일의 법칙",
+      "md": "약 350 년 전 영국의 보일은 온도가 같을 때 기체의 부피가 압력에 반비례한다는 것을 실험으로 밝혔어. 주사기 끝을 막고 피스톤을 누르면 점점 누르기 힘들어지는 것도 이 때문이야.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Boyle%27s_law"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "톱니바퀴 퍼즐",
+      "md": "톱니가 12 개, 18 개, 24 개인 톱니바퀴 세 개가 차례로 맞물려 있어. 첫째 톱니바퀴가 6 번 돌면 셋째 톱니바퀴는 몇 번 돌까? 가운데 톱니바퀴는 답에 영향을 줄까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "inverse-as-decrease",
+      "description": "x 가 늘 때 y 가 줄기만 하면 반비례라고 생각함",
+      "hint": "x 가 2 배, 3 배가 될 때 y 가 1/2 배, 1/3 배가 되는지, xy 가 일정한지 확인하게 한다."
+    },
+    {
+      "id": "inverse-a-wrong",
+      "description": "y = a/x 에서 a 를 y ÷ x 나 x ÷ y 로 구함",
+      "hint": "y = a/x 이면 a = xy 임을 점 하나를 대입해 확인하게 한다."
+    },
+    {
+      "id": "quadrant-sign-wrong",
+      "description": "사분면마다 x 좌표·y 좌표의 부호를 헷갈림",
+      "hint": "제1사분면부터 시계 반대 방향으로 돌며 (+, +), (−, +), (−, −), (+, −) 를 써 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "두 그래프가 **만나는** 점."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$y = \\frac{a}{x}$ 와 y = 2x 의 그래프가 점 (3, b) 에서 만날 때 a 는?",
+            "answer": {
+              "kind": "number",
+              "value": 18
+            },
+            "hints": [
+              "점 (3, b) 는 y = 2x 위에 있어.",
+              "b = 6.",
+              "a = 3 × 6."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**18**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$y = \\frac{36}{x}$ 의 그래프 위의 점 중 x 좌표, y 좌표가 모두 정수인 점은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 18
+            },
+            "hints": [
+              "x 는 36 의 약수이거나 그 음수.",
+              "36 의 약수는 9 개.",
+              "음수 쪽도 9 개."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**18** 개."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$y = \\frac{a}{x}$ 의 그래프 위의 두 점 A(2, 6), B(4, k) 에서 k 는?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "a = 12.",
+              "4k = 12.",
+              "k = 3."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "반비례 그래프와 **넓이**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "$y = \\frac{8}{x}$ 의 그래프 위의 두 점 A(2, 4), B(4, 2) 와 원점 O 를 꼭짓점으로 하는 삼각형 OAB 의 넓이는?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "가로 4, 세로 4 인 정사각형에서 빼 봐.",
+              "빼는 삼각형: 4, 4, 2.",
+              "16 − 4 − 4 − 2."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**6**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$y = \\frac{12}{x}$ (x > 0) 의 그래프 위의 점 P 에서 x 축에 수선을 그어 만나는 점을 Q 라 할 때 삼각형 OPQ 의 넓이는? (O 는 원점)",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "P(x, y) 이면 OQ = x, PQ = y.",
+              "넓이 = xy ÷ 2.",
+              "xy = 12."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**6**, P 가 어디에 있어도 같아."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "$y = \\frac{a}{x}$ (x > 0) 의 그래프가 네 점 (1, 1), (3, 1), (3, 3), (1, 3) 으로 만든 정사각형과 만나게 하는 자연수 a 는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "정사각형 안의 점에서 xy 가 될 수 있는 값은?",
+              "가장 작은 값 1 × 1, 가장 큰 값 3 × 3.",
+              "1 부터 9 까지."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**9** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! xy 가 **일정**할 때."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "x, y 가 자연수이고 $y = \\frac{60}{x}$ 일 때 x + y 의 값 중 가장 작은 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "곱이 60 인 두 자연수.",
+              "두 수가 가까울수록 합이 작아.",
+              "6 × 10."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**16**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$y = \\frac{6}{x}$ 의 그래프와 $y = -\\frac{6}{x}$ 의 그래프 위의 점 중 x 좌표, y 좌표가 모두 정수인 점은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "6 의 약수는 1, 2, 3, 6.",
+              "한 그래프마다 x 가 양수·음수인 경우.",
+              "4 × 2 × 2."
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "**16** 개."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "k > 1 일 때 $y = \\frac{k}{x}$ 의 그래프 위의 두 점 A(1, k), B(k, 1) 과 원점 O 를 꼭짓점으로 하는 삼각형 OAB 의 넓이가 12 야. k 는?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "가로 k, 세로 k 인 정사각형에서 세 삼각형을 빼.",
+              "빼는 넓이: k ÷ 2, k ÷ 2, (k − 1)² ÷ 2.",
+              "정리하면 (k² − 1) ÷ 2 = 12."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "k² = 25, **5**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

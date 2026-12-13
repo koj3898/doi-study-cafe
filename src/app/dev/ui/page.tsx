@@ -128,6 +128,15 @@ export default function UiGallery() {
         </Card>
       </Section>
 
+      <Section title="시각 도구: 좌표평면 (T44)">
+        <Card data-testid="demo-coord-plane">
+          <VisualRenderer block={{ type: "visual", tool: "coord-plane", config: { xMin: -5, xMax: 5, yMin: -5, yMax: 5, points: [{ x: 2, y: 3, label: "A" }, { x: -3, y: -1, label: "B" }], curves: [{ kind: "inverse", a: 4 }] } }} />
+        </Card>
+        <Card data-testid="demo-coord-life">
+          <VisualRenderer block={{ type: "visual", tool: "coord-plane", config: { xMin: 0, xMax: 60, yMin: 0, yMax: 3000, xStep: 10, yStep: 500, xLabel: "시간(분)", yLabel: "거리(m)", polylines: [{ points: [[0, 0], [20, 1500], [30, 1500], [60, 3000]] }] } }} />
+        </Card>
+      </Section>
+
       <Section title="예시 노드(약분)의 시각 자료 그대로">
         {nodeVisuals.map((block, i) => (
           <Card key={i}>
