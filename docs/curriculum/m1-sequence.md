@@ -50,3 +50,12 @@
 | 2 | m.m1.expr.value | 식의 값 | 1, m.m1.int.mixed |
 | 3 | m.m1.expr.terms | 다항식과 일차식 | 1 |
 | 4 | m.m1.expr.linear-calc | 일차식의 계산 | 3, m.m1.int.mixed |
+
+## 4단원 일차방정식 노드
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.m1.eq.meaning | 방정식과 항등식 | m.m1.expr.value |
+| 2 | m.m1.eq.properties | 등식의 성질 | 1 |
+| 3 | m.m1.eq.solve | 일차방정식의 풀이 | 2, m.m1.expr.linear-calc |
+| 4 | m.m1.eq.apply | 일차방정식의 활용 | 3 |
