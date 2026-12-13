@@ -240,7 +240,7 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
           <Card className="flex flex-col gap-5">
             {state.round === 2 && <p className="font-semibold text-retry">틀렸던 문제를 한 번 더 풀어 보자!</p>}
             {problem.visual ? (
-              <VisualRenderer block={problem.visual} />
+              <VisualRenderer key={`${state.round}-${problem.id}`} block={problem.visual} />
             ) : stageData.intro.some((b) => b.type === "visual") ? (
               <IntroBlocks blocks={stageData.intro.filter((b): b is VisualBlock => b.type === "visual")} />
             ) : (
