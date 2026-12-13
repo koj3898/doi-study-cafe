@@ -1,0 +1,596 @@
+{
+  "id": "m.e6.ratio.rate",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e6",
+  "domain": "change-relation",
+  "title": "비율",
+  "summary": "기준량에 대한 비교하는 양의 크기를 비율이라 한다. 비율 = (비교하는 양) ÷ (기준량)이고 분수나 소수로 나타낸다. 걸린 시간에 대한 간 거리, 넓이에 대한 인구처럼 생활 곳곳에 쓰인다.",
+  "prerequisites": [
+    "m.e6.ratio.compare",
+    "m.e6.ddiv.whole-whole"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**비율** = (비교하는 양) ÷ (기준량). 비 3 : 5 의 비율은 3 ÷ 5 = $\\frac{3}{5}$ = **0.6**."
+        },
+        {
+          "type": "text",
+          "md": "비율은 분수로도, 소수로도 나타낼 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "비 3 : 5 의 비율을 분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              5
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "비교하는 양 ÷ 기준량.",
+            "3 ÷ 5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                5,
+                3
+              ],
+              "misconception": "ratio-order-swap"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "비 1 : 4 의 비율을 소수로 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.25
+          },
+          "hints": [
+            "1 ÷ 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "ratio-order-swap"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "비 7 : 10 의 비율을 소수로 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.7
+          },
+          "hints": [
+            "7 ÷ 10."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "기준량이 분모, 비교하는 양이 분자로 가. 거꾸로 나누면 전혀 다른 수가 돼."
+        },
+        {
+          "type": "text",
+          "md": "비교하는 양이 기준량보다 작으면 비율은 1 보다 작고, 크면 1 보다 커."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "비 2 : 5 의 비율을 소수로 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.4
+          },
+          "wrongAnswers": [
+            {
+              "value": 2.5,
+              "misconception": "ratio-order-swap"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "fraction",
+          "prompt": "9 에 대한 6 의 비의 비율을 기약분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "9 가 기준량.",
+            "$\\frac{6}{9}$ 를 약분해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                3,
+                2
+              ],
+              "misconception": "ratio-order-swap"
+            },
+            {
+              "value": [
+                9,
+                6
+              ],
+              "misconception": "ratio-order-swap"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "비율이 1 보다 큰 비와 1 보다 작은 비를 하나씩 만들고, 왜 그런지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "비교하는 양이 기준량보다 크면 비율이 1 보다 크다고 했나요?",
+              "두 가지 예를 모두 들었나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "타율, 걸린 시간에 대한 간 거리(빠르기), 넓이에 대한 인구(인구 밀도)가 모두 비율이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "어떤 타자가 타석에 20번 서서 안타를 7번 쳤어. 타석 수에 대한 안타 수의 비율을 소수로 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.35
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "버스가 2시간 동안 150 km 를 갔어. 걸린 시간에 대한 간 거리의 비율은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 75
+          },
+          "hints": [
+            "150 ÷ 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 148,
+              "misconception": "ratio-as-difference"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "fraction",
+          "prompt": "가로가 8 cm, 세로가 6 cm 인 직사각형에서 가로에 대한 세로의 비율을 기약분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              4
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "wrongAnswers": [
+            {
+              "value": [
+                4,
+                3
+              ],
+              "misconception": "ratio-order-swap"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "비율, 기준량, 비교하는 양 중 두 가지를 알면 나머지 하나를 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "비 13 : 20 의 비율을 소수로 나타내 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.65
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "기준량이 8 이고 비율이 0.75 인 비에서 비교하는 양은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "비교하는 양 = 기준량 × 비율."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "비교하는 양이 9 이고 비율이 0.6 인 비에서 기준량은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "기준량 = 비교하는 양 ÷ 비율.",
+            "9 ÷ 0.6 은 90 ÷ 6 과 같아."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "비율이 1 보다 큰 비를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "3 : 4",
+              "5 : 4",
+              "4 : 5"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "ratio-order-swap"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "넓이가 4 km² 인 마을에 3000명이 살아. 넓이에 대한 인구의 비율은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 750
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "비율로 두 상황을 비교해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "비율이 0.125 이고 기준량이 40 인 비의 비교하는 양은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          }
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "A 팀은 5경기 중 3경기, B 팀은 8경기 중 5경기를 이겼어. 경기 수에 대한 이긴 경기 수의 비율이 더 큰 팀은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "A 팀",
+              "B 팀",
+              "같다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "3 ÷ 5 와 5 ÷ 8 을 소수로 바꿔 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "야구 기록원의 타율 계산",
+      "md": "야구 경기장에는 모든 타석과 안타를 기록하는 기록원이 있어. 타율은 타수에 대한 안타 수의 비율이고, 보통 소수 셋째 자리까지 나타내. 타율 0.300 은 10번 중 3번꼴로 안타를 쳤다는 뜻이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "빠르기 비교 놀이",
+      "md": "가족과 함께 10초 동안 몇 걸음을 걷는지, 20초 동안 몇 번 줄넘기를 하는지 세어 봐. 걸린 시간에 대한 횟수의 비율을 구해 보면 시간이 달라도 빠르기를 비교할 수 있어. 어제의 나와 오늘의 나를 비교해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "ratio-order-swap",
+      "description": "비교하는 양과 기준량을 바꾸어 생각함 (3 : 5 의 기준량을 3 으로)",
+      "hint": "'~에 대한' 앞에 오는 것이 기준량, 비의 뒤쪽 수라는 것을 짚어 준다."
+    },
+    {
+      "id": "ratio-as-difference",
+      "description": "몇 배인지 물었는데 뺄셈으로 차를 구함",
+      "hint": "'몇 배'는 나눗셈, '몇 더 많은지'는 뺄셈이라는 것을 비교하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "비율로 **비교**하고 **거꾸로** 구해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "비율이 0.4 이고 비교하는 양과 기준량이 모두 자연수인 비 중에서, 기준량이 1 부터 20 까지인 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "0.4 = $\\frac{2}{5}$.",
+              "기준량이 5 의 배수여야 비교하는 양이 자연수야.",
+              "5, 10, 15, 20."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "2 : 5, 4 : 10, 6 : 15, 8 : 20 → **4**개."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "A 팀은 16경기 중 12경기, B 팀은 25경기 중 20경기를 이겼어. 경기 수에 대한 이긴 경기 수의 비율 중 더 큰 것을 소수로 나타내 봐.",
+            "answer": {
+              "kind": "number",
+              "value": 0.8
+            },
+            "hints": [
+              "각 팀의 비율을 구해 봐.",
+              "12 ÷ 16 과 20 ÷ 25.",
+              "0.75 와 0.8."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "A 0.75, B **0.8**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "비교하는 양과 기준량의 합이 36 이고 비율이 0.5 인 비의 기준량은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24
+            },
+            "hints": [
+              "비교하는 양은 기준량의 절반.",
+              "기준량 두 칸, 비교하는 양 한 칸.",
+              "36 은 세 칸."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "36 ÷ 3 × 2 = **24**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "비율이 같은 비를 **빠짐없이** 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "1 부터 9 까지의 숫자 카드 중 서로 다른 두 장으로 비 a : b 를 만들어. 비율이 0.5 인 비는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "b = a × 2.",
+              "b 가 9 이하여야 해.",
+              "a = 1, 2, 3, 4."
+            ],
+            "tags": [
+              "combinatorics",
+              "number-theory"
+            ],
+            "solution": "1 : 2, 2 : 4, 3 : 6, 4 : 8 → **4**개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "□ 가 1 부터 9 까지의 자연수일 때, 비 1 : □ 의 비율을 소수로 나타내면 나누어떨어지는(끝이 있는) 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "1 ÷ □ 를 하나씩 해 봐.",
+              "1 ÷ 3 은 끝나지 않아.",
+              "2 와 5 로만 이루어진 수가 나누어떨어져."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "□ = 1, 2, 4, 5, 8 → **5**개."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "비율이 0.6 인 비가 있어. 비교하는 양과 기준량에 똑같이 5 를 더했더니 비율이 0.7 이 되었어. 처음 기준량은 얼마일까? (비교하는 양과 기준량은 모두 자연수야.)",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "처음 비는 3 : 5, 6 : 10, 9 : 15, …",
+              "각각 5 를 더해 비율을 구해 봐.",
+              "14 : 20 의 비율은?"
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "9 : 15 → 14 : 20 = 0.7 → **15**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 비율 사이의 **관계**를 이용해."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "비율이 0.75 인 비에서 기준량과 비교하는 양의 차가 5 야. 기준량은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "비교하는 양은 기준량의 $\\frac{3}{4}$.",
+              "차는 기준량의 $\\frac{1}{4}$.",
+              "5 × 4."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "5 × 4 = **20**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "기준량이 1 부터 50 까지의 자연수이고 비교하는 양도 자연수일 때, 비율이 0.36 인 비는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "0.36 을 기약분수로 나타내 봐.",
+              "$\\frac{9}{25}$.",
+              "기준량이 25 의 배수."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "9 : 25, 18 : 50 → **2**개."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "두 비 A, B 의 기준량이 같아. A 의 비율은 $\\frac{3}{4}$, B 의 비율은 $\\frac{2}{3}$ 이고, 두 비교하는 양의 차가 2 야. 기준량은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24
+            },
+            "hints": [
+              "비교하는 양의 차 = 기준량 × ($\\frac{3}{4}$ − $\\frac{2}{3}$).",
+              "$\\frac{3}{4}$ − $\\frac{2}{3}$ = $\\frac{1}{12}$.",
+              "2 × 12."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "기준량의 $\\frac{1}{12}$ 이 2 → **24**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
