@@ -1,0 +1,697 @@
+{
+  "id": "m.m2.tri.right",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "geometry-measurement",
+  "title": "직각삼각형의 합동과 각의 이등분선",
+  "summary": "두 직각삼각형은 빗변의 길이와 한 예각의 크기가 각각 같으면 RHA 합동, 빗변의 길이와 다른 한 변의 길이가 각각 같으면 RHS 합동이다. 이를 이용하면 각의 이등분선 위의 한 점에서 그 각의 두 변까지의 거리는 같고, 거꾸로 각의 두 변에서 같은 거리에 있는 점은 그 각의 이등분선 위에 있다는 것을 보일 수 있다.",
+  "prerequisites": [
+    "m.m2.tri.isosceles"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "직각삼각형에서 직각의 맞은편 변을 **빗변**이라 해. R 은 직각(Right angle), H 는 빗변(Hypotenuse), A 는 각(Angle), S 는 변(Side)."
+        },
+        {
+          "type": "text",
+          "md": "**RHA 합동**: 빗변의 길이와 한 예각의 크기가 각각 같다.  \n**RHS 합동**: 빗변의 길이와 다른 한 변의 길이가 각각 같다."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "∠C = 90° 인 직각삼각형 ABC 의 빗변을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "변 AB",
+              "변 BC",
+              "변 CA"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "직각인 꼭짓점 C 의 맞은편 변이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hypotenuse-not-opposite-right"
+            },
+            {
+              "value": 2,
+              "misconception": "hypotenuse-not-opposite-right"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "∠C = ∠F = 90° 인 두 직각삼각형 ABC, DEF 에서 AB = DE, ∠A = ∠D 야. 두 삼각형은 어떤 합동일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "RHA 합동",
+              "RHS 합동",
+              "합동이라고 할 수 없다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "AB, DE 는 빗변이고 ∠A, ∠D 는 예각이야."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "∠C = ∠F = 90° 인 두 직각삼각형 ABC, DEF 에서 AB = DE, BC = EF 야. 두 삼각형은 어떤 합동일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "RHA 합동",
+              "RHS 합동",
+              "합동이라고 할 수 없다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "빗변과 다른 한 변이 같아."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**RHA** 직각삼각형에서 두 예각의 합은 90° 라 한 예각이 같으면 다른 예각도 같아. 그러면 빗변과 양 끝 각이 같으니 ASA 합동이야."
+        },
+        {
+          "type": "text",
+          "md": "**RHS** 두 삼각형을 같은 변끼리 맞붙이면 빗변 두 개가 만나 이등변삼각형이 생겨. 밑각이 같으니 RHA 합동이 돼."
+        },
+        {
+          "type": "text",
+          "md": "**각의 이등분선** ∠XOY 의 이등분선 위의 점 P 에서 두 변에 수선 PA, PB 를 내리면 △POA ≡ △POB (RHA) 라서 PA = PB. 거꾸로 PA = PB 이면 RHS 합동이라 P 는 이등분선 위에 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "두 직각삼각형이 반드시 합동인 경우를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "빗변의 길이와 다른 한 변의 길이가 각각 같다",
+              "두 예각의 크기가 각각 같다",
+              "넓이가 같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "각만 같으면 크기가 다른 삼각형도 돼."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "aaa-congruence"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "∠AOB 의 이등분선 위의 점 P 에서 두 변 OA, OB 에 내린 수선의 발을 각각 Q, R 이라 해. PQ = 5 cm, OQ = 12 cm 일 때 OR 의 길이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "△POQ 와 △POR 은 빗변 OP 가 공통이고 ∠POQ = ∠POR.",
+            "RHA 합동이야."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "∠XOY 의 이등분선 위의 한 점 P 에서 두 변 OX, OY 에 내린 수선의 길이가 같은 까닭을 합동으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "두 직각삼각형을 찾았나요?",
+              "빗변 OP 가 공통이고 한 예각이 같다고 했나요?",
+              "RHA 합동이라 대응변의 길이가 같다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "같은 거리에 있는 곳 찾기."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "두 직선 산책로가 한 점 O 에서 만나. 두 산책로까지의 거리가 같은 곳에 가로등을 세우려면 가로등은 어디에 있어야 할까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "두 산책로가 이루는 각의 이등분선 위",
+              "O 를 중심으로 하는 원 위",
+              "두 산책로 중 한쪽 위"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "두 변에서 같은 거리에 있는 점은 각의 이등분선 위에 있어."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "길이가 2.5 m 인 두 막대를 수직인 벽에 기대어 세웠어. 두 막대가 바닥과 이루는 각의 크기가 같고, 한 막대의 아래 끝은 벽에서 0.7 m 떨어져 있어. 다른 막대의 아래 끝은 벽에서 몇 m 떨어져 있을까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.7
+          },
+          "hints": [
+            "막대, 벽, 바닥이 직각삼각형을 만들어.",
+            "빗변(막대)과 한 예각이 같으니 RHA 합동."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "∠C = ∠F = 90° 인 두 삼각자 ABC, DEF 에서 빗변 AB = DE = 13 cm, AC = DF = 5 cm, BC = 12 cm 야. EF 의 길이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "빗변과 다른 한 변이 같으니 RHS 합동."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**수선을 내려** 합동인 직각삼각형을 만들어 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "그림처럼 ∠C = 90° 인 직각삼각형 ABC 에서 ∠A 의 이등분선이 변 BC 와 만나는 점을 D, D 에서 AB 에 내린 수선의 발을 E 라 해. AB = 10 cm, CD = 3 cm 일 때 삼각형 ABD 의 넓이는 몇 cm² 일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "coord-plane",
+            "config": {
+              "xMin": 0,
+              "xMax": 6.5,
+              "yMin": 0,
+              "yMax": 4.8,
+              "grid": false,
+              "axes": false,
+              "polylines": [
+                {
+                  "points": [
+                    [
+                      1,
+                      4.2
+                    ],
+                    [
+                      1,
+                      0.6
+                    ],
+                    [
+                      5.8,
+                      0.6
+                    ],
+                    [
+                      1,
+                      4.2
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      1,
+                      4.2
+                    ],
+                    [
+                      2.8,
+                      0.6
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      2.8,
+                      0.6
+                    ],
+                    [
+                      3.88,
+                      2.04
+                    ]
+                  ],
+                  "dashed": true
+                }
+              ],
+              "points": [
+                {
+                  "x": 1,
+                  "y": 4.2,
+                  "label": "A"
+                },
+                {
+                  "x": 1,
+                  "y": 0.6,
+                  "label": "C"
+                },
+                {
+                  "x": 5.8,
+                  "y": 0.6,
+                  "label": "B"
+                },
+                {
+                  "x": 2.8,
+                  "y": 0.6,
+                  "label": "D"
+                },
+                {
+                  "x": 3.88,
+                  "y": 2.04,
+                  "label": "E"
+                }
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "D 는 ∠A 의 이등분선 위의 점이라 DE = DC = 3 cm.",
+            "△ABD 의 밑변을 AB 로 보면 높이는 DE."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "∠B = 90° 인 직각삼각형 ABC 의 빗변 AC 위에 점 D 를 AD = AB 가 되게 잡고, D 에서 AC 에 수직인 직선이 변 BC 와 만나는 점을 E 라 해. BE = 4 cm, EC = 5 cm 일 때 DE 의 길이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "△ABE 와 △ADE 는 빗변 AE 가 공통.",
+            "AB = AD 이니 RHS 합동."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "∠B = ∠E = 90° 인 두 직각삼각형 ABC, DEF 에서 AB = DE, BC = EF 야. 두 삼각형이 합동인 까닭으로 알맞은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "SAS 합동: 두 변과 그 끼인각(직각)이 같다",
+              "RHS 합동",
+              "합동이 아니다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "AB, BC 는 직각을 낀 두 변이야. 빗변은 AC."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "rhs-without-hypotenuse"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "∠C = 90° 이고 CA = CB 인 직각이등변삼각형 ABC 의 꼭짓점 C 를 지나는 직선 l 이 삼각형의 바깥을 지나. 두 점 A, B 에서 l 에 내린 수선의 발을 각각 D, E 라 할 때 AD = 6 cm, BE = 4 cm 야. DE 의 길이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "∠ACD + ∠BCE = 90° 이고 ∠ACD + ∠CAD = 90°.",
+            "그래서 ∠CAD = ∠BCE, 빗변 CA = BC → RHA 합동.",
+            "CD = BE, CE = AD."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "∠XOY 의 내부의 한 점 P 에서 두 변 OX, OY 까지의 거리가 같아. ∠XOY = 64° 일 때 ∠POX 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 32
+          },
+          "hints": [
+            "P 는 ∠XOY 의 이등분선 위에 있어."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이를 두 가지로 나타내기."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "∠C = 90° 인 직각삼각형 ABC 에서 AC = 6 cm, BC = 8 cm, AB = 10 cm 야. ∠A 의 이등분선이 BC 와 만나는 점을 D 라 할 때 CD 의 길이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "D 에서 AB 까지의 거리도 CD 와 같아.",
+            "△ABC = △ACD + △ABD.",
+            "24 = 6 × CD ÷ 2 + 10 × CD ÷ 2."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "∠AOB 의 이등분선 위의 점 P 에서 OA, OB 에 내린 수선의 발이 Q, R 이야. ∠AOB = 70° 일 때 ∠QPR 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 110
+          },
+          "hints": [
+            "사각형 OQPR 의 네 각의 합은 360°.",
+            "∠Q = ∠R = 90°."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "목수의 직각 확인",
+      "md": "가구를 만드는 목수는 직사각형 틀의 두 대각선 길이를 재서 같으면 네 모서리가 직각이라고 판단해. 대각선으로 나뉜 직각삼각형들이 합동이 되는지 따지는 것과 같은 생각이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "같은 거리의 점",
+      "md": "종이에 각 하나를 그리고, 두 변까지 거리가 같은 점을 다섯 개 찍어 봐. 점들이 어떤 선 위에 놓이는지 확인하고, 그 까닭을 RHS 합동으로 말해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hypotenuse-not-opposite-right",
+      "description": "빗변을 직각의 맞은편 변이 아닌 다른 변으로 봄",
+      "hint": "직각 표시에서 화살표를 맞은편으로 그어 닿는 변이 빗변이라는 것을 확인하게 한다."
+    },
+    {
+      "id": "rhs-without-hypotenuse",
+      "description": "빗변이 아닌 두 변이 같을 때도 RHS 합동이라고 함",
+      "hint": "RHS 의 H 는 빗변이라는 것, 직각을 낀 두 변이 같으면 SAS 라는 것을 비교하게 한다."
+    },
+    {
+      "id": "aaa-congruence",
+      "description": "세 각의 크기가 같으면 합동이라고 생각함",
+      "hint": "크기만 다르고 모양이 같은 두 삼각형을 그려 비교하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "수선을 내려 **같은 길이**를 찾아."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "∠A = 90° 이고 AB = AC 인 직각이등변삼각형 ABC 에서 ∠B 의 이등분선이 변 AC 와 만나는 점을 D, D 에서 BC 에 내린 수선의 발을 E 라 해. BC = 12 cm 일 때 삼각형 DEC 의 둘레는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "△ABD ≡ △EBD (RHA): DE = DA, BE = BA.",
+              "DE + DC = DA + DC = AC = AB.",
+              "EC = BC − BE = BC − AB."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "(DE + DC) + EC = AB + (BC − AB) = BC = **12** cm."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "∠C = 90° 인 직각삼각형 ABC 에서 AC = 9 cm, BC = 12 cm, AB = 15 cm 야. ∠A 의 이등분선이 BC 와 만나는 점을 D 라 할 때 BD 의 길이는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7.5
+            },
+            "hints": [
+              "CD = x 라 하면 D 에서 AB 까지 거리도 x.",
+              "54 = 9x ÷ 2 + 15x ÷ 2.",
+              "x = 4.5."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "CD = 4.5, BD = 12 − 4.5 = **7.5** cm."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "∠XOY = 50° 의 두 변 위에 OA = OB 가 되게 점 A, B 를 잡았어. A 를 지나고 OX 에 수직인 직선과 B 를 지나고 OY 에 수직인 직선이 만나는 점을 P 라 할 때 ∠APB 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 130
+            },
+            "hints": [
+              "사각형 OAPB 에서 ∠A = ∠B = 90°.",
+              "네 각의 합은 360°.",
+              "(덤) △OAP ≡ △OBP (RHS) 라서 OP 는 ∠XOY 를 이등분해."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "360° − 90° − 90° − 50° = **130°**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**합동**을 찾아 넓이를 구하기."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "∠A = 90° 이고 AB = AC 인 직각이등변삼각형 ABC 의 꼭짓점 A 를 지나고 삼각형의 바깥을 지나는 직선 l 에, 두 점 B, C 에서 내린 수선의 발을 D, E 라 해. BD = 5 cm, CE = 3 cm 일 때 사각형 BDEC 의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 32
+            },
+            "hints": [
+              "△ABD ≡ △CAE (RHA): AD = CE, AE = BD.",
+              "DE = 3 + 5 = 8 cm.",
+              "BDEC 는 BD // CE 인 사다리꼴."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "(5 + 3) × 8 ÷ 2 = **32** cm²."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "∠C = 90° 이고 CA = CB 인 직각이등변삼각형 ABC 에서 ∠A 의 이등분선이 변 BC 와 만나는 점을 D 라 해. AB = 14 cm 일 때 AC + CD 의 길이는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 14
+            },
+            "hints": [
+              "D 에서 AB 에 수선 DE 를 내려 봐.",
+              "△ACD ≡ △AED: AE = AC, DE = DC.",
+              "△DEB 는 ∠B = 45° 인 직각이등변삼각형이라 EB = DE."
+            ],
+            "tags": [
+              "proof",
+              "geometry"
+            ],
+            "solution": "AB = AE + EB = AC + CD = **14** cm."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "∠XOY 의 이등분선 위의 점 P 에서 두 변 OX, OY 에 내린 수선의 발을 A, B 라 해. 사각형 OAPB 의 넓이가 60 cm² 이고 OA = 12 cm 일 때 PA 의 길이는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "△OAP ≡ △OBP 라서 넓이도 같아.",
+              "△OAP = 30 cm².",
+              "12 × PA ÷ 2 = 30."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "PA = **5** cm."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **방심**과 넓이 반쪽."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "∠A = 90° 이고 AB = AC = 8 cm 인 직각이등변삼각형 ABC 에서 빗변 BC 의 중점을 M 이라 해. 변 AB 위의 점 D 와 변 AC 위의 점 E 를 ∠DME = 90° 가 되게 잡을 때 사각형 ADME 의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "MA = MB = MC 이고 ∠MAB = ∠MCA = 45°, MA ⊥ BC.",
+              "∠AMD = ∠CME (둘 다 90° − ∠AME).",
+              "△AMD ≡ △CME (ASA) 라서 ADME = △AMC."
+            ],
+            "tags": [
+              "proof",
+              "geometry"
+            ],
+            "solution": "ADME = △AMC = △ABC ÷ 2 = 32 ÷ 2 = **16** cm² (D 의 위치와 상관없어)."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "∠C = 90° 인 직각삼각형 ABC 에서 AC = 8 cm, BC = 6 cm, AB = 10 cm 야. ∠B 의 이등분선이 변 AC 와 만나는 점을 D, D 에서 AB 에 내린 수선의 발을 E 라 할 때 삼각형 ADE 의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "BE = BC = 6 이라 AE = 4.",
+              "DC = DE = x: 24 = 6x ÷ 2 + 10x ÷ 2.",
+              "x = 3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "△ADE = 4 × 3 ÷ 2 = **6** cm²."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "삼각형 ABC 의 ∠B 의 외각의 이등분선과 ∠C 의 외각의 이등분선이 만나는 점을 P 라 해. ∠A = 50° 일 때 ∠BPC 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 65
+            },
+            "hints": [
+              "∠B 외각의 절반 = 90° − ∠B ÷ 2.",
+              "∠C 외각의 절반 = 90° − ∠C ÷ 2.",
+              "∠BPC = 180° − (두 절반의 합) = (∠B + ∠C) ÷ 2."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "(180° − 50°) ÷ 2 = **65°**. (P 는 세 직선 AB, BC, CA 에서 같은 거리에 있어.)"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
