@@ -1,0 +1,604 @@
+{
+  "id": "m.m1.cong.congruence",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "geometry-measurement",
+  "title": "삼각형의 합동 조건",
+  "summary": "모양과 크기가 같아 완전히 포개어지는 두 도형을 서로 합동이라 하고 △ABC ≡ △DEF 처럼 대응하는 꼭짓점의 순서를 맞추어 쓴다. 두 삼각형은 세 대응변의 길이가 각각 같을 때(SSS), 두 대응변의 길이와 그 끼인각의 크기가 각각 같을 때(SAS), 한 대응변의 길이와 그 양 끝 각의 크기가 각각 같을 때(ASA) 서로 합동이다.",
+  "prerequisites": [
+    "m.m1.cong.triangle",
+    "m.e5.sym.congruent-parts"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**△ABC ≡ △DEF**: A↔D, B↔E, C↔F 순서로 대응해. 대응변의 길이, 대응각의 크기가 각각 같아."
+        },
+        {
+          "type": "text",
+          "md": "**SSS** 합동: 세 대응변의 길이가 각각 같다."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "△ABC ≡ △DEF 일 때 변 BC 에 대응하는 변을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "EF",
+              "DE",
+              "DF"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "correspond-order-wrong"
+            },
+            {
+              "value": 2,
+              "misconception": "correspond-order-wrong"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "△ABC ≡ △DEF 이고 ∠B = 50° 일 때 ∠E 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 50
+          }
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "세 대응변의 길이가 각각 같은 두 삼각형에 대해 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "항상 합동이다",
+              "합동이 아닐 수도 있다",
+              "넓이만 같다"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**SAS** 합동: 두 대응변의 길이와 그 **끼인각**의 크기가 각각 같다. **ASA** 합동: 한 대응변의 길이와 그 **양 끝 각**의 크기가 각각 같다."
+        },
+        {
+          "type": "text",
+          "md": "세 각만 같으면 합동이 아닐 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "△ABC 와 △DEF 가 반드시 합동인 경우를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "AB = DE, BC = EF, ∠B = ∠E",
+              "∠A = ∠D, ∠B = ∠E, ∠C = ∠F",
+              "AB = DE, BC = EF, ∠A = ∠D"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "aaa-congruence"
+            },
+            {
+              "value": 2,
+              "misconception": "ssa-determines"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "AB = DE, ∠A = ∠D, ∠B = ∠E 일 때 △ABC ≡ △DEF 인 합동 조건을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "ASA",
+              "SAS",
+              "SSS"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "변 AB 의 양 끝 각."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "세 각의 크기가 각각 같아도 합동이 아닌 두 삼각형의 예를 들어 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "크기만 다르고 모양이 같은 삼각형을 들었나요?",
+              "합동은 크기까지 같아야 한다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속에서 합동을 이용해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "공장에서 삼각형 모양 부품이 설계도와 같은지 확인할 때, 세 변의 길이만 재어도 되는 까닭을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "SSS 합동 조건 때문에",
+              "세 각을 재기 어려워서",
+              "넓이가 같아지니까"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "강 건너 나무 A 까지의 거리를 재려고 해. 나무 A 바로 맞은편 강가의 점 B 에서 강가를 따라 20 m 걸어 점 C 에 막대를 꽂고, 같은 방향으로 20 m 더 걸어 점 D 에 갔어. D 에서 강가와 수직으로 걸어 나가다가 E 에서 막대 C 와 나무 A 가 일직선으로 보였고, DE = 35 m 였어. AB 는 강가와 수직이야. 나무 A 와 점 B 사이의 거리는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 35
+          },
+          "hints": [
+            "△ABC 와 △EDC 를 비교해.",
+            "BC = DC, ∠B = ∠D = 90°, ∠ACB = ∠ECD(맞꼭지각).",
+            "ASA 합동."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "△ABC ≡ △DEF 이고 AB = 5 cm, BC = 7 cm, DF = 6 cm 일 때 △DEF 의 둘레는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "DE = AB, EF = BC."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "합동인 삼각형을 찾아 각과 길이를 구해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "△ABC ≡ △DEF 이고 ∠A = 70°, ∠E = 45° 일 때 ∠F 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 65
+          },
+          "hints": [
+            "∠D = ∠A, ∠E = ∠B.",
+            "세 각의 합 180°."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "선분 AB 의 중점 M 을 지나고 AB 에 수직인 직선 위에 점 P 가 있어. △PAM ≡ △PBM 인 합동 조건을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "SAS",
+              "ASA",
+              "SSS"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "AM = BM, ∠PMA = ∠PMB = 90°, PM 은 공통."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "사각형 ABCD 에서 AB // DC 이고 AB = DC 야. 대각선 AC 를 그었을 때, AB = CD, ∠BAC = ∠DCA(엇각), AC 는 공통임을 이용하면 △ABC ≡ △CDA 야. 이때 쓴 합동 조건을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "SAS",
+              "ASA",
+              "SSS"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "두 변과 그 사이의 각."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "△ABC ≡ △DEF 이고 △ABC 의 넓이가 24 cm², BC = 8 cm 야. 점 D 에서 변 EF 까지의 거리는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "EF = BC = 8 cm, 넓이도 24 cm²."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "정사각형 ABCD 에서 대각선 AC 를 그었어. AB = AD, BC = DC, AC 는 공통임을 이용하면 △ABC ≡ △ADC 야. 이때 쓴 합동 조건을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "SSS",
+              "SAS",
+              "ASA"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "정삼각형 속 합동."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "정삼각형 ABC 의 변 BC 위에 점 D, 변 CA 위에 점 E 를 BD = CE 가 되게 잡았어. △ABD ≡ △BCE (SAS) 이고 ∠BAD = 20° 일 때 ∠CBE 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "A↔B, B↔C, D↔E 로 대응해."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "두 점 A, B 에서 같은 거리에 있는 점 P (PA = PB) 와 선분 AB 의 중점 M 이 있어. ∠PMA 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 90
+          },
+          "hints": [
+            "△PAM ≡ △PBM (SSS).",
+            "∠PMA = ∠PMB, 합이 180°."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "탈레스와 배까지의 거리",
+      "md": "약 2600 년 전 그리스의 탈레스는 바닷가에서 배까지의 거리를 합동인 삼각형을 이용해 알아냈다고 전해져. 직접 갈 수 없는 곳의 거리를 육지 위의 같은 삼각형으로 옮겨 잰 거야.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Thales_of_Miletus"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "합동으로 나누기",
+      "md": "정사각형 하나를 서로 합동인 4 개의 도형으로 나눠 봐. 정사각형 4 개, 삼각형 4 개 말고도 다른 방법이 있을까? 모눈종이에 그려 보자.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "correspond-order-wrong",
+      "description": "합동 기호에서 꼭짓점의 대응 순서를 무시함",
+      "hint": "△ABC ≡ △DEF 를 A↔D, B↔E, C↔F 로 적고 변도 그 순서로 짝짓게 한다."
+    },
+    {
+      "id": "aaa-congruence",
+      "description": "세 각의 크기가 같으면 합동이라고 생각함",
+      "hint": "크기만 다르고 모양이 같은 두 삼각형(확대한 삼각형)을 그려 비교하게 한다."
+    },
+    {
+      "id": "ssa-determines",
+      "description": "두 변과 끼인각이 아닌 각이 주어져도 삼각형이 하나로 정해진다고 생각함",
+      "hint": "각이 두 변 사이에 끼어 있는지 그림에 표시하고, 끼어 있지 않으면 두 가지로 그려질 수 있음을 작도해 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "정사각형과 정삼각형 속 **합동**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "정사각형 ABCD 의 변 BC 위에 점 E, 변 CD 위에 점 F 를 BE = CF 가 되게 잡았어. ∠BAE = 25° 일 때 ∠CBF 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 25
+            },
+            "hints": [
+              "△ABE 와 △BCF 를 비교해.",
+              "AB = BC, ∠ABE = ∠BCF = 90°, BE = CF.",
+              "SAS 합동."
+            ],
+            "tags": [
+              "geometry",
+              "proof"
+            ],
+            "solution": "△ABE ≡ △BCF 이므로 **25**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "정삼각형 ABC 의 세 변 AB, BC, CA 위에 AD = BE = CF 가 되게 점 D, E, F 를 잡았어. 삼각형 DEF 의 한 내각의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 60
+            },
+            "hints": [
+              "△ADF, △BED, △CFE 를 비교해.",
+              "세 삼각형은 SAS 합동.",
+              "DF = ED = FE."
+            ],
+            "tags": [
+              "geometry",
+              "proof"
+            ],
+            "solution": "△DEF 는 정삼각형, **60**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "△ABC ≡ △DEF 이고 AB = (2x + 1) cm, DE = (3x − 4) cm 일 때 x 는?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "AB 와 DE 는 대응변.",
+              "대응변의 길이는 같아.",
+              "2x + 1 = 3x − 4."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**5**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**겹친** 도형에서 합동 찾기."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "정사각형 ABCD 와 정사각형 CEFG 가 꼭짓점 C 를 공유하고 있어. △BCE ≡ △DCG (SAS) 이고 BE = 9 cm 일 때 DG 는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "BC = DC, CE = CG.",
+              "끼인각 ∠BCE = ∠DCG.",
+              "대응변 BE 와 DG."
+            ],
+            "tags": [
+              "geometry",
+              "proof"
+            ],
+            "solution": "**9** cm."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "정육각형의 꼭짓점 6 개 중 3 개를 골라 만든 삼각형 중 정삼각형은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "하나씩 건너뛴 꼭짓점 3 개.",
+              "시작하는 꼭짓점이 홀수 번째인지 짝수 번째인지.",
+              "2 가지."
+            ],
+            "tags": [
+              "geometry",
+              "combinatorics"
+            ],
+            "solution": "**2** 개."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "△ABC 에서 AB = AC 이고 ∠A 의 이등분선이 변 BC 와 만나는 점을 D 라 해. BC = 10 cm 일 때 BD 는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "△ABD 와 △ACD 를 비교해.",
+              "AB = AC, ∠BAD = ∠CAD, AD 는 공통.",
+              "SAS 합동이므로 BD = CD."
+            ],
+            "tags": [
+              "geometry",
+              "proof"
+            ],
+            "solution": "**5** cm."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 합동으로 **증명**하기."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "정사각형 ABCD 의 안쪽에 점 P 를 잡아 △PAB 가 정삼각형이 되게 했어. ∠PDC 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "AP = AB = AD.",
+              "∠PAD = 90° − 60° = 30°.",
+              "△APD 는 이등변삼각형: ∠ADP = 75°."
+            ],
+            "tags": [
+              "geometry",
+              "proof"
+            ],
+            "solution": "90 − 75 = **15**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "정삼각형 ABC 와 정삼각형 ADE 가 꼭짓점 A 를 공유하고 있어. △ABD ≡ △ACE (SAS) 일 때, 직선 BD 와 직선 CE 가 이루는 각 중 작은 쪽의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 60
+            },
+            "hints": [
+              "△ACE 는 △ABD 를 A 를 중심으로 60° 돌린 것.",
+              "돌린 선분은 원래 선분과 돌린 각만큼 기울어.",
+              "60°."
+            ],
+            "tags": [
+              "geometry",
+              "proof"
+            ],
+            "solution": "**60**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "정사각형 ABCD 의 변 BC 위에 점 E, 변 CD 위에 점 F 가 있고 ∠EAF = 45° 야. BE = 3 cm, DF = 4 cm 일 때 EF 는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "△ADF 를 A 를 중심으로 돌려 AD 가 AB 에 겹치게 해. F 가 옮겨 간 점을 F′ 라 해.",
+              "F′, B, E 는 일직선이고 BF′ = 4.",
+              "△AEF ≡ △AEF′ (SAS)."
+            ],
+            "tags": [
+              "geometry",
+              "proof"
+            ],
+            "solution": "EF = EF′ = 3 + 4 = **7** cm."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,603 @@
+{
+  "id": "m.m1.cong.triangle",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "geometry-measurement",
+  "title": "삼각형의 작도",
+  "summary": "삼각형 ABC 에서 한 각과 마주 보는 변을 그 각의 대변이라 한다. 세 변의 길이가 주어질 때 가장 긴 변의 길이가 나머지 두 변의 길이의 합보다 작아야 삼각형을 만들 수 있다. 세 변의 길이, 두 변의 길이와 그 끼인각의 크기, 한 변의 길이와 그 양 끝 각의 크기가 주어지면 삼각형이 하나로 정해진다.",
+  "prerequisites": [
+    "m.m1.cong.construct"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "삼각형 ABC 에서 ∠A 와 마주 보는 변 BC 를 ∠A 의 **대변**이라 해."
+        },
+        {
+          "type": "text",
+          "md": "**세 변의 조건**: (가장 긴 변) < (나머지 두 변의 합). 같으면 펴진 선분이 되어 삼각형이 안 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "삼각형 ABC 에서 ∠A 의 대변을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "BC",
+              "AB",
+              "AC"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "세 막대의 길이가 다음과 같을 때 삼각형을 만들 수 있는 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "3 cm, 4 cm, 5 cm",
+              "2 cm, 3 cm, 5 cm",
+              "1 cm, 2 cm, 4 cm"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "triangle-side-check"
+            },
+            {
+              "value": 2,
+              "misconception": "triangle-side-check"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "두 변의 길이가 4 cm, 7 cm 인 삼각형에서 나머지 한 변의 길이가 될 수 있는 자연수 중 가장 큰 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "나머지 변 < 4 + 7."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 11,
+              "misconception": "triangle-side-check"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**삼각형이 하나로 정해지는 경우**: ① 세 변 ② 두 변과 그 **끼인각** ③ 한 변과 그 **양 끝 각**."
+        },
+        {
+          "type": "text",
+          "md": "세 각만 같으면 크기가 다른 삼각형이 여러 개 생겨."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "삼각형 ABC 가 하나로 정해지는 경우를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "AB = 5 cm, BC = 6 cm, ∠B = 50°",
+              "AB = 5 cm, BC = 6 cm, ∠A = 50°",
+              "∠A = 50°, ∠B = 60°, ∠C = 70°"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "∠B 는 AB 와 BC 사이에 끼어 있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ssa-determines"
+            },
+            {
+              "value": 2,
+              "misconception": "aaa-congruence"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "두 변의 길이가 3 cm, 8 cm 인 삼각형에서 나머지 한 변의 길이가 자연수일 때 가능한 길이는 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "가장 긴 변이 8 일 때: 8 < 3 + x.",
+            "나머지 변이 가장 길 때: x < 11."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "세 각의 크기만 주어지면 삼각형이 하나로 정해지지 않는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "모양은 같고 크기가 다른 삼각형을 여럿 그릴 수 있다고 했나요?",
+              "예를 들었나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "막대, 마을, 지붕틀에서 삼각형을 생각해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "길이가 12 cm 인 막대를 세 조각으로 잘라 삼각형을 만들려고 해. 조각의 길이가 모두 자연수일 때 가장 긴 조각은 최대 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "가장 긴 조각 < 나머지 두 조각의 합.",
+            "가장 긴 조각이 6 이면 나머지 합도 6."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "지붕을 받치는 틀을 삼각형 모양으로 만드는 까닭으로 알맞은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "세 변의 길이가 정해지면 모양이 하나로 정해져 찌그러지지 않는다",
+              "세 각의 크기의 합이 180° 이다",
+              "변의 수가 가장 적어 예쁘다"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "세 마을 A, B, C 가 한 직선 위에 있지 않아. A 와 B 사이는 7 km, B 와 C 사이는 3 km 야. A 와 C 사이의 거리가 자연수(km)라면 가능한 거리는 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "7 − 3 < AC < 7 + 3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "조건을 확인해 삼각형을 세어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "세 변의 길이가 4 cm, 6 cm, x cm 인 삼각형에서 x 가 될 수 있는 자연수는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "6 − 4 < x < 6 + 4."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "길이가 2 cm, 3 cm, 4 cm, 5 cm 인 막대가 하나씩 있어. 이 중 세 개를 골라 만들 수 있는 삼각형은 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "세 개를 고르는 방법은 4 가지.",
+            "2, 3, 5 는 2 + 3 = 5."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "BC 의 길이와 ∠B, ∠C 의 크기가 주어질 때 삼각형 ABC 를 작도하려고 해. 가장 먼저 할 일로 알맞은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "길이가 BC 인 선분을 작도한다",
+              "∠A 를 작도한다",
+              "변 AB 를 작도한다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "주어진 변을 먼저 그어야 양 끝에 각을 옮길 수 있어."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "삼각형 ABC 가 하나로 정해지지 않는 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "AB = 4 cm, AC = 6 cm, ∠B = 40°",
+              "AB = 4 cm, BC = 6 cm, CA = 7 cm",
+              "BC = 5 cm, ∠B = 40°, ∠C = 60°"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "AB = 7 cm, BC = 3 cm, CA = 3 cm 인 삼각형 ABC 에 대해 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "만들 수 없다",
+              "하나로 정해진다",
+              "여러 개 만들 수 있다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "triangle-side-check"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "둘레가 정해진 삼각형을 세어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "둘레가 15 cm 이고 세 변의 길이가 모두 자연수(cm)인 삼각형은 몇 가지일까? (세 변의 길이가 같은 것끼리는 한 가지로 셈.)",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "가장 긴 변을 c 라 하면 c < 15 − c.",
+            "c 는 7 이하.",
+            "c = 7, 6, 5 일 때 각각 세어 봐."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "세 변의 길이가 x, x + 2, x + 5 인 삼각형이 있어. x 가 될 수 있는 가장 작은 자연수는?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "가장 긴 변은 x + 5.",
+            "x + 5 < x + (x + 2)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "트러스 다리",
+      "md": "철교나 크레인을 보면 삼각형이 줄지어 있는 뼈대가 많아. 이런 구조를 트러스라고 해. 세 변의 길이가 정해진 삼각형은 모양이 바뀌지 않아서 무거운 것을 받쳐도 잘 찌그러지지 않아.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "빨대 삼각형",
+      "md": "길이가 1 cm 부터 6 cm 까지인 빨대가 하나씩 있어. 세 개를 골라 삼각형을 만들 수 있는 방법을 모두 찾아봐. 몇 가지일까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "triangle-side-check",
+      "description": "가장 긴 변이 나머지 두 변의 합보다 작아야 한다는 조건을 확인하지 않거나, 같아도 된다고 생각함",
+      "hint": "가장 긴 변을 먼저 찾고, 나머지 두 변의 합과 비교해 '작다' 일 때만 삼각형이 된다는 것을 막대로 확인하게 한다."
+    },
+    {
+      "id": "ssa-determines",
+      "description": "두 변과 끼인각이 아닌 각이 주어져도 삼각형이 하나로 정해진다고 생각함",
+      "hint": "각이 두 변 사이에 끼어 있는지 그림에 표시하고, 끼어 있지 않으면 두 가지로 그려질 수 있음을 작도해 보게 한다."
+    },
+    {
+      "id": "aaa-congruence",
+      "description": "세 각의 크기가 같으면 합동이라고 생각함",
+      "hint": "크기만 다르고 모양이 같은 두 삼각형(확대한 삼각형)을 그려 비교하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "삼각형이 **되는지** 세어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "둘레가 12 cm 이고 세 변의 길이가 모두 자연수(cm)인 삼각형은 몇 가지일까? (세 변의 길이가 같은 것끼리는 한 가지로 셈.)",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "가장 긴 변 c < 12 − c.",
+              "c 는 5 이하.",
+              "c = 5: (2, 5, 5), (3, 4, 5). c = 4: (4, 4, 4)."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "**3** 가지."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "길이가 1 cm, 2 cm, 3 cm, 4 cm, 5 cm, 6 cm 인 막대가 하나씩 있어. 세 개를 골라 만들 수 있는 삼각형은 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "가장 긴 막대를 정하고 나머지 두 개를 골라.",
+              "가장 긴 것이 4: (2, 3, 4).",
+              "5: (2, 4, 5), (3, 4, 5). 6 일 때도 세어 봐."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "1 + 2 + 4 = **7** 가지."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "두 변의 길이가 3 cm, 7 cm 인 이등변삼각형의 둘레는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 17
+            },
+            "hints": [
+              "같은 두 변이 3 cm 라면 3, 3, 7.",
+              "3 + 3 < 7 이 아니야.",
+              "7, 7, 3."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**17** cm."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**이등변삼각형**과 조건."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "세 변의 길이가 모두 자연수이고 가장 긴 변의 길이가 6 인 삼각형은 몇 가지일까? (세 변의 길이가 같은 것끼리는 한 가지로 셈.)",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "나머지 두 변 a ≤ b ≤ 6, a + b > 6.",
+              "b = 6 이면 a = 1 부터 6.",
+              "b = 5, 4 일 때도 세어 봐."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "6 + 4 + 2 = **12** 가지."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "둘레가 20 cm 이고 세 변의 길이가 모두 자연수(cm)인 이등변삼각형은 몇 가지일까? (정삼각형이 될 수 없음.)",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "같은 두 변 a, 나머지 b: 2a + b = 20.",
+              "b < 2a.",
+              "a = 6, 7, 8, 9."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "**4** 가지."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "세 변의 길이가 x, 2x, 10 인 삼각형이 있어. x 가 될 수 있는 자연수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "10 < x + 2x.",
+              "2x < x + 10.",
+              "4 ≤ x ≤ 9."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**6** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 삼각형 **세기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "둘레가 24 cm 이고 세 변의 길이가 모두 자연수(cm)인 삼각형은 몇 가지일까? (세 변의 길이가 같은 것끼리는 한 가지로 셈.)",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "가장 긴 변 c 는 11 이하, 8 이상.",
+              "c 마다 a + b = 24 − c, a ≤ b ≤ c.",
+              "c = 8, 9, 10, 11 일 때 각각 세어 봐."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "1 + 2 + 4 + 5 = **12** 가지."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "길이가 1 cm 부터 10 cm 까지 1 cm 간격인 막대가 하나씩 있어. 세 개를 골라 만들 수 있는 삼각형은 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 50
+            },
+            "hints": [
+              "가장 긴 막대를 c 로 정해.",
+              "나머지 두 막대 a < b < c, a + b > c 인 경우를 세.",
+              "c = 4 부터 10 까지: 1, 2, 4, 6, 9, 12, 16."
+            ],
+            "tags": [
+              "combinatorics",
+              "pattern"
+            ],
+            "solution": "**50** 가지."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "세 변의 길이 a, b, c 가 자연수이고 a ≤ b ≤ c = 10 인 삼각형은 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "a + b > 10.",
+              "b = 6 부터 10 까지.",
+              "b 마다 가능한 a 의 개수: 2, 4, 6, 8, 10."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "**30** 가지."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
