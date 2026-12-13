@@ -1,0 +1,537 @@
+{
+  "id": "m.e6.fdiv.whole-by-frac",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e6",
+  "domain": "number-operation",
+  "title": "(자연수) ÷ (분수)",
+  "summary": "(자연수) ÷ (분수)는 자연수에 나누는 분수의 분모를 곱하고 분자로 나눈다. 곧 나누는 분수의 분자와 분모를 바꾸어 곱하는 것과 같다.",
+  "prerequisites": [
+    "m.e6.fdiv.same-denom"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "6 ÷ $\\frac{2}{3}$ 은 $\\frac{2}{3}$ 이 6 안에 몇 번 들어가는지야. 1 에는 $\\frac{1}{3}$ 이 3번 → 6 에는 $\\frac{1}{3}$ 이 18번 → $\\frac{2}{3}$ 는 그 절반인 **9**번."
+        },
+        {
+          "type": "text",
+          "md": "(자연수) ÷ (분수) = 자연수 × (분모) ÷ (분자). 몫이 나누어지는 수보다 커질 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "6 ÷ $\\frac{2}{3}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "6 × 3 = 18.",
+            "18 ÷ 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "div-as-mul"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "4 ÷ $\\frac{1}{5}$ 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "1 에는 $\\frac{1}{5}$ 이 5번."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "10 ÷ $\\frac{5}{6}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "자연수 ÷ (b/c) = 자연수 × (c/b). 나누는 분수를 **뒤집어 곱해**."
+        },
+        {
+          "type": "text",
+          "md": "나누어떨어지지 않으면 몫을 분수로 나타내."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "8 ÷ $\\frac{1}{3}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          }
+        },
+        {
+          "id": "p2",
+          "type": "fraction",
+          "prompt": "5 ÷ $\\frac{3}{4}$ 를 계산해 봐. (1보다 크면 대분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              20,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "hints": [
+            "5 × $\\frac{4}{3}$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                15,
+                4
+              ],
+              "misconception": "div-as-mul"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "4 ÷ $\\frac{2}{3}$ 의 몫이 4 보다 큰 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "1 보다 작은 수로 나누면 몫이 커진다고 했나요?",
+              "2/3 가 4 안에 몇 번 들어가는지로 설명했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "일정한 분수만큼씩 나누거나, 1시간 동안의 양을 구할 때 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "물 3 L 를 $\\frac{3}{4}$ L 들이 병에 나누어 담으면 몇 병이 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "쌀 2 kg 을 $\\frac{2}{5}$ kg 씩 봉지에 담으면 몇 봉지가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          }
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "벽 6 m² 를 칠하는 데 $\\frac{3}{4}$ 시간이 걸렸어. 같은 빠르기로 1시간 동안 칠할 수 있는 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "1시간 동안의 양 = 6 ÷ $\\frac{3}{4}$."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "'1 시간 동안', '1 kg 에' 처럼 1 에 해당하는 양을 구할 때도 나눗셈이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "12 ÷ $\\frac{4}{5}$ 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          }
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "7 ÷ $\\frac{2}{3}$ 을 계산해 봐. (1보다 크면 대분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              21,
+              2
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "wrongAnswers": [
+            {
+              "value": [
+                14,
+                3
+              ],
+              "misconception": "div-as-mul"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$\\frac{3}{4}$ 시간 동안 9 km 를 걸었어. 같은 빠르기로 1시간 동안 걸으면 몇 km 를 갈까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          }
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "어떤 수를 $\\frac{2}{5}$ 로 나누었더니 15 가 되었어. 어떤 수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "어떤 수 = 15 × $\\frac{2}{5}$."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "몫이 6 보다 큰 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "6 ÷ $\\frac{3}{2}$",
+              "6 ÷ $\\frac{2}{3}$",
+              "6 ÷ 1"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "1 보다 작은 수로 나누면 몫이 커져."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "거듭 나누거나 넓이에서 길이를 구해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "1 ÷ $\\frac{1}{7}$ ÷ $\\frac{1}{7}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 49
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "넓이가 10 m² 인 직사각형의 세로가 $\\frac{5}{6}$ m 야. 가로는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "피자 가게의 조각 계산",
+      "md": "피자 가게에서는 판 피자 4판을 $\\frac{1}{8}$ 판씩 조각으로 팔면 몇 조각이 되는지 계산해. 4 ÷ $\\frac{1}{8}$ = 32 조각이야. 조각을 크게 $\\frac{3}{8}$ 판씩 나누면 몇 세트가 나오는지도 나눗셈으로 구해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "종이띠 재기",
+      "md": "길이 1 m 종이띠를 $\\frac{3}{4}$ m, $\\frac{1}{2}$ m, $\\frac{1}{4}$ m 로 잘라 놓고, 2 m 안에 각각 몇 번 들어가는지 직접 대어 봐. 결과를 2 ÷ $\\frac{3}{4}$ 처럼 식으로 써서 맞는지 확인해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "div-as-mul",
+      "description": "나눗셈을 곱셈으로 계산함 (5 ÷ 3/4 를 15/4 로)",
+      "hint": "나누면 '몇 번 들어가는지'를 구하는 것이라 몫이 더 커질 수 있음을 그림으로 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "몫이 **자연수**가 되는 조건을 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "12 ÷ 1/□ 의 값이 100 이하가 되는 자연수 □ 중 가장 큰 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "12 ÷ 1/□ = 12 × □.",
+              "12 × □ ≤ 100.",
+              "12 × 8 = 96."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**8**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "1 부터 20 까지의 자연수 □ 중 □ ÷ $\\frac{3}{4}$ 의 몫이 자연수가 되는 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "□ ÷ $\\frac{3}{4}$ = □ × 4 ÷ 3.",
+              "□ 가 3 의 배수여야 해.",
+              "3, 6, …, 18."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**6**개."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "1 부터 9 까지의 자연수 □ 중 24 ÷ □/5 의 몫이 자연수가 되는 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "24 ÷ □/5 = 120 ÷ □.",
+              "□ 는 120 의 약수.",
+              "1, 2, 3, 4, 5, 6, 8."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**7**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "생활 속 **일의 양**을 분수로 따져 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "어떤 일을 하루에 전체의 $\\frac{2}{9}$ 씩 하면, 일을 모두 끝내는 날은 시작한 날부터 셈하여 며칠째일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "1 ÷ $\\frac{2}{9}$ = $\\frac{9}{2}$ = 4.5.",
+              "4일 동안 하면 $\\frac{8}{9}$.",
+              "남은 $\\frac{1}{9}$ 은 다음 날."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**5**일째."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "숫자 카드 2, 3, 5 를 한 번씩 모두 써서 □ ÷ □/□ 꼴의 식을 만들어. 몫이 가장 클 때의 몫을 소수로 나타내면?",
+            "answer": {
+              "kind": "number",
+              "value": 7.5
+            },
+            "hints": [
+              "a ÷ b/c = a × c ÷ b.",
+              "b 는 가장 작은 2.",
+              "5 × 3 ÷ 2."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "**7.5**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "수조의 $\\frac{2}{3}$ 를 채우는 데 10분이 걸렸어. 같은 빠르기로 빈 수조를 가득 채우려면 몇 분이 걸릴까?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "$\\frac{2}{3}$ 를 채우는 데 10분이면 $\\frac{1}{3}$ 은 몇 분?",
+              "$\\frac{1}{3}$ 에 5분.",
+              "$\\frac{3}{3}$ 은 15분."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**15**분."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **함께** 하면 얼마나 빠를까?"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "6 ÷ $\\frac{1}{2}$ ÷ $\\frac{1}{3}$ ÷ $\\frac{1}{4}$ 를 앞에서부터 계산하면 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 144
+            },
+            "hints": [
+              "6 ÷ $\\frac{1}{2}$ = 12.",
+              "단위분수로 나누면 분모를 곱하는 것과 같아.",
+              "6 × 2 × 3 × 4."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**144**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "□ ÷ $\\frac{3}{7}$ 의 몫이 자연수가 되는 두 자리 수 □ 중 가장 작은 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "□ × 7 ÷ 3 이 자연수.",
+              "□ 가 3 의 배수.",
+              "두 자리 수 중 가장 작은 3 의 배수."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**12**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "물탱크를 A 관 하나로는 1시간에 $\\frac{1}{3}$ 만큼, B 관 하나로는 1시간에 $\\frac{1}{6}$ 만큼 채울 수 있어. 두 관을 함께 틀면 빈 물탱크를 가득 채우는 데 몇 시간이 걸릴까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "함께 1시간에 $\\frac{1}{3}$ + $\\frac{1}{6}$.",
+              "= $\\frac{1}{2}$.",
+              "1 ÷ $\\frac{1}{2}$."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**2**시간."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
