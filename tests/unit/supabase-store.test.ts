@@ -124,6 +124,19 @@ describe("Supabase 진도 저장소", () => {
     await expect(recommendTodayFor(deps, [node("b", ["a"]), node("a")])).resolves.toEqual({ newConcept: "a" });
   });
 
+  it("새 노드와 기존 노드가 함께 바뀌어도 gifted_tier 가 null 로 저장되지 않는다", async () => {
+    const { fake, deps } = setup();
+    // 기존 행: 영재 층 정보가 있는 잠긴 노드 b (a 를 익히면 열림)
+    fake.tables.node_progress = [
+      { child_id: CHILD, node_id: "a", mastery: 90, status: "mastered", current_stage: "deepen", consecutive_passes: 2, last_studied_at: "2027-03-01T00:00:00Z", next_review_at: "2027-04-01T00:00:00Z", review_step: 1, deepen_done: true, gifted_tier: 0 },
+      { child_id: CHILD, node_id: "b", mastery: 0, status: "locked", current_stage: "concept", consecutive_passes: 0, last_studied_at: null, next_review_at: null, review_step: 0, deepen_done: false, gifted_tier: 0 },
+    ];
+    // 새로 추가된 콘텐츠 노드 c (행 없음)
+    await expect(recommendTodayFor(deps, [node("a"), node("b", ["a"]), node("c", ["b"])])).resolves.toBeDefined();
+    expect(fake.tables.node_progress?.find((r) => r.node_id === "b")?.status).toBe("learning");
+    expect(fake.tables.node_progress?.some((r) => r.gifted_tier === null)).toBe(false);
+  });
+
   it("DB 오류는 그대로 알린다", async () => {
     const { fake, store, deps } = setup();
     fake.failOn = "insert:attempts";

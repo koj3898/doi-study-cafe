@@ -1,0 +1,651 @@
+{
+  "id": "m.m2.system.apply",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "change-relation",
+  "title": "연립일차방정식의 활용",
+  "summary": "구하려는 두 양을 x, y 로 놓고 문제의 두 조건으로 연립방정식을 세워 푼다. 수와 자릿수, 개수와 금액, 거리·속력·시간, 농도, 증가와 감소, 일의 양 등의 문제에 쓰이며, 구한 해가 문제의 조건에 맞는지와 묻는 양이 무엇인지 확인한다.",
+  "prerequisites": [
+    "m.m2.system.solve"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "① 구하는 두 양을 x, y 로 놓고 ② **조건 두 개**로 식을 세우고 ③ 풀고 ④ 묻는 것이 x 인지 y 인지 확인해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "두 수의 합은 40, 차는 12 야. 두 수 중 큰 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 26
+          },
+          "hints": [
+            "x + y = 40, x − y = 12.",
+            "더하면 2x = 52."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 14,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "어른 입장료는 5000 원, 어린이 입장료는 3000 원이야. 모두 10 명이 38000 원을 냈을 때 어린이는 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "어른 x, 어린이 y: x + y = 10, 5000x + 3000y = 38000.",
+            "x = 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "닭과 토끼가 모두 15 마리이고 다리는 모두 46 개야. 토끼는 몇 마리일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "x + y = 15, 2x + 4y = 46.",
+            "첫 식 × 2 를 빼면 2y = 16."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 7,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**자릿수 문제**: 십의 자리 x, 일의 자리 y 이면 수는 10x + y, 바꾼 수는 10y + x."
+        },
+        {
+          "type": "text",
+          "md": "**거리·속력·시간**: 거리 = 속력 × 시간, 시간 = $\\frac{거리}{속력}$."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "각 자리 숫자의 합이 9 인 두 자리 자연수가 있어. 십의 자리와 일의 자리 숫자를 바꾼 수는 처음 수보다 45 커. 처음 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 27
+          },
+          "hints": [
+            "x + y = 9.",
+            "(10y + x) − (10x + y) = 45 → y − x = 5.",
+            "x = 2, y = 7."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 72,
+              "misconception": "digit-place-swap"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "집에서 12 km 떨어진 곳까지 처음에는 시속 4 km 로 걷다가 중간부터 시속 8 km 로 달려 모두 2 시간이 걸렸어. 걸은 거리는 몇 km 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "걸은 거리 x, 달린 거리 y: x + y = 12.",
+            "$\\frac{x}{4} + \\frac{y}{8} = 2$ → 2x + y = 16.",
+            "두 식을 빼."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "한 자루에 300 원인 연필과 500 원인 볼펜을 모두 8 개 사고 3200 원을 냈어. 연립방정식을 세워 각각 몇 개 샀는지 구하는 과정을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "연필 x, 볼펜 y 로 놓고 x + y = 8, 300x + 500y = 3200 을 세웠나요?",
+              "둘째 식을 3x + 5y = 32 로 간단히 해 풀었나요?",
+              "연필 4 개, 볼펜 4 개라고 하고 금액(1200 + 2000)으로 확인했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**증가·감소**는 작년 수에 % 를 곱해 식을 세우고, **농도**는 소금의 양으로 식을 세워."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "작년 학생은 500 명이었어. 올해 남학생은 10 % 늘고 여학생은 5 % 줄어 전체가 14 명 늘었어. 올해 남학생은 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 286
+          },
+          "hints": [
+            "작년 남학생 x, 여학생 y: x + y = 500.",
+            "0.1x − 0.05y = 14 → 2x − y = 280.",
+            "작년 남학생은 260 명, 올해는 10 % 늘어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 260,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "농도 5 % 소금물과 농도 10 % 소금물을 섞어 농도 8 % 소금물 500 g 을 만들려고 해. 5 % 소금물은 몇 g 필요할까?",
+          "answer": {
+            "kind": "number",
+            "value": 200
+          },
+          "hints": [
+            "x + y = 500.",
+            "소금: 0.05x + 0.1y = 40.",
+            "x + 2y = 800."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 300,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "배가 강을 따라 24 km 를 내려가는 데 2 시간, 같은 거리를 거슬러 올라오는 데 3 시간 걸렸어. 강물의 속력은 시속 몇 km 일까? (배의 속력은 일정해.)",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "배의 속력 x, 강물 y: 내려갈 때 x + y = 12.",
+            "올라올 때 x − y = 8.",
+            "빼면 2y = 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**일의 양**은 전체를 1 로, **기차**는 (다리 길이 + 기차 길이) 를 달린다고 생각해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "A 와 B 가 함께 하면 6 일 걸리는 일이 있어. A 가 4 일 동안 하고 나머지를 B 가 9 일 동안 해서 끝냈어. 이 일을 A 혼자 하면 며칠 걸릴까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "하루에 A 는 x, B 는 y 만큼 한다고 해: 6x + 6y = 1.",
+            "4x + 9y = 1.",
+            "y = $\\frac{1}{15}$, x = $\\frac{1}{10}$."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "둘레가 400 m 인 트랙의 같은 곳에서 두 사람이 반대 방향으로 동시에 출발하면 40 초 만에 처음 만나고, 같은 방향으로 출발하면 200 초 만에 빠른 사람이 느린 사람을 처음 따라잡아. 빠른 사람은 초속 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "반대 방향: 40(x + y) = 400.",
+            "같은 방향: 200(x − y) = 400.",
+            "x + y = 10, x − y = 2."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "정가의 합이 15000 원인 물건 A, B 를 A 는 20 %, B 는 10 % 할인해서 모두 12600 원에 샀어. A 의 정가는?",
+          "answer": {
+            "kind": "number",
+            "value": 9000
+          },
+          "hints": [
+            "x + y = 15000.",
+            "0.8x + 0.9y = 12600.",
+            "8x + 9y = 126000."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6000,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "일정한 속력으로 달리는 기차가 길이 300 m 인 다리를 완전히 건너는 데 20 초, 길이 800 m 인 터널을 완전히 통과하는 데 45 초 걸려. 기차의 길이는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "기차 길이 x m, 속력 초속 y m: 300 + x = 20y.",
+            "800 + x = 45y.",
+            "빼면 500 = 25y."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "각 자리 숫자의 합이 10 인 두 자리 자연수가 있어. 십의 자리와 일의 자리 숫자를 바꾼 수는 처음 수보다 36 작아. 처음 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 73
+          },
+          "hints": [
+            "x + y = 10.",
+            "(10x + y) − (10y + x) = 36 → x − y = 4.",
+            "x = 7, y = 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 37,
+              "misconception": "digit-place-swap"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "모르는 것이 '농도' 나 '나이' 여도 조건 두 개면 연립방정식으로 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "그릇 A 의 소금물 농도는 a %, 그릇 B 는 b % 야. A 100 g 과 B 200 g 을 섞으면 8 %, A 200 g 과 B 100 g 을 섞으면 10 % 가 돼. a 의 값은?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "소금: a + 2b = 8 × 3 = 24.",
+            "2a + b = 30.",
+            "a = 12, b = 6."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "현재 아버지의 나이는 아들 나이의 4 배이고, 20 년 후에는 2 배가 돼. 현재 아버지의 나이는?",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "hints": [
+            "x = 4y.",
+            "x + 20 = 2(y + 20).",
+            "4y + 20 = 2y + 40."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "약 조제와 배합",
+      "md": "약국이나 공장에서는 농도가 다른 두 원료를 섞어 정해진 양과 농도를 맞춰. '전체 양' 과 '들어 있는 성분의 양' 두 조건으로 식을 세우면 각각 얼마나 섞을지 정확히 구할 수 있어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "거스름돈 동전 수수께끼",
+      "md": "1000 원을 100 원짜리와 50 원짜리 동전 14 개로 받았어. 100 원짜리는 몇 개일까? 모두 100 원짜리라고 가정하면 금액이 얼마나 넘치는지부터 생각해 봐!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "answer-wrong-quantity",
+      "description": "x 나 y 로 놓은 값 중 묻지 않은 것을 답함",
+      "hint": "문제에서 묻는 것에 밑줄을 긋고, 답이 그 값인지 확인하게 한다."
+    },
+    {
+      "id": "digit-place-swap",
+      "description": "자리를 바꾼 수와 원래 수를 반대로 답함",
+      "hint": "십의 자리 숫자를 x, 일의 자리 숫자를 y 로 놓은 뜻을 다시 적고 원래 수 10x + y 를 계산하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**개수와 길이**를 구해 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "100 원짜리와 500 원짜리 동전이 모두 15 개이고 금액은 4300 원이야. 500 원짜리는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "x + y = 15, 100x + 500y = 4300.",
+              "x + 5y = 43.",
+              "4y = 28."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**7** 개."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "둘레가 34 cm 인 직사각형의 가로를 3 cm 늘리고 세로를 2 cm 줄이면 정사각형이 돼. 처음 직사각형의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 66
+            },
+            "hints": [
+              "가로 x, 세로 y: x + y = 17.",
+              "x + 3 = y − 2.",
+              "x = 6, y = 11."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "6 × 11 = **66** cm²."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "동아리 회원들이 긴 의자에 앉는데, 한 의자에 4 명씩 앉으면 3 명이 앉지 못하고, 5 명씩 앉으면 의자 1 개가 비고 나머지 의자는 꽉 차. 회원은 몇 명일까?",
+            "answer": {
+              "kind": "number",
+              "value": 35
+            },
+            "hints": [
+              "의자 x 개, 회원 y 명: y = 4x + 3.",
+              "y = 5(x − 1).",
+              "4x + 3 = 5x − 5."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 8,
+                "misconception": "answer-wrong-quantity"
+              }
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "x = 8, y = **35** 명."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**속력과 일**의 문제."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "물탱크에 A 관으로 2 시간, B 관으로 3 시간 물을 넣으면 가득 차고, A 관으로 4 시간, B 관으로 1 시간 넣어도 가득 차. B 관으로만 물을 넣으면 몇 시간 만에 가득 찰까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "한 시간에 A 는 x, B 는 y: 2x + 3y = 1.",
+              "4x + y = 1.",
+              "y = $\\frac{1}{5}$."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**5** 시간."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "A 마을에서 B 마을로 가는 길은 오르막 다음 내리막이야. 오르막은 시속 3 km, 내리막은 시속 5 km 로 걸어. A 에서 B 로 가는 데 1 시간 12 분, B 에서 A 로 돌아오는 데 56 분이 걸렸어. 두 마을 사이 길은 모두 몇 km 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "갈 때 오르막 x, 내리막 y: $\\frac{x}{3} + \\frac{y}{5} = \\frac{6}{5}$.",
+              "올 때는 반대: $\\frac{x}{5} + \\frac{y}{3} = \\frac{14}{15}$.",
+              "x = 3, y = 1."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "3 + 1 = **4** km."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "두 자연수 A, B 의 합은 50 이고, A 를 B 로 나누면 몫이 3, 나머지가 2 야. A 는?",
+            "answer": {
+              "kind": "number",
+              "value": 38
+            },
+            "hints": [
+              "A = 3B + 2.",
+              "A + B = 50.",
+              "4B + 2 = 50."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 12,
+                "misconception": "answer-wrong-quantity"
+              }
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "B = 12, A = **38**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **조건을 정확히** 식으로."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "A 반과 B 반 학생은 모두 60 명이야. A 반의 $\\frac{1}{3}$ 과 B 반의 $\\frac{1}{4}$ 이 안경을 썼고, 안경 쓴 학생은 모두 17 명이야. A 반 학생은 몇 명일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24
+            },
+            "hints": [
+              "x + y = 60.",
+              "$\\frac{x}{3} + \\frac{y}{4} = 17$ → 4x + 3y = 204.",
+              "x = 24."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 36,
+                "misconception": "answer-wrong-quantity"
+              }
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**24** 명."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "배가 강을 거슬러 30 km 가는 데 3 시간, 따라 내려오는 데 2 시간 걸렸어. 배 자체의 속력을 2 배로 높이면 같은 30 km 를 거슬러 가는 데 몇 분 걸릴까? (강물의 속력은 그대로야.)",
+            "answer": {
+              "kind": "number",
+              "value": 80
+            },
+            "hints": [
+              "배 x, 강물 y: x − y = 10, x + y = 15.",
+              "x = 12.5, y = 2.5.",
+              "새로 거슬러 가는 속력은 25 − 2.5 = 22.5."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "30 ÷ 22.5 = $\\frac{4}{3}$ 시간 = **80** 분."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "사과 3 개와 배 2 개는 4000 원, 사과 5 개와 배 4 개는 7400 원이야. 배 한 개의 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 1100
+            },
+            "hints": [
+              "3x + 2y = 4000 에 2 를 곱해: 6x + 4y = 8000.",
+              "5x + 4y = 7400 을 빼면 x = 600.",
+              "2y = 4000 − 1800."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 600,
+                "misconception": "answer-wrong-quantity"
+              }
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "배 **1100** 원."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

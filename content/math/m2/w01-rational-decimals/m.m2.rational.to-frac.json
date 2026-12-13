@@ -1,65 +1,88 @@
 {
   "id": "m.m2.rational.to-frac",
-  "version": "0.1",
+  "version": "0.2",
   "subject": "math",
   "grade": "m2",
   "domain": "number-operation",
   "title": "순환소수를 분수로 나타내기",
-  "summary": "순환소수에 10의 거듭제곱을 곱해 소수 부분을 맞춘 뒤 두 식을 빼면 순환 부분이 사라져 분수로 나타낼 수 있다.",
+  "summary": "순환소수를 x 로 놓고 순환마디가 맞도록 10 의 거듭제곱을 곱한 두 식을 빼면 순환 부분이 사라져 분수로 나타낼 수 있다. 분모에는 순환마디 자릿수만큼 9, 순환하지 않는 소수 자릿수만큼 0 을 쓰고, 분자는 (전체 숫자) − (순환하지 않는 부분)이다. 그래서 순환소수는 모두 유리수이다.",
   "prerequisites": [
     "m.m2.rational.repeat",
     "m.m1.eq.solve"
   ],
-  "estimatedMinutes": 35,
+  "estimatedMinutes": 40,
   "stages": {
     "concept": {
       "intro": [
         {
           "type": "text",
-          "md": "$x=0.333\\cdots$이면 $10x=3.333\\cdots$. 두 식을 빼면 $9x=3$이므로 $x=\\frac13$이야."
+          "md": "x = $0.\\dot{3}$ 이면 10x = 3.333… 이야. 두 식을 빼면 9x = 3, x = $\\frac{1}{3}$."
+        },
+        {
+          "type": "text",
+          "md": "순환마디가 2 자리면 100 을 곱해. x = $0.\\dot{1}\\dot{2}$ → 100x − x = 12 → x = $\\frac{12}{99} = \\frac{4}{33}$"
         }
       ],
       "problems": [
         {
           "id": "c1",
-          "type": "number",
-          "prompt": "$x=0.777\\cdots$일 때 10x-x는 몇 x일까?",
+          "type": "fraction",
+          "prompt": "$0.\\dot{7}$ 을 기약분수로 나타내 봐.",
           "answer": {
-            "kind": "number",
-            "value": 9
+            "kind": "fraction",
+            "value": [
+              7,
+              9
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
           },
           "hints": [
-            "10x-x=9x."
+            "x = 0.777… 로 놓고 10x − x.",
+            "9x = 7."
           ]
         },
         {
           "id": "c2",
-          "type": "number",
-          "prompt": "$x=0.121212\\cdots$일 때 소수 부분을 맞추려면 x에 곱할 가장 작은 10의 거듭제곱은?",
+          "type": "fraction",
+          "prompt": "$0.\\dot{1}\\dot{2}$ 를 기약분수로 나타내 봐.",
           "answer": {
-            "kind": "number",
-            "value": 100
+            "kind": "fraction",
+            "value": [
+              4,
+              33
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
           },
           "hints": [
-            "순환마디 길이는 2."
-          ],
-          "wrongAnswers": [
-            {
-              "value": 10,
-              "misconception": "repeat-power-wrong"
-            }
+            "100x − x = 12.",
+            "$\\frac{12}{99}$ 를 약분해."
           ]
         },
         {
           "id": "c3",
-          "type": "number",
-          "prompt": "$0.555\\cdots=\\frac{a}{9}$일 때 a는?",
+          "type": "choice",
+          "prompt": "다음 중 유리수가 아닌 것을 골라 봐.",
           "answer": {
-            "kind": "number",
-            "value": 5
+            "kind": "choice",
+            "options": [
+              "$0.\\dot{3}$",
+              "$\\frac{2}{7}$",
+              "원주율 π = 3.14159… (순환하지 않는 무한소수)"
+            ],
+            "correct": [
+              2
+            ]
           },
           "hints": [
-            "9x=5."
+            "$0.\\dot{3}$ 은 $\\frac{1}{3}$ 이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "repeating-not-rational"
+            }
           ]
         }
       ],
@@ -72,44 +95,88 @@
       "intro": [
         {
           "type": "text",
-          "md": "순환마디 길이가 n이면 $10^n$을 곱해. 순환하지 않는 부분이 있으면 그 자리도 맞춰 두 식을 빼."
+          "md": "**순환하지 않는 부분**이 있으면 그 자리만큼도 소수점을 옮겨. x = $0.1\\dot{2}$ → 100x = 12.222…, 10x = 1.222… → 90x = 11"
+        },
+        {
+          "type": "text",
+          "md": "공식처럼 쓰면: 분모는 순환마디 자릿수만큼 **9**, 순환하지 않는 소수 자릿수만큼 **0**. 분자는 (전체 숫자) − (순환하지 않는 부분)."
         }
       ],
       "problems": [
         {
           "id": "p1",
-          "type": "number",
-          "prompt": "$0.272727\\cdots=\\frac{a}{99}$일 때 a는?",
+          "type": "choice",
+          "prompt": "x = $0.\\dot{4}\\dot{5}$ 를 분수로 나타내려고 해. 소수 부분이 똑같아서 빼면 사라지는 두 식을 골라 봐.",
           "answer": {
-            "kind": "number",
-            "value": 27
+            "kind": "choice",
+            "options": [
+              "100x − x",
+              "10x − x",
+              "1000x − x"
+            ],
+            "correct": [
+              0
+            ]
           },
           "hints": [
-            "100x-x=27."
+            "순환마디 45 는 2 자리.",
+            "100x = 45.4545…"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "repeat-power-wrong"
+            },
+            {
+              "value": 2,
+              "misconception": "repeat-power-wrong"
+            }
           ]
         },
         {
           "id": "p2",
-          "type": "number",
-          "prompt": "$0.1666\\cdots=\\frac{a}{30}$일 때 a는?",
+          "type": "fraction",
+          "prompt": "$0.1\\dot{2}$ 를 기약분수로 나타내 봐.",
           "answer": {
-            "kind": "number",
-            "value": 5
+            "kind": "fraction",
+            "value": [
+              11,
+              90
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
           },
           "hints": [
-            "10x=1.666…, 100x=16.666…",
-            "90x=15, x=1/6=5/30."
+            "순환마디 1 자리, 순환하지 않는 소수 1 자리 → 분모 90.",
+            "분자 = 12 − 1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                4,
+                33
+              ],
+              "misconception": "repeating-all-nines"
+            },
+            {
+              "value": [
+                2,
+                15
+              ],
+              "misconception": "numerator-no-subtract"
+            }
           ]
         },
         {
           "id": "p3",
           "type": "explain",
-          "prompt": "순환마디 길이가 2인 순환소수에 100을 곱하는 까닭을 설명해 봐.",
+          "prompt": "$0.\\dot{9}$ = 0.999… 가 1 과 같은 까닭을 식으로 설명해 봐.",
           "answer": {
             "kind": "self-check",
             "rubric": [
-              "소수점을 두 자리 옮긴다고 했나요?",
-              "두 식의 순환 부분을 같게 만들어 뺄 수 있다고 했나요?"
+              "x = 0.999… 로 놓았나요?",
+              "10x = 9.999… 에서 x 를 빼면 9x = 9 라고 했나요?",
+              "그래서 x = 1 이라고 했나요?"
             ]
           }
         }
@@ -123,46 +190,72 @@
       "intro": [
         {
           "type": "text",
-          "md": "되풀이되는 비율도 분수로 바꾸면 정확하게 계산할 수 있어."
+          "md": "계산기에 나온 0.6666666 처럼 잘린 소수도 원래 값이 순환소수라면 **정확한 분수**로 되돌릴 수 있어."
         }
       ],
       "problems": [
         {
           "id": "r1",
-          "type": "number",
-          "prompt": "0.333… L를 세 병 모으면 몇 L일까?",
+          "type": "fraction",
+          "prompt": "계산기 화면에 0.6666666 이 나왔어. 실제 값이 $0.\\dot{6}$ 이라면 기약분수로 얼마일까?",
           "answer": {
-            "kind": "number",
-            "value": 1
+            "kind": "fraction",
+            "value": [
+              2,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
           },
           "hints": [
-            "0.333…=1/3."
+            "$0.\\dot{6} = \\frac{6}{9}$.",
+            "약분해."
           ]
         },
         {
           "id": "r2",
           "type": "number",
-          "prompt": "0.666… m의 끈 두 개를 이으면 $\\frac{a}{3}$ m야. a는?",
+          "prompt": "한 바퀴가 $0.\\dot{3}$ km 인 산책로를 3 바퀴 돌았어. 모두 몇 km 를 걸었을까?",
           "answer": {
             "kind": "number",
-            "value": 4
+            "value": 1
           },
           "hints": [
-            "0.666…=2/3.",
-            "두 개면 4/3."
+            "$0.\\dot{3} = \\frac{1}{3}$.",
+            "$\\frac{1}{3} \\times 3$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.9,
+              "misconception": "repeating-not-rational"
+            }
           ]
         },
         {
           "id": "r3",
-          "type": "number",
-          "prompt": "0.121212… kg을 11개 모으면 $\\frac{a}{3}$ kg야. a는?",
+          "type": "fraction",
+          "prompt": "병에 주스가 $0.\\dot{1}\\dot{8}$ L 들어 있어. 몇 L 인지 기약분수로 나타내 봐.",
           "answer": {
-            "kind": "number",
-            "value": 4
+            "kind": "fraction",
+            "value": [
+              2,
+              11
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
           },
           "hints": [
-            "0.12 반복=12/99=4/33.",
-            "11배는 4/3."
+            "순환마디 18 은 2 자리 → 분모 99.",
+            "$\\frac{18}{99}$ 를 약분해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                5
+              ],
+              "misconception": "repeat-power-wrong"
+            }
           ]
         }
       ],
@@ -175,74 +268,111 @@
       "intro": [
         {
           "type": "text",
-          "md": "식을 세워 분수로 바꾼 뒤 반드시 약분해 기약분수로 나타내."
+          "md": "순환소수끼리 더하거나 곱할 때는 **분수로 바꾼 뒤** 계산하면 정확해."
         }
       ],
       "problems": [
         {
           "id": "a1",
-          "type": "number",
-          "prompt": "$0.454545\\cdots=\\frac{a}{11}$일 때 a는?",
+          "type": "fraction",
+          "prompt": "$0.2\\dot{3} + 0.\\dot{7}$ 을 기약분수로 나타내 봐.",
           "answer": {
-            "kind": "number",
-            "value": 5
+            "kind": "fraction",
+            "value": [
+              91,
+              90
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
           },
           "hints": [
-            "45/99=5/11."
+            "$0.2\\dot{3} = \\frac{23 - 2}{90} = \\frac{7}{30}$.",
+            "$0.\\dot{7} = \\frac{7}{9}$.",
+            "통분: $\\frac{21}{90} + \\frac{70}{90}$."
           ]
         },
         {
           "id": "a2",
-          "type": "number",
-          "prompt": "$0.818181\\cdots=\\frac{a}{11}$일 때 a는?",
+          "type": "fraction",
+          "prompt": "$1.\\dot{2}$ 를 기약분수로 나타내 봐.",
           "answer": {
-            "kind": "number",
-            "value": 9
+            "kind": "fraction",
+            "value": [
+              11,
+              9
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
           },
           "hints": [
-            "81/99=9/11."
+            "x = 1.222… → 10x − x = 11.",
+            "분자 = 12 − 1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                4,
+                3
+              ],
+              "misconception": "numerator-no-subtract"
+            }
           ]
         },
         {
           "id": "a3",
           "type": "number",
-          "prompt": "$0.2777\\cdots=\\frac{a}{18}$일 때 a는?",
+          "prompt": "$0.\\dot{3} \\times a$ 가 자연수가 되게 하는 두 자리 자연수 a 중 가장 작은 수는?",
           "answer": {
             "kind": "number",
-            "value": 5
+            "value": 12
           },
           "hints": [
-            "10x=2.777…, 100x=27.777…",
-            "90x=25."
+            "$0.\\dot{3} = \\frac{1}{3}$.",
+            "a 는 3 의 배수."
           ]
         },
         {
           "id": "a4",
-          "type": "number",
-          "prompt": "$1.333\\cdots=\\frac{a}{3}$일 때 a는?",
+          "type": "choice",
+          "prompt": "다음 중 옳은 것을 골라 봐.",
           "answer": {
-            "kind": "number",
-            "value": 4
+            "kind": "choice",
+            "options": [
+              "무한소수는 모두 유리수가 아니다",
+              "순환소수는 모두 유리수이다",
+              "정수가 아닌 유리수 중에는 순환하지 않는 무한소수도 있다"
+            ],
+            "correct": [
+              1
+            ]
           },
           "hints": [
-            "1+1/3."
+            "$0.\\dot{3}$ 은 무한소수지만 $\\frac{1}{3}$ 이야.",
+            "정수가 아닌 유리수는 유한소수나 순환소수뿐이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "repeating-not-rational"
+            }
           ]
         },
         {
           "id": "a5",
           "type": "number",
-          "prompt": "$2.121212\\cdots=\\frac{a}{33}$일 때 a는?",
+          "prompt": "$0.\\dot{1}\\dot{5} = \\frac{a}{33}$ 일 때 a 의 값은?",
           "answer": {
             "kind": "number",
-            "value": 70
+            "value": 5
           },
           "hints": [
-            "2+4/33=70/33."
+            "$0.\\dot{1}\\dot{5} = \\frac{15}{99}$.",
+            "분모를 33 으로: 3 으로 약분."
           ]
         }
       ],
       "pass": {
-        "minCorrect": 3,
+        "minCorrect": 4,
         "of": 5
       }
     },
@@ -250,42 +380,105 @@
       "intro": [
         {
           "type": "text",
-          "md": "서로 다른 순환소수도 분수로 바꾸면 덧셈과 뺄셈을 정확히 할 수 있어."
+          "md": "순환마디가 3 자리이거나 순환하지 않는 부분이 2 자리여도 **같은 방법**으로 돼."
         }
       ],
       "problems": [
         {
           "id": "d1",
-          "type": "number",
-          "prompt": "$0.333\\cdots+0.666\\cdots$는 얼마일까?",
+          "type": "fraction",
+          "prompt": "$0.\\dot{1}2\\dot{3}$ 을 기약분수로 나타내 봐.",
           "answer": {
-            "kind": "number",
-            "value": 1
+            "kind": "fraction",
+            "value": [
+              41,
+              333
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
           },
           "hints": [
-            "1/3+2/3."
+            "순환마디 3 자리 → 분모 999.",
+            "$\\frac{123}{999}$ 를 3 으로 약분."
           ]
         },
         {
           "id": "d2",
-          "type": "number",
-          "prompt": "$0.272727\\cdots+0.181818\\cdots=\\frac{a}{11}$일 때 a는?",
+          "type": "fraction",
+          "prompt": "$0.12\\dot{3}$ 을 기약분수로 나타내 봐.",
           "answer": {
-            "kind": "number",
-            "value": 5
+            "kind": "fraction",
+            "value": [
+              37,
+              300
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
           },
           "hints": [
-            "3/11+2/11."
+            "순환마디 1 자리, 순환하지 않는 소수 2 자리 → 분모 900.",
+            "분자 = 123 − 12 = 111.",
+            "$\\frac{111}{900}$ 을 약분."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                41,
+                333
+              ],
+              "misconception": "repeating-all-nines"
+            }
           ]
         }
       ],
       "pass": {
-        "minCorrect": 2,
+        "minCorrect": 0,
         "of": 2,
         "optional": true
       }
     }
   },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "0.999… 은 정말 1 일까?",
+      "md": "0.999… = 1 은 많은 사람이 처음엔 믿기 어려워하는 사실이야. 수학자들은 '1 과 0.999… 사이에 들어갈 수가 하나도 없다'는 것으로도 설명해. 인터넷에서 오랫동안 토론이 벌어졌을 만큼 유명한 이야기야.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/0.999..."
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "9 로 만드는 분수",
+      "md": "$\\frac{1}{9} = 0.\\dot{1}$, $\\frac{1}{99} = 0.\\dot{0}\\dot{1}$, $\\frac{1}{999} = 0.\\dot{0}0\\dot{1}$ 이야. 그럼 $\\frac{25}{99}$ 와 $\\frac{25}{999}$ 는 어떤 순환소수일까? 계산하지 않고 맞혀 보고 나눗셈으로 확인해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "repeat-power-wrong",
+      "description": "순환마디 자릿수와 다른 10 의 거듭제곱을 곱함",
+      "hint": "순환마디가 몇 자리인지 세고 그만큼 소수점을 옮겨 두 식의 소수 부분을 맞추게 한다."
+    },
+    {
+      "id": "repeating-all-nines",
+      "description": "순환하지 않는 자리까지 분모를 모두 9 로 채움(0.1̇2 처럼 쓰고 12/99 로 계산)",
+      "hint": "순환마디 자리 수만큼 9, 순환하지 않는 자리 수만큼 0 을 분모에 쓰게 한다."
+    },
+    {
+      "id": "numerator-no-subtract",
+      "description": "분자에서 순환하지 않는 부분을 빼지 않음(0.12̇ 를 12/90 로)",
+      "hint": "x 로 놓고 100x − 10x 를 직접 계산해 분자가 12 − 1 이 되는 것을 확인하게 한다."
+    },
+    {
+      "id": "repeating-not-rational",
+      "description": "끝없이 이어지는 순환소수는 분수로 나타낼 수 없다고 생각함",
+      "hint": "x = 0.333… 으로 놓고 10x − x 를 계산해 분수가 나오는 것을 직접 보게 한다."
+    }
+  ],
   "gifted": {
     "tiers": [
       {
@@ -293,66 +486,68 @@
         "intro": [
           {
             "type": "text",
-            "md": "1단계 도전! 규칙을 찾아 차근차근 풀어 보자."
+            "md": "순환소수끼리 **계산**해 봐."
           }
         ],
         "problems": [
           {
             "id": "g1-1",
             "type": "number",
-            "prompt": "$0.090909\\cdots=\\frac1a$일 때 a는?",
-            "answer": {
-              "kind": "number",
-              "value": 11
-            },
-            "hints": [
-              "9/99.",
-              "1/11.",
-              "a=11."
-            ],
-            "tags": [
-              "number-theory",
-              "pattern"
-            ],
-            "solution": "계산하면 **11**."
-          },
-          {
-            "id": "g1-2",
-            "type": "number",
-            "prompt": "$0.123123\\cdots=\\frac{a}{333}$일 때 a는?",
-            "answer": {
-              "kind": "number",
-              "value": 41
-            },
-            "hints": [
-              "123/999.",
-              "3으로 약분.",
-              "41/333."
-            ],
-            "tags": [
-              "number-theory",
-              "pattern"
-            ],
-            "solution": "계산하면 **41**."
-          },
-          {
-            "id": "g1-3",
-            "type": "number",
-            "prompt": "$0.999\\cdots=\\frac aa$일 때 a가 될 수 있는 가장 작은 자연수는?",
+            "prompt": "$0.\\dot{9}$ 를 분수로 나타내면 어떤 자연수와 같을까?",
             "answer": {
               "kind": "number",
               "value": 1
             },
             "hints": [
-              "0.999…=1.",
-              "a/a=1.",
-              "a=1."
+              "x = 0.999… 로 놓아.",
+              "10x − x = 9.",
+              "9x = 9."
             ],
             "tags": [
-              "number-theory",
-              "pattern"
+              "proof"
             ],
-            "solution": "계산하면 **1**."
+            "solution": "x = **1**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "$0.\\dot{1} \\times 0.\\dot{3}$ 을 기약분수로 나타내 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                27
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
+            },
+            "hints": [
+              "$0.\\dot{1} = \\frac{1}{9}$.",
+              "$0.\\dot{3} = \\frac{1}{3}$.",
+              "곱해."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "$\\frac{1}{9} \\times \\frac{1}{3} = \\frac{1}{27}$."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$0.\\dot{a} + 0.\\dot{b} = 0.\\dot{8}$ 이고 a, b 는 1 부터 9 까지의 자연수(a < b)일 때, (a, b) 는 모두 몇 쌍일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "$\\frac{a}{9} + \\frac{b}{9} = \\frac{8}{9}$.",
+              "a + b = 8.",
+              "(1, 7), (2, 6), (3, 5)."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "**3** 쌍."
           }
         ],
         "pass": {
@@ -365,66 +560,63 @@
         "intro": [
           {
             "type": "text",
-            "md": "2단계 도전! 규칙을 찾아 차근차근 풀어 보자."
+            "md": "잘못 본 **순환소수**로 거꾸로 찾아봐."
           }
         ],
         "problems": [
           {
             "id": "g2-1",
             "type": "number",
-            "prompt": "$0.142857142857\\cdots=\\frac1a$일 때 a는?",
+            "prompt": "$0.\\dot{1}\\dot{2} \\div 0.\\dot{0}\\dot{4}$ 의 값은?",
             "answer": {
               "kind": "number",
-              "value": 7
+              "value": 3
             },
             "hints": [
-              "알려진 1/7의 순환.",
-              "1000000x-x=142857.",
-              "약분."
+              "$0.\\dot{1}\\dot{2} = \\frac{12}{99}$.",
+              "$0.\\dot{0}\\dot{4} = \\frac{4}{99}$.",
+              "$\\frac{12}{99} \\div \\frac{4}{99}$."
             ],
             "tags": [
-              "number-theory",
-              "pattern"
+              "number-theory"
             ],
-            "solution": "계산하면 **7**."
+            "solution": "12 ÷ 4 = **3**."
           },
           {
             "id": "g2-2",
             "type": "number",
-            "prompt": "$0.08333\\cdots=\\frac1a$일 때 a는?",
+            "prompt": "어떤 자연수 x 에 1.5 를 곱해야 할 것을 잘못하여 $1.\\dot{5}$ 를 곱했더니, 바른 답보다 0.5 만큼 커졌어. x 는?",
             "answer": {
               "kind": "number",
-              "value": 12
+              "value": 9
             },
             "hints": [
-              "0.08333…=1/12.",
-              "1000x-100x를 계산하면 순환하는 소수 부분이 사라져.",
-              "a=12."
+              "$1.\\dot{5} = \\frac{14}{9}$, $1.5 = \\frac{3}{2}$.",
+              "$\\frac{14}{9} - \\frac{3}{2} = \\frac{1}{18}$.",
+              "$\\frac{x}{18} = \\frac{1}{2}$."
             ],
             "tags": [
-              "number-theory",
-              "pattern"
+              "logic"
             ],
-            "solution": "계산하면 **12**."
+            "solution": "x = **9**."
           },
           {
             "id": "g2-3",
             "type": "number",
-            "prompt": "$0.1666\\cdots+0.8333\\cdots$는?",
+            "prompt": "기약분수 $\\frac{a}{b}$ 를 소수로 나타내는데, 민이는 분모만 바르게 보고 분자를 잘못 보아 $0.\\dot{3}\\dot{6}$ 을, 준이는 분자만 바르게 보고 분모를 잘못 보아 $0.4\\dot{2}$ 를 얻었어. 두 사람이 본 분수도 기약분수였어. a + b 의 값은?",
             "answer": {
               "kind": "number",
-              "value": 1
+              "value": 30
             },
             "hints": [
-              "1/6+5/6.",
-              "6/6.",
-              "1."
+              "민이: $0.\\dot{3}\\dot{6} = \\frac{36}{99} = \\frac{4}{11}$ → 분모 b = 11.",
+              "준이: $0.4\\dot{2} = \\frac{42 - 4}{90} = \\frac{19}{45}$ → 분자 a = 19.",
+              "a + b."
             ],
             "tags": [
-              "number-theory",
-              "pattern"
+              "logic"
             ],
-            "solution": "계산하면 **1**."
+            "solution": "$\\frac{19}{11}$ → 19 + 11 = **30**."
           }
         ],
         "pass": {
@@ -437,66 +629,70 @@
         "intro": [
           {
             "type": "text",
-            "md": "3단계 도전! 규칙을 찾아 차근차근 풀어 보자."
+            "md": "영재 도전! 순환마디의 **구조**."
           }
         ],
         "problems": [
           {
             "id": "g3-1",
             "type": "number",
-            "prompt": "$0.012345679012345679\\cdots=\\frac1a$일 때 a는?",
+            "prompt": "서로 다른 두 숫자 a, b 로 만든 $0.\\dot{a}\\dot{b}$ 를 기약분수로 나타냈을 때 분모가 99 인 것은 모두 몇 개일까?",
             "answer": {
               "kind": "number",
-              "value": 81
+              "value": 60
             },
             "hints": [
-              "12345679/999999999.",
-              "나누어 약분.",
-              "1/81."
+              "$0.\\dot{a}\\dot{b} = \\frac{10a + b}{99}$.",
+              "분모가 99 로 남으려면 10a + b 가 3 의 배수도 11 의 배수도 아니어야 해.",
+              "1 부터 98 까지에서 3 의 배수(32 개)와 11 의 배수(8 개)를 빼고, 33·66 (2 개)은 두 번 뺐으니 더해."
             ],
             "tags": [
               "number-theory",
-              "pattern"
+              "combinatorics"
             ],
-            "solution": "계산하면 **81**."
+            "solution": "98 − 32 − 8 + 2 = **60** 개 (a = b 인 11, 22, … 는 11 의 배수라 이미 빠져)."
           },
           {
             "id": "g3-2",
             "type": "number",
-            "prompt": "$0.101010\\cdots\\times99$는?",
+            "prompt": "$0.\\dot{1}\\dot{8}$ 에 자연수 n 을 곱하면 자연수가 돼. 가장 작은 n 은?",
             "answer": {
               "kind": "number",
-              "value": 10
+              "value": 11
             },
             "hints": [
-              "0.10 반복=10/99.",
-              "99를 곱해.",
-              "10."
+              "$0.\\dot{1}\\dot{8} = \\frac{18}{99}$.",
+              "$= \\frac{2}{11}$.",
+              "분모 11 을 없애야 해."
             ],
             "tags": [
-              "number-theory",
-              "pattern"
+              "number-theory"
             ],
-            "solution": "계산하면 **10**."
+            "solution": "n = **11**."
           },
           {
             "id": "g3-3",
-            "type": "number",
-            "prompt": "$0.abcabc\\cdots=\\frac{37}{111}$일 때 세 자리 수 abc는?",
+            "type": "fraction",
+            "prompt": "$0.\\dot{0}\\dot{9} + 0.\\dot{1}\\dot{8} + 0.\\dot{2}\\dot{7} + \\cdots + 0.\\dot{8}\\dot{1}$ (순환마디가 9, 18, 27, …, 81 인 9 개의 순환소수)의 합을 기약분수로 나타내 봐.",
             "answer": {
-              "kind": "number",
-              "value": 333
+              "kind": "fraction",
+              "value": [
+                45,
+                11
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
             },
             "hints": [
-              "abc/999=37/111.",
-              "999/111=9.",
-              "37×9."
+              "각각 $\\frac{9}{99}, \\frac{18}{99}, …, \\frac{81}{99}$.",
+              "분자의 합 = 9 × (1 + 2 + ⋯ + 9) = 405.",
+              "$\\frac{405}{99}$ 를 약분."
             ],
             "tags": [
-              "number-theory",
-              "pattern"
+              "pattern",
+              "number-theory"
             ],
-            "solution": "계산하면 **333**."
+            "solution": "$\\frac{405}{99} = \\frac{45}{11}$."
           }
         ],
         "pass": {
@@ -505,28 +701,5 @@
         }
       }
     ]
-  },
-  "breakCards": [
-    {
-      "after": "principle",
-      "type": "field",
-      "title": "순환소수와 분수",
-      "md": "순환소수는 끝없이 이어져도 반복 규칙 덕분에 정확한 분수로 나타낼 수 있어. 계산기에서 잘린 소수보다 분수가 정확한 값을 보존해 줘.",
-      "reviewed": true
-    },
-    {
-      "after": "apply",
-      "type": "puzzle",
-      "title": "9가 끝없이 이어지면",
-      "md": "0.999…를 x라 두고 10x-x를 계산해 봐. 0.999…와 1 사이에 다른 수를 넣을 수 있는지도 수직선에서 생각해 보자.",
-      "reviewed": true
-    }
-  ],
-  "misconceptions": [
-    {
-      "id": "repeat-power-wrong",
-      "description": "순환마디 길이와 다른 10의 거듭제곱을 곱함",
-      "hint": "순환마디 자릿수만큼 소수점을 옮겨 두 식의 소수 부분을 맞춘다."
-    }
-  ]
+  }
 }
