@@ -1,6 +1,6 @@
 import { tierOfStage, type AttemptStage } from "@/lib/content/types";
 import { localDay } from "@/lib/home/streak";
-import { DAILY_GOAL, POINTS, TIME_ZONE } from "./config";
+import { DAILY_GOAL, PENALTY_EFFECTIVE_AT, POINTS, TIME_ZONE } from "./config";
 
 /** attempts 테이블에서 필요한 열 */
 export type AttemptLite = {
@@ -61,6 +61,7 @@ const counted = (a: Pick<AttemptLite, "result">) => a.result !== "invalid";
 const isRight = (a: AttemptLite) => a.result === "correct" || a.result === "self";
 /** 틀리면 점수를 깎는 단계: 교과 4단계만. 심화·영재·올림피아드·단원 도전은 깎지 않는다 (T63) */
 const PENALTY_STAGES = new Set<AttemptStage>(["concept", "principle", "reallife", "apply"]);
+const PENALTY_EFFECTIVE_MS = Date.parse(PENALTY_EFFECTIVE_AT);
 
 export type DailyProgress = { day: string; minutes: number; problems: number; goalMinutes: number; goalProblems: number; reached: boolean };
 
@@ -176,7 +177,7 @@ export function deservedEvents({ attempts, progress, passRules, existing, now, c
 
     if (a.result === "wrong") {
       // 처음 틀린 한 번만 깎는다: 다시 도전하는 것은 손해가 없게 (T63)
-      if (PENALTY_STAGES.has(a.stage) && !wrongBefore.has(probDay)) {
+      if (Date.parse(a.created_at) >= PENALTY_EFFECTIVE_MS && PENALTY_STAGES.has(a.stage) && !wrongBefore.has(probDay)) {
         push({ key: `wrong:${node}:${a.stage}:${a.problem_id}:${d}`, kind: "wrong", points: -POINTS.wrongPenalty, day: d, node_id: node });
       }
       wrongBefore.add(probDay);

@@ -21,7 +21,7 @@ export type ChallengeSubmit = {
  * 단원 도전 답 제출: 서버가 열림 조건을 확인하고 채점 엔진으로 채점해 저장한다.
  * (80점짜리 문제라 브라우저가 보낸 채점 결과를 믿지 않는다.)
  */
-export async function submitChallengeAnswer(challengeId: string, problemId: string, response: Response, hintLevel: number): Promise<ChallengeSubmit> {
+export async function submitChallengeAnswer(challengeId: string, problemId: string, response: Response, hintLevel: number, durationMs: number): Promise<ChallengeSubmit> {
   const me = await getCurrentProfile();
   if (!me || me.profile.role !== "child") return { status: "locked" };
   const ch = loadChallenge(challengeId);
@@ -45,6 +45,7 @@ export async function submitChallengeAnswer(challengeId: string, problemId: stri
     response,
     result: status,
     hint_level: Math.max(0, Math.min(5, Math.trunc(hintLevel) || 0)),
+    duration_ms: Math.max(0, Math.min(5 * 60_000, Math.trunc(durationMs) || 0)),
   });
   if (error) return { status: "invalid" };
   if (status === "wrong") return { status, feedbackKey, misconception: result.misconception };

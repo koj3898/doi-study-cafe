@@ -2,7 +2,7 @@
 
 import { hasSummary } from "@/lib/rewards/labels";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ChallengeSubmit } from "@/app/actions/challenge";
 import { ScratchPad } from "@/components/gifted/ScratchPad";
 import { AnswerInput } from "@/components/learn/AnswerInput";
@@ -23,7 +23,7 @@ type Props = {
   problems: Problem[];
   solved: string[];
   team: string | null;
-  submit: (problemId: string, response: Response, hintLevel: number) => Promise<ChallengeSubmit>;
+  submit: (problemId: string, response: Response, hintLevel: number, durationMs: number) => Promise<ChallengeSubmit>;
 };
 
 /**
@@ -42,6 +42,10 @@ export function ChallengeSession({ title, intro, problems, solved: solvedInit, t
   const [wrongKey, setWrongKey] = useState(0);
   const [busy, setBusy] = useState(false);
   const [summary, setSummary] = useState<RewardSummary | null>(null);
+  const startedAt = useRef(0);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, [idx]);
 
   const problem = problems[idx];
   if (summary) return <RewardSummaryView summary={summary} onDone={() => setSummary(null)} />;
@@ -60,7 +64,8 @@ export function ChallengeSession({ title, intro, problems, solved: solvedInit, t
     if (!response || busy) return;
     setBusy(true);
     // 채점 중에는 문제를 바꿀 수 없다 (다른 문제에 결과가 붙지 않게)
-    const r = await submit(problem.id, response, hintLevel).catch((): ChallengeSubmit => ({ status: "invalid", feedbackKey: "invalid" }));
+    const r = await submit(problem.id, response, hintLevel, startedAt.current ? Date.now() - startedAt.current : 0).catch((): ChallengeSubmit => ({ status: "invalid", feedbackKey: "invalid" }));
+    startedAt.current = Date.now();
     setBusy(false);
     setLast(r);
     if (r.status === "correct") {
