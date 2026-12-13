@@ -74,3 +74,13 @@
 | 1 | m.e6.cuboid.surface | 직육면체의 겉넓이 ✓ | m.e5.cuboid.net, m.e5.area.rectangle |
 | 2 | m.e6.cuboid.volume | 직육면체의 부피 ✓ | 1 |
 | 3 | m.e6.cuboid.unit | 1 m³ 와 부피의 단위 ✓ | 2 |
+
+## 7단원 분수의 나눗셈 확장 노드
+
+1단원 폴더(`w01-fraction-division/`)에 함께 둔다. (분수)÷(분수) 노드(T26)는 이 두 노드 다음으로 옮긴다.
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.e6.fdiv.same-denom | 분모가 같은 (분수)÷(분수) ✓ | m.e6.fdiv.by-whole |
+| 2 | m.e6.fdiv.whole-by-frac | (자연수)÷(분수) ✓ | 1 |
+| 3 | m.e6.fdiv.by-fraction | (분수)÷(분수) ✓ (T26) | 2 |
