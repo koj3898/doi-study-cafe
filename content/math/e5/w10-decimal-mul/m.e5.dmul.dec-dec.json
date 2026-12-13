@@ -1,0 +1,540 @@
+{
+  "id": "m.e5.dmul.dec-dec",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "number-operation",
+  "title": "(소수) × (소수)",
+  "summary": "(소수) × (소수)는 자연수처럼 곱한 다음, 두 수의 소수점 아래 자릿수를 더한 만큼 곱에 소수점을 찍는다.",
+  "prerequisites": [
+    "m.e5.dmul.whole-dec"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "0.3 × 0.4 = 3/10 × 4/10 = 12/100 = **0.12**."
+        },
+        {
+          "type": "visual",
+          "tool": "area-model",
+          "config": {
+            "rows": 10,
+            "cols": 10,
+            "squareCells": true,
+            "shadedRows": 4,
+            "shadedCols": 3
+          }
+        },
+        {
+          "type": "text",
+          "md": "모눈 100칸 전체를 1 이라고 하면, 가로 0.3(3칸) × 세로 0.4(4칸) 부분은 12칸 → 0.12 야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "0.2 × 0.4 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.08
+          },
+          "hints": [
+            "2/10 × 4/10 = 8/100.",
+            "8/100 을 소수로 쓰면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.8,
+              "misconception": "decimal-point-align"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "0.5 × 0.7 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.35
+          },
+          "wrongAnswers": [
+            {
+              "value": 3.5,
+              "misconception": "decimal-point-align"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "1 을 나타내는 모눈 100칸에서 가로 3칸, 세로 4칸만큼 색칠했어. 색칠한 부분은 몇 칸일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "3 × 4 는?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**자연수처럼 곱한 다음**, 두 수의 **소수점 아래 자릿수를 더한 만큼** 소수점을 찍어."
+        },
+        {
+          "type": "text",
+          "md": "1.2 × 0.34: 12 × 34 = 408, 소수점 아래 자릿수는 1 + 2 = 3 → **0.408**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "1.2 × 0.34 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.408
+          },
+          "hints": [
+            "12 × 34 = 408.",
+            "소수점 아래 자릿수 1 + 2 = 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4.08,
+              "misconception": "decimal-point-align"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "2.5 × 1.4 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 3.5
+          },
+          "hints": [
+            "25 × 14 = 350.",
+            "소수점 아래 두 자리 → 3.50."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "0.3 × 0.4 가 1.2 가 아니라 0.12 인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "분수로 3/10 × 4/10 = 12/100 이라고 했나요?",
+              "1 보다 작은 두 수의 곱은 각각보다 작다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이, 무게처럼 두 소수를 곱하는 일이 많아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "가로 2.5 m, 세로 1.8 m 인 직사각형 꽃밭의 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4.5
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "1 L 의 무게가 0.8 kg 인 기름 2.5 L 의 무게는 몇 kg 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          }
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "1 km 를 가는 데 연료 0.06 L 를 쓰는 자동차가 12.5 km 를 가면 연료를 몇 L 쓸까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.75
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "곱의 크기를 어림해서 소수점 위치를 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "0.6 × 0.15 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.09
+          },
+          "hints": [
+            "6 × 15 = 90.",
+            "소수점 아래 1 + 2 = 3자리 → 0.090."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.9,
+              "misconception": "decimal-point-align"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "3.14 × 2.5 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 7.85
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "어떤 수에 1.5 를 곱해야 할 것을 잘못하여 1.5 를 더했더니 4.7 이 되었어. 바르게 계산한 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4.8
+          },
+          "hints": [
+            "어떤 수 = 4.7 − 1.5.",
+            "3.2 × 1.5 는?"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "가로 1.2 m, 세로 0.8 m 인 직사각형의 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.96
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "0.4 × 0.5 × 0.6 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.12
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "소수를 여러 번 곱해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "0.9 × 0.9 × 0.9 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.729
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "0.6 × □ < 0.3 에서 □ 안에 들어갈 수 있는 가장 큰 소수 한 자리 수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.4
+          },
+          "hints": [
+            "0.6 × 0.5 = 0.3.",
+            "0.3 보다 작아야 해."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "넓이를 재는 목수",
+      "md": "목수나 인테리어 기술자는 바닥재를 살 때 가로와 세로를 소수로 재어 곱해. 거실이 가로 4.2 m, 세로 3.5 m 면 바닥 넓이는 14.7 m² 야. 우리 집 방의 가로·세로를 줄자로 재서 넓이를 구해 보자.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "작아지는 정사각형",
+      "md": "한 변이 1 m 인 정사각형에서 한 변을 0.9 배로 줄이면 넓이는 얼마가 될까? 0.9 배를 두 번, 세 번 하면? 종이에 그려 보며 넓이가 어떻게 줄어드는지 가족과 함께 예상하고 확인해 봐!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "decimal-point-align",
+      "description": "곱의 소수점을 덧셈처럼 줄 맞춰 찍음(두 수의 소수점 아래 자릿수를 더하지 않음)",
+      "hint": "0.3 × 0.4 = 3/10 × 4/10 = 12/100 처럼 분수로 바꿔 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "소수를 **거듭 곱하면** 어떻게 될까?"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "0.5 를 거듭 곱해 나가. 0.5, 0.5 × 0.5, 0.5 × 0.5 × 0.5, … 처럼 0.5 를 몇 개 곱했을 때 처음으로 0.01 보다 작아질까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "0.5, 0.25, 0.125, …",
+              "곱할 때마다 반이 돼.",
+              "0.015625 다음은?"
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "0.5 를 6개 곱하면 0.015625, 7개 곱하면 0.0078125 → **7**개."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "숫자 카드 2, 3, 4, 5 를 한 번씩 써서 □.□ × □.□ 꼴의 곱셈식을 만들어. 곱이 가장 클 때의 곱은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 22.36
+            },
+            "hints": [
+              "5 와 4 를 두 수의 일의 자리에 놓아.",
+              "남은 3 과 2 를 어떻게 놓을지 비교해.",
+              "5.2 × 4.3 과 5.3 × 4.2."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "5.2 × 4.3 = 22.36, 5.3 × 4.2 = 22.26 → **22.36**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "1.1 × 1.1 × 1.1 을 계산해 봐.",
+            "answer": {
+              "kind": "number",
+              "value": 1.331
+            },
+            "hints": [
+              "1.1 × 1.1 = 1.21.",
+              "1.21 × 1.1 은 121 × 11 을 먼저 계산해.",
+              "소수점 아래 자릿수는 2 + 1 = 3."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "1.21 × 1.1 = **1.331**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**규칙**을 찾아 계산을 줄여 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "1.1 × 1.1 = 1.21, 1.11 × 1.11 = 1.2321 이야. 규칙을 생각하며 1.111 × 1.111 을 계산해 봐.",
+            "answer": {
+              "kind": "number",
+              "value": 1.234321
+            },
+            "hints": [
+              "111 × 111 = 12321.",
+              "1111 × 1111 = 1234321.",
+              "소수점 아래 자릿수 3 + 3 = 6."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "1111 × 1111 = 1234321, 소수 여섯 자리 → **1.234321**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "0.1 부터 0.9 까지의 소수 한 자리 수 2개를 골라 곱해 (같은 수를 골라도 되고, 순서가 다르면 다른 것으로 세). 곱이 0.2 보다 큰 경우는 모두 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 39
+            },
+            "hints": [
+              "0.○ × 0.△ = ○ × △ / 100.",
+              "○ × △ > 20 인 경우를 세.",
+              "○ 가 1, 2 일 때는 없어. ○ = 3 이면 △ ≥ 7."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "○ × △ > 20 인 (○, △)를 세면 **39**가지."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "정사각형의 한 변을 0.1 m 늘렸더니 넓이가 0.41 m² 늘어났어. 처음 정사각형의 한 변은 몇 m 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "늘어난 넓이 = 긴 띠 2개 + 작은 정사각형 1개.",
+              "작은 정사각형은 0.1 × 0.1 = 0.01.",
+              "띠 2개 = 0.4 → 띠 1개 = 한 변 × 0.1 = 0.2."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "한 변 × 0.1 × 2 + 0.01 = 0.41 → 한 변 = **2** m."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 곱이 **자연수**가 되는 소수 짝을 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "□.□ × □.□ 꼴의 곱셈식에서 □ 마다 1 부터 9 까지의 숫자를 하나씩 넣어(같은 숫자를 써도 돼). 곱이 자연수가 되는 식은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 72
+            },
+            "hints": [
+              "□.□ × □.□ = (두 자리 수 × 두 자리 수) ÷ 100.",
+              "두 자리 수의 곱이 100 의 배수여야 해.",
+              "한쪽이 25 의 배수(25, 75), 다른 쪽이 4 의 배수인 경우 등을 나눠 세."
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "두 자리 수(0 없는)의 곱이 100 의 배수인 짝을 모두 세면 **72**개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "1.2 를 거듭 곱해 나가. 1.2, 1.2 × 1.2, … 처럼 1.2 를 몇 개 곱했을 때 처음으로 2 보다 커질까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "1.2 × 1.2 = 1.44.",
+              "1.44 × 1.2 = 1.728.",
+              "그다음은?"
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "1.2, 1.44, 1.728, 2.0736 → **4**개."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "합이 3 인 두 소수 한 자리 수(0.1 이상)를 곱하려고 해. 곱이 가장 클 때의 곱은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2.25
+            },
+            "hints": [
+              "1 과 2, 1.2 와 1.8, 1.4 와 1.6 … 을 곱해 봐.",
+              "두 수가 가까울수록 곱이 커져.",
+              "1.5 × 1.5."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "두 수가 같을 때 가장 커 → 1.5 × 1.5 = **2.25**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

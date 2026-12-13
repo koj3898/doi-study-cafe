@@ -1,0 +1,549 @@
+{
+  "id": "m.e5.dmul.dec-whole",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "number-operation",
+  "title": "(소수) × (자연수)",
+  "summary": "(소수) × (자연수)는 같은 소수를 여러 번 더한 것과 같다. 자연수처럼 곱한 뒤 곱해지는 소수의 소수점 아래 자릿수만큼 소수점을 찍는다.",
+  "prerequisites": [
+    "m.e5.fmul.frac-whole"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "0.3 × 4 는 0.3 을 4번 더한 거야. 0.3 + 0.3 + 0.3 + 0.3 = **1.2**."
+        },
+        {
+          "type": "text",
+          "md": "0.3 은 0.1 이 3개야. 0.1 이 3개씩 4묶음이면 0.1 이 12개 → **1.2**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "0.2 × 3 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.6
+          },
+          "hints": [
+            "0.2 를 3번 더해 봐.",
+            "0.1 이 2개씩 3묶음."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "0.4 × 5 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "0.1 이 4개씩 5묶음이면 0.1 이 20개.",
+            "0.1 이 10개면 1 이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20,
+              "misconception": "decimal-point-ignore"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "0.7 × 3 은 0.1 이 몇 개인 수일까?",
+          "answer": {
+            "kind": "number",
+            "value": 21
+          },
+          "hints": [
+            "0.7 은 0.1 이 7개.",
+            "7개씩 3묶음."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "소수를 분수로 바꾸면 이렇게 돼: 1.6 × 3 = 16/10 × 3 = 48/10 = **4.8**."
+        },
+        {
+          "type": "text",
+          "md": "그래서 **자연수처럼 곱한 다음**(16 × 3 = 48), 곱해지는 소수의 **소수점 아래 자릿수만큼** 소수점을 찍으면 돼. 1.6 은 소수 한 자리 수라서 4.8."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "1.6 × 3 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 4.8
+          },
+          "hints": [
+            "16 × 3 = 48.",
+            "1.6 은 소수 한 자리 수야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 48,
+              "misconception": "decimal-point-ignore"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "2.35 × 4 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 9.4
+          },
+          "hints": [
+            "235 × 4 = 940.",
+            "2.35 는 소수 두 자리 수 → 9.40.",
+            "소수 끝자리 0 은 생략해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 940,
+              "misconception": "decimal-point-ignore"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "0.8 × 6 을 분수의 곱셈으로 바꾸어 계산하는 방법을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "0.8 을 8/10 으로 바꾸었나요?",
+              "8/10 × 6 = 48/10 = 4.8 이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "같은 양이 여러 번 있을 때 (소수) × (자연수)로 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "한 병에 1.5 L 들어 있는 주스가 4병 있어. 주스는 모두 몇 L 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "하루에 0.75 km 씩 7일 동안 걸었어. 모두 몇 km 를 걸었을까?",
+          "answer": {
+            "kind": "number",
+            "value": 5.25
+          }
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "리본 하나를 만드는 데 끈이 2.4 m 필요해. 리본 5개를 만들려면 끈이 몇 m 필요할까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "wrongAnswers": [
+            {
+              "value": 120,
+              "misconception": "decimal-point-ignore"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "자연수처럼 곱하고 소수점 위치를 정해 보자. 답을 어림해서 확인하면 실수가 줄어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "3.08 × 5 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 15.4
+          },
+          "hints": [
+            "308 × 5 = 1540.",
+            "3.08 은 소수 두 자리 수 → 15.40."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "어떤 수에 6 을 곱해야 할 것을 잘못하여 6 을 더했더니 8.5 가 되었어. 바르게 계산한 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "어떤 수 = 8.5 − 6.",
+            "2.5 × 6 은?"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "0.25 × 8 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          }
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "한 변이 3.7 cm 인 정사각형의 둘레는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 14.8
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "1.2 × 3 × 5 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "3 × 5 를 먼저 해도 돼.",
+            "1.2 × 15 는?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "곱이 자연수가 되는 경우도 찾아보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "0.125 × 8 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "2.6 × □ < 20 에서 □ 안에 들어갈 수 있는 가장 큰 자연수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "2.6 × 7 과 2.6 × 8 을 계산해 봐.",
+            "18.2 와 20.8."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "소수점을 널리 퍼뜨린 네이피어",
+      "md": "스코틀랜드의 수학자 존 네이피어(1550~1617)는 계산을 쉽게 하는 방법을 연구했어. 그가 쓴 책에서 소수점을 써서 소수를 나타낸 덕분에, 오늘날처럼 점 하나로 소수를 쓰는 방법이 널리 퍼지게 되었다고 알려져 있어.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Decimal_separator"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "장바구니 어림 놀이",
+      "md": "1개에 1.2 kg 인 수박 3통, 0.6 kg 인 우유 4통… 가족과 함께 장보기 목록을 만들고, 계산기 없이 무게를 어림해 봐. 실제로 곱해 보고 어림과 얼마나 가까웠는지 함께 이야기해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "decimal-point-ignore",
+      "description": "소수점을 빼고 곱한 뒤 곱에 소수점을 찍지 않음",
+      "hint": "곱하기 전에 곱이 대략 얼마쯤일지 어림해 보고 답과 비교하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "곱이 **자연수**가 되는 때를 찾아보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "숫자 카드 3, 6, 8 을 한 번씩 써서 □.□ × □ 꼴의 곱셈식을 만들어. 곱이 가장 클 때의 곱은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 50.4
+            },
+            "hints": [
+              "곱하는 자연수 자리에 큰 수를 놓을까, 소수의 일의 자리에 놓을까?",
+              "경우는 6가지뿐이야. 모두 계산해 봐.",
+              "8.6 × 3 과 6.3 × 8 등을 비교해."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "6가지를 모두 비교하면 6.3 × 8 = 50.4 가 가장 커 → **50.4**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "0.7 × □ 의 곱이 자연수가 되는 가장 작은 자연수 □ 는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "0.7 = 7/10.",
+              "7 × □ 가 10 의 배수가 되어야 해.",
+              "7 과 10 은 공약수가 1 뿐이야."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "7 × □ 가 10 의 배수 → □ = **10**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "1.25 × □ 의 곱이 자연수가 되는 가장 작은 자연수 □ 는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "1.25 = 125/100 = 5/4.",
+              "5/4 × □ 가 자연수이려면?",
+              "□ 는 4 의 배수."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "1.25 = 5/4 → □ = **4** (1.25 × 4 = 5)."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "여러 경우를 **빠짐없이** 따져 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "숫자 카드 2, 4, 5, 7 을 한 번씩 써서 □.□□ × □ 꼴의 곱셈식을 만들어. 곱이 가장 작을 때의 곱은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9.14
+            },
+            "hints": [
+              "곱하는 자연수는 작을수록 좋을까?",
+              "소수의 일의 자리도 작아야 해.",
+              "2 를 어디에 둘지 두 경우를 비교해."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "4.57 × 2 = 9.14 와 2.57 × 4 = 10.28 등을 비교하면 가장 작은 곱은 **9.14**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "1 부터 30 까지의 자연수 중 1.5 × □ 의 곱이 자연수가 되는 □ 는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "1.5 = 3/2.",
+              "□ 가 짝수이면 돼.",
+              "1 ~ 30 의 짝수는?"
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "□ 가 짝수일 때 → **15**개."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "1 부터 50 까지의 자연수 중 0.6 × □ 의 곱이 자연수가 되는 □ 는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "0.6 = 3/5.",
+              "□ 가 5 의 배수이면 돼.",
+              "50 ÷ 5 는?"
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "□ 가 5 의 배수 → **10**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 곱이 자연수가 되는 **조건**을 찾아 세어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "1 부터 9 까지의 서로 다른 숫자 3개를 골라 □.□ × □ 꼴의 곱셈식을 만들어. 곱이 자연수가 되는 식은 모두 몇 개일까? (숫자를 놓는 자리가 다르면 다른 식으로 세.)",
+            "answer": {
+              "kind": "number",
+              "value": 56
+            },
+            "hints": [
+              "□.□ × □ 에서 소수 첫째 자리 숫자와 곱하는 자연수의 곱이 10 의 배수여야 해.",
+              "1 ~ 9 에서 두 수의 곱이 10 의 배수인 짝은 5 와 짝수뿐.",
+              "짝을 정한 뒤 일의 자리 숫자를 고르는 방법은 7가지."
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "(소수 첫째 자리, 곱하는 수)가 (5, 짝수) 또는 (짝수, 5) → 4 + 4 = 8쌍, 일의 자리는 남은 7개 → 8 × 7 = **56**개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "1 부터 100 까지의 자연수 중 0.25 × □ 의 곱이 자연수가 되는 □ 는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 25
+            },
+            "hints": [
+              "0.25 = 1/4.",
+              "□ 가 4 의 배수.",
+              "100 ÷ 4 는?"
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "4 의 배수 → **25**개."
+          },
+          {
+            "id": "g3-3",
+            "type": "multi-answer",
+            "prompt": "2.4 × □ 의 곱이 자연수이면서 50 보다 작은 자연수 □ 를 모두 써.",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                5,
+                10,
+                15,
+                20
+              ],
+              "exact": true
+            },
+            "hints": [
+              "2.4 = 12/5.",
+              "□ 는 5 의 배수.",
+              "2.4 × 20 = 48, 2.4 × 25 = 60."
+            ],
+            "tags": [
+              "number-theory",
+              "logic"
+            ],
+            "solution": "5 의 배수 중 2.4 × □ < 50 → **5, 10, 15, 20**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
