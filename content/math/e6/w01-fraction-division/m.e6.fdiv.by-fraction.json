@@ -1,0 +1,56 @@
+{
+  "id":"m.e6.fdiv.by-fraction","version":"0.2","subject":"math","grade":"e6","domain":"number-operation","title":"(분수) ÷ (분수)","summary":"분수로 나눌 때는 나누는 분수의 분자와 분모를 바꾸어 곱한다.","prerequisites":["m.e6.fdiv.by-whole"],"estimatedMinutes":45,
+  "stages":{
+    "concept":{"intro":[{"type":"text","md":"$\\frac34\\div\\frac12$는 $\\frac34$ 안에 $\\frac12$이 몇 번 들어가는지 찾는 계산이야. 나누는 수 $\\frac12$을 뒤집어 $\\frac21$로 곱하면 $\\frac32$가 돼."}],"problems":[
+      {"id":"c1","type":"number","prompt":"$\\frac23\\div\\frac13$을 계산해 봐.","answer":{"kind":"number","value":2},"wrongAnswers":[{"value":[2,9],"misconception":"divide-straight"}]},
+      {"id":"c2","type":"fraction","prompt":"$\\frac34\\div\\frac12$을 계산해 봐.","answer":{"kind":"fraction","value":[3,2],"acceptEquivalent":true,"requireSimplest":true,"mixed":true}},
+      {"id":"c3","type":"fraction","prompt":"$\\frac25\\div\\frac37$을 계산해 봐.","answer":{"kind":"fraction","value":[14,15],"acceptEquivalent":true,"requireSimplest":true},"wrongAnswers":[{"value":[6,35],"misconception":"invert-dividend"}]}
+    ],"pass":{"minCorrect":2,"of":3}},
+    "principle":{"intro":[{"type":"text","md":"$a/b\\div c/d=a/b×d/c$야. **나누는 분수만** 뒤집고, 곱하기 전에 약분하면 쉬워."}],"problems":[
+      {"id":"p1","type":"fraction","prompt":"$\\frac56\\div\\frac{10}{9}$를 계산해 봐.","answer":{"kind":"fraction","value":[3,4],"acceptEquivalent":true,"requireSimplest":true}},
+      {"id":"p2","type":"fraction","prompt":"$1\\frac12\\div\\frac34$를 계산해 봐.","answer":{"kind":"number","value":2}},
+      {"id":"p3","type":"explain","prompt":"분수로 나눌 때 나누는 분수를 뒤집어 곱하는 까닭을 설명해 봐.","answer":{"kind":"self-check","rubric":["나눗셈을 곱셈의 역연산과 연결했나요?","나누는 분수만 뒤집는다고 했나요?"]}}
+    ],"pass":{"minCorrect":2,"of":3}},
+    "reallife":{"intro":[{"type":"text","md":"전체 양 안에 일정한 분수만큼이 몇 번 들어가는지 구할 때 써."}],"problems":[
+      {"id":"r1","type":"number","prompt":"주스 $\\frac34$ L를 한 컵에 $\\frac18$ L씩 담으면 몇 컵일까?","answer":{"kind":"number","value":6}},
+      {"id":"r2","type":"number","prompt":"리본 $2\\frac12$ m를 $\\frac56$ m씩 자르면 몇 도막일까?","answer":{"kind":"number","value":3}},
+      {"id":"r3","type":"fraction","prompt":"밀가루 $\\frac23$ kg을 한 봉지에 $\\frac49$ kg씩 담으면 몇 봉지 분량일까?","answer":{"kind":"fraction","value":[3,2],"acceptEquivalent":true,"requireSimplest":true,"mixed":true}}
+    ],"pass":{"minCorrect":2,"of":3}},
+    "apply":{"intro":[{"type":"text","md":"대분수와 여러 계산에도 같은 원리를 적용해 보자."}],"problems":[
+      {"id":"a1","type":"fraction","prompt":"$\\frac7{12}\\div\\frac{14}{15}$를 계산해 봐.","answer":{"kind":"fraction","value":[5,8],"acceptEquivalent":true,"requireSimplest":true}},
+      {"id":"a2","type":"fraction","prompt":"$2\\frac14\\div1\\frac12$을 계산해 봐.","answer":{"kind":"fraction","value":[3,2],"acceptEquivalent":true,"requireSimplest":true,"mixed":true}},
+      {"id":"a3","type":"fraction","prompt":"$\\frac35\\div\\frac9{10}$을 계산해 봐.","answer":{"kind":"fraction","value":[2,3],"acceptEquivalent":true,"requireSimplest":true},"wrongAnswers":[{"value":[27,50],"misconception":"invert-dividend"}]},
+      {"id":"a4","type":"number","prompt":"어떤 수에 $\\frac25$를 곱하면 $\\frac45$야. 어떤 수일까?","answer":{"kind":"number","value":2}},
+      {"id":"a5","type":"choice","prompt":"계산 결과가 1보다 큰 것을 골라 봐.","answer":{"kind":"choice","options":["$\\frac23\\div\\frac34$","$\\frac23\\div\\frac12$","$\\frac23\\div\\frac56$"],"correct":[1]}}
+    ],"pass":{"minCorrect":4,"of":5}},
+    "deepen":{"intro":[{"type":"text","md":"연속 계산과 거꾸로 찾기에 도전해 보자."}],"problems":[
+      {"id":"d1","type":"fraction","prompt":"$\\frac12\\div\\frac23\\div\\frac34$를 계산해 봐.","answer":{"kind":"number","value":1}},
+      {"id":"d2","type":"fraction","prompt":"$1\\frac45$ kg을 $\\frac3{10}$ kg씩 담으면 몇 봉지일까?","answer":{"kind":"number","value":6}}
+    ],"pass":{"minCorrect":0,"of":2,"optional":true}}
+  },
+  "breakCards":[
+    {"after":"principle","type":"field","title":"레시피는 몇 번 만들 수 있을까?","md":"밀가루 $2\\frac14$ kg이 있고 한 번에 $\\frac34$ kg이 필요하면 3번 만들 수 있어. 가진 양 ÷ 한 번에 쓰는 양으로 계산해.","reviewed":true},
+    {"after":"apply","type":"puzzle","title":"몫이 1보다 커지는 때","md":"같은 분자를 가진 두 분수를 골라 나눠 봐. 나누는 분수가 더 작을 때와 더 클 때 몫이 어떻게 달라지는지 표로 만들고 이야기해 보자.","reviewed":true}
+  ],
+  "misconceptions":[
+    {"id":"invert-dividend","description":"나누어지는 분수를 뒤집음","hint":"÷ 뒤의 분수만 표시하고 뒤집게 한다."},
+    {"id":"divide-straight","description":"분자끼리와 분모끼리를 바로 나눔","hint":"나누는 분수를 뒤집어 곱셈으로 바꾸게 한다."}
+  ],
+  "gifted":{"tiers":[
+    {"tier":1,"intro":[{"type":"text","md":"빈칸을 거꾸로 찾아보자."}],"problems":[
+      {"id":"g1-1","type":"number","prompt":"$\\frac34\\div\\frac1□=6$일 때 □는?","answer":{"kind":"number","value":8},"hints":["$\\frac34×□=6$.","양변에 4를 곱해.","3□=24."],"tags":["logic"],"solution":"3□=24이므로 **8**."},
+      {"id":"g1-2","type":"number","prompt":"$2\\frac13$ 안에는 $\\frac7{18}$이 몇 번 들어갈까?","answer":{"kind":"number","value":6},"hints":["$2\\frac13=\\frac73$.","$\\frac73\\div\\frac7{18}$.","7을 약분해."],"tags":["number-theory"],"solution":"$\\frac73×\\frac{18}7=**6**$."},
+      {"id":"g1-3","type":"fraction","prompt":"$\\frac25\\div\\frac34$와 $\\frac25×\\frac34$의 차를 구해 봐.","answer":{"kind":"fraction","value":[7,30],"acceptEquivalent":true,"requireSimplest":true},"hints":["나눗셈은 $\\frac25×\\frac43$.","두 값을 각각 구해.","$\\frac8{15}-\\frac3{10}$."],"tags":["logic"],"solution":"$\\frac8{15}-\\frac3{10}=**\\frac7{30}**$."}
+    ],"pass":{"minCorrect":2,"of":3}},
+    {"tier":2,"intro":[{"type":"text","md":"조건을 만족하는 수를 찾아보자."}],"problems":[
+      {"id":"g2-1","type":"number","prompt":"$\\frac67\\div\\frac□{14}$가 자연수가 되게 하는 1부터 6까지 자연수 □는 모두 몇 개일까?","answer":{"kind":"number","value":5},"hints":["결과는 $12/□$.","□가 12의 약수여야 해.","1부터 6까지 확인해."],"tags":["number-theory"],"solution":"1, 2, 3, 4, 6의 **5개**."},
+      {"id":"g2-2","type":"number","prompt":"$\\frac78\\div\\frac□4=\\frac72$일 때 □는?","answer":{"kind":"number","value":1},"hints":["$\\frac78×\\frac4□$.","결과는 $\\frac7{2□}$.","$\\frac72$와 비교해."],"tags":["logic"],"solution":"2□=2이므로 **1**."},
+      {"id":"g2-3","type":"number","prompt":"$3\\frac12$ m 리본을 $\\frac7{12}$ m씩 자르면 몇 도막일까?","answer":{"kind":"number","value":6},"hints":["$3\\frac12=\\frac72$.","$\\frac72\\div\\frac7{12}$.","7을 약분해."],"tags":["logic"],"solution":"$\\frac72×\\frac{12}7=**6**$."}
+    ],"pass":{"minCorrect":2,"of":3}},
+    {"tier":3,"intro":[{"type":"text","md":"여러 조건을 함께 따져 보자."}],"problems":[
+      {"id":"g3-1","type":"number","prompt":"1부터 20까지 자연수 □ 중 $\\frac34\\div\\frac□8$이 자연수인 것은 모두 몇 개일까?","answer":{"kind":"number","value":4},"hints":["결과는 $6/□$.","□가 6의 약수여야 해.","20 이하의 약수를 세어."],"tags":["number-theory"],"solution":"1, 2, 3, 6의 **4개**."},
+      {"id":"g3-2","type":"fraction","prompt":"$1\\div\\frac12\\div\\frac23\\div\\frac34$를 계산해 봐.","answer":{"kind":"number","value":4},"hints":["차례대로 계산해.","1÷1/2=2.","2÷2/3=3, 3÷3/4=4."],"tags":["pattern"],"solution":"차례로 2, 3, **4**가 된다."},
+      {"id":"g3-3","type":"number","prompt":"$\\frac5{12}\\div\\frac□{18}$이 1보다 작은 가장 작은 자연수 □는?","answer":{"kind":"number","value":8},"hints":["결과는 $\\frac{15}{2□}$.","1보다 작으려면 15<2□.","□>7.5."],"tags":["logic"],"solution":"가장 작은 자연수는 **8**."}
+    ],"pass":{"minCorrect":2,"of":3}}
+  ]}
+}
