@@ -1,0 +1,532 @@
+{
+  "id": "m.m2.rational.to-frac",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "number-operation",
+  "title": "순환소수를 분수로 나타내기",
+  "summary": "순환소수에 10의 거듭제곱을 곱해 소수 부분을 맞춘 뒤 두 식을 빼면 순환 부분이 사라져 분수로 나타낼 수 있다.",
+  "prerequisites": [
+    "m.m2.rational.repeat",
+    "m.m1.eq.solve"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$x=0.333\\cdots$이면 $10x=3.333\\cdots$. 두 식을 빼면 $9x=3$이므로 $x=\\frac13$이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$x=0.777\\cdots$일 때 10x-x는 몇 x일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "10x-x=9x."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$x=0.121212\\cdots$일 때 소수 부분을 맞추려면 x에 곱할 가장 작은 10의 거듭제곱은?",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "순환마디 길이는 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "repeat-power-wrong"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$0.555\\cdots=\\frac{a}{9}$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "9x=5."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "순환마디 길이가 n이면 $10^n$을 곱해. 순환하지 않는 부분이 있으면 그 자리도 맞춰 두 식을 빼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$0.272727\\cdots=\\frac{a}{99}$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 27
+          },
+          "hints": [
+            "100x-x=27."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "$0.1666\\cdots=\\frac{a}{30}$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "10x=1.666…, 100x=16.666…",
+            "90x=15, x=1/6=5/30."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "순환마디 길이가 2인 순환소수에 100을 곱하는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "소수점을 두 자리 옮긴다고 했나요?",
+              "두 식의 순환 부분을 같게 만들어 뺄 수 있다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "되풀이되는 비율도 분수로 바꾸면 정확하게 계산할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "0.333… L를 세 병 모으면 몇 L일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "0.333…=1/3."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "0.666… m의 끈 두 개를 이으면 $\\frac{a}{3}$ m야. a는?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "0.666…=2/3.",
+            "두 개면 4/3."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "0.121212… kg을 11개 모으면 $\\frac{a}{3}$ kg야. a는?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "0.12 반복=12/99=4/33.",
+            "11배는 4/3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "식을 세워 분수로 바꾼 뒤 반드시 약분해 기약분수로 나타내."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$0.454545\\cdots=\\frac{a}{11}$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "45/99=5/11."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$0.818181\\cdots=\\frac{a}{11}$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "81/99=9/11."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$0.2777\\cdots=\\frac{a}{18}$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "10x=2.777…, 100x=27.777…",
+            "90x=25."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "$1.333\\cdots=\\frac{a}{3}$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "1+1/3."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "$2.121212\\cdots=\\frac{a}{33}$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 70
+          },
+          "hints": [
+            "2+4/33=70/33."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "서로 다른 순환소수도 분수로 바꾸면 덧셈과 뺄셈을 정확히 할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$0.333\\cdots+0.666\\cdots$는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "1/3+2/3."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$0.272727\\cdots+0.181818\\cdots=\\frac{a}{11}$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "3/11+2/11."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1단계 도전! 규칙을 찾아 차근차근 풀어 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$0.090909\\cdots=\\frac1a$일 때 a는?",
+            "answer": {
+              "kind": "number",
+              "value": 11
+            },
+            "hints": [
+              "9/99.",
+              "1/11.",
+              "a=11."
+            ],
+            "tags": [
+              "number-theory",
+              "pattern"
+            ],
+            "solution": "계산하면 **11**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$0.123123\\cdots=\\frac{a}{333}$일 때 a는?",
+            "answer": {
+              "kind": "number",
+              "value": 41
+            },
+            "hints": [
+              "123/999.",
+              "3으로 약분.",
+              "41/333."
+            ],
+            "tags": [
+              "number-theory",
+              "pattern"
+            ],
+            "solution": "계산하면 **41**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$0.999\\cdots=\\frac aa$일 때 a가 될 수 있는 가장 작은 자연수는?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "0.999…=1.",
+              "a/a=1.",
+              "a=1."
+            ],
+            "tags": [
+              "number-theory",
+              "pattern"
+            ],
+            "solution": "계산하면 **1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2단계 도전! 규칙을 찾아 차근차근 풀어 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "$0.142857142857\\cdots=\\frac1a$일 때 a는?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "알려진 1/7의 순환.",
+              "1000000x-x=142857.",
+              "약분."
+            ],
+            "tags": [
+              "number-theory",
+              "pattern"
+            ],
+            "solution": "계산하면 **7**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$0.08333\\cdots=\\frac1a$일 때 a는?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "0.08333…=1/12.",
+              "100x-10x.",
+              "a=12."
+            ],
+            "tags": [
+              "number-theory",
+              "pattern"
+            ],
+            "solution": "계산하면 **12**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "$0.1666\\cdots+0.8333\\cdots$는?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "1/6+5/6.",
+              "6/6.",
+              "1."
+            ],
+            "tags": [
+              "number-theory",
+              "pattern"
+            ],
+            "solution": "계산하면 **1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3단계 도전! 규칙을 찾아 차근차근 풀어 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$0.012345679012345679\\cdots=\\frac1a$일 때 a는?",
+            "answer": {
+              "kind": "number",
+              "value": 81
+            },
+            "hints": [
+              "12345679/999999999.",
+              "나누어 약분.",
+              "1/81."
+            ],
+            "tags": [
+              "number-theory",
+              "pattern"
+            ],
+            "solution": "계산하면 **81**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$0.101010\\cdots\\times99$는?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "0.10 반복=10/99.",
+              "99를 곱해.",
+              "10."
+            ],
+            "tags": [
+              "number-theory",
+              "pattern"
+            ],
+            "solution": "계산하면 **10**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "$0.abcabc\\cdots=\\frac{37}{111}$일 때 세 자리 수 abc는?",
+            "answer": {
+              "kind": "number",
+              "value": 333
+            },
+            "hints": [
+              "abc/999=37/111.",
+              "999/111=9.",
+              "37×9."
+            ],
+            "tags": [
+              "number-theory",
+              "pattern"
+            ],
+            "solution": "계산하면 **333**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "순환소수와 분수",
+      "md": "순환소수는 끝없이 이어져도 반복 규칙 덕분에 정확한 분수로 나타낼 수 있어. 계산기에서 잘린 소수보다 분수가 정확한 값을 보존해 줘.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "9가 끝없이 이어지면",
+      "md": "0.999…를 x라 두고 10x-x를 계산해 봐. 0.999…와 1 사이에 다른 수를 넣을 수 있는지도 수직선에서 생각해 보자.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "repeat-power-wrong",
+      "description": "순환마디 길이와 다른 10의 거듭제곱을 곱함",
+      "hint": "순환마디 자릿수만큼 소수점을 옮겨 두 식의 소수 부분을 맞춘다."
+    }
+  ]
+}
