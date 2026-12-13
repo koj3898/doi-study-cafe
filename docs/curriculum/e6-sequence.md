@@ -102,3 +102,12 @@
 | 1 | m.e6.prop.ratio-property | 비의 성질과 간단한 자연수의 비 ✓ | m.e6.ratio.rate, m.e5.frac.simplify |
 | 2 | m.e6.prop.proportion | 비례식과 비례식의 성질 ✓ | 1 |
 | 3 | m.e6.prop.distribute | 비례배분 ✓ | 2 |
+
+## 12단원 원기둥, 원뿔, 구 노드
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.e6.round.cylinder | 원기둥과 원기둥의 전개도 ✓ | m.e6.solid.prism-pyramid, m.e6.circle.circumference |
+| 2 | m.e6.round.cone-sphere | 원뿔과 구 ✓ | 1 |
+
+원기둥의 부피·겉넓이 공식, 원뿔·구의 부피는 중학교 과정이라 넣지 않았다.

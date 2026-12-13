@@ -1,0 +1,521 @@
+{
+  "id": "m.e6.round.cone-sphere",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e6",
+  "domain": "geometry-measurement",
+  "title": "원뿔과 구",
+  "summary": "밑면이 원이고 옆면이 굽은 면인 뿔 모양 입체를 원뿔이라고 한다. 원뿔의 꼭짓점과 밑면 둘레의 한 점을 잇는 선분을 모선, 꼭짓점에서 밑면에 수직인 선분의 길이를 높이라고 한다. 공 모양 입체를 구라고 하며, 구의 가장 안쪽 점이 중심, 중심에서 겉면까지가 반지름이다.",
+  "prerequisites": [
+    "m.e6.round.cylinder"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "밑면이 **원**이고 옆면이 굽은 면인 뿔 모양 입체를 **원뿔**이라고 해. 꼭짓점과 밑면 둘레를 잇는 선분이 **모선**이고, 셀 수 없이 많아."
+        },
+        {
+          "type": "text",
+          "md": "공 모양 입체는 **구**야. 구의 가장 안쪽 점이 **중심**, 중심에서 겉면까지가 **반지름**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "원뿔의 밑면은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          }
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "원뿔에서 모선은 몇 개일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "셀 수 없이 많다",
+              "1 개",
+              "2 개"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "반지름이 4 cm 인 구의 지름은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "원뿔의 **높이**는 꼭짓점에서 밑면에 **수직**으로 내린 선분의 길이야. 모선은 높이보다 길어."
+        },
+        {
+          "type": "text",
+          "md": "직각삼각형의 직각을 낀 한 변을 축으로 돌리면 원뿔, 반원의 지름을 축으로 돌리면 구가 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "직각을 낀 두 변이 3 cm, 4 cm 이고 빗변이 5 cm 인 직각삼각형을 4 cm 인 변을 축으로 한 바퀴 돌려 원뿔을 만들었어. 원뿔의 높이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "축이 된 변이 높이가 돼."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "cone-slant-height"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "같은 원뿔(직각을 낀 두 변 3 cm, 4 cm, 빗변 5 cm 인 직각삼각형을 4 cm 변을 축으로 돌림)의 모선의 길이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "모선은 꼭짓점과 밑면 둘레를 이어.",
+            "빗변이 모선이 돼."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "cone-slant-height"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "원뿔의 높이와 모선의 길이가 어떻게 다른지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "높이는 밑면에 수직인 선분이라고 했나요?",
+              "모선은 꼭짓점과 밑면 둘레를 잇는 선분이고 높이보다 길다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "고깔모자, 지구본처럼 원뿔과 구 모양 물건을 찾아봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "밑면의 지름이 20 cm 인 원뿔 모양 고깔모자의 밑면 둘레는 몇 cm 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 62.8
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "지름이 30 cm 인 구 모양 지구본의 반지름은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          }
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "반지름이 7 cm 인 반원을 지름을 축으로 한 바퀴 돌려 만든 구의 지름은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 14
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "자르고 돌려서 생기는 모양을 떠올려 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "한 변을 축으로 한 바퀴 돌려 원뿔이 되는 평면도형을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "직각삼각형",
+              "직사각형",
+              "반원"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "원뿔을 앞에서 본 모양은 밑변 10 cm, 두 변이 각각 13 cm 인 이등변삼각형이야. 이 삼각형의 둘레는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 36
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "밑면의 지름이 10 cm, 높이가 12 cm 인 원뿔을 꼭짓점과 밑면의 중심을 지나는 평면으로 잘랐어. 자른 면의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "자른 면은 이등변삼각형.",
+            "밑변 10 cm, 높이 12 cm."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "구를 평면으로 자르면 자른 면은 어떤 모양일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "어느 방향으로 잘라도 원",
+              "방향에 따라 삼각형",
+              "방향에 따라 직사각형"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "원기둥, 원뿔, 구 중에서 위에서 본 모양이 원인 것은 몇 개일까? (원기둥과 원뿔은 밑면이 바닥에 닿게 놓아.)",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "구와 상자의 관계를 생각해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "반지름이 5 cm 인 구를 중심을 지나는 평면으로 잘랐어. 자른 면의 넓이는 몇 cm² 일까? (원주율 3.14)",
+          "answer": {
+            "kind": "number",
+            "value": 78.5
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "정육면체 모양 상자에 지름 10 cm 인 공이 꼭 맞게 들어가. 상자의 한 모서리는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "도자기를 빚는 도예가",
+      "md": "도예가는 물레 위에 흙을 올려 돌리면서 모양을 만들어. 돌아가는 흙에 손을 대는 모양에 따라 원기둥 같은 컵, 원뿔 같은 깔때기, 구에 가까운 항아리가 생겨. 회전체를 손으로 만드는 셈이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "빙글빙글 회전체 카드",
+      "md": "종이에 직각삼각형, 직사각형, 반원을 그려 오리고 한 변에 빨대를 붙여 빠르게 돌려 봐. 어떤 입체처럼 보이는지 먼저 예상하고 돌려서 확인해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "cone-slant-height",
+      "description": "원뿔의 모선과 높이를 헷갈림",
+      "hint": "높이는 꼭짓점에서 밑면에 수직으로 내린 선분, 모선은 꼭짓점과 밑면 둘레를 잇는 선분이라는 것을 그림에 표시하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "단면과 둘레로 **거꾸로** 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "원뿔을 꼭짓점과 밑면의 중심을 지나는 평면으로 잘랐더니 넓이가 60 cm² 인 이등변삼각형이 생겼어. 원뿔의 높이가 12 cm 일 때 밑면의 지름은 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "자른 삼각형의 밑변은 밑면의 지름.",
+              "밑변 × 12 ÷ 2 = 60.",
+              "밑변 = 10."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**10** cm."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "구를 중심을 지나게 반으로 잘랐더니 자른 면의 둘레가 31.4 cm 였어. 구의 지름은 몇 cm 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "자른 면은 구와 지름이 같은 원.",
+              "원주 31.4 cm.",
+              "31.4 ÷ 3.14."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**10** cm."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "지름 4 cm 인 공을 가로 3 개, 세로 2 개, 높이 2 층으로 꼭 맞게 담는 직육면체 상자의 부피는 몇 cm³ 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 768
+            },
+            "hints": [
+              "가로는 공 3 개 → 12 cm.",
+              "세로 2 개 → 8 cm, 높이 2 층 → 8 cm.",
+              "12 × 8 × 8."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**768** cm³."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "돌리는 변을 **바꾸면** 무엇이 달라질까?"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "직각을 낀 두 변이 6 cm, 8 cm 인 직각삼각형을 6 cm 변을 축으로 돌린 원뿔과 8 cm 변을 축으로 돌린 원뿔이 있어. 두 원뿔의 밑면 둘레의 차는 몇 cm 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 12.56
+            },
+            "hints": [
+              "6 cm 축: 밑면 반지름 8 cm.",
+              "8 cm 축: 밑면 반지름 6 cm.",
+              "(16 − 12) × 3.14."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**12.56** cm."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "원뿔을 꼭짓점과 밑면의 중심을 지나는 평면으로 잘랐더니 정삼각형이 생겼어. 밑면의 지름이 10 cm 일 때 모선의 길이는 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "정삼각형의 밑변은 밑면의 지름.",
+              "정삼각형은 세 변이 같아.",
+              "나머지 두 변이 모선."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**10** cm."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "가로 3 cm, 세로 5 cm 인 직사각형을 가로 변을 축으로 돌린 원기둥과 세로 변을 축으로 돌린 원기둥이 있어. 두 원기둥의 밑면 넓이의 차는 몇 cm² 일까? (원주율 3.14)",
+            "answer": {
+              "kind": "number",
+              "value": 50.24
+            },
+            "hints": [
+              "가로 축이면 반지름은 세로 5 cm.",
+              "세로 축이면 반지름은 가로 3 cm.",
+              "(25 − 9) × 3.14."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**50.24** cm²."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 공간을 **나누고** 돌려 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "반지름 3 cm 인 공 3 개가 한 줄로 꼭 맞게 들어가는 원기둥 모양 통이 있어. 통의 높이와 밑면 지름의 합은 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24
+            },
+            "hints": [
+              "밑면 지름은 공의 지름 6 cm.",
+              "높이는 공 3 개의 지름 합.",
+              "18 + 6."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**24** cm."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "직각을 낀 두 변이 3 cm, 4 cm 이고 빗변이 5 cm 인 직각삼각형을 빗변을 축으로 한 바퀴 돌렸어. 원뿔 두 개가 밑면끼리 붙은 모양이 생겨. 맞붙은 밑면의 반지름은 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2.4
+            },
+            "hints": [
+              "반지름은 직각인 꼭짓점에서 빗변까지의 거리.",
+              "삼각형 넓이 = 3 × 4 ÷ 2 = 6.",
+              "5 × 반지름 ÷ 2 = 6."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "**2.4** cm."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "구 모양 수박을 칼로 세 번 곧게 잘라. 조각은 가장 많을 때 몇 조각일까? (조각을 옮기지 않고 잘라.)",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "한 번 자르면 2 조각.",
+              "두 번째 칼이 첫 자른 면과 엇갈리면 4 조각.",
+              "세 번째 칼이 앞의 4 조각을 모두 지나가면?"
+            ],
+            "tags": [
+              "combinatorics",
+              "geometry"
+            ],
+            "solution": "**8** 조각."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
