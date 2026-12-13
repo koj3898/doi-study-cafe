@@ -1,0 +1,671 @@
+{
+  "id": "m.e5.chance.number",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "data-probability",
+  "title": "일이 일어날 가능성을 수로 표현하기",
+  "summary": "일이 일어날 가능성을 '불가능하다'는 0, '반반이다'는 1/2, '확실하다'는 1로 나타낼 수 있다.",
+  "prerequisites": [
+    "m.e5.chance.words"
+  ],
+  "estimatedMinutes": 25,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "가능성을 수로 나타낼 수 있어. **불가능하다 → 0**, **반반이다 → 1/2**, **확실하다 → 1**."
+        },
+        {
+          "type": "text",
+          "md": "수가 클수록 일어날 가능성이 높아. 가능성은 0 보다 작거나 1 보다 클 수 없어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "1부터 6까지 눈이 있는 주사위를 굴릴 때 8 의 눈이 나올 가능성을 수로 나타내 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "0",
+              "1/2",
+              "1"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "zero-one-swap"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "동전을 한 번 던질 때 숫자 면이 나올 가능성을 수로 나타내 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "0",
+              "1/2",
+              "1"
+            ],
+            "correct": [
+              1
+            ]
+          }
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "1월의 다음 달이 2월일 가능성을 수로 나타내 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "0",
+              "1/2",
+              "1"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "zero-one-swap"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "0 과 1 사이의 수직선에 가능성을 나타내면 비교하기 쉬워."
+        },
+        {
+          "type": "visual",
+          "tool": "number-line",
+          "config": {
+            "min": 0,
+            "max": 1,
+            "divisions": 2,
+            "marks": [
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "가운데 1/2 은 '반반이다'. 1/2 보다 0 쪽이면 '~아닐 것 같다', 1 쪽이면 '~일 것 같다'야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "빨간 공 2개와 파란 공 2개가 든 주머니에서 공 1개를 꺼낼 때 빨간 공일 가능성을 수로 나타내 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "0",
+              "1/2",
+              "1"
+            ],
+            "correct": [
+              1
+            ]
+          }
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "흰 공만 5개 든 주머니에서 공 1개를 꺼낼 때 검은 공일 가능성을 수로 나타내 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "0",
+              "1/2",
+              "1"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "zero-one-swap"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "가능성을 0, 1/2, 1 로 나타내는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "0 은 일어나지 않는 일, 1 은 반드시 일어나는 일이라고 했나요?",
+              "1/2 은 일어나는 경우와 일어나지 않는 경우가 똑같이 많을 때라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "놀이가 공평한지 가능성으로 확인할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "빨간색 2칸, 파란색 2칸으로 똑같이 나뉜 회전판을 돌릴 때 빨간색에 멈출 가능성을 수로 나타내 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "0",
+              "1/2",
+              "1"
+            ],
+            "correct": [
+              1
+            ]
+          }
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "상자 속 제비 10개가 모두 당첨 제비야. 1개를 뽑을 때 당첨될 가능성을 수로 나타내 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "0",
+              "1/2",
+              "1"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "zero-one-swap"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "흰 바둑돌 1개와 검은 바둑돌 3개가 든 통에서 1개를 꺼낼 때 흰 돌일 가능성은 1/2 과 비교하면 어떨까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "1/2 보다 크다.",
+              "1/2 과 같다.",
+              "1/2 보다 작다."
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "two-outcomes-half"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "가능성이 0, 1/2, 1 중 어느 것인지 정하고 비교해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "1부터 6까지 눈이 있는 주사위를 굴릴 때 짝수의 눈이 나올 가능성을 수로 나타내 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "0",
+              "1/2",
+              "1"
+            ],
+            "correct": [
+              1
+            ]
+          }
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "1부터 6까지 눈이 있는 주사위를 굴릴 때 7 보다 작은 눈이 나올 가능성을 수로 나타내 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "0",
+              "1/2",
+              "1"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "zero-one-swap"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "가능성을 수로 나타낸 값이 가장 큰 일을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "동전을 던져 그림 면이 나온다.",
+              "1부터 6까지 눈이 있는 주사위를 굴려 0 의 눈이 나온다.",
+              "1부터 6까지 눈이 있는 주사위를 굴려 6 이하의 눈이 나온다."
+            ],
+            "correct": [
+              2
+            ]
+          }
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "1 부터 4 까지 수 카드 4장 중 1장을 뽑을 때 홀수가 나올 가능성을 수로 나타내 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "0",
+              "1/2",
+              "1"
+            ],
+            "correct": [
+              1
+            ]
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "빨간 공 3개가 든 주머니에 파란 공을 넣어서, 공 1개를 꺼낼 때 빨간 공이 나올 가능성을 1/2 로 만들려고 해. 파란 공을 몇 개 넣어야 할까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "반반이 되려면 빨간 공과 파란 공의 수가 같아야 해."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "가능성이 1/2 이 되는 일을 직접 만들어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "1 부터 10 까지 수 카드 10장에서 1장을 뽑을 때, 일이 일어날 가능성이 1/2 인 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "3 의 배수가 나온다.",
+              "5 이하의 수가 나온다.",
+              "10 보다 큰 수가 나온다."
+            ],
+            "correct": [
+              1
+            ]
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "1 부터 20 까지 수 카드 20장에서 1장을 뽑아. '□ 이하의 수가 나온다'의 가능성이 1/2 이 되도록 □ 에 알맞은 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "주사위를 연구한 카르다노",
+      "md": "이탈리아의 수학자이자 의사였던 지롤라모 카르다노(1501~1576)는 주사위 놀이에서 어떤 눈이 얼마나 잘 나오는지 연구해 책으로 남겼어. 이 책은 그가 세상을 떠난 뒤인 1663년에 출판되었고, 가능성을 수로 생각한 아주 이른 기록으로 알려져 있어.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Gerolamo_Cardano"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "공평한 놀이 규칙 만들기",
+      "md": "주사위 1개로 두 사람이 하는 놀이 규칙을 가족과 함께 만들어 봐. 예를 들어 '짝수가 나오면 엄마 차례, 홀수가 나오면 내 차례'처럼, 두 사람에게 일어날 가능성이 똑같이 1/2 이 되도록 규칙을 여러 가지 만들어 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "zero-one-swap",
+      "description": "불가능을 1, 확실을 0 으로 거꾸로 나타냄",
+      "hint": "0 은 '전혀 일어나지 않음', 1 은 '반드시 일어남'임을 확인하게 한다."
+    },
+    {
+      "id": "two-outcomes-half",
+      "description": "결과가 두 가지면 언제나 '반반이다'라고 생각함",
+      "hint": "두 결과가 나올 수 있는 경우의 수가 같은지 세어 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "가능성을 **분수**로 더 자세히 나타내 보자. (원하는 결과의 수) ÷ (모든 결과의 수)"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "fraction",
+            "prompt": "1부터 6까지 눈이 있는 주사위를 굴릴 때 3 의 배수의 눈이 나올 가능성을 (원하는 결과의 수) ÷ (모든 결과의 수) 로 나타내면 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                3
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": false
+            },
+            "hints": [
+              "모든 결과는 6가지.",
+              "3 의 배수의 눈은 3, 6.",
+              "2/6 을 약분해도 돼."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "2 ÷ 6 = 2/6 = **1/3**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "빨간 공 3개와 파란 공 5개가 든 주머니에서 공 1개를 꺼낼 때 파란 공일 가능성을 (원하는 결과의 수) ÷ (모든 결과의 수) 로 나타내면 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                5,
+                8
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": false
+            },
+            "hints": [
+              "공은 모두 8개.",
+              "파란 공은 5개.",
+              "5 ÷ 8 을 분수로."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "5 ÷ 8 = **5/8**."
+          },
+          {
+            "id": "g1-3",
+            "type": "fraction",
+            "prompt": "1 부터 10 까지 수 카드 10장에서 1장을 뽑을 때 4 의 배수가 나올 가능성을 (원하는 결과의 수) ÷ (모든 결과의 수) 로 나타내면 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                5
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": false
+            },
+            "hints": [
+              "4 의 배수 카드는 4, 8.",
+              "모든 결과는 10가지.",
+              "2/10 을 약분해도 돼."
+            ],
+            "tags": [
+              "combinatorics",
+              "number-theory"
+            ],
+            "solution": "2 ÷ 10 = 2/10 = **1/5**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "두 가지를 **함께** 할 때의 가능성을 구해 봐. (원하는 결과의 수) ÷ (모든 결과의 수)"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "fraction",
+            "prompt": "색이 서로 다른 1부터 6까지 눈이 있는 주사위 2개를 동시에 던질 때 두 눈이 같을 가능성은 얼마일까? (원하는 결과의 수) ÷ (모든 결과의 수) 로 구해.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                6
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": false
+            },
+            "hints": [
+              "모든 결과는 36가지.",
+              "(1,1), (2,2), … 몇 가지일까?",
+              "6/36 을 약분해."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "6 ÷ 36 = **1/6**."
+          },
+          {
+            "id": "g2-2",
+            "type": "fraction",
+            "prompt": "서로 구별되는 동전 2개를 동시에 던질 때 두 동전 모두 그림 면이 나올 가능성은 얼마일까? (원하는 결과의 수) ÷ (모든 결과의 수) 로 구해.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                4
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": false
+            },
+            "hints": [
+              "모든 결과는 4가지.",
+              "그그, 그숫, 숫그, 숫숫.",
+              "둘 다 그림 면은 1가지."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "1 ÷ 4 = **1/4**."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "색이 서로 다른 1부터 6까지 눈이 있는 주사위 2개를 동시에 던질 때 두 눈의 합이 10 이상일 가능성은 얼마일까? (원하는 결과의 수) ÷ (모든 결과의 수) 로 구해.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                6
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": false
+            },
+            "hints": [
+              "합 10: (4,6), (5,5), (6,4).",
+              "합 11, 12 도 세어 봐.",
+              "모두 6가지."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "6 ÷ 36 = **1/6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 표를 그려 **빠짐없이** 세어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "fraction",
+            "prompt": "색이 서로 다른 1부터 6까지 눈이 있는 주사위 2개를 동시에 던질 때 두 눈의 차가 1 일 가능성은 얼마일까? (원하는 결과의 수) ÷ (모든 결과의 수) 로 구해.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                5,
+                18
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": false
+            },
+            "hints": [
+              "(1,2), (2,1) 처럼 순서를 바꾼 것도 따로 세.",
+              "차가 1 인 짝은 (1,2), (2,3), (3,4), (4,5), (5,6).",
+              "5 × 2 = 10 가지."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "10 ÷ 36 = **5/18**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "1부터 6까지 눈이 있는 주사위를 두 번 굴릴 때 첫 번째 눈이 두 번째 눈보다 큰 결과는 36가지 중 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "두 눈이 같은 결과는 6가지.",
+              "나머지 30가지에서 '첫째가 큰 것'과 '둘째가 큰 것'은 같은 수.",
+              "30 ÷ 2."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "(36 − 6) ÷ 2 = **15**가지."
+          },
+          {
+            "id": "g3-3",
+            "type": "fraction",
+            "prompt": "1, 2, 3, 4 가 적힌 카드 4장 중 2장을 차례로 뽑아(뽑은 카드는 다시 넣지 않아) 처음 뽑은 카드를 십의 자리, 다음 카드를 일의 자리에 놓아 두 자리 수를 만들어. 이 수가 짝수일 가능성은 얼마일까? (원하는 결과의 수) ÷ (모든 결과의 수) 로 구해.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                2
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": false
+            },
+            "hints": [
+              "만들 수 있는 두 자리 수는 4 × 3 = 12가지.",
+              "일의 자리가 2 또는 4 이면 짝수.",
+              "일의 자리를 먼저 정하고 십의 자리는 3가지."
+            ],
+            "tags": [
+              "combinatorics",
+              "number-theory"
+            ],
+            "solution": "짝수 2 × 3 = 6가지 → 6 ÷ 12 = **1/2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
