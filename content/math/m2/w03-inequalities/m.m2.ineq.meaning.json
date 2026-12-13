@@ -1,0 +1,701 @@
+{
+  "id": "m.m2.ineq.meaning",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "change-relation",
+  "title": "부등식과 그 해",
+  "summary": "부등호 <, >, ≤, ≥ 를 써서 수나 식의 대소 관계를 나타낸 식을 부등식이라 하고, 부등식을 참이 되게 하는 x 의 값을 해라고 한다. 부등식의 양변에 같은 수를 더하거나 빼도, 양수를 곱하거나 나누어도 부등호의 방향은 그대로이지만, 음수를 곱하거나 나누면 부등호의 방향이 바뀐다.",
+  "prerequisites": [
+    "m.m1.int.order",
+    "m.m1.expr.value"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "부등호 <, >, ≤, ≥ 로 크기 관계를 나타낸 식을 **부등식**이라고 해. x ≥ 5 는 'x 는 5 **이상**', x < 5 는 'x 는 5 **미만**'이야."
+        },
+        {
+          "type": "text",
+          "md": "부등식을 참이 되게 하는 x 의 값을 그 부등식의 **해**라고 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "'x 는 5 이상이다' 를 부등식으로 바르게 나타낸 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "x > 5",
+              "x ≥ 5",
+              "x ≤ 5"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "'이상' 은 5 도 포함해.",
+            "5 와 같거나 커."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ineq-boundary-include"
+            },
+            {
+              "value": 2,
+              "misconception": "ineq-words-mismatch"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "다음 중 부등식인 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "2x + 1 = 5",
+              "3x − 2 < 7",
+              "4x + 3"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "부등호가 있는 식을 찾아."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "multi-answer",
+          "prompt": "x 의 값이 1, 2, 3, 4, 5 일 때, 부등식 2x − 1 > 5 의 해를 모두 써 봐.",
+          "answer": {
+            "kind": "number-set",
+            "values": [
+              4,
+              5
+            ],
+            "exact": true
+          },
+          "hints": [
+            "하나씩 대입해 봐.",
+            "x = 3 이면 2 × 3 − 1 = 5, 5 > 5 는 거짓."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**부등식의 성질** a < b 일 때  \n① a + c < b + c, a − c < b − c  \n② c > 0 이면 ac < bc, $\\frac{a}{c} < \\frac{b}{c}$  \n③ c < 0 이면 ac **>** bc, $\\frac{a}{c}$ **>** $\\frac{b}{c}$ (방향이 바뀜!)"
+        },
+        {
+          "type": "text",
+          "md": "예: 1 < 2 의 양변에 −1 을 곱하면 −1 > −2. 수직선에서 보면 순서가 뒤집혀."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "a < b 일 때 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "a − 5 < b − 5",
+              "−2a < −2b",
+              "$\\frac{a}{3} > \\frac{b}{3}$"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "같은 수를 빼면 방향은 그대로.",
+            "음수를 곱하면 방향이 바뀌어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ineq-negative-no-flip"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "−1 ≤ x < 2 일 때 −2x + 1 의 값의 범위를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "−3 < −2x + 1 ≤ 3",
+              "−1 ≤ −2x + 1 < 5",
+              "−3 ≤ −2x + 1 < 3"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "−2 를 곱하면: −4 < −2x ≤ 2 (방향이 바뀌어 순서도 뒤집혀).",
+            "1 을 더해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "ineq-negative-no-flip"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "a < b 일 때 −3a 와 −3b 중 어느 것이 큰지 말하고, a = 1, b = 2 를 넣어 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "−3a > −3b 라고 했나요?",
+              "a = 1, b = 2 이면 −3 > −6 이라고 확인했나요?",
+              "음수를 곱하면 부등호 방향이 바뀐다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "'키 120 cm 이상', '최대 적재량 1000 kg' 처럼 **제한 조건**은 부등식으로 나타내."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "키가 120 cm 이상이어야 탈 수 있는 놀이기구가 있어. 키가 x cm 인 사람이 탈 수 있는 조건을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "x > 120",
+              "x ≥ 120",
+              "x < 120"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "딱 120 cm 인 사람도 탈 수 있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ineq-boundary-include"
+            },
+            {
+              "value": 2,
+              "misconception": "ineq-words-mismatch"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "최대 1000 kg 까지 실을 수 있는 엘리베이터에 60 kg 인 사람 x 명과 100 kg 짐 하나를 실으려고 해. 알맞은 부등식을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "60x + 100 < 1000",
+              "60x + 100 ≤ 1000",
+              "60x + 100 ≥ 1000"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "'최대 1000 kg' 은 1000 kg 이하.",
+            "전체 무게 = 60x + 100."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ineq-boundary-include"
+            },
+            {
+              "value": 2,
+              "misconception": "ineq-words-mismatch"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "한 개에 700 원인 과자 x 개를 사고 1000 원짜리 선물 상자에 담아 전체 5000 원 이하로 맞추려고 해. x 가 될 수 있는 가장 큰 자연수는?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "700x + 1000 ≤ 5000.",
+            "x = 5 와 x = 6 을 넣어 봐.",
+            "700 × 6 + 1000 = 5200."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "ineq-round-direction"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "부등식의 성질을 차례로 쓰면 **x 의 범위**에서 **식의 범위**를 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "x 의 값이 −2, −1, 0, 1, 2 일 때, 부등식 3 − 2x ≥ 1 의 해는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "하나씩 대입해 봐.",
+            "x = 1 이면 3 − 2 = 1 ≥ 1 은 참."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "ineq-boundary-include"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "x < 3 을 수직선에 나타내는 방법으로 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "3 에 속이 빈 동그라미 ○, 왼쪽으로 화살표",
+              "3 에 속이 찬 동그라미 ●, 왼쪽으로 화살표",
+              "3 에 속이 빈 동그라미 ○, 오른쪽으로 화살표"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "3 은 해에 들어갈까?",
+            "3 보다 작은 수는 왼쪽에 있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ineq-boundary-include"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "a > b 일 때 다음 중 옳지 않은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "a + 2 > b + 2",
+              "−a + 1 > −b + 1",
+              "3a − 1 > 3b − 1"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "−1 을 곱하면 −a < −b.",
+            "1 을 더해도 방향은 그대로."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "2 ≤ x ≤ 5 일 때 3x − 4 의 가장 작은 값과 가장 큰 값의 합은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 13,
+            "signed": true
+          },
+          "hints": [
+            "3 을 곱하면 6 ≤ 3x ≤ 15.",
+            "4 를 빼면 2 ≤ 3x − 4 ≤ 11."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "−3 < x ≤ 1 일 때 A = 2 − x 의 범위는 a ≤ A < b 야. a + b 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "−1 을 곱하면 −1 ≤ −x < 3.",
+            "2 를 더하면 1 ≤ 2 − x < 5."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "부호가 정해진 수의 크기를 비교할 때도 부등식의 성질을 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "x 가 자연수일 때 부등식 5 − x > 2x − 7 의 해는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "x = 1, 2, 3, 4 를 차례로 넣어 봐.",
+            "x = 4 이면 1 > 1 은 거짓."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "ineq-boundary-include"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "−1 < a < 0 일 때 a, $a^2$, $\\frac{1}{a}$ 중 가장 큰 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "a",
+              "$a^2$",
+              "$\\frac{1}{a}$"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "a = $-\\frac{1}{2}$ 을 넣어 봐.",
+            "$a^2$ 만 양수야."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "부등호를 처음 쓴 사람",
+      "md": "'작다' 를 뜻하는 < 와 '크다' 를 뜻하는 > 기호는 영국의 수학자 토머스 해리엇이 쓴 책(1631 년 출간)에 처음 나와. ≤, ≥ 는 그보다 100 년쯤 뒤에 프랑스 수학자들이 쓰기 시작했대.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Thomas_Harriot"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "부등식 수 맞히기",
+      "md": "친구가 생각한 정수를 '그 수의 2 배에서 3 을 빼면 7 보다 크다', '그 수에 4 를 더하면 11 보다 작다' 라는 두 힌트로 맞혀 봐. 두 조건을 모두 만족하는 정수는 몇 개일까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "ineq-negative-no-flip",
+      "description": "양변에 음수를 곱하거나 나눌 때 부등호의 방향을 바꾸지 않음",
+      "hint": "1 < 2 의 양변에 −1 을 곱해 −1 과 −2 를 수직선에서 비교해 보게 한다."
+    },
+    {
+      "id": "ineq-boundary-include",
+      "description": "경계의 수를 포함하는지(≤, <) 헷갈림",
+      "hint": "경계의 수를 부등식에 직접 넣어 참인지 확인하게 한다."
+    },
+    {
+      "id": "ineq-words-mismatch",
+      "description": "'이상·이하·초과·미만·크지 않다'를 다른 부등호로 옮김",
+      "hint": "'이상·이하'는 같은 경우를 포함하고(≥, ≤), '초과·미만'은 포함하지 않는다(>, <)는 것을 표로 정리하게 한다. '크지 않다'는 '같거나 작다'."
+    },
+    {
+      "id": "ineq-round-direction",
+      "description": "부등식의 해를 자연수 답으로 정할 때 올림·버림을 반대로 함",
+      "hint": "구한 범위를 수직선에 그리고 조건을 만족하는 자연수만 동그라미 치게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "부등식의 **해**를 세어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "−3 ≤ x < 2 를 만족하는 정수 x 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "−3 은 들어가고 2 는 안 들어가.",
+              "−3, −2, −1, 0, 1.",
+              "세어 봐."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**5** 개."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "x ≥ −2 를 만족하는 가장 작은 정수와 x < 4 를 만족하는 가장 큰 정수의 합은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "x ≥ −2 에서 −2 도 해.",
+              "x < 4 에서 4 는 해가 아니야.",
+              "−2 + 3."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "−2 + 3 = **1**."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "a < b 이고 c < 0 일 때 항상 옳은 것을 골라 봐.",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "ac < bc",
+                "ac > bc",
+                "a + c > b + c"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "hints": [
+              "c 는 음수야.",
+              "음수를 곱하면 방향이 바뀌어.",
+              "a = 1, b = 2, c = −1 로 확인해 봐."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "−1 > −2 처럼 **ac > bc**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "두 범위를 **함께** 다뤄 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "1 ≤ x ≤ 3, 2 ≤ y ≤ 5 일 때 x − y 의 가장 큰 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "x − y 가 크려면 x 는 크게, y 는 작게.",
+              "x = 3, y = 2.",
+              "3 − 2."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**1**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "1 ≤ x ≤ 3, 2 ≤ y ≤ 5 일 때 x − y 의 가장 작은 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -4,
+              "signed": true
+            },
+            "hints": [
+              "x 는 작게, y 는 크게.",
+              "x = 1, y = 5.",
+              "1 − 5."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**−4**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "−2 ≤ x ≤ 3 일 때 $x^2$ 의 가장 큰 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 9,
+              "signed": true
+            },
+            "hints": [
+              "$x^2$ 은 0 에서 멀수록 커.",
+              "−2 와 3 중 0 에서 더 먼 수는?",
+              "$3^2$."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**9** (가장 작은 값은 x = 0 일 때 0)."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **조건을 모두** 만족하는 경우."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "정수 a, b 가 1 ≤ a ≤ 4, −3 ≤ b ≤ 2 를 만족할 때 ab 의 가장 작은 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -12,
+              "signed": true
+            },
+            "hints": [
+              "ab 가 음수이면서 절댓값이 커야 해.",
+              "a 는 가장 크게, b 는 가장 작은 음수로.",
+              "4 × (−3)."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**−12**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "3 < 2x − 1 < 11 을 만족하는 정수 x 를 모두 더하면?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "각 변에 1 을 더해: 4 < 2x < 12.",
+              "2 로 나눠: 2 < x < 6.",
+              "3 + 4 + 5."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**12**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "x + 2y ≤ 7 을 만족하는 자연수 x, y 의 순서쌍 (x, y) 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "y = 1 이면 x ≤ 5.",
+              "y = 2 이면 x ≤ 3, y = 3 이면 x ≤ 1.",
+              "5 + 3 + 1."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "**9** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

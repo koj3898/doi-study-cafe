@@ -1,0 +1,627 @@
+{
+  "id": "m.m2.ineq.solve",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "change-relation",
+  "title": "일차부등식의 풀이",
+  "summary": "일차부등식은 일차방정식처럼 이항해 ax > b 꼴로 정리한 뒤 양변을 x 의 계수로 나누어 푼다. 이때 음수로 나누면 부등호의 방향을 바꾼다. 괄호가 있으면 먼저 풀고, 계수가 소수나 분수이면 양변에 10 의 거듭제곱이나 분모의 최소공배수를 곱해 정수로 고친다.",
+  "prerequisites": [
+    "m.m2.ineq.meaning",
+    "m.m1.eq.properties"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "부등식도 방정식처럼 **이항**할 수 있어. x + 3 > 7 → x > 7 − 3 → x > 4"
+        },
+        {
+          "type": "text",
+          "md": "x 의 계수로 나눌 때 계수가 **음수**이면 부등호 방향을 바꿔. −2x < 6 → x > −3"
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "부등식 x + 3 > 7 의 해를 x > a 로 나타낼 때 a 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "3 을 이항해.",
+            "7 − 3."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "부등식 −2x < 6 의 해를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "x < −3",
+              "x > −3",
+              "x > 3"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "양변을 −2 로 나눠.",
+            "음수로 나누면 방향이 바뀌어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ineq-negative-no-flip"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "부등식 3x − 5 ≤ 7 의 해를 x ≤ a 로 나타낼 때 a 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "3x ≤ 12.",
+            "3 으로 나눠."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "x 가 있는 항은 왼쪽, 수는 오른쪽으로 모아 **ax > b** 꼴로 만든 뒤 a 로 나눠. a 가 음수인지 꼭 확인해!"
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "부등식 5 − 3x ≥ 2x − 10 의 해를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "x ≥ 3",
+              "x ≤ 3",
+              "x ≤ −3"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "−3x − 2x ≥ −10 − 5.",
+            "−5x ≥ −15.",
+            "−5 로 나눠."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ineq-negative-no-flip"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "부등식 2(x − 3) > 5x + 3 의 해를 x < a 로 나타낼 때 a 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          },
+          "hints": [
+            "괄호를 풀면 2x − 6 > 5x + 3.",
+            "−3x > 9.",
+            "−3 으로 나누면 방향이 바뀌어."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "부등식 −3x + 2 > 8 을 푸는 과정을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "2 를 이항해 −3x > 6 이라고 했나요?",
+              "양변을 −3 으로 나누면 부등호 방향이 바뀐다고 했나요?",
+              "해가 x < −2 라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "제한이 있는 상황을 부등식으로 쓰고 풀면 **얼마까지 가능한지** 알 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "최대 500 kg 까지 실을 수 있는 엘리베이터에 60 kg 인 사람이 타고, 한 상자에 20 kg 인 상자를 x 개 실으려고 해. 60 + 20x ≤ 500 의 해를 x ≤ a 로 나타낼 때 a 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 22,
+            "signed": true
+          },
+          "hints": [
+            "20x ≤ 440.",
+            "20 으로 나눠."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "어떤 요금제는 기본요금 10000 원에 데이터 1 GB 마다 2000 원이 더해져. 한 달 요금을 30000 원 이하로 하려면 10000 + 2000x ≤ 30000. 이 부등식의 해를 x ≤ a 로 나타낼 때 a 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 10,
+            "signed": true
+          },
+          "hints": [
+            "2000x ≤ 20000.",
+            "2000 으로 나눠."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "물탱크에 물이 80 L 있고 1 분에 3 L 씩 빠져. 남은 물이 20 L 이상인 시간을 x 분이라 하면 80 − 3x ≥ 20 이야. 해를 x ≤ a 로 나타낼 때 a 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 20,
+            "signed": true
+          },
+          "hints": [
+            "−3x ≥ −60.",
+            "−3 으로 나누면 방향이 바뀌어: x ≤ 20."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "계수가 **소수**면 10, 100 을, **분수**면 분모의 최소공배수를 **모든 항**에 곱해 정수로 바꿔."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "부등식 0.3x − 1.2 < 0.5x + 0.4 의 해를 x > a 로 나타낼 때 a 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -8,
+            "signed": true
+          },
+          "hints": [
+            "양변에 10 을 곱해: 3x − 12 < 5x + 4.",
+            "−2x < 16.",
+            "−2 로 나누면 방향이 바뀌어."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "부등식 $\\frac{x}{2} - \\frac{x - 1}{3} \\ge 1$ 의 해를 x ≥ a 로 나타낼 때 a 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "양변에 6 을 곱해. 오른쪽 1 에도 곱해야 해.",
+            "3x − 2(x − 1) ≥ 6.",
+            "x + 2 ≥ 6."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -1,
+              "misconception": "clear-denominator-partial"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "부등식 2x − 3 > 5x + 6 의 해를 수직선에 나타내는 방법으로 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "−3 에 속이 빈 동그라미 ○, 왼쪽으로 화살표",
+              "−3 에 속이 찬 동그라미 ●, 왼쪽으로 화살표",
+              "−3 에 속이 빈 동그라미 ○, 오른쪽으로 화살표"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "−3x > 9.",
+            "x < −3, −3 은 포함하지 않아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ineq-boundary-include"
+            },
+            {
+              "value": 2,
+              "misconception": "ineq-negative-no-flip"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "부등식 3x + 2 < 20 을 만족하는 자연수 x 는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "3x < 18.",
+            "x < 6 이라 6 은 빠져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "ineq-boundary-include"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "x 에 대한 부등식 ax + 3 > 7 의 해가 x < −2 일 때 a 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "ax > 4.",
+            "해의 방향이 바뀌었으니 a 는 음수.",
+            "$\\frac{4}{a} = -2$."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "해가 주어지면 **거꾸로** 부등식 속 문자의 값을 찾을 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "부등식 2x − a ≤ 3 의 해 중 가장 큰 수가 4 일 때 a 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "x ≤ $\\frac{3 + a}{2}$.",
+            "$\\frac{3 + a}{2} = 4$."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "두 부등식 3x − 1 > 2x + 4 와 x + a < 3x 의 해가 같을 때 a 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 10,
+            "signed": true
+          },
+          "hints": [
+            "첫째: x > 5.",
+            "둘째: a < 2x, 곧 x > $\\frac{a}{2}$.",
+            "$\\frac{a}{2} = 5$."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "공장의 허용 범위",
+      "md": "공장에서 만드는 부품은 '길이 50 mm, 오차 ±0.1 mm' 처럼 허용 범위가 정해져 있어. 49.9 ≤ x ≤ 50.1 을 만족하는 부품만 합격이야. 검사 기계는 이런 부등식으로 불량품을 골라내.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "부호 함정 찾기",
+      "md": "−x > 3 을 '양변을 −1 로 나누면 x > −3' 이라고 푼 친구가 있어. x = 0 을 원래 부등식에 넣어 보면 맞는지 바로 알 수 있어. 자기가 구한 해에서 수 하나를 골라 넣어 보는 습관을 들여 봐!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "ineq-negative-no-flip",
+      "description": "양변에 음수를 곱하거나 나눌 때 부등호의 방향을 바꾸지 않음",
+      "hint": "1 < 2 의 양변에 −1 을 곱해 −1 과 −2 를 수직선에서 비교해 보게 한다."
+    },
+    {
+      "id": "ineq-boundary-include",
+      "description": "경계의 수를 포함하는지(≤, <) 헷갈림",
+      "hint": "경계의 수를 부등식에 직접 넣어 참인지 확인하게 한다."
+    },
+    {
+      "id": "clear-denominator-partial",
+      "description": "분모를 없앨 때 일부 항에만 최소공배수를 곱함",
+      "hint": "부등식의 모든 항에 화살표를 그려 같은 수를 곱하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "풀고 **자연수 해**를 세어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "부등식 4(x − 1) ≤ 2x + 10 을 만족하는 자연수 x 를 모두 더하면?",
+            "answer": {
+              "kind": "number",
+              "value": 28
+            },
+            "hints": [
+              "4x − 4 ≤ 2x + 10.",
+              "2x ≤ 14, x ≤ 7.",
+              "1 + 2 + ⋯ + 7."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**28**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "부등식 $-\\frac{x}{3} + 2 > \\frac{x - 4}{2}$ 를 만족하는 가장 큰 정수 x 는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "양변에 6 을 곱해: −2x + 12 > 3x − 12.",
+              "−5x > −24.",
+              "x < 4.8."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "x < 4.8 → **4**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "x 에 대한 부등식 (a − 3)x > a − 3 의 해가 x < 1 일 때, a 가 될 수 있는 가장 큰 정수는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "양변을 a − 3 으로 나눴더니 방향이 바뀌었어.",
+              "그러면 a − 3 < 0.",
+              "a < 3."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "a < 3 → **2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "해의 **개수**와 **모양**으로 문자를 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "x 에 대한 부등식 3x − a < 0 을 만족하는 자연수 x 가 1 과 2 두 개뿐일 때, 자연수 a 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "x < $\\frac{a}{3}$.",
+              "2 는 해, 3 은 해가 아니어야 해: 2 < $\\frac{a}{3}$ ≤ 3.",
+              "6 < a ≤ 9."
+            ],
+            "tags": [
+              "logic",
+              "number-theory"
+            ],
+            "solution": "a = 7, 8, 9 → **3** 개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "부등식 5x − 2 > 3x + a 의 해가 x > 4 일 때, 부등식 ax − 1 ≤ 5 의 해를 x ≤ b 로 나타내면 b 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "2x > a + 2 → x > $\\frac{a + 2}{2}$ = 4.",
+              "a = 6.",
+              "6x ≤ 6."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "a = 6, x ≤ 1 → **1**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "x 에 대한 부등식 (2 − a)x < 4 의 해가 x > −2 일 때 a 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "방향이 바뀌었으니 2 − a < 0.",
+              "x > $\\frac{4}{2 - a}$ = −2.",
+              "2 − a = −2."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "a = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 부등식을 **겹쳐** 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "부등식 $\\frac{x}{3} + \\frac{x}{4} < 7$ 을 만족하는 자연수 x 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 11
+            },
+            "hints": [
+              "양변에 12 를 곱해: 4x + 3x < 84.",
+              "7x < 84, x < 12.",
+              "1 부터 11 까지."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**11** 개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "두 부등식 2n − 5 < n + 3 과 n + 3 < 3n − 1 을 모두 만족하는 자연수 n 은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "첫째: n < 8.",
+              "둘째: 4 < 2n, n > 2.",
+              "2 < n < 8."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "3, 4, 5, 6, 7 → **5** 개."
+          },
+          {
+            "id": "g3-3",
+            "type": "fraction",
+            "prompt": "x 에 대한 부등식 ax > b 의 해가 x < 3 일 때, 부등식 bx + a < 0 의 해는 x > k 꼴이야. k 를 기약분수로 나타내 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                -1,
+                3
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "signed": true
+            },
+            "hints": [
+              "해의 방향이 바뀌었으니 a < 0, $\\frac{b}{a} = 3$ → b = 3a.",
+              "bx + a < 0 → 3ax < −a.",
+              "3a 는 음수라 나누면 방향이 바뀌어."
+            ],
+            "tags": [
+              "logic",
+              "proof"
+            ],
+            "solution": "x > $\\frac{-a}{3a} = -\\frac{1}{3}$ → k = **$-\\frac{1}{3}$**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
