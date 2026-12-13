@@ -218,6 +218,8 @@ describe("2. 합동인 도형의 성질", () => {
     expect(num(N, "a3")).toBe(180 - 40 - 65);
     expect(num(N, "a4")).toBe((6 + 8) * 2);
     expect(num(N, "d1")).toBe(5 + 10 + 5 + 5);
+    // 바깥 변이 직각을 낀 두 변으로 이루어진 배치(구멍은 빗변으로 둘러싸임)임을 문제에 적었는지 확인
+    expect(find(N, "d2").prompt).toContain("직각을 낀 두 변(3 cm 와 4 cm)을 이어 붙인");
     expect(num(N, "d2")).toBe((3 + 4) * 4);
   });
   it("영재: 조건 완전 탐색", () => {
