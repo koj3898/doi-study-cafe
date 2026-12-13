@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildGraph, loadAllNodes } from "@/lib/content/loader";
 import { STAGE_ORDER as STAGES } from "@/lib/content/types";
@@ -31,7 +33,24 @@ describe("노드 작성 기준 (T14 §2)", () => {
     const used = STAGES.flatMap((s) => n.stages[s].problems.flatMap((p) => (p.wrongAnswers ?? []).map((w) => w.misconception)));
     for (const m of used) expect(ids.has(m), `${m} 정의`).toBe(true);
     for (const m of ids) expect(used.includes(m), `${m} 연결된 오답`).toBe(true);
-    expect(n.gifted?.tiers.length).toBe(3);
+    expect(n.gifted?.tiers.map((t) => t.tier).slice(0, 3)).toEqual([1, 2, 3]);
+    const t4 = n.gifted?.tiers.find((t) => t.tier === 4);
+    expect(n.gifted?.tiers.length).toBe(t4 ? 4 : 3);
+    if (t4) {
+      // T60 올림피아드 4층: 3문제, 1문제 이상 통과, 자동 채점 가능한 정답만
+      expect(t4.problems.length).toBe(3);
+      expect(t4.pass).toEqual({ minCorrect: 1, of: 3 });
+      expect(new Set(t4.problems.map((p) => p.id))).toEqual(new Set(["g4-1", "g4-2", "g4-3"]));
+      for (const p of t4.problems) expect(["number", "fraction", "number-set", "choice"]).toContain(p.answer.kind);
+    }
+  });
+
+  it("올림피아드 4층은 T60 표의 노드(단원마다 하나)에만 있다", () => {
+    const doc = readFileSync(join(process.cwd(), "docs/tasks/T60-olympiad-tier.md"), "utf8");
+    const listed = [...doc.matchAll(/^\| (?:초|중)\d \| [^|]+ \| (m\.[a-z0-9.-]+) \|$/gm)].map((m) => m[1]).sort();
+    const withT4 = nodes.filter((n) => n.gifted?.tiers.some((t) => t.tier === 4)).map((n) => n.id).sort();
+    expect(listed.length).toBe(34);
+    expect(withT4).toEqual(listed);
   });
 
   it("MVP 안의 선수 노드는 모두 콘텐츠에 있다", () => {

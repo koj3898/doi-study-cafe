@@ -169,7 +169,7 @@ export function buildConceptMap(progress: NodeProgress[], nodes: ConceptNode[], 
       needs: status === "locked" ? node.prerequisites.filter((r) => !mastered(r)).map((r) => byId.get(r)?.title ?? r) : [],
       giftedTiers: node.gifted?.tiers.length ?? 0,
       giftedTier: p?.giftedTier ?? 0,
-      giftedOpen: ([3, 2, 1] as const).find((t) => tierAccess(node, t, p, progress, titles).open) ?? 0,
+      giftedOpen: ([4, 3, 2, 1] as const).find((t) => tierAccess(node, t, p, progress, titles).open) ?? 0,
     };
     const key = `${node.grade}:${node.domain}`;
     let g = groups.find((x) => x.key === key);
