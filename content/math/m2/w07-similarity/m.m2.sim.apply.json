@@ -1,0 +1,591 @@
+{
+  "id": "m.m2.sim.apply",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "geometry-measurement",
+  "title": "닮음의 활용",
+  "summary": "실제 길이를 일정한 비율로 줄여 그린 그림을 축도, 그 비율을 축척이라 한다. 축척을 쓰면 지도나 설계도에서 실제 거리와 넓이를 구할 수 있다. 그림자, 거울, 막대 등으로 닮은 삼각형을 만들면 직접 잴 수 없는 높이나 거리를 구할 수 있다. 닮은 입체도형의 겉넓이와 부피는 닮음비의 제곱, 세제곱의 비를 이용해 구한다.",
+  "prerequisites": [
+    "m.m2.sim.parallel"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**축척** = (축도에서의 길이) : (실제 길이). 축척 1 : 50000 이면 지도의 1 cm 가 실제 50000 cm = 500 m."
+        },
+        {
+          "type": "text",
+          "md": "단위 바꾸기: 1 m = 100 cm, 1 km = 100000 cm, 1 m² = 10000 cm²."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "축척이 1 : 25000 인 지도에서 6 cm 인 거리는 실제로 몇 km 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1.5
+          },
+          "hints": [
+            "6 × 25000 = 150000 cm."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "실제 거리 3 km 를 축척 1 : 50000 인 지도에 나타내면 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "3 km = 300000 cm.",
+            "300000 ÷ 50000."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 60,
+              "misconception": "scale-unit-convert"
+            },
+            {
+              "value": 0.6,
+              "misconception": "scale-unit-convert"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "축척이 1 : 200 인 설계도에서 방의 넓이가 6 cm² 야. 실제 방의 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "넓이의 비 1 : 40000.",
+            "240000 cm² = 24 m²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.12,
+              "misconception": "area-ratio-linear"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**간접 측정** 잴 수 없는 높이·거리 → 그것을 한 변으로 하는 삼각형과 닮은 **작은 삼각형**을 만들어 비례식으로."
+        },
+        {
+          "type": "text",
+          "md": "햇빛은 평행하게 들어오니 같은 시각의 그림자끼리는 AA 닮음이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "길이 1 m 인 막대의 그림자가 0.8 m 일 때, 같은 시각 탑의 그림자는 24 m 였어. 탑의 높이는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "1 : 0.8 = (높이) : 24."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 19.2,
+              "misconception": "similarity-ratio-reversed"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "눈에서 30 cm 앞에 세운 자의 3 cm 가 멀리 있는 건물의 높이를 꼭 가렸어. 눈에서 건물까지의 거리가 50 m 일 때 건물의 높이는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "눈을 꼭짓점으로 하는 두 삼각형이 닮았어.",
+            "3 : 30 = (높이) : 50."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "같은 시각에 막대와 나무의 그림자 길이를 재면 나무의 높이를 구할 수 있는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "햇빛이 평행해 두 삼각형의 각이 같다고 했나요?",
+              "땅과 막대, 땅과 나무가 수직이라고 했나요?",
+              "AA 닮음이라 (높이) : (그림자) 가 같다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "지도, 동상, 프로젝터."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "축척이 1 : 50000 인 지도에서 정사각형 모양 공원의 넓이가 4 cm² 야. 실제 공원의 넓이는 몇 km² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "지도에서 한 변 2 cm → 실제 1 km."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "높이 30 cm 인 동상 모형의 무게가 2 kg 이야. 같은 재료로 속이 꽉 찬 높이 1.5 m 짜리 닮은 동상을 만들면 무게는 몇 kg 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 250
+          },
+          "hints": [
+            "닮음비 30 : 150 = 1 : 5.",
+            "무게는 부피에 비례: 1 : 125."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "area-ratio-linear"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "프로젝터 렌즈에서 2 m 떨어진 스크린에 비친 화면의 가로가 1.2 m 야. 스크린을 렌즈에서 3 m 떨어진 곳으로 옮기면 화면의 가로는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1.8
+          },
+          "hints": [
+            "렌즈를 꼭짓점으로 하는 닮은 삼각형.",
+            "2 : 3 = 1.2 : □."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**그림을 그리고** 닮은 삼각형 두 개를 표시해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "강 건너편의 나무 P 와 강가의 점 A 를 잇는 직선은 강가에 수직이야. A 에서 강가를 따라 30 m 걸어 점 C 에 말뚝을 박고, 같은 방향으로 10 m 더 걸어 점 D 에 갔어. D 에서 강가에 수직으로 강에서 멀어지는 쪽으로 걸었더니 8 m 지점 E 에서 C 의 말뚝과 나무 P 가 한 직선으로 보였어. 강의 폭 PA 는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "△PAC 와 △EDC 는 맞꼭지각과 직각 → AA 닮음.",
+            "PA : ED = AC : DC.",
+            "PA : 8 = 30 : 10."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "축척이 1 : 500 인 축도에서 삼각형 모양 땅의 넓이가 12 cm² 야. 실제 땅의 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 300
+          },
+          "hints": [
+            "넓이의 비 1 : 250000.",
+            "3000000 cm² = 300 m²."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "닮은 두 물병의 높이가 20 cm, 30 cm 야. 작은 물병의 부피가 400 mL 일 때 큰 물병의 부피는 몇 mL 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1350
+          },
+          "hints": [
+            "닮음비 2 : 3, 부피의 비 8 : 27."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "높이 6 m 인 가로등 바로 아래에서 4.5 m 떨어진 곳에 키 1.5 m 인 사람이 서 있어. 이 사람의 그림자 길이는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1.5
+          },
+          "hints": [
+            "그림자 길이를 s 라 하면 1.5 : 6 = s : (s + 4.5).",
+            "6s = 1.5s + 6.75."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "꼭짓점이 아래로 향한 높이 15 cm 인 원뿔 모양 그릇에 물을 높이 10 cm 까지 넣었더니 160 mL 였어. 그릇을 가득 채우려면 물을 몇 mL 더 넣어야 할까?",
+          "answer": {
+            "kind": "number",
+            "value": 380
+          },
+          "hints": [
+            "물과 그릇의 닮음비 2 : 3, 부피의 비 8 : 27.",
+            "그릇 전체 540 mL."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 80,
+              "misconception": "area-ratio-linear"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "움직이는 그림자, 여러 번 확대하기."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "fraction",
+          "prompt": "높이 6 m 인 가로등에서 키 1.5 m 인 사람이 1 초에 1 m 씩 똑바로 멀어지고 있어. 그림자 끝은 가로등 밑에서 1 초에 몇 m 씩 멀어질까? 기약분수로 답해.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              4,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "사람이 가로등에서 x m 떨어지면 그림자 끝은 y m.",
+            "1.5 : 6 = (y − x) : y.",
+            "y = (4/3) x."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "복사기로 141 % 확대하면 길이가 1.41 배가 돼. 한 번 확대한 것을 다시 141 % 로 확대하면 넓이는 처음의 약 몇 배일까? (1.41 로 계산하고 소수 첫째 자리에서 반올림해.)",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "두 번 확대하면 길이는 1.41 × 1.41 배.",
+            "넓이는 그 제곱: 1.41⁴."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "측량과 삼각측량",
+      "md": "측량사는 기준선의 길이와 두 끝에서 본 각만 재고, 닮은 삼각형을 이어 붙여 산의 높이나 먼 곳까지의 거리를 계산해. 이렇게 삼각형을 이어 지도를 만드는 방법을 삼각측량이라 해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "우리 학교 축도",
+      "md": "운동장의 가로와 세로를 걸음으로 재어 축척 1 : 1000 축도를 그려 봐. 축도 위에서 대각선 길이를 재고 실제로 걸어 확인해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "scale-unit-convert",
+      "description": "축척 계산에서 km·m·cm 단위 바꾸기를 틀림",
+      "hint": "1 km = 100000 cm 를 먼저 적고 같은 단위로 바꾼 뒤 계산하게 한다."
+    },
+    {
+      "id": "similarity-ratio-reversed",
+      "description": "닮음비를 거꾸로 적용해 큰 도형과 작은 도형의 길이를 바꿔 계산함",
+      "hint": "어느 도형이 더 큰지 먼저 정하고, 비례식의 같은 자리에 같은 도형의 길이를 쓰게 한다."
+    },
+    {
+      "id": "area-ratio-linear",
+      "description": "넓이·부피의 비를 닮음비 그대로 씀",
+      "hint": "한 변이 2 배인 정사각형과 정육면체를 칸·쌓기나무로 세어 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**축척**과 **부피**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "바닥에 놓은 거울에 나무 꼭대기가 비쳐 보였어. 눈높이는 1.6 m, 사람과 거울 사이는 2.4 m, 거울과 나무 사이는 9 m 야. 빛이 거울에서 같은 각으로 반사될 때 나무의 높이는 몇 m 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "두 직각삼각형은 AA 닮음.",
+              "1.6 : 2.4 = (높이) : 9.",
+              "높이 = 9 × 2/3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**6** m."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "축척이 1 : 20000 인 지도에서 넓이가 15 cm² 인 땅은 실제로 몇 m² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 600000
+            },
+            "hints": [
+              "넓이의 비 1 : 400000000.",
+              "15 × 400000000 = 6000000000 cm².",
+              "1 m² = 10000 cm²."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**600000** m² (= 0.6 km²)."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "닮은 두 직육면체 상자의 겉넓이의 비가 4 : 9 야. 작은 상자에 한 모서리가 1 cm 인 쌓기나무 32 개가 꼭 맞게 들어갈 때, 큰 상자의 부피는 쌓기나무 몇 개의 부피와 같을까?",
+            "answer": {
+              "kind": "number",
+              "value": 108
+            },
+            "hints": [
+              "닮음비 2 : 3.",
+              "부피의 비 8 : 27.",
+              "32 × 27 ÷ 8."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**108** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**두 그림자**와 **차오르는 물**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "꼭짓점이 아래로 향한 원뿔 모양 그릇에 1 분에 같은 양씩 물을 부었더니 그릇 높이의 절반까지 차는 데 4 분 걸렸어. 그릇이 가득 차는 데는 모두 몇 분 걸릴까?",
+            "answer": {
+              "kind": "number",
+              "value": 32
+            },
+            "hints": [
+              "절반 높이까지의 물은 그릇과 닮음비 1 : 2.",
+              "부피의 비 1 : 8.",
+              "4 × 8."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "**32** 분."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "높이 4 m 인 가로등 두 개가 12 m 떨어져 있고, 그 사이에 키 1.6 m 인 사람이 한 가로등에서 3 m 떨어진 곳에 서 있어. 두 가로등이 만드는 두 그림자 길이의 합은 몇 m 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "가까운 가로등의 그림자: 1.6 : 4 = s : (s + 3).",
+              "먼 가로등의 그림자: 1.6 : 4 = t : (t + 9).",
+              "s = 2, t = 6."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**8** m."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "원뿔을 높이를 3 등분하는 두 평면으로 밑면에 평행하게 잘랐어. 꼭짓점 쪽부터 세 부분의 부피의 비가 1 : a : b 일 때 a + b 는?",
+            "answer": {
+              "kind": "number",
+              "value": 26
+            },
+            "hints": [
+              "꼭짓점부터 원뿔 세 개의 닮음비 1 : 2 : 3.",
+              "부피 1 : 8 : 27.",
+              "부분은 1, 7, 19."
+            ],
+            "tags": [
+              "pattern",
+              "geometry"
+            ],
+            "solution": "7 + 19 = **26**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **땅에 눈을 대고**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "깃대에서 15 m 떨어진 곳에 길이 2 m 인 막대를 똑바로 세우고, 막대에서 깃대 반대쪽으로 3 m 물러나 땅에 눈을 대고 보았더니 막대 끝과 깃대 끝이 겹쳐 보였어. 깃대의 높이는 몇 m 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "눈의 위치가 두 삼각형의 공통 꼭짓점.",
+              "눈에서 막대까지 3 m, 깃대까지 18 m.",
+              "2 : 3 = (높이) : 18."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**12** m."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "닮은 두 삼각뿔 A, B 의 부피의 비가 8 : 27 이고 겉넓이의 합이 130 cm² 야. A 의 겉넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 40
+            },
+            "hints": [
+              "닮음비 2 : 3.",
+              "겉넓이의 비 4 : 9.",
+              "130 × 4/13."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**40** cm²."
+          },
+          {
+            "id": "g3-3",
+            "type": "fraction",
+            "prompt": "정사면체의 네 꼭짓점 부분을, 각 꼭짓점에서 나온 세 모서리의 중점을 지나는 평면으로 잘라 냈어. 남은 입체의 부피는 처음 정사면체 부피의 몇 분의 몇일까? 기약분수로 답해.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                2
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
+            },
+            "hints": [
+              "잘라 낸 작은 정사면체는 처음과 닮음비 1 : 2.",
+              "하나의 부피는 처음의 1/8.",
+              "네 개를 잘라 냈어."
+            ],
+            "tags": [
+              "geometry",
+              "proof"
+            ],
+            "solution": "1 − 4 × 1/8 = **$\\frac{1}{2}$**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
