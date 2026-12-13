@@ -95,6 +95,16 @@
 | 2 | m.e6.ddiv.whole-by-dec | (자연수) ÷ (소수) ✓ | 1 |
 | 3 | m.e6.ddiv.round-remainder | 몫을 반올림하기와 나누어 주고 남는 양 ✓ | 2, m.e5.round.half |
 
+## 9단원 공간과 입체 노드
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.e6.space.views | 위, 앞, 옆에서 본 모양 ✓ | m.e5.cuboid.meaning |
+| 2 | m.e6.space.count | 쌓기나무의 개수 구하기 ✓ | 1 |
+| 3 | m.e6.space.from-views | 앞, 옆에서 본 모양으로 쌓기나무 추리하기 ✓ | 2 |
+
+위에서 본 모양은 기존 시각 도구 `grid-figure` 의 칸 글자(labels)로 층수를 쓴다.
+
 ## 10단원 비례식과 비례배분 노드
 
 | # | 노드 ID | 이름 | 선수 노드 |
