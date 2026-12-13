@@ -21,6 +21,11 @@ const choice = (node: string, id: string) => {
   if (a.kind !== "choice") throw new Error(`${id} choice 아님`);
   return a.correct;
 };
+const choiceOptions = (node: string, id: string) => {
+  const a = find(node, id).answer;
+  if (a.kind !== "choice") throw new Error(`${id} choice 아님`);
+  return a.options;
+};
 const wrong = (node: string, id: string) => (find(node, id).wrongAnswers ?? []).map((w) => w.value);
 const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, k) => a + k);
 const isTri = (a: number, b: number, c: number) => {
@@ -86,6 +91,21 @@ describe("T46 삼각형의 작도", () => {
   it("교과 단계", () => {
     for (const id of ["c1", "c2", "p1", "r2", "a3", "a4", "a5"]) expect(choice(N, id), id).toEqual([0]);
     expect([isTri(3, 4, 5), isTri(2, 3, 5), isTri(1, 2, 4)]).toEqual([true, false, false]);
+    // 두 변과 끼인각이 아닌 각(SSA): 각의 이웃 변 adj, 맞은편 변 opp 로 만들 수 있는 삼각형 개수
+    const ssaCount = (adj: number, opp: number, deg: number) => {
+      const h = adj * Math.sin((deg * Math.PI) / 180);
+      if (opp < h - 1e-9) return 0;
+      if (Math.abs(opp - h) < 1e-9 || opp >= adj) return 1;
+      return 2;
+    };
+    // p1 보기 2: AB = 6 (∠A 이웃), BC = 5 (∠A 맞은편) → 두 가지라 하나로 정해지지 않음
+    expect(ssaCount(6, 5, 50)).toBe(2);
+    expect(choiceOptions(N, "p1")[1]).toBe("AB = 6 cm, BC = 5 cm, ∠A = 50°");
+    // a4 보기 1: AB = 6 (∠B 이웃), AC = 5 (∠B 맞은편) → 두 가지
+    expect(ssaCount(6, 5, 40)).toBe(2);
+    expect(choiceOptions(N, "a4")[0]).toBe("AB = 6 cm, AC = 5 cm, ∠B = 40°");
+    // 예전 보기(맞은편 변이 더 긴 경우)는 하나로 정해짐을 확인
+    expect(ssaCount(5, 6, 50)).toBe(1);
     expect(Math.max(...range(1, 30).filter((x) => isTri(4, 7, x)))).toBe(num(N, "c3"));
     expect(wrong(N, "c3")).toEqual([11]);
     expect(range(1, 30).filter((x) => isTri(3, 8, x)).length).toBe(num(N, "p2"));
@@ -167,7 +187,8 @@ describe("T46 삼각형의 합동 조건", () => {
     // 정사각형 A(0,1) B(0,0) C(1,0) D(1,1), 안쪽 정삼각형 PAB
     const P: V = [Math.sqrt(3) / 2, 0.5];
     expect(ang(P, [1, 1], [1, 0])).toBeCloseTo(num(N, "g3-1"), 9);
-    // 정삼각형 ABC, ADE (A 공유): BD 와 CE 가 이루는 각
+    // 정삼각형 ABC, ADE (A 공유, 둘 다 시계 반대 방향): BD 와 CE 가 이루는 각
+    expect(find(N, "g3-2").prompt).toContain("시계 반대 방향");
     const a: V = [0, 0], b: V = [2, 0], c = rot(b, a, 60), d: V = [1.3, -0.9], e = rot(d, a, 60);
     const u = sub(d, b), v = sub(e, c);
     const between = (Math.acos((u[0] * v[0] + u[1] * v[1]) / (len(u) * len(v))) * 180) / Math.PI;
