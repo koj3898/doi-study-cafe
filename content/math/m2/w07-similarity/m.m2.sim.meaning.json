@@ -1,0 +1,646 @@
+{
+  "id": "m.m2.sim.meaning",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "geometry-measurement",
+  "title": "닮은 도형과 닮음비",
+  "summary": "한 도형을 일정한 비율로 확대하거나 축소한 도형과 합동인 도형을 처음 도형과 닮았다고 하고 기호 ∽ 로 나타낸다. 닮은 두 도형에서 대응변의 길이의 비는 일정하고(닮음비), 대응각의 크기는 같다. 닮음비가 m : n 이면 둘레의 비는 m : n, 넓이의 비는 m² : n², 부피의 비는 m³ : n³ 이다.",
+  "prerequisites": [
+    "m.e5.sym.congruent"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "한 도형을 **일정한 비율로 확대·축소**해 겹칠 수 있으면 두 도형은 **닮았다**고 해. △ABC 와 △DEF 가 닮으면 **△ABC ∽ △DEF** 라 쓰고, 꼭짓점은 대응하는 순서대로 써."
+        },
+        {
+          "type": "text",
+          "md": "닮은 도형에서 **대응변의 길이의 비는 일정**(닮음비)하고 **대응각의 크기는 같아**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "△ABC ∽ △DEF 이고 닮음비가 2 : 3 이야. AB = 6 cm 일 때 DE 의 길이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "AB 와 DE 가 대응변.",
+            "2 : 3 = 6 : DE."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "similarity-ratio-reversed"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "△ABC ∽ △DEF 에서 ∠A = 50°, ∠B = 60° 야. ∠F 의 크기는? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 70
+          },
+          "hints": [
+            "F 에 대응하는 꼭짓점은 C.",
+            "∠C = 180° − 50° − 60°."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 60,
+              "misconception": "similar-correspond-order"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "다음 중 항상 닮은 도형인 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "두 정삼각형",
+              "두 직사각형",
+              "두 이등변삼각형"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "가로세로 비가 다른 직사각형도 있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "same-shape-name-similar"
+            },
+            {
+              "value": 2,
+              "misconception": "same-shape-name-similar"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "닮음비가 **m : n** 이면  \n둘레의 비 = m : n  \n넓이의 비 = **m² : n²** (가로와 세로가 모두 커지니까)  \n부피의 비 = **m³ : n³** (가로·세로·높이가 모두 커지니까)"
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "닮음비가 2 : 3 인 두 삼각형이 있어. 작은 삼각형의 넓이가 12 cm² 일 때 큰 삼각형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 27
+          },
+          "hints": [
+            "넓이의 비 = 4 : 9.",
+            "4 : 9 = 12 : □."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 18,
+              "misconception": "area-ratio-linear"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "닮음비가 1 : 2 인 두 정육면체가 있어. 작은 정육면체의 부피가 5 cm³ 일 때 큰 정육면체의 부피는 몇 cm³ 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "hints": [
+            "부피의 비 = 1³ : 2³."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "area-ratio-linear"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "닮음비가 2 : 3 인 두 직사각형의 넓이의 비가 4 : 9 가 되는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "가로의 비와 세로의 비가 모두 2 : 3 이라고 했나요?",
+              "넓이 = 가로 × 세로 라서 비가 (2 × 2) : (3 × 3) 이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "지도, 피자, 모형 자동차 속 닮음."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "축척이 1 : 50000 인 지도에서 4 cm 인 거리는 실제로 몇 km 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "실제 거리 = 4 × 50000 cm.",
+            "100000 cm = 1 km."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "두께가 같은 지름 20 cm 피자와 지름 30 cm 피자가 있어. 큰 피자의 넓이는 작은 피자 넓이의 몇 배일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2.25
+          },
+          "hints": [
+            "닮음비 2 : 3.",
+            "넓이의 비 4 : 9."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1.5,
+              "misconception": "area-ratio-linear"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "실제 자동차를 1 : 20 으로 줄인 모형의 겉면을 칠하는 데 페인트 3 mL 가 들었어. 같은 두께로 실제 자동차의 겉면을 칠하려면 페인트가 몇 L 필요할까?",
+          "answer": {
+            "kind": "number",
+            "value": 1.2
+          },
+          "hints": [
+            "칠하는 양은 겉넓이에 비례해.",
+            "겉넓이의 비 1 : 400.",
+            "1200 mL = 1.2 L."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.06,
+              "misconception": "area-ratio-linear"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**길이는 그대로, 넓이는 제곱, 부피는 세제곱**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "△ABC ∽ △DEF 이고 AB = 8 cm, BC = 10 cm, CA = 12 cm, DE = 6 cm 야. △DEF 의 둘레는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 22.5
+          },
+          "hints": [
+            "닮음비 8 : 6 = 4 : 3.",
+            "△ABC 의 둘레 30 cm.",
+            "둘레의 비도 4 : 3."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "닮은 두 원기둥의 높이가 6 cm, 9 cm 야. 작은 원기둥의 겉넓이가 40π cm² 일 때 큰 원기둥의 겉넓이는 □π cm² 야. □ 는?",
+          "answer": {
+            "kind": "number",
+            "value": 90
+          },
+          "hints": [
+            "닮음비 2 : 3, 겉넓이의 비 4 : 9."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 60,
+              "misconception": "area-ratio-linear"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "닮은 두 직육면체의 겉넓이의 비가 9 : 16 이야. 작은 직육면체의 부피가 54 cm³ 일 때 큰 직육면체의 부피는 몇 cm³ 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 128
+          },
+          "hints": [
+            "넓이의 비가 9 : 16 이면 닮음비는 3 : 4.",
+            "부피의 비 27 : 64."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "△ABC ∽ △DEF 일 때 변 BC 에 대응하는 변을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "변 EF",
+              "변 DE",
+              "변 DF"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "B ↔ E, C ↔ F."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "similar-correspond-order"
+            },
+            {
+              "value": 2,
+              "misconception": "similar-correspond-order"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "닮은 두 삼각형의 넓이의 비가 4 : 25 야. 큰 삼각형의 한 변이 15 cm 일 때 그에 대응하는 작은 삼각형의 변은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "넓이의 비가 4 : 25 이면 닮음비는 2 : 5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2.4,
+              "misconception": "area-ratio-linear"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "원뿔 모양 그릇에 담긴 물도 그릇과 닮았어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "닮은 두 원뿔의 부피의 비가 8 : 27 이야. 작은 원뿔의 밑면의 넓이가 12 cm² 일 때 큰 원뿔의 밑면의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 27
+          },
+          "hints": [
+            "부피의 비가 8 : 27 이면 닮음비 2 : 3.",
+            "넓이의 비 4 : 9."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "fraction",
+          "prompt": "꼭짓점이 아래로 향한 원뿔 모양 그릇에 그릇 높이의 절반까지 물을 넣었어. 물의 부피는 그릇 전체 부피의 몇 분의 몇일까? 기약분수로 답해.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              8
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "물이 만든 원뿔과 그릇은 닮았어.",
+            "닮음비 1 : 2, 부피의 비 1 : 8."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "탈레스의 피라미드 측정",
+      "md": "고대 그리스의 탈레스는 자기 그림자의 길이가 키와 같아지는 시각에 피라미드의 그림자를 재어 높이를 알아냈다고 전해져. 해와 막대, 해와 피라미드가 만드는 삼각형이 닮았다는 생각을 쓴 거야.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Thales_of_Miletus"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "거인의 몸무게",
+      "md": "키가 사람의 10 배인 거인이 사람과 똑같은 비율의 몸을 가졌다면 몸무게는 몇 배일까? 뼈가 버티는 힘은 뼈 단면의 넓이에 비례해. 거인이 서 있을 수 있을지 생각해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "similarity-ratio-reversed",
+      "description": "닮음비를 거꾸로 적용해 큰 도형과 작은 도형의 길이를 바꿔 계산함",
+      "hint": "어느 도형이 더 큰지 먼저 정하고, 비례식의 같은 자리에 같은 도형의 길이를 쓰게 한다."
+    },
+    {
+      "id": "similar-correspond-order",
+      "description": "닮음 기호의 꼭짓점 순서를 무시하고 대응변·대응각을 잘못 짝지음",
+      "hint": "△ABC ∽ △DEF 이면 A↔D, B↔E, C↔F 를 화살표로 먼저 잇게 한다."
+    },
+    {
+      "id": "same-shape-name-similar",
+      "description": "이름이 같은 도형(직사각형, 이등변삼각형 등)은 모두 닮았다고 생각함",
+      "hint": "가로세로 비가 다른 두 직사각형을 그려 비교하게 한다."
+    },
+    {
+      "id": "area-ratio-linear",
+      "description": "넓이·부피의 비를 닮음비 그대로 씀",
+      "hint": "한 변이 2 배인 정사각형과 정육면체를 칸·쌓기나무로 세어 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**넓이·부피의 비**를 거꾸로도."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "어떤 정사각형의 한 변을 3 배로 늘였더니 넓이가 72 cm² 늘어났어. 처음 정사각형의 한 변은 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "처음 넓이를 S 라 하면 늘인 넓이는 9S.",
+              "9S − S = 72.",
+              "S = 9."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "S = 9, 한 변 **3** cm."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "닮음비가 3 : 5 인 두 구의 겉넓이의 합이 340π cm² 야. 작은 구의 겉넓이는 □π cm² 일 때 □ 는?",
+            "answer": {
+              "kind": "number",
+              "value": 90
+            },
+            "hints": [
+              "겉넓이의 비 9 : 25.",
+              "9k + 25k = 340.",
+              "k = 10."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "9 × 10 = **90**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "직사각형 모양의 종이를 긴 변의 가운데에서 반으로 잘랐더니 처음 종이와 닮은 직사각형이 되었어. (긴 변) ÷ (짧은 변) 을 제곱한 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "긴 변 a, 짧은 변 b 이면 반으로 자른 종이는 긴 변 b, 짧은 변 a ÷ 2.",
+              "a : b = b : (a ÷ 2).",
+              "a × a ÷ 2 = b × b."
+            ],
+            "tags": [
+              "logic",
+              "geometry"
+            ],
+            "solution": "(a ÷ b)² = **2**. 실제 A4 용지가 이 비율이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "되풀이되는 **닮음**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "넓이가 64 cm² 인 정삼각형에서 세 변의 중점을 이어 생긴 가운데 정삼각형을 잘라 내. 남은 세 정삼각형에서도 같은 일을 하고, 이렇게 모두 3 번 했어. 남은 부분의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 27
+            },
+            "hints": [
+              "중점을 이어 생긴 네 정삼각형은 처음과 닮음비 1 : 2, 넓이는 각각 1/4.",
+              "한 번 할 때마다 넓이가 처음의 3/4 이 돼.",
+              "64 × 3/4 × 3/4 × 3/4."
+            ],
+            "tags": [
+              "pattern",
+              "geometry"
+            ],
+            "solution": "64 × 27 ÷ 64 = **27** cm²."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "닮은 두 원뿔 모양 그릇 A, B 의 높이의 비가 2 : 3 이야. A 에 가득 채운 물을 비어 있는 B 에 계속 옮겨 부을 때 B 를 가득 채우려면 적어도 몇 번 부어야 할까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "부피의 비 8 : 27.",
+              "27 ÷ 8 = 3.375.",
+              "3 번으로는 모자라."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**4** 번."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "높이 12 cm 인 원뿔을 꼭짓점에서 4 cm 떨어진 곳에서 밑면에 평행하게 잘랐어. 위쪽 작은 원뿔과 아래쪽 원뿔대의 부피의 비가 1 : □ 일 때 □ 는?",
+            "answer": {
+              "kind": "number",
+              "value": 26
+            },
+            "hints": [
+              "작은 원뿔과 처음 원뿔의 닮음비 1 : 3.",
+              "부피의 비 1 : 27.",
+              "원뿔대 = 27 − 1."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "1 : **26**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **같아지는** 순간."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "fraction",
+            "prompt": "한 모서리가 a cm 인 정육면체의 모서리를 2 배로 늘였더니 늘어난 겉넓이(cm²)와 늘어난 부피(cm³)의 수가 같아졌어. a 를 기약분수로 답해.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                18,
+                7
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
+            },
+            "hints": [
+              "겉넓이: 6a² → 24a², 늘어난 양 18a².",
+              "부피: a³ → 8a³, 늘어난 양 7a³.",
+              "18a² = 7a³."
+            ],
+            "tags": [
+              "logic",
+              "geometry"
+            ],
+            "solution": "a = **$\\frac{18}{7}$**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "닮음비가 1 : 2 : 3 인 세 삼각형의 넓이의 합이 70 cm² 야. 가장 큰 삼각형의 넓이는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 45
+            },
+            "hints": [
+              "넓이의 비 1 : 4 : 9.",
+              "14k = 70.",
+              "k = 5."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "9 × 5 = **45** cm²."
+          },
+          {
+            "id": "g3-3",
+            "type": "fraction",
+            "prompt": "꼭짓점이 아래로 향한 높이 12 cm 인 원뿔 모양 그릇에 물을 높이 9 cm 까지 넣었어. 물의 부피는 그릇 부피의 몇 분의 몇일까? 기약분수로 답해.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                27,
+                64
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
+            },
+            "hints": [
+              "물이 만든 원뿔과 그릇은 닮았어.",
+              "닮음비 9 : 12 = 3 : 4.",
+              "부피의 비 27 : 64."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**$\\frac{27}{64}$**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
