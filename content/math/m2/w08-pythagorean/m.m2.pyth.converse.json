@@ -1,0 +1,604 @@
+{
+  "id": "m.m2.pyth.converse",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "geometry-measurement",
+  "title": "피타고라스 정리의 역과 삼각형의 분류",
+  "summary": "세 변의 길이가 a, b, c 인 삼각형에서 a² + b² = c² 이면 이 삼각형은 빗변의 길이가 c 인 직각삼각형이다. c 가 가장 긴 변일 때 c² < a² + b² 이면 예각삼각형, c² > a² + b² 이면 둔각삼각형이다.",
+  "prerequisites": [
+    "m.m2.pyth.theorem"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**피타고라스 정리의 역** 세 변 a, b, c 에서 **a² + b² = c²** 이면 c 의 맞은편 각이 90° 인 직각삼각형이야. 이때 c 는 **가장 긴 변**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "세 변의 길이가 다음과 같은 삼각형 중 직각삼각형을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "5, 12, 13",
+              "4, 5, 6",
+              "2, 3, 4"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "가장 긴 변의 제곱과 나머지 두 변의 제곱의 합을 비교해."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "세 변의 길이가 7, 24, 25 인 삼각형에서 크기가 90° 인 각의 맞은편 변의 길이는?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "hints": [
+            "49 + 576 = 625."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 24,
+              "misconception": "converse-largest-side"
+            },
+            {
+              "value": 7,
+              "misconception": "converse-largest-side"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "세 변의 길이가 8, 15, x 이고 x 가 가장 긴 변인 직각삼각형에서 x 의 값은?",
+          "answer": {
+            "kind": "number",
+            "value": 17
+          },
+          "hints": [
+            "64 + 225 = x²."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "가장 긴 변을 c 라 할 때  \n**c² < a² + b²** → 예각삼각형  \n**c² = a² + b²** → 직각삼각형  \n**c² > a² + b²** → 둔각삼각형  \n두 막대 사이의 각을 벌릴수록 맞은편 변이 길어지는 것을 떠올려."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "세 변의 길이가 4, 5, 6 인 삼각형은 어떤 삼각형일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "예각삼각형",
+              "직각삼각형",
+              "둔각삼각형"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "36 과 16 + 25 를 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "acute-obtuse-reversed"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "세 변의 길이가 3, 5, 7 인 삼각형은 어떤 삼각형일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "예각삼각형",
+              "직각삼각형",
+              "둔각삼각형"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "49 와 9 + 25 를 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "acute-obtuse-reversed"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "가장 긴 변을 c 라 할 때 c² > a² + b² 이면 둔각삼각형이 되는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "a, b 사이의 각이 90° 일 때 맞은편 변의 제곱이 a² + b² 라고 했나요?",
+              "각이 90° 보다 커지면 맞은편 변이 더 길어진다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "매듭 줄과 목수의 3-4-5."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "같은 간격으로 매듭 12 개를 지은 고리 모양 줄로 세 변이 매듭 3 칸, 4 칸, 5 칸인 삼각형을 만들었어. 이 삼각형의 가장 큰 각은 몇 도일까? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 90
+          },
+          "hints": [
+            "9 + 16 = 25."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "벽과 바닥이 직각인지 확인하려고 모서리에서 벽 쪽으로 60 cm, 바닥 쪽으로 80 cm 에 표시했어. 두 표시 사이의 거리가 몇 cm 이면 직각일까?",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "60² + 80² = □²."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "모서리에서 30 cm, 40 cm 떨어진 두 표시 사이의 거리가 51 cm 였어. 이 모서리의 각은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "90° 보다 크다",
+              "90° 이다",
+              "90° 보다 작다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "51² = 2601, 30² + 40² = 2500."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "acute-obtuse-reversed"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**가장 긴 변**이 어느 것인지 먼저 정해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "세 변의 길이가 6, 8, x 이고 x 가 가장 긴 변인 자연수일 때, 둔각삼각형이 되는 x 는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "둔각: x² > 100 → x > 10.",
+            "삼각형: x < 6 + 8 = 14.",
+            "x = 11, 12, 13."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "세 변의 길이가 5, 12, x 이고 x 는 12 이상인 자연수야. 예각삼각형이 되는 x 는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "x 가 가장 긴 변: x² < 25 + 144 = 169.",
+            "12 ≤ x < 13."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "AB = 10 cm, BC = 8 cm, CA = 6 cm 인 삼각형 ABC 의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "6² + 8² = 10² 이니 ∠C = 90°.",
+            "직각을 낀 두 변은 CA, BC."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 40,
+              "misconception": "converse-largest-side"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "2 이상인 자연수 n 에 대해 세 변의 길이가 n² − 1, 2n, n² + 1 인 삼각형은 어떤 삼각형일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "항상 직각삼각형",
+              "항상 예각삼각형",
+              "항상 둔각삼각형"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "(n² − 1)² + (2n)² 을 전개해 봐.",
+            "n⁴ − 2n² + 1 + 4n² = n⁴ + 2n² + 1."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "△ABC 에서 A 에서 BC 에 내린 수선의 발 D 가 B 와 C 사이에 있어. AB = 13 cm, AD = 12 cm, AC = 15 cm 일 때 BC 의 길이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 14
+          },
+          "hints": [
+            "BD² = 169 − 144.",
+            "DC² = 225 − 144."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "사각형을 두 삼각형으로 나눠 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "사각형 ABCD 에서 AB = 3 cm, BC = 4 cm, CD = 12 cm, DA = 13 cm 이고 ∠B = 90° 야. 사각형 ABCD 의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 36
+          },
+          "hints": [
+            "AC = 5.",
+            "△ACD 의 세 변 5, 12, 13: ∠ACD = 90°.",
+            "6 + 30."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "세 변의 길이가 8 cm, 15 cm, 17 cm 인 삼각형의 내접원의 반지름은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "64 + 225 = 289: 직각삼각형.",
+            "넓이 60 = ½ × r × 40."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "이집트의 밧줄 측량사",
+      "md": "고대 이집트에서 나일강이 넘친 뒤 밭의 경계를 다시 그릴 때 매듭을 같은 간격으로 지은 밧줄로 3 : 4 : 5 삼각형을 만들어 직각을 잡았다는 이야기가 전해져. 정확한 기록은 남아 있지 않아 학자들 사이에 의견이 갈려.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rope_stretcher"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "피타고라스 수 사냥",
+      "md": "m > n 인 자연수 m, n 으로 m² − n², 2mn, m² + n² 를 만들면 항상 직각삼각형의 세 변이 돼. m, n 을 바꿔 가며 빗변이 50 이하인 것을 몇 개나 찾을 수 있는지 해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "converse-largest-side",
+      "description": "직각삼각형인지 판단하거나 직각을 찾을 때 가장 긴 변을 빗변으로 놓지 않음",
+      "hint": "세 변 중 가장 긴 변에 먼저 동그라미를 치게 한다."
+    },
+    {
+      "id": "acute-obtuse-reversed",
+      "description": "c² 와 a² + b² 의 크기 비교로 예각·둔각을 반대로 판단함",
+      "hint": "직각보다 벌어지면 맞은편 변이 길어진다는 것을 두 막대를 벌리며 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**피타고라스 수**의 규칙."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "세 변의 길이가 모두 자연수인 직각삼각형 중 둘레가 24 인 것의 넓이는?",
+            "answer": {
+              "kind": "number",
+              "value": 24
+            },
+            "hints": [
+              "3 : 4 : 5 의 배수를 생각해.",
+              "6 + 8 + 10 = 24.",
+              "다른 피타고라스 수도 확인해 봐."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "(6, 8, 10), 넓이 **24**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "자연수 n 에 대해 세 변이 2n + 1, 2n² + 2n, 2n² + 2n + 1 인 삼각형은 직각삼각형이야. n = 3 일 때 가장 긴 변의 길이는?",
+            "answer": {
+              "kind": "number",
+              "value": 25
+            },
+            "hints": [
+              "n = 1: 3, 4, 5.",
+              "n = 2: 5, 12, 13.",
+              "n = 3: 7, 24, 25."
+            ],
+            "tags": [
+              "pattern",
+              "number-theory"
+            ],
+            "solution": "**25**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "세 변의 길이가 a, a + 1, a + 2 인 둔각삼각형이 되는 자연수 a 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "삼각형이 되려면 a + (a + 1) > a + 2 → a > 1.",
+              "둔각: (a + 2)² > a² + (a + 1)² → a² − 2a − 3 < 0.",
+              "(a − 3)(a + 1) < 0 → a < 3."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "a = 2 (2, 3, 4) 뿐: **1** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**대각선이 수직**인 사각형과 직사각형 속 점."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "두 대각선이 서로 수직인 사각형 ABCD 에서 AB = 5, BC = 6, CD = 7 일 때 AD² 의 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 38
+            },
+            "hints": [
+              "대각선의 교점을 O 라 하면 네 개의 직각삼각형이 생겨.",
+              "AB² + CD² = OA² + OB² + OC² + OD² = BC² + AD².",
+              "25 + 49 = 36 + AD²."
+            ],
+            "tags": [
+              "proof",
+              "geometry"
+            ],
+            "solution": "AD² = **38**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "직사각형 ABCD 의 내부의 한 점 P 에 대해 PA = 3, PB = 4, PC = 5 일 때 PD² 의 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 18
+            },
+            "hints": [
+              "P 를 지나고 변에 평행한 두 직선을 그어 네 직사각형으로 나눠.",
+              "PA² + PC² = PB² + PD² (영국 국기 정리).",
+              "9 + 25 = 16 + PD²."
+            ],
+            "tags": [
+              "proof",
+              "geometry"
+            ],
+            "solution": "PD² = **18**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "세 변의 길이가 자연수인 직각삼각형에서 빗변과 다른 한 변의 차가 1 이고, 가장 짧은 변의 길이가 9 야. 빗변의 길이는?",
+            "answer": {
+              "kind": "number",
+              "value": 41
+            },
+            "hints": [
+              "c − b = 1 이면 c² − b² = c + b.",
+              "c + b = 81.",
+              "c − b = 1."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "c = **41** (9, 40, 41)."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **둘레와 넓이**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "세 변의 길이가 모두 자연수이고 빗변이 20 이하인 직각삼각형은 모두 몇 가지일까? (모양이 같아도 크기가 다르면 다른 것으로 세.)",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "기본 피타고라스 수: (3, 4, 5), (5, 12, 13), (8, 15, 17).",
+              "그 배수: (6, 8, 10), (9, 12, 15), (12, 16, 20).",
+              "빗변 20 이하."
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "**6** 가지."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "△ABC 에서 AB = 7, AC = 9, BC = 8 이고 BC 의 중점을 M 이라 할 때 중선 AM 의 길이는?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "A 에서 BC 에 수선 AH 를 내리고 HM = x 라 해.",
+              "AB² = AH² + (4 − x)², AC² = AH² + (4 + x)².",
+              "더하면 AB² + AC² = 2(AM² + BM²)."
+            ],
+            "tags": [
+              "proof",
+              "geometry"
+            ],
+            "solution": "49 + 81 = 2(AM² + 16), AM² = 49, AM = **7**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "세 변의 길이가 모두 자연수인 직각삼각형 중 넓이와 둘레의 수가 같은 것은 모두 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "내접원의 반지름을 r 이라 하면 넓이 = ½ × r × 둘레.",
+              "넓이 = 둘레 → r = 2.",
+              "직각삼각형에서 a + b − c = 2r = 4."
+            ],
+            "tags": [
+              "number-theory",
+              "logic"
+            ],
+            "solution": "(6, 8, 10), (5, 12, 13): **2** 가지."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

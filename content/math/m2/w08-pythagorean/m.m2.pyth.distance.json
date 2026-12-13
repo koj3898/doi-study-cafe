@@ -1,0 +1,575 @@
+{
+  "id": "m.m2.pyth.distance",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "geometry-measurement",
+  "title": "피타고라스 정리의 활용",
+  "summary": "좌표평면 위의 두 점 A(x₁, y₁), B(x₂, y₂) 사이의 거리는 AB² = (x₂ − x₁)² + (y₂ − y₁)² 으로 구한다. 가로, 세로, 높이가 a, b, c 인 직육면체의 대각선의 길이를 d 라 하면 d² = a² + b² + c² 이다. 입체도형의 겉면을 따라가는 가장 짧은 거리는 전개도에서 선분의 길이로 구한다.",
+  "prerequisites": [
+    "m.m2.pyth.converse",
+    "m.m1.coord.plane"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**두 점 사이의 거리** A(x₁, y₁), B(x₂, y₂) 에 대해 x 좌표의 차와 y 좌표의 차를 두 변으로 하는 직각삼각형을 그리면  \n**AB² = (x₂ − x₁)² + (y₂ − y₁)²**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "두 점 A(1, 2), B(4, 6) 사이의 거리는?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "x 좌표의 차 3, y 좌표의 차 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 7,
+              "misconception": "distance-manhattan"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "원점 O 와 점 P(−6, 8) 사이의 거리는?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "(−6)² + 8² = 100."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 14,
+              "misconception": "distance-manhattan"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "두 점 A(−2, 1), B(3, 13) 사이의 거리는?",
+          "answer": {
+            "kind": "number",
+            "value": 13
+          },
+          "hints": [
+            "x 좌표의 차 5, y 좌표의 차 12."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 17,
+              "misconception": "distance-manhattan"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**직육면체의 대각선** 밑면의 대각선 l: l² = a² + b². 높이 c 와 함께 또 직각삼각형: **d² = l² + c² = a² + b² + c²**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "가로 2 cm, 세로 3 cm, 높이 6 cm 인 직육면체의 대각선의 길이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "d² = 4 + 9 + 36."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 11,
+              "misconception": "distance-manhattan"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "한 모서리가 4 cm 인 정육면체의 대각선의 길이를 d cm 라 할 때 d² 의 값은?",
+          "answer": {
+            "kind": "number",
+            "value": 48
+          },
+          "hints": [
+            "d² = 4² + 4² + 4²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 32,
+              "misconception": "box-diagonal-face"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "직육면체의 대각선의 길이를 구하는 식 d² = a² + b² + c² 이 나오는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "밑면의 대각선을 먼저 구했나요?",
+              "밑면의 대각선과 높이가 직각삼각형을 만든다고 했나요?",
+              "피타고라스 정리를 두 번 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "지도, 상자, 원뿔."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "한 칸이 100 m 인 지도 좌표에서 학교는 (2, 3), 집은 (8, 11) 에 있어. 학교에서 집까지 직선 거리는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1000
+          },
+          "hints": [
+            "칸 수: 가로 6, 세로 8 → 10 칸."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1400,
+              "misconception": "distance-manhattan"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "안쪽 크기가 가로 12 cm, 세로 4 cm, 높이 3 cm 인 상자에 넣을 수 있는 가장 긴 막대의 길이는 몇 cm 일까? (막대의 굵기는 생각하지 마.)",
+          "answer": {
+            "kind": "number",
+            "value": 13
+          },
+          "hints": [
+            "상자의 대각선.",
+            "144 + 16 + 9 = 169."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "높이가 12 cm, 밑면의 반지름이 5 cm 인 원뿔 모양 고깔의 모선(꼭짓점에서 밑면 둘레까지)의 길이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 13
+          },
+          "hints": [
+            "높이, 반지름, 모선이 직각삼각형."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "입체의 겉면을 따라가는 길은 **전개도를 펼쳐** 선분으로."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "세 점 A(1, 1), B(5, 4), C(1, 4) 를 꼭짓점으로 하는 삼각형의 둘레는?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "AC = 3, CB = 4.",
+            "AB 는 피타고라스로."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "두 점 A(2, k), B(5, 1) 사이의 거리가 5 이고 k > 1 일 때 k 의 값은?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "3² + (k − 1)² = 25.",
+            "k − 1 = 4."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "밑면의 둘레가 10 cm, 높이가 12 cm 인 원기둥이 있어. 아래 밑면 둘레 위의 점 A 에서 옆면을 따라 반 바퀴 돌아, A 의 바로 맞은편에 있는 위 밑면 둘레 위의 점 B 까지 가는 가장 짧은 거리는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 13
+          },
+          "hints": [
+            "옆면을 펼치면 직사각형.",
+            "가로는 둘레의 절반 5, 세로 12."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "가로 3 cm, 세로 4 cm, 높이 12 cm 인 직육면체에서 한 꼭짓점과 가장 멀리 있는 꼭짓점 사이의 거리는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 13
+          },
+          "hints": [
+            "9 + 16 + 144."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "box-diagonal-face"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "밑면이 한 변 6 cm 인 정사각형이고 옆모서리가 모두 5 cm 인 정사각뿔에서 옆면 삼각형의 높이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "옆면은 5, 5, 6 인 이등변삼각형.",
+            "높이² = 25 − 9."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "가장 짧은 길 찾기."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "가로 3 cm, 세로 4 cm, 높이 24 cm 인 직육면체의 한 꼭짓점에서 가장 먼 꼭짓점까지 겉면을 따라 가는 가장 짧은 거리는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "hints": [
+            "전개도를 펼치는 방법이 세 가지야.",
+            "(3 + 4)² + 24² = 625 가 가장 작아.",
+            "다른 방법: (3 + 24)² + 4², (4 + 24)² + 3²."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "두 점 A(1, 3), B(7, 5) 와 x 축 위의 점 P 에 대해 AP + PB 의 가장 작은 값은?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "A 를 x 축에 대칭이동한 점 A′(1, −3).",
+            "AP = A′P.",
+            "A′B 의 길이."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "GPS 와 거리",
+      "md": "휴대전화의 위치 찾기는 여러 위성까지의 거리를 재고, 좌표 사이 거리 공식을 3 차원으로 늘려 내 위치를 계산해. 피타고라스 정리가 매일 쓰이는 셈이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "개미의 지름길",
+      "md": "각설탕 모양 정육면체의 한 꼭짓점에 있는 개미가 겉면을 따라 가장 먼 꼭짓점까지 가는 가장 짧은 길은 몇 개나 있을까? 전개도를 그려 세어 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "distance-manhattan",
+      "description": "두 점 사이의 거리를 x 좌표의 차와 y 좌표의 차의 합으로 구함",
+      "hint": "두 점을 잇는 선분을 빗변으로 하는 직각삼각형을 그려 보게 한다."
+    },
+    {
+      "id": "box-diagonal-face",
+      "description": "직육면체의 대각선을 한 면의 대각선으로 계산함",
+      "hint": "면의 대각선과 높이가 만드는 직각삼각형을 하나 더 그려 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**좌표**로 도형 알아보기."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "세 점 A(0, 0), B(6, 0), C(3, k) 가 정삼각형의 세 꼭짓점이고 k > 0 일 때 k² 의 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 27
+            },
+            "hints": [
+              "AC = AB = 6.",
+              "3² + k² = 36.",
+              "k² = 27."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**27**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "두 점 A(1, 1), B(4, 5) 를 이은 선분을 한 변으로 하는 정사각형의 넓이는?",
+            "answer": {
+              "kind": "number",
+              "value": 25
+            },
+            "hints": [
+              "정사각형의 넓이는 한 변의 제곱.",
+              "AB² = 3² + 4².",
+              "= 25."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**25**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "네 점 A(0, 0), B(4, 3), C(4, 8), D(0, 5) 를 차례로 이은 사각형의 둘레는?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "AB² = 16 + 9.",
+              "BC = 5, DA = 5.",
+              "CD² = 16 + 9."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "네 변이 모두 5 인 마름모, 둘레 **20**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**같은 거리**와 **감아 올리기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "y 축 위의 점 P 가 두 점 A(2, 3), B(6, 1) 에서 같은 거리에 있어. P 의 y 좌표는? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -6,
+              "signed": true
+            },
+            "hints": [
+              "P(0, y) 라 하면 PA² = 4 + (y − 3)².",
+              "PB² = 36 + (y − 1)².",
+              "13 − 6y = 37 − 2y."
+            ],
+            "tags": [
+              "logic",
+              "geometry"
+            ],
+            "solution": "y = **−6**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "밑면의 둘레가 3 cm, 높이가 12 cm 인 원기둥의 옆면에 아래 밑면의 한 점에서 시작해 실을 3 바퀴 감아 바로 위의 위 밑면 점까지 갔어. 실의 길이가 가장 짧을 때 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "옆면을 펼쳐 세 장 이어 붙여.",
+              "가로 3 × 3 = 9, 세로 12.",
+              "81 + 144."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**15** cm."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "한 모서리가 6 cm 인 정육면체의 한 꼭짓점에서 가장 먼 꼭짓점까지 겉면을 따라 가는 가장 짧은 거리를 l cm 라 할 때 l² 의 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 180
+            },
+            "hints": [
+              "두 면을 펼쳐 이어 붙이면 가로 12, 세로 6 인 직사각형.",
+              "대각선² = 144 + 36.",
+              "정육면체 안을 지나는 대각선² 108 과 비교해 봐."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "l² = **180**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **격자점**과 **반사**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "좌표평면에서 원점으로부터의 거리가 5 인 점 중 x 좌표와 y 좌표가 모두 정수인 점은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "x² + y² = 25.",
+              "(±5, 0), (0, ±5).",
+              "(±3, ±4), (±4, ±3)."
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "4 + 8 = **12** 개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "두 점 A(0, 4), B(12, 1) 과 x 축 위의 점 P 에 대해 AP + PB 의 가장 작은 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 13
+            },
+            "hints": [
+              "B 를 x 축에 대칭이동한 B′(12, −1).",
+              "AP + PB = AP + PB′ ≥ AB′.",
+              "AB′² = 144 + 25."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "**13**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "좌표평면 위의 두 점 A(0, 0), B(5, 0) 과 제1사분면의 점 C 에 대해 AC = 4, BC = 3 이야. C 의 x 좌표는?",
+            "answer": {
+              "kind": "number",
+              "value": 3.2
+            },
+            "hints": [
+              "C(x, y): x² + y² = 16, (x − 5)² + y² = 9.",
+              "두 식을 빼면 10x − 25 = 7.",
+              "(덤) 3, 4, 5 라 ∠C = 90°."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "x = **3.2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
