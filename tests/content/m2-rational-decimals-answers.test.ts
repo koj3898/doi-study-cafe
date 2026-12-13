@@ -31,6 +31,7 @@ describe("T51 유리수의 소수 표현", () => {
     expect(num(N, "d1")).toBe(digit("285714", 20));
     expect(num(N, "d2")).toBe(digit("076923", 31));
     expect(num(N, "g2-1")).toBe(digit("142857", 100));
+    expect(num(N, "g2-3")).toBe(digit("428571", 50));
     expect(num(N, "g3-2")).toBe(digit("142857", 2022));
     expect(num(N, "g3-3")).toBe(33 * (1 + 2 + 3) + 1);
   });
