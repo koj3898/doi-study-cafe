@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { FigureCaption } from "./FigureCaption";
+import { FigureCaption, minTouchWidth } from "./FigureCaption";
 
 export type GridFigureConfig = {
   rows: number;
@@ -64,45 +64,48 @@ export function GridFigure({ config, onChange }: Props) {
   return (
     <div className="flex flex-col gap-3">
       <FigureCaption text={caption} interactive={interactive} />
-      <svg viewBox={`0 0 ${width + PAD * 2} ${height + PAD * 2}`} className="w-full max-w-[440px]" role="img" aria-label={label}>
-        <defs>
-          <pattern id={patternId} width="12" height="12" patternUnits="userSpaceOnUse">
-            <rect width="12" height="12" fill="var(--color-geometry)" />
-            <circle cx="6" cy="6" r="2" fill="white" fillOpacity="0.35" />
-          </pattern>
-        </defs>
-        {cells.map((on, i) => (
-          <rect
-            key={i}
-            data-testid={`grid-cell-${i}`}
-            x={PAD + (i % cols) * unit}
-            y={PAD + Math.floor(i / cols) * unit}
-            width={unit}
-            height={unit}
-            fill={on ? `url(#${patternId})` : "white"}
-            stroke="var(--color-ink-soft)"
-            strokeWidth={1}
-            onClick={() => toggle(i)}
-            style={{ cursor: interactive ? "pointer" : "default", touchAction: "manipulation" }}
-          />
-        ))}
-        {labels.map(([r, c, t], k) => (
-          <text key={`lb${k}`} data-testid="grid-label" x={PAD + (c + 0.5) * unit} y={PAD + (r + 0.5) * unit} textAnchor="middle" dominantBaseline="central" fontSize={Math.min(unit * 0.5, 48)} fontWeight={700} fill="var(--color-ink)" stroke="white" strokeWidth={4} paintOrder="stroke" pointerEvents="none">
-            {t}
-          </text>
-        ))}
-        {axes.map((a, k) =>
-          a.dir === "vertical" ? (
-            <line key={`ax${k}`} data-testid="grid-axis" x1={PAD + a.at * unit} x2={PAD + a.at * unit} y1={PAD - 10} y2={PAD + height + 10} stroke="var(--color-change)" strokeWidth={4} strokeDasharray="12 6" pointerEvents="none" />
-          ) : (
-            <line key={`ax${k}`} data-testid="grid-axis" y1={PAD + a.at * unit} y2={PAD + a.at * unit} x1={PAD - 10} x2={PAD + width + 10} stroke="var(--color-change)" strokeWidth={4} strokeDasharray="12 6" pointerEvents="none" />
-          ),
-        )}
-        {center && (
-          <circle data-testid="grid-center" cx={PAD + center[0] * unit} cy={PAD + center[1] * unit} r={8} fill="var(--color-change)" stroke="white" strokeWidth={3} pointerEvents="none" />
-        )}
-        <rect x={PAD} y={PAD} width={width} height={height} fill="none" stroke="var(--color-ink)" strokeWidth={2} pointerEvents="none" />
-      </svg>
+      <div className="overflow-x-auto">
+        <svg viewBox={`0 0 ${width + PAD * 2} ${height + PAD * 2}`} className="w-full max-w-[440px]"
+          style={interactive ? { minWidth: minTouchWidth(width + PAD * 2, unit, unit) } : undefined} role="img" aria-label={label}>
+          <defs>
+            <pattern id={patternId} width="12" height="12" patternUnits="userSpaceOnUse">
+              <rect width="12" height="12" fill="var(--color-geometry)" />
+              <circle cx="6" cy="6" r="2" fill="white" fillOpacity="0.35" />
+            </pattern>
+          </defs>
+          {cells.map((on, i) => (
+            <rect
+              key={i}
+              data-testid={`grid-cell-${i}`}
+              x={PAD + (i % cols) * unit}
+              y={PAD + Math.floor(i / cols) * unit}
+              width={unit}
+              height={unit}
+              fill={on ? `url(#${patternId})` : "white"}
+              stroke="var(--color-ink-soft)"
+              strokeWidth={1}
+              onClick={() => toggle(i)}
+              style={{ cursor: interactive ? "pointer" : "default", touchAction: "manipulation" }}
+            />
+          ))}
+          {labels.map(([r, c, t], k) => (
+            <text key={`lb${k}`} data-testid="grid-label" x={PAD + (c + 0.5) * unit} y={PAD + (r + 0.5) * unit} textAnchor="middle" dominantBaseline="central" fontSize={Math.min(unit * 0.5, 48)} fontWeight={700} fill="var(--color-ink)" stroke="white" strokeWidth={4} paintOrder="stroke" pointerEvents="none">
+              {t}
+            </text>
+          ))}
+          {axes.map((a, k) =>
+            a.dir === "vertical" ? (
+              <line key={`ax${k}`} data-testid="grid-axis" x1={PAD + a.at * unit} x2={PAD + a.at * unit} y1={PAD - 10} y2={PAD + height + 10} stroke="var(--color-change)" strokeWidth={4} strokeDasharray="12 6" pointerEvents="none" />
+            ) : (
+              <line key={`ax${k}`} data-testid="grid-axis" y1={PAD + a.at * unit} y2={PAD + a.at * unit} x1={PAD - 10} x2={PAD + width + 10} stroke="var(--color-change)" strokeWidth={4} strokeDasharray="12 6" pointerEvents="none" />
+            ),
+          )}
+          {center && (
+            <circle data-testid="grid-center" cx={PAD + center[0] * unit} cy={PAD + center[1] * unit} r={8} fill="var(--color-change)" stroke="white" strokeWidth={3} pointerEvents="none" />
+          )}
+          <rect x={PAD} y={PAD} width={width} height={height} fill="none" stroke="var(--color-ink)" strokeWidth={2} pointerEvents="none" />
+        </svg>
+      </div>
       {(interactive || count > 0) && (
         <p className="text-lg text-ink-soft" data-testid="grid-status">
           색칠한 칸 <strong className="text-ink">{count}칸</strong>

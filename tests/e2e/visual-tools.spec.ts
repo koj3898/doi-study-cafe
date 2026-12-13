@@ -111,3 +111,14 @@ test("단계 표시: 휴대폰 폭에서도 단계 버튼 글자가 한 줄로 �
   await expect(stepper.getByText("실생활")).toBeVisible(); // 지금 단계 이름은 보인다
   await page.screenshot({ path: "test-results/stepper-phone.png" });
 });
+
+test("넓이 모형: 좁은 휴대폰 폭에서도 누르는 칸은 48px 이상이고 듣기 버튼이 있다", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  const demo = page.getByTestId("demo-area-model");
+  const cell = demo.getByTestId("cell-0");
+  await cell.scrollIntoViewIfNeeded();
+  const box = await cell.boundingBox();
+  expect(box?.width ?? 0).toBeGreaterThanOrEqual(48);
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(48);
+  await expect(demo.getByRole("button", { name: "소리로 듣기" })).toBeVisible();
+});
