@@ -64,7 +64,12 @@ export async function recommendTodayFor(deps: Deps, nodes: ConceptNode[]): Promi
   if (changed.length > 0) {
     const { error } = await deps.client
       .from("node_progress")
-      .upsert(changed.map((p) => ({ ...progressToRow(deps.childId, p), updated_at: now.toISOString() })));
+      // 새로 생긴 행(gifted_tier·mastered_at 없음)과 기존 행이 섞이면 PostgREST 가 빠진 열을 null 로 채워
+      // gifted_tier NOT NULL 위반이 난다. defaultToNull: false 로 빠진 열은 DB 기본값을 쓰게 한다.
+      .upsert(
+        changed.map((p) => ({ ...progressToRow(deps.childId, p), updated_at: now.toISOString() })),
+        { defaultToNull: false },
+      );
     if (error) throw error;
   }
   return recommendToday(after, curriculumOrder(nodes), now);
