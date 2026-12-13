@@ -1,0 +1,527 @@
+{
+  "id": "m.m2.prob.count",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "data-probability",
+  "title": "경우의 수",
+  "summary": "사건이 여러 단계로 이어질 때 곱의 법칙을, 서로 겹치지 않는 방법 중 하나를 고를 때 합의 법칙을 사용하며 순서와 중복 여부를 구분한다.",
+  "prerequisites": [
+    "m.e5.chance.number"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "한 일이 여러 단계로 이어지면 각 단계의 경우의 수를 곱하고, 서로 겹치지 않는 방법 중 하나를 고르면 더해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "빨간 셔츠 3벌과 바지 2벌 중 하나씩 고르는 경우의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "가능한 경우를 빠짐없이 적어 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "count-add-instead-multiply"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "서울에서 부산까지 기차 2가지, 버스 3가지가 있어. 한 가지를 고르는 경우의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "가능한 경우를 빠짐없이 적어 봐."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "동전 한 개와 주사위 한 개를 함께 던질 때 결과의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "가능한 경우를 빠짐없이 적어 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "순서가 중요하면 배열을 따로 세고, 순서가 중요하지 않으면 같은 모음을 한 번만 세어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "A에서 B로 가는 길 3개, B에서 C로 가는 길 4개일 때 A에서 B를 거쳐 C로 가는 경우의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "가능한 경우를 빠짐없이 적어 봐."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "서로 다른 4명 중 회장과 부회장을 한 명씩 뽑는 경우의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "가능한 경우를 빠짐없이 적어 봐."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "4명 중 회장과 부회장을 뽑을 때 4×3으로 계산하는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "회장을 고른 뒤 남은 사람이 3명이라고 했나요?",
+              "두 역할의 순서가 중요하다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "옷차림, 이동 방법, 비밀번호처럼 선택이 이어지는 상황을 표나 나무 그림으로 정리해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "아이스크림 맛 4가지와 토핑 3가지 중 하나씩 고르는 경우의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "가능한 경우를 빠짐없이 적어 봐."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "비밀번호가 서로 다른 숫자 두 자리이고 0은 쓸 수 없을 때 경우의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 72
+          },
+          "hints": [
+            "가능한 경우를 빠짐없이 적어 봐."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "집에서 학교까지 도보 2길 또는 버스 3노선 중 하나를 고르는 경우의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "가능한 경우를 빠짐없이 적어 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "중복과 순서를 확인하며 빠짐없이 세어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "서로 다른 5명 중 대표 2명을 순서 없이 뽑는 경우의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "가능한 경우를 빠짐없이 적어 봐."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "1,2,3,4 중 서로 다른 두 숫자로 만드는 두 자리 수의 개수는?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "가능한 경우를 빠짐없이 적어 봐."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "동전 3개를 던질 때 결과의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "가능한 경우를 빠짐없이 적어 봐."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "주사위 두 개를 던져 눈의 합이 7인 경우의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "가능한 경우를 빠짐없이 적어 봐."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "A,B,C,D 네 글자를 한 줄로 배열하는 경우의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "가능한 경우를 빠짐없이 적어 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "조합과 배열을 여러 단계로 나누어 세어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "1,2,3,4,5 중 서로 다른 세 숫자로 만드는 세 자리 수의 개수는?",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "가능한 경우를 빠짐없이 적어 봐."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "6명 중 서로 다른 3명을 순서 없이 뽑는 경우의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "가능한 경우를 빠짐없이 적어 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 경우의 수 도전!"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "동전 5개를 던질 때 결과의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 32
+            },
+            "hints": [
+              "작은 경우부터 표를 만들어.",
+              "중복되는 결과를 확인해.",
+              "완전 탐색하면 32가지야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 빠짐없이 세면 **32가지**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "주사위 두 개를 던져 같은 눈이 나오는 경우의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "작은 경우부터 표를 만들어.",
+              "중복되는 결과를 확인해.",
+              "완전 탐색하면 6가지야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 빠짐없이 세면 **6가지**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "1부터 6까지 중 서로 다른 세 수를 순서 있게 고르는 경우의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 120
+            },
+            "hints": [
+              "작은 경우부터 표를 만들어.",
+              "중복되는 결과를 확인해.",
+              "완전 탐색하면 120가지야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 빠짐없이 세면 **120가지**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 경우의 수 도전!"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "7명 중 대표 2명을 순서 없이 뽑는 경우의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 21
+            },
+            "hints": [
+              "작은 경우부터 표를 만들어.",
+              "중복되는 결과를 확인해.",
+              "완전 탐색하면 21가지야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 빠짐없이 세면 **21가지**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "A,B,C,D,E 중 세 글자를 순서 있게 고르는 경우의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 60
+            },
+            "hints": [
+              "작은 경우부터 표를 만들어.",
+              "중복되는 결과를 확인해.",
+              "완전 탐색하면 60가지야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 빠짐없이 세면 **60가지**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "0,1,2,3,4로 중복 없이 만드는 세 자리 짝수의 개수는?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "작은 경우부터 표를 만들어.",
+              "중복되는 결과를 확인해.",
+              "완전 탐색하면 30가지야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 빠짐없이 세면 **30가지**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 경우의 수 도전!"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "주사위 세 개를 던져 눈의 합이 5인 경우의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "작은 경우부터 표를 만들어.",
+              "중복되는 결과를 확인해.",
+              "완전 탐색하면 6가지야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 빠짐없이 세면 **6가지**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "8명 중 대표 3명을 순서 없이 뽑는 경우의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 56
+            },
+            "hints": [
+              "작은 경우부터 표를 만들어.",
+              "중복되는 결과를 확인해.",
+              "완전 탐색하면 56가지야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 빠짐없이 세면 **56가지**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "MISSISSIPPI의 서로 다른 글자 종류 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "작은 경우부터 표를 만들어.",
+              "중복되는 결과를 확인해.",
+              "완전 탐색하면 4가지야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 빠짐없이 세면 **4가지**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "비밀번호와 경우의 수",
+      "md": "비밀번호가 길어지고 쓸 수 있는 문자가 많아질수록 가능한 조합은 곱셈으로 빠르게 늘어나.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "빠짐없이 세는 나무",
+      "md": "상의 3벌과 하의 2벌을 가지마다 하나씩 적어 나무 그림을 만들고, 모든 끝가지가 서로 다른 옷차림인지 확인해 보자.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "count-add-instead-multiply",
+      "description": "연속된 두 선택의 경우의 수를 더함",
+      "hint": "첫 선택 하나마다 둘째 선택이 몇 가지씩 붙는지 나무 그림으로 확인한다."
+    }
+  ]
+}

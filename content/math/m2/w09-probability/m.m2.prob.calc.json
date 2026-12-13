@@ -1,0 +1,528 @@
+{
+  "id": "m.m2.prob.calc",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "data-probability",
+  "title": "확률의 계산",
+  "summary": "서로 겹치지 않는 사건의 확률은 더하고, 연달아 일어나는 독립적인 사건의 확률은 곱하며 여사건은 1에서 뺀다.",
+  "prerequisites": [
+    "m.m2.prob.basic",
+    "m.m1.int.add-sub"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "서로 겹치지 않는 사건의 확률은 더하고, 연달아 일어나는 독립적인 사건의 확률은 곱하며 여사건은 1에서 뺀다."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "주사위에서 1 또는 2가 나올 확률이 $\\frac a6$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "prob-add-overlap"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "동전을 두 번 던져 모두 앞면일 확률의 분모는?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "당첨 확률이 $\\frac2{10}$일 때 꽝일 확률의 분자가 10분의 a이면 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "전체 경우와 유리한 경우를 구분해 확률을 계산해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "주사위에서 2 또는 5가 나올 확률이 $\\frac a6$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "빨강을 뽑을 확률 1/3, 파랑 1/2이고 겹치지 않을 때 둘 중 하나일 확률이 6분의 a이면 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "확률이 0 이상 1 이하인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "유리한 경우가 전체보다 많을 수 없다고 했나요?",
+              "불가능은 0, 확실은 1이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속 선택과 실험의 확률을 경우의 수로 구해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "동전과 주사위를 던져 앞면이고 짝수일 경우의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "주사위를 두 번 던져 모두 6일 확률의 분모는?",
+          "answer": {
+            "kind": "number",
+            "value": 36
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "불량률이 1/10일 때 정상일 확률의 분자가 10분의 a이면 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "합·곱·여사건을 구분해 계산해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "주사위에서 짝수 또는 3의 배수인 눈의 개수는?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "두 주사위 합이 7 또는 11인 경우의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "동전 세 개에서 앞면이 적어도 하나 나올 경우의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "1부터 20 중 2의 배수 또는 5의 배수인 수의 개수는?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "두 주사위 합이 6 또는 같은 눈인 경우의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "여러 사건이 섞인 확률을 완전 탐색해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "동전 4개가 모두 같은 면이 아닐 경우의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 14
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "세 주사위 중 적어도 하나가 6일 때 전체 216가지 중 해당 경우의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 91
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 확률 도전!"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "두 주사위 합이 8인 경우의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "전체 결과를 표로 적어.",
+              "겹치는 결과를 한 번만 세어.",
+              "완전 탐색 결과는 5이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 세면 **5**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "세 번 동전을 던져 앞면이 정확히 두 번인 경우의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "전체 결과를 표로 적어.",
+              "겹치는 결과를 한 번만 세어.",
+              "완전 탐색 결과는 3이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 세면 **3**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "1부터 30 중 2 또는 3의 배수인 수의 개수는?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "전체 결과를 표로 적어.",
+              "겹치는 결과를 한 번만 세어.",
+              "완전 탐색 결과는 20이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 세면 **20**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 확률 도전!"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "두 주사위 곱이 짝수인 경우의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 27
+            },
+            "hints": [
+              "전체 결과를 표로 적어.",
+              "겹치는 결과를 한 번만 세어.",
+              "완전 탐색 결과는 27이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 세면 **27**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "카드 1~10에서 두 장을 순서 없이 뽑아 합이 11인 경우의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "전체 결과를 표로 적어.",
+              "겹치는 결과를 한 번만 세어.",
+              "완전 탐색 결과는 5이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 세면 **5**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "동전 6개에서 앞면이 하나도 없지 않을 경우의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 63
+            },
+            "hints": [
+              "전체 결과를 표로 적어.",
+              "겹치는 결과를 한 번만 세어.",
+              "완전 탐색 결과는 63이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 세면 **63**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 확률 도전!"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "두 주사위 합이 소수인 경우의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "전체 결과를 표로 적어.",
+              "겹치는 결과를 한 번만 세어.",
+              "완전 탐색 결과는 15이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 세면 **15**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "1부터 100 중 4 또는 6의 배수인 수의 개수는?",
+            "answer": {
+              "kind": "number",
+              "value": 33
+            },
+            "hints": [
+              "전체 결과를 표로 적어.",
+              "겹치는 결과를 한 번만 세어.",
+              "완전 탐색 결과는 33이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 세면 **33**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "세 주사위 눈의 합이 4인 경우의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "전체 결과를 표로 적어.",
+              "겹치는 결과를 한 번만 세어.",
+              "완전 탐색 결과는 3이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 세면 **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "확률과 예측",
+      "md": "확률은 한 번의 결과를 맞히는 값이 아니라 같은 실험을 많이 반복했을 때의 경향을 나타내.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "주사위 합 표",
+      "md": "가로와 세로에 1부터 6을 적고 두 눈의 합을 칸마다 채워 같은 합이 몇 번 나오는지 찾아보자.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "prob-add-overlap",
+      "description": "확률 계산에서 전체·겹침을 잘못 셈",
+      "hint": "전체 결과를 표로 적고 사건에 해당하는 결과를 한 번씩 표시한다."
+    }
+  ]
+}

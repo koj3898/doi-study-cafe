@@ -1,0 +1,527 @@
+{
+  "id": "m.m2.prob.basic",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "data-probability",
+  "title": "확률의 뜻과 성질",
+  "summary": "모든 결과가 같은 정도로 일어날 때 사건의 확률은 사건이 일어나는 경우의 수를 전체 경우의 수로 나눈 값이며 0 이상 1 이하이다.",
+  "prerequisites": [
+    "m.m2.prob.count"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "모든 결과가 같은 정도로 일어날 때 사건의 확률은 사건이 일어나는 경우의 수를 전체 경우의 수로 나눈 값이며 0 이상 1 이하이다."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "주사위 한 개에서 짝수가 나올 확률이 $\\frac a6$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "prob-favorable-over-wrong-total"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "동전 한 개에서 앞면이 나올 확률이 $\\frac1a$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "반드시 일어나는 사건의 확률은?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "전체 경우와 유리한 경우를 구분해 확률을 계산해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "주사위에서 7보다 큰 눈이 나올 확률은?",
+          "answer": {
+            "kind": "number",
+            "value": 0
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "주사위에서 3의 배수가 나올 확률이 $\\frac a6$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "확률이 0 이상 1 이하인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "유리한 경우가 전체보다 많을 수 없다고 했나요?",
+              "불가능은 0, 확실은 1이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속 선택과 실험의 확률을 경우의 수로 구해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "빨강 2개, 파랑 3개 공 중 빨강을 뽑을 확률이 $\\frac a5$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "1부터 10까지 카드 중 소수를 뽑을 확률이 $\\frac a{10}$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "동전 두 개를 던져 앞면이 한 개 나올 확률이 $\\frac a4$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "합·곱·여사건을 구분해 계산해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "주사위에서 5 이하가 아닐 확률이 $\\frac a6$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "1부터 8까지 카드 중 홀수를 뽑을 확률이 $\\frac a8$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "당첨 확률이 $\\frac3{10}$일 때 당첨되지 않을 확률이 $\\frac a{10}$이면 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "주사위에서 소수가 나올 확률이 $\\frac a6$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "동전 세 개가 모두 같은 면일 확률이 $\\frac a8$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "여러 사건이 섞인 확률을 완전 탐색해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "주사위 두 개의 눈의 합이 2일 확률이 $\\frac a{36}$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "주사위 두 개의 눈의 합이 12가 아닐 확률이 $\\frac a{36}$일 때 a는?",
+          "answer": {
+            "kind": "number",
+            "value": 35
+          },
+          "hints": [
+            "전체 경우와 사건에 해당하는 경우를 세어 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 확률 도전!"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "동전 4개가 모두 앞면일 확률의 분모는?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "전체 결과를 표로 적어.",
+              "겹치는 결과를 한 번만 세어.",
+              "완전 탐색 결과는 16이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 세면 **16**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "1부터 20 중 5의 배수를 뽑을 확률의 분자는 기약분수에서 얼마?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "전체 결과를 표로 적어.",
+              "겹치는 결과를 한 번만 세어.",
+              "완전 탐색 결과는 1이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 세면 **1**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "주사위에서 홀수 또는 짝수가 나올 확률은?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "전체 결과를 표로 적어.",
+              "겹치는 결과를 한 번만 세어.",
+              "완전 탐색 결과는 1이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 세면 **1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 확률 도전!"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "두 주사위 눈이 같은 확률이 $\\frac a{36}$일 때 a는?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "전체 결과를 표로 적어.",
+              "겹치는 결과를 한 번만 세어.",
+              "완전 탐색 결과는 6이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 세면 **6**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "동전 5개가 모두 같은 면일 확률이 $\\frac a{32}$일 때 a는?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "전체 결과를 표로 적어.",
+              "겹치는 결과를 한 번만 세어.",
+              "완전 탐색 결과는 2이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 세면 **2**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "1부터 100 중 7의 배수를 뽑는 유리한 경우의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 14
+            },
+            "hints": [
+              "전체 결과를 표로 적어.",
+              "겹치는 결과를 한 번만 세어.",
+              "완전 탐색 결과는 14이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 세면 **14**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 확률 도전!"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "주사위 세 개가 모두 1일 확률의 분모는?",
+            "answer": {
+              "kind": "number",
+              "value": 216
+            },
+            "hints": [
+              "전체 결과를 표로 적어.",
+              "겹치는 결과를 한 번만 세어.",
+              "완전 탐색 결과는 216이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 세면 **216**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "동전 6개 중 앞면이 정확히 한 개 나오는 경우의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "전체 결과를 표로 적어.",
+              "겹치는 결과를 한 번만 세어.",
+              "완전 탐색 결과는 6이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 세면 **6**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "1부터 12 카드 중 12와 서로소인 수를 뽑는 유리한 경우의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "전체 결과를 표로 적어.",
+              "겹치는 결과를 한 번만 세어.",
+              "완전 탐색 결과는 4이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "가능한 결과를 세면 **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "확률과 예측",
+      "md": "확률은 한 번의 결과를 맞히는 값이 아니라 같은 실험을 많이 반복했을 때의 경향을 나타내.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "주사위 합 표",
+      "md": "가로와 세로에 1부터 6을 적고 두 눈의 합을 칸마다 채워 같은 합이 몇 번 나오는지 찾아보자.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "prob-favorable-over-wrong-total",
+      "description": "확률 계산에서 전체·겹침을 잘못 셈",
+      "hint": "전체 결과를 표로 적고 사건에 해당하는 결과를 한 번씩 표시한다."
+    }
+  ]
+}
