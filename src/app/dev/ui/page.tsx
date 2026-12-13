@@ -109,6 +109,15 @@ export default function UiGallery() {
         </Card>
       </Section>
 
+      <Section title="시각 도구: 띠그래프·원그래프">
+        <Card data-testid="demo-percent-band">
+          <VisualRenderer block={{ type: "visual", tool: "percent-graph", config: { kind: "band", ticks: true, items: [{ label: "운동", percent: 40 }, { label: "독서", percent: 25 }, { label: "게임", percent: 20 }, { label: "기타", percent: 15, show: false }] } }} />
+        </Card>
+        <Card data-testid="demo-percent-circle">
+          <VisualRenderer block={{ type: "visual", tool: "percent-graph", config: { kind: "circle", ticks: true, items: [{ label: "사과", percent: 35 }, { label: "배", percent: 30 }, { label: "귤", percent: 20 }, { label: "포도", percent: 15 }] } }} />
+        </Card>
+      </Section>
+
       <Section title="예시 노드(약분)의 시각 자료 그대로">
         {nodeVisuals.map((block, i) => (
           <Card key={i}>

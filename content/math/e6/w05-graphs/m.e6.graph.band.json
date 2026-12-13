@@ -1,0 +1,792 @@
+{
+  "id": "m.e6.graph.band",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e6",
+  "domain": "data-probability",
+  "title": "띠그래프",
+  "summary": "전체에 대한 각 부분의 비율을 띠 모양에 나타낸 그래프를 띠그래프라 한다. 각 항목의 백분율을 구해 띠를 나누고, 백분율의 합은 100 % 이다.",
+  "prerequisites": [
+    "m.e6.ratio.percent"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**띠그래프**는 전체를 길쭉한 띠로 놓고, 각 항목이 차지하는 **백분율**만큼 띠를 나눈 그래프야."
+        },
+        {
+          "type": "text",
+          "md": "띠 전체는 100 % 야. 그래서 모든 항목의 백분율을 더하면 **100 %** 가 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "학생들이 좋아하는 운동을 조사한 띠그래프야. 농구를 좋아하는 학생은 전체의 몇 % 일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "percent-graph",
+            "config": {
+              "kind": "band",
+              "items": [
+                {
+                  "label": "축구",
+                  "percent": 35
+                },
+                {
+                  "label": "농구",
+                  "percent": 25
+                },
+                {
+                  "label": "야구",
+                  "percent": 20
+                },
+                {
+                  "label": "기타",
+                  "percent": 20
+                }
+              ],
+              "ticks": true
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "hints": [
+            "농구 칸에 적힌 백분율을 읽어."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "학생들이 좋아하는 운동을 조사한 띠그래프야. '기타' 는 전체의 몇 % 일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "percent-graph",
+            "config": {
+              "kind": "band",
+              "items": [
+                {
+                  "label": "축구",
+                  "percent": 35
+                },
+                {
+                  "label": "농구",
+                  "percent": 25
+                },
+                {
+                  "label": "야구",
+                  "percent": 20
+                },
+                {
+                  "label": "기타",
+                  "percent": 20,
+                  "show": false
+                }
+              ],
+              "ticks": true
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "띠 전체는 100 %.",
+            "100 − (35 + 25 + 20)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 80,
+              "misconception": "percent-total-not-100"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "학생들이 좋아하는 운동을 조사한 띠그래프야. 가장 많은 학생이 좋아하는 운동은?",
+          "visual": {
+            "type": "visual",
+            "tool": "percent-graph",
+            "config": {
+              "kind": "band",
+              "items": [
+                {
+                  "label": "축구",
+                  "percent": 35
+                },
+                {
+                  "label": "농구",
+                  "percent": 25
+                },
+                {
+                  "label": "야구",
+                  "percent": 20
+                },
+                {
+                  "label": "기타",
+                  "percent": 20
+                }
+              ],
+              "ticks": true
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "축구",
+              "농구",
+              "야구"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "항목의 수 = 전체 수 × (백분율 ÷ 100). 백분율을 그대로 사람 수로 읽으면 안 돼."
+        },
+        {
+          "type": "text",
+          "md": "띠그래프를 그릴 때는 ① 각 항목의 백분율을 구하고 ② 합이 100 % 인지 확인한 뒤 ③ 백분율만큼 띠를 나누고 ④ 항목 이름과 백분율을 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "좋아하는 운동을 학생 200명에게 조사해 띠그래프로 나타냈어. 축구를 좋아하는 학생은 몇 명일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "percent-graph",
+            "config": {
+              "kind": "band",
+              "items": [
+                {
+                  "label": "축구",
+                  "percent": 35
+                },
+                {
+                  "label": "농구",
+                  "percent": 25
+                },
+                {
+                  "label": "야구",
+                  "percent": 20
+                },
+                {
+                  "label": "기타",
+                  "percent": 20
+                }
+              ],
+              "ticks": true
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 70
+          },
+          "hints": [
+            "축구는 35 %.",
+            "200 × 0.35."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 35,
+              "misconception": "graph-percent-as-count"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "학생 40명에게 좋아하는 과일을 물었더니 12명이 사과라고 답했어. 띠그래프에 나타낼 때 사과는 몇 % 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "12 ÷ 40."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 12,
+              "misconception": "graph-percent-as-count"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "자료를 띠그래프로 나타내는 순서를 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "각 항목의 백분율을 구한다고 했나요?",
+              "백분율의 합이 100 % 인지 확인한다고 했나요?",
+              "백분율만큼 띠를 나눈다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "용돈 쓰임, 등교 방법, 혈액형처럼 전체가 몇 부분으로 나뉘는 자료를 띠그래프로 나타내."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "우리 반 25명의 등교 방법을 조사했더니 걸어서 15명, 버스 6명, 자전거 4명이야. 띠그래프에 나타낼 때 버스는 몇 % 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "graph-percent-as-count"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "한 달 용돈의 쓰임을 나타낸 띠그래프야. 한 달 용돈이 15000원이면 저축한 돈은 얼마일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "percent-graph",
+            "config": {
+              "kind": "band",
+              "items": [
+                {
+                  "label": "간식",
+                  "percent": 30
+                },
+                {
+                  "label": "저축",
+                  "percent": 40
+                },
+                {
+                  "label": "학용품",
+                  "percent": 20
+                },
+                {
+                  "label": "기타",
+                  "percent": 10
+                }
+              ],
+              "ticks": true
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 6000
+          },
+          "hints": [
+            "저축은 40 %.",
+            "15000 × 0.4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 40,
+              "misconception": "graph-percent-as-count"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "한 달 용돈의 쓰임을 나타낸 띠그래프야. 저축한 돈은 학용품에 쓴 돈의 몇 배일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "percent-graph",
+            "config": {
+              "kind": "band",
+              "items": [
+                {
+                  "label": "간식",
+                  "percent": 30
+                },
+                {
+                  "label": "저축",
+                  "percent": 40
+                },
+                {
+                  "label": "학용품",
+                  "percent": 20
+                },
+                {
+                  "label": "기타",
+                  "percent": 10
+                }
+              ],
+              "ticks": true
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 2
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "백분율의 합이 100 % 라는 것과, 수 = 전체 × 백분율 ÷ 100 을 함께 써 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "한 달 용돈의 쓰임을 나타낸 띠그래프야. 간식과 학용품에 쓴 돈을 합하면 전체의 몇 % 일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "percent-graph",
+            "config": {
+              "kind": "band",
+              "items": [
+                {
+                  "label": "간식",
+                  "percent": 30
+                },
+                {
+                  "label": "저축",
+                  "percent": 40
+                },
+                {
+                  "label": "학용품",
+                  "percent": 20
+                },
+                {
+                  "label": "기타",
+                  "percent": 10
+                }
+              ],
+              "ticks": true
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 50
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "학생 300명을 조사한 띠그래프에서 안경을 쓴 학생이 18 % 야. 안경을 쓴 학생은 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 54
+          },
+          "wrongAnswers": [
+            {
+              "value": 18,
+              "misconception": "graph-percent-as-count"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "전체 길이가 20 cm 인 띠그래프에서 30 % 인 항목이 차지하는 길이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          }
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "학생들의 혈액형을 조사한 띠그래프야. O형은 전체의 몇 % 일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "percent-graph",
+            "config": {
+              "kind": "band",
+              "items": [
+                {
+                  "label": "A형",
+                  "percent": 34
+                },
+                {
+                  "label": "B형",
+                  "percent": 27
+                },
+                {
+                  "label": "O형",
+                  "percent": 28,
+                  "show": false
+                },
+                {
+                  "label": "AB형",
+                  "percent": 11
+                }
+              ],
+              "ticks": true
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 28
+          },
+          "wrongAnswers": [
+            {
+              "value": 72,
+              "misconception": "percent-total-not-100"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "학생 200명의 혈액형을 조사한 띠그래프야. A형인 학생은 AB형인 학생보다 몇 명 더 많을까?",
+          "visual": {
+            "type": "visual",
+            "tool": "percent-graph",
+            "config": {
+              "kind": "band",
+              "items": [
+                {
+                  "label": "A형",
+                  "percent": 34
+                },
+                {
+                  "label": "B형",
+                  "percent": 27
+                },
+                {
+                  "label": "O형",
+                  "percent": 28
+                },
+                {
+                  "label": "AB형",
+                  "percent": 11
+                }
+              ],
+              "ticks": true
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 46
+          },
+          "hints": [
+            "두 항목의 차는 34 − 11 = 23 %.",
+            "200 × 0.23."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "거꾸로, 부분의 수와 백분율로 전체를 구해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "띠그래프에서 어떤 항목이 15 % 이고, 그 항목의 학생은 45명이야. 조사한 학생은 모두 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 300
+          },
+          "hints": [
+            "15 % 가 45명이면 1 % 는 3명."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "띠그래프에서 한 항목이 전체의 25 % 이고, 다른 한 항목은 그 항목의 2배야. 두 항목을 합하면 전체의 몇 % 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 75
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "통계 조사원",
+      "md": "통계 조사원은 가구를 찾아가거나 설문으로 자료를 모아. 모은 자료는 백분율로 정리해서 띠그래프나 원그래프로 발표하는데, 그래프를 보면 수천 개의 답을 한눈에 비교할 수 있어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "우리 집 하루 띠그래프",
+      "md": "하루 24시간을 잠, 학교, 놀이, 식사, 기타로 나누어 시간을 적어 봐. 각각이 하루의 몇 % 인지 어림하고 종이 띠에 색칠해서 나만의 띠그래프를 만들어 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "graph-percent-as-count",
+      "description": "백분율을 그대로 자료의 수로 읽음 (200명 중 35 % 를 35명으로)",
+      "hint": "백분율은 전체를 100 으로 볼 때의 크기라서 전체 수를 곱해야 한다는 것을 짚어 준다."
+    },
+    {
+      "id": "percent-total-not-100",
+      "description": "나머지 항목의 백분율을 구할 때 합계 100 % 를 쓰지 않음",
+      "hint": "모든 항목의 백분율을 더하면 100 % 라는 것을 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "띠그래프의 **부분 사이 관계**를 이용해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "네 항목 A, B, C, D 로 나타낸 띠그래프가 있어. A 는 B 의 2배, B 는 C 의 2배이고, D 는 30 % 야. A 는 몇 % 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 40
+            },
+            "hints": [
+              "A + B + C = 70 %.",
+              "C 를 한 칸이라 하면 B 는 두 칸, A 는 네 칸.",
+              "일곱 칸이 70 %."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "한 칸 10 % → A = **40** %."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "학생 80명 중 남학생이 45 % 야. 여학생 중 25 % 가 안경을 써. 안경을 쓴 여학생은 몇 명일까?",
+            "answer": {
+              "kind": "number",
+              "value": 11
+            },
+            "hints": [
+              "남학생은 80 × 0.45 = 36명.",
+              "여학생은 44명.",
+              "44 × 0.25."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "44 × 0.25 = **11**명."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "세 항목으로 나타낸 띠그래프에서 각 항목의 백분율은 서로 다른 5 의 배수야. 가장 큰 항목의 백분율이 될 수 있는 가장 작은 값은 몇 % 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 40
+            },
+            "hints": [
+              "가장 큰 항목이 35 % 이면 나머지 둘은 35 보다 작은 서로 다른 수.",
+              "30 + 25 = 55 로 65 에 못 미쳐.",
+              "40 % 이면 35 + 25 = 60."
+            ],
+            "tags": [
+              "number-theory",
+              "logic"
+            ],
+            "solution": "35 % 로는 안 되고 40, 35, 25 가 돼 → **40** %."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "전체가 **달라질 때**의 비교."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "작년에는 학생 200명 중 30 % 가, 올해는 학생 250명 중 28 % 가 수학을 가장 좋아한다고 답했어. 수학을 가장 좋아하는 학생은 몇 명 늘었을까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "작년: 200 × 0.3.",
+              "올해: 250 × 0.28.",
+              "비율은 줄었는데 수는?"
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "60명 → 70명 → **10**명 늘었어."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "띠그래프에서 어떤 항목이 35 % 이고, 그 항목의 수가 자연수야. 조사한 전체 수가 될 수 있는 가장 작은 자연수는?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "35 % = $\\frac{35}{100}$.",
+              "약분하면 $\\frac{7}{20}$.",
+              "전체가 20 의 배수여야 해."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "$\\frac{35}{100}$ = $\\frac{7}{20}$ → **20**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "세 항목 A, B, C 의 띠그래프에서 A 는 45 %, B 는 30 %, C 는 25 % 야. A 에서 10명이 C 로 옮겼더니 A 와 C 의 수가 같아졌어. 조사한 전체 수는 몇 명일까?",
+            "answer": {
+              "kind": "number",
+              "value": 100
+            },
+            "hints": [
+              "옮긴 뒤 A 와 C 의 차가 0.",
+              "처음 A 와 C 의 차는 20 %.",
+              "20 % 가 20명."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "20 % = 20명 → 전체 **100**명."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **부분의 부분**을 따져 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "남학생이 60 %, 여학생이 40 % 인 학교에서 남학생의 25 %, 여학생의 50 % 가 안경을 써. 전체 학생 중 안경을 쓴 학생은 몇 % 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 35
+            },
+            "hints": [
+              "전체를 100명이라 해 봐.",
+              "남학생 60명 중 15명.",
+              "여학생 40명 중 20명."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "15 + 20 = **35** %."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "1 부터 100 까지의 자연수를 '2 의 배수', '3 의 배수이지만 2 의 배수가 아닌 수', '나머지' 로 나누어 띠그래프를 그렸어. '나머지' 는 몇 % 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 33
+            },
+            "hints": [
+              "2 의 배수는 50개.",
+              "3 의 배수 중 홀수: 3, 9, 15, …, 99.",
+              "17개."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "100 − 50 − 17 = **33** %."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "전체 길이가 20 cm 인 띠그래프에서 A 는 7 cm, B 는 A 보다 3 cm 짧고, C 는 나머지야. C 는 몇 % 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 45
+            },
+            "hints": [
+              "B 는 4 cm.",
+              "C 는 9 cm.",
+              "9 ÷ 20."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "9 ÷ 20 = 0.45 → **45** %."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

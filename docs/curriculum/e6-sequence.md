@@ -56,3 +56,13 @@
 | 3 | m.e6.ratio.percent | 백분율 ✓ | 2 |
 
 걸린 시간에 대한 간 거리, 넓이에 대한 인구, 소금물의 진하기 같은 비율 활용은 비율·백분율 노드의 실생활·응용 문제에 넣었다.
+
+## 5단원 여러 가지 그래프 노드
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.e6.graph.band | 띠그래프 ✓ | m.e6.ratio.percent |
+| 2 | m.e6.graph.circle | 원그래프 ✓ | 1 |
+| 3 | m.e6.graph.choose | 여러 가지 그래프 비교하기 ✓ | 2, m.e5.avg.use |
+
+띠그래프·원그래프는 새 시각 도구 `percent-graph`(kind: band·circle)로 그린다.
