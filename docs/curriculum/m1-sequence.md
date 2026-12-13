@@ -100,3 +100,12 @@
 | 4 | m.m1.circle.measure | 부채꼴의 호의 길이와 넓이 | 3 |
 
 π 가 들어간 답은 "□π 에서 □" 처럼 π 앞의 수만 답하게 한다.
+
+## 9단원 입체도형의 성질 노드
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.m1.solid.polyhedron | 다면체 | m.m1.fig.basics, m.e6.solid.prism-pyramid |
+| 2 | m.m1.solid.rotation | 회전체 | m.e6.round.cone-sphere |
+| 3 | m.m1.solid.prism-measure | 기둥의 겉넓이와 부피 | m.m1.circle.measure, m.e6.cuboid.volume |
+| 4 | m.m1.solid.pyramid-sphere | 뿔과 구의 겉넓이와 부피 | 3, 2 |

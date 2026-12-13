@@ -1,0 +1,548 @@
+{
+  "id": "m.m1.solid.pyramid-sphere",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "geometry-measurement",
+  "title": "뿔과 구의 겉넓이와 부피",
+  "summary": "뿔의 부피는 (밑넓이) × (높이) × 1/3 이다. 원뿔의 옆면을 펼치면 반지름이 모선의 길이 l, 호의 길이가 밑면의 둘레 2πr 인 부채꼴이므로 옆넓이는 πrl 이다. 반지름이 r 인 구의 겉넓이는 4πr², 부피는 (4/3)πr³ 이다.",
+  "prerequisites": [
+    "m.m1.solid.prism-measure",
+    "m.m1.solid.rotation"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "뿔의 **부피** = (밑넓이) × (높이) × $\\frac{1}{3}$. 같은 밑면·높이의 기둥의 $\\frac{1}{3}$."
+        },
+        {
+          "type": "text",
+          "md": "구: 겉넓이 **4πr²**, 부피 **$\\frac{4}{3}$πr³**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "밑면이 한 변 6 cm 인 정사각형이고 높이가 5 cm 인 사각뿔의 부피는 몇 cm³ 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "wrongAnswers": [
+            {
+              "value": 180,
+              "misconception": "cone-no-third"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "밑면의 반지름이 3 cm, 높이가 4 cm 인 원뿔의 부피를 □$\\pi$ cm³ 꼴로 나타낼 때 □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "wrongAnswers": [
+            {
+              "value": 36,
+              "misconception": "cone-no-third"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "반지름이 3 cm 인 구의 겉넓이를 □$\\pi$ cm² 꼴로 나타낼 때 □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 36
+          },
+          "wrongAnswers": [
+            {
+              "value": 9,
+              "misconception": "sphere-surface-pi-r2"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "원뿔의 옆면을 펼치면 반지름이 **모선** l, 호의 길이가 **2πr** 인 부채꼴. 옆넓이 = $\\frac{1}{2}$ × l × 2πr = **πrl**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "밑면의 반지름이 3 cm, 높이가 4 cm, 모선의 길이가 5 cm 인 원뿔의 옆넓이를 □$\\pi$ cm² 꼴로 나타낼 때 □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "wrongAnswers": [
+            {
+              "value": 12,
+              "misconception": "cone-lateral-height"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "반지름이 3 cm 인 구의 부피를 □$\\pi$ cm³ 꼴로 나타낼 때 □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 36
+          }
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "원뿔의 부피가 밑면과 높이가 같은 원기둥의 부피의 $\\frac{1}{3}$ 임을 물 붓기 실험으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "원뿔 그릇으로 물을 세 번 부으면 원기둥이 가득 찬다고 했나요?",
+              "밑면과 높이가 같아야 한다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속 뿔과 구."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "밑면의 반지름이 3 cm, 높이가 10 cm 인 원뿔 모양 아이스크림 콘에 가득 담긴 아이스크림의 부피를 □$\\pi$ cm³ 꼴로 나타낼 때 □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "wrongAnswers": [
+            {
+              "value": 90,
+              "misconception": "cone-no-third"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "반지름이 10 cm 인 공의 겉넓이를 □$\\pi$ cm² 꼴로 나타낼 때 □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 400
+          },
+          "wrongAnswers": [
+            {
+              "value": 100,
+              "misconception": "sphere-surface-pi-r2"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "반지름이 6 cm 인 반구 모양 그릇에 가득 담기는 물의 부피를 □$\\pi$ cm³ 꼴로 나타낼 때 □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 144
+          },
+          "hints": [
+            "구의 부피의 반."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "겉넓이 = 밑넓이 + 옆넓이. 반구는 평평한 면도 잊지 마."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "밑면의 반지름이 3 cm, 모선의 길이가 5 cm 인 원뿔의 겉넓이를 □$\\pi$ cm² 꼴로 나타낼 때 □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "밑넓이 9π.",
+            "옆넓이 π × 3 × 5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 21,
+              "misconception": "cone-lateral-height"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "반지름이 3 cm 인 반구의 겉넓이(평평한 면 포함)를 □$\\pi$ cm² 꼴로 나타낼 때 □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 27
+          },
+          "hints": [
+            "곡면은 구 겉넓이의 반: 18π.",
+            "평평한 면 9π."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "밑면의 반지름이 3 cm, 높이가 6 cm 인 원기둥 안에 꼭 맞는 구가 있어. 원기둥의 부피에서 구의 부피를 뺀 값을 □$\\pi$ cm³ 꼴로 나타낼 때 □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          }
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "부피가 50$\\pi$ cm³ 이고 밑면의 반지름이 5 cm 인 원뿔의 높이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "한 모서리가 6 cm 인 정육면체의 한 꼭짓점과, 그 꼭짓점에서 나간 세 모서리의 다른 끝점을 꼭짓점으로 하는 삼각뿔의 부피는 몇 cm³ 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 36
+          },
+          "hints": [
+            "밑면: 직각을 낀 두 변이 6 cm 인 직각삼각형.",
+            "높이 6 cm."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 108,
+              "misconception": "cone-no-third"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "잘라 낸 뿔, 커진 구."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "밑면의 반지름이 6 cm, 높이가 8 cm 인 원뿔에서 꼭대기 쪽의 반지름 3 cm, 높이 4 cm 인 원뿔을 잘라 내어 원뿔대를 만들었어. 원뿔대의 부피를 □$\\pi$ cm³ 꼴로 나타낼 때 □ 안의 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 84
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "구의 반지름을 2 배로 하면 부피는 몇 배가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "아르키메데스의 묘비",
+      "md": "아르키메데스는 원기둥에 꼭 맞는 구의 부피가 원기둥 부피의 $\\frac{2}{3}$ 라는 사실을 가장 자랑스러워해서, 묘비에 원기둥과 구를 새겨 달라고 했다고 전해져.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/On_the_Sphere_and_Cylinder"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "오렌지 껍질",
+      "md": "오렌지의 지름을 재어 같은 크기의 원을 종이에 여러 개 그려 봐. 껍질을 잘게 떼어 원을 채우면 몇 개쯤 채워질까? 구의 겉넓이 공식과 비교해 보자.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "cone-no-third",
+      "description": "뿔의 부피에서 $\\frac{1}{3}$ 을 곱하지 않음",
+      "hint": "같은 밑면·높이의 기둥에 물을 부으면 세 번 만에 가득 찬다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "cone-lateral-height",
+      "description": "원뿔의 옆넓이에 모선 대신 높이를 씀",
+      "hint": "옆면을 펼친 부채꼴의 반지름이 모선임을 확인하게 한다."
+    },
+    {
+      "id": "sphere-surface-pi-r2",
+      "description": "구의 겉넓이를 πr² 로 계산함",
+      "hint": "구의 겉넓이는 같은 반지름의 원 넓이의 4 배라는 것을 오렌지 껍질 실험으로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "녹이고 **펼치기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "반지름이 3 cm 인 쇠공 하나를 녹여 반지름이 1 cm 인 쇠공을 만들면 몇 개를 만들 수 있을까?",
+            "answer": {
+              "kind": "number",
+              "value": 27
+            },
+            "hints": [
+              "부피는 반지름의 세제곱에 비례.",
+              "3 × 3 × 3.",
+              "남는 쇠는 없다고 생각해."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**27** 개."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "모선의 길이가 10 cm, 밑면의 반지름이 4 cm 인 원뿔의 옆면을 펼친 부채꼴의 중심각의 크기는? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 144
+            },
+            "hints": [
+              "부채꼴의 반지름은 10 cm.",
+              "호의 길이는 밑면의 둘레 8π.",
+              "360 × $\\frac{8\\pi}{20\\pi}$."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**144**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "원뿔의 옆면을 펼쳤더니 반지름 12 cm, 중심각 120° 인 부채꼴이었어. 밑면의 반지름은 몇 cm 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "호의 길이: 24π × $\\frac{1}{3}$ = 8π.",
+              "밑면의 둘레가 8π.",
+              "2πr = 8π."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**4** cm."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "구르는 원뿔, 꼭 맞는 **입체**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "모선의 길이가 6 cm, 밑면의 반지름이 2 cm 인 원뿔을 꼭짓점을 고정하고 바닥에서 굴렸어. 처음 자리로 돌아올 때까지 원뿔은 몇 바퀴 돌까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "바닥에 그려지는 원의 반지름은 모선 6 cm.",
+              "그 둘레 12π.",
+              "밑면 둘레 4π 로 나눠."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**3** 바퀴."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "한 모서리가 6 cm 인 정육면체의 여섯 면의 한가운데 점을 이어 정팔면체를 만들었어. 정팔면체의 부피는 몇 cm³ 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 36
+            },
+            "hints": [
+              "가운데 정사각형으로 나누면 사각뿔 2 개.",
+              "가운데 정사각형의 대각선은 6 cm 라 넓이 18 cm².",
+              "사각뿔 하나의 높이 3 cm."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "2 × 18 × 3 × $\\frac{1}{3}$ = **36** cm³."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "밑면의 반지름이 3 cm, 높이가 6 cm 인 원기둥 안에 꼭 맞는 구와, 같은 밑면·높이의 원뿔이 있어. 구와 원뿔의 부피의 합을 □$\\pi$ cm³ 꼴로 나타낼 때 □ 안의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 54
+            },
+            "hints": [
+              "구 36π.",
+              "원뿔 18π.",
+              "원기둥 부피와 같아!"
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**54**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **잘라 내기**와 회전."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "한 모서리가 6 cm 인 정육면체의 꼭짓점 8 곳에서, 꼭짓점에서 나간 세 모서리를 각각 3 cm 씩 잘라 내는 삼각뿔을 떼어 냈어. 남은 입체의 부피는 몇 cm³ 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 180
+            },
+            "hints": [
+              "떼어 낸 삼각뿔 하나: 밑면 직각삼각형(3, 3), 높이 3.",
+              "부피 4.5 cm³.",
+              "8 개."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "216 − 36 = **180** cm³."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "반지름이 6 cm 인 반구 안에, 밑면이 반구의 평평한 면과 같고 꼭짓점이 반구의 꼭대기에 닿는 원뿔을 넣었어. 반구의 부피에서 원뿔의 부피를 뺀 값을 □$\\pi$ cm³ 꼴로 나타낼 때 □ 안의 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 72
+            },
+            "hints": [
+              "반구 144π.",
+              "원뿔: 높이 6 cm.",
+              "36π × 6 × $\\frac{1}{3}$ = 72π."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**72**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "세 변이 3 cm, 4 cm, 5 cm 인 직각삼각형을 빗변을 축으로 한 바퀴 돌렸어. 생긴 입체의 부피를 □$\\pi$ cm³ 꼴로 나타낼 때 □ 안의 수는? (소수로 답해도 돼.)",
+            "answer": {
+              "kind": "number",
+              "value": 9.6
+            },
+            "hints": [
+              "밑면이 붙은 원뿔 2 개가 생겨.",
+              "공통 밑면의 반지름은 직각 꼭짓점에서 빗변까지의 거리: 3 × 4 ÷ 5.",
+              "두 원뿔의 높이의 합은 5 cm."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "$\\frac{1}{3}$ × π × 2.4² × 5 = 9.6π, **9.6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
