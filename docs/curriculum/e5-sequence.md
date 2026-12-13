@@ -79,3 +79,12 @@
 | 3 | m.e5.round.updown | 올림과 버림 ✓ | 2 |
 | 4 | m.e5.round.half | 반올림 ✓ | 3 |
 | 5 | m.e5.round.choose | 어림하기의 활용 ✓ | 4 |
+
+## 8단원 분수의 곱셈 노드 (4개, T20)
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.e5.fmul.frac-whole | (분수) × (자연수) ✓ | 약분, 대분수의 덧셈 |
+| 2 | m.e5.fmul.whole-frac | (자연수) × (분수) ✓ | 1 |
+| 3 | m.e5.fmul.proper | 진분수의 곱셈 ✓ | 2 |
+| 4 | m.e5.fmul.mixed | 대분수의 곱셈 ✓ | 3 |

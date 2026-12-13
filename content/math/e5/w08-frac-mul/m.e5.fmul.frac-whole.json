@@ -1,0 +1,678 @@
+{
+  "id": "m.e5.fmul.frac-whole",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "number-operation",
+  "title": "(분수) × (자연수)",
+  "summary": "(분수) × (자연수)는 분수를 자연수만큼 더한 것과 같아 분자에 자연수를 곱하고 분모는 그대로 둔다. 대분수는 가분수로 바꾸어 곱한다.",
+  "prerequisites": [
+    "m.e5.frac.simplify",
+    "m.e5.frac.add-mixed"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$\\frac{2}{5}$ × 3 은 $\\frac{2}{5}$ 를 3번 더한 것과 같아: $\\frac{2}{5}$ + $\\frac{2}{5}$ + $\\frac{2}{5}$ = $\\frac{6}{5}$."
+        },
+        {
+          "type": "text",
+          "md": "그래서 (분수) × (자연수)는 **분자에 자연수를 곱하고 분모는 그대로** 둬. 조각의 크기는 그대로이고 조각 수만 늘어나니까!"
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "$\\frac{1}{7}$ × 3 을 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              7
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "$\\frac{1}{7}$ 을 3번 더한 것과 같아.",
+            "분모 7은 그대로.",
+            "분자 1 × 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                3,
+                21
+              ],
+              "misconception": "mul-both"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "fraction",
+          "prompt": "$\\frac{2}{9}$ × 4 를 계산해 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              8,
+              9
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "분모는 그대로 9.",
+            "분자 2 × 4.",
+            "$\\frac{8}{9}$ 일까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                8,
+                36
+              ],
+              "misconception": "mul-both"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "fraction",
+          "prompt": "$\\frac{3}{4}$ × 2 를 계산해 봐. (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              2
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "hints": [
+            "분자 3 × 2 = 6.",
+            "$\\frac{6}{4}$ 를 약분하면 $\\frac{3}{2}$.",
+            "대분수로 나타내."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                6,
+                8
+              ],
+              "misconception": "mul-both"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "곱하기 전에 **약분**하면 계산이 쉬워. 예: $\\frac{5}{6}$ × 4 는 6 과 4 를 2 로 약분해 $\\frac{5}{3}$ × 2 = $\\frac{10}{3}$ = $3\\frac{1}{3}$."
+        },
+        {
+          "type": "text",
+          "md": "**대분수 × 자연수**는 대분수를 가분수로 바꾸어 곱해. 예: $1\\frac{1}{2}$ × 3 = $\\frac{3}{2}$ × 3 = $\\frac{9}{2}$ = $4\\frac{1}{2}$."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "$\\frac{5}{8}$ × 6 을 계산해 봐. (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              15,
+              4
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "hints": [
+            "8 과 6 을 2 로 약분해.",
+            "$\\frac{5}{4}$ × 3.",
+            "$\\frac{15}{4}$ 를 대분수로."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                30,
+                48
+              ],
+              "misconception": "mul-both"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "fraction",
+          "prompt": "$2\\frac{1}{3}$ × 2 를 계산해 봐. (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              14,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "hints": [
+            "$2\\frac{1}{3}$ = $\\frac{7}{3}$.",
+            "$\\frac{7}{3}$ × 2 = $\\frac{14}{3}$.",
+            "대분수로 나타내."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                13,
+                3
+              ],
+              "misconception": "mixed-partwise"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "(분수) × (자연수)를 계산할 때 분모는 그대로 두고 분자에만 자연수를 곱하는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "같은 분수를 여러 번 더한 것이라고 했나요?",
+              "조각의 크기(분모)는 변하지 않고 조각 수(분자)만 늘어난다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "같은 양이 여러 번 반복될 때 (분수) × (자연수)를 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "fraction",
+          "prompt": "하루에 우유를 $\\frac{3}{4}$ L 씩 마셔. 5일 동안 마신 우유는 모두 몇 L 일까? (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              15,
+              4
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "hints": [
+            "$\\frac{3}{4}$ × 5.",
+            "분자 3 × 5 = 15.",
+            "$\\frac{15}{4}$ 를 대분수로."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "fraction",
+          "prompt": "설탕이 한 봉지에 $\\frac{2}{9}$ kg 씩 3봉지 있어. 설탕은 모두 몇 kg 일까? (기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "$\\frac{2}{9}$ × 3.",
+            "9 와 3 을 약분해.",
+            "$\\frac{2}{3}$ 일까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                6,
+                27
+              ],
+              "misconception": "mul-both"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "한 시간에 $1\\frac{1}{2}$ km 씩 걸어. 4시간 동안 걸으면 몇 km 를 걸을까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "$1\\frac{1}{2}$ = $\\frac{3}{2}$.",
+            "$\\frac{3}{2}$ × 4 = $\\frac{12}{2}$.",
+            "6 km 일까?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "약분과 대분수를 함께 써서 계산해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "$\\frac{7}{12}$ × 8 을 계산해 봐. (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              14,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "한 변이 $\\frac{5}{6}$ m 인 정삼각형의 둘레는 몇 m 일까? (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              5,
+              2
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$3\\frac{3}{5}$ × 5 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "$3\\frac{3}{5}$ = $\\frac{18}{5}$.",
+            "5 와 5 를 약분해.",
+            "18 일까?"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "fraction",
+          "prompt": "$\\frac{4}{15}$ × 10 을 계산해 봐. (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              8,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "$\\frac{2}{7}$ × □ 가 3 보다 작을 때, □ 안에 들어갈 수 있는 가장 큰 자연수는?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "□ = 10 이면 $\\frac{20}{7}$ = $2\\frac{6}{7}$.",
+            "□ = 11 이면 $\\frac{22}{7}$ = $3\\frac{1}{7}$.",
+            "3 보다 작은 쪽은?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "조금 더 생각해야 하는 문제야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "fraction",
+          "prompt": "$1\\frac{3}{8}$ × 4 를 계산해 봐. (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              11,
+              2
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "hints": [
+            "$1\\frac{3}{8}$ = $\\frac{11}{8}$.",
+            "8 과 4 를 4 로 약분해.",
+            "$\\frac{11}{2}$ 를 대분수로."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "fraction",
+          "prompt": "어떤 수에 3 을 곱해야 할 것을 잘못하여 3 을 더했더니 $3\\frac{2}{5}$ 가 되었어. 바르게 계산한 값은? (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              6,
+              5
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "hints": [
+            "어떤 수 = $3\\frac{2}{5}$ − 3.",
+            "어떤 수는 $\\frac{2}{5}$.",
+            "$\\frac{2}{5}$ × 3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "분자가 1 인 분수를 좋아한 이집트",
+      "md": "약 3600년 전 이집트의 수학 기록(린드 파피루스)에는 분수가 많이 나와. 이집트 사람들은 대부분 분자가 1 인 단위분수의 합으로 분수를 나타냈어. 예를 들어 지금의 2/5 를 1/3 + 1/15 처럼 썼대.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Egyptian_fraction"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "분수 쌓기 탑",
+      "md": "1/4 조각 카드를 1장, 2장, 3장 … 쌓을 때마다 높이가 몇이 되는지 표로 써 봐. 몇 장을 쌓아야 처음으로 3 을 넘을까? 1/3 조각 카드라면 어떻게 달라질까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mul-both",
+      "description": "분수에 자연수를 곱할 때 분자와 분모에 모두 곱함",
+      "hint": "분수를 여러 번 더한 식으로 바꿔 분모가 그대로임을 확인하게 한다."
+    },
+    {
+      "id": "mixed-partwise",
+      "description": "대분수를 곱할 때 자연수 부분끼리, 분수 부분끼리 따로 곱함",
+      "hint": "대분수를 가분수로 바꾼 뒤 곱하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "곱한 결과가 **자연수**가 되는 경우를 찾아보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$\\frac{2}{7}$ × □ 가 자연수가 되도록 하는 100 이하의 자연수 □ 는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 14
+            },
+            "hints": [
+              "2 × □ 가 7 로 나누어떨어져야 해.",
+              "□ 가 7 의 배수여야 해.",
+              "100 이하의 7 의 배수는 몇 개?"
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "□ 는 7 의 배수: 7, 14, …, 98 → **14**개."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$\\frac{5}{12}$ × □ 가 자연수가 되도록 하는 가장 작은 자연수 □ 는?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "5 × □ 가 12 로 나누어떨어져야 해.",
+              "5 와 12 는 약분되지 않아.",
+              "□ 는 12 의 배수."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**12**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$\\frac{3}{8}$ × □ 가 2 보다 크고 4 보다 작게 되는 자연수 □ 는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "$\\frac{3}{8}$ × □ = $\\frac{3 × □}{8}$.",
+              "3 × □ 가 16 보다 크고 32 보다 작아야 해.",
+              "□ = 6, 7, 8, 9, 10."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**5**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "여러 곱을 **묶어서** 생각해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "fraction",
+            "prompt": "$\\frac{1}{6}$ × 1 + $\\frac{1}{6}$ × 2 + $\\frac{1}{6}$ × 3 + $\\frac{1}{6}$ × 4 + $\\frac{1}{6}$ × 5 를 계산해 봐. (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                5,
+                2
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "mixed": true
+            },
+            "hints": [
+              "모두 $\\frac{1}{6}$ 을 몇 번 더한 것이야.",
+              "1 + 2 + 3 + 4 + 5 = 15.",
+              "$\\frac{1}{6}$ × 15."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "$\\frac{15}{6}$ = **$2\\frac{1}{2}$**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$\\frac{□}{7}$ × 3 = $2\\frac{1}{7}$ 일 때 □ 에 알맞은 자연수는?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "$2\\frac{1}{7}$ = $\\frac{15}{7}$.",
+              "□ × 3 = 15.",
+              "□ = 15 ÷ 3."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**5**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "분모가 9 인 진분수 중에서 3 을 곱하면 자연수가 되는 것은 몇 개일까? (기약분수가 아니어도 돼.)",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "$\\frac{□}{9}$ × 3 = $\\frac{□}{3}$.",
+              "□ 가 3 의 배수여야 해.",
+              "진분수라서 □ 는 1 ~ 8."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "$\\frac{3}{9}$, $\\frac{6}{9}$ → **2**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 곱이 자연수가 되는 **조건**을 꿰뚫어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$\\frac{2}{3}$ 에 2 를 한 번씩 계속 곱해. 2 를 적어도 몇 번 곱해야 처음으로 10 보다 커질까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "한 번: $\\frac{4}{3}$, 두 번: $\\frac{8}{3}$.",
+              "세 번: $\\frac{16}{3}$ = $5\\frac{1}{3}$.",
+              "네 번: $\\frac{32}{3}$ = $10\\frac{2}{3}$."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**4**번."
+          },
+          {
+            "id": "g3-2",
+            "type": "multi-answer",
+            "prompt": "$\\frac{□}{12}$ × 8 이 자연수가 되는 진분수 $\\frac{□}{12}$ 의 분자 □ 를 모두 써. (기약분수가 아니어도 돼.)",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                3,
+                6,
+                9
+              ],
+              "exact": true
+            },
+            "hints": [
+              "12 와 8 을 4 로 약분하면 □ × 2 ÷ 3.",
+              "□ × 2 가 3 으로 나누어떨어져야 해.",
+              "□ 는 3 의 배수이고 12 보다 작아."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**3, 6, 9**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "어떤 자연수에 $\\frac{4}{9}$ 를 곱해도, $\\frac{6}{15}$ 를 곱해도 자연수가 돼. 이런 자연수 중 가장 작은 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 45
+            },
+            "hints": [
+              "4 × □ 가 9 로 나누어떨어지려면 □ 는 9 의 배수.",
+              "$\\frac{6}{15}$ = $\\frac{2}{5}$ 이니 □ 는 5 의 배수.",
+              "9 와 5 의 최소공배수."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "9 와 5 의 최소공배수 **45**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

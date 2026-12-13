@@ -1,0 +1,636 @@
+{
+  "id": "m.e5.fmul.mixed",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "number-operation",
+  "title": "대분수의 곱셈",
+  "summary": "대분수끼리의 곱셈은 대분수를 가분수로 바꾸어 분자끼리, 분모끼리 곱한다. 자연수 부분끼리, 분수 부분끼리 따로 곱하면 안 된다.",
+  "prerequisites": [
+    "m.e5.fmul.proper"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "대분수의 곱셈은 **가분수로 바꾸어** 곱해. 예: $1\\frac{1}{2}$ × $2\\frac{1}{3}$ = $\\frac{3}{2}$ × $\\frac{7}{3}$ = $\\frac{7}{2}$ = $3\\frac{1}{2}$."
+        },
+        {
+          "type": "text",
+          "md": "자연수끼리(1 × 2), 분수끼리($\\frac{1}{2}$ × $\\frac{1}{3}$) 따로 곱하면 $2\\frac{1}{6}$ 이 되어 틀려. 넓이 모형을 그려 보면 빠진 부분이 생기거든."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$1\\frac{1}{3}$ × $1\\frac{1}{2}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "$1\\frac{1}{3}$ = $\\frac{4}{3}$, $1\\frac{1}{2}$ = $\\frac{3}{2}$.",
+            "$\\frac{4}{3}$ × $\\frac{3}{2}$.",
+            "약분하면 2."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "fraction",
+          "prompt": "$1\\frac{2}{3}$ × $2\\frac{1}{4}$ 를 계산해 봐. (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              15,
+              4
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "hints": [
+            "$\\frac{5}{3}$ × $\\frac{9}{4}$.",
+            "3 과 9 를 약분해.",
+            "$\\frac{15}{4}$ 를 대분수로."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                13,
+                6
+              ],
+              "misconception": "mixed-partwise"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$\\frac{3}{4}$ × $1\\frac{1}{3}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "$1\\frac{1}{3}$ = $\\frac{4}{3}$.",
+            "$\\frac{3}{4}$ × $\\frac{4}{3}$.",
+            "모두 약분돼."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이 모형으로 보면 대분수의 곱은 네 부분(자연수 × 자연수, 자연수 × 분수, 분수 × 자연수, 분수 × 분수)의 합이야. 따로 곱하면 가운데 두 부분이 빠져."
+        },
+        {
+          "type": "text",
+          "md": "(대분수) × (자연수)는 나누어 곱해도 돼: $2\\frac{1}{3}$ × 6 = 2 × 6 + $\\frac{1}{3}$ × 6 = 12 + 2 = 14."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "$1\\frac{3}{4}$ × $2\\frac{2}{3}$ 을 계산해 봐. (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              14,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "hints": [
+            "$\\frac{7}{4}$ × $\\frac{8}{3}$.",
+            "4 와 8 을 약분해.",
+            "$\\frac{14}{3}$ 을 대분수로."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                5,
+                2
+              ],
+              "misconception": "mixed-partwise"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "$3\\frac{1}{3}$ × 6 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "3 × 6 = 18.",
+            "$\\frac{1}{3}$ × 6 = 2.",
+            "18 + 2."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "$1\\frac{1}{2}$ × $2\\frac{1}{3}$ 을 자연수끼리, 분수끼리 따로 곱하면 왜 틀리는지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "빠지는 부분(1 × 1/3, 1/2 × 2)이 있다고 했나요?",
+              "가분수로 바꾸어 곱해야 한다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "무게, 넓이, 거리를 구할 때 대분수의 곱셈을 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "fraction",
+          "prompt": "1 m 의 무게가 $1\\frac{1}{2}$ kg 인 철근이 있어. 이 철근 $2\\frac{1}{3}$ m 의 무게는 몇 kg 일까? (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              7,
+              2
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "hints": [
+            "$\\frac{3}{2}$ × $\\frac{7}{3}$.",
+            "3 과 3 을 약분해.",
+            "$\\frac{7}{2}$ 를 대분수로."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "가로 $2\\frac{1}{4}$ m, 세로 $1\\frac{1}{3}$ m 인 직사각형 모양 텃밭의 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "$\\frac{9}{4}$ × $\\frac{4}{3}$.",
+            "4 와 4, 9 와 3 을 약분해.",
+            "3 일까?"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "한 시간에 $4\\frac{1}{2}$ km 를 걸어. $1\\frac{1}{3}$ 시간 동안 걸으면 몇 km 를 걸을까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "$\\frac{9}{2}$ × $\\frac{4}{3}$.",
+            "약분해.",
+            "6 일까?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "여러 개의 분수와 거꾸로 생각하는 문제도 풀어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "$1\\frac{1}{2}$ × $1\\frac{1}{2}$ 를 계산해 봐. (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              9,
+              4
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "wrongAnswers": [
+            {
+              "value": [
+                5,
+                4
+              ],
+              "misconception": "mixed-partwise"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "한 변이 $1\\frac{2}{3}$ m 인 정사각형의 넓이는 몇 m² 일까? (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              25,
+              9
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "wrongAnswers": [
+            {
+              "value": [
+                13,
+                9
+              ],
+              "misconception": "mixed-partwise"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$2\\frac{1}{2}$ × $1\\frac{1}{3}$ × $\\frac{3}{5}$ 을 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          }
+        },
+        {
+          "id": "a4",
+          "type": "fraction",
+          "prompt": "어떤 수에 $1\\frac{1}{4}$ 를 곱해야 할 것을 잘못하여 더했더니 $3\\frac{1}{2}$ 가 되었어. 바르게 계산한 값은? (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              45,
+              16
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "hints": [
+            "어떤 수 = $3\\frac{1}{2}$ − $1\\frac{1}{4}$ = $2\\frac{1}{4}$.",
+            "$\\frac{9}{4}$ × $\\frac{5}{4}$.",
+            "$\\frac{45}{16}$ 을 대분수로."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "계산 결과가 3 보다 큰 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "3 × $1\\frac{1}{5}$",
+              "3 × $\\frac{5}{6}$",
+              "3 × 1"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "product-always-bigger"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "조금 더 생각해야 하는 문제야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "직사각형의 가로는 $3\\frac{1}{2}$ cm 이고, 세로는 가로의 $\\frac{4}{7}$ 이야. 직사각형의 넓이는 몇 cm² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "세로 = $\\frac{7}{2}$ × $\\frac{4}{7}$ = 2.",
+            "넓이 = $\\frac{7}{2}$ × 2.",
+            "7 일까?"
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$1\\frac{1}{2}$ × $1\\frac{1}{3}$ × $1\\frac{1}{4}$ × $1\\frac{1}{5}$ 를 계산해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "가분수로: $\\frac{3}{2}$ × $\\frac{4}{3}$ × $\\frac{5}{4}$ × $\\frac{6}{5}$.",
+            "이웃한 분자와 분모가 약분돼.",
+            "6 ÷ 2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "2000년 전 중국의 분수 곱셈",
+      "md": "2000년쯤 전에 엮인 중국의 수학책 『구장산술』의 첫 장에는 분수의 덧셈과 뺄셈뿐 아니라 분수의 곱셈을 하는 방법도 나와. 밭의 넓이를 구하려면 길이에 분수가 섞인 곱셈이 꼭 필요했거든.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Nine_Chapters_on_the_Mathematical_Art"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "넓이 모형 퍼즐",
+      "md": "모눈종이에 가로 1과 1/2, 세로 2와 1/3 인 직사각형을 그려 봐(한 칸을 1/6 로). 자연수 × 자연수, 자연수 × 분수, 분수 × 자연수, 분수 × 분수 네 부분에 다른 색을 칠하고 각 넓이를 더해 봐. 가분수로 곱한 답과 같아?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mixed-partwise",
+      "description": "대분수를 곱할 때 자연수 부분끼리, 분수 부분끼리 따로 곱함",
+      "hint": "대분수를 가분수로 바꾼 뒤 곱하게 한다."
+    },
+    {
+      "id": "product-always-bigger",
+      "description": "곱하면 언제나 처음 수보다 커진다고 생각함",
+      "hint": "1보다 작은 수를 곱하면 '몇 분의 몇만큼'만 남아 작아짐을 그림으로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "대분수의 곱 속 **약분 규칙**을 찾아보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$1\\frac{1}{2}$ × $1\\frac{1}{3}$ × $1\\frac{1}{4}$ × … × $1\\frac{1}{9}$ 를 계산해 봐.",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "가분수로 바꾸면 $\\frac{3}{2}$ × $\\frac{4}{3}$ × $\\frac{5}{4}$ × … × $\\frac{10}{9}$.",
+              "이웃한 분자와 분모가 약분돼.",
+              "남는 것은 10 과 2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "10 ÷ 2 = **5**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "가로 $2\\frac{1}{2}$ cm, 세로 $1\\frac{3}{5}$ cm 인 직사각형과 한 변이 2 cm 인 정사각형이 있어. 두 넓이의 차는 몇 cm² 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0
+            },
+            "hints": [
+              "직사각형: $\\frac{5}{2}$ × $\\frac{8}{5}$.",
+              "약분하면 4.",
+              "정사각형도 4."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "둘 다 4 cm² 라서 차는 **0**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$2\\frac{1}{4}$ × □ 가 자연수가 되는 가장 작은 자연수 □ 는?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "$2\\frac{1}{4}$ = $\\frac{9}{4}$.",
+              "9 × □ 가 4 로 나누어떨어져야 해.",
+              "9 와 4 는 약분되지 않아."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "곱이 **얼마나 커지는지** 따져 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "$1\\frac{1}{2}$ 를 여러 번 곱해 ($1\\frac{1}{2}$ × $1\\frac{1}{2}$ × …) 처음으로 5 보다 커지게 하려면 $1\\frac{1}{2}$ 를 적어도 몇 개 곱해야 할까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "2 개: $\\frac{9}{4}$ = $2\\frac{1}{4}$.",
+              "3 개: $\\frac{27}{8}$ = $3\\frac{3}{8}$.",
+              "4 개: $\\frac{81}{16}$ = $5\\frac{1}{16}$."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**4**개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$□\\frac{1}{3}$ × 3 = 13 일 때, □ 에 알맞은 자연수는?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "□ × 3 + 1/3 × 3 = 13.",
+              "□ × 3 + 1 = 13.",
+              "□ × 3 = 12."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**4**."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "가로 $3\\frac{1}{3}$ m, 세로 $2\\frac{1}{4}$ m 인 벽을 칠하려고 해. 1 m² 를 칠하는 데 페인트가 $\\frac{3}{5}$ L 필요하다면 페인트는 모두 몇 L 필요할까? (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                9,
+                2
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "mixed": true
+            },
+            "hints": [
+              "넓이: $\\frac{10}{3}$ × $\\frac{9}{4}$ = $\\frac{15}{2}$.",
+              "$\\frac{15}{2}$ × $\\frac{3}{5}$.",
+              "약분해 9/2."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**$4\\frac{1}{2}$** L."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 대분수의 곱으로 **방정식처럼** 생각해 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$1\\frac{1}{a}$ × $1\\frac{1}{b}$ = 2 이고 a, b 는 a 가 b 보다 작은 자연수야. a + b 는?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "$\\frac{a + 1}{a}$ × $\\frac{b + 1}{b}$ = 2.",
+              "a = 1 이면 1 1/1 = 2 라서 b 쪽이 1 이 되어야 해 → 안 돼.",
+              "a = 2 를 넣어 b 를 찾아봐."
+            ],
+            "tags": [
+              "number-theory",
+              "logic"
+            ],
+            "solution": "a = 2 이면 $\\frac{3}{2}$ × $\\frac{b + 1}{b}$ = 2 → b = 3. a + b = **5**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$1\\frac{1}{2}$ × $1\\frac{1}{3}$ × $1\\frac{1}{4}$ × … × $1\\frac{1}{n}$ 이 처음으로 20 이상이 되는 자연수 n 은?",
+            "answer": {
+              "kind": "number",
+              "value": 39
+            },
+            "hints": [
+              "곱은 $\\frac{n + 1}{2}$ 이야.",
+              "(n + 1) ÷ 2 ≥ 20.",
+              "n + 1 ≥ 40."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "n = **39**."
+          },
+          {
+            "id": "g3-3",
+            "type": "fraction",
+            "prompt": "어떤 대분수에 $1\\frac{2}{3}$ 을 곱해야 할 것을 잘못하여 $1\\frac{2}{3}$ 을 뺐더니 $1\\frac{1}{6}$ 이 되었어. 바르게 계산한 값은? (1보다 크면 대분수로, 분수 부분은 기약분수로 써 줘.)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                85,
+                18
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "mixed": true
+            },
+            "hints": [
+              "어떤 수 = $1\\frac{1}{6}$ + $1\\frac{2}{3}$ = $2\\frac{5}{6}$.",
+              "$\\frac{17}{6}$ × $\\frac{5}{3}$.",
+              "$\\frac{85}{18}$ 을 대분수로."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**$4\\frac{13}{18}$**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
