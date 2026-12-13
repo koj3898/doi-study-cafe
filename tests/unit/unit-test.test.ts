@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { UNIT_TEST_MIX, type UnitTestProblem } from "@/lib/content/types";
 import { loadUnitTest, loadUnitTests, unitTestIssues } from "@/lib/content/unit-tests";
 import type { NodeProgress } from "@/lib/engine/mastery";
-import { answerText, bestScores, publicRound, scoreRound, unitTestAccess } from "@/lib/learn/unit-test";
+import { answerText, bestScores, publicAnswer, publicRound, scoreRound, unitTestAccess } from "@/lib/learn/unit-test";
 import { POINTS } from "@/lib/rewards/config";
 import { selectNewEvents, type PointEvent } from "@/lib/rewards/points";
 
@@ -91,7 +91,23 @@ describe("아이 화면으로 보내는 문제와 정답 표시", () => {
   it("풀기 전에는 풀이·힌트·오답 연결을 보내지 않는다", () => {
     const pub = publicRound(test.rounds[2]!.problems);
     expect(pub.some((p) => p.solution || p.hints || p.wrongAnswers)).toBe(false);
-    expect(pub.map((p) => p.answer)).toEqual(test.rounds[2]!.problems.map((p) => p.answer));
+    // 정답 값도 보내지 않는다: 수는 0, 선택은 0부터 차례(개수만 같음)
+    const json = JSON.stringify(pub);
+    for (const p of test.rounds[2]!.problems) {
+      const q = pub.find((x) => x.id === p.id)!;
+      expect(q.answer.kind).toBe(p.answer.kind);
+      if (q.answer.kind === "number") expect(q.answer.value).toBe(0);
+      if (q.answer.kind === "choice" && p.answer.kind === "choice") {
+        expect(q.answer.options).toEqual(p.answer.options);
+        expect(q.answer.correct).toEqual(p.answer.correct.map((_, i) => i));
+      }
+    }
+    expect(json).not.toContain("solution");
+  });
+  it("분수·모음 답도 값은 빼고 입력 모양만 남긴다", () => {
+    expect(publicAnswer({ kind: "fraction", value: [7, 3], mixed: true, requireSimplest: true })).toEqual({ kind: "fraction", value: [0, 1], acceptEquivalent: true, mixed: true });
+    expect(publicAnswer({ kind: "number-set", values: [1, 2, 4], exact: true })).toEqual({ kind: "number-set", values: [] });
+    expect(publicAnswer({ kind: "number", value: -3, signed: true })).toEqual({ kind: "number", value: 0, signed: true });
   });
   it("정답 문자열", () => {
     const base = { id: "x", level: "basic" as const, type: "number" as const, prompt: "?" };

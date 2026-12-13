@@ -25,6 +25,22 @@ type Props = {
  * 단원 평가 한 회 (T64). 25문항을 자유롭게 오가며 답하고, 마지막에 한 번에 제출한다.
  * 푸는 동안에는 맞았는지 알려 주지 않는다(평가). 채점은 서버가 하고, 결과 화면에서 정답과 풀이를 보여 준다.
  */
+/** 입력칸을 다 지운 답은 비워 둔 것으로 본다 */
+function isBlank(r: Response): boolean {
+  switch (r.kind) {
+    case "number":
+    case "fraction":
+      return r.value === null;
+    case "choice":
+      return r.selected.length === 0;
+    case "number-set":
+    case "fraction-set":
+      return r.values.length === 0;
+    default:
+      return false;
+  }
+}
+
 export function UnitTestSession({ title, round, problems, submit }: Props) {
   const [idx, setIdx] = useState(0);
   const [responses, setResponses] = useState<Record<string, Response | undefined>>({});
@@ -34,8 +50,7 @@ export function UnitTestSession({ title, round, problems, submit }: Props) {
   const [locked, setLocked] = useState(false);
 
   if (done) return <UnitTestResultView title={title} round={round} problems={problems} submitted={done} responses={responses} />;
-  const problem = problems[idx];
-  if (!problem) return null;
+  if (!problems[idx]) return null;
   const answered = problems.filter((p) => responses[p.id] !== undefined).length;
   const last = idx === problems.length - 1;
 
@@ -76,19 +91,24 @@ export function UnitTestSession({ title, round, problems, submit }: Props) {
         ))}
       </nav>
       <Card className="flex flex-col gap-5">
-        <div className="flex items-center gap-3 text-lg text-ink-soft">
-          <span className="rounded-full bg-paper px-3 py-1">
-            <span aria-hidden="true">{LEVEL_LABEL[problem.level].icon}</span> {LEVEL_LABEL[problem.level].label}
-          </span>
-          <span>{idx + 1}번</span>
-        </div>
-        <div className="flex items-start gap-3">
-          <MathText md={problem.prompt} className="flex-1 text-xl font-medium" />
-          <ListenButton text={problem.prompt} />
-        </div>
-        {problem.visual && <VisualRenderer key={problem.id} block={problem.visual} />}
-        <AnswerInput key={problem.id} problem={problem} disabled={busy} onChange={(r) => setResponses((m) => ({ ...m, [problem.id]: r }))} />
-        {responses[problem.id] !== undefined && <p className="text-lg text-success">답을 적었어. 다시 입력하면 바뀌어.</p>}
+        {/* 25문항을 모두 그려 두고 지금 문제만 보인다: 다른 문제로 갔다 와도 적은 답이 입력칸에 그대로 남는다 */}
+        {problems.map((p, i) => (
+          <div key={p.id} className={`${i === idx ? "flex" : "hidden"} flex-col gap-5`}>
+            <div className="flex items-center gap-3 text-lg text-ink-soft">
+              <span className="rounded-full bg-paper px-3 py-1">
+                <span aria-hidden="true">{LEVEL_LABEL[p.level].icon}</span> {LEVEL_LABEL[p.level].label}
+              </span>
+              <span>{i + 1}번</span>
+            </div>
+            <div className="flex items-start gap-3">
+              <MathText md={p.prompt} className="flex-1 text-xl font-medium" />
+              <ListenButton text={p.prompt} />
+            </div>
+            {p.visual && <VisualRenderer block={p.visual} />}
+            <AnswerInput problem={p} disabled={busy} onChange={(r) => setResponses((m) => ({ ...m, [p.id]: isBlank(r) ? undefined : r }))} />
+            {responses[p.id] !== undefined && <p className="text-lg text-success">답을 적었어. 다시 입력하면 바뀌어.</p>}
+          </div>
+        ))}
         {locked && <p className="text-lg">지금은 저장할 수 없어. 단원 개념을 모두 익혔는지 나의 진도에서 확인해 볼까?</p>}
         {confirming ? (
           <div className="flex flex-col items-end gap-3">

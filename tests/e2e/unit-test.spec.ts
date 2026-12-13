@@ -3,10 +3,10 @@ import { expect, test } from "@playwright/test";
 test("단원 평가: 푸는 동안 정답을 알려 주지 않고, 제출하면 점수·수준별 결과·정답과 풀이", async ({ page }) => {
   await page.goto("/dev/unit-test");
   await expect(page.getByText("답한 문제 0 / 25")).toBeVisible();
-  await expect(page.getByText("🌱 기본")).toBeVisible();
+  await expect(page.getByText("🌱 기본").and(page.locator(":visible"))).toBeVisible();
 
   // 1번: 48 − 19 + 23 = 52 (맞음). 입력이 화면에 붙을 때까지 다시 시도
-  const answer = page.getByRole("textbox", { name: "답" });
+  const answer = page.getByRole("textbox", { name: "답" }).and(page.locator(":visible"));
   await expect(async () => {
     await answer.fill("");
     await answer.fill("52");
@@ -16,12 +16,19 @@ test("단원 평가: 푸는 동안 정답을 알려 주지 않고, 제출하면 
 
   // 2번: 72 − (25 + 18) = 29 → 일부러 다르게
   await page.getByRole("button", { name: /다음 문제/ }).click();
-  await page.getByRole("textbox", { name: "답" }).fill("30");
+  await page.getByRole("textbox", { name: "답" }).and(page.locator(":visible")).fill("30");
   await expect(page.getByText("답한 문제 2 / 25")).toBeVisible();
+
+  // 1번으로 돌아가도 적은 답이 그대로 남는다
+  const nav = page.getByRole("navigation", { name: "문제 번호" });
+  await nav.getByRole("button", { name: "1번 (답함)" }).click();
+  await expect(page.getByRole("textbox", { name: "답" }).and(page.locator(":visible"))).toHaveValue("52");
+  await nav.getByRole("button", { name: "2번 (답함)" }).click();
+  await expect(page.getByRole("textbox", { name: "답" }).and(page.locator(":visible"))).toHaveValue("30");
 
   // 25번으로 건너뛰어 제출
   await page.getByRole("navigation", { name: "문제 번호" }).getByRole("button", { name: "25번" }).click();
-  await expect(page.getByText("🌟 올림피아드")).toBeVisible();
+  await expect(page.getByText("🌟 올림피아드").and(page.locator(":visible"))).toBeVisible();
   await page.getByRole("button", { name: /다 풀었어/ }).click();
   await expect(page.getByText("아직 23문제가 비어 있어. 이대로 제출할까?")).toBeVisible();
   await page.getByRole("button", { name: /제출/ }).click();

@@ -1,4 +1,4 @@
-import { UNIT_TEST_LEVELS, type UnitTest, type UnitTestLevel, type UnitTestProblem } from "@/lib/content/types";
+import { UNIT_TEST_LEVELS, type Answer, type UnitTest, type UnitTestLevel, type UnitTestProblem } from "@/lib/content/types";
 import type { NodeProgress } from "@/lib/engine/mastery";
 import { grade, type Response } from "@/lib/engine/grade";
 
@@ -53,10 +53,31 @@ export function bestScores(rows: { test_id: string; round: number; score: number
   });
 }
 
-/** 아이 화면으로 보낼 문제: 풀기 전에는 풀이·오답 연결을 빼고 보낸다 */
+/**
+ * 입력칸을 그리는 데 필요한 것만 남긴 정답 자리. 정답 값은 브라우저로 보내지 않는다.
+ * (선택 문제의 correct 는 "여러 개 고르기" 여부만 알 수 있게 길이만 맞춘다)
+ */
+export function publicAnswer(a: Answer): Answer {
+  switch (a.kind) {
+    case "number":
+      return { kind: "number", value: 0, ...(a.signed ? { signed: true } : {}) };
+    case "fraction":
+      return { kind: "fraction", value: [0, 1], acceptEquivalent: true, ...(a.mixed ? { mixed: true } : {}), ...(a.signed ? { signed: true } : {}) };
+    case "choice":
+      return { kind: "choice", options: a.options, correct: a.correct.map((_, i) => i) };
+    case "number-set":
+      return { kind: "number-set", values: [] };
+    case "fraction-set":
+      return { kind: "fraction-set", values: [] };
+    default:
+      return a;
+  }
+}
+
+/** 아이 화면으로 보낼 문제: 풀기 전에는 정답·풀이·힌트·오답 연결을 빼고 보낸다 */
 export function publicRound(problems: UnitTestProblem[]): UnitTestProblem[] {
   return problems.map((p) => {
-    const out = { ...p };
+    const out: UnitTestProblem = { ...p, answer: publicAnswer(p.answer) };
     delete out.solution;
     delete out.wrongAnswers;
     delete out.hints;
