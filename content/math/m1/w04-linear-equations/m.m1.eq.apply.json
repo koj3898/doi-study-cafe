@@ -1,0 +1,583 @@
+{
+  "id": "m.m1.eq.apply",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "change-relation",
+  "title": "일차방정식의 활용",
+  "summary": "문제를 일차방정식으로 풀 때는 구하려는 값을 x 로 놓고, 문제의 뜻에 맞게 방정식을 세워 푼 다음, 구한 해가 문제의 뜻에 맞는지 확인한다. 거리·속력·시간 문제에서는 (거리) = (속력) × (시간)을 이용한다.",
+  "prerequisites": [
+    "m.m1.eq.solve"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**순서**: ① 구하려는 것을 x 로 ② 방정식 세우기 ③ 풀기 ④ 문제에서 **묻는 값**인지, 뜻에 맞는지 확인."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "'어떤 수의 3 배에서 4 를 뺀 수는 11 이다' 를 방정식으로 나타낸 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$3x - 4 = 11$",
+              "$3(x - 4) = 11$",
+              "$4 - 3x = 11$"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "연속하는 세 자연수의 합이 48 일 때 가장 큰 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 17
+          },
+          "hints": [
+            "가운데 수를 x 로: (x − 1) + x + (x + 1) = 48.",
+            "x = 16 은 가운데 수야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 16,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "어떤 수의 2 배에 7 을 더한 수는 어떤 수의 3 배보다 2 작아. 어떤 수는?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "2x + 7 = 3x − 2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**나이** 문제: 몇 년 후에는 모두 똑같이 나이를 먹어. **거리** 문제: (거리) = (속력) × (시간), (시간) = (거리) ÷ (속력)."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "지금 아버지는 42 살, 딸은 12 살이야. 몇 년 후 아버지의 나이가 딸의 나이의 3 배가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "42 + x = 3(12 + x)."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "집에서 도서관까지 갈 때는 시속 4 km, 올 때는 같은 길을 시속 6 km 로 걸어서 모두 2 시간 30 분 걸렸어. 집에서 도서관까지의 거리는 몇 km 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "갈 때 걸린 시간 = $\\frac{x}{4}$ 시간.",
+            "$\\frac{x}{4} + \\frac{x}{6} = \\frac{5}{2}$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.25,
+              "misconception": "speed-time-mix"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "방정식을 풀어 구한 해가 문제의 답으로 알맞은지 확인해야 하는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "사람 수나 개수는 자연수여야 한다고 했나요?",
+              "x 로 놓은 것과 묻는 것이 다를 수 있다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "물건 값, 나누어 주기, 도형 문제를 방정식으로 풀어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "한 개에 800 원인 과자와 한 개에 1200 원인 음료수를 합해서 10 개 사고 9600 원을 냈어. 과자는 몇 개 샀을까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "과자를 x 개라 하면 음료수는 (10 − x) 개.",
+            "800x + 1200(10 − x) = 9600."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "학생들에게 사탕을 4 개씩 나누어 주면 5 개가 남고, 5 개씩 나누어 주면 3 개가 모자라. 학생은 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "사탕 수를 두 가지로 나타내: 4x + 5 = 5x − 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 37,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "둘레가 34 cm 이고 가로가 세로보다 5 cm 긴 직사각형이 있어. 가로는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 11
+          },
+          "hints": [
+            "세로를 x cm 라 하면 가로는 (x + 5) cm.",
+            "2{x + (x + 5)} = 34."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "움직임, 물의 양, 일의 양, 물건 값 문제를 풀어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "형과 동생이 1.2 km 떨어진 곳에서 서로 마주 보고 동시에 출발했어. 형은 분속 70 m, 동생은 분속 50 m 로 걸을 때 몇 분 후에 만날까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "1.2 km = 1200 m.",
+            "70x + 50x = 1200."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "동생이 분속 60 m 로 집을 나선 지 10 분 후에 형이 분속 80 m 로 같은 길을 따라갔어. 형이 출발한 지 몇 분 후에 동생을 만날까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "형이 걸은 시간을 x 분이라 하면 동생은 (x + 10) 분.",
+            "80x = 60(x + 10)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 40,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "물통에 물이 40 L 들어 있어. 1 분에 3 L 씩 물을 넣는 동시에 1 분에 5 L 씩 물을 빼면 몇 분 후에 물통의 물이 16 L 가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "1 분에 2 L 씩 줄어.",
+            "40 − 2x = 16."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "어떤 일을 혼자 하면 지우는 6 일, 서준이는 12 일 걸려. 두 사람이 함께 하면 며칠 걸릴까? (두 사람은 날마다 일정한 양만큼 일해.)",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "전체 일의 양을 1 로 놓아.",
+            "하루에 $\\frac{1}{6} + \\frac{1}{12}$ 만큼.",
+            "$\\frac{x}{6} + \\frac{x}{12} = 1$."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "원가에 30 % 의 이익을 붙여 정가를 정했어. 정가에서 400 원을 할인해 팔았더니 원가의 20 % 만큼 이익이 남았어. 원가는 몇 원일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4000
+          },
+          "hints": [
+            "원가를 x 원이라 하면 정가는 1.3x 원.",
+            "1.3x − 400 = 1.2x."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5200,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "돌고 도는 길, 다리를 지나는 기차."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "둘레가 600 m 인 호수의 같은 곳에서 지호는 분속 70 m, 하린이는 분속 50 m 로 같은 방향으로 동시에 출발했어. 출발한 뒤 처음으로 다시 만나는 것은 몇 분 후일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "지호가 하린이보다 한 바퀴(600 m) 더 걸으면 만나.",
+            "70x − 50x = 600."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "길이가 200 m 인 기차가 일정한 속력으로 길이 1000 m 인 다리를 완전히 건너는 데 40 초 걸렸어. 기차의 속력은 초속 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "완전히 건너려면 다리 길이 + 기차 길이만큼 달려야 해.",
+            "1200 ÷ 40."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "디오판토스의 묘비",
+      "md": "약 1800 년 전 알렉산드리아의 수학자 디오판토스는 방정식을 기호로 나타내려 한 사람 가운데 하나야. 그의 일생을 수수께끼로 적은 글이 전해지는데, 일차방정식을 세우면 그가 몇 살까지 살았는지 알 수 있어.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Diophantus"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "닭과 토끼",
+      "md": "옛날 중국 책에 나오는 문제야. 닭과 토끼가 모두 35 마리, 다리는 모두 94 개야. 토끼는 몇 마리일까? 모두 닭이라고 생각하고 시작해 보자.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "answer-wrong-quantity",
+      "description": "미지수로 정한 값을 그대로 답해 문제에서 묻는 값과 다르게 답함",
+      "hint": "문제에서 묻는 것에 밑줄을 긋고, 해를 구한 뒤 그 값인지 다시 확인하게 한다."
+    },
+    {
+      "id": "speed-time-mix",
+      "description": "거리·속력·시간의 관계를 바꾸어 씀(시간 = 거리 × 속력 등)",
+      "hint": "거리 = 속력 × 시간 하나만 외우고, 단위(km, 시간)를 붙여 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "옛 수수께끼를 **방정식**으로."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "디오판토스는 일생의 $\\frac{1}{6}$ 을 소년으로, $\\frac{1}{12}$ 을 청년으로 보냈고, 다시 $\\frac{1}{7}$ 이 지나 결혼했어. 결혼 5 년 뒤 아들을 낳았는데 아들은 아버지 일생의 절반을 살았어. 아들이 죽고 4 년 뒤 디오판토스도 죽었어. 디오판토스는 몇 살까지 살았을까?",
+            "answer": {
+              "kind": "number",
+              "value": 84
+            },
+            "hints": [
+              "일생을 x 살이라 해.",
+              "$\\frac{x}{6} + \\frac{x}{12} + \\frac{x}{7} + 5 + \\frac{x}{2} + 4 = x$.",
+              "양변에 84 를 곱해."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**84** 살."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "닭과 토끼가 모두 20 마리, 다리는 모두 56 개야. 토끼는 몇 마리일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "토끼를 x 마리라 하면 닭은 (20 − x) 마리.",
+              "4x + 2(20 − x) = 56.",
+              "2x = 16."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**8** 마리."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "연속하는 세 짝수의 합이 78 일 때 가장 작은 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 24
+            },
+            "hints": [
+              "가장 작은 수를 x 라 하면 x, x + 2, x + 4.",
+              "3x + 6 = 78.",
+              "3x = 72."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**24**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**시계**, 나이, 소금물."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "fraction",
+            "prompt": "3 시와 4 시 사이에서 시계의 긴바늘과 짧은바늘이 처음으로 겹치는 때를 3 시 x 분이라 할 때 x 를 기약분수로 써 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                180,
+                11
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
+            },
+            "hints": [
+              "긴바늘은 1 분에 6°, 짧은바늘은 1 분에 0.5° 돌아.",
+              "3 시에 짧은바늘은 12 시 방향에서 90° 앞서 있어.",
+              "6x = 90 + 0.5x."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "5.5x = 90, x = $\\frac{180}{11}$."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "올해 어머니의 나이는 아들의 나이의 4 배이고, 6 년 후에는 2.5 배가 돼. 올해 아들은 몇 살일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "아들을 x 살이라 하면 어머니는 4x 살.",
+              "4x + 6 = 2.5(x + 6).",
+              "1.5x = 9."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**6** 살."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "소금이 8 % 들어 있는 소금물 300 g 에 물을 몇 g 넣으면 소금이 6 % 들어 있는 소금물이 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 100
+            },
+            "hints": [
+              "소금의 양은 그대로 24 g.",
+              "물을 x g 넣으면 전체는 (300 + x) g.",
+              "0.06(300 + x) = 24."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**100** g."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 숨은 **관계**를 찾아."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "일의 자리 숫자가 4 인 두 자리 자연수가 있어. 십의 자리 숫자와 일의 자리 숫자를 바꾼 수는 처음 수의 3 배보다 1 작아. 처음 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 14
+            },
+            "hints": [
+              "십의 자리 숫자를 a 라 하면 처음 수는 10a + 4.",
+              "바꾼 수는 40 + a.",
+              "40 + a = 3(10a + 4) − 1."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "29a = 29, a = 1, 처음 수는 **14**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "길이가 같은 두 초 A, B 가 있어. A 는 4 시간, B 는 3 시간 만에 일정하게 다 타. 동시에 불을 붙였을 때 A 의 길이가 B 의 길이의 2 배가 되는 것은 몇 시간 후일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2.4
+            },
+            "hints": [
+              "처음 길이를 1 로 놓아.",
+              "t 시간 후 A 는 $1 - \\frac{t}{4}$, B 는 $1 - \\frac{t}{3}$.",
+              "$1 - \\frac{t}{4} = 2(1 - \\frac{t}{3})$."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "$\\frac{5t}{12} = 1$, t = **2.4** 시간."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "일정한 속력으로 달리는 기차가 길이 600 m 인 터널을 완전히 지나는 데 30 초, 길이 1000 m 인 다리를 완전히 건너는 데 46 초 걸렸어. 기차의 길이는 몇 m 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 150
+            },
+            "hints": [
+              "기차의 길이를 x m 라 해.",
+              "속력은 같아: $\\frac{600 + x}{30} = \\frac{1000 + x}{46}$.",
+              "46(600 + x) = 30(1000 + x)."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "16x = 2400, **150** m."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
