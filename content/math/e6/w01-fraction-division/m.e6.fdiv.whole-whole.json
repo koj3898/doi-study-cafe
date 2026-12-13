@@ -1,0 +1,641 @@
+{
+  "id": "m.e6.fdiv.whole-whole",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e6",
+  "domain": "number-operation",
+  "title": "(자연수) ÷ (자연수)의 몫을 분수로 나타내기",
+  "summary": "(자연수) ÷ (자연수)의 몫은 나누어지는 수를 분자, 나누는 수를 분모로 하는 분수로 나타낼 수 있다. 예: 3 ÷ 4 = 3/4.",
+  "prerequisites": [
+    "m.e5.fmul.frac-whole"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "1 ÷ 3 은 1 을 똑같이 3 으로 나눈 것 → **$\\frac{1}{3}$**."
+        },
+        {
+          "type": "text",
+          "md": "3 ÷ 4 는 $\\frac{1}{4}$ 이 3개 → **$\\frac{3}{4}$**. (자연수) ÷ (자연수)의 몫은 **나누어지는 수를 분자, 나누는 수를 분모**로 쓰면 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "1 ÷ 5 의 몫을 분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              5
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "1 을 똑같이 5 로 나누면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                5,
+                1
+              ],
+              "misconception": "divide-reverse"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "fraction",
+          "prompt": "2 ÷ 7 의 몫을 분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              7
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "$\\frac{1}{7}$ 이 몇 개일까?",
+            "나누어지는 수가 분자야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                7,
+                2
+              ],
+              "misconception": "divide-reverse"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "fraction",
+          "prompt": "케이크 3개를 4명이 똑같이 나누어 먹으면 한 사람이 먹는 양은 케이크 몇 개일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              4
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "3 ÷ 4 를 분수로.",
+            "한 사람이 1개보다 많이 먹을까, 적게 먹을까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                4,
+                3
+              ],
+              "misconception": "divide-reverse"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "케이크 3개를 각각 4조각으로 자르면 $\\frac{1}{4}$ 조각이 12개. 4명이 나누면 한 사람에 3조각 → **$\\frac{3}{4}$**."
+        },
+        {
+          "type": "text",
+          "md": "몫이 1 보다 크면 가분수나 대분수로 나타내: 7 ÷ 3 = $\\frac{7}{3}$ = $2\\frac{1}{3}$."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "7 ÷ 3 의 몫을 대분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              7,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          },
+          "hints": [
+            "7 ÷ 3 = $\\frac{7}{3}$.",
+            "$\\frac{7}{3}$ 을 대분수로 바꿔."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                3,
+                7
+              ],
+              "misconception": "divide-reverse"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "fraction",
+          "prompt": "5 ÷ 8 의 몫을 분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              5,
+              8
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "wrongAnswers": [
+            {
+              "value": [
+                8,
+                5
+              ],
+              "misconception": "divide-reverse"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "3 ÷ 4 = $\\frac{3}{4}$ 이 되는 까닭을 그림이나 말로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "1 ÷ 4 = 1/4 이라고 했나요?",
+              "3 ÷ 4 는 1/4 이 3개라서 3/4 이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "똑같이 나누는 상황에서 몫이 자연수가 아니면 분수로 나타내."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "fraction",
+          "prompt": "물 2 L 를 컵 5개에 똑같이 나누어 담으면 한 컵에 몇 L 씩 담길까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              5
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "wrongAnswers": [
+            {
+              "value": [
+                5,
+                2
+              ],
+              "misconception": "divide-reverse"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "fraction",
+          "prompt": "피자 9판을 4모둠이 똑같이 나누어 먹으면 한 모둠은 피자 몇 판을 먹을까? 대분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              9,
+              4
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        },
+        {
+          "id": "r3",
+          "type": "fraction",
+          "prompt": "길이가 6 m 인 끈을 8도막으로 똑같이 자르면 한 도막은 몇 m 일까? 기약분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              4
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "wrongAnswers": [
+            {
+              "value": [
+                8,
+                6
+              ],
+              "misconception": "divide-reverse"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "나누어지는 수가 분자, 나누는 수가 분모. 기약분수로 나타내는 것도 잊지 마."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "4 ÷ 9 의 몫을 분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              4,
+              9
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          }
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "11 ÷ 4 의 몫을 대분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              11,
+              4
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "10 ÷ 15 의 몫을 기약분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "$\\frac{10}{15}$ 를 약분해."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "□ ÷ 7 = $\\frac{5}{7}$ 일 때 □ 에 알맞은 수를 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          }
+        },
+        {
+          "id": "a5",
+          "type": "fraction",
+          "prompt": "어떤 수를 6 으로 나누어야 할 것을 잘못하여 6 을 곱했더니 30 이 되었어. 바르게 계산한 몫을 분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              5,
+              6
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "어떤 수 = 30 ÷ 6.",
+            "5 ÷ 6 은?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "나누는 수가 커지면 몫은 어떻게 될까?"
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "fraction",
+          "prompt": "1 L 짜리 우유 5병을 3명이 똑같이 나누어 마시면 한 사람이 몇 L 씩 마실까? 대분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              5,
+              3
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true,
+            "mixed": true
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "1 ÷ □ 의 몫이 $\\frac{1}{6}$ 보다 크고 $\\frac{1}{3}$ 보다 작을 때, □ 에 들어갈 수 있는 자연수는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "나누는 수가 클수록 몫은 작아져.",
+            "□ 는 3 보다 크고 6 보다 작아."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "단위분수를 쓴 고대 이집트",
+      "md": "기원전 1650년 무렵에 쓰인 이집트의 린드 파피루스에는 '2 ÷ 5' 같은 나눗셈의 몫을 $\\frac{1}{3}$ + $\\frac{1}{15}$ 처럼 분자가 1 인 단위분수의 합으로 나타낸 표가 있어. 고대 이집트 사람들은 빵을 똑같이 나누는 문제를 이렇게 풀었대.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rhind_Mathematical_Papyrus"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "종이띠로 똑같이 나누기",
+      "md": "종이띠 3장을 나란히 놓고 4명이 똑같이 나누는 방법을 찾아봐. 띠마다 4칸으로 접어 한 사람에게 한 칸씩 주면 한 사람이 몇 칸을 갖게 될까? 다른 나누는 방법도 가족과 함께 찾아보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "divide-reverse",
+      "description": "나누는 수를 분자에, 나누어지는 수를 분모에 써서 몫을 거꾸로 나타냄",
+      "hint": "3 ÷ 4 는 1 을 4 로 나눈 1/4 이 3개라고 말해 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "몫을 분수로 나타내고 **크기**를 비교해 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "3 ÷ 5, 4 ÷ 7, 5 ÷ 9 중 몫이 가장 큰 나눗셈식에서 나누어지는 수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "몫을 분수로 나타내 봐.",
+              "$\\frac{3}{5}$, $\\frac{4}{7}$, $\\frac{5}{9}$ 를 비교해.",
+              "1 에서 얼마나 모자라는지 비교해도 돼: $\\frac{2}{5}$, $\\frac{3}{7}$, $\\frac{4}{9}$."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "모자라는 양 $\\frac{2}{5}$ < $\\frac{3}{7}$ < $\\frac{4}{9}$ 이므로 $\\frac{3}{5}$ 이 가장 커 → **3**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "1 부터 11 까지의 자연수 □ 중 □ ÷ 12 의 몫이 바로 기약분수가 되는 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "□/12 가 기약분수이려면 □ 와 12 의 공약수가 1 뿐이어야 해.",
+              "12 = 2 × 2 × 3.",
+              "2 의 배수도, 3 의 배수도 아닌 수를 찾아."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "1, 5, 7, 11 → **4**개."
+          },
+          {
+            "id": "g1-3",
+            "type": "fraction",
+            "prompt": "1 ÷ 2 + 1 ÷ 4 + 1 ÷ 8 의 값을 분수로 나타내 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                7,
+                8
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
+            },
+            "hints": [
+              "$\\frac{1}{2}$ + $\\frac{1}{4}$ + $\\frac{1}{8}$.",
+              "통분하면 $\\frac{4}{8}$ + $\\frac{2}{8}$ + $\\frac{1}{8}$.",
+              "1 에서 $\\frac{1}{8}$ 이 모자라."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "$\\frac{4}{8}$ + $\\frac{2}{8}$ + $\\frac{1}{8}$ = **$\\frac{7}{8}$**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "고대 이집트 사람처럼 **단위분수**로 나타내 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "2 ÷ 5 = $\\frac{1}{3}$ + 1/□ 일 때 □ 에 알맞은 수를 구해 봐.",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "2 ÷ 5 = $\\frac{2}{5}$.",
+              "$\\frac{2}{5}$ − $\\frac{1}{3}$ 을 계산해.",
+              "$\\frac{6}{15}$ − $\\frac{5}{15}$."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "$\\frac{2}{5}$ − $\\frac{1}{3}$ = $\\frac{1}{15}$ → **15**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "3 ÷ 4 = $\\frac{1}{2}$ + 1/□ 일 때 □ 에 알맞은 수를 구해 봐.",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "$\\frac{3}{4}$ − $\\frac{1}{2}$.",
+              "$\\frac{2}{4}$ 를 빼.",
+              "$\\frac{1}{4}$ 이 남아."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "$\\frac{3}{4}$ − $\\frac{1}{2}$ = $\\frac{1}{4}$ → **4**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "5 ÷ 6 = $\\frac{1}{2}$ + 1/□ 일 때 □ 에 알맞은 수를 구해 봐.",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "$\\frac{5}{6}$ − $\\frac{1}{2}$.",
+              "$\\frac{3}{6}$ 을 빼.",
+              "$\\frac{2}{6}$ 을 약분해."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "$\\frac{5}{6}$ − $\\frac{3}{6}$ = $\\frac{2}{6}$ = $\\frac{1}{3}$ → **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 몫의 **규칙**을 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "1 ÷ 7 의 몫을 소수로 나타내면 0.142857142857… 처럼 소수점 아래 숫자 6개가 되풀이돼. 소수점 아래 20째 자리 숫자는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "142857 이 6자리씩 되풀이돼.",
+              "20 을 6 으로 나눈 나머지는?",
+              "나머지가 2 이면 둘째 숫자."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "20 = 6 × 3 + 2 → 둘째 숫자 **4**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "1 부터 23 까지의 자연수 □ 중 □ ÷ 24 의 몫이 바로 기약분수가 되는 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "24 = 2 × 2 × 2 × 3.",
+              "홀수이면서 3 의 배수가 아닌 수를 찾아.",
+              "1, 5, 7, … 를 써 봐."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "1, 5, 7, 11, 13, 17, 19, 23 → **8**개."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "1 ÷ 2, 2 ÷ 3, 3 ÷ 4, …, 9 ÷ 10 의 몫 9개를 모두 곱한 값은 1 ÷ □ 의 몫과 같아. □ 에 알맞은 수를 구해 봐.",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "몫을 분수로: $\\frac{1}{2}$ × $\\frac{2}{3}$ × $\\frac{3}{4}$ × … × $\\frac{9}{10}$.",
+              "분자와 분모가 차례로 약분돼.",
+              "남는 것은 처음 분자와 마지막 분모."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "$\\frac{1}{2}$ × $\\frac{2}{3}$ × … × $\\frac{9}{10}$ = $\\frac{1}{10}$ → **10**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

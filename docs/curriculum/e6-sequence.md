@@ -23,8 +23,11 @@
 
 | # | 노드 ID | 이름 | 선수 노드 |
 | --- | --- | --- | --- |
-| 1 | m.e6.fdiv.by-whole | (분수)÷(자연수) ✓ | m.e5.fmul.mixed |
-| 2 | m.e6.fdiv.by-fraction | (분수)÷(분수) ✓ | m.e6.fdiv.by-whole |
+| 1 | m.e6.fdiv.whole-whole | (자연수)÷(자연수)의 몫을 분수로 ✓ | m.e5.fmul.frac-whole |
+| 2 | m.e6.fdiv.by-whole | (분수)÷(자연수) ✓ | 1, m.e5.fmul.mixed |
+| 3 | m.e6.fdiv.by-fraction | (분수)÷(분수) ✓ | 2 |
+
+(분수)÷(분수)는 교과서에서 보통 2학기(7. 분수의 나눗셈 확장)에서 다루지만, 이어서 배우기 좋아 1단원 노드로 먼저 만들었다(T26).
 
 ## 2단원 각기둥과 각뿔 노드
 
