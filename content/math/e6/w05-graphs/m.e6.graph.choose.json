@@ -1,0 +1,626 @@
+{
+  "id": "m.e6.graph.choose",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e6",
+  "domain": "data-probability",
+  "title": "여러 가지 그래프 비교하기",
+  "summary": "그림그래프, 막대그래프, 꺾은선그래프, 띠그래프, 원그래프는 쓰임이 다르다. 수의 비교는 막대, 시간에 따른 변화는 꺾은선, 부분의 비율은 띠·원그래프가 알맞다. 자료에 맞는 그래프를 골라 나타내고 해석한다.",
+  "prerequisites": [
+    "m.e6.graph.circle",
+    "m.e5.avg.use"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**막대그래프**는 항목의 수를 비교할 때, **꺾은선그래프**는 시간에 따른 변화를 볼 때, **띠·원그래프**는 전체에 대한 부분의 비율을 볼 때 알맞아."
+        },
+        {
+          "type": "text",
+          "md": "**그림그래프**는 지역별 수량처럼 그림으로 크기를 보여 줄 때 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "하루 동안의 기온 변화를 나타내기에 가장 알맞은 그래프는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "꺾은선그래프",
+              "원그래프",
+              "띠그래프"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "graph-choice-mismatch"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "우리 반 학생들의 혈액형이 전체에서 각각 차지하는 비율을 한눈에 보기 좋은 그래프는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "막대그래프",
+              "원그래프",
+              "꺾은선그래프"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "graph-choice-mismatch"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "반별로 모은 빈 병의 수를 비교하기에 알맞은 그래프는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "막대그래프",
+              "띠그래프",
+              "꺾은선그래프"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "graph-choice-mismatch"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "같은 자료도 막대그래프로는 **수**를, 띠·원그래프로는 **비율**을 보기 쉬워."
+        },
+        {
+          "type": "text",
+          "md": "막대그래프의 자료를 띠그래프로 바꾸려면 항목마다 백분율을 구해야 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "두 해의 교통수단 이용 비율을 나란히 비교하기에 알맞은 방법은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "띠그래프 두 개를 위아래로 그린다",
+              "꺾은선그래프 하나로 그린다",
+              "그림그래프로 그린다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "graph-choice-mismatch"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "좋아하는 운동을 조사한 막대그래프에서 축구 18명, 농구 12명, 야구 6명, 기타 4명이야. 띠그래프로 바꿀 때 축구는 몇 % 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 45
+          },
+          "hints": [
+            "전체는 40명.",
+            "18 ÷ 40."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 18,
+              "misconception": "graph-percent-as-count"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "같은 자료를 막대그래프와 원그래프로 나타내면 각각 무엇을 알기 좋은지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "막대그래프는 수를 비교하기 좋다고 했나요?",
+              "원그래프는 전체에 대한 비율을 알기 좋다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "신문, 뉴스, 안내판에서 여러 가지 그래프를 볼 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "마을별 사과 생산량을 지도 위에 사과 그림으로 나타내기 알맞은 그래프는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "그림그래프",
+              "꺾은선그래프",
+              "원그래프"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "graph-choice-mismatch"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "어느 농장에서 사과 120 kg, 배 80 kg, 감 200 kg 을 거두었어. 원그래프로 나타낼 때 감은 몇 % 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 50
+          }
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "2025년에 어느 마을 주민 500명이 주로 이용한 교통수단을 나타낸 띠그래프야. 2026년에도 500명을 조사했더니 지하철이 40 % 였어. 지하철 이용자는 몇 명 늘었을까?",
+          "visual": {
+            "type": "visual",
+            "tool": "percent-graph",
+            "config": {
+              "kind": "band",
+              "items": [
+                {
+                  "label": "버스",
+                  "percent": 40
+                },
+                {
+                  "label": "지하철",
+                  "percent": 30
+                },
+                {
+                  "label": "자가용",
+                  "percent": 20
+                },
+                {
+                  "label": "기타",
+                  "percent": 10
+                }
+              ],
+              "ticks": true
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 50
+          },
+          "hints": [
+            "2025년 지하철은 30 %.",
+            "150명에서 200명으로."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "그래프의 종류마다 알 수 있는 것과 알기 어려운 것이 달라."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "막대그래프에서 A 25명, B 15명, C 10명이야. 전체 길이가 10 cm 인 띠그래프로 나타내면 B 는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "B 는 15 ÷ 50 = 30 %.",
+            "10 cm 의 30 %."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "원그래프로 나타내기에 알맞지 않은 자료를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "하루 동안의 기온 변화",
+              "우리 반 학생들이 좋아하는 계절",
+              "가족의 한 달 지출 내역"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "A반 30명 중 40 %, B반 20명 중 50 % 가 독서를 가장 좋아해. 두 반에서 독서를 가장 좋아하는 학생은 모두 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 22
+          }
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "A반 30명 중 40 %, B반 20명 중 50 % 가 독서를 가장 좋아해. 독서를 가장 좋아하는 학생 수가 더 많은 반은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "A반",
+              "B반",
+              "같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "백분율이 아니라 학생 수를 구해 봐.",
+            "A반 12명, B반 10명."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "graph-percent-as-count"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "띠그래프에서 한 항목이 전체의 $\\frac{1}{4}$ 이야. 이 항목은 몇 % 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "비율과 수가 다르게 움직일 수 있다는 것을 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "2025년에는 500명 중 40 %, 2026년에는 600명 중 35 % 가 버스를 이용했어. 버스 이용자는 몇 명 늘었을까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          }
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "전체 수가 늘면, 어떤 항목의 비율은 줄었는데 그 항목의 수는 늘어날 수 있을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "있다",
+              "없다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "바로 앞 문제를 떠올려 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "그래프를 처음 만든 플레이페어",
+      "md": "스코틀랜드의 윌리엄 플레이페어는 1786년에 막대그래프와 꺾은선그래프를 책에 처음 실었고, 1801년에는 원그래프도 그렸어. 숫자 표 대신 그림으로 보여 주자 사람들이 나라의 무역과 돈의 흐름을 훨씬 쉽게 이해했어.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/William_Playfair"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "뉴스 그래프 찾기",
+      "md": "신문이나 뉴스에서 그래프를 하나 찾아봐. 어떤 종류의 그래프인지, 왜 그 그래프를 골랐을지, 다른 그래프로 바꾸면 무엇이 더 잘 보이고 무엇이 안 보일지 가족과 이야기해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "graph-choice-mismatch",
+      "description": "자료의 특징에 맞지 않는 그래프를 고름 (시간에 따른 변화를 원그래프로)",
+      "hint": "변화는 꺾은선, 수 비교는 막대, 부분의 비율은 띠·원그래프라는 것을 정리하게 한다."
+    },
+    {
+      "id": "graph-percent-as-count",
+      "description": "백분율을 그대로 자료의 수로 읽음 (200명 중 35 % 를 35명으로)",
+      "hint": "백분율은 전체를 100 으로 볼 때의 크기라서 전체 수를 곱해야 한다는 것을 짚어 준다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "그래프를 **바꾸어** 읽어 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "막대그래프로 나타낸 네 항목 A, B, C, D 가 있어. A 는 B 와 C 를 합한 것과 같고, B 는 C 의 2배, D 는 24명, 전체는 96명이야. 띠그래프로 나타내면 A 는 몇 % 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 37.5
+            },
+            "hints": [
+              "A + B + C = 72명.",
+              "C 를 한 칸이라 하면 B 두 칸, A 세 칸.",
+              "여섯 칸이 72명."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "C 12, B 24, A 36명 → 36 ÷ 96 = **37.5** %."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "A 학교 400명 중 30 %, B 학교 600명 중 25 % 가 운동을 가장 좋아해. 두 학교를 합쳐 원그래프로 나타내면 운동은 몇 % 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 27
+            },
+            "hints": [
+              "각 학교의 운동 학생 수를 먼저 구해.",
+              "A 학교 120명, B 학교 150명.",
+              "합쳐서 1000명 중 270명."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "270 ÷ 1000 = **27** %."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "같은 자료를 전체 길이 15 cm 인 띠그래프로 나타냈더니 A 가 6 cm 였어. 원그래프로 나타내면 A 는 몇 % 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 40
+            },
+            "hints": [
+              "띠 전체가 100 %.",
+              "6 ÷ 15.",
+              "백분율은 그래프 모양이 바뀌어도 같아."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "6 ÷ 15 = **40** %."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "변화와 비율을 **함께** 해석해."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "작년에 축구를 가장 좋아한 학생은 전체의 25 % 인 50명이었어. 올해는 전체 학생 수가 20 % 늘었고 축구 비율은 25 % 그대로야. 올해 축구를 가장 좋아하는 학생은 몇 명일까?",
+            "answer": {
+              "kind": "number",
+              "value": 60
+            },
+            "hints": [
+              "작년 전체: 50 ÷ 0.25 = 200명.",
+              "올해 전체: 240명.",
+              "240 × 0.25."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**60**명."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "꺾은선그래프에서 1월 20, 2월 25, 3월 30 처럼 매달 같은 양만큼 늘어나. 이대로 계속 늘면 6월의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 45
+            },
+            "hints": [
+              "한 달에 얼마씩 늘어나는지 봐.",
+              "한 달에 5 씩 늘어.",
+              "4월 35, 5월 40."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**45**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "남학생 60 %, 여학생 40 % 인 학교에서 남학생의 30 % 가 독서를 가장 좋아하고, 전체에서는 36 % 가 독서를 가장 좋아해. 여학생 중 독서를 가장 좋아하는 학생은 몇 % 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 45
+            },
+            "hints": [
+              "전체를 100명이라 해 봐.",
+              "남학생 60명 중 18명.",
+              "독서 36명 중 여학생 18명이 40명 중 몇 %?"
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "18 ÷ 40 = **45** %."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 조건으로 그래프를 **복원**해."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "세 항목 A, B, C 의 원그래프에서 A 의 백분율은 B 의 백분율의 2배이고, C 의 백분율은 A 의 백분율보다 10 만큼 작아. A 는 몇 % 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 44
+            },
+            "hints": [
+              "B 를 한 칸이라 하면 A 는 두 칸, C 는 두 칸 − 10.",
+              "다섯 칸 − 10 = 100.",
+              "한 칸은 22."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "B 22, A **44**, C 34 %."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "1 부터 50 까지의 자연수를 '약수가 2개인 수' 와 '그 밖의 수' 로 나누어 띠그래프를 그렸어. '약수가 2개인 수' 는 몇 % 일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "약수가 2개인 수는 소수야: 2, 3, 5, 7, …",
+              "50 이하의 소수를 세어 봐.",
+              "15개."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "15 ÷ 50 = **30** %."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "5학년 200명 중 30 % 가 운동을 가장 좋아해. 6학년 학생을 더해 두 학년을 합친 원그래프를 그렸더니 운동이 36 % 였고, 6학년만 보면 운동이 40 % 야. 6학년은 몇 명일까?",
+            "answer": {
+              "kind": "number",
+              "value": 300
+            },
+            "hints": [
+              "5학년 운동 60명.",
+              "6학년을 □ 명이라 하면 60 + □ × 0.4 = (200 + □) × 0.36.",
+              "5학년은 36 % 보다 6 낮고 6학년은 4 높아: 200 × 6 = □ × 4."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "200 × 6 ÷ 4 = **300**명."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

@@ -53,3 +53,12 @@ test("모눈 도형: 전개도 칸에 숫자가 보인다", async ({ page }) => 
   await expect(demo.getByTestId("grid-label")).toHaveCount(6);
   await expect(demo.getByTestId("grid-status")).toContainText("6칸");
 });
+
+test("띠그래프·원그래프: 항목마다 조각과 백분율이 보인다", async ({ page }) => {
+  const band = page.getByTestId("demo-percent-band");
+  await expect(band.getByTestId("percent-graph-part")).toHaveCount(4);
+  await expect(band.getByTestId("percent-graph")).toHaveAttribute("aria-label", /기타 \?/);
+  const circle = page.getByTestId("demo-percent-circle");
+  await expect(circle.getByTestId("percent-graph-part")).toHaveCount(4);
+  await expect(circle.getByTestId("percent-graph")).toHaveAttribute("aria-label", /원그래프: 사과 35%/);
+});

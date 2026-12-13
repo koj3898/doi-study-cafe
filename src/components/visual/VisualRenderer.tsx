@@ -5,6 +5,7 @@ import { AreaModel, type AreaModelConfig } from "./AreaModel";
 import { GridFigure, type GridFigureConfig } from "./GridFigure";
 import { FractionBar, type FractionBarConfig } from "./FractionBar";
 import { NumberLine, type NumberLineConfig } from "./NumberLine";
+import { PercentGraph, type PercentGraphConfig } from "./PercentGraph";
 
 /** 콘텐츠 JSON의 visual 블록을 알맞은 시각 도구로 그린다. */
 export function VisualRenderer({ block, onChange }: { block: VisualBlock; onChange?: (state: unknown) => void }) {
@@ -18,5 +19,7 @@ export function VisualRenderer({ block, onChange }: { block: VisualBlock; onChan
       return <AreaModel config={config as AreaModelConfig} onChange={onChange} />;
     case "grid-figure":
       return <GridFigure config={config as GridFigureConfig} onChange={onChange} />;
+    case "percent-graph":
+      return <PercentGraph config={config as PercentGraphConfig} />;
   }
 }
