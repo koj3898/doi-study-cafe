@@ -1,0 +1,551 @@
+{
+  "id": "m.e5.cuboid.meaning",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "e5",
+  "domain": "geometry-measurement",
+  "title": "직육면체와 정육면체",
+  "summary": "직사각형 6개로 둘러싸인 도형을 직육면체, 정사각형 6개로 둘러싸인 도형을 정육면체라고 한다. 면 6개, 모서리 12개, 꼭짓점 8개가 있다.",
+  "prerequisites": [
+    "m.e5.area.rectangle"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "직사각형 6개로 둘러싸인 도형을 **직육면체**, 정사각형 6개로 둘러싸인 도형을 **정육면체**라고 해."
+        },
+        {
+          "type": "text",
+          "md": "둘러싼 직사각형을 **면**, 면과 면이 만나는 선분을 **모서리**, 모서리와 모서리가 만나는 점을 **꼭짓점**이라고 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "직육면체의 면은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          }
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "직육면체의 모서리는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "위에 4개, 아래에 4개.",
+            "위와 아래를 잇는 세로 모서리도 4개."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "edge-vertex-confuse"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "직육면체의 꼭짓점은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "위 면에 4개.",
+            "아래 면에 4개."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 12,
+              "misconception": "edge-vertex-confuse"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "직육면체의 모서리 12개는 **길이가 같은 것끼리 4개씩** 세 묶음이야(가로 4개, 세로 4개, 높이 4개)."
+        },
+        {
+          "type": "text",
+          "md": "그래서 모든 모서리 길이의 합 = **(가로 + 세로 + 높이) × 4**. 정육면체는 모서리 12개의 길이가 모두 같아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "가로 5 cm, 세로 3 cm, 높이 2 cm 인 직육면체의 모든 모서리 길이의 합은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "hints": [
+            "5 + 3 + 2 = 10.",
+            "같은 길이가 4개씩 있어.",
+            "10 × 4 는?"
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "정육면체를 직육면체라고 할 수 있을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "할 수 있다",
+              "할 수 없다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "정사각형은 직사각형이라고 할 수 있지?",
+            "정육면체의 면은 모두 정사각형이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "cube-cuboid-confuse"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "직육면체의 모든 모서리 길이의 합을 (가로 + 세로 + 높이) × 4 로 구할 수 있는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "가로·세로·높이 모서리가 4개씩 있다고 했나요?",
+              "모서리가 모두 12개라고 확인했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "상자, 벽돌, 주사위처럼 직육면체·정육면체 모양의 물건이 많아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "한 모서리가 2 cm 인 정육면체 주사위의 모든 모서리 길이의 합은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          }
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "가로 30 cm, 세로 20 cm, 높이 10 cm 인 상자의 모든 모서리에 테이프를 한 번씩 붙이려고 해. 테이프는 몇 cm 필요할까?",
+          "answer": {
+            "kind": "number",
+            "value": 240
+          }
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "직육면체 모양이 **아닌** 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "축구공",
+              "벽돌",
+              "휴지 상자"
+            ],
+            "correct": [
+              0
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "모서리 길이의 합으로 거꾸로 모서리 하나의 길이를 구해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "정육면체의 모든 모서리 길이의 합이 60 cm 야. 한 모서리는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          }
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "직육면체의 모든 모서리 길이의 합이 64 cm 이고, 가로가 7 cm, 세로가 5 cm 야. 높이는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "가로 + 세로 + 높이 = 64 ÷ 4.",
+            "16 − 7 − 5 는?"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "정육면체 한 면의 둘레가 20 cm 야. 이 정육면체의 모든 모서리 길이의 합은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "한 모서리는 20 ÷ 4.",
+            "모서리는 12개."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "직육면체의 면의 수, 모서리의 수, 꼭짓점의 수를 모두 더하면 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 26
+          }
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "철사 96 cm 를 남김없이 써서 정육면체 모양의 뼈대를 만들었어. 한 모서리는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "정육면체를 붙여 직육면체를 만들어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "한 모서리가 3 cm 인 정육면체 2개를 면끼리 꼭 맞게 붙여 직육면체를 만들었어. 이 직육면체의 모든 모서리 길이의 합은 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 48
+          },
+          "hints": [
+            "만든 직육면체는 가로 6 cm, 세로 3 cm, 높이 3 cm.",
+            "(6 + 3 + 3) × 4 는?"
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "가로·세로·높이가 모두 자연수(cm)이고 모든 모서리 길이의 합이 24 cm 인 정육면체의 한 모서리는 몇 cm 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "플라톤이 사랑한 정다면체",
+      "md": "고대 그리스의 철학자 플라톤은 모든 면이 똑같은 정다각형인 입체도형 다섯 가지(정사면체, 정육면체, 정팔면체, 정십이면체, 정이십면체)를 세상의 기본이라고 생각했어. 그래서 이 다섯 가지를 '플라톤의 입체'라고 불러. 정육면체도 그중 하나야.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Platonic_solid"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "빨대로 뼈대 만들기",
+      "md": "빨대와 클레이로 직육면체 뼈대를 만들어 봐. 빨대는 몇 개, 클레이 공은 몇 개 필요할까? 가족과 서로 다른 크기의 뼈대를 만들어 모서리 길이의 합을 함께 구해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "edge-vertex-confuse",
+      "description": "모서리 수와 꼭짓점 수를 헷갈림",
+      "hint": "모서리는 선, 꼭짓점은 점이라고 짚어 가며 세게 한다."
+    },
+    {
+      "id": "cube-cuboid-confuse",
+      "description": "정육면체는 직육면체가 아니라고 생각함",
+      "hint": "정사각형도 직사각형인 것처럼, 정육면체도 직육면체라고 연결하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "작은 정육면체로 **직육면체를 쌓는 방법**을 세어 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "한 모서리가 1 cm 인 정육면체 8개를 모두 써서 직육면체를 만들어. 모양이 같으면(돌려서 같으면) 한 가지로 셀 때 몇 가지를 만들 수 있을까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "가로 × 세로 × 높이 = 8.",
+              "1 × 1 × 8 부터 생각해.",
+              "세 수의 순서만 다른 것은 같은 모양이야."
+            ],
+            "tags": [
+              "combinatorics",
+              "number-theory"
+            ],
+            "solution": "1 × 1 × 8, 1 × 2 × 4, 2 × 2 × 2 → **3**가지."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "한 모서리가 1 cm 인 정육면체 12개를 모두 써서 직육면체를 만들어. 모양이 같으면 한 가지로 셀 때 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "세 수의 곱이 12.",
+              "가장 작은 수가 1 인 경우와 2 인 경우로 나눠 봐.",
+              "1 × 1 × 12, 1 × 2 × 6, …"
+            ],
+            "tags": [
+              "combinatorics",
+              "number-theory"
+            ],
+            "solution": "1×1×12, 1×2×6, 1×3×4, 2×2×3 → **4**가지."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "가로·세로·높이가 모두 서로 다른 자연수(cm)이고 모든 모서리 길이의 합이 48 cm 인 직육면체는 몇 가지일까? (세 길이의 순서만 다른 것은 같은 것으로 봐.)",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "가로 + 세로 + 높이 = 12.",
+              "가장 작은 길이를 1, 2, 3 … 으로 정해 봐.",
+              "세 수가 모두 달라야 해."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "합이 12 인 서로 다른 세 자연수: (1,2,9), (1,3,8), (1,4,7), (1,5,6), (2,3,7), (2,4,6), (3,4,5) → **7**가지."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "겉면을 칠한 정육면체를 **잘라** 보자."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "한 모서리가 3 cm 인 정육면체의 겉면을 모두 색칠한 뒤, 한 모서리가 1 cm 인 정육면체 27개로 잘랐어. 두 면만 색칠된 작은 정육면체는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "세 면이 칠해진 것은 꼭짓점에 있어.",
+              "두 면만 칠해진 것은 모서리의 가운데에 있어.",
+              "모서리는 12개."
+            ],
+            "tags": [
+              "geometry",
+              "combinatorics"
+            ],
+            "solution": "모서리마다 가운데 1개 → **12**개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "같은 방법으로 자른 27개 중 한 면만 색칠된 작은 정육면체는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "세 면, 두 면이 칠해진 것은 꼭짓점과 모서리에 있어.",
+              "한 면만 칠해진 것은 각 면의 한가운데에 있어.",
+              "면은 6개."
+            ],
+            "tags": [
+              "geometry",
+              "combinatorics"
+            ],
+            "solution": "면마다 한가운데 1개 → **6**개."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "한 모서리가 4 cm 인 정육면체의 겉면을 모두 색칠한 뒤 한 모서리가 1 cm 인 정육면체 64개로 잘랐어. 한 면도 색칠되지 않은 작은 정육면체는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "겉을 한 겹 벗겨 낸 속을 생각해.",
+              "속은 한 모서리가 2 cm 인 정육면체.",
+              "2 × 2 × 2 는?"
+            ],
+            "tags": [
+              "geometry",
+              "combinatorics"
+            ],
+            "solution": "속의 2 × 2 × 2 = **8**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **직육면체**로 넓혀 생각해 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "한 모서리가 1 cm 인 정육면체 24개를 모두 써서 직육면체를 만들어. 모양이 같으면 한 가지로 셀 때 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "세 수의 곱이 24.",
+              "가장 작은 수가 1 인 경우 4가지.",
+              "가장 작은 수가 2 인 경우도 찾아봐."
+            ],
+            "tags": [
+              "combinatorics",
+              "number-theory"
+            ],
+            "solution": "1×1×24, 1×2×12, 1×3×8, 1×4×6, 2×2×6, 2×3×4 → **6**가지."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "가로 3 cm, 세로 4 cm, 높이 5 cm 인 직육면체의 겉면을 모두 색칠한 뒤 한 모서리가 1 cm 인 정육면체로 잘랐어. 한 면도 색칠되지 않은 정육면체는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "겉을 한 겹 벗기면 가로·세로·높이가 2 cm 씩 줄어.",
+              "속은 1 × 2 × 3.",
+              "곱하면?"
+            ],
+            "tags": [
+              "geometry",
+              "combinatorics"
+            ],
+            "solution": "(3 − 2) × (4 − 2) × (5 − 2) = **6**개."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "같은 방법으로 자른 정육면체 중 두 면만 색칠된 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24
+            },
+            "hints": [
+              "두 면만 칠해진 것은 모서리 위, 꼭짓점을 뺀 자리에 있어.",
+              "가로 모서리 하나에 3 − 2 = 1개, 세로는 2개, 높이는 3개.",
+              "각 길이의 모서리는 4개씩."
+            ],
+            "tags": [
+              "geometry",
+              "combinatorics"
+            ],
+            "solution": "(1 + 2 + 3) × 4 = **24**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

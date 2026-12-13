@@ -47,3 +47,9 @@ test("모눈 도형: 대칭축이 보이고, 칸을 누르면 색칠한 칸이 �
   await demo.getByTestId("grid-cell-9").click(); // 1행 3열 = 1행 2열의 대칭 칸
   await expect(demo.getByTestId("grid-status")).toContainText("5칸");
 });
+
+test("모눈 도형: 전개도 칸에 숫자가 보인다", async ({ page }) => {
+  const demo = page.getByTestId("demo-grid-net");
+  await expect(demo.getByTestId("grid-label")).toHaveCount(6);
+  await expect(demo.getByTestId("grid-status")).toContainText("6칸");
+});

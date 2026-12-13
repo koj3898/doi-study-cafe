@@ -103,6 +103,12 @@ export default function UiGallery() {
         </Card>
       </Section>
 
+      <Section title="시각 도구: 모눈 도형 (전개도)">
+        <Card data-testid="demo-grid-net">
+          <VisualRenderer block={{ type: "visual", tool: "grid-figure", config: { rows: 3, cols: 4, cells: [[0, 1], [1, 0], [1, 1], [1, 2], [1, 3], [2, 1]], labels: [[0, 1, "1"], [1, 0, "2"], [1, 1, "3"], [1, 2, "4"], [1, 3, "5"], [2, 1, "6"]] } }} />
+        </Card>
+      </Section>
+
       <Section title="예시 노드(약분)의 시각 자료 그대로">
         {nodeVisuals.map((block, i) => (
           <Card key={i}>
