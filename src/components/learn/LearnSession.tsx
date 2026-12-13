@@ -7,6 +7,7 @@ import { BigButton } from "@/components/ui/BigButton";
 import { Card } from "@/components/ui/Card";
 import { FeedbackBubble } from "@/components/ui/FeedbackBubble";
 import { ListenButton } from "@/components/ui/ListenButton";
+import { StudyTimer } from "./StudyTimer";
 import { MathText } from "@/components/ui/MathText";
 import { STAGE_LABEL, StageStepper } from "@/components/ui/StageStepper";
 import { VisualRenderer } from "@/components/visual/VisualRenderer";
@@ -141,6 +142,7 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
           }}
         />
       </div>
+      <StudyTimer />
       <Link href="/" aria-label="나가기" className="flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-line bg-white text-xl">
         ✕
       </Link>

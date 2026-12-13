@@ -6,6 +6,7 @@ import { loadAllNodes } from "@/lib/content/loader";
 import { createServiceClient } from "@/lib/db/server";
 import { balance } from "@/lib/rewards/points";
 import { syncRewards, type RewardSummary } from "@/lib/rewards/server";
+import { isValidRewardCost } from "@/lib/rewards/cost";
 
 export type ActionState = { error?: string; message?: string };
 
@@ -68,7 +69,7 @@ export async function createReward(_prev: ActionState, form: FormData): Promise<
   const emoji = String(form.get("emoji") ?? "").trim() || "🎁";
   const cost = Number(form.get("cost"));
   if (!title || title.length > 40) return { error: "보상 이름을 1~40자로 적어 주세요." };
-  if (!Number.isInteger(cost) || cost < 1 || cost > 100000) return { error: "필요 포인트를 1 이상 숫자로 적어 주세요." };
+  if (!isValidRewardCost(cost)) return { error: "필요 포인트는 1,000점 단위로 적어 주세요. (예: 1000, 2000, 5000)" };
   const { error } = await me.client.from("rewards").insert({ guardian_id: me.profile.id, title, emoji, cost });
   if (error) return { error: "보상을 만들지 못했습니다." };
   revalidatePath("/parent");

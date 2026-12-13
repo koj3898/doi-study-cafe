@@ -1,7 +1,7 @@
 "use client";
 
 import { BigButton } from "@/components/ui/BigButton";
-import { groupGained } from "@/lib/rewards/labels";
+import { groupGained, signed } from "@/lib/rewards/labels";
 import type { RewardSummary } from "@/lib/rewards/server";
 
 /** 노드 완료 뒤: 이번에 받은 포인트, 레벨 업, 새 배지 */
@@ -17,10 +17,10 @@ export function RewardSummaryView({ summary, onDone }: { summary: RewardSummary;
       ) : (
         <h1 className="text-3xl font-bold">오늘도 잘했어!</h1>
       )}
-      {summary.gainedTotal > 0 && (
+      {summary.gained.length > 0 && (
         <section aria-label="받은 포인트" className="w-full max-w-md rounded-[var(--radius-card)] border border-line bg-white p-5 text-left">
           <p className="mb-3 text-center text-3xl font-bold">
-            <span aria-hidden="true">🪙</span> +{summary.gainedTotal}점
+            <span aria-hidden="true">🪙</span> {signed(summary.gainedTotal)}점
           </p>
           <ul className="flex flex-col gap-1 text-lg">
             {groupGained(summary.gained).map((g) => (
@@ -29,7 +29,7 @@ export function RewardSummaryView({ summary, onDone }: { summary: RewardSummary;
                   {g.label}
                   {g.count > 1 ? ` ×${g.count}` : ""}
                 </span>
-                <span>+{g.points}</span>
+                <span>{signed(g.points)}</span>
               </li>
             ))}
           </ul>

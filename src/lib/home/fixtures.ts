@@ -2,6 +2,7 @@ import type { ConceptNode } from "@/lib/content/types";
 import { DAY_MS } from "@/lib/engine/config";
 import { curriculumOrder, recommendToday, unlockReady, type NodeProgress } from "@/lib/engine/mastery";
 import { levelFromXp } from "@/lib/rewards/level";
+import { DAILY_GOAL } from "@/lib/rewards/config";
 import { pickResume } from "@/lib/learn/tools";
 import { buildCards, buildChoices, withResume, type HomeData } from "./cards";
 
@@ -34,6 +35,12 @@ export function fixtureHomeData(state: FixtureState, nodes: ConceptNode[], now: 
     nickname: "도이",
     reward: { level: levelFromXp(xp), available: Math.max(0, xp - 300) },
     streak,
+    today: (() => {
+      const [minutes, problems] = { new: [0, 0], learning: [35, 12], review: [62, 21] }[state];
+      const day = now.toISOString().slice(0, 10);
+      const reached = minutes >= DAILY_GOAL.minutes && problems >= DAILY_GOAL.problems;
+      return { day, minutes, problems, goalMinutes: DAILY_GOAL.minutes, goalProblems: DAILY_GOAL.problems, reached };
+    })(),
     cards: withResume(buildCards(recommendToday(progress, order, now), nodes), pickResume(progress), nodes),
     choices: buildChoices(progress, nodes, order),
   };

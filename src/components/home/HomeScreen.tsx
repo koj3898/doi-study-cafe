@@ -1,13 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import { BigButton } from "@/components/ui/BigButton";
 import { ListenButton } from "@/components/ui/ListenButton";
 import { STAGE_LABEL } from "@/components/ui/StageStepper";
 import type { GiftedTier } from "@/lib/content/types";
 import { TIER_LABEL } from "@/lib/learn/gifted";
 import { LevelBadge } from "@/components/rewards/LevelBadge";
+import { TodayGoal } from "./TodayGoal";
 import { cardHref, chooseNode, moveCard, type CardKind, type HomeCard, type HomeData } from "@/lib/home/cards";
 import { ChildNav } from "@/components/nav/ChildNav";
 import { vocative } from "@/lib/home/greeting";
@@ -20,35 +21,12 @@ const KIND: Record<CardKind, { label: string; icon: string; color: string; soft:
   gifted: { label: "영재 심화", icon: "🏔️", color: "border-change", soft: "bg-purple-50" },
 };
 
-export const GOAL_OPTIONS = [20, 30, 40] as const;
-const GOAL_KEY = "doi-study-cafe:goal-minutes";
-const DEFAULT_GOAL = 30;
-
-function readGoal(): number {
-  const v = Number(window.localStorage.getItem(GOAL_KEY));
-  return (GOAL_OPTIONS as readonly number[]).includes(v) ? v : DEFAULT_GOAL;
-}
-const goalListeners = new Set<() => void>();
-function subscribeGoal(cb: () => void) {
-  goalListeners.add(cb);
-  window.addEventListener("storage", cb);
-  return () => {
-    goalListeners.delete(cb);
-    window.removeEventListener("storage", cb);
-  };
-}
-function writeGoal(v: number) {
-  window.localStorage.setItem(GOAL_KEY, String(v));
-  goalListeners.forEach((cb) => cb());
-}
-
 const DRAG_THRESHOLD = 12;
 
 export function HomeScreen({ data, together = false }: { data: HomeData; together?: boolean }) {
   const router = useRouter();
   const [cards, setCards] = useState<HomeCard[]>(data.cards);
   const [picking, setPicking] = useState(false);
-  const goal = useSyncExternalStore(subscribeGoal, readGoal, () => DEFAULT_GOAL);
   const drag = useRef<{ from: number; x: number; y: number; moved: boolean } | null>(null);
   const [dragOver, setDragOver] = useState<number | null>(null);
 
@@ -113,6 +91,8 @@ export function HomeScreen({ data, together = false }: { data: HomeData; togethe
       )}
 
       {data.reward && <LevelBadge level={data.reward.level} available={data.reward.available} />}
+
+      {data.today && <TodayGoal today={data.today} />}
 
       {cards.length > 0 ? (
         <section aria-label="오늘의 추천" className="flex flex-col gap-3">
@@ -180,22 +160,6 @@ export function HomeScreen({ data, together = false }: { data: HomeData; togethe
         >
           🔍 다른 개념 고르기
         </button>
-
-        <fieldset className="flex items-center gap-2">
-          <legend className="sr-only">오늘 목표 시간</legend>
-          <span className="mr-2 text-xl" aria-hidden="true">
-            ⏰ 오늘 목표
-          </span>
-          {GOAL_OPTIONS.map((m) => (
-            <label
-              key={m}
-              className={`flex min-h-12 min-w-20 cursor-pointer items-center justify-center rounded-full border-2 px-4 text-xl ${goal === m ? "border-brand bg-brand text-white" : "border-line bg-white"}`}
-            >
-              <input type="radio" name="goal" value={m} checked={goal === m} onChange={() => writeGoal(m)} className="sr-only" />
-              {m}분
-            </label>
-          ))}
-        </fieldset>
       </div>
 
       {picking && (

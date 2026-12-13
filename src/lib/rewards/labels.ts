@@ -21,7 +21,12 @@ export const KIND_LABEL: Record<EventKind, string> = {
   gifted3: "🏔️ 영재 문제 통과",
   gifted4: "🌟 올림피아드 통과",
   challenge: "🏆 단원 도전 해결",
+  wrong: "다시 생각해 볼 문제",
+  goal: "🎯 오늘 목표 달성",
 };
+
+/** +10, −20 처럼 부호를 붙인다 */
+export const signed = (n: number) => (n < 0 ? `−${-n}` : `+${n}`);
 
 /** 같은 종류끼리 묶어 "스스로 맞힌 문제 ×5 +50" 처럼 보여 준다 */
 export function groupGained(gained: { kind: EventKind; points: number }[]) {

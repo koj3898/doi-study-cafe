@@ -35,13 +35,13 @@ test("복습 있음: 복습 카드, 다른 개념 고르기로 바꿔 3번 안�
   await expect(page).toHaveURL(new RegExp(`/learn/${NODE}$`));
 });
 
-test("오늘 목표 시간은 기본 30분, 고르면 다시 열어도 유지", async ({ page }) => {
-  await page.goto("/dev/home/new");
-  await expect(page.getByRole("radio", { name: "30분" })).toBeChecked();
-  await page.getByText("20분").click();
-  await expect(page.getByRole("radio", { name: "20분" })).toBeChecked();
-  await page.reload();
-  await expect(page.getByRole("radio", { name: "20분" })).toBeChecked();
+test("오늘 목표 60분·20문제 진행 막대, 다 채우면 달성 표시", async ({ page }) => {
+  await page.goto("/dev/home/learning");
+  const goal = page.getByRole("region", { name: "오늘 목표" });
+  await expect(goal.getByText("오늘 공부 35분 / 60분")).toBeVisible();
+  await expect(goal.getByRole("progressbar", { name: "푼 문제" })).toHaveAttribute("aria-valuenow", "12");
+  await page.goto("/dev/home/review");
+  await expect(page.getByText(/오늘 목표 달성!/)).toBeVisible();
 });
 
 test("Supabase 연결 전에는 / 가 미리보기 홈을 보여 준다", async ({ page }) => {

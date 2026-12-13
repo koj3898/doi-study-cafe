@@ -1,6 +1,6 @@
 import { tierOfStage, type AttemptStage } from "@/lib/content/types";
 import { localDay } from "@/lib/home/streak";
-import { POINTS, TIME_ZONE } from "./config";
+import { DAILY_GOAL, POINTS, TIME_ZONE } from "./config";
 
 /** attempts 테이블에서 필요한 열 */
 export type AttemptLite = {
@@ -11,6 +11,8 @@ export type AttemptLite = {
   hint_level: number;
   confidence: number | null;
   created_at: string;
+  /** 문제를 푼 시간 (없으면 0) */
+  duration_ms?: number;
 };
 
 export type ProgressLite = { node_id: string; status: "locked" | "learning" | "mastered" | "review" };
@@ -34,7 +36,9 @@ export type EventKind =
   | "gifted2"
   | "gifted3"
   | "gifted4"
-  | "challenge";
+  | "challenge"
+  | "wrong"
+  | "goal";
 
 /** 받을 만한 포인트 하나. key 가 같으면 한 번만 준다. */
 export type PointEvent = { key: string; kind: EventKind; points: number; day: string; node_id: string | null };
@@ -53,8 +57,38 @@ type Input = {
   challengeProblems?: Set<string>;
 };
 
-const counted = (a: AttemptLite) => a.result !== "invalid";
+const counted = (a: Pick<AttemptLite, "result">) => a.result !== "invalid";
 const isRight = (a: AttemptLite) => a.result === "correct" || a.result === "self";
+/** 틀리면 점수를 깎는 단계: 교과 4단계만. 심화·영재·올림피아드·단원 도전은 깎지 않는다 (T63) */
+const PENALTY_STAGES = new Set<AttemptStage>(["concept", "principle", "reallife", "apply"]);
+
+export type DailyProgress = { day: string; minutes: number; problems: number; goalMinutes: number; goalProblems: number; reached: boolean };
+
+/**
+ * 하루 공부량: 시간은 기록마다 푼 시간을 더하되 한 문제에 DAILY_GOAL.maxMinutesPerProblem 분까지만 센다.
+ * 문제 수는 그날 한 번이라도 답한 서로 다른 문제 수 (T63)
+ */
+export type AttemptTime = Pick<AttemptLite, "node_id" | "stage" | "problem_id" | "result" | "created_at" | "duration_ms">;
+
+export function dailyProgress(attempts: AttemptTime[], day: string): DailyProgress {
+  const capMs = DAILY_GOAL.maxMinutesPerProblem * 60_000;
+  let ms = 0;
+  const problems = new Set<string>();
+  for (const a of attempts) {
+    if (!counted(a) || localDay(new Date(a.created_at), TIME_ZONE) !== day) continue;
+    ms += Math.min(Math.max(0, a.duration_ms ?? 0), capMs);
+    problems.add(`${a.node_id}|${a.stage}|${a.problem_id}`);
+  }
+  const minutes = Math.floor(ms / 60_000);
+  return {
+    day,
+    minutes,
+    problems: problems.size,
+    goalMinutes: DAILY_GOAL.minutes,
+    goalProblems: DAILY_GOAL.problems,
+    reached: minutes >= DAILY_GOAL.minutes && problems.size >= DAILY_GOAL.problems,
+  };
+}
 
 /**
  * 기록 전체에서 받을 만한 포인트를 시간 순서로 계산한다 (같은 입력이면 항상 같은 결과).
@@ -86,6 +120,11 @@ export function deservedEvents({ attempts, progress, passRules, existing, now, c
     prev = d;
   }
 
+  // 오늘 목표 달성 판정용 (날짜별 누적)
+  const goalMs = new Map<string, number>();
+  const goalProblems = new Map<string, Set<string>>();
+  const capMs = DAILY_GOAL.maxMinutesPerProblem * 60_000;
+
   // 문제별·날짜별 상태
   const wrongBefore = new Set<string>(); // `${problem}|${day}` 에서 정답 전에 틀린 적 있음
   const tries = new Map<string, number>(); // `${node}|${stage}|${problem}|${day}` 시도 수
@@ -103,6 +142,14 @@ export function deservedEvents({ attempts, progress, passRules, existing, now, c
       if (bonus) push({ key: `streak${n}:${d}`, kind: `streak${n}` as EventKind, points: bonus, day: d, node_id: null });
     }
 
+    const ms = (goalMs.get(d) ?? 0) + Math.min(Math.max(0, a.duration_ms ?? 0), capMs);
+    goalMs.set(d, ms);
+    const gp = (goalProblems.get(d) ?? new Set<string>()).add(`${node}|${a.stage}|${a.problem_id}`);
+    goalProblems.set(d, gp);
+    if (ms >= DAILY_GOAL.minutes * 60_000 && gp.size >= DAILY_GOAL.problems) {
+      push({ key: `goal:${d}`, kind: "goal", points: POINTS.goalReached, day: d, node_id: null });
+    }
+
     if (a.stage === "challenge") {
       // 단원 도전: 문제당 한 번 80점. 다른 포인트(정답·다시 도전)는 주지 않는다 (T12 §6)
       if (a.result === "correct" && challengeProblems.has(`${node}:${a.problem_id}`)) push({ key: `challenge:${node}:${a.problem_id}`, kind: "challenge", points: POINTS.challengeSolved, day: d, node_id: node });
@@ -118,7 +165,13 @@ export function deservedEvents({ attempts, progress, passRules, existing, now, c
     tries.set(tryKey, n);
     const probDay = `${a.problem_id}|${d}`;
 
-    if (a.result === "wrong") wrongBefore.add(probDay);
+    if (a.result === "wrong") {
+      // 처음 틀린 한 번만 깎는다: 다시 도전하는 것은 손해가 없게 (T63)
+      if (PENALTY_STAGES.has(a.stage) && !wrongBefore.has(probDay)) {
+        push({ key: `wrong:${node}:${a.problem_id}:${d}`, kind: "wrong", points: -POINTS.wrongPenalty, day: d, node_id: node });
+      }
+      wrongBefore.add(probDay);
+    }
     if (isRight(a)) {
       const firstTry = !wrongBefore.has(probDay) && a.hint_level === 0;
       push({
@@ -175,17 +228,32 @@ export function deservedEvents({ attempts, progress, passRules, existing, now, c
   return out;
 }
 
-/** 이미 받은 것은 빼고, 하루 상한을 넘는 것은 그날 더 주지 않는다 */
-export function selectNewEvents(candidates: PointEvent[], existing: Pick<PointEvent, "key" | "day" | "points" | "kind">[]): PointEvent[] {
+const CAP_FREE = new Set<EventKind>(["challenge", "goal"]);
+
+/**
+ * 이미 받은 것은 빼고, 하루 상한을 넘는 것은 그날 더 주지 않는다.
+ * 차감(wrong)은 지갑(받은 점수 합 − 쓴·대기 점수)이 0 아래로 내려가지 않을 만큼만 깎는다 (T63).
+ * 깎을 것이 없으면 0점으로 기록해 나중에 다시 깎지 않는다.
+ */
+export function selectNewEvents(candidates: PointEvent[], existing: Pick<PointEvent, "key" | "day" | "points" | "kind">[], spentAndHeld = 0): PointEvent[] {
   const have = new Set(existing.map((e) => e.key));
   const dayTotal = new Map<string, number>();
-  for (const e of existing) if (e.kind !== "challenge") dayTotal.set(e.day, (dayTotal.get(e.day) ?? 0) + e.points);
+  for (const e of existing) if (!CAP_FREE.has(e.kind) && e.points > 0) dayTotal.set(e.day, (dayTotal.get(e.day) ?? 0) + e.points);
+  let wallet = existing.reduce((s, e) => s + e.points, 0) - spentAndHeld;
   const out: PointEvent[] = [];
   for (const c of candidates) {
     if (have.has(c.key)) continue;
-    if (c.kind === "challenge") {
-      // 단원 도전 포인트는 하루 상한에 넣지 않는다 (드물고 어려운 문제)
+    if (c.points < 0) {
+      const cut = Math.min(-c.points, Math.max(0, wallet));
+      wallet -= cut;
       have.add(c.key);
+      out.push({ ...c, points: cut === 0 ? 0 : -cut });
+      continue;
+    }
+    if (CAP_FREE.has(c.kind)) {
+      // 단원 도전·오늘 목표 달성은 하루 상한에 넣지 않는다
+      have.add(c.key);
+      wallet += c.points;
       out.push(c);
       continue;
     }
@@ -193,6 +261,7 @@ export function selectNewEvents(candidates: PointEvent[], existing: Pick<PointEv
     if (total + c.points > POINTS.dailyCap) continue;
     dayTotal.set(c.day, total + c.points);
     have.add(c.key);
+    wallet += c.points;
     out.push(c);
   }
   return out;
@@ -237,11 +306,13 @@ export function earnedBadges(events: (Pick<PointEvent, "kind"> & { key?: string 
   return out;
 }
 
-export type Balance = { earned: number; spent: number; held: number; available: number };
+/** earned = 받은 점수 합(레벨·XP, 차감해도 줄지 않음), deducted = 깎인 점수 합 */
+export type Balance = { earned: number; deducted: number; spent: number; held: number; available: number };
 
 export function balance(points: { points: number }[], requests: { cost: number; status: "pending" | "approved" | "declined" }[]): Balance {
-  const earned = points.reduce((s, e) => s + e.points, 0);
+  const earned = points.reduce((s, e) => s + Math.max(0, e.points), 0);
+  const deducted = points.reduce((s, e) => s - Math.min(0, e.points), 0);
   const spent = requests.filter((r) => r.status === "approved").reduce((s, r) => s + r.cost, 0);
   const held = requests.filter((r) => r.status === "pending").reduce((s, r) => s + r.cost, 0);
-  return { earned, spent, held, available: earned - spent - held };
+  return { earned, deducted, spent, held, available: Math.max(0, earned - deducted - spent - held) };
 }
