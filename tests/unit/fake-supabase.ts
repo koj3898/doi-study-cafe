@@ -26,6 +26,7 @@ class Query implements PromiseLike<Result> {
   private orderBy: { col: string; asc: boolean } | null = null;
   private lim: number | null = null;
   private single = false;
+  private defaultToNull = true;
 
   constructor(
     private db: FakeSupabase,
@@ -41,8 +42,9 @@ class Query implements PromiseLike<Result> {
     return this;
   }
   private conflict = ["child_id", "node_id"];
-  upsert(rows: Row | Row[], opts?: { onConflict?: string }) {
+  upsert(rows: Row | Row[], opts?: { onConflict?: string; defaultToNull?: boolean }) {
     if (opts?.onConflict) this.conflict = opts.onConflict.split(",");
+    this.defaultToNull = opts?.defaultToNull ?? true;
     this.op = "upsert";
     this.payload = rows;
     return this;
@@ -85,7 +87,15 @@ class Query implements PromiseLike<Result> {
     if (this.op === "upsert") {
       const col = this.db.missingColumn;
       if (col && ([this.payload].flat() as Row[]).some((r) => col in r)) return { data: null, error: new Error(`Could not find the '${col}' column of 'node_progress'`) };
-      for (const row of [this.payload].flat() as Row[]) {
+      let payload = [this.payload].flat() as Row[];
+      // 실제 PostgREST 처럼: 여러 행 upsert 에서 어떤 행에 없는 열은 defaultToNull(기본 true)이면 null 로 채운다
+      if (this.defaultToNull && payload.length > 1) {
+        const keys = [...new Set(payload.flatMap((r) => Object.keys(r)))];
+        payload = payload.map((r) => Object.fromEntries(keys.map((k) => [k, k in r ? r[k] : null])));
+      }
+      if (this.table === "node_progress" && payload.some((r) => "gifted_tier" in r && r.gifted_tier === null))
+        return { data: null, error: new Error('null value in column "gifted_tier" of relation "node_progress" violates not-null constraint') };
+      for (const row of payload) {
         const i = rows.findIndex((r) => this.conflict.every((c) => r[c] === row[c]));
         if (i >= 0) rows[i] = row;
         else rows.push(row);
