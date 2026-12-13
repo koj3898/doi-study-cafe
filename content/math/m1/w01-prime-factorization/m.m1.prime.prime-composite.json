@@ -1,0 +1,628 @@
+{
+  "id": "m.m1.prime.prime-composite",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "number-operation",
+  "title": "소수와 합성수",
+  "summary": "1 보다 큰 자연수 중에서 1 과 자기 자신만을 약수로 가지는 수를 소수, 1 보다 큰 자연수 중에서 소수가 아닌 수를 합성수라고 한다. 1 은 소수도 합성수도 아니다. 합성수는 약수가 3 개 이상이다.",
+  "prerequisites": [
+    "m.e5.divisor.meaning"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "1 보다 큰 자연수 중에서 약수가 **1 과 자기 자신뿐**인 수를 **소수**라고 해. 예: 2, 3, 5, 7"
+        },
+        {
+          "type": "text",
+          "md": "1 보다 큰 자연수 중에서 소수가 아닌 수는 **합성수**야. 합성수는 약수가 3 개 이상이야. **1 은 소수도 합성수도 아니야.**"
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "multi-answer",
+          "prompt": "10 이하의 자연수 중에서 소수를 모두 써 봐.",
+          "answer": {
+            "kind": "number-set",
+            "values": [
+              2,
+              3,
+              5,
+              7
+            ],
+            "exact": true
+          },
+          "hints": [
+            "약수가 꼭 2 개인 수를 찾아.",
+            "1 은 약수가 1 개뿐이야."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "1 은 어떤 수일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "소수",
+              "합성수",
+              "소수도 합성수도 아니다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "1 의 약수는 몇 개일까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "one-is-prime"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "다음 중 합성수를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "9",
+              "13",
+              "2"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "9 의 약수: 1, 3, 9."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "odd-as-prime"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "어떤 수가 소수인지 알려면 2, 3, 5, 7 … 같은 **작은 소수로 나누어 보면** 돼."
+        },
+        {
+          "type": "text",
+          "md": "한 번 곱해 그 수를 넘는 소수까지만 나눠 보면 충분해. 예: 7 × 7 = 49 이니, 49 보다 작은 수는 2, 3, 5 로만 나누어 보면 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "20 이하의 자연수 중에서 소수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "2, 3, 5, 7, 11, 13, 17, 19.",
+            "1 은 빼야 해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9,
+              "misconception": "one-is-prime"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "다음 중 소수를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "91",
+              "57",
+              "53"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "91 = 7 × 13.",
+            "57 = 3 × 19."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "odd-as-prime"
+            },
+            {
+              "value": 1,
+              "misconception": "odd-as-prime"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "2 를 뺀 짝수는 모두 합성수인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "2 를 뺀 짝수는 1, 2, 자기 자신을 약수로 가진다고 했나요?",
+              "그래서 약수가 3 개 이상이라 합성수라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "인터넷 보안처럼 소수는 생활 곳곳에서 쓰여."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "사물함 번호 1 번부터 30 번 중에서 번호가 소수인 사물함은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "2, 3, 5, 7, 11, 13, 17, 19, 23, 29."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 11,
+              "misconception": "one-is-prime"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "공책 29 권을 남김없이 똑같이 나누어 묶으려고 해. 1 권씩이나 29 권 전부를 한 묶음으로 하는 것 말고 다른 방법이 있을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "없다",
+              "2 권씩 묶는다",
+              "3 권씩 묶는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "29 의 약수를 생각해 봐.",
+            "29 는 소수야."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "올해 나이가 소수인 사람이 있어. 2 년 뒤에도 나이가 소수이고, 지금 나이는 10 살보다 많고 20 살보다 적어. 지금 나이로 가능한 것 중 가장 작은 나이는 몇 살일까?",
+          "answer": {
+            "kind": "number",
+            "value": 11
+          },
+          "hints": [
+            "11, 13, 17, 19 중에서 찾아.",
+            "11 + 2 = 13 은 소수."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "소수의 성질을 써서 조건에 맞는 수를 찾아봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "두 소수의 합이 15 일 때, 두 소수의 곱은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 26
+          },
+          "hints": [
+            "홀수가 되려면 하나는 짝수 소수 2.",
+            "2 + 13 = 15."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "30 보다 크고 50 보다 작은 소수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "31, 37, 41, 43, 47."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "다음 중 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "가장 작은 소수는 2 이다",
+              "모든 소수는 홀수이다",
+              "1 은 가장 작은 소수이다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "odd-as-prime"
+            },
+            {
+              "value": 2,
+              "misconception": "one-is-prime"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "50 이하의 자연수 중에서 약수가 정확히 3 개인 수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "약수가 3 개인 수는 소수를 두 번 곱한 수.",
+            "4, 9, 25, 49."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "두 자리 자연수 중에서 각 자리 숫자를 바꾸어도 소수인 소수는 모두 몇 개일까? (예: 13 과 31)",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "11, 13, 17, 31, 37, 71, 73, 79, 97.",
+            "11 처럼 바꾸어도 같은 수도 세."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**에라토스테네스의 체**로 소수를 골라내 보자. 2 를 남기고 2 의 배수를 지우고, 3 을 남기고 3 의 배수를 지우고 … 이렇게 계속해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "1 부터 100 까지 수에서 1 을 지우고, 2, 3, 5, 7 은 남기고 그 배수를 모두 지우면 남는 수는 모두 소수야. 1 부터 100 까지 소수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "1 부터 50 까지 수에서 1 을 지우고 2 의 배수(2 는 남김)와 3 의 배수(3 은 남김)를 지웠어. 지워지지 않고 남은 수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "2 의 배수 25 개 중 24 개, 3 의 배수 16 개 중 15 개를 지워.",
+            "6 의 배수 8 개는 두 번 셌어."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "에라토스테네스의 체",
+      "md": "약 2200 년 전 그리스의 에라토스테네스는 수를 늘어놓고 작은 소수의 배수를 차례로 지워 소수만 남기는 방법을 생각해 냈어. 체로 모래를 걸러 내는 것 같다고 해서 '에라토스테네스의 체'라고 불러.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "소수로 지키는 비밀번호",
+      "md": "인터넷 쇼핑이나 메신저의 암호에는 아주 큰 소수 두 개를 곱한 수가 쓰여. 두 소수를 곱하기는 쉽지만, 곱한 결과만 보고 원래 두 소수를 찾기는 컴퓨터로도 무척 오래 걸리기 때문이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "소수 계단",
+      "md": "2, 3, 5, 7, 11 … 소수를 차례로 적고 이웃한 두 소수의 차를 적어 봐. 차가 2 인 짝(쌍둥이 소수)을 100 까지 몇 쌍 찾을 수 있을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "one-is-prime",
+      "description": "1 을 소수로 생각함",
+      "hint": "소수는 약수가 꼭 2 개(1 과 자기 자신)인 수라는 뜻으로 돌아가 1 의 약수 개수를 세어 보게 한다."
+    },
+    {
+      "id": "odd-as-prime",
+      "description": "홀수는 모두 소수, 짝수는 모두 합성수라고 생각함",
+      "hint": "9, 15, 21 처럼 약수가 3 개 이상인 홀수와, 약수가 2 개뿐인 짝수 2 를 직접 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "소수의 **짝**을 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "차가 2 인 두 소수를 쌍둥이 소수라고 해(예: 3 과 5). 50 이하에서 쌍둥이 소수는 모두 몇 쌍일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "(3, 5), (5, 7) 부터 찾아.",
+              "(11, 13), (17, 19), (29, 31), (41, 43).",
+              "모두 세어 봐."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "(3,5), (5,7), (11,13), (17,19), (29,31), (41,43) → **6** 쌍."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "서로 다른 세 소수의 합이 20 이야. 세 소수의 곱이 가장 클 때, 그 곱은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 154
+            },
+            "hints": [
+              "홀수 세 개를 더하면 홀수라 20 이 될 수 없어.",
+              "그러니 한 소수는 2, 나머지 두 소수의 합은 18.",
+              "(5, 13) 과 (7, 11) 을 비교해 봐."
+            ],
+            "tags": [
+              "number-theory",
+              "logic"
+            ],
+            "solution": "2 × 5 × 13 = 130, 2 × 7 × 11 = 154 → **154**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "두 자리 소수 중에서 일의 자리 숫자가 될 수 있는 수를 모두 더하면 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "일의 자리가 짝수면 2 의 배수.",
+              "일의 자리가 5 면 5 의 배수.",
+              "1, 3, 7, 9 만 남아."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "1 + 3 + 7 + 9 = **20**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "소수로 **나타내어** 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "30 을 두 소수의 합으로 나타내는 방법은 모두 몇 가지일까? (7 + 23 과 23 + 7 은 같은 방법으로 봐.)",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "작은 소수부터 30 에서 빼 봐.",
+              "7 + 23, 11 + 19, 13 + 17.",
+              "2 + 28, 3 + 27, 5 + 25 는 안 돼."
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "**3** 가지."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "어떤 소수에 10 을 더해도, 20 을 더해도 모두 소수가 된대. 이런 소수 중 가장 작은 수는 무엇일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "2 부터 차례로 넣어 봐.",
+              "2 + 10 = 12 는 소수가 아니야.",
+              "3 + 10 = 13, 3 + 20 = 23."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**3**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "100 보다 작은 자연수 중에서 소수 3 개의 곱으로 나타낼 수 있는 가장 큰 수는 무엇일까? (같은 소수를 여러 번 곱해도 돼.)",
+            "answer": {
+              "kind": "number",
+              "value": 99
+            },
+            "hints": [
+              "99 부터 거꾸로 소인수분해해 봐.",
+              "99 = 3 × 33 = 3 × 3 × 11.",
+              "곱한 소수가 정확히 3 개인지 확인해."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "99 = 3 × 3 × 11 → **99**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! 소수는 **끝이 없을까?**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "소수 2, 3, 5 를 모두 곱하고 1 을 더한 수 31 은 2, 3, 5 중 어느 것으로 나누어도 나머지가 1 이야. 2, 3, 5, 7 을 모두 곱하고 1 을 더한 수를 7 로 나눈 나머지는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "2 × 3 × 5 × 7 = 210.",
+              "211 ÷ 7.",
+              "210 은 7 의 배수."
+            ],
+            "tags": [
+              "proof",
+              "number-theory"
+            ],
+            "solution": "211 = 7 × 30 + **1**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "5 보다 큰 소수를 6 으로 나눈 나머지가 될 수 있는 수를 모두 더하면 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "나머지가 0, 2, 4 면 2 의 배수.",
+              "나머지가 3 이면 3 의 배수.",
+              "1 과 5 만 남아."
+            ],
+            "tags": [
+              "proof",
+              "number-theory"
+            ],
+            "solution": "1 + 5 = **6**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "p, p + 2, p + 4 가 모두 소수인 자연수 p 는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "세 수를 3 으로 나눈 나머지를 생각해 봐.",
+              "세 수 중 하나는 꼭 3 의 배수.",
+              "그 수가 3 자신이어야 해: p = 3."
+            ],
+            "tags": [
+              "proof",
+              "logic"
+            ],
+            "solution": "3, 5, 7 뿐 → **1** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

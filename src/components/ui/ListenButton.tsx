@@ -15,6 +15,8 @@ function bestVoice(): SpeechSynthesisVoice | null {
 export function toSpeech(text: string): string {
   return text
     .replace(/\\frac\{(\d+)\}\{(\d+)\}/g, "$2분의 $1")
+    // 거듭제곱 (T40): 2^3, 2^{10} → 2의 3제곱
+    .replace(/([0-9a-z])\^\{?(\d+)\}?/g, "$1의 $2제곱")
     .replace(/[$*_`#]/g, "")
     .replace(/\\times/g, " 곱하기 ")
     .replace(/\\div/g, " 나누기 ")

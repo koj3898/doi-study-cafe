@@ -1,0 +1,571 @@
+{
+  "id": "m.m1.prime.factorize",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "number-operation",
+  "title": "거듭제곱과 소인수분해",
+  "summary": "같은 수를 여러 번 곱한 것을 간단히 나타낸 것을 거듭제곱이라고 하며, 2 × 2 × 2 = 2^3 에서 2 를 밑, 3 을 지수라고 한다. 자연수의 약수 중에서 소수인 것을 소인수라 하고, 1 보다 큰 자연수를 소인수만의 곱으로 나타내는 것을 소인수분해라고 한다. 소인수분해한 결과는 곱하는 순서를 생각하지 않으면 한 가지뿐이다.",
+  "prerequisites": [
+    "m.m1.prime.prime-composite",
+    "m.e5.mixed.mul-div"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "같은 수를 여러 번 곱한 것을 **거듭제곱**으로 나타내. $2 \\times 2 \\times 2 = 2^3$ 에서 2 는 **밑**, 3 은 **지수**야."
+        },
+        {
+          "type": "text",
+          "md": "약수 중에서 소수인 것을 **소인수**라고 해. 12 의 약수 1, 2, 3, 4, 6, 12 중 소인수는 2, 3."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$2^4$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 16
+          },
+          "hints": [
+            "$2^4 = 2 \\times 2 \\times 2 \\times 2$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "power-as-product"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$3 \\times 3 \\times 3 \\times 3 = 3^□$ 일 때 □ 안의 수는 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "3 을 몇 번 곱했는지 세어 봐."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "multi-answer",
+          "prompt": "18 의 소인수를 모두 써 봐.",
+          "answer": {
+            "kind": "number-set",
+            "values": [
+              2,
+              3
+            ],
+            "exact": true
+          },
+          "hints": [
+            "18 의 약수: 1, 2, 3, 6, 9, 18.",
+            "그중 소수만 골라."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**소인수분해**는 자연수를 소인수만의 곱으로 나타내는 거야. 작은 소수부터 계속 나누어 봐."
+        },
+        {
+          "type": "text",
+          "md": "$72 = 2 \\times 36 = 2 \\times 2 \\times 18 = \\cdots = 2^3 \\times 3^2$. 곱하는 순서를 빼면 결과는 한 가지뿐이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$60 = 2^a \\times 3 \\times 5$ 일 때, a 는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "60 ÷ 2 = 30, 30 ÷ 2 = 15.",
+            "15 = 3 × 5."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "36 을 소인수분해한 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$2^2 \\times 3^2$",
+              "$4 \\times 9$",
+              "$2 \\times 18$"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "4, 9, 18 은 소수가 아니야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "factor-not-prime"
+            },
+            {
+              "value": 2,
+              "misconception": "factor-not-prime"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "$4 \\times 9$ 가 36 의 소인수분해가 아닌 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "4 와 9 가 소수가 아니라고 했나요?",
+              "소인수분해는 소수만의 곱이어야 한다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 배씩 늘어나거나 반씩 접는 일은 거듭제곱으로 나타내기 좋아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "세균 1 마리가 1 시간마다 2 배로 늘어나. 5 시간 뒤에는 몇 마리가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 32
+          },
+          "hints": [
+            "$2^5$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "power-as-product"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "종이 한 장을 반으로 6 번 접으면 종이는 몇 겹이 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 64
+          },
+          "hints": [
+            "한 번 접을 때마다 2 배.",
+            "$2^6$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 12,
+              "misconception": "power-as-product"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "자물쇠 비밀번호는 $2^3 \\times 3^2 \\times 5$ 를 계산한 수야. 비밀번호는 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 360
+          },
+          "hints": [
+            "8 × 9 × 5."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "소인수분해로 **제곱인 수**를 만들어 보자. 어떤 자연수를 두 번 곱한 수는 소인수분해하면 지수가 모두 짝수야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$540 = 2^a \\times 3^b \\times 5^c$ 일 때, a + b + c 는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "540 = 2 × 2 × 135.",
+            "135 = 3 × 3 × 3 × 5."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$2^a = 128$ 일 때, a 는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "2 를 몇 번 곱하면 128 일까?"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "48 에 가장 작은 자연수를 곱해서 어떤 자연수를 두 번 곱한 수(제곱인 수)가 되게 하려고 해. 곱할 수는 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "$48 = 2^4 \\times 3$.",
+            "지수가 모두 짝수가 되게 해."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "90 을 가장 작은 자연수로 나누어서 어떤 자연수를 두 번 곱한 수(제곱인 수)가 되게 하려고 해. 나눌 수는 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "$90 = 2 \\times 3^2 \\times 5$.",
+            "지수가 홀수인 소인수를 없애."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "210 의 소인수를 모두 더하면 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 17
+          },
+          "hints": [
+            "210 = 2 × 3 × 5 × 7."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "큰 수도 소인수분해로 간단히 다룰 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$2^{10}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1024
+          }
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "1 × 2 × 3 × … × 10 을 소인수분해하면 $2^a \\times 3^b \\times 5^c \\times 7$ 이야. a 는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "2, 4, 6, 8, 10 에서 2 가 몇 번 나오는지 세어 봐.",
+            "1 + 2 + 1 + 3 + 1."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "컴퓨터는 2 의 거듭제곱을 좋아해",
+      "md": "컴퓨터는 켜짐과 꺼짐 두 가지로 모든 것을 기억해. 그래서 저장 공간이 1024 (= 2^10), 2048, 4096 처럼 2 의 거듭제곱으로 늘어나는 일이 많아.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "소인수 나무",
+      "md": "큰 수를 맨 위에 적고 두 수의 곱으로 가지를 쳐 내려가 봐. 소수가 나오면 동그라미를 쳐. 120 을 10 × 12 로 시작해도, 2 × 60 으로 시작해도 끝에 남는 동그라미는 똑같을까? 직접 해 보자!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "power-as-product",
+      "description": "거듭제곱 2^3 을 2 × 3 으로 계산함",
+      "hint": "2^3 은 2 를 3 번 곱한 2 × 2 × 2 라는 것을 곱셈식으로 풀어 쓰게 한다."
+    },
+    {
+      "id": "factor-not-prime",
+      "description": "소인수분해를 소수가 아닌 수의 곱(예: 4 × 3)에서 멈춤",
+      "hint": "곱한 수 하나하나가 모두 소수인지 확인하고, 아니면 더 나누게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "거듭제곱의 **끝자리**를 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$2^{10}$ 의 일의 자리 숫자는 무엇일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "2, 4, 8, 16, 32 … 일의 자리를 적어 봐.",
+              "2, 4, 8, 6 이 되풀이돼.",
+              "10 번째는 되풀이에서 두 번째."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "2, 4, 8, 6 반복 → **4**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$3^{20}$ 의 일의 자리 숫자는 무엇일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "3, 9, 27, 81 … 일의 자리를 적어 봐.",
+              "3, 9, 7, 1 이 되풀이돼.",
+              "20 은 4 로 나누어떨어져."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "3, 9, 7, 1 반복 → **1**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "1 × 2 × 3 × … × 10 을 계산하면 끝에 0 이 몇 개 연달아 붙을까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "끝의 0 하나는 2 × 5 하나.",
+              "5 는 5 와 10 에서 두 번 나와.",
+              "2 는 충분히 많아."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**2** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "소인수의 **개수**를 세어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "1 × 2 × 3 × … × 20 을 소인수분해할 때 2 의 지수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 18
+            },
+            "hints": [
+              "2 의 배수 10 개.",
+              "4 의 배수 5 개, 8 의 배수 2 개, 16 의 배수 1 개가 2 를 더 가져.",
+              "10 + 5 + 2 + 1."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**18**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "서로 다른 소인수를 3 개 가진 자연수 중 가장 작은 수는 무엇일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "가장 작은 소수 세 개를 써.",
+              "2, 3, 5.",
+              "2 × 3 × 5."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**30**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "$2^a \\times 3^b = 288$ 일 때, a + b 는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "288 ÷ 2 를 계속해 봐.",
+              "288 = 32 × 9.",
+              "$2^5 \\times 3^2$."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "5 + 2 = **7**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **0 의 개수**와 **제곱·세제곱**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "1 × 2 × 3 × … × 25 를 계산하면 끝에 0 이 몇 개 연달아 붙을까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "5 의 배수가 몇 개인지 세어 봐: 5 개.",
+              "25 = 5 × 5 는 5 를 하나 더 가져.",
+              "2 는 5 보다 많아."
+            ],
+            "tags": [
+              "number-theory",
+              "proof"
+            ],
+            "solution": "5 + 1 = **6** 개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "1 보다 큰 자연수 중에서, 어떤 자연수를 두 번 곱한 수이면서 동시에 어떤 자연수를 세 번 곱한 수인 가장 작은 수는 무엇일까?",
+            "answer": {
+              "kind": "number",
+              "value": 64
+            },
+            "hints": [
+              "소인수분해했을 때 지수가 2 의 배수이면서 3 의 배수여야 해.",
+              "지수는 6 의 배수.",
+              "$2^6$."
+            ],
+            "tags": [
+              "number-theory",
+              "logic"
+            ],
+            "solution": "$2^6 = 8^2 = 4^3$ → **64**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "1 × 2 × 3 × … × n 이 $2^4$ 으로 나누어떨어지는 가장 작은 자연수 n 은 무엇일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "n = 4 까지 곱하면 2 의 지수는 3.",
+              "5 는 2 를 더하지 않아.",
+              "6 = 2 × 3 이 2 를 하나 더해."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
