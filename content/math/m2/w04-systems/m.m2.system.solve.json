@@ -1,0 +1,632 @@
+{
+  "id": "m.m2.system.solve",
+  "version": "0.2",
+  "subject": "math",
+  "grade": "m2",
+  "domain": "change-relation",
+  "title": "연립일차방정식의 풀이",
+  "summary": "연립방정식은 한 미지수를 없애 일차방정식으로 바꾸어 푼다. 한 식을 다른 식에 대입하면 대입법, 계수를 맞춘 두 식을 더하거나 빼면 가감법이다. 괄호는 먼저 풀고, 계수가 소수·분수이면 모든 항에 같은 수를 곱해 정수로 고친다. A = B = C 꼴은 두 식을 골라 연립방정식으로 만든다.",
+  "prerequisites": [
+    "m.m2.system.meaning",
+    "m.m2.expr.mixed"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**가감법**: 한 미지수의 계수의 절댓값을 같게 만든 뒤 두 식을 더하거나 빼서 없애.  \nx + y = 7, x − y = 3 → 더하면 2x = 10"
+        },
+        {
+          "type": "text",
+          "md": "**대입법**: 한 식을 y = (x 의 식) 으로 바꿔 다른 식에 넣어.  \ny = 2x, x + y = 9 → x + 2x = 9"
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "연립방정식 x + y = 7, x − y = 3 의 해에서 x 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "두 식을 더해.",
+            "2x = 10."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "연립방정식 y = 2x, x + y = 9 의 해에서 y 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "x + 2x = 9 → x = 3.",
+            "y = 2x."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "연립방정식 2x + y = 8, 3x − y = 7 의 해에서 x 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "y 의 계수가 +1, −1.",
+            "더하면 5x = 15."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 식을 **뺄 때**는 빼는 식의 **모든 항**의 부호가 바뀌어. (2x + 3y) − (2x − y) = 4y"
+        },
+        {
+          "type": "text",
+          "md": "계수를 맞추려고 곱할 때도 **상수항까지 모든 항**에 곱해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "연립방정식 2x + 3y = 13, 2x − y = 1 의 해에서 y 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "두 식을 빼면 x 가 없어져.",
+            "3y − (−y) = 4y.",
+            "4y = 12."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "system-subtract-sign"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "연립방정식 x + 2y = 7, 3x − y = 0 의 해에서 y 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "첫 식에 3 을 곱해: 3x + 6y = 21 (7 에도 곱해).",
+            "두 식을 빼면 7y = 21.",
+            "x = 1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "system-multiply-partial"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "연립방정식 x + y = 5, 2x − y = 4 를 가감법으로 푸는 과정을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "y 의 계수가 1 과 −1 이라 두 식을 더하면 y 가 없어진다고 했나요?",
+              "3x = 9, x = 3 을 구했나요?",
+              "x = 3 을 한 식에 넣어 y = 2 를 구해 해 (3, 2) 를 답했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "물건값 두 가지를 모를 때 **조합 두 개의 가격**을 알면 하나씩 값을 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "사과 2 개와 배 1 개는 3200 원, 사과 1 개와 배 1 개는 2200 원이야. 사과 한 개의 값은?",
+          "answer": {
+            "kind": "number",
+            "value": 1000
+          },
+          "hints": [
+            "두 식을 빼면 배가 없어져.",
+            "사과 1 개 = 3200 − 2200."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1200,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "볼펜 3 자루와 공책 2 권은 4100 원, 볼펜 1 자루와 공책 2 권은 2700 원이야. 공책 한 권의 값은?",
+          "answer": {
+            "kind": "number",
+            "value": 1000
+          },
+          "hints": [
+            "두 식을 빼면 볼펜 2 자루 = 1400 원.",
+            "볼펜 1 자루 = 700 원.",
+            "2700 − 700 = 2000 원이 공책 2 권."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 700,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "주차장에 자동차와 오토바이가 모두 30 대 있고 바퀴는 모두 100 개야. 오토바이는 몇 대일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "오토바이 x, 자동차 y: x + y = 30, 2x + 4y = 100.",
+            "첫 식에 2 를 곱해 빼."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20,
+              "misconception": "answer-wrong-quantity"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "괄호는 먼저 풀고, 소수면 10, 분수면 분모의 최소공배수를 **모든 항**에 곱해. A = B = C 꼴은 A = C, B = C 처럼 두 식으로 나눠."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "연립방정식 2(x + y) − y = 7, 3x − 2(x − y) = 8 의 해에서 xy 의 값은?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "괄호를 풀면 2x + y = 7, x + 2y = 8.",
+            "x = 2, y = 3."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "연립방정식 $\\frac{x}{2} + \\frac{y}{3} = 2$, $\\frac{x}{4} - \\frac{y}{6} = 0$ 의 해에서 y 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "첫 식 × 6: 3x + 2y = 12 (2 에도 곱해).",
+            "둘째 식 × 12: 3x − 2y = 0.",
+            "더하면 6x = 12."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "연립방정식 0.2x + 0.3y = 1.3, 0.5x − 0.1y = 0.7 의 해에서 y 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "두 식에 10 을 곱해: 2x + 3y = 13, 5x − y = 7.",
+            "y = 5x − 7 을 대입해.",
+            "17x = 34."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "방정식 x + y = 2x − y = 6 의 해에서 x − y 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "x + y = 6, 2x − y = 6 으로 나눠.",
+            "더하면 3x = 12.",
+            "x = 4, y = 2."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "연립방정식 ax + by = 7, bx + ay = 8 의 해가 x = 2, y = 1 일 때 a − b 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "2a + b = 7, 2b + a = 8.",
+            "a, b 에 대한 연립방정식으로 풀어.",
+            "a = 2, b = 3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 4,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 식이 **같은 직선의 식**(한 식이 다른 식의 배수)이면 해가 무수히 많고, x, y 의 계수는 같은 비율인데 상수항만 다르면 해가 없어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "연립방정식 x + 2y = 3, 2x + 4y = 6 의 해를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "해가 한 쌍이다",
+              "해가 무수히 많다",
+              "해가 없다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "첫 식에 2 를 곱하면 둘째 식과 같아."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "연립방정식 x + y = 2, 2x + 2y = 5 의 해를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "해가 한 쌍이다",
+              "해가 무수히 많다",
+              "해가 없다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "첫 식에 2 를 곱하면 2x + 2y = 4.",
+            "2x + 2y 가 4 이면서 5 일 수 있을까?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 0,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "GPS 와 연립방정식",
+      "md": "휴대폰 GPS 는 여러 위성까지의 거리를 재서 내 위치를 구해. 모르는 값(위치의 좌표, 시계 오차)이 여러 개라 위성 신호마다 식을 하나씩 세워 연립방정식을 푸는 셈이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "잘못 본 계수",
+      "md": "연립방정식을 풀 때 한 사람은 첫째 식의 계수를, 다른 사람은 둘째 식의 계수를 잘못 봤어. 그래도 두 사람이 구한 해를 합치면 원래 계수를 알아낼 수 있어. 어떻게 가능한지 생각해 봐!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "system-subtract-sign",
+      "description": "두 식을 뺄 때 빼는 식의 일부 항만 부호를 바꿈",
+      "hint": "빼는 식 전체를 괄호로 묶고 모든 항의 부호를 바꿔 다시 적게 한다."
+    },
+    {
+      "id": "system-multiply-partial",
+      "description": "계수를 맞추려고 식에 수를 곱할 때 상수항이나 한 항에 곱하지 않음",
+      "hint": "곱하는 식의 모든 항에 화살표를 그려 같은 수를 곱하게 한다."
+    },
+    {
+      "id": "answer-wrong-quantity",
+      "description": "x 나 y 로 놓은 값 중 묻지 않은 것을 답함",
+      "hint": "문제에서 묻는 것에 밑줄을 긋고, 답이 그 값인지 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "풀고 나서 **식의 값**을 구해 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "x + y = 10, x − y = 4 일 때 $x^2 - y^2$ 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 40,
+              "signed": true
+            },
+            "hints": [
+              "먼저 x, y 를 구해.",
+              "x = 7, y = 3.",
+              "49 − 9."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**40** ((x + y)(x − y) = 10 × 4 로 봐도 돼)."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "두 연립방정식 x + y = 5, ax − y = 7 과 2x − y = 4, x + by = 1 의 해가 같을 때 a + b 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "a, b 가 없는 두 식 x + y = 5, 2x − y = 4 를 먼저 풀어.",
+              "x = 3, y = 2.",
+              "3a − 2 = 7, 3 + 2b = 1."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "a = 3, b = −1 → **2**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "x : y = 2 : 3 이고 x + y = 15 일 때 xy 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 54,
+              "signed": true
+            },
+            "hints": [
+              "x : y = 2 : 3 → 3x = 2y.",
+              "x + y = 15 와 연립.",
+              "x = 6, y = 9."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**54**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "**거꾸로** 계수를 찾아봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "연립방정식 ax + y = 7, 2x + by = 8 을 푸는데 민이는 a 를 잘못 보아 x = 3, y = 1 을, 준이는 b 를 잘못 보아 x = 1, y = 2 를 얻었어. a + b 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 7,
+              "signed": true
+            },
+            "hints": [
+              "민이는 a 만 잘못 봤으니 둘째 식은 맞아: 6 + b = 8.",
+              "준이는 b 만 잘못 봤으니 첫째 식은 맞아: a + 2 = 7.",
+              "b = 2, a = 5."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**7**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "x + y = 5, y + z = 7, z + x = 8 일 때 xyz 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 30,
+              "signed": true
+            },
+            "hints": [
+              "세 식을 모두 더하면 2(x + y + z) = 20.",
+              "x + y + z = 10.",
+              "z = 5, x = 3, y = 2."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "3 × 2 × 5 = **30**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "방정식 2x + 3y = 3x + 2y = 10 의 해에서 x + y 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "2x + 3y = 10, 3x + 2y = 10.",
+              "두 식을 빼면 x = y.",
+              "5x = 10."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "x = y = 2 → **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "영재 도전! **해의 모양**을 조절해."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "연립방정식 x + 2y = 5, 2x + ay = 6 의 해가 없을 때 a 의 값은? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "첫 식 × 2: 2x + 4y = 10.",
+              "x 의 계수가 같아졌어.",
+              "y 의 계수도 같으면 10 = 6 이 되어 해가 없어."
+            ],
+            "tags": [
+              "logic",
+              "proof"
+            ],
+            "solution": "a = **4**."
+          },
+          {
+            "id": "g3-2",
+            "type": "fraction",
+            "prompt": "연립방정식 2x + y = a + 1, x − y = −a 의 해에서 x 와 y 의 비가 1 : 2 일 때 a 의 값을 기약분수로 나타내 봐. (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                3
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true,
+              "signed": true
+            },
+            "hints": [
+              "y = 2x 를 두 식에 넣어.",
+              "4x = a + 1, −x = −a.",
+              "x = a 이므로 4a = a + 1."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "a = **$\\frac{1}{3}$**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "각 자리 숫자의 합이 11 인 두 자리 자연수가 있어. 십의 자리와 일의 자리 숫자를 바꾼 수는 처음 수보다 27 커. 처음 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 47
+            },
+            "hints": [
+              "십의 자리 a, 일의 자리 b: a + b = 11.",
+              "(10b + a) − (10a + b) = 27 → b − a = 3.",
+              "a = 4, b = 7."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 74,
+                "misconception": "digit-place-swap"
+              }
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**47**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
