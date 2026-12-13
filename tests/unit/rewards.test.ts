@@ -139,6 +139,10 @@ describe("잔액", () => {
 });
 
 describe("오답 차감 (T63)", () => {
+  it("정책 시행 전 오답은 소급해서 깎지 않는다", () => {
+    const es = run([a({ result: "wrong", created_at: "2026-12-13T14:59:59.999Z" })]);
+    expect(es.some((e) => e.kind === "wrong")).toBe(false);
+  });
   it("같은 문제를 여러 번 틀려도 그날 처음 한 번만 깎는다", () => {
     const es = run([a({ result: "wrong" }), a({ result: "wrong", created_at: at("2027-03-10", "10:01") }), a({ result: "wrong", created_at: at("2027-03-10", "10:02") })]);
     expect(es.filter((e) => e.kind === "wrong")).toHaveLength(1);

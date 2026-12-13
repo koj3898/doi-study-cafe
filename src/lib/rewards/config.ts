@@ -27,6 +27,9 @@ export const LEVEL_NAMES = ["씨앗", "새싹", "잎새", "꽃봉오리", "꽃",
 /** 오늘 목표 (T63). 시간은 문제마다 실제 푼 시간을 더하되 한 문제에 maxMinutesPerProblem 분까지만 센다 */
 export const DAILY_GOAL = { minutes: 60, problems: 20, maxMinutesPerProblem: 5 } as const;
 
+/** 이 시각 이후에 제출한 오답부터 차감한다. 배포 전 기록은 소급 차감하지 않는다. */
+export const PENALTY_EFFECTIVE_AT = "2026-12-14T00:00:00+09:00";
+
 /** 보호자가 정하는 보상 가격 단위 (T63) */
 export const REWARD_COST_STEP = 1000;
 
