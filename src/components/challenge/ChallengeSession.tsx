@@ -1,5 +1,6 @@
 "use client";
 
+import { hasSummary } from "@/lib/rewards/labels";
 import Link from "next/link";
 import { useState } from "react";
 import type { ChallengeSubmit } from "@/app/actions/challenge";
@@ -65,7 +66,7 @@ export function ChallengeSession({ title, intro, problems, solved: solvedInit, t
     if (r.status === "correct") {
       setSolved((s) => [...new Set([...s, problem.id])]);
       if (r.solution) setSolutions((m) => ({ ...m, [problem.id]: r.solution as string }));
-      if (r.summary && (r.summary.gainedTotal > 0 || r.summary.newBadges.length > 0)) setSummary(r.summary);
+      if (r.summary && hasSummary(r.summary)) setSummary(r.summary);
     } else if (r.status === "wrong") {
       setResponse(null);
       setWrongKey((k) => k + 1);

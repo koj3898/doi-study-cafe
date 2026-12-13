@@ -38,3 +38,6 @@ export function groupGained(gained: { kind: EventKind; points: number }[]) {
   }
   return [...map.entries()].map(([kind, v]) => ({ kind, label: KIND_LABEL[kind], ...v }));
 }
+
+/** 완료 화면을 보여 줄지: 점수 변화(깎인 것 포함)나 새 배지가 있으면 보여 준다 (T63) */
+export const hasSummary = (s: { gained: unknown[]; newBadges: unknown[] }) => s.gained.length > 0 || s.newBadges.length > 0;

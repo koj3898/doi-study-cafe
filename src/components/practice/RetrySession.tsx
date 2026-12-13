@@ -48,6 +48,8 @@ export function RetrySession({ items, store, onDone }: Props) {
       durationMs: startedAt.current ? Date.now() - startedAt.current : 0,
       createdAt: new Date().toISOString(),
     });
+    // 다음 기록은 이번 확인 뒤부터 잰다: 다시 도전한 시간이 겹쳐 세지지 않게 (T63)
+    if (startedAt.current) startedAt.current = Date.now();
     if (result.status === "correct" || result.status === "self") setSolvedCount((n) => n + 1);
   };
 
