@@ -72,3 +72,10 @@ test("좌표평면: 점 이름과 좌표, 그래프가 보인다 (T44)", async (
   await expect(life.getByTestId("coord-polyline")).toHaveCount(1);
   await expect(life.getByText("시간(분)")).toBeVisible();
 });
+
+test("좌표평면: 모눈·축 없이 도형 그림으로 쓴다 (T45)", async ({ page }) => {
+  const demo = page.getByTestId("demo-coord-figure");
+  await expect(demo.getByTestId("coord-polyline")).toHaveCount(2);
+  await expect(demo.getByTestId("coord-text")).toHaveText("40°");
+  await expect(demo.getByTestId("coord-plane")).toHaveAttribute("aria-label", /^도형 그림/);
+});

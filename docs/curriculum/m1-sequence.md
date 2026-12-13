@@ -70,3 +70,14 @@
 | 4 | m.m1.coord.inverse | 반비례 관계와 그래프 | 3 |
 
 좌표평면 그림은 시각 도구 `coord-plane` 으로 그린다(점·꺾은선·정비례/반비례 곡선, 생활 그래프는 축 이름과 눈금 간격).
+
+## 6단원 기본 도형 노드
+
+| # | 노드 ID | 이름 | 선수 노드 |
+| --- | --- | --- | --- |
+| 1 | m.m1.fig.basics | 점, 선, 면 | m.e6.solid.prism-pyramid |
+| 2 | m.m1.fig.angles | 각과 맞꼭지각, 수직과 수선 | 1 |
+| 3 | m.m1.fig.position | 위치 관계 | 2 |
+| 4 | m.m1.fig.parallel | 동위각과 엇각, 평행선의 성질 | 2 |
+
+도형 그림은 `coord-plane` 에 `grid: false, axes: false` 와 `texts`(각의 크기·직선 이름)를 써서 그린다. 공간 도형은 그림 대신 꼭짓점 이름 약속을 문장에 쓴다(예: 직육면체 ABCD-EFGH, A 아래 E).

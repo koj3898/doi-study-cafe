@@ -135,6 +135,9 @@ export default function UiGallery() {
         <Card data-testid="demo-coord-life">
           <VisualRenderer block={{ type: "visual", tool: "coord-plane", config: { xMin: 0, xMax: 60, yMin: 0, yMax: 3000, xStep: 10, yStep: 500, xLabel: "시간(분)", yLabel: "거리(m)", polylines: [{ points: [[0, 0], [20, 1500], [30, 1500], [60, 3000]] }] } }} />
         </Card>
+        <Card data-testid="demo-coord-figure">
+          <VisualRenderer block={{ type: "visual", tool: "coord-plane", config: { xMin: 0, xMax: 10, yMin: 0, yMax: 6, grid: false, axes: false, polylines: [{ points: [[0, 1], [10, 5]] }, { points: [[1, 5], [9, 1]] }], points: [{ x: 5, y: 3, label: "O" }], texts: [{ x: 8, y: 3.3, text: "40°" }] } }} />
+        </Card>
       </Section>
 
       <Section title="예시 노드(약분)의 시각 자료 그대로">
