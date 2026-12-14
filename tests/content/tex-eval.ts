@@ -162,3 +162,12 @@ export const nums = (s: string) =>
   [...s.replace(/\$[^$]*\$/g, " ").matchAll(/[−+-]?\d+(?:\.\d+)?/g)].map((m) =>
     dec(m[0].replace("+", "")),
   );
+
+/** 일차방정식 "좌변 = 우변" 을 문자 v 에 대해 푼다(다른 문자는 env). 일차가 아니면 오류 */
+export function solveLinear(equation: string, v = "x", env: Env = {}): Fraction {
+  const [left, right] = equation.split(" = ");
+  const f = (t: number) => sub(evalTex(left, { ...env, [v]: t }), evalTex(right, { ...env, [v]: t }));
+  const [f0, f1, f2] = [f(0), f(1), f(2)];
+  if (!eq(add(sub(f2, mul(W(2), f1)), f0), W(0)) || eq(f1, f0)) throw new Error(`일차방정식 아님: ${equation}`);
+  return div(neg(f0), sub(f1, f0));
+}
