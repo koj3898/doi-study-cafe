@@ -24,7 +24,7 @@ function expected(r: number): Fraction[] {
     mul(F(r + 2, r + 5), W(5 + r)), mul(W(12 + 2 * r), F(r + 1, r + 3)), F((4 + 2 * r) * (3 + r), 2),
     mul(F(r + 2, r + 4), F(r + 1, r + 3)), mul(W(10 + r), F(r + 2, r + 5)), mul(F(r + 2, r + 4), F(r + 1, r + 5)),
     mul(mix(1, r + 1, r + 4), W(3 + r)), mul(F(r + 1, r + 2), F(r + 2, r + 3), F(r + 3, r + 5)),
-    mul(W(24 + 6 * r), F(2, 3), F(r + 1, r + 3)), mul(sub(mix(3, r, r + 3), mix(1, 1, r + 2)), F(r + 1, r + 4)),
+    mul(W(24 + 6 * r), F(2, 3), F(1, r + 1)), mul(sub(mix(3, r, r + 3), mix(1, 1, r + 2)), F(r + 1, r + 4)),
     W(Array.from({ length: 100 }, (_, i) => i + 1).find((n) => mul(F(r + 1, r + 4), W(n))[1] === 1)!),
     add(mul(F(r + 1, r + 3), F(r + 2, r + 5)), mul(F(r + 2, r + 4), F(r + 1, r + 6))), F(2, 8 + r),
     W(Array.from({ length: 100 }, (_, i) => i + 1).find((n) => mul(F(r + 2, r + 6), W(n))[1] === 1)!),
