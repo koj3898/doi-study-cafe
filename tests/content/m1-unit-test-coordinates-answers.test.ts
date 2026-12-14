@@ -103,9 +103,18 @@ const pattern: Check[] = [
   },
   (p) => {
     const q = QUAD.findIndex((name) => p.prompt.includes(name)) + 1;
-    const rep = { a: [1, -1, -1, 1][q - 1] * 3, b: [1, 1, -1, -1][q - 1] * 5 };
     const [ex, ey] = maths(p.prompt)[0].slice(1, -1).split(", ");
-    return quadrant(evalTex(ex, rep), evalTex(ey, rep));
+    // 크기를 여러 가지로 바꿔 넣어도 같은 사분면이어야 답이 하나로 정해진다
+    const found = new Set(
+      [1, 2, 3, 5, 7].flatMap((ma) =>
+        [1, 2, 3, 5, 7].map((mb) => {
+          const rep = { a: [1, -1, -1, 1][q - 1] * ma, b: [1, 1, -1, -1][q - 1] * mb };
+          return quadrant(evalTex(ex, rep), evalTex(ey, rep));
+        }),
+      ),
+    );
+    expect(found.size, p.id).toBe(1);
+    return [...found][0];
   },
   (p) => area(points(p.prompt)),
   (p) => {
