@@ -159,6 +159,8 @@ const pattern: Check[] = [
     expect(p.prompt.indexOf("분모를 잘못")).toBeLessThan(
       p.prompt.indexOf("분자를 잘못"),
     );
+    // 잘못 본 분수도 기약분수라는 조건이 있어야 처음 분수가 하나로 정해진다(Codex 지적)
+    expect(p.prompt).toContain("잘못 본 분수도 각각 기약분수");
     const [a, b] = decs(p).map(repDec);
     const f = R(a[0], b[1]);
     expect(f).toEqual([a[0], b[1]]); // 기약분수여야 한다
