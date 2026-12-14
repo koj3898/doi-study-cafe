@@ -11,11 +11,15 @@ const D = (n: number, places = 1): Dec => [BigInt(n), places];
 const W = (n: number): Dec => [BigInt(n), 0];
 const mul = (...xs: Dec[]): Dec => [xs.reduce((v, x) => v * x[0], BigInt(1)), xs.reduce((v, x) => v + x[1], 0)];
 const value = ([n, places]: Dec): number => Number(n) / 10 ** places;
+const add = (...xs: Dec[]): Dec => {
+  const places = Math.max(...xs.map((x) => x[1]));
+  return [xs.reduce((sum, [n, p]) => sum + n * BigInt(10 ** (places - p)), BigInt(0)), places];
+};
 const gcd = (a: number, b: number): number => b === 0 ? Math.abs(a) : gcd(b, a % b);
 
 function expected(r: number): number[] {
   const a = D(12 + r), b = D(23 + r), c = D(14 + r, 2), d = D(25 + r, 2);
-  const sum = (...xs: Dec[]) => xs.reduce((v, x) => v + value(x), 0);
+  const sum = (...xs: Dec[]) => value(add(...xs));
   return [
     value(mul(a, W(3 + r))), value(mul(W(4 + r), b)), value(mul(a, b)), value(mul(c, W(5 + r))),
     value(mul(W(6 + r), d)), value(mul(c, d)), value(mul(D(105 + 2 * r, 2), D(12 + r))), value(mul(D(11 + r), D(11 + r))),
@@ -28,13 +32,11 @@ function expected(r: number): number[] {
     value(mul(D(10 + r), ...Array.from({ length: 5 + r }, () => D(5 + r, 2)))),
   ];
 }
-const scaled = (n: number) => Math.round(n * 1_000_000);
-
 describe("T69 소수의 곱셈 단원 평가", () => {
   for (const round of test.rounds) {
     it(`${round.round}회 25문항을 BigInt 정수 곱으로 다시 계산한다`, () => {
-      const actual = round.problems.map((p) => p.answer.kind === "number" ? scaled(p.answer.value) : NaN);
-      expect(actual).toEqual(expected(round.round).map(scaled));
+      const actual = round.problems.map((p) => p.answer.kind === "number" ? p.answer.value : NaN);
+      expect(actual).toEqual(expected(round.round));
     });
   }
   it("75문항을 채점 엔진이 모두 정답 처리한다", () => {
