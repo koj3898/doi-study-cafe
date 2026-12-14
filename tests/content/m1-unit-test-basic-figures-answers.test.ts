@@ -227,6 +227,9 @@ const pattern: Check[] = [
     const edges: [V3, V3][] = p.prompt.startsWith("정육면체")
       ? BOX_EDGES.map((e) => seg(box(1, 1), e))
       : prismEdges(gon(p.prompt));
+    // 밑면이 평행한 변을 가질 수 있는 오각형 이상은 정다각형이라고 밝혀야 답이 하나로 정해진다
+    if (!p.prompt.startsWith("정육면체") && gon(p.prompt) >= 5)
+      expect(p.prompt, p.id).toMatch(/밑면이 정.각형인/);
     const rel = relWord(p.prompt);
     let c = 0;
     for (let i = 0; i < edges.length; i++)
