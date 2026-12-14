@@ -162,6 +162,24 @@ const pattern: Check[] = [
     // 잘못 본 분수도 기약분수라는 조건이 있어야 처음 분수가 하나로 정해진다(Codex 지적)
     expect(p.prompt).toContain("잘못 본 분수도 각각 기약분수");
     const [a, b] = decs(p).map(repDec);
+    // 처음 분수 n/d 후보를 모두 따져, 기약분수로 잘못 본 두 결과가 나오는 것이 하나뿐인지 확인
+    const g = (x: number, y: number): number => (y ? g(y, x % y) : x);
+    const sols = range(1, 300).flatMap((n) =>
+      range(1, 300)
+        .filter((d) => {
+          if (g(n, d) !== 1) return false;
+          const dd = (n * a[1]) / a[0]; // 지우가 본 분모
+          const nn = (b[0] * d) / b[1]; // 하람이가 본 분자
+          return (
+            Number.isInteger(dd) &&
+            g(n, dd) === 1 &&
+            Number.isInteger(nn) &&
+            g(nn, d) === 1
+          );
+        })
+        .map((d) => [n, d]),
+    );
+    expect(sols).toEqual([[a[0], b[1]]]);
     const f = R(a[0], b[1]);
     expect(f).toEqual([a[0], b[1]]); // 기약분수여야 한다
     return f;
