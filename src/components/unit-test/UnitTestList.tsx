@@ -1,13 +1,15 @@
 import Link from "next/link";
 import type { UnitTestState } from "@/lib/learn/unit-test-server";
 
-/** 단원 평가 목록 (T64): 단원마다 1·2·3회, 회차별 가장 좋은 점수 */
+/** 단원 평가 목록 (T64): 단원마다 1·2·3회, 회차별 가장 좋은 점수. 과목·학교급이 바뀌면 제목 (T111) */
 export function UnitTestList({ items }: { items: UnitTestState[] }) {
   if (items.length === 0) return <p className="text-xl">아직 준비된 단원 평가가 없어요.</p>;
   return (
     <ul className="flex flex-col gap-4">
-      {items.map((t) => (
-        <li key={t.id} className="flex flex-col gap-3 rounded-2xl border-2 border-line bg-white p-5">
+      {items.map((t, i) => (
+        <li key={t.id} className="flex flex-col gap-3">
+          {t.section && t.section.key !== items[i - 1]?.section?.key && <h2 className="mt-2 text-2xl font-bold">{t.section.label}</h2>}
+          <div className="flex flex-col gap-3 rounded-2xl border-2 border-line bg-white p-5">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="text-4xl">{t.access.open ? "📝" : "🔒"}</span>
             <p className="flex-1 text-xl font-bold">{t.title}</p>
@@ -30,6 +32,7 @@ export function UnitTestList({ items }: { items: UnitTestState[] }) {
               })}
             </div>
           )}
+          </div>
         </li>
       ))}
     </ul>

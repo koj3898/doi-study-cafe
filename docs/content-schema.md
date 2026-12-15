@@ -1,19 +1,38 @@
 # 학습 콘텐츠 데이터 형식 (v0.2)
 
 학습 콘텐츠는 코드와 분리해 `content/` 아래 JSON 파일로 둔다. 개념 노드 하나 = 파일 하나.
-기계 검증용 스키마는 `content/schema/concept-node.schema.json`, 예시는 `content/math/e5/fractions/m.e5.frac.simplify.json`.
+기계 검증용 스키마는 `content/schema/concept-node.schema.json`, 예시는 `content/math/elementary/e5/fractions/m.e5.frac.simplify.json`.
 
 ## 폴더 구조
+
+T111(2026-12-15)부터 **과목 → 학교급 → 학년** 세 층이다. 과목·학교급·학년 목록과 순서는 `src/lib/content/catalog.ts` 한 곳에 있고, 이 순서가 학습 순서다(폴더 이름 알파벳 순서가 아니다).
 
 ```
 content/
   schema/concept-node.schema.json
-  math/
-    e5/            # 초5 (e=초등, m=중등: m1, m2, m3)
-      fractions/
-        m.e5.frac.simplify.json
-    graph.json     # (T05에서 생성) 전체 노드 선수 관계 색인
+  meta/feedback.json
+  math/                      # 과목
+    elementary/              # 학교급: elementary 초등, middle 중등, high 고등
+      e5/                    # 학년: 초등 e4~e6, 중등 m1~m3, 고등 h1~h3
+        fractions/           # 단원 폴더 (이름 순서가 단원 안 순서)
+          m.e5.frac.simplify.json
+        unit-tests/          # 단원 평가 (T64)
+        challenges/          # 단원 도전 (T12)
+      e6/
+    middle/
+      m1/ m2/ m3/
+    high/                    # 고등 과정 자리 (아직 비어 있음)
 ```
+
+- 노드의 `subject`·`grade`, 단원 평가·단원 도전의 `grade` 는 들어 있는 폴더와 같아야 한다. 다르면 불러오기와 `npm run validate:content` 가 실패한다.
+- 목록에 없는 과목·학교급 폴더, 학교급에 맞지 않는 학년 폴더(예: `elementary/m1`)도 실패로 본다.
+
+### 새 과목 넣기
+
+1. `src/lib/content/catalog.ts` 의 `SUBJECTS` 에서 그 과목을 `active: true` 로 바꾼다(목록에 없으면 `types.ts` 의 `Subject` 와 스키마 `subject` 에 먼저 추가).
+2. `content/<과목>/<학교급>/<학년>/<단원 폴더>/` 에 노드를 둔다. 불러오기 코드는 고치지 않아도 된다.
+3. 노드 ID 첫 칸은 과목 약자로 정한다(수학 `m`). 다른 과목은 명세에서 정한다.
+4. 영역(`domain`) 목록은 지금 수학용이다. 다른 과목을 넣을 때 명세로 영역을 먼저 정한다.
 
 ## 노드 ID 규칙
 

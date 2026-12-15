@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateConceptNode } from "@/lib/content/validate";
 
-const samplePath = join(process.cwd(), "content/math/e5/fractions/m.e5.frac.simplify.json");
+const samplePath = join(process.cwd(), "content/math/elementary/e5/fractions/m.e5.frac.simplify.json");
 const loadSample = () => JSON.parse(readFileSync(samplePath, "utf8")) as Record<string, unknown>;
 
 describe("validateConceptNode", () => {

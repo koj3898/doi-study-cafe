@@ -9,7 +9,7 @@ type Ans =
   | { kind: "rule"; params: { to: [number, number] } }
   | { kind: "self-check"; rubric: string[] };
 type Prob = { id: string; answer: Ans };
-export const node = JSON.parse(readFileSync(join(process.cwd(), "content/math/e5/fractions/m.e5.frac.simplify.json"), "utf8")) as {
+export const node = JSON.parse(readFileSync(join(process.cwd(), "content/math/elementary/e5/fractions/m.e5.frac.simplify.json"), "utf8")) as {
   stages: Record<string, { problems: Prob[] }>;
   breakCards?: { after: string; type: string; title: string; reviewed: boolean }[];
 };

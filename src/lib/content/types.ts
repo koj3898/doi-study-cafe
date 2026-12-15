@@ -119,6 +119,8 @@ export type UnitTestProblem = Problem & { level: UnitTestLevel };
 /** 단원 평가: 단원마다 25문항 × 3회 (T64) */
 export type UnitTest = {
   id: string;
+  /** 파일에는 적지 않는다. loadUnitTests 가 들어 있는 과목 폴더로 채운다 (T111) */
+  subject?: Subject;
   grade: Grade;
   unit: string;
   title: string;
@@ -127,7 +129,7 @@ export type UnitTest = {
   rounds: { round: 1 | 2 | 3; problems: UnitTestProblem[] }[];
 };
 
-/** 단원 도전 문제 (T12 §6). content/math/<학년>/challenges/<id>.json */
+/** 단원 도전 문제 (T12 §6). content/<과목>/<학교급>/<학년>/challenges/<id>.json */
 export type UnitChallenge = {
   id: string;
   grade: Grade;

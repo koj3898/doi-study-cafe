@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join } from "node:path";
+import { gradeDirs, type GradeDir } from "./content-dirs";
 import { UNIT_TEST_LEVELS, UNIT_TEST_MIX, type UnitTest } from "./types";
 
 const DEFAULT_ROOT = join(process.cwd(), "content");
@@ -33,26 +34,25 @@ export function unitTestIssues(data: unknown): string[] {
   return issues;
 }
 
-function files(root: string): string[] {
-  const math = join(root, "math");
-  if (!existsSync(math)) return [];
-  return readdirSync(math).flatMap((grade) => {
-    const dir = join(math, grade, "unit-tests");
-    return existsSync(dir) && statSync(dir).isDirectory()
-      ? readdirSync(dir).filter((f) => f.endsWith(".json")).sort().map((f) => join(dir, f))
+function files(root: string): { file: string; at: GradeDir }[] {
+  return gradeDirs(root).flatMap((at) => {
+    const d = join(at.dir, "unit-tests");
+    return existsSync(d) && statSync(d).isDirectory()
+      ? readdirSync(d).filter((f) => f.endsWith(".json")).sort().map((f) => ({ file: join(d, f), at }))
       : [];
   });
 }
 
-/** 모든 단원 평가. 형식이 틀리거나 파일 이름과 id 가 다르면 오류 */
+/** 모든 단원 평가. 형식이 틀리거나, 파일 이름과 id 가 다르거나, grade 가 학년 폴더와 다르면 오류 */
 export function loadUnitTests(root: string = DEFAULT_ROOT): UnitTest[] {
-  return files(root).map((file) => {
+  return files(root).map(({ file, at }) => {
     const data: unknown = JSON.parse(readFileSync(file, "utf8"));
     const issues = unitTestIssues(data);
     if (issues.length > 0) throw new Error(`단원 평가 형식 오류 (${file}): ${issues.join("; ")}`);
     const t = data as UnitTest;
     if (t.id !== basename(file, ".json")) throw new Error(`파일 이름과 단원 평가 id(${t.id})가 다릅니다.`);
-    return t;
+    if (t.grade !== at.grade) throw new Error(`단원 평가 ${t.id} 의 학년(${t.grade})이 폴더(${at.school}/${at.grade})와 다릅니다.`);
+    return { ...t, subject: at.subject };
   });
 }
 
