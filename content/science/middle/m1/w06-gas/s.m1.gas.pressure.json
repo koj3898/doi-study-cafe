@@ -1,0 +1,1741 @@
+{
+  "id": "s.m1.gas.pressure",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "m1",
+  "domain": "matter",
+  "title": "기체의 압력",
+  "summary": "압력은 일정한 넓이에 수직으로 작용하는 힘이야. 같은 힘이라도 넓이가 좁을수록 압력이 커. 기체의 압력은 기체 입자가 끊임없이 움직이며 그릇 벽에 부딪쳐 생기고, 모든 방향으로 작용해. 같은 온도에서 입자 수가 많을수록 충돌이 잦아 압력이 커.",
+  "prerequisites": [
+    "s.m1.state.three",
+    "s.m1.force.show"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**압력**: 일정한 넓이에 수직으로 작용하는 힘을 **압력**이라고 해. **압력 = 힘 ÷ 넓이**야. 같은 힘이라도 **넓이가 좁을수록 압력이 커**. 그래서 칼날은 날카롭게, 눈 위를 걷는 신발은 넓게 만들어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "같은 벽돌 두 개를 모래 위에 놓았다. 왼쪽 벽돌은 넓은 면이 닿게 눕혀 모래가 조금 파였고, 오른쪽 벽돌은 좁은 면이 닿게 세워 모래가 깊게 파였다.",
+            "caption": "압력 = 힘 ÷ 넓이",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 200,
+                "w": 440,
+                "h": 70,
+                "fill": "sand",
+                "stroke": "ink",
+                "pattern": "sand"
+              },
+              {
+                "kind": "rect",
+                "x": 50,
+                "y": 150,
+                "w": 160,
+                "h": 55,
+                "fill": "heat",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "path",
+                "d": "M50 205 Q130 212 210 205",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 320,
+                "y": 80,
+                "w": 60,
+                "h": 140,
+                "fill": "heat",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "path",
+                "d": "M320 220 L320 232 L380 232 L380 220",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 130,
+                "y1": 110,
+                "x2": 130,
+                "y2": 145,
+                "stroke": "ink",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 350,
+                "y1": 40,
+                "x2": 350,
+                "y2": 75,
+                "stroke": "ink",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 35.0,
+                "y": 234,
+                "w": 190,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 250,
+                "text": "넓은 면: 압력 작음",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 260.0,
+                "y": 234,
+                "w": 180,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 250,
+                "text": "좁은 면: 압력 큼",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 175.0,
+                "y": 14,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "무게는 같아",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "같은 힘으로 누를 때 압력이 가장 큰 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "뾰족한 압정 끝",
+              "넓은 손바닥",
+              "두꺼운 책 표지"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "넓이가 좁을수록 압력이 커."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "force-vs-pressure"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "눈 위를 걸을 때 설피(넓은 덧신)를 신으면 덜 빠지는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "넓이가 넓어져 압력이 작아져서",
+              "몸무게가 줄어서",
+              "힘이 커져서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "무게는 그대로야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "force-vs-pressure"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "압력을 구하는 식은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "힘 ÷ 넓이",
+              "힘 × 넓이",
+              "넓이 ÷ 힘"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "넓이가 좁을수록 커져야 해."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**기체의 압력**: 기체 입자는 끊임없이 모든 방향으로 움직이며 **그릇 벽에 부딪쳐 힘을 작용**해. 이것이 **기체의 압력**이야. 그래서 기체의 압력은 **모든 방향으로 같은 크기로** 작용해. 같은 온도에서 입자 수가 많을수록 벽에 부딪치는 횟수가 많아 압력이 커."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "상자 속 기체 입자. 입자들이 화살표 방향으로 모든 방향을 향해 움직이고, 벽 가까이에서 위, 아래, 왼쪽, 오른쪽 벽에 부딪친다.",
+            "caption": "입자가 벽에 부딪치는 힘이 기체의 압력이야.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 90,
+                "y": 40,
+                "w": 300,
+                "h": 220,
+                "fill": "white",
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "circle",
+                "cx": 130,
+                "cy": 90,
+                "r": 11,
+                "fill": "gas",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 210,
+                "cy": 70,
+                "r": 11,
+                "fill": "gas",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 100,
+                "r": 11,
+                "fill": "gas",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 360,
+                "cy": 150,
+                "r": 11,
+                "fill": "gas",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 170,
+                "cy": 160,
+                "r": 11,
+                "fill": "gas",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 260,
+                "cy": 170,
+                "r": 11,
+                "fill": "gas",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 320,
+                "cy": 220,
+                "r": 11,
+                "fill": "gas",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 150,
+                "cy": 220,
+                "r": 11,
+                "fill": "gas",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 230,
+                "cy": 230,
+                "r": 11,
+                "fill": "gas",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 117,
+                "y1": 77,
+                "x2": 92,
+                "y2": 52,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 223,
+                "y1": 57,
+                "x2": 248,
+                "y2": 32,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 313,
+                "y1": 87,
+                "x2": 338,
+                "y2": 62,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 373,
+                "y1": 163,
+                "x2": 398,
+                "y2": 188,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 157,
+                "y1": 173,
+                "x2": 132,
+                "y2": 198,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 273,
+                "y1": 183,
+                "x2": 298,
+                "y2": 208,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 333,
+                "y1": 233,
+                "x2": 358,
+                "y2": 258,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 137,
+                "y1": 233,
+                "x2": 112,
+                "y2": 258,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 217,
+                "y1": 243,
+                "x2": 192,
+                "y2": 268,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "path",
+                "d": "M98 62 l6 6 m-6 0 l6 -6",
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M380 68 l6 6 m-6 0 l6 -6",
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M380 250 l6 6 m-6 0 l6 -6",
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M118 252 l6 6 m-6 0 l6 -6",
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 145.0,
+                "y": 266,
+                "w": 190,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 282,
+                "text": "벽에 부딪쳐 압력",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 440,
+                "y": 140,
+                "text": "모든",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 440,
+                "y": 165,
+                "text": "방향",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "풍선을 불면 풍선이 둥글게 부푸는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "기체 입자가 풍선 안쪽 벽에 모든 방향으로 부딪쳐서",
+              "기체가 위쪽으로만 밀어서",
+              "풍선 고무가 저절로 늘어나서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "모든 방향으로 작용해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "pressure-one-dir"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "기체의 압력이 생기는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "기체 입자가 움직이며 벽에 부딪쳐서",
+              "기체 입자가 멈춰 있어서",
+              "기체 입자의 크기가 커서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "입자는 계속 움직여."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "축구공에 공기를 더 넣으면 공이 단단해지는 까닭을 입자의 충돌로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "입자 수가 많아진다고 썼나요?",
+              "벽에 부딪치는 횟수가 많아진다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 입자 수와 압력** 자전거 타이어에 펌프로 공기를 넣으며 압력계로 타이어 속 압력을 쟀어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "자전거 타이어에 공기를 넣는 장치. 바퀴 옆에 펌프가 관으로 연결되어 있고, 펌프에는 압력계가 달려 있다.",
+            "caption": "넣은 횟수와 압력은 기록표에서 확인해.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 150,
+                "cy": 160,
+                "r": 100,
+                "fill": "black",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 150,
+                "cy": 160,
+                "r": 78,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 150,
+                "cy": 160,
+                "r": 10,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 160,
+                "x2": 228.0,
+                "y2": 160.0,
+                "stroke": "metal",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 160,
+                "x2": 217.54998149518622,
+                "y2": 199.0,
+                "stroke": "metal",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 160,
+                "x2": 189.0,
+                "y2": 227.54998149518622,
+                "stroke": "metal",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 160,
+                "x2": 150.0,
+                "y2": 238.0,
+                "stroke": "metal",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 160,
+                "x2": 111.00000000000001,
+                "y2": 227.54998149518622,
+                "stroke": "metal",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 160,
+                "x2": 82.45001850481378,
+                "y2": 199.0,
+                "stroke": "metal",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 160,
+                "x2": 72.0,
+                "y2": 160.0,
+                "stroke": "metal",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 160,
+                "x2": 82.45001850481377,
+                "y2": 121.00000000000003,
+                "stroke": "metal",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 160,
+                "x2": 110.99999999999997,
+                "y2": 92.45001850481381,
+                "stroke": "metal",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 160,
+                "x2": 149.99999999999997,
+                "y2": 82.0,
+                "stroke": "metal",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 160,
+                "x2": 189.0,
+                "y2": 92.45001850481378,
+                "stroke": "metal",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 160,
+                "x2": 217.5499814951862,
+                "y2": 120.99999999999997,
+                "stroke": "metal",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 350,
+                "y": 90,
+                "w": 30,
+                "h": 170,
+                "fill": "blue",
+                "stroke": "ink",
+                "rx": 6
+              },
+              {
+                "kind": "rect",
+                "x": 320,
+                "y": 70,
+                "w": 90,
+                "h": 20,
+                "fill": "shadow",
+                "stroke": "ink",
+                "rx": 6
+              },
+              {
+                "kind": "rect",
+                "x": 330,
+                "y": 260,
+                "w": 70,
+                "h": 14,
+                "fill": "shadow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M350 240 Q290 280 240 220 Q225 205 232 190",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 400,
+                "cy": 160,
+                "r": 26,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 400,
+                "y1": 160,
+                "x2": 412,
+                "y2": 146,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 383.8196601125011,
+                "y1": 171.75570504584945,
+                "x2": 379.7745751406263,
+                "y2": 174.69463130731182,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 380.0,
+                "y1": 160.0,
+                "x2": 375.0,
+                "y2": 160.0,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 383.8196601125011,
+                "y1": 148.24429495415052,
+                "x2": 379.7745751406263,
+                "y2": 145.30536869268818,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 393.819660112501,
+                "y1": 140.97886967409693,
+                "x2": 392.2745751406263,
+                "y2": 136.22358709262116,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 406.1803398874989,
+                "y1": 140.97886967409693,
+                "x2": 407.7254248593737,
+                "y2": 136.22358709262116,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 416.1803398874989,
+                "y1": 148.24429495415052,
+                "x2": 420.2254248593737,
+                "y2": 145.30536869268818,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 420.0,
+                "y1": 160.0,
+                "x2": 425.0,
+                "y2": 160.0,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 416.1803398874989,
+                "y1": 171.75570504584948,
+                "x2": 420.2254248593737,
+                "y2": 174.69463130731185,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 355.0,
+                "y": 24,
+                "w": 90,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 40,
+                "text": "압력계",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 400,
+                "y1": 56,
+                "x2": 400,
+                "y2": 132,
+                "stroke": "ink",
+                "width": 2
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "기록표에서 공기를 20번 넣었을 때 타이어 속 압력은 몇 기압일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "자전거 타이어에 공기를 넣은 횟수와 압력 (온도와 부피는 거의 일정, 예시)",
+              "headers": [
+                "공기를 넣은 횟수(번)",
+                "0",
+                "10",
+                "20",
+                "30"
+              ],
+              "rows": [
+                [
+                  "타이어 속 압력(기압)",
+                  "1",
+                  "1.5",
+                  "2",
+                  "2.5"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "20번 칸을 찾아."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "기록표에서 공기를 10번 더 넣을 때마다 압력은 몇 기압씩 커질까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "자전거 타이어에 공기를 넣은 횟수와 압력 (온도와 부피는 거의 일정, 예시)",
+              "headers": [
+                "공기를 넣은 횟수(번)",
+                "0",
+                "10",
+                "20",
+                "30"
+              ],
+              "rows": [
+                [
+                  "타이어 속 압력(기압)",
+                  "1",
+                  "1.5",
+                  "2",
+                  "2.5"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 0.5
+          },
+          "hints": [
+            "1.5 − 1"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "기록표에서 공기를 넣을수록 압력이 커진 까닭은?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "자전거 타이어에 공기를 넣은 횟수와 압력 (온도와 부피는 거의 일정, 예시)",
+              "headers": [
+                "공기를 넣은 횟수(번)",
+                "0",
+                "10",
+                "20",
+                "30"
+              ],
+              "rows": [
+                [
+                  "타이어 속 압력(기압)",
+                  "1",
+                  "1.5",
+                  "2",
+                  "2.5"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "타이어 속 입자 수가 많아져 벽에 부딪치는 횟수가 늘어서",
+              "입자의 크기가 커져서",
+              "타이어가 작아져서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "무엇이 늘어났을까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "particle-count"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 압력과 기체의 압력으로 생활 속 현상을 설명해 봐."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "눈 위에 선 두 발. 왼쪽은 보통 신발이라 눈 속으로 깊이 빠졌고, 오른쪽은 넓은 덧신(설피)을 신어 눈 위에 거의 빠지지 않았다.",
+            "caption": "몸무게는 같아도 넓이가 넓으면 압력이 작아.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 150,
+                "w": 440,
+                "h": 130,
+                "fill": "ice",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 105,
+                "y": 60,
+                "w": 30,
+                "h": 130,
+                "fill": "skin",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 90,
+                "y": 170,
+                "w": 60,
+                "h": 40,
+                "fill": "shadow",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "path",
+                "d": "M70 150 L90 170 M170 150 L150 170",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 325,
+                "y": 40,
+                "w": 30,
+                "h": 100,
+                "fill": "skin",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 310,
+                "y": 120,
+                "w": 60,
+                "h": 30,
+                "fill": "shadow",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "ellipse",
+                "cx": 340,
+                "cy": 152,
+                "rx": 90,
+                "ry": 14,
+                "fill": "brown",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 15.0,
+                "y": 234,
+                "w": 210,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 250,
+                "text": "보통 신발: 깊이 빠짐",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 240.0,
+                "y": 234,
+                "w": 200,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 340,
+                "y": 250,
+                "text": "넓은 덧신: 덜 빠짐",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "고무풍선을 손가락 끝으로 누르면 터지기 쉽지만 손바닥 전체로 같은 힘으로 누르면 잘 터지지 않아. 그 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "손가락 끝은 넓이가 좁아 압력이 커서",
+              "손가락이 더 큰 힘을 내서",
+              "손바닥이 공기를 빼서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "힘은 같아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "force-vs-pressure"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "축구공 속 공기의 압력에 대한 설명으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "공 안쪽 벽의 모든 방향으로 같은 크기로 작용한다",
+              "공의 아래쪽으로만 작용한다",
+              "공의 위쪽으로만 작용한다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "입자는 모든 방향으로 움직여."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "pressure-one-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "pressure-one-dir"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "바람이 빠진 공에 펌프로 공기를 넣으면 공 속 기체 입자의 수와 압력은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "둘 다 커진다",
+              "입자 수만 커지고 압력은 그대로다",
+              "둘 다 줄어든다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "입자가 늘면 충돌도 늘어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "particle-count"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "기록표에서 공기를 0번에서 30번까지 넣는 동안 압력은 몇 기압 커졌을까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "자전거 타이어에 공기를 넣은 횟수와 압력 (온도와 부피는 거의 일정, 예시)",
+              "headers": [
+                "공기를 넣은 횟수(번)",
+                "0",
+                "10",
+                "20",
+                "30"
+              ],
+              "rows": [
+                [
+                  "타이어 속 압력(기압)",
+                  "1",
+                  "1.5",
+                  "2",
+                  "2.5"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 1.5
+          },
+          "hints": [
+            "2.5 − 1"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "무게가 600 N인 사람이 바닥에 닿는 넓이가 0.03 m²인 신발을 신고 서 있어. 바닥이 받는 압력은 몇 N/m²일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20000
+          },
+          "hints": [
+            "압력 = 힘 ÷ 넓이",
+            "600 ÷ 0.03"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 18,
+              "misconception": "force-vs-pressure"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "압력을 이용해 무거운 물건을 들어도 손이 아프지 않은 손잡이를 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "손에 닿는 넓이를 넓게 했나요?",
+              "압력 = 힘 ÷ 넓이를 이용했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "기체 입자가 벽에 부딪쳐 압력이 생기는 모습을 친구들과 몸으로 표현하는 놀이를 계획해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "입자가 모든 방향으로 움직이게 했나요?",
+              "입자 수를 늘리면 어떻게 되는지도 보였나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 우리 주변의 공기도 압력을 작용해. 이것을 **대기압**이라 하고, 바닷가 근처에서 약 **1기압**이야. 빨대로 음료를 마실 수 있는 것도, 컵에 물을 가득 채우고 종이로 덮어 뒤집어도 물이 쏟아지지 않는 것도 대기압 때문이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "물을 가득 채운 컵을 종이로 덮어 뒤집은 모습. 컵 아래 종이에 공기가 위로 밀어 올리는 화살표가 여러 개 그려져 있어 물이 쏟아지지 않는다.",
+            "caption": "공기도 모든 방향으로 압력을 작용해.",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M170 60 L310 60 L295 200 L185 200 Z",
+                "fill": "water",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 160,
+                "y": 200,
+                "w": 160,
+                "h": 8,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 190,
+                "y1": 270,
+                "x2": 190,
+                "y2": 215,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 270,
+                "x2": 240,
+                "y2": 215,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 290,
+                "y1": 270,
+                "x2": 290,
+                "y2": 215,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "icon",
+                "x": 240,
+                "y": 30,
+                "char": "✋",
+                "size": 36
+              },
+              {
+                "kind": "rect",
+                "x": 270.0,
+                "y": 234,
+                "w": 200,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 250,
+                "text": "대기압이 밀어 올려",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "빨대로 음료를 빨아올릴 수 있는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "빨대 속 공기를 빼면 바깥 대기압이 음료를 밀어 올려서",
+              "입이 음료를 끌어당기는 힘이 있어서",
+              "음료가 저절로 올라와서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "바깥 공기가 누르고 있어."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "물을 가득 채운 컵을 종이로 덮어 뒤집어도 물이 쏟아지지 않는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "대기압이 종이를 모든 방향에서 밀어 올려서",
+              "종이가 물을 붙잡아서",
+              "물이 위로 떠서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "공기는 아래에서도 밀어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "pressure-one-dir"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "타이어 공기압 점검",
+      "md": "자동차 정비사는 타이어 공기압을 정해진 값에 맞춰 넣어. 공기가 부족하면 타이어가 바닥에 많이 닿아 빨리 닳고 연료도 더 들어. 너무 많이 넣으면 바닥에 닿는 넓이가 좁아져 미끄러지기 쉬워. 그래서 계절이 바뀔 때마다 압력계로 공기압을 확인해.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "pressure-one-dir",
+      "description": "기체의 압력이 한쪽 방향으로만 작용한다고 생각함",
+      "hint": "기체 입자가 모든 방향으로 움직이며 부딪쳐 압력이 모든 방향으로 작용한다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "particle-count",
+      "description": "입자 수가 늘어도 압력은 변하지 않는다고 생각하거나 입자 크기 때문이라고 생각함",
+      "hint": "입자 수가 많을수록 벽에 부딪치는 횟수가 많아 압력이 커진다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "force-vs-pressure",
+      "description": "힘과 압력을 같은 것으로 보거나 넓이를 고려하지 않음",
+      "hint": "압력은 힘을 넓이로 나눈 값이라 같은 힘이면 넓이가 좁을수록 커진다는 것을 떠올리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **압력 비교**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "같은 벽돌을 넓은 면, 중간 면, 좁은 면이 바닥에 닿게 세웠어. 바닥이 받는 압력이 가장 큰 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "좁은 면",
+                "넓은 면",
+                "모두 같다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "무게는 같아.",
+              "넓이가 다르지.",
+              "좁을수록 커."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 2,
+                "misconception": "force-vs-pressure"
+              }
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "무게가 같으니 넓이가 가장 **좁은 면**에서 압력이 가장 커."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "기록표에서 공기를 30번 넣었을 때의 압력은 처음 압력의 몇 배일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "자전거 타이어에 공기를 넣은 횟수와 압력 (온도와 부피는 거의 일정, 예시)",
+                "headers": [
+                  "공기를 넣은 횟수(번)",
+                  "0",
+                  "10",
+                  "20",
+                  "30"
+                ],
+                "rows": [
+                  [
+                    "타이어 속 압력(기압)",
+                    "1",
+                    "1.5",
+                    "2",
+                    "2.5"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 2.5
+            },
+            "hints": [
+              "처음은 1기압이야.",
+              "30번은 2.5기압이야.",
+              "2.5 ÷ 1"
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "2.5 ÷ 1 = **2.5**배야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "밀폐된 용기 속 기체의 입자 수가 2배가 되면(온도와 부피는 같음) 벽에 부딪치는 횟수는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "많아진다",
+                "줄어든다",
+                "같다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "입자가 더 많아졌어.",
+              "부딪칠 입자가 늘어.",
+              "많아져."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 2,
+                "misconception": "particle-count"
+              }
+            ],
+            "tags": [
+              "predict"
+            ],
+            "solution": "입자가 많아 **충돌 횟수가 많아지고** 압력이 커져."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **규칙 찾기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "기록표의 규칙대로라면 공기를 40번 넣었을 때 압력은 몇 기압일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "자전거 타이어에 공기를 넣은 횟수와 압력 (온도와 부피는 거의 일정, 예시)",
+                "headers": [
+                  "공기를 넣은 횟수(번)",
+                  "0",
+                  "10",
+                  "20",
+                  "30"
+                ],
+                "rows": [
+                  [
+                    "타이어 속 압력(기압)",
+                    "1",
+                    "1.5",
+                    "2",
+                    "2.5"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "10번마다 0.5기압씩 커져.",
+              "30번에 2.5기압이야.",
+              "2.5 + 0.5"
+            ],
+            "tags": [
+              "pattern",
+              "data"
+            ],
+            "solution": "2.5 + 0.5 = **3** 기압이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "order",
+            "prompt": "같은 힘으로 누를 때 압력이 작은 것부터 차례로 놓아 봐.",
+            "answer": {
+              "kind": "order",
+              "items": [
+                "넓이 2 cm²",
+                "넓이 10 cm²",
+                "넓이 5 cm²"
+              ],
+              "correct": [
+                1,
+                2,
+                0
+              ]
+            },
+            "hints": [
+              "넓을수록 압력이 작아.",
+              "10, 5, 2 순이야.",
+              "넓은 것부터야."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**10 cm² → 5 cm² → 2 cm²** 차례로 압력이 커져."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "주사기 입구를 막고 피스톤을 누르면 손에 밀어내는 힘이 느껴져. 이 힘이 생기는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "주사기 속 공기 입자가 피스톤에 부딪쳐서",
+                "주사기가 손을 당겨서",
+                "공기 입자가 사라져서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "안에 무엇이 있을까?",
+              "입자가 움직여.",
+              "피스톤에 부딪쳐."
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "공기 입자가 **피스톤에 부딪쳐** 압력이 생기고, 그 힘이 손에 느껴져."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **압력 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "무게가 30 N인 상자의 바닥 넓이가 0.06 m²야. 바닥이 받는 압력은 몇 N/m²일까?",
+            "answer": {
+              "kind": "number",
+              "value": 500
+            },
+            "hints": [
+              "압력 = 힘 ÷ 넓이",
+              "30 ÷ 0.06",
+              "500"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1.8,
+                "misconception": "force-vs-pressure"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "30 ÷ 0.06 = **500** N/m²야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "무게가 30 N이고 바닥 넓이가 0.06 m²인 상자를 넓이가 반인 면으로 세우면 압력은 몇 N/m²가 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 1000
+            },
+            "hints": [
+              "넓이가 반이 돼.",
+              "압력은 2배가 돼.",
+              "500 × 2"
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "넓이가 반이면 압력은 2배, **1000** N/m²야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "같은 온도, 같은 부피의 두 풍선 A, B가 있어. A의 압력이 더 크다면 어떤 차이 때문일까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "A 속 기체 입자 수가 더 많아서",
+                "A 속 입자의 크기가 더 커서",
+                "A 속 입자가 멈춰 있어서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "온도와 부피는 같아.",
+              "다른 것은 입자 수야.",
+              "많을수록 압력이 커."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "particle-count"
+              }
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "온도와 부피가 같으면 **입자 수가 많은 쪽**이 압력이 커."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "다음 개념에서 기체의 압력과 부피의 관계를 알아봐."
+    }
+  }
+}
