@@ -31,7 +31,6 @@ const flat = (p: Problem, value: number) => {
 const meltT = (p: Problem) => temps(p).find((x, i, xs) => i > 0 && x === xs[i - 1])!;
 const boilT = (p: Problem) => Math.max(...temps(p));
 const melt = (p: Problem) => flat(p, meltT(p));
-const boilStart = (p: Problem) => times(p)[temps(p).indexOf(boilT(p))];
 /** 얼음 구간과 물 구간의 1분당 온도 변화 */
 const iceRate = (p: Problem) => (temps(p)[melt(p).first] - temps(p)[0]) / (melt(p).start - times(p)[0]);
 const waterRate = (p: Problem) => {

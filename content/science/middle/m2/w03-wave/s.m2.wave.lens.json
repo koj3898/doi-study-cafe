@@ -1,0 +1,2375 @@
+{
+  "id": "s.m2.wave.lens",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "m2",
+  "domain": "motion-energy",
+  "title": "빛의 굴절과 렌즈",
+  "summary": "빛이 공기에서 물이나 유리로 들어갈 때처럼 서로 다른 물질의 경계에서 진행 방향이 꺾이는 것을 굴절이라고 해. 볼록 렌즈는 빛을 모으고 오목 렌즈는 빛을 퍼뜨려. 볼록 렌즈로 가까운 물체를 보면 크고 바로 선 상이, 먼 물체를 보면 거꾸로 선 상이 보여. 오목 렌즈로 보면 늘 작고 바로 선 상이 보여.",
+  "prerequisites": [
+    "s.m2.wave.mirror",
+    "s.e5.light.lens"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**빛의 굴절**: 빛이 공기에서 물이나 유리처럼 **다른 물질로 들어갈 때 경계에서 꺾이는** 것을 **굴절**이라고 해. 물에 꽂은 젓가락이 꺾여 보이고, 물속의 동전이 실제보다 떠 보이는 것도 굴절 때문이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "물컵 속 젓가락. 1/2 젓가락: 물이 반쯤 담긴 유리컵에 젓가락을 비스듬히 꽂았더니 물 표면에서 젓가락이 꺾여 보인다. 2/2 빛의 길: 물속 젓가락 끝에서 나온 빛이 물 표면에서 꺾여 눈으로 들어가고, 눈은 그 빛을 곧게 거꾸로 따라간 점선 쪽에 젓가락 끝이 있다고 느낀다.",
+            "caption": "빛은 공기와 물의 경계에서 꺾여. 이것을 굴절이라고 해.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 120,
+                "w": 200,
+                "h": 160,
+                "fill": "water",
+                "opacity": 0.6
+              },
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 40,
+                "w": 200,
+                "h": 240,
+                "fill": "glass",
+                "stroke": "ink",
+                "opacity": 0.35
+              },
+              {
+                "kind": "line",
+                "x1": 140,
+                "y1": 120,
+                "x2": 340,
+                "y2": 120,
+                "stroke": "water-deep",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 20,
+                "x2": 220,
+                "y2": 120,
+                "stroke": "brown",
+                "width": 8
+              },
+              {
+                "kind": "line",
+                "x1": 220,
+                "y1": 120,
+                "x2": 275,
+                "y2": 190,
+                "stroke": "brown",
+                "width": 8
+              },
+              {
+                "kind": "line",
+                "x1": 220,
+                "y1": 120,
+                "x2": 275,
+                "y2": 230,
+                "stroke": "brown",
+                "width": 3,
+                "dashed": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    275,
+                    230
+                  ],
+                  [
+                    300,
+                    120
+                  ],
+                  [
+                    332,
+                    30
+                  ]
+                ],
+                "color": "ray",
+                "width": 4,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 120,
+                "x2": 277,
+                "y2": 186,
+                "stroke": "ink-soft",
+                "width": 2,
+                "dashed": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "icon",
+                "x": 338,
+                "y": 22,
+                "char": "👁️",
+                "size": 30,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 380.0,
+                "y": 74,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 90,
+                "text": "공기",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 385.0,
+                "y": 184,
+                "w": 50,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 200,
+                "text": "물",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 355.0,
+                "y": 134,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 150,
+                "text": "꺾여 보여",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 345.0,
+                "y": 239,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 255,
+                "text": "실제 젓가락",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 345,
+                "y1": 255,
+                "x2": 278,
+                "y2": 232,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 365.0,
+                "y": 24,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 40,
+                "text": "빛이 꺾여",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "젓가락",
+              "빛의 길"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "물이 담긴 컵에 꽂은 젓가락이 꺾여 보이는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "빛이 물과 공기의 경계에서 꺾여서",
+              "젓가락이 물속에서 휘어서",
+              "빛이 거울처럼 반사돼서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "빛이 다른 물질로 들어가."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "refract-straight"
+            },
+            {
+              "value": 2,
+              "misconception": "refract-straight"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "빛이 서로 다른 물질의 경계에서 진행 방향이 꺾이는 현상은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "굴절",
+              "반사",
+              "합성"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "꺾인다는 뜻이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "refract-straight"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "빛을 한 점으로 모으는 렌즈는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "볼록 렌즈",
+              "오목 렌즈",
+              "평평한 유리판"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "가운데가 두꺼운 렌즈야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "lens-type"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**렌즈와 상**: 가운데가 두꺼운 **볼록 렌즈**는 빛을 **모으고**, 가운데가 얇은 **오목 렌즈**는 빛을 **퍼뜨려**. 볼록 렌즈로 **가까운 물체**(초점 안쪽)를 보면 **크고 바로 선 상**이, **먼 물체**를 보면 **거꾸로 선 상**이 보여. 오목 렌즈로 보면 물체의 거리와 관계없이 **작고 바로 선 상**이 보여."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "볼록 렌즈와 오목 렌즈. 1/2 볼록 렌즈: 가운데가 두꺼운 렌즈에 왼쪽에서 나란한 빛 세 줄이 들어와 오른쪽의 한 점(초점)으로 모인다. 2/2 오목 렌즈: 가운데가 얇은 렌즈에 나란한 빛 세 줄이 들어와 오른쪽으로 퍼져 나가고, 퍼진 빛을 거꾸로 이은 점선은 렌즈 왼쪽 한 점에서 나온 것처럼 보인다.",
+            "caption": "볼록 렌즈는 빛을 모으고, 오목 렌즈는 빛을 퍼뜨려.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 10,
+                "y1": 150,
+                "x2": 470,
+                "y2": 150,
+                "stroke": "line",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M220 60 A150 150 0 0 1 220 240 A150 150 0 0 1 220 60 Z",
+                "fill": "glass",
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M200 60 L240 60 A160 160 0 0 0 240 240 L200 240 A160 160 0 0 0 200 60 Z",
+                "fill": "glass",
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    20,
+                    90
+                  ],
+                  [
+                    220,
+                    90
+                  ],
+                  [
+                    360,
+                    150
+                  ]
+                ],
+                "color": "ray",
+                "width": 4,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    20,
+                    150
+                  ],
+                  [
+                    220,
+                    150
+                  ],
+                  [
+                    360,
+                    150
+                  ]
+                ],
+                "color": "ray",
+                "width": 4,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    20,
+                    210
+                  ],
+                  [
+                    220,
+                    210
+                  ],
+                  [
+                    360,
+                    150
+                  ]
+                ],
+                "color": "ray",
+                "width": 4,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 360,
+                "cy": 150,
+                "r": 7,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    20,
+                    120
+                  ],
+                  [
+                    220,
+                    120
+                  ],
+                  [
+                    460,
+                    48.0
+                  ]
+                ],
+                "color": "ray",
+                "width": 4,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    20,
+                    150
+                  ],
+                  [
+                    220,
+                    150
+                  ],
+                  [
+                    460,
+                    150
+                  ]
+                ],
+                "color": "ray",
+                "width": 4,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    20,
+                    180
+                  ],
+                  [
+                    220,
+                    180
+                  ],
+                  [
+                    460,
+                    252.0
+                  ]
+                ],
+                "color": "ray",
+                "width": 4,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 220,
+                "y1": 120,
+                "x2": 120,
+                "y2": 150,
+                "stroke": "ink-soft",
+                "width": 2,
+                "dashed": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 220,
+                "y1": 180,
+                "x2": 120,
+                "y2": 150,
+                "stroke": "ink-soft",
+                "width": 2,
+                "dashed": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 150,
+                "r": 7,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 325.0,
+                "y": 24,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 40,
+                "text": "빛을 모아",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 330.0,
+                "y": 174,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 190,
+                "text": "초점",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 315.0,
+                "y": 24,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 40,
+                "text": "빛을 퍼뜨려",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 165.0,
+                "y": 266,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 220,
+                "y": 282,
+                "text": "볼록 렌즈",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 165.0,
+                "y": 266,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 220,
+                "y": 282,
+                "text": "오목 렌즈",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "볼록 렌즈",
+              "오목 렌즈"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "볼록 렌즈로 멀리 있는 나무를 보면 어떤 상이 보일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "거꾸로 선 상",
+              "늘 크고 바로 선 상",
+              "상이 보이지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "먼 물체는 거꾸로 보여."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "lens-image"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "오목 렌즈로 물체를 보면 어떤 상이 보일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "작고 바로 선 상",
+              "크고 거꾸로 선 상",
+              "크고 바로 선 상"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "오목 렌즈는 빛을 퍼뜨려."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "lens-type"
+            },
+            {
+              "value": 2,
+              "misconception": "lens-type"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "돋보기(볼록 렌즈)로 글씨를 크게 보려면 렌즈를 글씨에 가깝게 해야 하는지 멀게 해야 하는지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "가깝게(초점 안쪽) 해야 한다고 썼나요?",
+              "멀어지면 거꾸로 보인다는 것도 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 볼록 렌즈로 본 상** 초점 거리가 10 cm인 볼록 렌즈와 물체 사이의 거리를 바꾸며 렌즈를 통해 상을 관찰했어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "볼록 렌즈 실험. 긴 자 위 왼쪽에 촛불, 가운데에 받침대에 세운 볼록 렌즈가 있고, 오른쪽에서 눈으로 렌즈를 통해 촛불을 본다. 촛불과 렌즈 사이에 '물체까지 거리'를 나타내는 양쪽 화살표가 있다.",
+            "caption": "거리를 바꾸며 상의 방향과 크기를 기록했어.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 230,
+                "w": 440,
+                "h": 24,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 230,
+                "x2": 30,
+                "y2": 252,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 50,
+                "y1": 230,
+                "x2": 50,
+                "y2": 242,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 230,
+                "x2": 70,
+                "y2": 242,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 90,
+                "y1": 230,
+                "x2": 90,
+                "y2": 242,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 110,
+                "y1": 230,
+                "x2": 110,
+                "y2": 242,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 130,
+                "y1": 230,
+                "x2": 130,
+                "y2": 252,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 230,
+                "x2": 150,
+                "y2": 242,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 230,
+                "x2": 170,
+                "y2": 242,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 190,
+                "y1": 230,
+                "x2": 190,
+                "y2": 242,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 210,
+                "y1": 230,
+                "x2": 210,
+                "y2": 242,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 230,
+                "y1": 230,
+                "x2": 230,
+                "y2": 252,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 250,
+                "y1": 230,
+                "x2": 250,
+                "y2": 242,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 270,
+                "y1": 230,
+                "x2": 270,
+                "y2": 242,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 290,
+                "y1": 230,
+                "x2": 290,
+                "y2": 242,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 310,
+                "y1": 230,
+                "x2": 310,
+                "y2": 242,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 230,
+                "x2": 330,
+                "y2": 252,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 350,
+                "y1": 230,
+                "x2": 350,
+                "y2": 242,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 370,
+                "y1": 230,
+                "x2": 370,
+                "y2": 242,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 390,
+                "y1": 230,
+                "x2": 390,
+                "y2": 242,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 410,
+                "y1": 230,
+                "x2": 410,
+                "y2": 242,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 430,
+                "y1": 230,
+                "x2": 430,
+                "y2": 252,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 450,
+                "y1": 230,
+                "x2": 450,
+                "y2": 242,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "icon",
+                "x": 90,
+                "y": 170,
+                "char": "🕯️",
+                "size": 54
+              },
+              {
+                "kind": "path",
+                "d": "M260 100 A110 110 0 0 1 260 200 A110 110 0 0 1 260 100 Z",
+                "fill": "glass",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 254,
+                "y": 200,
+                "w": 12,
+                "h": 30,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "icon",
+                "x": 410,
+                "y": 150,
+                "char": "👁️",
+                "size": 40
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 120,
+                "x2": 250,
+                "y2": 120,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "both"
+              },
+              {
+                "kind": "rect",
+                "x": 100.0,
+                "y": 74,
+                "w": 150,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 175,
+                "y": 90,
+                "text": "물체까지 거리",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 60.0,
+                "y": 266,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 282,
+                "text": "촛불",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 205.0,
+                "y": 266,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 282,
+                "text": "볼록 렌즈",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 380.0,
+                "y": 184,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 200,
+                "text": "관찰",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "기록표에서 바로 선 상이 보인 것은 렌즈에서 물체까지의 거리가 몇 cm일 때일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "초점 거리가 10 cm인 볼록 렌즈로 본 물체의 상 (예시)",
+              "headers": [
+                "렌즈에서 물체까지 거리(cm)",
+                "5",
+                "15",
+                "30",
+                "60"
+              ],
+              "rows": [
+                [
+                  "상의 방향",
+                  "바로 선 상",
+                  "거꾸로 선 상",
+                  "거꾸로 선 상",
+                  "거꾸로 선 상"
+                ],
+                [
+                  "상의 크기",
+                  "물체보다 큼",
+                  "물체보다 큼",
+                  "물체보다 작음",
+                  "물체보다 작음"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "상의 방향 줄을 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 15,
+              "misconception": "lens-image"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "기록표에서 물체를 60 cm 거리에 두었을 때 보인 상은?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "초점 거리가 10 cm인 볼록 렌즈로 본 물체의 상 (예시)",
+              "headers": [
+                "렌즈에서 물체까지 거리(cm)",
+                "5",
+                "15",
+                "30",
+                "60"
+              ],
+              "rows": [
+                [
+                  "상의 방향",
+                  "바로 선 상",
+                  "거꾸로 선 상",
+                  "거꾸로 선 상",
+                  "거꾸로 선 상"
+                ],
+                [
+                  "상의 크기",
+                  "물체보다 큼",
+                  "물체보다 큼",
+                  "물체보다 작음",
+                  "물체보다 작음"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "거꾸로 선 작은 상",
+              "바로 선 큰 상",
+              "거꾸로 선 큰 상"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "60 cm 칸을 찾아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "lens-image"
+            },
+            {
+              "value": 2,
+              "misconception": "lens-image"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "기록표로 알 수 있는 것은?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "초점 거리가 10 cm인 볼록 렌즈로 본 물체의 상 (예시)",
+              "headers": [
+                "렌즈에서 물체까지 거리(cm)",
+                "5",
+                "15",
+                "30",
+                "60"
+              ],
+              "rows": [
+                [
+                  "상의 방향",
+                  "바로 선 상",
+                  "거꾸로 선 상",
+                  "거꾸로 선 상",
+                  "거꾸로 선 상"
+                ],
+                [
+                  "상의 크기",
+                  "물체보다 큼",
+                  "물체보다 큼",
+                  "물체보다 작음",
+                  "물체보다 작음"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물체가 렌즈에서 멀어지면 거꾸로 선 상이 보이고 점점 작아진다",
+              "물체의 거리와 관계없이 늘 크게 보인다",
+              "물체가 멀수록 상이 커진다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "거리에 따라 방향과 크기를 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "lens-image"
+            },
+            {
+              "value": 2,
+              "misconception": "lens-image"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 굴절과 렌즈로 생활 속 도구를 설명해 봐."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "렌즈를 쓰는 물건들. 안경, 돋보기, 현미경, 사진기 그림이 네 칸에 하나씩 있다.",
+            "caption": "렌즈는 빛의 굴절을 이용해 상을 만들어.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 15,
+                "y": 60,
+                "w": 105,
+                "h": 150,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "rect",
+                "x": 130,
+                "y": 60,
+                "w": 105,
+                "h": 150,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "rect",
+                "x": 245,
+                "y": 60,
+                "w": 105,
+                "h": 150,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "rect",
+                "x": 360,
+                "y": 60,
+                "w": 105,
+                "h": 150,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "icon",
+                "x": 67,
+                "y": 120,
+                "char": "👓",
+                "size": 52
+              },
+              {
+                "kind": "icon",
+                "x": 182,
+                "y": 120,
+                "char": "🔍",
+                "size": 52
+              },
+              {
+                "kind": "icon",
+                "x": 297,
+                "y": 120,
+                "char": "🔬",
+                "size": 52
+              },
+              {
+                "kind": "icon",
+                "x": 412,
+                "y": 120,
+                "char": "📷",
+                "size": 52
+              },
+              {
+                "kind": "rect",
+                "x": 37.0,
+                "y": 166,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 67,
+                "y": 182,
+                "text": "안경",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 142.0,
+                "y": 166,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 182,
+                "y": 182,
+                "text": "돋보기",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 257.0,
+                "y": 166,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 297,
+                "y": 182,
+                "text": "현미경",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 372.0,
+                "y": 166,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 412,
+                "y": 182,
+                "text": "사진기",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 120.0,
+                "y": 244,
+                "w": 240,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 260,
+                "text": "모두 렌즈로 빛을 꺾어",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "가까운 것은 잘 보이고 먼 것이 흐리게 보이는 근시를 바로잡는 안경 렌즈는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "오목 렌즈",
+              "볼록 렌즈",
+              "평평한 유리"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "빛을 조금 퍼뜨려야 해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "lens-type"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "볼록 렌즈로 햇빛을 모으면 종이가 탈 수 있는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "빛이 한 점으로 모여 그곳이 뜨거워져서",
+              "렌즈가 스스로 열을 내서",
+              "빛이 퍼져서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "볼록 렌즈는 빛을 모아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "lens-type"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "물이 담긴 수영장 바닥이 실제보다 얕아 보이는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "바닥에서 오는 빛이 물과 공기의 경계에서 꺾여서",
+              "물이 바닥을 끌어올려서",
+              "빛이 물속에서 사라져서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "굴절을 떠올려."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "refract-straight"
+            },
+            {
+              "value": 2,
+              "misconception": "refract-straight"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "기록표에서 물체를 30 cm 거리에 두었을 때의 상으로 알맞은 것은?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "초점 거리가 10 cm인 볼록 렌즈로 본 물체의 상 (예시)",
+              "headers": [
+                "렌즈에서 물체까지 거리(cm)",
+                "5",
+                "15",
+                "30",
+                "60"
+              ],
+              "rows": [
+                [
+                  "상의 방향",
+                  "바로 선 상",
+                  "거꾸로 선 상",
+                  "거꾸로 선 상",
+                  "거꾸로 선 상"
+                ],
+                [
+                  "상의 크기",
+                  "물체보다 큼",
+                  "물체보다 큼",
+                  "물체보다 작음",
+                  "물체보다 작음"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "거꾸로 선 작은 상",
+              "바로 선 큰 상",
+              "거꾸로 선 큰 상"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "30 cm 칸을 찾아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "lens-image"
+            },
+            {
+              "value": 2,
+              "misconception": "lens-image"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "돋보기로 곤충을 크고 바로 선 모습으로 보려면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "렌즈를 곤충에 가까이 댄다",
+              "렌즈를 곤충에서 아주 멀리 둔다",
+              "오목 렌즈로 바꾼다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "초점 안쪽이어야 해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "lens-image"
+            },
+            {
+              "value": 2,
+              "misconception": "lens-type"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "물이 담긴 둥근 유리병이나 물방울로 돋보기를 만드는 방법을 생각해 보고 왜 돋보기 역할을 하는지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "가운데가 볼록한 모양을 이용했나요?",
+              "빛이 꺾여 모인다는 굴절로 설명했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "볼록 렌즈 하나와 상자로 바깥 풍경이 거꾸로 비치는 간단한 사진기를 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "렌즈와 스크린의 거리를 조절하는 방법을 생각했나요?",
+              "상이 거꾸로 생기는 까닭을 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 렌즈의 중심에서 빛이 한 점으로 모이는 곳까지의 거리를 **초점 거리**라고 해. 볼록 렌즈는 물체가 초점 거리 안쪽에 있을 때만 크고 바로 선 상을 보여 줘. 우리 눈의 수정체도 볼록 렌즈처럼 빛을 모아 망막에 상을 맺게 해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "눈의 구조. 둥근 눈알 앞쪽에 볼록 렌즈 모양의 수정체가 있고, 왼쪽 나무에서 온 빛이 수정체를 지나 꺾여 눈 뒤쪽 망막에 모인다. 망막에는 나무가 거꾸로 작게 맺힌다.",
+            "caption": "수정체가 볼록 렌즈처럼 빛을 모아 망막에 상을 맺게 해.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 320,
+                "cy": 150,
+                "r": 110,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M427 110 A112 112 0 0 1 427 190",
+                "stroke": "heat",
+                "width": 6
+              },
+              {
+                "kind": "ellipse",
+                "cx": 225,
+                "cy": 150,
+                "rx": 14,
+                "ry": 42,
+                "fill": "glass",
+                "stroke": "ink"
+              },
+              {
+                "kind": "icon",
+                "x": 60,
+                "y": 120,
+                "char": "🌳",
+                "size": 60
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    60,
+                    95
+                  ],
+                  [
+                    225,
+                    140
+                  ],
+                  [
+                    420,
+                    185
+                  ]
+                ],
+                "color": "ray",
+                "width": 3
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    60,
+                    150
+                  ],
+                  [
+                    225,
+                    160
+                  ],
+                  [
+                    420,
+                    120
+                  ]
+                ],
+                "color": "ray",
+                "width": 3
+              },
+              {
+                "kind": "icon",
+                "x": 405,
+                "y": 152,
+                "char": "🌳",
+                "size": 30,
+                "rotate": 180
+              },
+              {
+                "kind": "rect",
+                "x": 185.0,
+                "y": 224,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 225,
+                "y": 240,
+                "text": "수정체",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 225,
+                "y1": 192,
+                "x2": 225,
+                "y2": 224,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 400.0,
+                "y": 24,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 430,
+                "y": 40,
+                "text": "망막",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 430,
+                "y1": 56,
+                "x2": 430,
+                "y2": 108,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 255.0,
+                "y": 266,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 320,
+                "y": 282,
+                "text": "거꾸로 맺혀",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "초점 거리가 10 cm인 볼록 렌즈로 크고 바로 선 상을 보려면 물체를 어디에 두어야 할까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "초점 거리가 10 cm인 볼록 렌즈로 본 물체의 상 (예시)",
+              "headers": [
+                "렌즈에서 물체까지 거리(cm)",
+                "5",
+                "15",
+                "30",
+                "60"
+              ],
+              "rows": [
+                [
+                  "상의 방향",
+                  "바로 선 상",
+                  "거꾸로 선 상",
+                  "거꾸로 선 상",
+                  "거꾸로 선 상"
+                ],
+                [
+                  "상의 크기",
+                  "물체보다 큼",
+                  "물체보다 큼",
+                  "물체보다 작음",
+                  "물체보다 작음"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "렌즈에서 10 cm보다 가까운 곳",
+              "렌즈에서 20 cm보다 먼 곳",
+              "어디에 두어도 된다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "초점 거리 안쪽이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "lens-image"
+            },
+            {
+              "value": 2,
+              "misconception": "lens-image"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "우리 눈에서 볼록 렌즈와 같은 역할을 하는 부분은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "수정체",
+              "홍채",
+              "시신경"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "빛을 모아 상을 맺게 해."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "알맞은 렌즈를 고르는 안경사",
+      "md": "안경사는 시력 검사로 눈이 가까운 곳과 먼 곳을 얼마나 잘 보는지 확인한 뒤 알맞은 렌즈를 골라 안경을 만들어. 근시인 사람에게는 오목 렌즈를, 가까운 글씨가 잘 안 보이는 사람에게는 볼록 렌즈를 쓰지. 렌즈의 중심이 눈동자 위치에 맞도록 꼼꼼히 맞춰.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "refract-straight",
+      "description": "빛이 다른 물질로 들어가도 꺾이지 않는다고 생각하거나 굴절을 반사와 혼동함",
+      "hint": "빛은 서로 다른 물질의 경계에서 진행 방향이 꺾이고, 이 때문에 물속 물체가 다르게 보인다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "lens-type",
+      "description": "볼록 렌즈와 오목 렌즈의 성질과 쓰임을 혼동함",
+      "hint": "볼록 렌즈는 빛을 모으고 오목 렌즈는 빛을 퍼뜨리며, 근시는 오목 렌즈로 바로잡는다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "lens-image",
+      "description": "볼록 렌즈로 보면 늘 크고 바로 선 상이 보인다고 생각함",
+      "hint": "볼록 렌즈는 물체가 가까울 때만 크고 바로 선 상을, 멀 때는 거꾸로 선 상을 보여 준다는 것을 떠올리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **기록 읽기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "기록표에서 물체를 15 cm 거리에 두었을 때의 상은?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "초점 거리가 10 cm인 볼록 렌즈로 본 물체의 상 (예시)",
+                "headers": [
+                  "렌즈에서 물체까지 거리(cm)",
+                  "5",
+                  "15",
+                  "30",
+                  "60"
+                ],
+                "rows": [
+                  [
+                    "상의 방향",
+                    "바로 선 상",
+                    "거꾸로 선 상",
+                    "거꾸로 선 상",
+                    "거꾸로 선 상"
+                  ],
+                  [
+                    "상의 크기",
+                    "물체보다 큼",
+                    "물체보다 큼",
+                    "물체보다 작음",
+                    "물체보다 작음"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "거꾸로 선 큰 상",
+                "바로 선 큰 상",
+                "거꾸로 선 작은 상"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "15 cm 칸을 찾아.",
+              "방향은 거꾸로야.",
+              "크기는 커."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "lens-image"
+              },
+              {
+                "value": 2,
+                "misconception": "lens-image"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "15 cm에서는 **거꾸로 선 큰 상**이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "기록표에서 물체보다 작은 상이 보인 경우는 모두 몇 가지일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "초점 거리가 10 cm인 볼록 렌즈로 본 물체의 상 (예시)",
+                "headers": [
+                  "렌즈에서 물체까지 거리(cm)",
+                  "5",
+                  "15",
+                  "30",
+                  "60"
+                ],
+                "rows": [
+                  [
+                    "상의 방향",
+                    "바로 선 상",
+                    "거꾸로 선 상",
+                    "거꾸로 선 상",
+                    "거꾸로 선 상"
+                  ],
+                  [
+                    "상의 크기",
+                    "물체보다 큼",
+                    "물체보다 큼",
+                    "물체보다 작음",
+                    "물체보다 작음"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "상의 크기 줄을 봐.",
+              "30 cm와 60 cm야.",
+              "2가지야."
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "30 cm와 60 cm, **2**가지야."
+          },
+          {
+            "id": "g1-3",
+            "type": "match",
+            "prompt": "렌즈와 성질을 짝지어 봐.",
+            "answer": {
+              "kind": "match",
+              "left": [
+                "볼록 렌즈",
+                "오목 렌즈",
+                "평평한 유리판"
+              ],
+              "right": [
+                "빛이 거의 그대로 지나간다",
+                "빛을 모은다",
+                "빛을 퍼뜨린다"
+              ],
+              "correct": [
+                1,
+                2,
+                0
+              ]
+            },
+            "hints": [
+              "가운데가 두꺼우면?",
+              "가운데가 얇으면?",
+              "평평하면?"
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "볼록 렌즈는 **모으고**, 오목 렌즈는 **퍼뜨리고**, 평평한 유리판은 빛이 거의 **그대로** 지나가."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **굴절 추리**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "물속의 물고기를 작살로 잡으려면 보이는 곳보다 어디를 겨누어야 할까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "보이는 곳보다 조금 아래",
+                "보이는 곳보다 조금 위",
+                "보이는 곳 그대로"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "물속 물체는 실제보다 떠 보여.",
+              "실제 위치는 더 깊어.",
+              "아래야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "refract-straight"
+              },
+              {
+                "value": 2,
+                "misconception": "refract-straight"
+              }
+            ],
+            "tags": [
+              "predict"
+            ],
+            "solution": "굴절 때문에 물고기가 떠 보이니 **조금 아래**를 겨눠야 해."
+          },
+          {
+            "id": "g2-2",
+            "type": "multi-answer",
+            "prompt": "① 물에 꽂은 젓가락이 꺾여 보인다 ② 거울에 얼굴이 비친다 ③ 돋보기로 글씨가 크게 보인다 ④ 메아리가 들린다 ⑤ 컵 속 동전이 떠 보인다 가운데 빛의 굴절과 관계있는 것을 모두 골라 번호를 써 봐.",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                1,
+                3,
+                5
+              ]
+            },
+            "hints": [
+              "빛이 꺾이는 현상을 찾아.",
+              "거울은 반사, 메아리는 소리야.",
+              "①, ③, ⑤야."
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "빛이 경계에서 꺾이는 **①, ③, ⑤**야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "기록표에서 물체를 5 cm에서 15 cm로 옮기면 상의 방향은 어떻게 변할까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "초점 거리가 10 cm인 볼록 렌즈로 본 물체의 상 (예시)",
+                "headers": [
+                  "렌즈에서 물체까지 거리(cm)",
+                  "5",
+                  "15",
+                  "30",
+                  "60"
+                ],
+                "rows": [
+                  [
+                    "상의 방향",
+                    "바로 선 상",
+                    "거꾸로 선 상",
+                    "거꾸로 선 상",
+                    "거꾸로 선 상"
+                  ],
+                  [
+                    "상의 크기",
+                    "물체보다 큼",
+                    "물체보다 큼",
+                    "물체보다 작음",
+                    "물체보다 작음"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "바로 선 상에서 거꾸로 선 상으로 바뀐다",
+                "거꾸로 선 상에서 바로 선 상으로 바뀐다",
+                "변하지 않는다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "두 칸의 방향을 비교해.",
+              "5 cm는 바로, 15 cm는 거꾸로야.",
+              "첫째 보기야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 2,
+                "misconception": "lens-image"
+              }
+            ],
+            "tags": [
+              "data",
+              "predict"
+            ],
+            "solution": "초점 거리(10 cm)를 지나 **바로 선 상에서 거꾸로 선 상**으로 바뀌어."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **렌즈 설계**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "먼 곳은 잘 보이는데 가까운 책 글씨가 흐리게 보이는 사람에게 알맞은 안경 렌즈는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "볼록 렌즈",
+                "오목 렌즈",
+                "평평한 유리"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "근시와 반대야.",
+              "빛을 더 모아 줘야 해.",
+              "볼록 렌즈야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "lens-type"
+              }
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "빛을 더 모아 주는 **볼록 렌즈**가 알맞아."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "볼록 렌즈와 오목 렌즈를 손으로 구별하는 가장 쉬운 방법은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "가운데와 가장자리의 두께를 만져 비교한다",
+                "무게를 잰다",
+                "색을 비교한다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "모양이 달라.",
+              "볼록은 가운데가 두꺼워.",
+              "두께를 비교해."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "lens-type"
+              }
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "**가운데가 두꺼우면 볼록**, 얇으면 오목 렌즈야."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "기록표의 볼록 렌즈로 햇빛을 종이 위 한 점에 모으려면 렌즈와 종이 사이를 몇 cm로 해야 할까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "초점 거리가 10 cm인 볼록 렌즈로 본 물체의 상 (예시)",
+                "headers": [
+                  "렌즈에서 물체까지 거리(cm)",
+                  "5",
+                  "15",
+                  "30",
+                  "60"
+                ],
+                "rows": [
+                  [
+                    "상의 방향",
+                    "바로 선 상",
+                    "거꾸로 선 상",
+                    "거꾸로 선 상",
+                    "거꾸로 선 상"
+                  ],
+                  [
+                    "상의 크기",
+                    "물체보다 큼",
+                    "물체보다 큼",
+                    "물체보다 작음",
+                    "물체보다 작음"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "햇빛은 아주 먼 곳에서 와.",
+              "빛이 모이는 곳이 초점이야.",
+              "초점 거리 10 cm야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 5,
+                "misconception": "lens-type"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "햇빛은 초점에 모이니 초점 거리인 **10** cm야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "다음 개념에서 파동과 소리를 알아봐."
+    }
+  }
+}
