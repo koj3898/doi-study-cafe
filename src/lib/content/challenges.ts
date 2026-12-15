@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { basename, join } from "node:path";
+import { gradeDirs, type GradeDir } from "./content-dirs";
 import { THINKING_TAGS, type UnitChallenge } from "./types";
 
 const DEFAULT_ROOT = join(process.cwd(), "content");
@@ -25,25 +26,24 @@ export function challengeIssues(data: unknown): string[] {
   return issues;
 }
 
-function files(root: string): string[] {
-  const math = join(root, "math");
-  if (!existsSync(math)) return [];
-  return readdirSync(math).flatMap((grade) => {
-    const dir = join(math, grade, "challenges");
-    return existsSync(dir) && statSync(dir).isDirectory()
-      ? readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => join(dir, f))
+function files(root: string): { file: string; at: GradeDir }[] {
+  return gradeDirs(root).flatMap((at) => {
+    const d = join(at.dir, "challenges");
+    return existsSync(d) && statSync(d).isDirectory()
+      ? readdirSync(d).filter((f) => f.endsWith(".json")).sort().map((f) => ({ file: join(d, f), at }))
       : [];
   });
 }
 
 /** 모든 단원 도전. 형식이 틀리거나 파일 이름과 id가 다르면 오류 */
 export function loadChallenges(root: string = DEFAULT_ROOT): UnitChallenge[] {
-  return files(root).map((file) => {
+  return files(root).map(({ file, at }) => {
     const data: unknown = JSON.parse(readFileSync(file, "utf8"));
     const issues = challengeIssues(data);
     if (issues.length > 0) throw new Error(`단원 도전 형식 오류 (${file}): ${issues.join("; ")}`);
     const c = data as UnitChallenge;
     if (c.id !== basename(file, ".json")) throw new Error(`파일 이름과 단원 도전 id(${c.id})가 다릅니다.`);
+    if (c.grade !== at.grade) throw new Error(`단원 도전 ${c.id} 의 학년(${c.grade})이 폴더(${at.school}/${at.grade})와 다릅니다.`);
     return c;
   });
 }

@@ -1,4 +1,5 @@
 import { STAGE_ORDER, tierOfStage, type AttemptStage, type ConceptNode, type Problem, type StageName } from "@/lib/content/types";
+import { GRADE_LABEL, sectionOf } from "@/lib/content/catalog";
 import { findGiftedProblem, tierAccess } from "./gifted";
 import type { NodeProgress } from "@/lib/engine/mastery";
 
@@ -106,17 +107,7 @@ export const DOMAIN_LABEL: Record<ConceptNode["domain"], string> = {
   "data-probability": "자료와 가능성",
 };
 
-export const GRADE_LABEL: Record<ConceptNode["grade"], string> = {
-  e4: "초4",
-  e5: "초5",
-  e6: "초6",
-  m1: "중1",
-  m2: "중2",
-  m3: "중3",
-  h1: "고1",
-  h2: "고2",
-  h3: "고3",
-};
+export { GRADE_LABEL };
 
 export type MapNode = {
   nodeId: string;
@@ -137,9 +128,10 @@ export type MapNode = {
   giftedOpen: number;
 };
 
-export type MapGroup = { key: string; label: string; nodes: MapNode[] };
+/** section: 과목·학교급 제목 (T111, 예: "중등 수학"). 같은 section 의 묶음은 이어서 나온다 */
+export type MapGroup = { key: string; label: string; section: { key: string; label: string }; nodes: MapNode[] };
 
-/** 개념 지도: 교육과정 순서대로, 학년·영역별로 묶는다 */
+/** 개념 지도: 교육과정 순서대로, 학년·영역별로 묶고 과목·학교급 제목을 단다 */
 export function buildConceptMap(progress: NodeProgress[], nodes: ConceptNode[], order: string[], now: Date): MapGroup[] {
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const prog = new Map(progress.map((p) => [p.nodeId, p]));
@@ -171,10 +163,10 @@ export function buildConceptMap(progress: NodeProgress[], nodes: ConceptNode[], 
       giftedTier: p?.giftedTier ?? 0,
       giftedOpen: ([4, 3, 2, 1] as const).find((t) => tierAccess(node, t, p, progress, titles).open) ?? 0,
     };
-    const key = `${node.grade}:${node.domain}`;
+    const key = `${node.subject}:${node.grade}:${node.domain}`;
     let g = groups.find((x) => x.key === key);
     if (!g) {
-      g = { key, label: `${GRADE_LABEL[node.grade]} · ${DOMAIN_LABEL[node.domain]}`, nodes: [] };
+      g = { key, label: `${GRADE_LABEL[node.grade]} · ${DOMAIN_LABEL[node.domain]}`, section: sectionOf(node.subject, node.grade), nodes: [] };
       groups.push(g);
     }
     g.nodes.push(item);

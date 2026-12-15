@@ -227,9 +227,10 @@ export function ProgressScreen({ view, together = false }: { view: ProgressView;
             </li>
           ))}
         </ul>
-        {view.groups.map((g) => (
+        {view.groups.map((g, gi) => (
           <div key={g.key} className="flex flex-col gap-3">
-            <h3 className="text-xl font-bold text-ink-soft">{g.label}</h3>
+            {g.section.key !== view.groups[gi - 1]?.section.key && <h3 className="mt-2 text-2xl font-bold">{g.section.label}</h3>}
+            <h4 className="text-xl font-bold text-ink-soft">{g.label}</h4>
             <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {g.nodes.map((n, i) => {
                 const l = look(n);
