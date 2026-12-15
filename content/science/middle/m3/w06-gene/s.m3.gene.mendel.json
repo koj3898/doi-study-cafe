@@ -1,0 +1,2576 @@
+{
+  "id": "s.m3.gene.mendel",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "m3",
+  "domain": "life",
+  "title": "멘델의 유전 원리",
+  "summary": "멘델은 완두로 교배 실험을 해서 유전 원리를 밝혔어. 순종인 대립 형질끼리 교배하면 잡종 1대에는 우성 형질만 나타나(우열의 원리). 잡종 1대를 자가 수분하면 한 쌍의 대립 유전자가 생식세포로 나뉘어 들어가 잡종 2대에서 우성 : 열성 = 3 : 1로 나타나(분리의 법칙). 두 쌍의 대립 형질은 서로 영향을 주지 않고 따로 유전되어 잡종 2대에서 9 : 3 : 3 : 1로 나타나(독립의 법칙).",
+  "prerequisites": [
+    "s.m3.gene.meiosis"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**멘델의 완두 실험**: 완두는 기르기 쉽고, 한 세대가 짧고, 자손의 수가 많으며, **대립 형질**(둥근 것과 주름진 것처럼 하나의 형질에서 뚜렷하게 구별되는 것)이 분명해. 여러 대를 자가 수분해도 같은 형질만 나오는 것을 **순종**, 서로 다른 대립 유전자를 가진 것을 **잡종**이라고 해. 순종 둥근 완두(RR)와 순종 주름진 완두(rr)를 교배하면 **잡종 1대(Rr)는 모두 둥근 완두**야. 이때 나타나는 형질을 **우성**, 나타나지 않는 형질을 **열성**이라고 해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "순종끼리의 교배. 위쪽에 순종 둥근 완두(RR)와 순종 주름진 완두(rr)를 교배한다. 아래쪽 잡종 1대(Rr) 완두는 모두 둥글다.",
+            "caption": "잡종 1대에 나타나는 형질이 우성이야.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 100,
+                "cy": 75,
+                "r": 36,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M336.0 75.0 L330.8 84.0 L328.0 93.3 L318.2 97.5 L310.9 105.2 L300.0 104.8 L290.2 102.1 L279.5 100.4 L275.2 91.2 L267.5 84.5 L267.6 75.0 L265.8 65.0 L274.7 58.4 L280.1 50.4 L290.1 47.6 L300.0 42.9 L309.6 48.5 L319.7 50.6 L326.5 57.7 L333.2 65.3 Z",
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M280.2 67.8 Q292.8 57.0 305.4 66.0",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M287.4 85.8 Q300.0 76.8 318.0 85.8",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M310.8 55.2 Q319.8 71.4 312.6 78.6",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "rect",
+                "x": 180.0,
+                "y": 59,
+                "w": 40,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 75,
+                "text": "×",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 72.0,
+                "y": 122,
+                "w": 56,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 138,
+                "text": "RR",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 272.0,
+                "y": 122,
+                "w": 56,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 138,
+                "text": "rr",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 200,
+                "y1": 115,
+                "x2": 200,
+                "y2": 180,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 225,
+                "r": 28,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 265,
+                "cy": 225,
+                "r": 28,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 330,
+                "cy": 225,
+                "r": 28,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 32.0,
+                "y": 209,
+                "w": 106,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 85,
+                "y": 225,
+                "text": "잡종 1대",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 392.0,
+                "y": 209,
+                "w": 56,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 225,
+                "text": "Rr",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "멘델이 완두를 실험 재료로 쓴 까닭이 아닌 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "한 세대가 매우 길다",
+              "대립 형질이 뚜렷하다",
+              "자손의 수가 많다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "완두는 한 세대가 짧아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "dominance"
+            },
+            {
+              "value": 2,
+              "misconception": "dominance"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "순종인 둥근 완두와 주름진 완두를 교배한 잡종 1대에서 나타나는 형질은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "모두 둥근 완두",
+              "모두 주름진 완두",
+              "둥근 것과 주름진 것이 반반"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "우성 형질만 나타나."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "dominance"
+            },
+            {
+              "value": 2,
+              "misconception": "dominance"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "잡종 1대에서 나타나는 형질을 무엇이라고 할까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "우성",
+              "열성",
+              "순종"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "겉으로 드러나는 쪽이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "dominance"
+            },
+            {
+              "value": 2,
+              "misconception": "dominance"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**분리의 법칙**: 잡종 1대(Rr)가 생식세포를 만들 때 한 쌍의 대립 유전자 R와 r가 **나뉘어** 서로 다른 생식세포로 들어가. 그래서 생식세포는 **R : r = 1 : 1**로 만들어져. 잡종 1대를 자가 수분하면 잡종 2대의 유전자형은 **RR : Rr : rr = 1 : 2 : 1**이고, 겉으로 드러나는 형질(표현형)은 **둥근 : 주름진 = 3 : 1**이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "잡종 1대(Rr)를 자가 수분할 때의 바둑판. 위쪽과 왼쪽에 생식세포 R와 r를 적고, 네 칸에 RR, Rr, Rr, rr 완두를 그렸다. RR와 Rr 완두는 둥글고 rr 완두는 주름져 있다.",
+            "caption": "R와 r가 나뉘어 생식세포로 들어가.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 180,
+                "y": 70,
+                "w": 90,
+                "h": 90,
+                "fill": "white",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 270,
+                "y": 70,
+                "w": 90,
+                "h": 90,
+                "fill": "white",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 180,
+                "y": 160,
+                "w": 90,
+                "h": 90,
+                "fill": "white",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 270,
+                "y": 160,
+                "w": 90,
+                "h": 90,
+                "fill": "white",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 205.0,
+                "y": 29,
+                "w": 40,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 225,
+                "y": 45,
+                "text": "R",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 295.0,
+                "y": 29,
+                "w": 40,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 315,
+                "y": 45,
+                "text": "r",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 130.0,
+                "y": 99,
+                "w": 40,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 150,
+                "y": 115,
+                "text": "R",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 130.0,
+                "y": 189,
+                "w": 40,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 150,
+                "y": 205,
+                "text": "r",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 197.0,
+                "y": 76,
+                "w": 56,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 225,
+                "y": 92,
+                "text": "RR",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 287.0,
+                "y": 76,
+                "w": 56,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 315,
+                "y": 92,
+                "text": "Rr",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 197.0,
+                "y": 166,
+                "w": 56,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 225,
+                "y": 182,
+                "text": "Rr",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 287.0,
+                "y": 166,
+                "w": 56,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 315,
+                "y": 182,
+                "text": "rr",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 225,
+                "cy": 132,
+                "r": 20,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 315,
+                "cy": 132,
+                "r": 20,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 225,
+                "cy": 222,
+                "r": 20,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M335.0 222.0 L332.1 227.0 L330.5 232.2 L325.1 234.5 L321.1 238.8 L315.0 238.6 L309.6 237.1 L303.6 236.1 L301.2 231.0 L296.9 227.3 L297.0 222.0 L296.0 216.4 L300.9 212.8 L303.9 208.3 L309.5 206.8 L315.0 204.2 L320.3 207.3 L325.9 208.5 L329.7 212.4 L333.5 216.6 Z",
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M304.0 218.0 Q311.0 212.0 318.0 217.0",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M308.0 228.0 Q315.0 223.0 325.0 228.0",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M321.0 211.0 Q326.0 220.0 322.0 224.0",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "rect",
+                "x": 20.0,
+                "y": 29,
+                "w": 100,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 45,
+                "text": "생식세포",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "유전자형이 Rr인 완두가 만드는 생식세포의 유전자 비 R : r는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "1 : 1",
+              "3 : 1",
+              "1 : 2"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "R와 r가 나뉘어 들어가."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "segregate"
+            },
+            {
+              "value": 2,
+              "misconception": "segregate"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "잡종 1대(Rr)를 자가 수분해서 얻은 잡종 2대의 둥근 완두 : 주름진 완두는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "3 : 1",
+              "1 : 1",
+              "1 : 2 : 1"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "RR와 Rr는 둥근 완두야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "segregate"
+            },
+            {
+              "value": 2,
+              "misconception": "segregate"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "잡종 1대에서 보이지 않던 주름진 형질이 잡종 2대에서 다시 나타나는 까닭을 유전자로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "잡종 1대에 r가 숨어 있다고 썼나요?",
+              "r를 가진 생식세포끼리 만나면 rr가 된다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 멘델의 실제 결과** 멘델이 잡종 1대를 자가 수분해서 얻은 잡종 2대 완두를 세었어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "완두 세기. 왼쪽 쟁반에 잡종 2대 완두가 섞여 있고, 오른쪽 두 그릇에 둥근 완두와 주름진 완두를 나누어 담는다.",
+            "caption": "모양별로 나누어 개수를 세어 봐.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 45,
+                "y": 60,
+                "w": 185,
+                "h": 175,
+                "fill": "#e7dcc3",
+                "stroke": "ink",
+                "width": 3,
+                "rx": 10
+              },
+              {
+                "kind": "circle",
+                "cx": 70,
+                "cy": 95,
+                "r": 14,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 110,
+                "cy": 80,
+                "r": 14,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M164.0 100.0 L162.0 103.5 L160.9 107.1 L157.1 108.8 L154.2 111.7 L150.0 111.6 L146.2 110.5 L142.0 109.9 L140.4 106.3 L137.4 103.7 L137.4 100.0 L136.7 96.1 L140.1 93.6 L142.3 90.4 L146.1 89.3 L150.0 87.5 L153.7 89.7 L157.7 90.5 L160.3 93.3 L162.9 96.2 Z",
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M142.3 97.2 Q147.2 93.0 152.1 96.5",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M145.1 104.2 Q150.0 100.7 157.0 104.2",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M154.2 92.3 Q157.7 98.6 154.9 101.4",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "circle",
+                "cx": 190,
+                "cy": 85,
+                "r": 14,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 85,
+                "cy": 135,
+                "r": 14,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 125,
+                "cy": 125,
+                "r": 14,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 165,
+                "cy": 140,
+                "r": 14,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M214.0 125.0 L212.0 128.5 L210.9 132.1 L207.1 133.8 L204.2 136.7 L200.0 136.6 L196.2 135.5 L192.0 134.9 L190.4 131.3 L187.4 128.7 L187.4 125.0 L186.7 121.1 L190.1 118.6 L192.3 115.4 L196.1 114.3 L200.0 112.5 L203.7 114.7 L207.7 115.5 L210.3 118.3 L212.9 121.2 Z",
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M192.3 122.2 Q197.2 118.0 202.1 121.5",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M195.1 129.2 Q200.0 125.7 207.0 129.2",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M204.2 117.3 Q207.7 123.6 204.9 126.4",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M89.0 175.0 L87.0 178.5 L85.9 182.1 L82.1 183.8 L79.2 186.7 L75.0 186.6 L71.2 185.5 L67.0 184.9 L65.4 181.3 L62.4 178.7 L62.4 175.0 L61.7 171.1 L65.1 168.6 L67.3 165.4 L71.1 164.3 L75.0 162.5 L78.7 164.7 L82.7 165.5 L85.3 168.3 L87.9 171.2 Z",
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M67.3 172.2 Q72.2 168.0 77.1 171.5",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M70.1 179.2 Q75.0 175.7 82.0 179.2",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M79.2 167.3 Q82.7 173.6 79.9 176.4",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "circle",
+                "cx": 115,
+                "cy": 170,
+                "r": 14,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 155,
+                "cy": 180,
+                "r": 14,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 195,
+                "cy": 168,
+                "r": 14,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 95,
+                "cy": 210,
+                "r": 14,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M154.0 212.0 L152.0 215.5 L150.9 219.1 L147.1 220.8 L144.2 223.7 L140.0 223.6 L136.2 222.5 L132.0 221.9 L130.4 218.3 L127.4 215.7 L127.4 212.0 L126.7 208.1 L130.1 205.6 L132.3 202.4 L136.1 201.3 L140.0 199.5 L143.7 201.7 L147.7 202.5 L150.3 205.3 L152.9 208.2 Z",
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M132.3 209.2 Q137.2 205.0 142.1 208.5",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M135.1 216.2 Q140.0 212.7 147.0 216.2",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M144.2 204.3 Q147.7 210.6 144.9 213.4",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "circle",
+                "cx": 180,
+                "cy": 208,
+                "r": 14,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M300 90 Q300 150 360 150 Q420 150 420 90 Z",
+                "fill": "white",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M300 210 Q300 262 360 262 Q420 262 420 210 Z",
+                "fill": "white",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 335,
+                "cy": 108,
+                "r": 12,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 360,
+                "cy": 106,
+                "r": 12,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 385,
+                "cy": 108,
+                "r": 12,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 348,
+                "cy": 128,
+                "r": 12,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 373,
+                "cy": 128,
+                "r": 12,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M357.0 228.0 L355.3 231.0 L354.3 234.1 L351.1 235.5 L348.6 238.1 L345.0 237.9 L341.7 237.0 L338.2 236.5 L336.7 233.4 L334.2 231.2 L334.2 228.0 L333.6 224.7 L336.6 222.5 L338.4 219.8 L341.7 218.9 L345.0 217.3 L348.2 219.2 L351.6 219.9 L353.8 222.2 L356.1 224.8 Z",
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M338.4 225.6 Q342.6 222.0 346.8 225.0",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M340.8 231.6 Q345.0 228.6 351.0 231.6",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M348.6 221.4 Q351.6 226.8 349.2 229.2",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M385.0 228.0 L383.3 231.0 L382.3 234.1 L379.1 235.5 L376.6 238.1 L373.0 237.9 L369.7 237.0 L366.2 236.5 L364.7 233.4 L362.2 231.2 L362.2 228.0 L361.6 224.7 L364.6 222.5 L366.4 219.8 L369.7 218.9 L373.0 217.3 L376.2 219.2 L379.6 219.9 L381.8 222.2 L384.1 224.8 Z",
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M366.4 225.6 Q370.6 222.0 374.8 225.0",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M368.8 231.6 Q373.0 228.6 379.0 231.6",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M376.6 221.4 Q379.6 226.8 377.2 229.2",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M371.0 246.0 L369.3 249.0 L368.3 252.1 L365.1 253.5 L362.6 256.1 L359.0 255.9 L355.7 255.0 L352.2 254.5 L350.7 251.4 L348.2 249.2 L348.2 246.0 L347.6 242.7 L350.6 240.5 L352.4 237.8 L355.7 236.9 L359.0 235.3 L362.2 237.2 L365.6 237.9 L367.8 240.2 L370.1 242.8 Z",
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M352.4 243.6 Q356.6 240.0 360.8 243.0",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M354.8 249.6 Q359.0 246.6 365.0 249.6",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M362.6 239.4 Q365.6 244.8 363.2 247.2",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 110,
+                "x2": 290,
+                "y2": 110,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 190,
+                "x2": 290,
+                "y2": 215,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 305.0,
+                "y": 46,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 62,
+                "text": "둥근 완두",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 295.0,
+                "y": 166,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 182,
+                "text": "주름진 완두",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 84.0,
+                "y": 252,
+                "w": 106,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 137,
+                "y": 268,
+                "text": "잡종 2대",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "기록표에서 잡종 2대 완두는 모두 몇 개일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "멘델이 얻은 잡종 2대 완두의 모양",
+              "headers": [
+                "잡종 2대 완두 모양",
+                "둥근 완두",
+                "주름진 완두"
+              ],
+              "rows": [
+                [
+                  "개수",
+                  "5474",
+                  "1850"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 7324
+          },
+          "hints": [
+            "두 칸을 더해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3624,
+              "misconception": "segregate"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "기록표에서 둥근 완두 수는 주름진 완두 수의 약 몇 배일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "멘델이 얻은 잡종 2대 완두의 모양",
+              "headers": [
+                "잡종 2대 완두 모양",
+                "둥근 완두",
+                "주름진 완두"
+              ],
+              "rows": [
+                [
+                  "개수",
+                  "5474",
+                  "1850"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "약 3배",
+              "약 2배",
+              "약 1배"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "5474 ÷ 1850을 어림해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "segregate"
+            },
+            {
+              "value": 2,
+              "misconception": "segregate"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "기록표의 결과가 보여 주는 멘델의 원리는?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "멘델이 얻은 잡종 2대 완두의 모양",
+              "headers": [
+                "잡종 2대 완두 모양",
+                "둥근 완두",
+                "주름진 완두"
+              ],
+              "rows": [
+                [
+                  "개수",
+                  "5474",
+                  "1850"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "분리의 법칙",
+              "독립의 법칙",
+              "중간 유전"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "한 쌍의 대립 형질만 봤어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "segregate"
+            },
+            {
+              "value": 2,
+              "misconception": "segregate"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 겉모습이 같은 둥근 완두도 유전자형은 **RR**일 수도, **Rr**일 수도 있어. 이것을 알아보려면 **주름진 완두(rr)와 교배**해 봐. 자손이 모두 둥글면 RR, 둥근 : 주름진 = 1 : 1이면 Rr야. 또 두 쌍의 대립 형질은 서로 영향을 주지 않고 **따로** 유전되는데, 이것을 **독립의 법칙**이라고 해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "검정 교배. 둥근 완두를 주름진 완두(rr)와 교배한다. 1/2 둥근 완두가 RR이면 자손 완두가 모두 둥글다(Rr). 2/2 둥근 완두가 Rr이면 자손 가운데 둥근 완두(Rr)와 주름진 완두(rr)가 1 : 1로 나온다.",
+            "caption": "주름진 완두와 교배하면 숨은 r를 찾을 수 있어.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 100,
+                "cy": 70,
+                "r": 32,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M332.0 70.0 L327.4 78.0 L324.9 86.3 L316.2 90.0 L309.7 96.8 L300.0 96.5 L291.3 94.1 L281.8 92.6 L278.0 84.4 L271.1 78.5 L271.2 70.0 L269.6 61.1 L277.5 55.3 L282.3 48.1 L291.2 45.6 L300.0 41.5 L308.5 46.4 L317.5 48.3 L323.6 54.6 L329.5 61.4 Z",
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M282.4 63.6 Q293.6 54.0 304.8 62.0",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M288.8 79.6 Q300.0 71.6 316.0 79.6",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M309.6 52.4 Q317.6 66.8 311.2 73.2",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "rect",
+                "x": 180.0,
+                "y": 54,
+                "w": 40,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 70,
+                "text": "×",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 72.0,
+                "y": 112,
+                "w": 56,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 128,
+                "text": "RR",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 72.0,
+                "y": 112,
+                "w": 56,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 128,
+                "text": "Rr",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 272.0,
+                "y": 112,
+                "w": 56,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 128,
+                "text": "rr",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 200,
+                "y1": 105,
+                "x2": 200,
+                "y2": 165,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "circle",
+                "cx": 110,
+                "cy": 205,
+                "r": 24,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 190,
+                "cy": 205,
+                "r": 24,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 270,
+                "cy": 205,
+                "r": 24,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 205,
+                "r": 24,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 110,
+                "cy": 205,
+                "r": 24,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 190,
+                "cy": 205,
+                "r": 24,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M294.0 205.0 L290.5 211.0 L288.6 217.2 L282.1 220.0 L277.3 225.1 L270.0 224.9 L263.5 223.1 L256.3 222.0 L253.5 215.8 L248.3 211.3 L248.4 205.0 L247.2 198.3 L253.1 194.0 L256.7 188.6 L263.4 186.7 L270.0 183.6 L276.4 187.3 L283.1 188.7 L287.7 193.4 L292.1 198.5 Z",
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M256.8 200.2 Q265.2 193.0 273.6 199.0",
+                "stroke": "ink-soft",
+                "width": 1.5,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M261.6 212.2 Q270.0 206.2 282.0 212.2",
+                "stroke": "ink-soft",
+                "width": 1.5,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M277.2 191.8 Q283.2 202.6 278.4 207.4",
+                "stroke": "ink-soft",
+                "width": 1.5,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M374.0 205.0 L370.5 211.0 L368.6 217.2 L362.1 220.0 L357.3 225.1 L350.0 224.9 L343.5 223.1 L336.3 222.0 L333.5 215.8 L328.3 211.3 L328.4 205.0 L327.2 198.3 L333.1 194.0 L336.7 188.6 L343.4 186.7 L350.0 183.6 L356.4 187.3 L363.1 188.7 L367.7 193.4 L372.1 198.5 Z",
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M336.8 200.2 Q345.2 193.0 353.6 199.0",
+                "stroke": "ink-soft",
+                "width": 1.5,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M341.6 212.2 Q350.0 206.2 362.0 212.2",
+                "stroke": "ink-soft",
+                "width": 1.5,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M357.2 191.8 Q363.2 202.6 358.4 207.4",
+                "stroke": "ink-soft",
+                "width": 1.5,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 145.0,
+                "y": 246,
+                "w": 170,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 230,
+                "y": 262,
+                "text": "자손이 모두 Rr",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 122.0,
+                "y": 246,
+                "w": 56,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 150,
+                "y": 262,
+                "text": "Rr",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 282.0,
+                "y": 246,
+                "w": 56,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 310,
+                "y": 262,
+                "text": "rr",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "RR × rr",
+              "Rr × rr"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "잡종 2대에서 완두 400개를 얻었다면 주름진 완두는 약 몇 개일까? (둥근 : 주름진 = 3 : 1)",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "4묶음 가운데 1묶음이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 300,
+              "misconception": "segregate"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "잡종 2대 둥근 완두의 유전자형으로 가능한 것을 모두 고른 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "RR, Rr",
+              "RR만",
+              "Rr, rr"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "R가 하나라도 있으면 둥글어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "segregate"
+            },
+            {
+              "value": 2,
+              "misconception": "segregate"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "둥근 완두와 주름진 완두(rr)를 교배했더니 자손이 둥근 : 주름진 = 1 : 1이었어. 둥근 완두의 유전자형은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "Rr",
+              "RR",
+              "rr"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "r를 가진 생식세포도 만들었어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "segregate"
+            },
+            {
+              "value": 2,
+              "misconception": "segregate"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "잡종 2대 완두 800개 가운데 유전자형이 Rr일 것으로 예상되는 것은 약 몇 개일까? (RR : Rr : rr = 1 : 2 : 1)",
+          "answer": {
+            "kind": "number",
+            "value": 400
+          },
+          "hints": [
+            "4묶음 가운데 2묶음이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 200,
+              "misconception": "segregate"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "독립의 법칙에 대한 설명으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "두 쌍 이상의 대립 형질이 서로 영향을 주지 않고 따로 유전된다",
+              "우성 형질만 자손에게 유전된다",
+              "두 형질이 항상 함께 유전된다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "모양과 색이 따로 전해져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "indep"
+            },
+            {
+              "value": 2,
+              "misconception": "indep"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "두 가지 색 바둑돌과 주머니 두 개로 잡종 2대의 비를 알아보는 모의 실험을 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "주머니 하나가 한 부모의 생식세포를 나타내게 했나요?",
+              "여러 번 뽑아 비율을 비교하게 했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "크고 단 딸기 품종을 만들고 싶은 농부에게 멘델의 원리로 조언하는 글을 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "순종을 얻는 방법을 썼나요?",
+              "원하는 형질끼리 교배한다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 순종 둥글고 황색인 완두(RRYY)와 순종 주름지고 녹색인 완두(rryy)를 교배하면 잡종 1대는 **RrYy**로 모두 둥글고 황색이야. RrYy는 생식세포를 **RY, Ry, rY, ry**가 **1 : 1 : 1 : 1**로 만들어서, 잡종 2대는 둥글고 황색 : 둥글고 녹색 : 주름지고 황색 : 주름지고 녹색 = **9 : 3 : 3 : 1**로 나타나."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "두 쌍의 대립 형질. 왼쪽 위의 잡종 1대 RrYy 완두는 둥글고 황색이다. 이 완두는 RY, Ry, rY, ry 네 가지 생식세포를 같은 비율로 만든다. 아래에는 잡종 2대에 나오는 네 가지 완두(둥글고 황색, 둥글고 녹색, 주름지고 황색, 주름지고 녹색)와 그 비 9 : 3 : 3 : 1을 적었다.",
+            "caption": "모양과 색은 서로 영향을 주지 않고 따로 유전돼.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 60,
+                "cy": 70,
+                "r": 30,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 22.0,
+                "y": 112,
+                "w": 76,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 128,
+                "text": "RrYy",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 70,
+                "x2": 140,
+                "y2": 70,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 152.0,
+                "y": 54,
+                "w": 56,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 180,
+                "y": 70,
+                "text": "RY",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 222.0,
+                "y": 54,
+                "w": 56,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 70,
+                "text": "Ry",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 292.0,
+                "y": 54,
+                "w": 56,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 320,
+                "y": 70,
+                "text": "rY",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 362.0,
+                "y": 54,
+                "w": 56,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 70,
+                "text": "ry",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 195,
+                "r": 28,
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 210,
+                "cy": 195,
+                "r": 28,
+                "fill": "#86efac",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M328.0 195.0 L324.0 202.0 L321.7 209.2 L314.2 212.5 L308.5 218.5 L300.0 218.2 L292.4 216.1 L284.0 214.8 L280.7 207.6 L274.7 202.4 L274.8 195.0 L273.4 187.2 L280.3 182.1 L284.5 175.8 L292.3 173.7 L300.0 170.1 L307.4 174.4 L315.3 176.0 L320.6 181.5 L325.8 187.4 Z",
+                "fill": "#fde047",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M284.6 189.4 Q294.4 181.0 304.2 188.0",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M290.2 203.4 Q300.0 196.4 314.0 203.4",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M308.4 179.6 Q315.4 192.2 309.8 197.8",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M418.0 195.0 L414.0 202.0 L411.7 209.2 L404.2 212.5 L398.5 218.5 L390.0 218.2 L382.4 216.1 L374.0 214.8 L370.7 207.6 L364.7 202.4 L364.8 195.0 L363.4 187.2 L370.3 182.1 L374.5 175.8 L382.3 173.7 L390.0 170.1 L397.4 174.4 L405.3 176.0 L410.6 181.5 L415.8 187.4 Z",
+                "fill": "#86efac",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M374.6 189.4 Q384.4 181.0 394.2 188.0",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M380.2 203.4 Q390.0 196.4 404.0 203.4",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "path",
+                "d": "M398.4 179.6 Q405.4 192.2 399.8 197.8",
+                "stroke": "ink-soft",
+                "width": 1.5
+              },
+              {
+                "kind": "rect",
+                "x": 100.0,
+                "y": 239,
+                "w": 40,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 255,
+                "text": "9",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 190.0,
+                "y": 239,
+                "w": 40,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 210,
+                "y": 255,
+                "text": "3",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 280.0,
+                "y": 239,
+                "w": 40,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 255,
+                "text": "3",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 370.0,
+                "y": 239,
+                "w": 40,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 255,
+                "text": "1",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "잡종 1대(RrYy)를 자가 수분해 잡종 2대 1600개를 얻었다면 주름지고 녹색인 완두는 약 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "16묶음 가운데 1묶음이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 300,
+              "misconception": "indep"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "RrYy가 만드는 생식세포의 종류는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "RY, Ry, rY, ry 4가지",
+              "RY, ry 2가지",
+              "Rr, Yy 2가지"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "두 쌍이 따로 나뉘어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "indep"
+            },
+            {
+              "value": 2,
+              "misconception": "indep"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "완두로 유전의 규칙을 찾은 멘델",
+      "md": "그레고어 멘델은 1822년 오스트리아 제국의 작은 마을 하인첸도르프(지금의 체코 힌치체)에서 농부의 아들로 태어났어. 어린 시절 그는 집안 과수원에서 정원 일을 돕고 벌치기를 배웠어. 집이 가난해 공부를 이어 가기 어려웠는데, 여동생 테레지아가 자기 결혼 지참금을 내주어 학업을 도왔지. 그는 수도원에 들어가 수도원 정원에서 약 8년 동안 완두를 기르며 교배 실험을 했고, 1866년 그 결과를 발표했어.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Gregor_Mendel"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "새 품종을 만드는 육종가",
+      "md": "육종가는 병에 강하거나 맛이 좋은 형질을 가진 식물과 동물을 골라 교배해 새 품종을 만들어. 원하는 형질이 순종이 될 때까지 여러 세대를 기르고 자손의 형질을 세어 기록하는데, 멘델이 완두를 세던 방법과 닮았어.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "dominance",
+      "description": "우성과 열성, 순종과 잡종의 뜻이나 잡종 1대에 나타나는 형질을 혼동함",
+      "hint": "순종 대립 형질끼리 교배한 잡종 1대에는 우성 형질만 나타나고, 나타나지 않는 형질이 열성이라는 것을 떠올리게 한다."
+    },
+    {
+      "id": "segregate",
+      "description": "분리의 법칙에서 생식세포의 비와 잡종 2대의 유전자형·표현형 비를 혼동함",
+      "hint": "Rr는 생식세포를 R : r = 1 : 1로 만들고, 잡종 2대는 유전자형 1 : 2 : 1, 표현형 3 : 1이라는 것을 떠올리게 한다."
+    },
+    {
+      "id": "indep",
+      "description": "두 쌍의 대립 형질이 함께 유전된다고 생각하거나 9 : 3 : 3 : 1의 비를 잘못 적용함",
+      "hint": "두 쌍의 대립 유전자는 따로 나뉘어 생식세포 4가지가 1 : 1 : 1 : 1로 생기고 잡종 2대가 9 : 3 : 3 : 1이라는 것을 떠올리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **기록 읽기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "기록표에서 잡종 2대의 황색 완두와 녹색 완두는 모두 몇 개일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "멘델이 얻은 잡종 2대 완두의 색",
+                "headers": [
+                  "잡종 2대 완두 색",
+                  "황색 완두",
+                  "녹색 완두"
+                ],
+                "rows": [
+                  [
+                    "개수",
+                    "6022",
+                    "2001"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 8023
+            },
+            "hints": [
+              "두 칸을 더해.",
+              "6022 + 2001",
+              "8023개야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 4021,
+                "misconception": "segregate"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "6022 + 2001 = **8023**개야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "기록표에서 황색 완두와 녹색 완두 수의 차이는 몇 개일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "멘델이 얻은 잡종 2대 완두의 색",
+                "headers": [
+                  "잡종 2대 완두 색",
+                  "황색 완두",
+                  "녹색 완두"
+                ],
+                "rows": [
+                  [
+                    "개수",
+                    "6022",
+                    "2001"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 4021
+            },
+            "hints": [
+              "큰 수에서 작은 수를 빼.",
+              "6022 − 2001",
+              "4021개야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 8023,
+                "misconception": "segregate"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "6022 − 2001 = **4021**개야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "기록표에서 황색 완두 수 ÷ 녹색 완두 수에 가장 가까운 수는?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "멘델이 얻은 잡종 2대 완두의 색",
+                "headers": [
+                  "잡종 2대 완두 색",
+                  "황색 완두",
+                  "녹색 완두"
+                ],
+                "rows": [
+                  [
+                    "개수",
+                    "6022",
+                    "2001"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "3",
+                "2",
+                "1"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "6022 ÷ 2001을 어림해.",
+              "2000 × 3 = 6000이야.",
+              "3에 가까워."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "segregate"
+              },
+              {
+                "value": 2,
+                "misconception": "segregate"
+              }
+            ],
+            "tags": [
+              "data",
+              "infer"
+            ],
+            "solution": "6022 ÷ 2001은 약 **3**이라 3 : 1이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **용어 분류**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "유전자형이 Rr처럼 서로 다른 대립 유전자를 가진 개체는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "잡종",
+                "순종",
+                "열성"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "R와 r가 섞여 있어.",
+              "섞인 것을 무엇이라 할까?",
+              "잡종이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "dominance"
+              },
+              {
+                "value": 2,
+                "misconception": "dominance"
+              }
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "서로 다른 대립 유전자를 가지면 **잡종**이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "둥근 모양, 주름진 모양처럼 겉으로 드러나는 형질을 무엇이라고 할까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "표현형",
+                "유전자형",
+                "대립 유전자"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "겉으로 나타나는 것이야.",
+              "RR, Rr는 유전자형이야.",
+              "표현형이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "dominance"
+              },
+              {
+                "value": 2,
+                "misconception": "dominance"
+              }
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "겉으로 드러나는 형질은 **표현형**이야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "순종 황색 완두의 유전자형은? (황색 Y가 녹색 y에 대해 우성)",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "YY",
+                "Yy",
+                "yy"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "순종은 같은 유전자 두 개야.",
+              "황색이어야 해.",
+              "YY야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "dominance"
+              },
+              {
+                "value": 2,
+                "misconception": "dominance"
+              }
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "순종 황색은 **YY**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **자손 예측**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "Rr와 rr를 교배해 자손 600개를 얻었다면 주름진 완두는 약 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 300
+            },
+            "hints": [
+              "Rr × rr는 Rr : rr = 1 : 1이야.",
+              "절반이 주름져.",
+              "600 ÷ 2"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 150,
+                "misconception": "segregate"
+              }
+            ],
+            "tags": [
+              "predict"
+            ],
+            "solution": "600 ÷ 2 = **300**개야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "잡종 2대 둥근 완두 900개 가운데 순종(RR)은 약 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 300
+            },
+            "hints": [
+              "둥근 완두는 RR : Rr = 1 : 2야.",
+              "3묶음 가운데 1묶음이야.",
+              "900 ÷ 3"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 225,
+                "misconception": "segregate"
+              }
+            ],
+            "tags": [
+              "predict",
+              "combinatorics"
+            ],
+            "solution": "둥근 완두 가운데 RR는 3분의 1이라 900 ÷ 3 = **300**개야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "잡종 2대의 둥근 완두를 하나씩 자가 수분했을 때 자손에서 주름진 완두가 나오는 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "Rr인 완두",
+                "RR인 완두",
+                "모든 둥근 완두"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "r를 가져야 해.",
+              "RR는 r가 없어.",
+              "Rr야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "segregate"
+              },
+              {
+                "value": 2,
+                "misconception": "segregate"
+              }
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "r를 가진 **Rr**를 자가 수분해야 rr가 나와."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 🏆 **올림피아드 도전**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "RrYy를 자가 수분한 잡종 2대 1600개 가운데 둥글고 녹색인 완두는 약 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 300
+            },
+            "hints": [
+              "9 : 3 : 3 : 1에서 둥글고 녹색은 3이야.",
+              "1600 ÷ 16 = 100",
+              "100 × 3"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 900,
+                "misconception": "indep"
+              },
+              {
+                "value": 100,
+                "misconception": "indep"
+              }
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "1600 × 3 ÷ 16 = **300**개야."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "RrYy를 자가 수분한 잡종 2대 3200개 가운데 유전자형이 RRYY인 완두는 약 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 200
+            },
+            "hints": [
+              "RR일 확률은 4분의 1이야.",
+              "YY일 확률도 4분의 1이야.",
+              "3200 ÷ 16"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1800,
+                "misconception": "indep"
+              }
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "4분의 1 × 4분의 1 = 16분의 1이라 3200 ÷ 16 = **200**개야."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "RrYy와 rryy를 교배해 자손 800개를 얻었다면 둥글고 녹색인 완두는 약 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 200
+            },
+            "hints": [
+              "rryy는 ry만 만들어.",
+              "RrYy의 생식세포 4가지가 그대로 드러나.",
+              "800 ÷ 4"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 150,
+                "misconception": "indep"
+              }
+            ],
+            "tags": [
+              "combinatorics",
+              "logic"
+            ],
+            "solution": "자손이 1 : 1 : 1 : 1이라 800 ÷ 4 = **200**개야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "다음 개념에서 사람의 유전은 어떻게 연구하고 어떤 규칙을 따르는지 알아봐."
+    }
+  }
+}
