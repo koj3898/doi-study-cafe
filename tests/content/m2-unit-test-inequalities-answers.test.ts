@@ -244,11 +244,20 @@ const pattern: Check[] = [
   },
   (p) => {
     const N = n1(p.prompt, /자연수가 (\d+)개뿐/);
-    const good = range(1, 199).filter(
-      (a) =>
-        range(1, 999).filter((x) => holds(maths(p.prompt)[0], { x, a }))
-          .length === N,
-    );
+    // a 마다 부등식을 풀어 해가 x ≤ b(또는 x < b) 꼴일 때 그 안의 자연수를 센다
+    const countNat = (a: number) => {
+      const s = solve(maths(p.prompt)[0], { a })!;
+      expect(["<", "\\le"]).toContain(s[0]);
+      const fl = Math.floor(s[1][0] / s[1][1]);
+      const top = s[0] === "<" && s[1][0] % s[1][1] === 0 ? fl - 1 : fl;
+      // 경계 근처를 직접 대입해 셈이 맞는지 확인
+      if (top >= 1) expect(holds(maths(p.prompt)[0], { x: top, a })).toBe(true);
+      expect(holds(maths(p.prompt)[0], { x: Math.max(top, 0) + 1, a })).toBe(
+        false,
+      );
+      return Math.max(top, 0);
+    };
+    const good = range(1, 199).filter((a) => countNat(a) === N);
     return good.reduce((s, a) => s + a, 0);
   },
   (p) => {
