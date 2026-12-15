@@ -1,0 +1,1948 @@
+{
+  "id": "s.m3.motion.uniform",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "m3",
+  "domain": "motion-energy",
+  "title": "등속 운동",
+  "summary": "속력은 이동 거리를 걸린 시간으로 나눈 값이야. 속력과 운동 방향이 일정한 운동을 등속 운동이라고 해. 등속 운동을 하는 물체는 같은 시간 동안 같은 거리를 이동하므로 시간-이동 거리 그래프는 원점을 지나는 직선이고, 그 기울기가 속력이야. 시간-속력 그래프는 시간축에 나란한 직선이고, 그래프 아래 넓이가 이동 거리야.",
+  "prerequisites": [
+    "s.e6.motion.speed"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**속력과 등속 운동**: **속력 = 이동 거리 ÷ 걸린 시간**이고, 단위는 m/s, km/h 등을 써. **속력과 운동 방향이 변하지 않는 운동**을 **등속 운동**이라고 해. 등속 운동을 하는 물체는 **같은 시간 동안 같은 거리**를 이동해. 무빙워크, 에스컬레이터, 일정한 빠르기로 움직이는 컨베이어 벨트 위의 물건이 등속 운동에 가까워."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "등속 운동하는 공의 다중 섬광 사진. 수평한 바닥 위에서 굴러가는 공이 같은 시간 간격으로 다섯 번 찍혀 있고, 공과 공 사이의 간격이 모두 같다.",
+            "caption": "같은 시간 동안 같은 거리를 가면 등속 운동이야.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 200,
+                "w": 440,
+                "h": 10,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 60,
+                "cy": 186,
+                "r": 14,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 150,
+                "cy": 186,
+                "r": 14,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 186,
+                "r": 14,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 330,
+                "cy": 186,
+                "r": 14,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 420,
+                "cy": 186,
+                "r": 14,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 225,
+                "x2": 60,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 225,
+                "x2": 150,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 225,
+                "x2": 240,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 225,
+                "x2": 330,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 420,
+                "y1": 225,
+                "x2": 420,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 232,
+                "x2": 420,
+                "y2": 232,
+                "stroke": "ink-soft",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 120.0,
+                "y": 64,
+                "w": 240,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 80,
+                "text": "같은 시간마다 찍은 사진",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 150.0,
+                "y": 254,
+                "w": 180,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "간격이 모두 같다",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "등속 운동이란?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "속력과 운동 방향이 일정한 운동",
+              "속력이 점점 빨라지는 운동",
+              "운동 방향이 계속 바뀌는 운동"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "무엇이 일정할까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "speed-calc"
+            },
+            {
+              "value": 2,
+              "misconception": "graph-read"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "100 m를 20 s 동안 일정한 빠르기로 달렸다면 속력은 몇 m/s일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "이동 거리 ÷ 걸린 시간"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2000,
+              "misconception": "speed-calc"
+            },
+            {
+              "value": 0.2,
+              "misconception": "speed-calc"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "등속 운동에 가장 가까운 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "일정한 빠르기로 움직이는 에스컬레이터",
+              "출발하는 버스",
+              "떨어지는 사과"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "빠르기가 변하지 않아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "graph-read"
+            },
+            {
+              "value": 2,
+              "misconception": "graph-read"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**등속 운동의 그래프**: 시간-이동 거리 그래프는 **원점을 지나는 기울어진 직선**이고, **기울기가 속력**이야. 기울기가 클수록 빠른 물체야. 시간-속력 그래프는 **시간축에 나란한 직선**이고, 그래프 아래 **넓이(속력 × 시간)가 이동 거리**야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "등속 운동의 그래프. 1/2 시간-이동 거리 그래프: 원점에서 시작하는 기울어진 직선이다. 2/2 시간-속력 그래프: 시간축에 나란한 수평선이고, 그 아래 직사각형 넓이가 칠해져 있다.",
+            "caption": "거리 그래프의 기울기는 속력, 속력 그래프의 넓이는 이동 거리야.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 260,
+                "x2": 60,
+                "y2": 40,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 260,
+                "x2": 450,
+                "y2": 260,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 260,
+                "x2": 60,
+                "y2": 40,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 260,
+                "x2": 450,
+                "y2": 260,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 260,
+                "x2": 400,
+                "y2": 70,
+                "stroke": "water-deep",
+                "width": 4,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 140,
+                "w": 300,
+                "h": 120,
+                "fill": "#bfdbfe",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 140,
+                "x2": 420,
+                "y2": 140,
+                "stroke": "water-deep",
+                "width": 4,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 95.0,
+                "y": 24,
+                "w": 110,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 150,
+                "y": 40,
+                "text": "이동 거리",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 370.0,
+                "y": 266,
+                "w": 60,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 282,
+                "text": "시간",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 255.0,
+                "y": 184,
+                "w": 150,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 200,
+                "text": "기울기 = 속력",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 100.0,
+                "y": 24,
+                "w": 60,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 40,
+                "text": "속력",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 125.0,
+                "y": 184,
+                "w": 170,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 210,
+                "y": 200,
+                "text": "넓이 = 이동 거리",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "시간-이동 거리",
+              "시간-속력"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "등속 운동을 하는 물체의 시간-이동 거리 그래프 모양은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "원점을 지나는 기울어진 직선",
+              "시간축에 나란한 직선",
+              "점점 가파라지는 곡선"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "같은 시간에 같은 거리를 가."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "graph-read"
+            },
+            {
+              "value": 2,
+              "misconception": "graph-read"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "등속 운동의 시간-속력 그래프에서 그래프 아래 넓이가 나타내는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "이동 거리",
+              "속력",
+              "걸린 시간"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "속력 × 시간이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "graph-read"
+            },
+            {
+              "value": 2,
+              "misconception": "graph-read"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "시간-이동 거리 그래프에서 두 물체의 직선 기울기를 비교해 어느 쪽이 빠른지 판단하는 방법을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "기울기가 속력이라고 썼나요?",
+              "같은 시간에 더 많이 간 쪽이 빠르다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 다중 섬광 사진** 수평면에서 굴러가는 공을 0.1 s 간격으로 찍어 위치를 기록했어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "다중 섬광 사진 찍기. 어두운 방에서 일정한 간격으로 깜빡이는 조명 아래 공이 자를 따라 굴러가고, 앞에 놓인 카메라가 셔터를 열어 둔 채 공의 위치를 여러 번 찍는다.",
+            "caption": "같은 시간 간격으로 공의 위치를 기록해.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 150,
+                "w": 400,
+                "h": 30,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 50,
+                "y1": 150,
+                "x2": 50,
+                "y2": 168,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 150,
+                "x2": 70,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 90,
+                "y1": 150,
+                "x2": 90,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 110,
+                "y1": 150,
+                "x2": 110,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 130,
+                "y1": 150,
+                "x2": 130,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 150,
+                "x2": 150,
+                "y2": 168,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 150,
+                "x2": 170,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 190,
+                "y1": 150,
+                "x2": 190,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 210,
+                "y1": 150,
+                "x2": 210,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 230,
+                "y1": 150,
+                "x2": 230,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 250,
+                "y1": 150,
+                "x2": 250,
+                "y2": 168,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 270,
+                "y1": 150,
+                "x2": 270,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 290,
+                "y1": 150,
+                "x2": 290,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 310,
+                "y1": 150,
+                "x2": 310,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 150,
+                "x2": 330,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 350,
+                "y1": 150,
+                "x2": 350,
+                "y2": 168,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 370,
+                "y1": 150,
+                "x2": 370,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 390,
+                "y1": 150,
+                "x2": 390,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 410,
+                "y1": 150,
+                "x2": 410,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 430,
+                "y1": 150,
+                "x2": 430,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 132,
+                "r": 14,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 230,
+                "w": 80,
+                "h": 50,
+                "fill": "gray",
+                "stroke": "ink",
+                "rx": 6
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 255,
+                "r": 16,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 370,
+                "y": 20,
+                "w": 60,
+                "h": 30,
+                "fill": "light",
+                "stroke": "ink",
+                "rx": 6
+              },
+              {
+                "kind": "line",
+                "x1": 400,
+                "y1": 50,
+                "x2": 380,
+                "y2": 100,
+                "stroke": "ray",
+                "width": 3,
+                "dashed": true
+              },
+              {
+                "kind": "rect",
+                "x": 100.0,
+                "y": 74,
+                "w": 40,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 90,
+                "text": "공",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 200.0,
+                "y": 189,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 205,
+                "text": "카메라",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 225.0,
+                "y": 19,
+                "w": 150,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 35,
+                "text": "깜빡이는 조명",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 70.0,
+                "y": 199,
+                "w": 40,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 215,
+                "text": "자",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "기록표에서 공은 0.1 s마다 몇 cm씩 이동할까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "수평면에서 굴러가는 공을 0.1 s 간격으로 찍은 다중 섬광 사진 기록 (예시)",
+              "headers": [
+                "시간(s)",
+                "0",
+                "0.1",
+                "0.2",
+                "0.3",
+                "0.4"
+              ],
+              "rows": [
+                [
+                  "위치(cm)",
+                  "0",
+                  "6",
+                  "12",
+                  "18",
+                  "24"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "두 칸의 위치 차이를 구해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.6,
+              "misconception": "speed-calc"
+            },
+            {
+              "value": 12,
+              "misconception": "speed-calc"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "기록표에서 공의 속력은 몇 cm/s일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "수평면에서 굴러가는 공을 0.1 s 간격으로 찍은 다중 섬광 사진 기록 (예시)",
+              "headers": [
+                "시간(s)",
+                "0",
+                "0.1",
+                "0.2",
+                "0.3",
+                "0.4"
+              ],
+              "rows": [
+                [
+                  "위치(cm)",
+                  "0",
+                  "6",
+                  "12",
+                  "18",
+                  "24"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "6 cm ÷ 0.1 s"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "speed-calc"
+            },
+            {
+              "value": 0.6,
+              "misconception": "speed-calc"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "기록표로 볼 때 공의 운동은?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "수평면에서 굴러가는 공을 0.1 s 간격으로 찍은 다중 섬광 사진 기록 (예시)",
+              "headers": [
+                "시간(s)",
+                "0",
+                "0.1",
+                "0.2",
+                "0.3",
+                "0.4"
+              ],
+              "rows": [
+                [
+                  "위치(cm)",
+                  "0",
+                  "6",
+                  "12",
+                  "18",
+                  "24"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "같은 시간 동안 같은 거리를 가는 등속 운동",
+              "점점 빨라지는 운동",
+              "점점 느려지는 운동"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "위치 간격을 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "graph-read"
+            },
+            {
+              "value": 2,
+              "misconception": "graph-read"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 속력 = 이동 거리 ÷ 시간, 이동 거리 = 속력 × 시간, 시간 = 이동 거리 ÷ 속력으로 계산해 봐."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "공항의 무빙워크. 사람이 가만히 선 채로 일정한 속력으로 움직이는 무빙워크를 타고 화살표 방향으로 실려 간다.",
+            "caption": "무빙워크 위에 서 있으면 등속 운동을 해.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 30,
+                "y": 200,
+                "w": 420,
+                "h": 25,
+                "fill": "metal",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 195,
+                "x2": 450,
+                "y2": 195,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 150,
+                "cy": 100,
+                "r": 12,
+                "fill": "skin",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 112,
+                "x2": 150,
+                "y2": 155,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 155,
+                "x2": 136,
+                "y2": 188,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 155,
+                "x2": 164,
+                "y2": 188,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 200,
+                "y1": 150,
+                "x2": 330,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 175.0,
+                "y": 244,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 260,
+                "text": "일정한 속력",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 325.0,
+                "y": 94,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 110,
+                "text": "이동 방향",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "0.5 m/s로 움직이는 무빙워크에 40 s 동안 서 있으면 몇 m를 이동할까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "속력 × 시간"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 80,
+              "misconception": "speed-calc"
+            },
+            {
+              "value": 0.0125,
+              "misconception": "speed-calc"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "3 m/s로 등속 운동하는 자전거가 90 m를 가는 데 걸리는 시간은 몇 s일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "이동 거리 ÷ 속력"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 270,
+              "misconception": "speed-calc"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "기록표의 공이 같은 속력으로 2 s 동안 굴러가면 몇 cm를 이동할까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "수평면에서 굴러가는 공을 0.1 s 간격으로 찍은 다중 섬광 사진 기록 (예시)",
+              "headers": [
+                "시간(s)",
+                "0",
+                "0.1",
+                "0.2",
+                "0.3",
+                "0.4"
+              ],
+              "rows": [
+                [
+                  "위치(cm)",
+                  "0",
+                  "6",
+                  "12",
+                  "18",
+                  "24"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 120
+          },
+          "hints": [
+            "속력은 60 cm/s야.",
+            "60 × 2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 12,
+              "misconception": "speed-calc"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "시간-이동 거리 그래프에서 A의 직선이 B보다 더 가파르다면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "A가 B보다 빠르다",
+              "B가 A보다 빠르다",
+              "속력이 같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "기울기가 속력이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "graph-read"
+            },
+            {
+              "value": 2,
+              "misconception": "graph-read"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "시간-속력 그래프에서 속력 4 m/s인 수평선이 0 s부터 5 s까지 그려져 있어. 그래프 아래 넓이가 나타내는 이동 거리는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "넓이 = 속력 × 시간"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9,
+              "misconception": "graph-read"
+            },
+            {
+              "value": 1.25,
+              "misconception": "speed-calc"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "스마트폰 스톱워치와 줄자로 친구의 걷는 속력을 재는 방법을 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "거리와 시간을 어떻게 잴지 정했나요?",
+              "여러 번 재어 평균을 낼 방법을 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "학교 복도에 무빙워크를 설치한다면 알맞은 속력을 정하고 그 까닭을 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "안전을 생각했나요?",
+              "걸리는 시간을 계산해 보았나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 자동차의 속력은 km/h로 자주 나타내. **1 km/h = 1000 m ÷ 3600 s**라서 **36 km/h = 10 m/s**야. 실제 자동차는 빨라지고 느려지기를 되풀이하므로, 전체 거리를 전체 시간으로 나눈 값을 **평균 속력**이라고 해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "자동차 속도계. 둥근 눈금판에 바늘이 가리키는 값이 km/h 단위로 표시되어 있고, 옆에 36 km/h는 10 m/s와 같다는 칩이 있다.",
+            "caption": "1 km/h = 1000 m ÷ 3600 s야.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 160,
+                "cy": 160,
+                "r": 110,
+                "fill": "white",
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "path",
+                "d": "M80 230 A110 110 0 1 1 240 230",
+                "stroke": "ink-soft",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 160,
+                "y1": 160,
+                "x2": 105,
+                "y2": 95,
+                "stroke": "blood",
+                "width": 5
+              },
+              {
+                "kind": "circle",
+                "cx": 160,
+                "cy": 160,
+                "r": 8,
+                "fill": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 242.2724133595217,
+                "y1": 207.5,
+                "x2": 253.53074360871938,
+                "y2": 214.0,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 255.0,
+                "y1": 160.0,
+                "x2": 268.0,
+                "y2": 160.0,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 242.2724133595217,
+                "y1": 112.5,
+                "x2": 253.53074360871938,
+                "y2": 106.0,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 207.5,
+                "y1": 77.72758664047834,
+                "x2": 214.0,
+                "y2": 66.46925639128064,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 160.0,
+                "y1": 65.0,
+                "x2": 160.0,
+                "y2": 52.0,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 112.50000000000003,
+                "y1": 77.72758664047832,
+                "x2": 106.00000000000003,
+                "y2": 66.46925639128062,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 77.72758664047832,
+                "y1": 112.5,
+                "x2": 66.46925639128062,
+                "y2": 106.0,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 65.0,
+                "y1": 160.0,
+                "x2": 52.0,
+                "y2": 160.0,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 77.72758664047834,
+                "y1": 207.5,
+                "x2": 66.46925639128064,
+                "y2": 214.0,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 130.0,
+                "y": 214,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 160,
+                "y": 230,
+                "text": "km/h",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 275.0,
+                "y": 144,
+                "w": 190,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 160,
+                "text": "36 km/h = 10 m/s",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "자동차가 120 km를 2시간 동안 갔다면 평균 속력은 몇 km/h일까?",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "120 ÷ 2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 240,
+              "misconception": "speed-calc"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "72 km/h는 몇 m/s일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "36 km/h = 10 m/s야.",
+            "72는 36의 2배야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 72,
+              "misconception": "speed-calc"
+            },
+            {
+              "value": 7.2,
+              "misconception": "speed-calc"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "무빙워크가 끝나는 곳의 노란 선",
+      "md": "공항의 무빙워크는 사람을 일정한 속력으로 실어 날라. 그런데 끝나는 곳에서 갑자기 멈춰 선 바닥으로 내려서면 몸이 앞으로 쏠리기 쉬워. 그래서 무빙워크 끝에는 '발밑 주의' 표시와 노란 선이 있어. 등속 운동하던 몸이 갑자기 속력을 바꾸게 되기 때문이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "교통 흐름을 설계하는 교통 공학자",
+      "md": "교통 공학자는 차량의 속력과 거리를 계산해 신호등 시간을 정하고 도로를 설계해. 일정한 속력으로 달리면 신호에 걸리지 않고 계속 지나갈 수 있도록 신호를 맞추는 일도 해.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "speed-calc",
+      "description": "속력을 시간 ÷ 거리로 계산하거나 거리, 시간, 속력의 관계와 단위를 혼동함",
+      "hint": "속력 = 이동 거리 ÷ 시간, 이동 거리 = 속력 × 시간, 시간 = 이동 거리 ÷ 속력이고 단위를 맞춰야 한다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "graph-read",
+      "description": "등속 운동의 그래프 모양이나 기울기와 넓이의 뜻을 혼동함",
+      "hint": "시간-이동 거리 그래프는 원점을 지나는 직선이고 기울기가 속력, 시간-속력 그래프는 수평선이고 넓이가 이동 거리라는 것을 떠올리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **기록 읽기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "기록표에서 0.1 s부터 0.3 s까지 공이 이동한 거리는 몇 cm일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "수평면에서 굴러가는 공을 0.1 s 간격으로 찍은 다중 섬광 사진 기록 (예시)",
+                "headers": [
+                  "시간(s)",
+                  "0",
+                  "0.1",
+                  "0.2",
+                  "0.3",
+                  "0.4"
+                ],
+                "rows": [
+                  [
+                    "위치(cm)",
+                    "0",
+                    "6",
+                    "12",
+                    "18",
+                    "24"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "18 − 6",
+              "두 위치의 차이야.",
+              "12 cm야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 18,
+                "misconception": "speed-calc"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "18 − 6 = **12** cm야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "기록표에서 공의 속력은 몇 m/s일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "수평면에서 굴러가는 공을 0.1 s 간격으로 찍은 다중 섬광 사진 기록 (예시)",
+                "headers": [
+                  "시간(s)",
+                  "0",
+                  "0.1",
+                  "0.2",
+                  "0.3",
+                  "0.4"
+                ],
+                "rows": [
+                  [
+                    "위치(cm)",
+                    "0",
+                    "6",
+                    "12",
+                    "18",
+                    "24"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 0.6
+            },
+            "hints": [
+              "60 cm/s야.",
+              "100 cm = 1 m야.",
+              "0.6 m/s야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 60,
+                "misconception": "speed-calc"
+              }
+            ],
+            "tags": [
+              "data",
+              "measure"
+            ],
+            "solution": "60 cm/s = **0.6** m/s야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "기록표의 공이 같은 속력으로 1 s 동안 이동하는 거리는 몇 cm일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "수평면에서 굴러가는 공을 0.1 s 간격으로 찍은 다중 섬광 사진 기록 (예시)",
+                "headers": [
+                  "시간(s)",
+                  "0",
+                  "0.1",
+                  "0.2",
+                  "0.3",
+                  "0.4"
+                ],
+                "rows": [
+                  [
+                    "위치(cm)",
+                    "0",
+                    "6",
+                    "12",
+                    "18",
+                    "24"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 60
+            },
+            "hints": [
+              "0.1 s에 6 cm야.",
+              "1 s는 0.1 s의 10배야.",
+              "60 cm야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 6,
+                "misconception": "speed-calc"
+              }
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "6 × 10 = **60** cm야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **그래프와 비교**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "등속 운동하는 물체의 시간-속력 그래프 모양은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "시간축에 나란한 직선",
+                "원점을 지나는 기울어진 직선",
+                "점점 내려가는 곡선"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "속력이 변하지 않아.",
+              "높이가 일정해.",
+              "수평선이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "graph-read"
+              },
+              {
+                "value": 2,
+                "misconception": "graph-read"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "속력이 일정해 **시간축에 나란한 직선**이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "같은 곳에서 같은 방향으로 동시에 출발한 A는 2 m/s, B는 5 m/s로 등속 운동해. 10 s 뒤 두 물체 사이의 거리는 몇 m일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "A는 20 m, B는 50 m 가.",
+              "50 − 20",
+              "30 m야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 70,
+                "misconception": "speed-calc"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "50 − 20 = **30** m야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "등속 운동을 하는 물체에 작용하는 힘에 대한 설명으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "운동 방향으로 작용하는 알짜힘이 0이다",
+                "운동 방향으로 큰 힘이 계속 작용한다",
+                "운동 반대 방향으로만 힘이 작용한다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "속력이 변하지 않아.",
+              "힘이 작용하면 속력이 변해.",
+              "알짜힘이 0이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "graph-read"
+              },
+              {
+                "value": 2,
+                "misconception": "graph-read"
+              }
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "속력이 변하지 않으니 **알짜힘이 0**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **속력 추리**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "길이 200 m인 기차가 20 m/s로 등속 운동하며 길이 400 m인 다리를 완전히 지나가는 데 걸리는 시간은 몇 s일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "기차 맨 뒤까지 다리를 벗어나야 해.",
+              "이동 거리는 400 + 200 m야.",
+              "600 ÷ 20"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 20,
+                "misconception": "speed-calc"
+              },
+              {
+                "value": 10,
+                "misconception": "speed-calc"
+              }
+            ],
+            "tags": [
+              "model",
+              "logic"
+            ],
+            "solution": "(400 + 200) ÷ 20 = **30** s야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "1.2 km 거리의 처음 절반은 2 m/s, 나머지 절반은 3 m/s로 갔다면 전체 평균 속력은 몇 m/s일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2.4
+            },
+            "hints": [
+              "처음 600 m에 300 s야.",
+              "나머지 600 m에 200 s야.",
+              "1200 ÷ 500"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 2.5,
+                "misconception": "speed-calc"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "1200 ÷ 500 = **2.4** m/s야."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "100 m 떨어진 두 사람이 서로를 향해 3 m/s와 2 m/s로 동시에 걷기 시작했어. 몇 s 뒤에 만날까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "1 s마다 5 m씩 가까워져.",
+              "100 ÷ 5",
+              "20 s야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 100,
+                "misconception": "speed-calc"
+              }
+            ],
+            "tags": [
+              "model",
+              "logic"
+            ],
+            "solution": "100 ÷ (3 + 2) = **20** s야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "다음 개념에서 속력이 일정하게 빨라지는 자유 낙하 운동을 알아봐."
+    }
+  }
+}
