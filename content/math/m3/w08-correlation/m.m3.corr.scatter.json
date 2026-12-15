@@ -1,0 +1,560 @@
+{
+  "id": "m.m3.corr.scatter",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "data-probability",
+  "title": "산점도",
+  "summary": "두 변량 x, y의 순서쌍 (x, y)를 좌표평면 위에 점으로 나타낸 그림을 산점도라고 한다. 산점도에서 조건에 맞는 점을 세거나, 직선 y = x의 위·아래로 두 변량의 크기를 비교할 수 있다.",
+  "prerequisites": [
+    "m.m1.coord.plane",
+    "m.m3.stat.compare"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**산점도**: 두 변량의 순서쌍 (x, y)를 좌표평면에 점으로 찍은 그림. 가로는 x, 세로는 y야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "두 변량 x, y의 순서쌍 (2, 5), (4, 3), (6, 8), (7, 7), (9, 4)를 좌표평면에 나타낸 그림을 산점도라고 해. 이 중 x좌표가 5보다 큰 점은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "x좌표는 순서쌍의 앞의 수야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "scatter-axis-swap"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "학생 5명의 (수학 점수, 과학 점수)가 (70, 75), (85, 80), (60, 65), (90, 95), (75, 70)이야. 산점도에서 직선 y = x보다 위쪽에 있는 점, 곧 과학 점수가 수학 점수보다 높은 학생은 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "뒤의 수가 앞의 수보다 큰 순서쌍을 세."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "scatter-above-below"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "학생 5명의 (키 cm, 몸무게 kg)가 (150, 42), (160, 50), (155, 47), (165, 55), (170, 58)일 때 키가 160 cm 이상이면서 몸무게가 50 kg 이상인 학생은 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "'이상'은 그 값을 포함해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "scatter-boundary"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "산점도의 점을 읽어 조건에 맞는 값을 모으고 계산해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "산점도의 점 (3, 7), (5, 2), (8, 6), (1, 4), (6, 9) 중에서 x좌표와 y좌표의 합이 10 이상인 점은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "각 점의 두 좌표를 더해."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "(공부 시간, 점수)의 순서쌍이 (1, 60), (2, 65), (3, 72), (4, 80), (5, 86)야. 공부 시간이 3시간보다 많은 학생들의 점수의 평균은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 83
+          },
+          "hints": [
+            "4시간, 5시간 학생의 점수만 골라."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "두 변량의 순서쌍을 좌표평면에 점으로 찍은 산점도를 보면 무엇을 알 수 있는지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "점 하나가 자료 하나(두 변량의 짝)를 나타낸다고 했나요?",
+              "점들이 퍼진 모양으로 두 변량의 관계를 볼 수 있다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속 자료를 산점도로 읽어 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "6일 동안의 (최고 기온 °C, 아이스크림 판매량 개)가 (25, 120), (28, 150), (30, 170), (22, 100), (32, 190), (27, 140)야. 최고 기온이 28 °C 이상인 날의 판매량의 합은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 510
+          },
+          "hints": [
+            "28, 30, 32 °C 인 날."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 360,
+              "misconception": "scatter-boundary"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "학생 5명의 (통학 거리 km, 통학 시간 분)가 (1, 10), (3, 25), (2, 15), (5, 35), (4, 30)일 때 통학 시간이 가장 긴 학생의 통학 거리는 몇 km일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "통학 시간은 순서쌍의 뒤의 수야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 35,
+              "misconception": "scatter-axis-swap"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "학생 6명의 (1회 점수, 2회 점수)가 (6, 8), (7, 7), (5, 9), (8, 6), (9, 9), (4, 7)일 때 2회 점수가 1회 점수보다 오른 학생은 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "뒤의 수가 앞의 수보다 큰 경우만, 같은 경우는 빼."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "scatter-boundary"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "여러 조건을 함께 따져 점을 골라."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "순서쌍 (2, 3), (4, 5), (5, 5), (6, 8), (8, 7), (9, 10) 중 y > x인 점의 개수에서 y < x인 점의 개수를 빼면 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "y = x 위의 점은 어느 쪽에도 넣지 않아."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "학생 8명의 (국어, 영어) 점수가 (60, 70), (70, 65), (80, 85), (90, 80), (75, 75), (85, 90), (65, 60), (95, 95)일 때 두 과목 점수의 차가 5점 이하인 학생은 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "큰 점수에서 작은 점수를 빼."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "순서쌍 (1, 2), (2, 4), (3, 5), (4, 4), (5, 7), (6, 8)에서 x의 평균을 a, y의 평균을 b라 할 때 2a + 2b의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 17
+          },
+          "hints": [
+            "a = 21 ÷ 6, b = 30 ÷ 6."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "학생 5명의 (수학, 과학) 점수가 (55, 60), (70, 72), (82, 90), (64, 58), (90, 88)일 때 두 과목 점수의 합이 가장 큰 학생과 가장 작은 학생의 합의 차는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 63
+          },
+          "hints": [
+            "합은 115, 142, 172, 122, 178."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "산점도의 점 (10, 12), (15, 13), (20, 20), (25, 22), (30, 35)에서 x좌표가 y좌표보다 큰 점들의 x좌표의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "hints": [
+            "직선 y = x 보다 아래쪽에 있는 점."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "직선과 영역으로 점을 나눠 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "점 (1, 3), (2, 5), (3, 4), (4, 8), (5, 9) 중 직선 y = 2x 위에 있거나 그보다 위쪽에 있는 점은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "y ≥ 2x 인지 확인해."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "학생 10명의 (1차, 2차) 점수 중 두 점수가 모두 7점 이상인 학생은 4명, 1차만 7점 이상인 학생은 2명, 2차만 7점 이상인 학생은 3명이야. 산점도에서 두 점수가 모두 7점 미만인 점은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "산점도를 네 영역으로 나눠 생각해.",
+            "10 − 4 − 2 − 3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **격자점 세기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "x, y가 1 이상 5 이하의 자연수인 점 (x, y) 25개를 모두 찍었어. 이 중 y > x인 점은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "x = 1 이면 y 는 2~5 로 4개.",
+              "x 가 1 커질 때마다 하나씩 줄어.",
+              "4 + 3 + 2 + 1."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "4 + 3 + 2 + 1 = **10**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "x, y가 1 이상 6 이하의 자연수인 점 (x, y) 36개 중 x + y = 7인 점은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "x 를 정하면 y 가 하나로 정해져.",
+              "x = 1 ~ 6.",
+              "모두 y 도 1 ~ 6 안에 있어."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "**6**개."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "점 (1, 4), (2, 6), (3, 5), (4, 9), (5, 11)을 x좌표 순서대로 이었을 때 오른쪽 위로 올라가는 선분은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "이웃한 두 점의 y 를 비교해.",
+              "4→6, 6→5, 5→9, 9→11.",
+              "오르는 것만 세."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**3**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **영역 나누기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "x, y가 1 이상 6 이하의 자연수인 점 (x, y) 36개 중 x와 y의 차가 1 이하인 점은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "차가 0 인 점 6개.",
+              "차가 1 인 점은 위아래로 5개씩.",
+              "6 + 10."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "6 + 10 = **16**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "x, y가 1 이상 5 이하의 자연수인 점 (x, y) 25개 중 x × y가 짝수인 점은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "홀수가 되려면 둘 다 홀수.",
+              "홀수는 1, 3, 5 로 3개라 3 × 3 = 9.",
+              "25 − 9."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "25 − 9 = **16**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "학생 30명 중 수학 점수가 70점 이상인 학생은 18명, 과학 점수가 70점 이상인 학생은 15명, 두 점수가 모두 70점 미만인 학생은 5명이야. 두 점수가 모두 70점 이상인 학생은 몇 명일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "하나라도 70점 이상인 학생은 25명.",
+              "18 + 15 는 두 번 센 학생을 포함해.",
+              "33 − 25."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "18 + 15 − 25 = **8**명."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **직선 아래위의 점**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "x, y가 1 이상 10 이하의 자연수인 점 (x, y) 중 y ≥ 2x인 점은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 25
+            },
+            "hints": [
+              "x = 1 이면 y = 2~10 으로 9개.",
+              "x 가 1 커지면 2개씩 줄어.",
+              "9 + 7 + 5 + 3 + 1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "9 + 7 + 5 + 3 + 1 = **25**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "x, y가 1 이상 8 이하의 자연수인 점 (x, y) 중 x + y ≤ 6인 점은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "x + y = 2 인 점 1개.",
+              "합이 1 커질 때마다 1개씩 늘어.",
+              "1 + 2 + 3 + 4 + 5."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**15**개."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "산점도의 다섯 점의 x좌표는 1, 2, 3, 4, 5이고, y좌표는 1, 2, 3, 4, 5를 한 번씩 써서 정했어. y > x인 점이 하나도 없다면 직선 y = x 위에 있는 점은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "x = 1 인 점의 y 는 1 일 수밖에 없어.",
+              "그다음 x = 2 의 y 는 남은 수 중 2 이하.",
+              "차례로 모두 y = x."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "모든 점이 y = x 위에 있으니 **5**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "점 하나는 사람 한 명",
+      "md": "건강검진에서 키와 몸무게를 함께 재면, 학생 한 명이 산점도의 점 하나가 돼. 반 전체를 찍으면 점들이 어디에 모이는지 한눈에 보여서 두 값의 관계를 짐작할 수 있어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "우리 반 산점도",
+      "md": "친구들의 키와 한 뼘 길이를 재어 모눈종이에 점으로 찍어 봐. 점들이 오른쪽 위로 올라가는 모양인지 살펴보자.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "scatter-axis-swap",
+      "description": "순서쌍의 x와 y를 바꿔 읽음",
+      "hint": "앞의 수는 가로(x), 뒤의 수는 세로(y)라고 다시 짚게 한다."
+    },
+    {
+      "id": "scatter-above-below",
+      "description": "직선 y = x의 위쪽과 아래쪽을 거꾸로 판단함",
+      "hint": "위쪽은 y가 x보다 큰 점이라고 확인하게 한다."
+    },
+    {
+      "id": "scatter-boundary",
+      "description": "'이상', '보다 큰'의 경계에 있는 점을 잘못 넣거나 뺌",
+      "hint": "경계 값과 같은 점을 따로 표시하게 한다."
+    }
+  ]
+}
