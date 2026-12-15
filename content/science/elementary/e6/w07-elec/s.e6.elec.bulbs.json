@@ -1,0 +1,2885 @@
+{
+  "id": "s.e6.elec.bulbs",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "e6",
+  "domain": "motion-energy",
+  "title": "전구의 직렬연결과 병렬연결",
+  "summary": "전구 두 개 이상을 한 줄로 연결하는 것을 전구의 직렬연결, 여러 갈래로 나누어 연결하는 것을 전구의 병렬연결이라고 해. 같은 전지로 켤 때 병렬연결한 전구가 직렬연결한 전구보다 밝아. 직렬연결에서는 전구 하나를 빼면 다른 전구도 꺼지지만, 병렬연결에서는 나머지 전구가 계속 켜져 있어.",
+  "prerequisites": [
+    "s.e6.elec.circuit"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**직렬연결**: 전구를 **한 줄로** 이어 연결하는 것. **병렬연결**: 전구를 **여러 갈래로 나누어** 각각 전지에 이어지게 연결하는 것.\n\n⚠️ 콘센트의 전기는 아주 위험해. 실험은 꼭 건전지로만 하고, 콘센트에는 아무것도 넣지 마."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "전구 두 개의 두 가지 연결. 왼쪽 직렬연결은 전구 두 개가 전지와 한 줄의 고리로 이어져 있고 전구가 희미하다. 오른쪽 병렬연결은 전구가 서로 다른 갈래로 나뉘어 각각 전지와 이어져 있고 전구가 밝다.",
+            "caption": "같은 전지일 때 병렬연결한 전구가 더 밝아.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 0,
+                "w": 238,
+                "h": 300,
+                "fill": "air"
+              },
+              {
+                "kind": "rect",
+                "x": 242,
+                "y": 0,
+                "w": 238,
+                "h": 300,
+                "fill": "light-soft"
+              },
+              {
+                "kind": "rect",
+                "x": 80,
+                "y": 230,
+                "w": 80,
+                "h": 28,
+                "fill": "yellow",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "rect",
+                "x": 129.6,
+                "y": 230,
+                "w": 30.4,
+                "h": 28,
+                "fill": "ink-soft",
+                "rx": 4
+              },
+              {
+                "kind": "rect",
+                "x": 160,
+                "y": 238.0,
+                "w": 6,
+                "h": 12,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 148,
+                "y": 218,
+                "text": "+",
+                "size": 22,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 92,
+                "y": 218,
+                "text": "-",
+                "size": 22,
+                "bold": true
+              },
+              {
+                "kind": "path",
+                "d": "M74 244 L30 244 L30 140 L90 140",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M100 140 L150 140",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M160 140 L210 140 L210 244 L166 244",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 95,
+                "cy": 110,
+                "r": 18,
+                "fill": "light-soft",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 86,
+                "y": 126,
+                "w": 18,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 155,
+                "cy": 110,
+                "r": 18,
+                "fill": "light-soft",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 146,
+                "y": 126,
+                "w": 18,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 322,
+                "y": 230,
+                "w": 80,
+                "h": 28,
+                "fill": "yellow",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "rect",
+                "x": 371.6,
+                "y": 230,
+                "w": 30.4,
+                "h": 28,
+                "fill": "ink-soft",
+                "rx": 4
+              },
+              {
+                "kind": "rect",
+                "x": 402,
+                "y": 238.0,
+                "w": 6,
+                "h": 12,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 218,
+                "text": "+",
+                "size": 22,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 334,
+                "y": 218,
+                "text": "-",
+                "size": 22,
+                "bold": true
+              },
+              {
+                "kind": "path",
+                "d": "M316 244 L272 244 L272 100",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M408 244 L452 244 L452 100",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M272 100 L357 100",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M367 100 L452 100",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 362,
+                "cy": 70,
+                "r": 18,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 353,
+                "y": 86,
+                "w": 18,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 385.0,
+                "y1": 70.0,
+                "x2": 394.0,
+                "y2": 70.0,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 378.2634559672906,
+                "y1": 53.7365440327094,
+                "x2": 384.62741699796953,
+                "y2": 47.37258300203048,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 345.7365440327094,
+                "y1": 53.7365440327094,
+                "x2": 339.37258300203047,
+                "y2": 47.37258300203048,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 339.0,
+                "y1": 70.0,
+                "x2": 330.0,
+                "y2": 70.0,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 345.7365440327094,
+                "y1": 86.2634559672906,
+                "x2": 339.37258300203047,
+                "y2": 92.62741699796952,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 362.0,
+                "y1": 93.0,
+                "x2": 362.0,
+                "y2": 102.0,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 378.2634559672906,
+                "y1": 86.2634559672906,
+                "x2": 384.62741699796953,
+                "y2": 92.62741699796953,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M272 180 L357 180",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M367 180 L452 180",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 362,
+                "cy": 150,
+                "r": 18,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 353,
+                "y": 166,
+                "w": 18,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 385.0,
+                "y1": 150.0,
+                "x2": 394.0,
+                "y2": 150.0,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 378.2634559672906,
+                "y1": 133.73654403270942,
+                "x2": 384.62741699796953,
+                "y2": 127.37258300203048,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 345.7365440327094,
+                "y1": 133.73654403270942,
+                "x2": 339.37258300203047,
+                "y2": 127.37258300203048,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 339.0,
+                "y1": 150.0,
+                "x2": 330.0,
+                "y2": 150.0,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 345.7365440327094,
+                "y1": 166.26345596729058,
+                "x2": 339.37258300203047,
+                "y2": 172.62741699796953,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 362.0,
+                "y1": 173.0,
+                "x2": 362.0,
+                "y2": 182.0,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 378.2634559672906,
+                "y1": 166.2634559672906,
+                "x2": 384.62741699796953,
+                "y2": 172.62741699796953,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 30.775000000000006,
+                "y": 8,
+                "w": 178.45,
+                "h": 32,
+                "fill": "light-soft",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 24,
+                "text": "직렬연결: 한 줄",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 252.72500000000002,
+                "y": 8,
+                "w": 214.54999999999998,
+                "h": 32,
+                "fill": "light-soft",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 24,
+                "text": "병렬연결: 여러 갈래",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "전구 두 개를 한 줄로 이어 연결하는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전구의 직렬연결",
+              "전구의 병렬연결"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "한 줄이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "series-parallel-swap"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "전구를 여러 갈래로 나누어 연결하는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전구의 병렬연결",
+              "전구의 직렬연결"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "갈래가 나뉘어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "series-parallel-swap"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "같은 전지로 켤 때 더 밝은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "병렬연결한 전구",
+              "직렬연결한 전구"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "갈래마다 전지와 바로 이어져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "series-brighter"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**밝기와 연결**: 같은 전지로 켤 때 **병렬연결**한 전구는 전구 하나만 켤 때와 비슷하게 밝고, **직렬연결**한 전구는 더 어두워. **전구 하나를 빼면** 직렬연결에서는 길이 끊겨 **모두 꺼지고**, 병렬연결에서는 다른 갈래가 남아 **나머지가 켜져 있어**. 대신 병렬연결은 전지가 더 빨리 닳아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "전구 하나를 뺄 때. 처음에는 두 회로의 전구가 모두 켜져 있다. 왼쪽 직렬연결에서 전구 하나를 빼면 다른 전구도 꺼지고, 오른쪽 병렬연결에서 하나를 빼면 다른 전구는 켜져 있다.",
+            "caption": "▶ 버튼을 눌러 전구 하나를 빼 봐.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 0,
+                "w": 238,
+                "h": 300,
+                "fill": "air"
+              },
+              {
+                "kind": "rect",
+                "x": 242,
+                "y": 0,
+                "w": 238,
+                "h": 300,
+                "fill": "light-soft"
+              },
+              {
+                "kind": "rect",
+                "x": 80,
+                "y": 230,
+                "w": 80,
+                "h": 28,
+                "fill": "yellow",
+                "stroke": "ink",
+                "rx": 4,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 129.6,
+                "y": 230,
+                "w": 30.4,
+                "h": 28,
+                "fill": "ink-soft",
+                "rx": 4,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 160,
+                "y": 238.0,
+                "w": 6,
+                "h": 12,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 148,
+                "y": 218,
+                "text": "+",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 92,
+                "y": 218,
+                "text": "-",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M74 244 L30 244 L30 140 L90 140",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M100 140 L150 140",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M160 140 L210 140 L210 244 L166 244",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 95,
+                "cy": 110,
+                "r": 18,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 86,
+                "y": 126,
+                "w": 18,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 155,
+                "cy": 110,
+                "r": 18,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 146,
+                "y": 126,
+                "w": 18,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 322,
+                "y": 230,
+                "w": 80,
+                "h": 28,
+                "fill": "yellow",
+                "stroke": "ink",
+                "rx": 4,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 371.6,
+                "y": 230,
+                "w": 30.4,
+                "h": 28,
+                "fill": "ink-soft",
+                "rx": 4,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 402,
+                "y": 238.0,
+                "w": 6,
+                "h": 12,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 218,
+                "text": "+",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 334,
+                "y": 218,
+                "text": "-",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M316 244 L272 244 L272 100",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M408 244 L452 244 L452 100",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M272 100 L357 100",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M367 100 L452 100",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 362,
+                "cy": 70,
+                "r": 18,
+                "fill": "light",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 353,
+                "y": 86,
+                "w": 18,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 385.0,
+                "y1": 70.0,
+                "x2": 394.0,
+                "y2": 70.0,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 378.2634559672906,
+                "y1": 53.7365440327094,
+                "x2": 384.62741699796953,
+                "y2": 47.37258300203048,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 345.7365440327094,
+                "y1": 53.7365440327094,
+                "x2": 339.37258300203047,
+                "y2": 47.37258300203048,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 339.0,
+                "y1": 70.0,
+                "x2": 330.0,
+                "y2": 70.0,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 345.7365440327094,
+                "y1": 86.2634559672906,
+                "x2": 339.37258300203047,
+                "y2": 92.62741699796952,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 362.0,
+                "y1": 93.0,
+                "x2": 362.0,
+                "y2": 102.0,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 378.2634559672906,
+                "y1": 86.2634559672906,
+                "x2": 384.62741699796953,
+                "y2": 92.62741699796953,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M272 180 L357 180",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M367 180 L452 180",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 362,
+                "cy": 150,
+                "r": 18,
+                "fill": "light",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 353,
+                "y": 166,
+                "w": 18,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 385.0,
+                "y1": 150.0,
+                "x2": 394.0,
+                "y2": 150.0,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 378.2634559672906,
+                "y1": 133.73654403270942,
+                "x2": 384.62741699796953,
+                "y2": 127.37258300203048,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 345.7365440327094,
+                "y1": 133.73654403270942,
+                "x2": 339.37258300203047,
+                "y2": 127.37258300203048,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 339.0,
+                "y1": 150.0,
+                "x2": 330.0,
+                "y2": 150.0,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 345.7365440327094,
+                "y1": 166.26345596729058,
+                "x2": 339.37258300203047,
+                "y2": 172.62741699796953,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 362.0,
+                "y1": 173.0,
+                "x2": 362.0,
+                "y2": 182.0,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 378.2634559672906,
+                "y1": 166.2634559672906,
+                "x2": 384.62741699796953,
+                "y2": 172.62741699796953,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 80,
+                "y": 230,
+                "w": 80,
+                "h": 28,
+                "fill": "yellow",
+                "stroke": "ink",
+                "rx": 4,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 129.6,
+                "y": 230,
+                "w": 30.4,
+                "h": 28,
+                "fill": "ink-soft",
+                "rx": 4,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 160,
+                "y": 238.0,
+                "w": 6,
+                "h": 12,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 148,
+                "y": 218,
+                "text": "+",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 92,
+                "y": 218,
+                "text": "-",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M74 244 L30 244 L30 140 L90 140",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M100 140 L150 140",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M160 140 L210 140 L210 244 L166 244",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 95,
+                "cy": 110,
+                "r": 18,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 86,
+                "y": 126,
+                "w": 18,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 146,
+                "y": 126,
+                "w": 18,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 322,
+                "y": 230,
+                "w": 80,
+                "h": 28,
+                "fill": "yellow",
+                "stroke": "ink",
+                "rx": 4,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 371.6,
+                "y": 230,
+                "w": 30.4,
+                "h": 28,
+                "fill": "ink-soft",
+                "rx": 4,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 402,
+                "y": 238.0,
+                "w": 6,
+                "h": 12,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 218,
+                "text": "+",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 334,
+                "y": 218,
+                "text": "-",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M316 244 L272 244 L272 100",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M408 244 L452 244 L452 100",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M272 100 L357 100",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M367 100 L452 100",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 362,
+                "cy": 70,
+                "r": 18,
+                "fill": "light",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 353,
+                "y": 86,
+                "w": 18,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 385.0,
+                "y1": 70.0,
+                "x2": 394.0,
+                "y2": 70.0,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 378.2634559672906,
+                "y1": 53.7365440327094,
+                "x2": 384.62741699796953,
+                "y2": 47.37258300203048,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 345.7365440327094,
+                "y1": 53.7365440327094,
+                "x2": 339.37258300203047,
+                "y2": 47.37258300203048,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 339.0,
+                "y1": 70.0,
+                "x2": 330.0,
+                "y2": 70.0,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 345.7365440327094,
+                "y1": 86.2634559672906,
+                "x2": 339.37258300203047,
+                "y2": 92.62741699796952,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 362.0,
+                "y1": 93.0,
+                "x2": 362.0,
+                "y2": 102.0,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 378.2634559672906,
+                "y1": 86.2634559672906,
+                "x2": 384.62741699796953,
+                "y2": 92.62741699796953,
+                "stroke": "ray",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M272 180 L357 180",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M367 180 L452 180",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 353,
+                "y": 166,
+                "w": 18,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 75.9,
+                "y": 8,
+                "w": 88.2,
+                "h": 32,
+                "fill": "light-soft",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 24,
+                "text": "직렬연결",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 315.9,
+                "y": 8,
+                "w": 88.2,
+                "h": 32,
+                "fill": "light-soft",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 24,
+                "text": "병렬연결",
+                "size": 19,
+                "bold": true
+              }
+            ],
+            "frames": [
+              "두 회로 모두 켜져 있어",
+              "하나를 빼면 직렬은 다 꺼지고 병렬은 남아"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "전구 두 개를 직렬연결했을 때 전구 하나를 빼면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "다른 전구도 꺼진다",
+              "다른 전구는 더 밝아진다",
+              "다른 전구는 그대로 켜져 있다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "한 줄의 길이 끊겨."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "series-independent"
+            },
+            {
+              "value": 2,
+              "misconception": "series-independent"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "전구 두 개를 병렬연결했을 때 전구 하나를 빼면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "다른 전구는 계속 켜져 있다",
+              "다른 전구도 꺼진다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "다른 갈래는 이어져 있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "series-parallel-swap"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "직렬연결한 전구와 병렬연결한 전구의 밝기와 전구 하나를 뺐을 때의 결과를 비교해 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "밝기를 비교했나요?",
+              "하나를 뺐을 때의 차이를 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 전구 연결과 밝기** 같은 전지로 전구 1개, 직렬연결한 전구 2개, 병렬연결한 전구 2개를 켜고 조도계로 전구 하나의 밝기를 재어 보자(화면 속 기록으로 살펴봐)."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "조도계로 전구 밝기 재기. 전구 옆에 조도계의 센서를 같은 거리에 두고, 화면의 값을 읽는다.",
+            "caption": "연결 방법만 바꾸고 전지, 전구, 거리는 같게 해.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 230,
+                "w": 80,
+                "h": 28,
+                "fill": "yellow",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "rect",
+                "x": 109.6,
+                "y": 230,
+                "w": 30.4,
+                "h": 28,
+                "fill": "ink-soft",
+                "rx": 4
+              },
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 238.0,
+                "w": 6,
+                "h": 12,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 128,
+                "y": 218,
+                "text": "+",
+                "size": 22,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 72,
+                "y": 218,
+                "text": "-",
+                "size": 22,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 140,
+                "cy": 100,
+                "r": 18,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 131,
+                "y": 116,
+                "w": 18,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 163.0,
+                "y1": 100.0,
+                "x2": 172.0,
+                "y2": 100.0,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 156.26345596729058,
+                "y1": 83.7365440327094,
+                "x2": 162.62741699796953,
+                "y2": 77.37258300203048,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 123.7365440327094,
+                "y1": 83.7365440327094,
+                "x2": 117.37258300203048,
+                "y2": 77.37258300203048,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 117.0,
+                "y1": 100.0,
+                "x2": 108.0,
+                "y2": 100.0,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 123.7365440327094,
+                "y1": 116.2634559672906,
+                "x2": 117.37258300203047,
+                "y2": 122.62741699796952,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 140.0,
+                "y1": 123.0,
+                "x2": 140.0,
+                "y2": 132.0,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 156.26345596729058,
+                "y1": 116.2634559672906,
+                "x2": 162.6274169979695,
+                "y2": 122.62741699796953,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M131 132 L131 160 L40 160 L40 244 L60 244",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M140 136 L140 190 L190 190 L190 244 L146 244",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 90,
+                "w": 120,
+                "h": 160,
+                "fill": "gray",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "rect",
+                "x": 315,
+                "y": 110,
+                "w": 90,
+                "h": 44,
+                "fill": "#dcfce7",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 132,
+                "text": "?? lx",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 360,
+                "cy": 205,
+                "r": 22,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 338,
+                "y1": 205,
+                "x2": 190,
+                "y2": 110,
+                "stroke": "ink-soft",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 275,
+                "text": "조도계",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 140,
+                "y": 40,
+                "text": "같은 거리에서 재",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "기록표에서 병렬연결한 전구의 밝기 값은 직렬연결한 전구보다 얼마나 클까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "전구 연결과 밝기 (모둠 기록)",
+              "headers": [
+                "연결 방법",
+                "전구 1개",
+                "전구 2개 직렬연결",
+                "전구 2개 병렬연결"
+              ],
+              "rows": [
+                [
+                  "전구 한 개의 밝기(조도계 값)",
+                  "120",
+                  "30",
+                  "118"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 88
+          },
+          "hints": [
+            "118 − 30"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 30,
+              "misconception": "series-brighter"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "기록표에서 전구 1개의 밝기와 가장 비슷한 것은?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "전구 연결과 밝기 (모둠 기록)",
+              "headers": [
+                "연결 방법",
+                "전구 1개",
+                "전구 2개 직렬연결",
+                "전구 2개 병렬연결"
+              ],
+              "rows": [
+                [
+                  "전구 한 개의 밝기(조도계 값)",
+                  "120",
+                  "30",
+                  "118"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전구 2개 병렬연결",
+              "전구 2개 직렬연결"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "120과 가까운 값을 찾아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "series-brighter"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "기록표로 알 수 있는 것은?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "전구 연결과 밝기 (모둠 기록)",
+              "headers": [
+                "연결 방법",
+                "전구 1개",
+                "전구 2개 직렬연결",
+                "전구 2개 병렬연결"
+              ],
+              "rows": [
+                [
+                  "전구 한 개의 밝기(조도계 값)",
+                  "120",
+                  "30",
+                  "118"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "직렬연결한 전구가 병렬연결한 전구보다 어둡다",
+              "직렬연결한 전구가 가장 밝다",
+              "연결 방법과 밝기는 관계없다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "30과 118을 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "series-brighter"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 우리 주변의 전등이 어떤 방법으로 연결되어 있는지 생각해 봐."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "집 안의 전등 연결. 분전함에서 나온 전선이 거실과 부엌 두 갈래로 나뉘고, 갈래마다 스위치와 전등이 있다. 거실 스위치를 꺼도 부엌 전등은 켜져 있다.",
+            "caption": "한 방의 전등을 꺼도 다른 방 전등은 켜져 있어.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 60,
+                "w": 200,
+                "h": 200,
+                "fill": "#f8fafc",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 260,
+                "y": 60,
+                "w": 200,
+                "h": 200,
+                "fill": "#f8fafc",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 195,
+                "y": 252,
+                "w": 90,
+                "h": 40,
+                "fill": "gray",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 272,
+                "text": "분전함",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 215,
+                "y1": 252,
+                "x2": 100,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 265,
+                "y1": 252,
+                "x2": 380,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 85,
+                "text": "거실",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 85,
+                "text": "부엌",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 100,
+                "cy": 210,
+                "r": 5,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 140,
+                "cy": 210,
+                "r": 5,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 210,
+                "x2": 134,
+                "y2": 190,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "circle",
+                "cx": 340,
+                "cy": 210,
+                "r": 5,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 380,
+                "cy": 210,
+                "r": 5,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 340,
+                "y1": 210,
+                "x2": 380,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 140,
+                "r": 18,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 111,
+                "y": 156,
+                "w": 18,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 360,
+                "cy": 140,
+                "r": 18,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 351,
+                "y": 156,
+                "w": 18,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 383.0,
+                "y1": 140.0,
+                "x2": 392.0,
+                "y2": 140.0,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 376.2634559672906,
+                "y1": 123.7365440327094,
+                "x2": 382.62741699796953,
+                "y2": 117.37258300203048,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 343.7365440327094,
+                "y1": 123.7365440327094,
+                "x2": 337.37258300203047,
+                "y2": 117.37258300203048,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 337.0,
+                "y1": 140.0,
+                "x2": 328.0,
+                "y2": 140.0,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 343.7365440327094,
+                "y1": 156.26345596729058,
+                "x2": 337.37258300203047,
+                "y2": 162.62741699796953,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 360.0,
+                "y1": 163.0,
+                "x2": 360.0,
+                "y2": 172.0,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 376.2634559672906,
+                "y1": 156.2634559672906,
+                "x2": 382.62741699796953,
+                "y2": 162.62741699796953,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M140 210 L140 190 L120 190 L120 172",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M380 210 L380 190 L360 190 L360 172",
+                "stroke": "ink",
+                "width": 3
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "집 안의 거실 전등을 꺼도 부엌 전등은 켜져 있어. 집 안 전등은 어떻게 연결되어 있을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "병렬연결",
+              "직렬연결"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "하나를 꺼도 다른 것이 켜져 있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "series-parallel-swap"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "옛날 장식용 꼬마전구 줄은 전구 하나가 나가면 줄 전체가 꺼졌어. 이 전구들은 어떻게 연결되어 있었을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "직렬연결",
+              "병렬연결"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "하나가 끊기면 모두 꺼져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "series-independent"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "같은 전지로 오래 쓰고 싶을 때 알맞은 전구 연결은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "직렬연결",
+              "병렬연결"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "병렬연결은 전지가 빨리 닳아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "parallel-battery"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "전구 3개를 직렬연결한 줄에서 전구 1개를 뺐어. 켜져 있는 전구는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0
+          },
+          "hints": [
+            "직렬은 한 줄이야.",
+            "하나가 빠지면 길이 끊겨."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "series-independent"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "전구 4개를 병렬연결한 회로에서 전구 1개를 뺐어. 켜져 있는 전구는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "다른 갈래는 그대로야.",
+            "4 − 1"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "series-parallel-swap"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "전구 두 개를 각각 따로 켜고 끌 수 있는 방 전등 회로를 설계해 그려 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "병렬연결을 썼나요?",
+              "전구마다 스위치를 달았나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "직렬연결과 병렬연결의 좋은 점과 아쉬운 점을 표로 정리하고, 각각 어디에 쓰면 좋을지 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "밝기와 전지 사용을 비교했나요?",
+              "쓰임새를 하나씩 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 전지도 직렬로 연결할 수 있어. 전지 두 개를 직렬연결하면 전지 하나일 때보다 전구가 더 밝아져. 손전등에 건전지를 한 줄로 넣는 까닭이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "손전등 속 건전지 두 개. 앞 건전지의 (+)극이 앞쪽 전구 쪽을 향하고, 뒤 건전지의 (+)극이 앞 건전지의 (−)극에 닿아 한 줄로 이어져 있다.",
+            "caption": "전지를 직렬로 이으면 전구가 더 밝아져.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 110,
+                "w": 340,
+                "h": 80,
+                "fill": "#e5e7eb",
+                "stroke": "ink",
+                "rx": 20
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    380,
+                    100
+                  ],
+                  [
+                    440,
+                    80
+                  ],
+                  [
+                    440,
+                    220
+                  ],
+                  [
+                    380,
+                    200
+                  ]
+                ],
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 80,
+                "y": 135,
+                "w": 120,
+                "h": 30,
+                "fill": "yellow",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "rect",
+                "x": 154.4,
+                "y": 135,
+                "w": 45.6,
+                "h": 30,
+                "fill": "ink-soft",
+                "rx": 4
+              },
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 144.0,
+                "w": 6,
+                "h": 12,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 188,
+                "y": 123,
+                "text": "+",
+                "size": 22,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 92,
+                "y": 123,
+                "text": "-",
+                "size": 22,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 212,
+                "y": 135,
+                "w": 120,
+                "h": 30,
+                "fill": "yellow",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "rect",
+                "x": 286.4,
+                "y": 135,
+                "w": 45.6,
+                "h": 30,
+                "fill": "ink-soft",
+                "rx": 4
+              },
+              {
+                "kind": "rect",
+                "x": 332,
+                "y": 144.0,
+                "w": 6,
+                "h": 12,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 320,
+                "y": 123,
+                "text": "+",
+                "size": 22,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 224,
+                "y": 123,
+                "text": "-",
+                "size": 22,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 415,
+                "cy": 150,
+                "r": 16,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 406,
+                "y": 164,
+                "w": 18,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 436.0,
+                "y1": 150.0,
+                "x2": 445.0,
+                "y2": 150.0,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 429.8492424049175,
+                "y1": 135.1507575950825,
+                "x2": 436.2132034355964,
+                "y2": 128.78679656440357,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 400.1507575950825,
+                "y1": 135.1507575950825,
+                "x2": 393.7867965644036,
+                "y2": 128.78679656440357,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 394.0,
+                "y1": 150.0,
+                "x2": 385.0,
+                "y2": 150.0,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 400.1507575950825,
+                "y1": 164.8492424049175,
+                "x2": 393.7867965644036,
+                "y2": 171.21320343559643,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 415.0,
+                "y1": 171.0,
+                "x2": 415.0,
+                "y2": 180.0,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 429.8492424049175,
+                "y1": 164.8492424049175,
+                "x2": 436.2132034355964,
+                "y2": 171.21320343559643,
+                "stroke": "ray",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 210,
+                "y": 240,
+                "text": "(+)극이 다음 전지의 (-)극에 닿게",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 210,
+                "y": 75,
+                "text": "전지 두 개를 한 줄로(직렬)",
+                "size": 20,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "손전등에 건전지 두 개를 한 줄로 넣는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전구를 더 밝게 하려고",
+              "전구를 더 어둡게 하려고",
+              "건전지를 가볍게 하려고"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "전지를 직렬로 이었어."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "건전지 두 개를 직렬로 넣을 때 주의할 점은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "한 전지의 (+)극이 다음 전지의 (−)극과 닿게 넣는다",
+              "두 전지의 (+)극끼리 닿게 넣는다",
+              "방향은 상관없다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "극의 방향을 맞춰."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "circuit-one-pole"
+            },
+            {
+              "value": 2,
+              "misconception": "circuit-one-pole"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "한꺼번에 꺼지던 트리 전구",
+      "md": "옛날 크리스마스트리의 꼬마전구 줄은 전구들이 한 줄로 이어져 있어서, 전구 하나만 나가도 줄 전체가 꺼졌어. 사람들은 어느 전구가 나갔는지 찾으려고 전구를 하나씩 바꿔 끼워 봐야 했지. 그래서 요즘 장식 전구에는 하나가 나가도 나머지가 켜지도록 만든 것이 많아.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "조명 디자이너",
+      "md": "조명 디자이너는 공연장이나 건물에서 어떤 전등을 어디에 달고 어떻게 연결할지 정해. 전등을 따로 켜고 끌 수 있게 연결해 두면 장면마다 다른 분위기를 만들 수 있어.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "series-parallel-swap",
+      "description": "직렬연결과 병렬연결의 뜻이나 특징을 서로 바꿔 생각함",
+      "hint": "한 줄로 이으면 직렬, 여러 갈래로 나누면 병렬이라는 것을 떠올리게 한다."
+    },
+    {
+      "id": "series-brighter",
+      "description": "직렬연결한 전구가 더 밝다고 생각함",
+      "hint": "같은 전지로 켜면 병렬연결한 전구가 더 밝다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "series-independent",
+      "description": "직렬연결에서 전구 하나를 빼도 나머지가 켜진다고 생각함",
+      "hint": "직렬연결은 한 줄의 길이라 하나가 빠지면 길이 끊긴다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "parallel-battery",
+      "description": "병렬연결이 전지를 더 오래 쓴다고 생각함",
+      "hint": "병렬연결은 밝지만 전지가 더 빨리 닳는다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "circuit-one-pole",
+      "description": "전구를 전지의 한 극에만 연결해도 불이 켜진다고 생각함",
+      "hint": "전기가 끊어지지 않은 고리로 (+)극에서 (−)극까지 돌아야 한다는 것을 떠올리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **연결 가르기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "match",
+            "prompt": "연결 방법과 특징을 짝지어 봐.",
+            "answer": {
+              "kind": "match",
+              "left": [
+                "직렬연결",
+                "병렬연결"
+              ],
+              "right": [
+                "전구 하나를 빼도 나머지가 켜져 있다",
+                "전구 하나를 빼면 모두 꺼진다"
+              ],
+              "correct": [
+                1,
+                0
+              ]
+            },
+            "hints": [
+              "한 줄은 끊기면 다 꺼져.",
+              "갈래는 남아.",
+              "짝을 바꾸지 마."
+            ],
+            "wrongAnswers": [
+              {
+                "value": [
+                  0,
+                  1
+                ],
+                "misconception": "series-parallel-swap"
+              }
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "직렬은 **모두 꺼지고**, 병렬은 **나머지가 켜져**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "기록표에서 전구 1개의 밝기 값은 직렬연결한 전구 하나의 몇 배일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "전구 연결과 밝기 (모둠 기록)",
+                "headers": [
+                  "연결 방법",
+                  "전구 1개",
+                  "전구 2개 직렬연결",
+                  "전구 2개 병렬연결"
+                ],
+                "rows": [
+                  [
+                    "전구 한 개의 밝기(조도계 값)",
+                    "120",
+                    "30",
+                    "118"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "120과 30이야.",
+              "120 ÷ 30",
+              "4배야."
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "120 ÷ 30 = **4**배야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "기록표에서 가장 어두운 것은?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "전구 연결과 밝기 (모둠 기록)",
+                "headers": [
+                  "연결 방법",
+                  "전구 1개",
+                  "전구 2개 직렬연결",
+                  "전구 2개 병렬연결"
+                ],
+                "rows": [
+                  [
+                    "전구 한 개의 밝기(조도계 값)",
+                    "120",
+                    "30",
+                    "118"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "전구 2개 직렬연결",
+                "전구 2개 병렬연결",
+                "전구 1개"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "가장 작은 값을 찾아.",
+              "30이야.",
+              "직렬이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "series-brighter"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "값이 30으로 가장 작은 **직렬연결**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **공정한 비교**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "직렬연결과 병렬연결의 밝기를 비교할 때 같게 해야 할 것이 아닌 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "전구를 연결하는 방법",
+                "전지의 종류와 개수",
+                "전구의 종류"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "다르게 하는 것은 하나야.",
+              "알아보려는 것이 연결 방법이야.",
+              "나머지는 같게 해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "**연결 방법**만 다르게 해."
+          },
+          {
+            "id": "g2-2",
+            "type": "order",
+            "prompt": "전구 두 개를 병렬연결하는 순서를 놓아 봐.",
+            "answer": {
+              "kind": "order",
+              "items": [
+                "스위치를 닫아 두 전구가 켜지는지 본다",
+                "전구 두 개를 각각 다른 갈래의 전선에 끼운다",
+                "두 갈래의 전선을 모두 전지의 (+)극과 (−)극에 잇는다"
+              ],
+              "correct": [
+                1,
+                2,
+                0
+              ]
+            },
+            "hints": [
+              "먼저 전구를 갈래에 끼워.",
+              "갈래를 전지에 이어.",
+              "켜 봐."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**갈래에 끼우기 → 전지에 잇기 → 켜 보기** 차례야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "조도계를 쓰는 까닭으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "밝기를 눈짐작이 아니라 수로 비교하려고",
+                "전구를 더 밝게 하려고",
+                "전지를 아끼려고"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "눈은 헷갈릴 수 있어.",
+              "수로 재면 정확해.",
+              "비교하려고야."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "밝기를 **수로 재어 정확히 비교**하려고야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **회로로 추리하기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "전구 A와 B를 직렬로 잇고, 그 둘과 병렬로 전구 C를 이었어. 전구 A를 빼면 켜져 있는 전구는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "C만",
+                "B와 C",
+                "모두 꺼진다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "A와 B는 한 줄이야.",
+              "A가 빠지면 B도 꺼져.",
+              "C는 다른 갈래야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "series-independent"
+              },
+              {
+                "value": 2,
+                "misconception": "series-parallel-swap"
+              }
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "A와 B는 한 줄이라 함께 꺼지고 다른 갈래의 **C만** 켜져."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "전구가 10개 달린 장식 전구 줄에서 전구 하나가 나갔는데 나머지 9개는 켜져 있어. 이 줄의 연결로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "병렬연결",
+                "직렬연결"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "하나가 나가도 켜져 있어.",
+              "갈래가 나뉘어 있어.",
+              "병렬이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "series-independent"
+              }
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "하나가 나가도 나머지가 켜지니 **병렬연결**이야."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "같은 전지로 전구 1개를 켜면 12시간, 전구 2개를 병렬연결하면 그 절반 시간만큼 켜진다고 하자. 병렬연결한 전구는 몇 시간 켜질까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "절반이야.",
+              "12 ÷ 2",
+              "6시간이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 12,
+                "misconception": "parallel-battery"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "12 ÷ 2 = **6**시간이야. 병렬연결은 전지가 빨리 닳아."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "다음 개념에서 전기가 흐를 때 자석이 되는 전자석을 만들어 봐."
+    }
+  }
+}
