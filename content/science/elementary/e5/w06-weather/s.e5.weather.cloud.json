@@ -1,0 +1,1624 @@
+{
+  "id": "s.e5.weather.cloud",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "e5",
+  "domain": "earth-space",
+  "title": "이슬, 안개, 구름과 비, 눈",
+  "summary": "공기 중의 수증기가 차가워져 물방울로 변하는 것을 응결이라고 해. 차가운 물체 표면에 맺히면 이슬, 지표면 가까이 떠 있으면 안개, 높은 하늘에 떠 있으면 구름이야. 구름 속 물방울이나 얼음 알갱이가 커지고 무거워져 떨어지면 비나 눈이 돼.",
+  "prerequisites": [
+    "s.e5.weather.humidity"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**응결**: 공기 중의 수증기가 차가워져 물방울로 변하는 것. **이슬**은 차가운 물체 표면에 맺힌 물방울, **안개**는 지표면 가까이의 공기가 차가워져 떠 있는 물방울, **구름**은 높은 하늘에서 공기가 차가워져 떠 있는 물방울이나 얼음 알갱이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "세 장면. 새벽 풀잎에 맺힌 이슬, 강가 지표면 가까이 낀 안개, 높은 하늘에 뜬 구름.",
+            "caption": "모두 수증기가 응결해 생겼지만 생기는 곳이 달라.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 10,
+                "y": 20,
+                "w": 150,
+                "h": 230,
+                "fill": "white",
+                "stroke": "line",
+                "rx": 12
+              },
+              {
+                "kind": "rect",
+                "x": 165,
+                "y": 20,
+                "w": 150,
+                "h": 230,
+                "fill": "white",
+                "stroke": "line",
+                "rx": 12
+              },
+              {
+                "kind": "rect",
+                "x": 320,
+                "y": 20,
+                "w": 150,
+                "h": 230,
+                "fill": "sky",
+                "stroke": "line",
+                "rx": 12
+              },
+              {
+                "kind": "path",
+                "d": "M50 230 Q70 120 110 80",
+                "stroke": "plant",
+                "width": 8
+              },
+              {
+                "kind": "path",
+                "d": "M70 200 Q110 170 130 130",
+                "stroke": "leaf",
+                "width": 6
+              },
+              {
+                "kind": "circle",
+                "cx": 95,
+                "cy": 110,
+                "r": 6,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "circle",
+                "cx": 112,
+                "cy": 150,
+                "r": 6,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "circle",
+                "cx": 82,
+                "cy": 165,
+                "r": 6,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 125,
+                "r": 6,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "rect",
+                "x": 165,
+                "y": 190,
+                "w": 150,
+                "h": 60,
+                "fill": "water",
+                "rx": 0
+              },
+              {
+                "kind": "rect",
+                "x": 167,
+                "y": 120,
+                "w": 146,
+                "h": 85,
+                "fill": "white",
+                "opacity": 0.85
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 150,
+                "rx": 70,
+                "ry": 30,
+                "fill": "gray",
+                "opacity": 0.6
+              },
+              {
+                "kind": "ellipse",
+                "cx": 220,
+                "cy": 175,
+                "rx": 60,
+                "ry": 20,
+                "fill": "gray",
+                "opacity": 0.5
+              },
+              {
+                "kind": "ellipse",
+                "cx": 380,
+                "cy": 80,
+                "rx": 40,
+                "ry": 22,
+                "fill": "white",
+                "stroke": "line"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 410,
+                "cy": 70,
+                "rx": 35,
+                "ry": 25,
+                "fill": "white",
+                "stroke": "line"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 430,
+                "cy": 85,
+                "rx": 30,
+                "ry": 18,
+                "fill": "white",
+                "stroke": "line"
+              },
+              {
+                "kind": "rect",
+                "x": 320,
+                "y": 210,
+                "w": 150,
+                "h": 40,
+                "fill": "leaf"
+              },
+              {
+                "kind": "text",
+                "x": 85,
+                "y": 275,
+                "text": "이슬",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 275,
+                "text": "안개",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 395,
+                "y": 275,
+                "text": "구름",
+                "size": 20,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "공기 중의 수증기가 차가운 물체 표면에 닿아 물방울로 맺힌 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "이슬",
+              "안개",
+              "구름"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "새벽 풀잎을 떠올려 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "dew-fog-cloud"
+            },
+            {
+              "value": 2,
+              "misconception": "dew-fog-cloud"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "지표면 가까이의 공기가 차가워져 수증기가 작은 물방울로 떠 있는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "안개",
+              "이슬",
+              "눈"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "아침 강가가 뿌옇게 보일 때야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "dew-fog-cloud"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "높은 하늘에서 공기가 올라가며 차가워져 물방울이나 얼음 알갱이로 떠 있는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "구름",
+              "안개",
+              "이슬"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "하늘 높이 떠 있는 것이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "dew-fog-cloud"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "이슬, 안개, 구름은 모두 수증기가 **응결**해 생겨. 다른 점은 **생기는 곳**이야. 구름 속 작은 물방울은 너무 가벼워 떠 있다가, 서로 합쳐져 **커지고 무거워지면** 떨어져 **비**가 돼. 구름 속 얼음 알갱이가 커져 떨어지다가 녹지 않고 내리면 **눈**이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "비가 만들어지는 과정. 구름 속 작은 물방울들이 떠 있다가 서로 합쳐져 커지고, 무거워지면 떨어져 비가 된다.",
+            "caption": "▶ 버튼을 눌러 물방울이 비가 되는 과정을 봐.",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 80,
+                "rx": 170,
+                "ry": 55,
+                "fill": "gray",
+                "stroke": "line"
+              },
+              {
+                "kind": "circle",
+                "cx": 130,
+                "cy": 70,
+                "r": 4,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "circle",
+                "cx": 158,
+                "cy": 84,
+                "r": 4,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "circle",
+                "cx": 186,
+                "cy": 98,
+                "r": 4,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "circle",
+                "cx": 214,
+                "cy": 70,
+                "r": 4,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "circle",
+                "cx": 242,
+                "cy": 84,
+                "r": 4,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "circle",
+                "cx": 270,
+                "cy": 98,
+                "r": 4,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "circle",
+                "cx": 298,
+                "cy": 70,
+                "r": 4,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "circle",
+                "cx": 326,
+                "cy": 84,
+                "r": 4,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "circle",
+                "cx": 354,
+                "cy": 98,
+                "r": 4,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "circle",
+                "cx": 170,
+                "cy": 80,
+                "r": 9,
+                "fill": "water",
+                "stroke": "water-deep",
+                "frames": [
+                  1,
+                  2
+                ],
+                "animate": "fade"
+              },
+              {
+                "kind": "circle",
+                "cx": 220,
+                "cy": 92,
+                "r": 9,
+                "fill": "water",
+                "stroke": "water-deep",
+                "frames": [
+                  1,
+                  2
+                ],
+                "animate": "fade"
+              },
+              {
+                "kind": "circle",
+                "cx": 270,
+                "cy": 80,
+                "r": 9,
+                "fill": "water",
+                "stroke": "water-deep",
+                "frames": [
+                  1,
+                  2
+                ],
+                "animate": "fade"
+              },
+              {
+                "kind": "circle",
+                "cx": 320,
+                "cy": 92,
+                "r": 9,
+                "fill": "water",
+                "stroke": "water-deep",
+                "frames": [
+                  1,
+                  2
+                ],
+                "animate": "fade"
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 170,
+                "r": 12,
+                "fill": "water",
+                "stroke": "water-deep",
+                "frames": [
+                  2
+                ],
+                "animate": "drop"
+              },
+              {
+                "kind": "circle",
+                "cx": 260,
+                "cy": 190,
+                "r": 12,
+                "fill": "water",
+                "stroke": "water-deep",
+                "frames": [
+                  2
+                ],
+                "animate": "drop"
+              },
+              {
+                "kind": "circle",
+                "cx": 320,
+                "cy": 210,
+                "r": 12,
+                "fill": "water",
+                "stroke": "water-deep",
+                "frames": [
+                  2
+                ],
+                "animate": "drop"
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 230,
+                "x2": 150,
+                "y2": 270,
+                "stroke": "water-deep",
+                "width": 3,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 260,
+                "y1": 230,
+                "x2": 250,
+                "y2": 270,
+                "stroke": "water-deep",
+                "width": 3,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 350,
+                "y1": 230,
+                "x2": 340,
+                "y2": 270,
+                "stroke": "water-deep",
+                "width": 3,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 275,
+                "w": 480,
+                "h": 25,
+                "fill": "soil",
+                "frames": [
+                  2
+                ]
+              }
+            ],
+            "frames": [
+              "구름 속에 작은 물방울이 떠 있어",
+              "물방울이 합쳐져 커져",
+              "무거워진 물방울이 떨어져 비가 돼"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "order",
+          "prompt": "비가 내리는 과정을 차례로 놓아 봐.",
+          "answer": {
+            "kind": "order",
+            "items": [
+              "물방울이 무거워져 떨어진다",
+              "구름 속 작은 물방울이 서로 합쳐진다",
+              "물방울이 점점 커진다"
+            ],
+            "correct": [
+              1,
+              2,
+              0
+            ]
+          },
+          "hints": [
+            "작은 물방울은 가벼워 떠 있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                0,
+                1,
+                2
+              ],
+              "misconception": "rain-small-drop"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "이슬, 안개, 구름의 공통점은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "수증기가 응결해 생긴다",
+              "얼음이 녹아 생긴다",
+              "땅속 물이 솟아 생긴다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "세 가지 모두 물방울이야."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "비와 눈이 어떻게 다르게 만들어지는지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "비는 물방울이 커져 떨어진다고 했나요?",
+              "눈은 얼음 알갱이가 녹지 않고 떨어진다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 얼음물 컵 실험** 얼음물을 담은 컵의 겉면을 마른 수건으로 닦고 무게를 잰 뒤, 10분 뒤에 겉면을 살피고 다시 무게를 재 보자."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "얼음물 컵 실험. 얼음과 물이 든 컵을 전자저울에 올려 두었더니 컵 겉면에 물방울이 맺혔다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 230,
+                "w": 200,
+                "h": 40,
+                "fill": "metal",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "rect",
+                "x": 190,
+                "y": 240,
+                "w": 100,
+                "h": 22,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 251,
+                "text": "260 g",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    180,
+                    80
+                  ],
+                  [
+                    300,
+                    80
+                  ],
+                  [
+                    290,
+                    230
+                  ],
+                  [
+                    190,
+                    230
+                  ]
+                ],
+                "fill": "glass",
+                "stroke": "ink",
+                "opacity": 0.7
+              },
+              {
+                "kind": "rect",
+                "x": 186,
+                "y": 120,
+                "w": 108,
+                "h": 100,
+                "fill": "water",
+                "opacity": 0.7
+              },
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 125,
+                "w": 30,
+                "h": 26,
+                "fill": "ice",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "rect",
+                "x": 240,
+                "y": 140,
+                "w": 30,
+                "h": 26,
+                "fill": "ice",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "circle",
+                "cx": 184,
+                "cy": 120,
+                "r": 5,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "circle",
+                "cx": 180,
+                "cy": 160,
+                "r": 5,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "circle",
+                "cx": 186,
+                "cy": 200,
+                "r": 5,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "circle",
+                "cx": 296,
+                "cy": 110,
+                "r": 5,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 150,
+                "r": 5,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "circle",
+                "cx": 293,
+                "cy": 195,
+                "r": 5,
+                "fill": "water",
+                "stroke": "water-deep"
+              },
+              {
+                "kind": "line",
+                "x1": 334,
+                "y1": 120,
+                "x2": 300,
+                "y2": 150,
+                "stroke": "ink-soft",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 340,
+                "y": 120,
+                "text": "겉면의 물방울",
+                "size": 20,
+                "anchor": "start",
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "얼음물 컵 겉면에 맺힌 물방울은 어디에서 왔을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "공기 중의 수증기",
+              "컵 안의 물이 스며 나왔다",
+              "얼음이 녹아 넘쳤다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "컵은 물이 새지 않아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "dew-from-cup"
+            },
+            {
+              "value": 2,
+              "misconception": "dew-from-cup"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "기록표를 보고, 10분 동안 늘어난 무게는 몇 g인지 써 봐.",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "얼음물 컵 무게 기록 (모둠 기록)",
+              "headers": [
+                "시각",
+                "얼음물 컵 무게(g)"
+              ],
+              "rows": [
+                [
+                  "처음",
+                  "260"
+                ],
+                [
+                  "10분 뒤",
+                  "263"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "10분 뒤 무게에서 처음 무게를 빼."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "겉면 물방울이 컵 안의 물이 아니라는 것을 확인하려면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "색소를 탄 얼음물을 써서 겉면 물방울 색을 본다",
+              "컵을 더 큰 것으로 바꾼다",
+              "물을 더 많이 붓는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "컵 안의 물과 겉면 물을 구별할 방법이야."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 어디에 생겼는지, 무엇이 차가웠는지 따져 보면 이슬, 안개, 구름을 구별할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "맑은 날 새벽, 풀잎에 물방울이 맺혀 있어. 무엇일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "이슬",
+              "안개",
+              "비"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "차가운 풀잎 표면에 맺혔어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "dew-fog-cloud"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "이른 아침 강가 주변이 뿌옇게 보여. 무엇일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "안개",
+              "구름",
+              "눈"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "지표면 가까이 떠 있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "dew-fog-cloud"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "우량계에 모인 빗물의 높이가 월요일 3 mm, 화요일 12 mm, 목요일 5 mm였어. 사흘 동안 내린 비의 양은 모두 몇 mm일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "세 날의 높이를 모두 더해."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "match",
+          "prompt": "생기는 곳과 짝지어 봐.",
+          "answer": {
+            "kind": "match",
+            "left": [
+              "이슬",
+              "안개",
+              "구름"
+            ],
+            "right": [
+              "높은 하늘",
+              "차가운 물체 표면",
+              "지표면 가까운 공기"
+            ],
+            "correct": [
+              1,
+              2,
+              0
+            ]
+          },
+          "hints": [
+            "구름은 하늘 높이 있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                2,
+                1,
+                0
+              ],
+              "misconception": "dew-fog-cloud"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "추운 겨울 밖에 있다가 따뜻한 교실에 들어오면 안경이 뿌옇게 돼. 그 까닭은?",
+          "visual": {
+            "type": "visual",
+            "tool": "science-scene",
+            "config": {
+              "alt": "추운 바깥에서 따뜻한 교실로 들어온 아이. 차가운 안경알이 뿌옇게 흐려졌다.",
+              "shapes": [
+                {
+                  "kind": "rect",
+                  "x": 0,
+                  "y": 0,
+                  "w": 200,
+                  "h": 300,
+                  "fill": "ice"
+                },
+                {
+                  "kind": "icon",
+                  "x": 100,
+                  "y": 60,
+                  "char": "❄️",
+                  "size": 44
+                },
+                {
+                  "kind": "text",
+                  "x": 100,
+                  "y": 270,
+                  "text": "추운 바깥",
+                  "size": 20,
+                  "bold": true
+                },
+                {
+                  "kind": "rect",
+                  "x": 200,
+                  "y": 0,
+                  "w": 280,
+                  "h": 300,
+                  "fill": "light-soft"
+                },
+                {
+                  "kind": "text",
+                  "x": 340,
+                  "y": 270,
+                  "text": "따뜻한 교실",
+                  "size": 20,
+                  "bold": true
+                },
+                {
+                  "kind": "circle",
+                  "cx": 340,
+                  "cy": 140,
+                  "r": 70,
+                  "fill": "skin",
+                  "stroke": "ink"
+                },
+                {
+                  "kind": "circle",
+                  "cx": 310,
+                  "cy": 130,
+                  "r": 22,
+                  "fill": "gray",
+                  "stroke": "ink",
+                  "opacity": 0.85
+                },
+                {
+                  "kind": "circle",
+                  "cx": 370,
+                  "cy": 130,
+                  "r": 22,
+                  "fill": "gray",
+                  "stroke": "ink",
+                  "opacity": 0.85
+                },
+                {
+                  "kind": "line",
+                  "x1": 332,
+                  "y1": 130,
+                  "x2": 348,
+                  "y2": 130,
+                  "stroke": "ink",
+                  "width": 3
+                },
+                {
+                  "kind": "ray",
+                  "points": [
+                    [
+                      150,
+                      150
+                    ],
+                    [
+                      240,
+                      150
+                    ]
+                  ],
+                  "color": "ink-soft",
+                  "width": 3
+                }
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "교실 공기 속 수증기가 차가운 안경알에 응결해서",
+              "안경알이 녹아서",
+              "안경 속에 있던 물이 새어 나와서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "안경알은 바깥에서 차가워졌어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "dew-from-cup"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "비가 거의 오지 않는 사막에서 이슬을 모아 마실 물을 얻는 장치를 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "차가워지는 표면을 만들었나요?",
+              "맺힌 물방울을 모으는 방법을 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "욕실 거울에 김이 서리지 않게 하는 방법을 두 가지 생각해 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "응결이 일어나는 까닭을 생각했나요?",
+              "거울을 따뜻하게 하거나 수증기를 줄이는 방법을 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 바다와 땅의 물은 증발해 구름이 되고, 비나 눈으로 다시 내려와. 이렇게 물은 돌고 돌아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "물의 순환. 바다의 물이 증발해 수증기가 되고, 공기가 올라가 차가워지면 응결해 구름이 되며, 구름에서 비가 내려 다시 바다와 땅으로 돌아온다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 220,
+                "w": 240,
+                "h": 80,
+                "fill": "water-deep",
+                "pattern": "waves"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    240,
+                    300
+                  ],
+                  [
+                    240,
+                    220
+                  ],
+                  [
+                    360,
+                    120
+                  ],
+                  [
+                    480,
+                    200
+                  ],
+                  [
+                    480,
+                    300
+                  ]
+                ],
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "icon",
+                "x": 60,
+                "y": 50,
+                "char": "☀️",
+                "size": 44
+              },
+              {
+                "kind": "ellipse",
+                "cx": 330,
+                "cy": 60,
+                "rx": 70,
+                "ry": 28,
+                "fill": "gray",
+                "stroke": "line"
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    110,
+                    210
+                  ],
+                  [
+                    190,
+                    90
+                  ]
+                ],
+                "color": "water-deep",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 95,
+                "x2": 320,
+                "y2": 130,
+                "stroke": "water-deep",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 355,
+                "y1": 95,
+                "x2": 345,
+                "y2": 130,
+                "stroke": "water-deep",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 115,
+                "y": 140,
+                "text": "증발",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 25,
+                "text": "응결 → 구름",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 130,
+                "text": "비",
+                "size": 20,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "눈이 내리는 까닭으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "구름 속 얼음 알갱이가 커져 녹지 않고 떨어져서",
+              "구름 전체가 얼어 통째로 떨어져서",
+              "땅에 떨어진 비가 얼어서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "얼음 알갱이도 커져야 떨어져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "rain-small-drop"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "구름 속 작은 물방울의 지름이 0.02 mm, 빗방울의 지름이 2 mm라고 하자. 빗방울의 지름은 작은 물방울 지름의 몇 배일까?",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "2를 0.02로 나눠 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "하늘을 좋아한 소년, 루크 하워드",
+      "md": "영국의 루크 하워드는 어릴 때부터 자연을 좋아했고, 그 마음을 어른이 되어서도 이어 갔어. 낮에는 약품을 만드는 일을 하면서 틈틈이 하늘과 날씨를 관찰했지. 1802년 그는 구름을 모양에 따라 적운(쌓인 구름), 층운(층을 이룬 구름), 권운(머리카락처럼 가는 구름)으로 나누어 이름을 붙였어. 이 이름은 지금도 쓰여.",
+      "sources": [
+        "https://blog.sciencemuseum.org.uk/the-man-who-named-the-clouds/"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "story",
+      "title": "비의 양을 잰 측우기",
+      "md": "조선 세종 때 비의 양을 재는 측우기를 만들어 여러 고을에서 빗물의 높이를 재고 기록했어. 비가 얼마나 왔는지 알면 농사를 준비하고 가뭄과 홍수에 대비할 수 있었지. 지금은 우량계로 강수량을 재.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "dew-fog-cloud",
+      "description": "이슬, 안개, 구름이 생기는 곳을 섞어 생각함",
+      "hint": "차가운 물체 표면, 지표면 가까이, 높은 하늘 가운데 어디인지 따지게 한다."
+    },
+    {
+      "id": "dew-from-cup",
+      "description": "차가운 컵 겉면의 물방울이 컵 안에서 나왔다고 생각함",
+      "hint": "색소를 탄 물로 해도 겉면 물방울에 색이 없었던 것을 떠올리게 한다."
+    },
+    {
+      "id": "rain-small-drop",
+      "description": "구름 속 작은 물방울이 그대로 떨어져 비가 된다고 생각함",
+      "hint": "작은 물방울은 가벼워 떠 있고, 합쳐져 커져야 떨어진다는 것을 떠올리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **응결 찾기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "multi-answer",
+            "prompt": "① 새벽 풀잎의 물방울 ② 강가의 아침 안개 ③ 하늘의 구름 ④ 얼음이 녹은 물 ⑤ 차가운 컵 겉면의 물방울 가운데 수증기가 응결해 생긴 것의 번호를 모두 써 봐.",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                1,
+                2,
+                3,
+                5
+              ]
+            },
+            "hints": [
+              "응결은 수증기가 물방울로 변하는 것이야.",
+              "얼음이 녹는 것은 응결이 아니야.",
+              "나머지는 모두 수증기에서 왔어."
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "이슬, 안개, 구름, 컵 겉면 물방울은 수증기가 응결한 거야. 얼음이 녹은 물은 아니야. 그래서 **1, 2, 3, 5**야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "얼음물 컵이 15분 동안 6 g 무거워졌어. 같은 빠르기로 물방울이 맺힌다면 5분 동안에는 몇 g 무거워질까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "15분은 5분의 3배야.",
+              "6을 3으로 나눠.",
+              "2야."
+            ],
+            "tags": [
+              "measure"
+            ],
+            "solution": "5분은 15분의 3분의 1이니 6 ÷ 3 = **2** g이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "높은 산 위에서 구름 속을 걸으면 안개 속처럼 보여. 그 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "구름과 안개는 생기는 곳만 다르고 둘 다 떠 있는 작은 물방울이기 때문이다",
+                "구름은 연기이기 때문이다",
+                "산 위에는 공기가 없기 때문이다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "구름과 안개는 무엇으로 되어 있지?",
+              "둘 다 작은 물방울이야.",
+              "다른 점은 생기는 곳이야."
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "구름과 안개는 **둘 다 떠 있는 작은 물방울**이고 생기는 곳만 달라."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **실험 설계와 자료**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "컵 속 물의 온도에 따라 겉면에 맺히는 물방울 양이 다른지 알아보려고 해. 다르게 해야 할 조건은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "컵 속 물의 온도",
+                "컵의 크기",
+                "실험하는 장소"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "알아보려는 것이 무엇이지?",
+              "물의 온도에 따른 차이야.",
+              "나머지는 같게 해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "알아보려는 것이 물의 온도이니 **컵 속 물의 온도**만 다르게 해."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "기록표를 보고, 늘어난 무게가 가장 많은 컵과 가장 적은 컵의 차는 몇 g인지 써 봐.",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "물 온도에 따른 컵 무게 변화 (모둠 기록)",
+                "headers": [
+                  "컵 속 물의 온도(°C)",
+                  "10분 뒤 늘어난 무게(g)"
+                ],
+                "rows": [
+                  [
+                    "5",
+                    "4"
+                  ],
+                  [
+                    "15",
+                    "2"
+                  ],
+                  [
+                    "25",
+                    "0"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "가장 많은 것은 4 g이야.",
+              "가장 적은 것은 0 g이야.",
+              "4 − 0"
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "가장 많은 4 g과 가장 적은 0 g의 차는 **4** g이야. 물이 차가울수록 물방울이 많이 맺혀."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "맑고 바람 없는 밤이 지난 새벽에 이슬이 많이 맺히는 까닭으로 가장 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "밤사이 땅과 풀잎이 많이 식어서",
+                "밤에 비가 내려서",
+                "풀잎이 따뜻해져서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "이슬은 차가운 표면에 맺혀.",
+              "맑은 밤에는 땅이 빨리 식어.",
+              "식은 풀잎에 응결해."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 2,
+                "misconception": "dew-from-cup"
+              }
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "맑은 밤에 **땅과 풀잎이 많이 식어** 그 표면에 수증기가 응결해."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **물의 여행 추리**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "order",
+            "prompt": "바닷물이 비가 되어 다시 내리기까지의 차례를 놓아 봐.",
+            "answer": {
+              "kind": "order",
+              "items": [
+                "구름 속 물방울이 커져 비로 내린다",
+                "바닷물이 증발해 수증기가 된다",
+                "수증기를 품은 공기가 높이 올라가 차가워진다",
+                "수증기가 응결해 구름이 된다"
+              ],
+              "correct": [
+                1,
+                2,
+                3,
+                0
+              ]
+            },
+            "hints": [
+              "먼저 물이 수증기가 되어야 해.",
+              "공기가 올라가며 차가워져.",
+              "응결해 구름이 된 뒤 비가 와."
+            ],
+            "wrongAnswers": [
+              {
+                "value": [
+                  1,
+                  3,
+                  2,
+                  0
+                ],
+                "misconception": "rain-small-drop"
+              }
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**증발 → 공기가 올라가 차가워짐 → 응결해 구름 → 물방울이 커져 비**의 차례야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "일주일 동안 날마다 잰 강수량이 0 mm, 8 mm, 15 mm, 0 mm, 0 mm, 22 mm, 5 mm였어. 비가 온 날만 따지면 하루에 평균 몇 mm가 내렸을까?",
+            "answer": {
+              "kind": "number",
+              "value": 12.5
+            },
+            "hints": [
+              "비가 온 날은 4일이야.",
+              "비가 온 날의 강수량을 더하면 50 mm야.",
+              "50 ÷ 4"
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "비가 온 4일의 강수량 합 50 mm를 4로 나누면 **12.5** mm야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "따뜻한 물로 샤워하기 전에 욕실 거울을 미리 따뜻하게 해 두면 어떻게 될까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "김이 덜 서린다",
+                "김이 더 많이 서린다",
+                "아무 변화가 없다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "김은 차가운 거울에 수증기가 응결한 거야.",
+              "거울이 따뜻하면 응결이 잘 일어날까?",
+              "덜 일어나."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "거울이 차갑지 않으면 응결이 덜 일어나서 **김이 덜 서려**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "중학교에서는 구름이 만들어지는 까닭을 공기의 상승과 단열 팽창으로 더 자세히 배워."
+    }
+  }
+}

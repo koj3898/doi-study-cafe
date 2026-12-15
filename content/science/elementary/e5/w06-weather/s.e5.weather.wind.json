@@ -1,0 +1,1642 @@
+{
+  "id": "s.e5.weather.wind",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "e5",
+  "domain": "earth-space",
+  "title": "기압과 바람",
+  "summary": "공기의 무게로 생기는 누르는 힘이 기압이야. 같은 부피일 때 차가운 공기가 따뜻한 공기보다 무거워 기압이 높아. 바람은 기압이 높은 곳에서 낮은 곳으로 공기가 움직이는 거야. 바닷가에서는 낮에 바다에서 육지로, 밤에 육지에서 바다로 바람이 불어. 우리나라는 계절마다 다른 성질의 공기 덩어리 영향을 받아.",
+  "prerequisites": [
+    "s.e5.weather.cloud"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**기압**: 공기의 무게로 생기는 누르는 힘. 같은 부피일 때 **차가운 공기**는 따뜻한 공기보다 무거워서 기압이 높아. 주변보다 기압이 높은 곳이 **고기압**, 낮은 곳이 **저기압**이야. **바람**은 **고기압에서 저기압으로** 공기가 움직이는 것이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "같은 통 두 개를 저울에 올려 비교한다. 차가운 공기를 채운 통이 따뜻한 공기를 채운 통보다 조금 더 무겁다. 아래에는 고기압에서 저기압으로 바람이 부는 화살표가 있다.",
+            "caption": "차가운 공기가 무거워 기압이 높고, 바람은 고기압에서 저기압으로 불어.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 40,
+                "x2": 240,
+                "y2": 120,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 120,
+                "y1": 70,
+                "x2": 360,
+                "y2": 60,
+                "stroke": "ink",
+                "width": 5
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    220,
+                    130
+                  ],
+                  [
+                    260,
+                    130
+                  ],
+                  [
+                    240,
+                    110
+                  ]
+                ],
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 80,
+                "y": 75,
+                "w": 80,
+                "h": 60,
+                "fill": "cold",
+                "stroke": "ink",
+                "rx": 8,
+                "opacity": 0.8
+              },
+              {
+                "kind": "rect",
+                "x": 320,
+                "y": 65,
+                "w": 80,
+                "h": 60,
+                "fill": "heat",
+                "stroke": "ink",
+                "rx": 8,
+                "opacity": 0.6
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 155,
+                "text": "차가운 공기",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 145,
+                "text": "따뜻한 공기",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 100,
+                "cy": 230,
+                "r": 40,
+                "fill": "cold",
+                "stroke": "ink",
+                "opacity": 0.8
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 230,
+                "text": "고",
+                "size": 24,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 380,
+                "cy": 230,
+                "r": 40,
+                "fill": "heat",
+                "stroke": "ink",
+                "opacity": 0.6
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 230,
+                "text": "저",
+                "size": 24,
+                "bold": true
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    150,
+                    230
+                  ],
+                  [
+                    330,
+                    230
+                  ]
+                ],
+                "color": "ink",
+                "width": 4
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "바람",
+                "size": 20,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "공기의 무게로 생기는 누르는 힘을 무엇이라고 할까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "기압",
+              "습도",
+              "강수량"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "'압'은 누른다는 뜻이야."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "같은 부피일 때 더 무거운 공기는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "차가운 공기",
+              "따뜻한 공기"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "따뜻한 공기는 위로 올라가."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "warm-heavy"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "바람은 어디에서 어디로 불까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "고기압에서 저기압으로",
+              "저기압에서 고기압으로"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "무거운 공기가 있는 쪽에서 밀려 나가."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "wind-low-high"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "맑은 날 **낮**에는 육지가 바다보다 빨리 데워져. 육지 위 공기가 따뜻해져 저기압, 바다 위는 고기압이 되어 **바다에서 육지로** 바람(해풍)이 불어. **밤**에는 육지가 바다보다 빨리 식어 육지 위가 고기압이 되어 **육지에서 바다로** 바람(육풍)이 불어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "바닷가의 낮과 밤. 낮에는 육지가 빨리 데워져 바다에서 육지로 바람이 불고, 밤에는 육지가 빨리 식어 육지에서 바다로 바람이 분다.",
+            "caption": "▶ 버튼을 눌러 낮과 밤의 바람을 비교해 봐.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 0,
+                "w": 480,
+                "h": 170,
+                "fill": "sky",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 170,
+                "w": 240,
+                "h": 130,
+                "fill": "water-deep",
+                "pattern": "waves",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 240,
+                "y": 170,
+                "w": 240,
+                "h": 130,
+                "fill": "sand",
+                "pattern": "sand",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "icon",
+                "x": 80,
+                "y": 50,
+                "char": "☀️",
+                "size": 44,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 280,
+                "text": "바다",
+                "size": 20,
+                "bold": true,
+                "color": "white",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 280,
+                "text": "육지",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    180,
+                    130
+                  ],
+                  [
+                    300,
+                    130
+                  ]
+                ],
+                "color": "ink",
+                "width": 5,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 100,
+                "text": "바다 → 육지",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 205,
+                "text": "빨리 데워져",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 0,
+                "w": 480,
+                "h": 170,
+                "fill": "ink-soft",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 170,
+                "w": 240,
+                "h": 130,
+                "fill": "water-deep",
+                "pattern": "waves",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 240,
+                "y": 170,
+                "w": 240,
+                "h": 130,
+                "fill": "sand",
+                "pattern": "sand",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "icon",
+                "x": 400,
+                "y": 50,
+                "char": "🌙",
+                "size": 44,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 280,
+                "text": "바다",
+                "size": 20,
+                "bold": true,
+                "color": "white",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 280,
+                "text": "육지",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    300,
+                    130
+                  ],
+                  [
+                    180,
+                    130
+                  ]
+                ],
+                "color": "white",
+                "width": 5,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 100,
+                "text": "육지 → 바다",
+                "size": 20,
+                "bold": true,
+                "color": "white",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 205,
+                "text": "빨리 식어",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "낮: 바다에서 육지로 바람이 불어",
+              "밤: 육지에서 바다로 바람이 불어"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "맑은 날 낮에 바닷가에서 부는 바람은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "바다에서 육지로 분다",
+              "육지에서 바다로 분다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "낮에는 어디가 더 빨리 데워질까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sea-breeze-reverse"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "order",
+          "prompt": "낮에 바닷가에서 바람이 부는 과정을 차례로 놓아 봐.",
+          "answer": {
+            "kind": "order",
+            "items": [
+              "바다에서 육지로 바람이 분다",
+              "육지 위 공기가 데워져 기압이 낮아진다",
+              "햇빛에 육지가 바다보다 빨리 데워진다"
+            ],
+            "correct": [
+              2,
+              1,
+              0
+            ]
+          },
+          "hints": [
+            "먼저 햇빛이 육지를 데워."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                2,
+                0
+              ],
+              "misconception": "warm-heavy"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "밤에 바닷가에서 육지에서 바다로 바람이 부는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "밤에 육지가 바다보다 빨리 식는다고 했나요?",
+              "육지 위가 고기압이 되어 바다 쪽으로 바람이 분다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 바닷가 바람 모형** 모래와 물을 담은 그릇을 전등으로 함께 데우며 온도를 재고, 두 그릇 사이에 향 연기를 놓아 연기가 어느 쪽으로 움직이는지 살펴보자. 향과 전등은 꼭 보호자와 함께 다뤄."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "바닷가 바람 모형 실험. 투명한 상자 안에 모래 그릇과 물 그릇을 나란히 두고 위에서 전등으로 비춘다. 두 그릇 사이에 향을 피워 연기의 움직임을 본다. 그릇마다 온도계가 꽂혀 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 40,
+                "w": 400,
+                "h": 230,
+                "fill": "air",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "icon",
+                "x": 240,
+                "y": 70,
+                "char": "💡",
+                "size": 44
+              },
+              {
+                "kind": "rect",
+                "x": 70,
+                "y": 200,
+                "w": 150,
+                "h": 60,
+                "fill": "sand",
+                "stroke": "ink",
+                "pattern": "sand"
+              },
+              {
+                "kind": "rect",
+                "x": 260,
+                "y": 200,
+                "w": 150,
+                "h": 60,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 145,
+                "y1": 140,
+                "x2": 145,
+                "y2": 215,
+                "stroke": "heat",
+                "width": 5
+              },
+              {
+                "kind": "line",
+                "x1": 335,
+                "y1": 140,
+                "x2": 335,
+                "y2": 215,
+                "stroke": "heat",
+                "width": 5
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 260,
+                "x2": 240,
+                "y2": 190,
+                "stroke": "brown",
+                "width": 4
+              },
+              {
+                "kind": "path",
+                "d": "M240 190 q8 -10 0 -20 q-8 -10 0 -20",
+                "stroke": "gray",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 145,
+                "y": 285,
+                "text": "모래(육지)",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 335,
+                "y": 285,
+                "text": "물(바다)",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 285,
+                "y": 165,
+                "text": "향",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "기록표를 보고, 10분 뒤 모래와 물의 온도 차는 몇 °C인지 써 봐.",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "전등으로 데운 모래와 물의 온도 (모둠 기록)",
+              "headers": [
+                "시간(분)",
+                "모래 온도(°C)",
+                "물 온도(°C)"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "20",
+                  "20"
+                ],
+                [
+                  "5",
+                  "26",
+                  "22"
+                ],
+                [
+                  "10",
+                  "31",
+                  "24"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "10분 줄에서 두 온도를 찾아.",
+            "큰 수에서 작은 수를 빼."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "모래 쪽이 더 따뜻할 때 향 연기는 어느 쪽으로 움직일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물 쪽에서 모래 쪽으로",
+              "모래 쪽에서 물 쪽으로"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "따뜻한 모래 위가 저기압이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sea-breeze-reverse"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "모래는 육지, 물은 바다를 나타내. 이 실험은 언제의 바닷가를 나타낼까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "햇빛이 비치는 낮",
+              "해가 진 밤"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "전등은 무엇을 나타낼까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sea-breeze-reverse"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 어디가 더 차가운지 찾으면 고기압과 바람의 방향이 보여. 우리나라는 겨울에 북서쪽 대륙의 차고 건조한 공기, 여름에 남동쪽 바다의 덥고 습한 공기의 영향을 받아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "우리나라 계절별 공기 덩어리. 겨울에는 북서쪽 대륙에서 차고 건조한 공기가, 여름에는 남동쪽 바다에서 덥고 습한 공기가 영향을 준다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 0,
+                "w": 480,
+                "h": 300,
+                "fill": "water",
+                "opacity": 0.5
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    300,
+                    0
+                  ],
+                  [
+                    240,
+                    60
+                  ],
+                  [
+                    150,
+                    90
+                  ],
+                  [
+                    0,
+                    130
+                  ]
+                ],
+                "fill": "leaf",
+                "stroke": "ink",
+                "opacity": 0.8
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    225,
+                    95
+                  ],
+                  [
+                    260,
+                    85
+                  ],
+                  [
+                    275,
+                    130
+                  ],
+                  [
+                    265,
+                    190
+                  ],
+                  [
+                    235,
+                    200
+                  ],
+                  [
+                    220,
+                    150
+                  ]
+                ],
+                "fill": "plant",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 225,
+                "text": "우리나라",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    90,
+                    50
+                  ],
+                  [
+                    210,
+                    120
+                  ]
+                ],
+                "color": "cold",
+                "width": 6
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 95,
+                "text": "겨울",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 155,
+                "text": "차고 건조",
+                "size": 19
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    420,
+                    260
+                  ],
+                  [
+                    290,
+                    170
+                  ]
+                ],
+                "color": "heat",
+                "width": 6
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 195,
+                "text": "여름",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 280,
+                "text": "덥고 습함",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 25,
+                "text": "대륙",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 430,
+                "y": 120,
+                "text": "바다",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "A 지역은 기압이 높고, B 지역은 기압이 낮아. 바람은 어떻게 불까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "A에서 B로 분다",
+              "B에서 A로 분다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "바람은 고기압에서 출발해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "wind-low-high"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "같은 플라스틱 통에 차가운 공기를 채웠더니 251.4 g, 따뜻한 공기를 채웠더니 251.1 g이었어. 차가운 공기를 채운 통이 몇 g 더 무거울까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.3
+          },
+          "hints": [
+            "두 무게의 차를 구해."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "우리나라 겨울에 영향을 주는, 북서쪽 대륙에서 오는 공기 덩어리의 성질은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "차갑고 건조하다",
+              "덥고 습하다",
+              "따뜻하고 습하다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "대륙은 바다보다 수증기가 적어.",
+            "북쪽은 추워."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "airmass-mix"
+            },
+            {
+              "value": 2,
+              "misconception": "airmass-mix"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "match",
+          "prompt": "계절과 영향을 주는 공기 덩어리를 짝지어 봐.",
+          "answer": {
+            "kind": "match",
+            "left": [
+              "겨울",
+              "여름"
+            ],
+            "right": [
+              "남동쪽 바다에서 와서 덥고 습하다",
+              "북서쪽 대륙에서 와서 차고 건조하다"
+            ],
+            "correct": [
+              1,
+              0
+            ]
+          },
+          "hints": [
+            "여름은 덥고 끈적끈적해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                0,
+                1
+              ],
+              "misconception": "airmass-mix"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "맑은 날 밤에 바닷가에서 부는 바람은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "육지에서 바다로 분다",
+              "바다에서 육지로 분다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "밤에는 어디가 더 빨리 식을까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sea-breeze-reverse"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "바닷가에서 연을 날리려고 해. 낮과 밤에 각각 어느 쪽을 보고 서야 할지 까닭과 함께 계획해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "낮과 밤의 바람 방향을 썼나요?",
+              "육지와 바다가 데워지고 식는 차이로 설명했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "집에 있는 재료로 바람의 방향을 알아보는 도구를 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "바람에 잘 움직이는 재료를 골랐나요?",
+              "방향을 읽는 방법을 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 공기 덩어리는 오래 머문 곳의 성질을 닮아. 바다 위에서 오래 머물면 습해지고, 대륙 위에서 오래 머물면 건조해져."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "넓은 바다 위에 오래 머문 공기 덩어리는 어떤 성질을 가질까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "습하다",
+              "건조하다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "바다에서는 물이 계속 증발해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "airmass-mix"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "어느 바닷가에서 낮에 육지 30 °C, 바다 24 °C이고, 밤에 육지 18 °C, 바다 22 °C였어. 밤에는 바다가 육지보다 몇 °C 더 높을까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "밤의 두 온도만 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "바람 이름은 불어오는 쪽",
+      "md": "북풍은 북쪽으로 부는 바람이 아니라 북쪽에서 불어오는 바람이야. 옛날 뱃사람들은 바람이 오는 쪽을 보고 이름을 붙여 배를 몰았어. 우리말에도 동쪽에서 부는 샛바람, 서쪽에서 부는 하늬바람 같은 이름이 있어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "일기 예보 속 고기압과 저기압",
+      "md": "일기 예보의 일기도에는 '고'와 '저'가 표시돼. 고기압 근처는 공기가 내려가며 맑은 날이 많고, 저기압 근처는 공기가 올라가며 구름이 생겨 흐리거나 비가 오기 쉬워. 예보관은 이 자리를 보고 내일 날씨를 알려 줘.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "warm-heavy",
+      "description": "따뜻한 공기가 차가운 공기보다 무겁다고 생각함",
+      "hint": "같은 통에 차가운 공기를 채웠을 때 더 무거웠던 실험을 떠올리게 한다."
+    },
+    {
+      "id": "wind-low-high",
+      "description": "바람이 저기압에서 고기압으로 분다고 생각함",
+      "hint": "무겁게 누르는 고기압 쪽 공기가 밀려 나간다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "sea-breeze-reverse",
+      "description": "낮과 밤 바닷가 바람의 방향을 거꾸로 생각함",
+      "hint": "낮에는 육지가 빨리 데워지고 밤에는 빨리 식는다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "airmass-mix",
+      "description": "계절별 공기 덩어리의 성질을 섞어 생각함",
+      "hint": "대륙은 건조하고 바다는 습하며, 북쪽은 차고 남쪽은 따뜻하다는 것을 떠올리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **기압과 바람**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "multi-answer",
+            "prompt": "① 고기압은 주변보다 기압이 높은 곳이다 ② 바람은 저기압에서 고기압으로 분다 ③ 맑은 날 낮에 바닷가에서는 바다에서 육지로 바람이 분다 ④ 차가운 공기는 따뜻한 공기보다 가볍다 ⑤ 맑은 날 밤에 바닷가에서는 육지에서 바다로 바람이 분다 가운데 옳은 것의 번호를 모두 써 봐.",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                1,
+                3,
+                5
+              ]
+            },
+            "hints": [
+              "바람은 고기압에서 저기압으로 불어.",
+              "차가운 공기가 더 무거워.",
+              "낮과 밤의 바닷가 바람을 떠올려 봐."
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "②는 고기압에서 저기압으로, ④는 차가운 공기가 더 무거워서 틀렸어. 그래서 **1, 3, 5**야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "처음 20 °C인 모래를 전등으로 데웠더니 5분마다 3 °C씩 올랐어. 15분 뒤 모래 온도는 몇 °C일까?",
+            "answer": {
+              "kind": "number",
+              "value": 29
+            },
+            "hints": [
+              "15분은 5분의 3배야.",
+              "3 × 3 = 9 °C 올라.",
+              "20 + 9"
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "15분 동안 3 × 3 = 9 °C 올라 20 + 9 = **29** °C야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "깃발이 동쪽을 향해 날리고 있어. 바람은 어느 쪽에서 불어오고 있을까?",
+            "visual": {
+              "type": "visual",
+              "tool": "science-scene",
+              "config": {
+                "alt": "깃대에 달린 깃발이 오른쪽(동쪽)을 향해 펄럭이고 있다. 위쪽에 동서남북 방위 표시가 있다.",
+                "shapes": [
+                  {
+                    "kind": "line",
+                    "x1": 150,
+                    "y1": 60,
+                    "x2": 150,
+                    "y2": 280,
+                    "stroke": "ink",
+                    "width": 6
+                  },
+                  {
+                    "kind": "path",
+                    "d": "M150 70 Q220 55 290 80 Q250 100 290 130 Q220 110 150 125 Z",
+                    "fill": "heat",
+                    "stroke": "ink",
+                    "width": 2
+                  },
+                  {
+                    "kind": "circle",
+                    "cx": 390,
+                    "cy": 80,
+                    "r": 45,
+                    "fill": "white",
+                    "stroke": "line"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 390,
+                    "y": 45,
+                    "text": "북",
+                    "size": 19,
+                    "bold": true
+                  },
+                  {
+                    "kind": "text",
+                    "x": 390,
+                    "y": 118,
+                    "text": "남",
+                    "size": 19,
+                    "bold": true
+                  },
+                  {
+                    "kind": "text",
+                    "x": 350,
+                    "y": 80,
+                    "text": "서",
+                    "size": 19,
+                    "bold": true
+                  },
+                  {
+                    "kind": "text",
+                    "x": 430,
+                    "y": 80,
+                    "text": "동",
+                    "size": 19,
+                    "bold": true
+                  },
+                  {
+                    "kind": "rect",
+                    "x": 0,
+                    "y": 280,
+                    "w": 480,
+                    "h": 20,
+                    "fill": "leaf"
+                  }
+                ]
+              }
+            },
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "서쪽",
+                "동쪽"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "깃발은 바람에 밀려 날려.",
+              "동쪽으로 밀렸다면 반대쪽에서 왔어.",
+              "바람 이름은 불어오는 쪽이야."
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "깃발이 동쪽으로 밀렸으니 바람은 **서쪽**에서 불어와. 이 바람이 서풍이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **실험 설계와 자료**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "모래와 물 가운데 무엇이 더 빨리 데워지는지 알아보려고 해. 다르게 해야 할 조건은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "데우는 물질(모래와 물)",
+                "전등과의 거리",
+                "데우는 시간"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "알아보려는 것이 무엇이지?",
+              "물질에 따른 차이야.",
+              "나머지는 같게 해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "알아보려는 것이 물질에 따른 차이이니 **데우는 물질**만 다르게 해."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "기록표를 보고, 15분 동안 모래 온도가 오른 양은 물 온도가 오른 양보다 몇 °C 더 큰지 써 봐.",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "모래와 물의 온도 변화 (모둠 기록)",
+                "headers": [
+                  "시간(분)",
+                  "모래 온도(°C)",
+                  "물 온도(°C)"
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "20",
+                    "20"
+                  ],
+                  [
+                    "5",
+                    "25",
+                    "21"
+                  ],
+                  [
+                    "10",
+                    "29",
+                    "22"
+                  ],
+                  [
+                    "15",
+                    "32",
+                    "23"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "모래는 20 °C에서 32 °C로 12 °C 올랐어.",
+              "물은 20 °C에서 23 °C로 3 °C 올랐어.",
+              "12 − 3"
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "모래는 32 − 20 = 12 °C, 물은 23 − 20 = 3 °C 올라 **9** °C 더 올랐어."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "해가 진 직후 바닷가에서 잠깐 바람이 거의 불지 않을 때가 있어. 그 까닭으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "육지와 바다의 온도가 비슷해져 기압 차가 거의 없어서",
+                "바다가 얼어서",
+                "공기가 모두 없어져서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "바람은 기압 차 때문에 불어.",
+              "해가 지면 육지가 식기 시작해.",
+              "온도가 비슷해지는 때가 있어."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 2,
+                "misconception": "wind-low-high"
+              }
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "육지가 식으며 **바다와 온도가 비슷해져** 기압 차가 거의 없어지면 바람이 약해져."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **하루 바람 추리**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "order",
+            "prompt": "맑은 날 아침부터 밤까지 바닷가 바람의 변화를 차례로 놓아 봐.",
+            "answer": {
+              "kind": "order",
+              "items": [
+                "육지에서 바다로 바람이 분다",
+                "바다에서 육지로 바람이 분다",
+                "바람이 약해진다"
+              ],
+              "correct": [
+                1,
+                2,
+                0
+              ]
+            },
+            "hints": [
+              "낮에는 해풍이야.",
+              "해가 지면 온도가 비슷해지는 때가 있어.",
+              "밤에는 육풍이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": [
+                  0,
+                  2,
+                  1
+                ],
+                "misconception": "sea-breeze-reverse"
+              }
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**낮 해풍(바다 → 육지) → 해 진 뒤 바람이 약해짐 → 밤 육풍(육지 → 바다)**의 차례야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "해풍이 1초에 3 m씩 움직인다고 하자. 바닷가에서 600 m 떨어진 마을까지 바람이 닿는 데 몇 초가 걸릴까?",
+            "answer": {
+              "kind": "number",
+              "value": 200
+            },
+            "hints": [
+              "1초에 3 m야.",
+              "600 안에 3이 몇 번 들어갈까?",
+              "600 ÷ 3"
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "600 ÷ 3 = **200**초야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "맑은 날 낮, 큰 호숫가에서는 바람이 어떻게 불까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "호수에서 땅 쪽으로 분다",
+                "땅에서 호수 쪽으로 분다",
+                "바람이 불지 않는다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "호수의 물은 바다처럼 천천히 데워져.",
+              "낮에는 땅이 더 빨리 데워져.",
+              "땅 위가 저기압이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "sea-breeze-reverse"
+              }
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "낮에 땅이 호수보다 빨리 데워져 땅 위가 저기압이 되니 **호수에서 땅 쪽으로** 불어."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 **올림피아드**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "공기 1 L의 무게가 0 °C에서 1.29 g, 30 °C에서 1.16 g이라고 하자. 10 L 통에 0 °C 공기와 30 °C 공기를 각각 채우면 무게 차는 몇 g일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1.3
+            },
+            "hints": [
+              "1 L의 무게 차는 1.29 − 1.16 = 0.13 g이야.",
+              "10 L이면 10배야.",
+              "0.13 × 10"
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "1 L당 0.13 g 차이이니 10 L이면 **1.3** g 차이야."
+          },
+          {
+            "id": "g4-2",
+            "type": "multi-answer",
+            "prompt": "① 맑은 날 낮에는 육지 위가 저기압이 된다 ② 맑은 날 밤에는 바다 위가 고기압이 된다 ③ 육지는 바다보다 빨리 데워지고 빨리 식는다 ④ 해풍은 밤에 분다 ⑤ 우리나라 겨울에는 북서쪽 대륙의 차고 건조한 공기의 영향을 많이 받는다 가운데 옳은 것의 번호를 모두 써 봐.",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                1,
+                3,
+                5
+              ]
+            },
+            "hints": [
+              "밤에는 육지가 빨리 식어 육지 위가 고기압이야.",
+              "그러면 바다 위는 저기압이야.",
+              "해풍은 낮에 불어."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "②는 밤에 바다 위가 저기압이라서, ④는 해풍이 낮에 불어서 틀렸어. 그래서 **1, 3, 5**야."
+          },
+          {
+            "id": "g4-3",
+            "type": "choice",
+            "prompt": "겨울에 북서쪽에서 오는 차고 건조한 공기가 따뜻한 서해 바다를 지나며 수증기를 얻어 구름을 만들었어. 서해안 지역에 많이 내릴 수 있는 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "눈",
+                "이슬",
+                "황사"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "바다를 지나며 수증기를 얻었어.",
+              "구름이 생기면 무엇이 내릴까?",
+              "겨울이라 기온이 낮아."
+            ],
+            "tags": [
+              "infer",
+              "logic"
+            ],
+            "solution": "수증기를 얻어 구름이 생기고, 겨울이라 기온이 낮아 **눈**이 많이 내릴 수 있어."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "중학교 3학년 '날씨와 기후 변화'에서 기단과 전선, 저기압과 고기압의 날씨를 더 자세히 배워."
+    }
+  }
+}
