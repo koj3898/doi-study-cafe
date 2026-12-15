@@ -1,0 +1,2090 @@
+{
+  "id": "s.m3.ocean.salt",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "m3",
+  "domain": "earth-space",
+  "title": "해수의 염분",
+  "summary": "해수에 녹아 있는 여러 가지 물질을 염류라고 하고, 해수 1 kg에 녹아 있는 염류의 총량을 g 수로 나타낸 것을 염분이라고 해. 염분의 단위는 psu이고 전 세계 바다의 평균 염분은 약 35 psu야. 염류 가운데 염화 나트륨이 가장 많고 그다음이 염화 마그네슘이야. 증발량이 많을수록 염분이 높고 강수량이나 강물이 많이 들어오면 염분이 낮아. 바다마다 염분은 달라도 염류 사이의 비율은 일정한데, 이를 염분비 일정 법칙이라고 해.",
+  "prerequisites": [
+    "s.m3.ocean.temp"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**염류와 염분**: 해수에 녹아 있는 물질을 **염류**라고 해. 짠맛을 내는 **염화 나트륨**이 가장 많고, 쓴맛을 내는 **염화 마그네슘**이 그다음이야. **해수 1 kg에 녹아 있는 염류의 총량(g)**을 **염분**이라고 하며 단위는 **psu**야. 예를 들어 해수 1 kg에 염류가 35 g 녹아 있으면 염분은 35 psu야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "염분의 뜻. 1/2 비커에 해수 1 kg이 담겨 있다. 2/2 물을 모두 증발시키면 바닥에 흰 염류만 남고, 남은 염류의 질량(g)이 염분이다.",
+            "caption": "해수 1 kg에 녹아 있는 염류가 몇 g인지가 염분이야.",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M140 80 L150 250 L330 250 L340 80",
+                "fill": "white",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 152,
+                "y": 120,
+                "w": 176,
+                "h": 128,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    170,
+                    248
+                  ],
+                  [
+                    200,
+                    225
+                  ],
+                  [
+                    240,
+                    235
+                  ],
+                  [
+                    280,
+                    222
+                  ],
+                  [
+                    315,
+                    248
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 110,
+                "x2": 240,
+                "y2": 40,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 185.0,
+                "y": 262,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 278,
+                "text": "해수 1 kg",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 115.0,
+                "y": 262,
+                "w": 250,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 278,
+                "text": "남은 염류의 g 수 = 염분",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 300.0,
+                "y": 24,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 40,
+                "text": "증발",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "해수 1 kg",
+              "물을 증발시킨 뒤"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "해수에 가장 많이 녹아 있는 염류는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "염화 나트륨",
+              "염화 마그네슘",
+              "황산 칼슘"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "짠맛을 내는 염류야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "salinity-def"
+            },
+            {
+              "value": 2,
+              "misconception": "salinity-def"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "해수 1 kg에 염류가 33 g 녹아 있으면 염분은 몇 psu일까?",
+          "answer": {
+            "kind": "number",
+            "value": 33
+          },
+          "hints": [
+            "해수 1 kg 속 염류의 g 수야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3.3,
+              "misconception": "salinity-def"
+            },
+            {
+              "value": 330,
+              "misconception": "salinity-def"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "해수에서 쓴맛을 내는 염류는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "염화 마그네슘",
+              "염화 나트륨",
+              "황산 칼륨"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "두 번째로 많은 염류야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "salinity-def"
+            },
+            {
+              "value": 2,
+              "misconception": "salinity-def"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**염분이 달라지는 까닭과 염분비 일정 법칙**: **증발량이 강수량보다 많은 곳**은 물만 빠져나가 염분이 **높아**. **비가 많이 오거나 강물이 흘러드는 곳**, **빙하가 녹는 곳**은 염분이 **낮아**. 바닷물이 **얼 때**는 염류가 빠져나와 주변 염분이 **높아져**. 바다마다 염분은 달라도 해수는 오랜 세월 섞여 왔기 때문에 **염류 사이의 비율은 일정**해. 이것이 **염분비 일정 법칙**이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "염분이 달라지는 까닭. 1/2 염분이 높아질 때: 강한 햇빛에 바닷물이 증발하고, 극지방에서는 바닷물이 얼어 염류가 빠져나온다. 2/2 염분이 낮아질 때: 비가 많이 내리고, 강물과 녹은 빙하의 물이 흘러든다.",
+            "caption": "물이 빠지면 염분이 높아지고, 물이 더해지면 낮아져.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 170,
+                "w": 480,
+                "h": 130,
+                "fill": "water",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 80,
+                "cy": 50,
+                "r": 26,
+                "fill": "light",
+                "stroke": "ray",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 165,
+                "x2": 80,
+                "y2": 95,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 120,
+                "y1": 165,
+                "x2": 120,
+                "y2": 95,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 155,
+                "w": 150,
+                "h": 25,
+                "fill": "ice",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    330,
+                    170
+                  ],
+                  [
+                    330,
+                    120
+                  ],
+                  [
+                    480,
+                    110
+                  ],
+                  [
+                    480,
+                    170
+                  ]
+                ],
+                "fill": "#d6b48a",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M475 118 Q420 132 360 140 Q335 150 320 175",
+                "stroke": "water-deep",
+                "width": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 110,
+                "x2": 64,
+                "y2": 140,
+                "stroke": "vein",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 84,
+                "y1": 110,
+                "x2": 78,
+                "y2": 140,
+                "stroke": "vein",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 98,
+                "y1": 110,
+                "x2": 92,
+                "y2": 140,
+                "stroke": "vein",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 112,
+                "y1": 110,
+                "x2": 106,
+                "y2": 140,
+                "stroke": "vein",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 126,
+                "y1": 110,
+                "x2": 120,
+                "y2": 140,
+                "stroke": "vein",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 140,
+                "y1": 110,
+                "x2": 134,
+                "y2": 140,
+                "stroke": "vein",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M59.4 99.0 L150.6 99.0 Q165.0 96.6 157.8 79.8 Q162.6 63.0 143.4 63.0 Q143.4 39.0 121.8 41.4 Q109.8 24.6 93.0 39.0 Q71.4 34.2 69.0 60.6 Q47.4 63.0 52.2 79.8 Q42.6 96.6 59.4 99.0 Z",
+                "fill": "gray",
+                "stroke": "ink-soft",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 120.0,
+                "y": 224,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 150,
+                "y": 240,
+                "text": "증발",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 300.0,
+                "y": 214,
+                "w": 150,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 375,
+                "y": 230,
+                "text": "바닷물이 언다",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 70.0,
+                "y": 224,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 240,
+                "text": "많은 비",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 295.0,
+                "y": 214,
+                "w": 170,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 230,
+                "text": "강물이 흘러든다",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "염분이 높아질 때",
+              "염분이 낮아질 때"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "증발량이 강수량보다 많은 바다의 염분은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "높다",
+              "낮다",
+              "증발과 관계없다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "물만 빠져나가."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "salinity-factor"
+            },
+            {
+              "value": 2,
+              "misconception": "salinity-factor"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "염분비 일정 법칙의 내용으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "염분이 달라도 염류 사이의 비율은 일정하다",
+              "모든 바다의 염분이 같다",
+              "염분이 높을수록 염화 나트륨의 비율이 커진다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "비율이 일정해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "salt-ratio"
+            },
+            {
+              "value": 2,
+              "misconception": "salt-ratio"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "큰 강이 흘러드는 바닷가의 염분이 먼 바다보다 낮은 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "강물은 염분이 거의 없는 담수라고 썼나요?",
+              "담수가 섞여 염분이 낮아진다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 해수 속 염류** 염분이 35 psu인 해수 1 kg에 녹아 있는 염류의 질량을 정리했어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "해수 증발 실험. 증발 접시에 해수를 담아 알코올램프로 가열하면 물이 날아가고 접시에 흰 염류가 남는다.",
+            "caption": "물을 날려 보내면 녹아 있던 염류가 남아.",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 120,
+                "rx": 90,
+                "ry": 22,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 118,
+                "rx": 70,
+                "ry": 12,
+                "fill": "water",
+                "stroke": "none"
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 140,
+                "x2": 160,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 310,
+                "y1": 140,
+                "x2": 320,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 160,
+                "y1": 250,
+                "x2": 320,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 215,
+                "y": 200,
+                "w": 50,
+                "h": 50,
+                "fill": "#e0f2fe",
+                "stroke": "ink",
+                "rx": 6
+              },
+              {
+                "kind": "path",
+                "d": "M240 200 Q225 175 240 155 Q255 175 240 200 Z",
+                "fill": "fire",
+                "stroke": "ink",
+                "width": 1
+              },
+              {
+                "kind": "path",
+                "d": "M220 95 Q210 75 225 55 M260 95 Q250 75 265 55",
+                "stroke": "ink-soft",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 350.0,
+                "y": 104,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 120,
+                "text": "해수",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 350,
+                "y1": 120,
+                "x2": 300,
+                "y2": 118,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 320.0,
+                "y": 214,
+                "w": 120,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 230,
+                "text": "알코올램프",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 70.0,
+                "y": 44,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 60,
+                "text": "수증기",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "기록표의 염류 질량을 모두 더하면 몇 g일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "염분이 35 psu인 해수 1 kg에 녹아 있는 염류",
+              "headers": [
+                "염류",
+                "질량(g)"
+              ],
+              "rows": [
+                [
+                  "염화 나트륨",
+                  "27.2"
+                ],
+                [
+                  "염화 마그네슘",
+                  "3.8"
+                ],
+                [
+                  "황산 마그네슘",
+                  "1.7"
+                ],
+                [
+                  "황산 칼슘",
+                  "1.3"
+                ],
+                [
+                  "황산 칼륨",
+                  "0.9"
+                ],
+                [
+                  "기타",
+                  "0.1"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 35
+          },
+          "hints": [
+            "여섯 줄을 모두 더해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 27.2,
+              "misconception": "salinity-def"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "기록표에서 염화 나트륨과 염화 마그네슘의 질량을 더하면 몇 g일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "염분이 35 psu인 해수 1 kg에 녹아 있는 염류",
+              "headers": [
+                "염류",
+                "질량(g)"
+              ],
+              "rows": [
+                [
+                  "염화 나트륨",
+                  "27.2"
+                ],
+                [
+                  "염화 마그네슘",
+                  "3.8"
+                ],
+                [
+                  "황산 마그네슘",
+                  "1.7"
+                ],
+                [
+                  "황산 칼슘",
+                  "1.3"
+                ],
+                [
+                  "황산 칼륨",
+                  "0.9"
+                ],
+                [
+                  "기타",
+                  "0.1"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 31
+          },
+          "hints": [
+            "27.2 + 3.8"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 27.2,
+              "misconception": "salinity-def"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "기록표에서 두 번째로 많은 염류는?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "염분이 35 psu인 해수 1 kg에 녹아 있는 염류",
+              "headers": [
+                "염류",
+                "질량(g)"
+              ],
+              "rows": [
+                [
+                  "염화 나트륨",
+                  "27.2"
+                ],
+                [
+                  "염화 마그네슘",
+                  "3.8"
+                ],
+                [
+                  "황산 마그네슘",
+                  "1.7"
+                ],
+                [
+                  "황산 칼슘",
+                  "1.3"
+                ],
+                [
+                  "황산 칼륨",
+                  "0.9"
+                ],
+                [
+                  "기타",
+                  "0.1"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "염화 마그네슘",
+              "황산 마그네슘",
+              "황산 칼슘"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "염화 나트륨 다음이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "salinity-def"
+            },
+            {
+              "value": 2,
+              "misconception": "salinity-def"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 염분과 염분비 일정 법칙으로 계산해 봐. 염분이 다른 해수라도 각 염류는 **염분에 비례**해 들어 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "염분비 일정 법칙. 왼쪽 염분이 높은 바다와 오른쪽 염분이 낮은 바다의 염류를 원그래프로 나타냈다. 왼쪽 원이 더 크지만 두 원을 나눈 조각의 비율은 똑같다. 노란 염화 나트륨 조각이 원의 4분의 3이 넘고, 파란 염화 마그네슘과 보라색 나머지 염류는 작은 조각이다.",
+            "caption": "염분은 달라도 염류 사이의 비율은 같아.",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M130 150 L130.0 62.0 A88 88 0 0 1 185.5 81.7 Z",
+                "fill": "#93c5fd",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M130 150 L185.5 81.7 A88 88 0 0 1 216.7 135.1 Z",
+                "fill": "#c4b5fd",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M130 150 L216.7 135.1 A88 88 0 1 1 130.0 62.0 Z",
+                "fill": "#fde68a",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M360 150 L360.0 88.0 A62 62 0 0 1 399.1 101.9 Z",
+                "fill": "#93c5fd",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M360 150 L399.1 101.9 A62 62 0 0 1 421.1 139.5 Z",
+                "fill": "#c4b5fd",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M360 150 L421.1 139.5 A62 62 0 1 1 360.0 88.0 Z",
+                "fill": "#fde68a",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 45.0,
+                "y": 249,
+                "w": 170,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 265,
+                "text": "염분이 높은 바다",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 275.0,
+                "y": 249,
+                "w": 170,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 265,
+                "text": "염분이 낮은 바다",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 25.0,
+                "y": 14,
+                "w": 190,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 30,
+                "text": "노랑: 염화 나트륨",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 250.0,
+                "y": 14,
+                "w": 210,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 355,
+                "y": 30,
+                "text": "파랑: 염화 마그네슘",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "염분이 35 psu인 해수 2 kg에 녹아 있는 염류는 모두 몇 g일까?",
+          "answer": {
+            "kind": "number",
+            "value": 70
+          },
+          "hints": [
+            "1 kg에 35 g이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 35,
+              "misconception": "salinity-def"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "어떤 해수 500 g을 증발시켰더니 염류 16 g이 남았어. 이 해수의 염분은 몇 psu일까?",
+          "answer": {
+            "kind": "number",
+            "value": 32
+          },
+          "hints": [
+            "1 kg 기준으로 바꿔.",
+            "16 × 2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 16,
+              "misconception": "salinity-def"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "큰 강의 하구 근처 바다의 염분은 먼 바다와 비교해 어떨까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "낮다",
+              "높다",
+              "같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "강물이 섞여."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "salinity-factor"
+            },
+            {
+              "value": 2,
+              "misconception": "salinity-factor"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "기록표와 염분비 일정 법칙을 이용해 봐. 염분이 28 psu인 해수 1 kg에 녹아 있는 염화 마그네슘은 몇 g일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "염분이 35 psu인 해수 1 kg에 녹아 있는 염류",
+              "headers": [
+                "염류",
+                "질량(g)"
+              ],
+              "rows": [
+                [
+                  "염화 나트륨",
+                  "27.2"
+                ],
+                [
+                  "염화 마그네슘",
+                  "3.8"
+                ],
+                [
+                  "황산 마그네슘",
+                  "1.7"
+                ],
+                [
+                  "황산 칼슘",
+                  "1.3"
+                ],
+                [
+                  "황산 칼륨",
+                  "0.9"
+                ],
+                [
+                  "기타",
+                  "0.1"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 3.04
+          },
+          "hints": [
+            "28은 35의 0.8배야.",
+            "3.8 × 0.8"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3.8,
+              "misconception": "salt-ratio"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "우리나라 황해의 염분이 동해보다 낮은 까닭으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "큰 강물이 많이 흘러들어서",
+              "증발이 많아서",
+              "바닷물이 얼어서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "중국과 우리나라의 큰 강을 떠올려."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "salinity-factor"
+            },
+            {
+              "value": 2,
+              "misconception": "salinity-factor"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "바닷물에서 소금을 얻는 염전을 설계해 봐. 날씨와 위치를 어떻게 고를지 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "증발이 잘 되는 조건을 생각했나요?",
+              "비가 적은 시기를 고려했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "달걀이 뜨는지로 물의 염분을 비교하는 실험을 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "소금의 양만 다르게 했나요?",
+              "결과를 어떻게 기록할지 정했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 중동의 **사해**는 강물이 들어오지만 빠져나가는 곳 없이 강한 햇빛에 물이 계속 증발해 염분이 보통 바다보다 훨씬 높아. 그래서 물의 밀도가 커서 사람의 몸이 쉽게 떠."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "사해. 짙은 푸른 물 위에 사람이 누운 채로 둥둥 떠서 책을 읽고 있고, 물가에는 하얀 소금 덩어리가 쌓여 있다.",
+            "caption": "염분이 높아 물의 밀도가 크면 몸이 쉽게 떠.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 150,
+                "w": 480,
+                "h": 150,
+                "fill": "water",
+                "stroke": "none"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 150,
+                "rx": 90,
+                "ry": 14,
+                "fill": "skin",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 140,
+                "cy": 140,
+                "r": 16,
+                "fill": "skin",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 118,
+                "w": 40,
+                "h": 26,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    380,
+                    160
+                  ],
+                  [
+                    410,
+                    130
+                  ],
+                  [
+                    440,
+                    160
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    420,
+                    160
+                  ],
+                  [
+                    450,
+                    120
+                  ],
+                  [
+                    480,
+                    160
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 135.0,
+                "y": 214,
+                "w": 210,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 230,
+                "text": "염분이 매우 높은 물",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 400.0,
+                "y": 84,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 430,
+                "y": 100,
+                "text": "소금",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "사해에서 사람의 몸이 쉽게 뜨는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "염분이 매우 높아 물의 밀도가 커서",
+              "염분이 매우 낮아서",
+              "물이 따뜻해서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "녹은 염류가 많아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "salinity-factor"
+            },
+            {
+              "value": 2,
+              "misconception": "salinity-factor"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "극지방에서 바닷물이 얼 때 주변 바닷물의 염분은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "높아진다",
+              "낮아진다",
+              "변하지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "얼음에는 염류가 거의 들어가지 않아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "salinity-factor"
+            },
+            {
+              "value": 2,
+              "misconception": "salinity-factor"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "햇볕과 바람으로 만드는 천일염",
+      "md": "우리나라 서해안의 염전에서는 바닷물을 넓고 얕은 판에 가두고 햇볕과 바람으로 물을 증발시켜 소금을 얻어. 여러 칸을 차례로 옮기며 증발시킬수록 염분이 높아지고, 마침내 소금 결정이 생겨. 비가 오면 염분이 낮아지기 때문에 날씨를 잘 살펴야 해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "바닷물의 성분을 연구하는 해양 화학자",
+      "md": "해양 화학자는 바닷물 속 염류, 산소, 이산화 탄소, 오염 물질을 분석해. 바닷물의 성분이 어떻게 변하는지 살펴 바다 생물과 기후에 미치는 영향을 연구하지.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "salinity-def",
+      "description": "염분을 해수 1 kg이 아닌 다른 양을 기준으로 계산하거나 염류의 종류와 순서를 혼동함",
+      "hint": "염분은 해수 1 kg에 녹아 있는 염류의 총량을 g 수로 나타낸 것이고, 염화 나트륨이 가장 많고 염화 마그네슘이 그다음이라는 것을 떠올리게 한다."
+    },
+    {
+      "id": "salinity-factor",
+      "description": "증발, 강수, 강물 유입, 결빙과 해빙이 염분에 미치는 영향을 거꾸로 생각함",
+      "hint": "물이 빠져나가면(증발, 결빙) 염분이 높아지고, 물이 더해지면(강수, 강물, 해빙) 염분이 낮아진다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "salt-ratio",
+      "description": "염분이 다르면 염류 사이의 비율도 달라진다고 생각함",
+      "hint": "바다마다 염분은 달라도 염류 사이의 비율은 일정하므로 각 염류의 양은 염분에 비례한다는 것을 떠올리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **기록 읽기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "기록표에서 기타를 뺀 염류 질량을 모두 더하면 몇 g일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "염분이 35 psu인 해수 1 kg에 녹아 있는 염류",
+                "headers": [
+                  "염류",
+                  "질량(g)"
+                ],
+                "rows": [
+                  [
+                    "염화 나트륨",
+                    "27.2"
+                  ],
+                  [
+                    "염화 마그네슘",
+                    "3.8"
+                  ],
+                  [
+                    "황산 마그네슘",
+                    "1.7"
+                  ],
+                  [
+                    "황산 칼슘",
+                    "1.3"
+                  ],
+                  [
+                    "황산 칼륨",
+                    "0.9"
+                  ],
+                  [
+                    "기타",
+                    "0.1"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 34.9
+            },
+            "hints": [
+              "전체는 35 g이야.",
+              "35 − 0.1",
+              "34.9 g이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 35,
+                "misconception": "salinity-def"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "35 − 0.1 = **34.9** g이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "기록표에서 이름이 '황산'으로 시작하는 염류의 질량을 모두 더하면 몇 g일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "염분이 35 psu인 해수 1 kg에 녹아 있는 염류",
+                "headers": [
+                  "염류",
+                  "질량(g)"
+                ],
+                "rows": [
+                  [
+                    "염화 나트륨",
+                    "27.2"
+                  ],
+                  [
+                    "염화 마그네슘",
+                    "3.8"
+                  ],
+                  [
+                    "황산 마그네슘",
+                    "1.7"
+                  ],
+                  [
+                    "황산 칼슘",
+                    "1.3"
+                  ],
+                  [
+                    "황산 칼륨",
+                    "0.9"
+                  ],
+                  [
+                    "기타",
+                    "0.1"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 3.9
+            },
+            "hints": [
+              "황산 마그네슘, 황산 칼슘, 황산 칼륨이야.",
+              "1.7 + 1.3 + 0.9",
+              "3.9 g이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1.7,
+                "misconception": "salinity-def"
+              }
+            ],
+            "tags": [
+              "data",
+              "classify"
+            ],
+            "solution": "1.7 + 1.3 + 0.9 = **3.9** g이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "기록표에서 염화 나트륨은 전체 염류의 약 몇 %일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "염분이 35 psu인 해수 1 kg에 녹아 있는 염류",
+                "headers": [
+                  "염류",
+                  "질량(g)"
+                ],
+                "rows": [
+                  [
+                    "염화 나트륨",
+                    "27.2"
+                  ],
+                  [
+                    "염화 마그네슘",
+                    "3.8"
+                  ],
+                  [
+                    "황산 마그네슘",
+                    "1.7"
+                  ],
+                  [
+                    "황산 칼슘",
+                    "1.3"
+                  ],
+                  [
+                    "황산 칼륨",
+                    "0.9"
+                  ],
+                  [
+                    "기타",
+                    "0.1"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "약 78 %",
+                "약 50 %",
+                "약 95 %"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "27.2 ÷ 35를 구해.",
+              "약 0.78이야.",
+              "약 78 %야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "salinity-def"
+              },
+              {
+                "value": 2,
+                "misconception": "salinity-def"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "27.2 ÷ 35 × 100은 **약 78 %**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **염분 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "염분이 35 psu인 해수 4 kg에 녹아 있는 염류는 모두 몇 g일까?",
+            "answer": {
+              "kind": "number",
+              "value": 140
+            },
+            "hints": [
+              "1 kg에 35 g이야.",
+              "35 × 4",
+              "140 g이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 35,
+                "misconception": "salinity-def"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "35 × 4 = **140** g이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "염분이 35 psu인 해수 1 kg에 염류가 없는 물 1 kg을 섞으면 염분은 몇 psu가 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 17.5
+            },
+            "hints": [
+              "염류 35 g이 해수 2 kg에 들어 있어.",
+              "35 ÷ 2",
+              "17.5야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 35,
+                "misconception": "salinity-factor"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "35 g ÷ 2 kg = **17.5** psu야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "다음 가운데 염분이 가장 높을 것으로 예상되는 바다는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "증발이 많고 비가 적은 중위도 바다",
+                "비가 많이 오는 적도 바다",
+                "빙하가 녹아 흘러드는 극지방 바다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "물이 빠져나가는 곳을 찾아.",
+              "증발이 많아야 해.",
+              "중위도 바다야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "salinity-factor"
+              },
+              {
+                "value": 2,
+                "misconception": "salinity-factor"
+              }
+            ],
+            "tags": [
+              "predict"
+            ],
+            "solution": "**증발이 많고 비가 적은** 바다의 염분이 높아."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **염분비 추리**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "기록표와 염분비 일정 법칙을 이용해 봐. 염분이 28 psu인 해수 1 kg에 녹아 있는 염화 나트륨은 몇 g일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "염분이 35 psu인 해수 1 kg에 녹아 있는 염류",
+                "headers": [
+                  "염류",
+                  "질량(g)"
+                ],
+                "rows": [
+                  [
+                    "염화 나트륨",
+                    "27.2"
+                  ],
+                  [
+                    "염화 마그네슘",
+                    "3.8"
+                  ],
+                  [
+                    "황산 마그네슘",
+                    "1.7"
+                  ],
+                  [
+                    "황산 칼슘",
+                    "1.3"
+                  ],
+                  [
+                    "황산 칼륨",
+                    "0.9"
+                  ],
+                  [
+                    "기타",
+                    "0.1"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 21.76
+            },
+            "hints": [
+              "28은 35의 0.8배야.",
+              "27.2 × 0.8",
+              "21.76 g이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 27.2,
+                "misconception": "salt-ratio"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "27.2 × 0.8 = **21.76** g이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "염분이 35 psu인 해수 1 kg을 증발시켜 500 g이 남았다면 남은 해수의 염분은 몇 psu일까?",
+            "answer": {
+              "kind": "number",
+              "value": 70
+            },
+            "hints": [
+              "염류 35 g은 그대로야.",
+              "해수가 0.5 kg이야.",
+              "35 ÷ 0.5"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 35,
+                "misconception": "salinity-factor"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "35 g ÷ 0.5 kg = **70** psu야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "염분비 일정 법칙이 성립하는 까닭으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "해수가 오랜 세월 순환하며 골고루 섞여서",
+                "모든 바다의 염분이 같아서",
+                "염류가 바다마다 새로 생겨서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "바닷물은 계속 움직여.",
+              "섞였어.",
+              "골고루 섞여서야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "salt-ratio"
+              },
+              {
+                "value": 2,
+                "misconception": "salt-ratio"
+              }
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "해수가 **오랜 세월 골고루 섞여서** 비율이 일정해."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 **올림피아드: 섞기와 묽히기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "염분이 35 psu인 해수 3 kg과 염분이 20 psu인 해수 2 kg을 섞으면 염분은 몇 psu가 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 29
+            },
+            "hints": [
+              "염류는 105 g과 40 g이야.",
+              "모두 145 g이 5 kg에 들어 있어.",
+              "145 ÷ 5"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 27.5,
+                "misconception": "salinity-def"
+              }
+            ],
+            "tags": [
+              "model",
+              "logic"
+            ],
+            "solution": "(105 + 40) ÷ 5 = **29** psu야."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "염분이 35 psu인 해수 1 kg에 염류가 없는 물을 몇 g 넣어야 염분이 28 psu가 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 250
+            },
+            "hints": [
+              "염류 35 g은 그대로야.",
+              "35 ÷ 28 = 1.25 kg이 되어야 해.",
+              "1250 − 1000"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1250,
+                "misconception": "salinity-def"
+              },
+              {
+                "value": 7,
+                "misconception": "salinity-def"
+              }
+            ],
+            "tags": [
+              "model",
+              "logic"
+            ],
+            "solution": "1.25 kg − 1 kg = **250** g이야."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "기록표와 염분비 일정 법칙을 이용해 봐. 어떤 해수 1 kg에 염화 마그네슘이 3.42 g 녹아 있다면 이 해수의 염분은 몇 psu일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "염분이 35 psu인 해수 1 kg에 녹아 있는 염류",
+                "headers": [
+                  "염류",
+                  "질량(g)"
+                ],
+                "rows": [
+                  [
+                    "염화 나트륨",
+                    "27.2"
+                  ],
+                  [
+                    "염화 마그네슘",
+                    "3.8"
+                  ],
+                  [
+                    "황산 마그네슘",
+                    "1.7"
+                  ],
+                  [
+                    "황산 칼슘",
+                    "1.3"
+                  ],
+                  [
+                    "황산 칼륨",
+                    "0.9"
+                  ],
+                  [
+                    "기타",
+                    "0.1"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 31.5
+            },
+            "hints": [
+              "3.42는 3.8의 0.9배야.",
+              "35 × 0.9",
+              "31.5야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 3.42,
+                "misconception": "salt-ratio"
+              }
+            ],
+            "tags": [
+              "model",
+              "logic"
+            ],
+            "solution": "3.42 ÷ 3.8 = 0.9이라 35 × 0.9 = **31.5** psu야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "다음 개념에서 바닷물이 흐르는 해류와 하루 두 번 오르내리는 조석을 알아봐."
+    }
+  }
+}
