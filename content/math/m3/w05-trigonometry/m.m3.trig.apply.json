@@ -1,0 +1,550 @@
+{
+  "id": "m.m3.trig.apply",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "geometry-measurement",
+  "title": "삼각비의 활용",
+  "summary": "삼각비를 이용해 직접 재기 어려운 높이와 거리를 구한다. 두 변의 길이가 a, b이고 끼인각이 C인 삼각형의 넓이는 ½ab sin C(둔각이면 그 보각의 sin)이고, 평행사변형의 넓이는 ab sin C이다.",
+  "prerequisites": [
+    "m.m3.trig.values"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "올려본각과 수평 거리를 알면 **높이 = (수평 거리) × tan(올려본각)** 이야. 넓이는 **½ × a × b × sin C**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "나무에서 10 m 떨어진 곳에서 나무 꼭대기를 올려본각이 35°야. tan 35° = 0.7로 계산할 때 나무의 높이는 몇 m일까? (눈높이는 생각하지 않아.)",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "10 × 0.7."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "길이 20 m인 경사로가 지면과 이루는 각을 A라 하면 sin A = 0.3이야. 경사로 끝의 높이는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "20 × 0.3."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "두 변의 길이가 6, 10이고 끼인각이 30°인 삼각형의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "½ × 6 × 10 × sin 30°."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 30,
+              "misconception": "area-half-missing"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "한 변과 양 끝 각을 알면 수선을 그어 직각삼각형 두 개로 나눠 풀어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "두 변의 길이가 8, 9이고 끼인각이 60°인 삼각형의 넓이를 $a\\sqrt{3}$으로 나타낼 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "½ × 8 × 9 × √3/2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 36,
+              "misconception": "area-half-missing"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "∠C = 90°인 직각삼각형 ABC에서 ∠B = 30°, BC = 12일 때 AC의 길이를 $a\\sqrt{3}$으로 나타내면 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "AC = 12 × tan 30° = 12 × √3/3."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "두 변의 길이 a, b와 끼인각 C로 삼각형의 넓이가 ½ab sin C인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "한 꼭짓점에서 수선을 그어 높이를 구했나요?",
+              "높이가 b sin C 라고 했나요?",
+              "넓이 = ½ × a × (b sin C) 라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "건물 높이, 연의 높이, 강의 폭을 삼각비로 구해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "건물에서 30 m 떨어진 곳에서 눈높이 2 m로 건물 꼭대기를 올려본각이 45°야. 건물의 높이는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 32
+          },
+          "hints": [
+            "30 × tan 45° = 30.",
+            "눈높이를 더해."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "연줄의 길이가 50 m이고 연줄이 지면과 이루는 각을 A라 하면 sin A = 0.6, cos A = 0.8이야. 연의 높이는 몇 m일까? (손의 높이는 생각하지 않아.)",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "높이는 맞은편 변이라 sin 을 써."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 40,
+              "misconception": "height-uses-cos"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "강 건너 나무 B가 있어. 강가의 점 C에서 BC가 강가와 수직이고, 강가를 따라 C에서 40 m 떨어진 점 A에서 ∠BAC = 45°야. 강의 폭 BC는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "hints": [
+            "BC = 40 × tan 45°."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "직각삼각형이 아니어도 수선을 그어 직각삼각형을 만들 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "AC = 8, BC = 5, ∠C = 60°인 삼각형 ABC에서 AB의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "A 에서 BC 의 연장선 쪽으로 수선 AH 를 그어: CH = 8 cos 60° = 4, AH = 4√3.",
+            "BH = 4 − 5 의 크기 1.",
+            "AB² = 48 + 1."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "이웃한 두 변의 길이가 6, 10이고 끼인각이 30°인 평행사변형의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "높이는 6 × sin 30° = 3.",
+            "10 × 3."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "삼각형 ABC에서 ∠B = 45°, ∠C = 30°이고, 꼭짓점 A에서 BC에 내린 수선 AH의 길이가 6이야. CH의 길이를 $a\\sqrt{3}$으로 나타낼 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "tan 30° = AH ÷ CH.",
+            "CH = 6 ÷ (√3/3)."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "높이 20 m인 건물 옥상에서 지면에 있는 자동차를 내려본각이 45°야. 건물에서 자동차까지의 거리는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "내려본각과 올려본각은 엇각으로 같아."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "두 변의 길이가 4, 7이고 끼인각이 150°인 삼각형의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "150° 의 보각 30° 의 sin 을 써.",
+            "½ × 4 × 7 × ½."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 14,
+              "misconception": "area-half-missing"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 지점에서 잰 각으로 높이를 구하고, 정다각형의 넓이를 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "산 아래 A에서 산꼭대기를 올려본각이 30°이고, 산 쪽으로 100 m 걸어간 B에서 올려본각이 60°야. 산의 높이를 $a\\sqrt{3}$ m로 나타낼 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 50
+          },
+          "hints": [
+            "∠ABP 의 바깥각 60° 에서 ∠APB = 30° 라 BP = AB = 100.",
+            "높이 = 100 × sin 60°."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "한 변이 4인 정육각형의 넓이를 $a\\sqrt{3}$으로 나타낼 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "한 변이 4 인 정삼각형 6개.",
+            "정삼각형 하나는 ½ × 4 × 4 × sin 60° = 4√3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **높이와 넓이**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "AB = 6, AC = 10, ∠A = 60°인 삼각형의 넓이를 $a\\sqrt{3}$으로 나타낼 때 a의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "½ × 6 × 10 × sin 60°.",
+              "30 × √3/2.",
+              "15√3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "a = **15**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "등대 꼭대기에서 배를 내려본각이 30°이고 등대에서 배까지의 수평 거리가 $30\\sqrt{3}$ m야. 등대의 높이는 몇 m일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "높이 = 30√3 × tan 30°.",
+              "tan 30° = √3/3.",
+              "30√3 × √3/3 = 30."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**30** m."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "∠C = 90°인 직각삼각형 ABC에서 AB = 10, sin A = 0.8, cos A = 0.6일 때 넓이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24
+            },
+            "hints": [
+              "BC = 10 × 0.8 = 8.",
+              "AC = 10 × 0.6 = 6.",
+              "8 × 6 ÷ 2."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "넓이 **24**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **각과 변 거꾸로 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "두 변의 길이가 5, 8이고 넓이가 10인 삼각형에서 그 끼인각(예각)의 크기는 몇 도일까? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "½ × 5 × 8 × sin C = 10.",
+              "sin C = 1/2.",
+              "C = 30°."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**30**°."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "AB = 8, AC = 15, ∠A = 60°인 삼각형 ABC에서 BC의 길이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 13
+            },
+            "hints": [
+              "C 에서 AB 에 수선 CH: AH = 15 × ½ = 7.5, CH = 15 × √3/2.",
+              "BH = 8 − 7.5 = 0.5.",
+              "BC² = 168.75 + 0.25 = 169."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "BC = **13**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "반지름이 6인 원에 내접하는 정삼각형의 넓이를 $a\\sqrt{3}$으로 나타낼 때 a의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 27
+            },
+            "hints": [
+              "중심과 꼭짓점을 이어 삼각형 3개로 나눠.",
+              "하나는 ½ × 6 × 6 × sin 120° = 9√3.",
+              "3배."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "27√3 이니 a = **27**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **여러 가지 도형의 넓이**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "두 대각선의 길이가 8, 10이고 두 대각선이 이루는 각이 30°인 사각형의 넓이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "대각선으로 나뉜 네 삼각형의 넓이를 더하면 ½ × 8 × 10 × sin 30°.",
+              "½ × 80 × ½.",
+              "20."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "넓이 **20**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "AB = 5, AC = 3, ∠A = 120°인 삼각형 ABC에서 BC의 길이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "C 에서 BA 의 연장선에 수선 CH: AH = 3 × ½, CH = 3 × √3/2.",
+              "BH = 5 + 1.5 = 6.5.",
+              "BC² = 42.25 + 6.75 = 49."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "BC = **7**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "AB = 13, BC = 14, CA = 15인 삼각형 ABC의 넓이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 84
+            },
+            "hints": [
+              "A 에서 BC 에 수선 AH 를 긋고 BH = x 라 해.",
+              "13² − x² = 15² − (14 − x)² 에서 x = 5.",
+              "AH = 12."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "14 × 12 ÷ 2 = **84**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "측량사의 삼각비",
+      "md": "땅을 재는 측량사는 두 지점 사이의 거리와 각도만 재어 강 건너편이나 산꼭대기까지의 거리를 계산해. 이 방법을 삼각측량이라고 해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "각도기로 학교 건물 높이 재기",
+      "md": "빨대를 붙인 각도기에 실과 추를 달아 올려본각을 재는 도구를 만들어 봐. 건물에서 떨어진 거리를 걸음으로 재고 삼각비 표를 이용해 건물 높이를 구한 뒤 실제 높이와 비교해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "area-half-missing",
+      "description": "삼각형의 넓이 ½ab sin C 에서 ½ 을 빠뜨림",
+      "hint": "밑변 × 높이 ÷ 2 에서 높이가 b sin C 라는 것을 그림으로 다시 보게 한다."
+    },
+    {
+      "id": "height-uses-cos",
+      "description": "높이(맞은편 변)를 구할 때 sin 대신 cos 을 씀",
+      "hint": "구하려는 변이 각의 맞은편인지 붙은 변인지 먼저 표시하게 한다."
+    }
+  ]
+}

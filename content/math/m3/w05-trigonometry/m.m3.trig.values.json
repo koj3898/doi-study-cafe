@@ -1,0 +1,550 @@
+{
+  "id": "m.m3.trig.values",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "geometry-measurement",
+  "title": "삼각비의 값",
+  "summary": "30°, 45°, 60°의 삼각비는 정삼각형과 직각이등변삼각형에서 구한다. sin 30° = cos 60° = 1/2, sin 45° = cos 45° = √2/2, tan 45° = 1, tan 60° = √3. 0°와 90°의 삼각비도 정해 둔다.",
+  "prerequisites": [
+    "m.m3.trig.meaning",
+    "m.m3.root.calc"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2**, cos 은 그 거꾸로, **tan 30° = √3/3, tan 45° = 1, tan 60° = √3** 야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "sin 30°의 값을 기약분수로 나타내 봐.",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              2
+            ],
+            "acceptEquivalent": true,
+            "requireSimplest": true
+          },
+          "hints": [
+            "정삼각형을 반으로 나눈 직각삼각형을 생각해."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "tan 45°의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "직각이등변삼각형은 높이와 밑변이 같아."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "sin A = 1/2인 예각 A의 크기는 몇 도일까? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "sin 30° = 1/2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 60,
+              "misconception": "special-angle-swap"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "정삼각형의 반쪽(30°, 60°, 90°)은 변의 비가 **1 : √3 : 2**, 직각이등변삼각형은 **1 : 1 : √2** 야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$\\cos 30^\\circ = \\frac{\\sqrt{a}}{b}$일 때 a + b의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "cos 30° = √3/2."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "tan A = √3인 예각 A의 크기는 몇 도일까? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "밑변 1, 높이 √3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 30,
+              "misconception": "tan-special-swap"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "한 변이 2인 정삼각형을 반으로 나눈 직각삼각형으로 sin 30° = 1/2인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "빗변 2, 30° 의 맞은편 변 1 이라고 했나요?",
+              "그래서 sin 30° = 1/2 이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "특수한 각이 나오는 경사로, 탑, 사다리에서 길이를 구해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "길이 10 m인 경사로가 지면과 30°를 이뤄. 경사로 끝의 높이는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "10 × sin 30°."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "탑 밑에서 20 m 떨어진 곳에서 탑 꼭대기를 올려본각이 45°야. 탑의 높이는 몇 m일까? (눈높이는 생각하지 않아.)",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "20 × tan 45°."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "길이 8 m인 사다리가 지면과 60°를 이루며 벽에 기대어 있어. 사다리 아래 끝과 벽 사이의 거리는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "8 × cos 60°."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "special-angle-swap"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "특수한 각의 삼각비를 섞어 계산해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$8 \\sin 30^\\circ \\cos 60^\\circ$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "8 × 1/2 × 1/2."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$\\tan 60^\\circ \\times \\tan 30^\\circ$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "√3 × √3/3."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$10 (\\sin 45^\\circ)^2$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "(√2/2)² = 1/2."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "∠C = 90°인 직각삼각형 ABC에서 ∠A = 30°, AB = 12일 때 BC의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "BC = 12 × sin 30°."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "cos A = 1/2인 예각 A의 크기는 몇 도일까? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "cos 60° = 1/2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 30,
+              "misconception": "special-angle-swap"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "0° 와 90° 의 삼각비도 생각해 봐. sin 0° = 0, cos 0° = 1, sin 90° = 1, cos 90° = 0."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "∠C = 90°인 직각삼각형 ABC에서 ∠B = 60°, BC = 5일 때 AB의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "cos 60° = BC ÷ AB."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$\\sin 0^\\circ + \\cos 0^\\circ + \\tan 45^\\circ$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "0 + 1 + 1."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **특수한 직각삼각형**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "∠C = 90°인 직각삼각형 ABC에서 ∠A = 45°, AB = $6\\sqrt{2}$일 때 AC의 길이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "직각이등변삼각형이야.",
+              "AC = AB × cos 45°.",
+              "6√2 × √2/2."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "AC = **6**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "tan A = 1인 예각 A의 크기는 몇 도일까? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 45
+            },
+            "hints": [
+              "높이와 밑변이 같아.",
+              "직각이등변삼각형.",
+              "45°."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**45**°."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$\\sin 30^\\circ + \\cos 60^\\circ + \\tan 45^\\circ + \\sin 90^\\circ$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "1/2 + 1/2.",
+              "+ 1 + 1.",
+              "3."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **넓이와 높이**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "AB = 8, AC = 6, ∠A = 30°인 삼각형 ABC의 넓이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "C 에서 AB 까지의 높이는 6 × sin 30° = 3.",
+              "8 × 3 ÷ 2.",
+              "12."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "넓이 **12**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "한 변이 4인 정삼각형의 높이를 $a\\sqrt{b}$로 나타낼 때 a + b의 값은 얼마일까? (b는 가능한 한 가장 작은 자연수)",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "높이 = 4 × sin 60°.",
+              "4 × √3/2.",
+              "2√3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "2√3 이니 a + b = **5**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "∠C = 90°인 직각삼각형 ABC에서 ∠A = 60°, AC = 3일 때 AB의 길이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "cos 60° = AC ÷ AB.",
+              "1/2 = 3 ÷ AB.",
+              "AB = 6."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "AB = **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **둔각이 있는 도형**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "두 변의 길이가 10, 12이고 그 끼인각이 150°인 삼각형의 넓이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "끼인각의 바깥쪽 각은 30°.",
+              "높이는 12 × sin 30° = 6.",
+              "10 × 6 ÷ 2."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "넓이 **30**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "이웃한 두 변의 길이가 6, 8이고 그 끼인각이 60°인 평행사변형의 넓이를 $a\\sqrt{b}$로 나타낼 때 a + b의 값은 얼마일까? (b는 가능한 한 가장 작은 자연수)",
+            "answer": {
+              "kind": "number",
+              "value": 27
+            },
+            "hints": [
+              "높이는 6 × sin 60° = 3√3.",
+              "8 × 3√3.",
+              "24√3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "24√3 이니 **27**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "AB = AC = 4이고 ∠A = 120°인 이등변삼각형에서 BC의 길이를 $a\\sqrt{b}$로 나타낼 때 a + b의 값은 얼마일까? (b는 가능한 한 가장 작은 자연수)",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "A 에서 BC 에 수선을 그으면 ∠BAH = 60°.",
+              "BH = 4 × sin 60° = 2√3.",
+              "BC = 4√3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "4√3 이니 **7**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "삼각비 표의 시작",
+      "md": "고대 그리스의 히파르코스는 달과 해의 움직임을 계산하려고 원의 현의 길이를 각도별로 정리한 표를 만들었다고 알려져 있어. 그래서 삼각법을 처음 세운 사람으로 여겨져.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hipparchus"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "종이 접어 30° 만들기",
+      "md": "정사각형 종이를 반으로 접었다 펴고, 한 귀퉁이를 접는 선 위로 가져가 접으면 60° 가 생겨. 접힌 직각삼각형의 변 길이를 재어 sin 30° 가 1/2 에 가까운지 확인해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "special-angle-swap",
+      "description": "sin 과 cos 에서 30° 와 60° 의 값을 서로 바꿔 씀",
+      "hint": "정삼각형 반쪽 그림에서 30° 의 맞은편 변이 가장 짧다는 것을 보게 한다."
+    },
+    {
+      "id": "tan-special-swap",
+      "description": "tan 30° 와 tan 60° 의 값을 서로 바꿔 씀",
+      "hint": "각이 커질수록 높이가 커지니 tan 값도 커진다는 것을 그림으로 확인하게 한다."
+    }
+  ]
+}
