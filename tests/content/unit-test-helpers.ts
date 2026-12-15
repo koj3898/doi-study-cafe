@@ -104,6 +104,10 @@ export function correctResponse(p: UnitTestProblem): Response {
       return { kind: "fraction", value: a.value };
     case "fraction-set":
       return { kind: "fraction-set", values: a.values };
+    case "order":
+      return { kind: "order", sequence: a.correct };
+    case "match":
+      return { kind: "match", pairs: a.correct };
     default:
       throw new Error(`단원 평가에 쓰지 않는 정답 형식: ${a.kind}`);
   }

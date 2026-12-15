@@ -22,9 +22,11 @@ describe("과목·학교급 선택", () => {
     expect(scopeFromCookie(undefined)).toBeUndefined();
   });
 
-  it("탭: 수학만 누를 수 있고, 학교급은 초등·중등만 (고등은 준비 중)", () => {
+  it("탭: 수학·과학을 누를 수 있고, 수학 학교급은 초등·중등만 (고등은 준비 중)", () => {
     const t = scopeTabs(nodes, { subject: "math", school: "middle" });
-    expect(t.subjects.filter((s) => s.enabled).map((s) => s.id)).toEqual(["math"]);
+    expect(t.subjects.filter((s) => s.enabled).map((s) => s.id)).toEqual(["math", "science"]);
+    // 과학 탭을 누르면 과학 콘텐츠가 있는 첫 학교급으로 간다 (T114)
+    expect(t.subjects.find((s) => s.id === "science")?.school).toBe("elementary");
     expect(t.subjects.map((s) => s.label)).toEqual(["수학", "과학", "영어", "국어"]);
     expect(t.schools.map((s) => [s.label, s.enabled])).toEqual([
       ["초등", true],
@@ -47,7 +49,8 @@ describe("과목·학교급 선택", () => {
     const auto = () => ({ subject: "math" as const, school: "elementary" as const });
     expect(resolveScope(nodes, [undefined, { subject: "math", school: "middle" }], auto).school).toBe("middle");
     expect(resolveScope(nodes, [{ subject: "math", school: "high" }, undefined], auto).school).toBe("elementary");
-    expect(resolveScope(nodes, [{ subject: "science", school: "elementary" }], auto).subject).toBe("math");
+    expect(resolveScope(nodes, [{ subject: "english", school: "elementary" }], auto).subject).toBe("math");
+    expect(resolveScope(nodes, [{ subject: "science", school: "elementary" }], auto)).toEqual({ subject: "science", school: "elementary" });
   });
 
   it("개념 지도는 고른 학교급만 보여 주고, 다른 학교급 선수 개념도 이름으로 알려 준다", () => {

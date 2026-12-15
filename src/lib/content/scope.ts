@@ -41,7 +41,8 @@ export const inScope = (n: { subject: Subject; grade: Grade }, s: Scope) => n.su
 const hasContent = (nodes: ConceptNode[], s: Scope) => nodes.some((n) => inScope(n, s));
 
 export type ScopeTab<T extends string> = { id: T; label: string; icon: string; enabled: boolean };
-export type ScopeTabs = { current: Scope; subjects: ScopeTab<Subject>[]; schools: ScopeTab<SchoolLevel>[] };
+/** subjects 의 school: 그 과목 탭을 누르면 열 학교급(콘텐츠가 있는 첫 학교급, T114) */
+export type ScopeTabs = { current: Scope; subjects: (ScopeTab<Subject> & { school: SchoolLevel })[]; schools: ScopeTab<SchoolLevel>[] };
 
 /** 탭 목록: 콘텐츠가 있는 과목·학교급만 누를 수 있다 */
 export function scopeTabs(nodes: ConceptNode[], current: Scope): ScopeTabs {
@@ -52,6 +53,7 @@ export function scopeTabs(nodes: ConceptNode[], current: Scope): ScopeTabs {
       label: s.label,
       icon: SUBJECT_ICON[s.id],
       enabled: s.active && nodes.some((n) => n.subject === s.id),
+      school: SCHOOL_LEVELS.find((l) => hasContent(nodes, { subject: s.id, school: l.id }))?.id ?? "elementary",
     })),
     schools: SCHOOL_LEVELS.map((l) => ({
       id: l.id,
