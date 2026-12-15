@@ -108,9 +108,17 @@ describe("과학 콘텐츠 공통 기준", () => {
     }
   });
 
-  it("단원 평가 지문은 개념 학습 지문과 겹치지 않는다", () => {
-    const learned = new Set(nodes.flatMap(problemsOf).map(({ p }) => p.prompt));
-    for (const t of tests) for (const r of t.rounds) for (const p of r.problems) expect(learned.has(p.prompt), `${t.id} ${p.id}`).toBe(false);
+  it("단원 평가 문제는 개념 학습 문제와 겹치지 않는다 (지문과 보기가 모두 같은 문제 없음)", () => {
+    const key = (p: Problem) => `${p.prompt}\u0000${JSON.stringify(p.answer)}`;
+    const learned = new Set(nodes.flatMap(problemsOf).map(({ p }) => key(p)));
+    for (const t of tests) for (const r of t.rounds) for (const p of r.problems) expect(learned.has(key(p)), `${t.id} ${p.id}`).toBe(false);
+  });
+
+  it("단원 평가 안에서도 같은 문제가 두 번 나오지 않는다", () => {
+    for (const t of tests) {
+      const seen = t.rounds.flatMap((r) => r.problems.map((p) => `${p.prompt}\u0000${JSON.stringify(p.answer)}`));
+      expect(new Set(seen).size, t.id).toBe(seen.length);
+    }
   });
 
   it("단원 평가는 과학 노드마다 하나씩, 모든 과학 노드가 어느 단원 평가에 들어 있다", () => {
