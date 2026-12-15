@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { ConceptNode } from "@/lib/content/types";
+import { autoScope, inScope, resolveScope, scopeTabs, type Scope, type ScopeTabs } from "@/lib/content/scope";
 import { curriculumOrder, unlockReady } from "@/lib/engine/mastery";
 import { loadProgress } from "@/lib/progress/supabase-store";
 import { goalText, type FeedbackText } from "@/lib/assess/feedback";
@@ -36,6 +37,8 @@ export type ProgressView = {
   badges: number;
   week: WeekSummary;
   groups: MapGroup[];
+  /** 개념 지도의 과목·학교급 탭 (T112). groups 는 고른 학교급만 */
+  scope: ScopeTabs;
   /** 생각 힘: 영재 트랙 주제별 도전·해결 수 (T11) */
   thinking: TagStat[];
   /** 학습 레벨: 전체 + 영역별 (T13) */
@@ -57,6 +60,7 @@ export async function loadProgressView(
   nodes: ConceptNode[],
   readOnly: boolean,
   now = new Date(),
+  requested: (Scope | undefined)[] = [],
 ): Promise<ProgressView> {
   const since = new Date(now.getTime() - 14 * DAY_MS).toISOString();
   const [progress, status, times, badges, all, assessments] = await Promise.all([
@@ -78,22 +82,30 @@ export async function loadProgressView(
       times.map((t) => t.created_at),
       now,
     ),
-    groups: buildConceptMap(unlockReady(progress, nodes), nodes, curriculumOrder(nodes), now),
+    ...conceptMap(unlockReady(progress, nodes), nodes, now, requested),
     thinking: thinkingStats(all, nodes),
     levels: levelLines(assessments, loadFeedbackText()),
     readOnly,
   };
 }
 
+/** 개념 지도: 잠금은 전체 기준, 보여 주는 것은 고른 과목·학교급 (T112) */
+function conceptMap(progress: ReturnType<typeof unlockReady>, nodes: ConceptNode[], now: Date, requested: (Scope | undefined)[]) {
+  const order = curriculumOrder(nodes);
+  const scope = resolveScope(nodes, requested, () => autoScope(progress, nodes, order));
+  const only = new Set(nodes.filter((n) => inScope(n, scope)).map((n) => n.id));
+  return { groups: buildConceptMap(progress, nodes, order, now, only), scope: scopeTabs(nodes, scope) };
+}
+
 /** Supabase 연결 전 미리보기 */
-export function guestProgressView(nodes: ConceptNode[], now = new Date()): ProgressView {
+export function guestProgressView(nodes: ConceptNode[], now = new Date(), requested: (Scope | undefined)[] = []): ProgressView {
   return {
     nickname: "친구",
     level: levelFromXp(0),
     available: 0,
     badges: 0,
     week: weekSummary([], now),
-    groups: buildConceptMap(unlockReady([], nodes), nodes, curriculumOrder(nodes), now),
+    ...conceptMap(unlockReady([], nodes), nodes, now, requested),
     thinking: [],
     levels: levelLines(assessChild({ attempts: [], progress: [], nodes, now }), loadFeedbackText()),
     readOnly: false,

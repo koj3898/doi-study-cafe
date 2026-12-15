@@ -11,6 +11,7 @@ import { LevelBadge } from "@/components/rewards/LevelBadge";
 import { TodayGoal } from "./TodayGoal";
 import { cardHref, chooseNode, moveCard, type CardKind, type HomeCard, type HomeData } from "@/lib/home/cards";
 import { ChildNav } from "@/components/nav/ChildNav";
+import { ScopeTabs } from "@/components/nav/ScopeTabs";
 import { vocative } from "@/lib/home/greeting";
 
 const KIND: Record<CardKind, { label: string; icon: string; color: string; soft: string }> = {
@@ -23,7 +24,25 @@ const KIND: Record<CardKind, { label: string; icon: string; color: string; soft:
 
 const DRAG_THRESHOLD = 12;
 
-export function HomeScreen({ data, together = false }: { data: HomeData; together?: boolean }) {
+/** 고른 학교급이 아직 안 열렸을 때 (T112): 부정적인 말 없이 어떻게 열리는지 알려 준다 */
+function LockedScope({ label }: { label: string }) {
+  const text = `${label} 개념은 앞에서 배우는 개념을 익히면 하나씩 열려요. 나의 진도에서 어떤 개념이 기다리고 있는지 볼 수 있어.`;
+  return (
+    <section aria-label="아직 열리지 않음" className="flex items-center gap-4 rounded-[var(--radius-card)] border-2 border-line bg-white p-6">
+      <span aria-hidden="true" className="text-5xl">🔒</span>
+      <p className="flex-1 text-2xl">{text}</p>
+      <ListenButton text={text} />
+    </section>
+  );
+}
+
+/** 과목·학교급을 바꾸면 카드 순서(화면 상태)를 새로 시작한다 (T112) */
+export function HomeScreen(props: { data: HomeData; together?: boolean }) {
+  const s = props.data.scope?.current;
+  return <HomeScreenBody key={s ? `${s.subject}.${s.school}` : "all"} {...props} />;
+}
+
+function HomeScreenBody({ data, together = false }: { data: HomeData; together?: boolean }) {
   const router = useRouter();
   const [cards, setCards] = useState<HomeCard[]>(data.cards);
   const [picking, setPicking] = useState(false);
@@ -74,6 +93,8 @@ export function HomeScreen({ data, together = false }: { data: HomeData; togethe
           </span>
         )}
       </header>
+
+      {data.scope && <ScopeTabs tabs={data.scope} />}
 
       {data.levelUp && (
         <section aria-label="학습 레벨 올라감" className="flex items-center gap-4 rounded-[var(--radius-card)] border-2 border-success bg-success-soft p-5">
@@ -147,6 +168,8 @@ export function HomeScreen({ data, together = false }: { data: HomeData; togethe
             })}
           </ol>
         </section>
+      ) : data.scopeLocked ? (
+        <LockedScope label={data.scope?.schools.find((l) => l.id === data.scope?.current.school)?.label ?? ""} />
       ) : (
         <p className="text-2xl">오늘 추천은 다 했어! 아래에서 하고 싶은 개념을 골라 볼까?</p>
       )}

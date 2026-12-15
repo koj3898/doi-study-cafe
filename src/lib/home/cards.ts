@@ -37,6 +37,10 @@ export type HomeData = {
   today?: import("@/lib/rewards/points").DailyProgress;
   cards: HomeCard[];
   choices: NodeChoice[];
+  /** 과목·학교급 탭 (T112). 없으면 탭을 그리지 않는다(점검용 화면) */
+  scope?: import("@/lib/content/scope").ScopeTabs;
+  /** 고른 학교급에 아직 열린 개념이 하나도 없으면 true (앞 학교급을 익히면 열린다) */
+  scopeLocked?: boolean;
 };
 
 /** 추천 결과를 카드로. 빈 칸과 콘텐츠에 없는 노드는 숨긴다. 순서: 새 개념 · 복습 · 도전 */

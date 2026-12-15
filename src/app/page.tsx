@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { HomeScreen } from "@/components/home/HomeScreen";
@@ -7,24 +8,27 @@ import { adaptiveFor, snapshotLevels } from "@/lib/assess/server";
 import { getCurrentProfile } from "@/lib/auth/session";
 import { loadFeedbackText } from "@/lib/content/feedback";
 import { loadAllNodes } from "@/lib/content/loader";
+import { SCOPE_COOKIE, scopeFromCookie, scopeFromQuery } from "@/lib/content/scope";
 import { isSupabaseConfigured } from "@/lib/db/env";
 import { createServiceClient } from "@/lib/db/server";
 import { guestHomeData, loadHomeData } from "@/lib/home/data";
 import { loadRewardStatus, syncRewards } from "@/lib/rewards/server";
 import { awardTeamBadge, hasTogether, loadTogether } from "@/lib/together/server";
 
-export default function Home() {
+export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <Suspense fallback={<main className="flex flex-1 items-center justify-center text-2xl">불러오는 중…</main>}>
-      <HomeLoader />
+      <HomeLoader searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function HomeLoader() {
+async function HomeLoader({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
   await connection(); // 오늘 날짜로 추천을 계산하므로 요청 시점에 그린다
   const nodes = loadAllNodes();
-  if (!isSupabaseConfigured()) return <HomeScreen data={guestHomeData(nodes)} />;
+  // 고른 과목·학교급 (T112): 주소 → 이 기기의 쿠키 → (없으면) 지금 배우는 곳
+  const requested = [scopeFromQuery(await searchParams), scopeFromCookie((await cookies()).get(SCOPE_COOKIE)?.value)];
+  if (!isSupabaseConfigured()) return <HomeScreen data={guestHomeData(nodes, new Date(), requested)} />;
 
   const me = await getCurrentProfile();
   if (!me) redirect("/login");
@@ -37,7 +41,7 @@ async function HomeLoader() {
     return null;
   });
   const adaptive = snap ?? (await adaptiveFor(me.client, me.profile.id, nodes).catch(() => null));
-  const data = await loadHomeData(me.client, me.profile, nodes, new Date(), adaptive ? { level: adaptive.level, auto: adaptive.settings.autoAdjust, newCount: adaptive.newCount } : undefined);
+  const data = await loadHomeData(me.client, me.profile, nodes, new Date(), adaptive ? { level: adaptive.level, auto: adaptive.settings.autoAdjust, newCount: adaptive.newCount } : undefined, requested);
   await syncRewards(admin, me.profile.id, nodes); // 놓친 포인트(익힘 등)를 채운다
   const together = await hasTogether(me.client);
   // 같이 도전 화면을 안 열어도 이번 주·지난주 팀 목표 배지를 놓치지 않게 한다

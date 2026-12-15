@@ -10,6 +10,7 @@ import { GIFTED_TIERS, STAGE_ORDER } from "@/lib/content/types";
 import { TIER_LABEL } from "@/lib/learn/gifted";
 import { nodeAction, type MapNode } from "@/lib/learn/tools";
 import type { ProgressView } from "@/lib/learn/views";
+import { ScopeTabs } from "@/components/nav/ScopeTabs";
 
 const STATUS: Record<MapNode["status"] | "due", { label: string; icon: string; card: string; chip: string }> = {
   locked: { label: "잠김", icon: "🔒", card: "border-line bg-line/40 text-ink-soft", chip: "bg-line" },
@@ -219,6 +220,7 @@ export function ProgressScreen({ view, together = false }: { view: ProgressView;
 
       <section className="flex flex-col gap-6" aria-label="개념 지도">
         <h2 className="text-2xl font-bold">개념 지도</h2>
+        <ScopeTabs tabs={view.scope} />
         <ul className="flex flex-wrap gap-4 text-lg text-ink-soft" aria-label="색 안내">
           {(["learning", "mastered", "due", "locked"] as const).map((k) => (
             <li key={k} className="flex items-center gap-2">
