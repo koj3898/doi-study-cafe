@@ -1,0 +1,2143 @@
+{
+  "id": "s.m2.elec.ohm",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "m2",
+  "domain": "motion-energy",
+  "title": "저항과 옴의 법칙",
+  "summary": "전류의 흐름을 방해하는 정도를 저항이라고 하고 단위는 Ω(옴)이야. 도선에 흐르는 전류는 전압에 비례하고 저항에 반비례하는데, 이것이 옴의 법칙(V = IR)이야. 도선이 길수록 저항이 크고, 굵을수록 저항이 작아. 저항을 직렬로 연결하면 전체 저항이 커지고 전류가 같으며, 병렬로 연결하면 전체 저항이 작아지고 각각에 같은 전압이 걸려.",
+  "prerequisites": [
+    "s.m2.elec.current"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**저항**: 전자가 도선 속을 지나며 원자와 부딪혀 흐름이 방해받는 정도가 **저항**이고 단위는 **Ω(옴)**이야. 같은 물질이면 도선이 **길수록 저항이 크고**, **굵을수록(단면적이 클수록) 저항이 작아**. 물질마다 저항이 달라서 구리는 작고 니크롬은 커."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "도선의 길이와 굵기. 위에는 길고 가는 도선이, 아래에는 짧고 굵은 도선이 있다. 길고 가는 도선 속에서는 전자가 원자에 자주 부딪히는 모습이다.",
+            "caption": "길수록 부딪힐 일이 많고, 굵을수록 지나갈 길이 넓어.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 60,
+                "w": 400,
+                "h": 20,
+                "fill": "#fbbf24",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 170,
+                "w": 200,
+                "h": 60,
+                "fill": "#fbbf24",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 70,
+                "cy": 70,
+                "r": 6,
+                "fill": "brown",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 115,
+                "cy": 70,
+                "r": 6,
+                "fill": "brown",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 160,
+                "cy": 70,
+                "r": 6,
+                "fill": "brown",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 205,
+                "cy": 70,
+                "r": 6,
+                "fill": "brown",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 250,
+                "cy": 70,
+                "r": 6,
+                "fill": "brown",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 295,
+                "cy": 70,
+                "r": 6,
+                "fill": "brown",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 340,
+                "cy": 70,
+                "r": 6,
+                "fill": "brown",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 385,
+                "cy": 70,
+                "r": 6,
+                "fill": "brown",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 430,
+                "cy": 70,
+                "r": 6,
+                "fill": "brown",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 165,
+                "cy": 185,
+                "r": 6,
+                "fill": "brown",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 205,
+                "cy": 200,
+                "r": 6,
+                "fill": "brown",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 245,
+                "cy": 185,
+                "r": 6,
+                "fill": "brown",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 285,
+                "cy": 200,
+                "r": 6,
+                "fill": "brown",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 325,
+                "cy": 185,
+                "r": 6,
+                "fill": "brown",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 185,
+                "cy": 215,
+                "r": 6,
+                "fill": "brown",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 225,
+                "cy": 200,
+                "r": 6,
+                "fill": "brown",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 265,
+                "cy": 215,
+                "r": 6,
+                "fill": "brown",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 305,
+                "cy": 200,
+                "r": 6,
+                "fill": "brown",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 155.0,
+                "y": 12,
+                "w": 170,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 28,
+                "text": "길고 가는 도선",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 155.0,
+                "y": 254,
+                "w": 170,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "짧고 굵은 도선",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 125.0,
+                "y": 104,
+                "w": 230,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 120,
+                "text": "갈색 점: 도선 속 원자",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "저항의 단위는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "Ω(옴)",
+              "A(암페어)",
+              "V(볼트)"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "독일 과학자 옴의 이름이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ohm-calc"
+            },
+            {
+              "value": 2,
+              "misconception": "ohm-calc"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "같은 물질로 된 도선에서 저항이 가장 큰 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "길고 가는 도선",
+              "짧고 굵은 도선",
+              "길고 굵은 도선"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "길수록 크고 굵을수록 작아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "resist-shape"
+            },
+            {
+              "value": 2,
+              "misconception": "resist-shape"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "전선 속 심을 주로 구리로 만드는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "저항이 작아 전류가 잘 흘러서",
+              "저항이 커서",
+              "자석에 잘 붙어서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "전류가 잘 흘러야 해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "resist-shape"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**옴의 법칙**: 도선에 흐르는 **전류(I)는 전압(V)에 비례**하고 **저항(R)에 반비례**해. 식으로 **V = I × R**, 곧 **I = V ÷ R**, **R = V ÷ I**야. 예를 들어 저항 10 Ω에 전압 3 V를 걸면 전류는 3 ÷ 10 = 0.3 A야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "전압과 전류의 관계 그래프. 가로축은 전압, 세로축은 전류이고, 원점에서 시작해 오른쪽 위로 곧게 올라가는 직선이 있다.",
+            "caption": "저항이 같으면 전류는 전압에 비례해.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 250,
+                "x2": 70,
+                "y2": 30,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 250,
+                "x2": 400,
+                "y2": 70,
+                "stroke": "blood",
+                "width": 4
+              },
+              {
+                "kind": "rect",
+                "x": 370.0,
+                "y": 266,
+                "w": 100,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 282,
+                "text": "전압 (V)",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 60.0,
+                "y": 9,
+                "w": 100,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 25,
+                "text": "전류 (A)",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 200.0,
+                "y": 184,
+                "w": 200,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 200,
+                "text": "원점을 지나는 직선",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "저항 20 Ω인 니크롬선에 전압 6 V를 걸면 흐르는 전류는 몇 A일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.3
+          },
+          "hints": [
+            "I = V ÷ R"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 120,
+              "misconception": "ohm-calc"
+            },
+            {
+              "value": 3.3,
+              "misconception": "ohm-calc"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "어떤 전구에 전압 3 V를 걸었더니 전류가 0.5 A 흘렀어. 이 전구의 저항은 몇 Ω일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "R = V ÷ I"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1.5,
+              "misconception": "ohm-calc"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "전압을 2배로 하면 전류가 어떻게 되는지 옴의 법칙으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "저항이 같으면 전류가 전압에 비례한다고 썼나요?",
+              "전류도 2배가 된다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 전압과 전류의 관계** 길이만 다른 니크롬선 A, B에 전압을 바꿔 가며 걸고 전류를 쟀어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "옴의 법칙 실험. 전원 장치, 스위치, 전류계가 한 줄로 이어지고, 판 위의 니크롬선 A와 그보다 2배 긴 니크롬선 B 가운데 하나를 집게로 연결한다. 전압계는 니크롬선의 양 끝에 연결한다.",
+            "caption": "전압을 바꿔 가며 전류를 재고 A와 B를 비교해.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 40,
+                "w": 110,
+                "h": 70,
+                "fill": "#e5e7eb",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "circle",
+                "cx": 55,
+                "cy": 85,
+                "r": 10,
+                "fill": "blood",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 95,
+                "cy": 85,
+                "r": 10,
+                "fill": "black",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 170,
+                "w": 290,
+                "h": 100,
+                "fill": "#f5f0dc",
+                "stroke": "ink",
+                "rx": 6
+              },
+              {
+                "kind": "line",
+                "x1": 190,
+                "y1": 200,
+                "x2": 330,
+                "y2": 200,
+                "stroke": "#f59e0b",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 190,
+                "y1": 245,
+                "x2": 440,
+                "y2": 245,
+                "stroke": "#f59e0b",
+                "width": 4
+              },
+              {
+                "kind": "path",
+                "d": "M95 95 L95 150 L190 150 L190 200",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M55 95 L55 20 L330 20 L330 200",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 250,
+                "cy": 20,
+                "r": 19,
+                "fill": "white",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 20,
+                "text": "A",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 260,
+                "cy": 120,
+                "r": 19,
+                "fill": "white",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 120,
+                "text": "V",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 241,
+                "y1": 120,
+                "x2": 190,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 279,
+                "y1": 120,
+                "x2": 330,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 25.0,
+                "y": 124,
+                "w": 100,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 75,
+                "y": 140,
+                "text": "전원 장치",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 340.0,
+                "y": 184,
+                "w": 120,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 200,
+                "text": "니크롬선 A",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 125.0,
+                "y": 266,
+                "w": 270,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 282,
+                "text": "니크롬선 B (A의 2배 길이)",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "기록표에서 니크롬선 A의 저항은 몇 Ω일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "굵기와 물질은 같고 B가 A보다 2배 긴 니크롬선 A, B에 걸린 전압과 전류 (예시)",
+              "headers": [
+                "전압(V)",
+                "1.5",
+                "3.0",
+                "4.5",
+                "6.0"
+              ],
+              "rows": [
+                [
+                  "A의 전류(A)",
+                  "0.1",
+                  "0.2",
+                  "0.3",
+                  "0.4"
+                ],
+                [
+                  "B의 전류(A)",
+                  "0.05",
+                  "0.1",
+                  "0.15",
+                  "0.2"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "R = V ÷ I",
+            "6.0 ÷ 0.4"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2.4,
+              "misconception": "ohm-calc"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "기록표에서 니크롬선 B의 저항은 몇 Ω일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "굵기와 물질은 같고 B가 A보다 2배 긴 니크롬선 A, B에 걸린 전압과 전류 (예시)",
+              "headers": [
+                "전압(V)",
+                "1.5",
+                "3.0",
+                "4.5",
+                "6.0"
+              ],
+              "rows": [
+                [
+                  "A의 전류(A)",
+                  "0.1",
+                  "0.2",
+                  "0.3",
+                  "0.4"
+                ],
+                [
+                  "B의 전류(A)",
+                  "0.05",
+                  "0.1",
+                  "0.15",
+                  "0.2"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "어느 칸이든 V ÷ I야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 15,
+              "misconception": "resist-shape"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "기록표로 알 수 있는 것은?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "굵기와 물질은 같고 B가 A보다 2배 긴 니크롬선 A, B에 걸린 전압과 전류 (예시)",
+              "headers": [
+                "전압(V)",
+                "1.5",
+                "3.0",
+                "4.5",
+                "6.0"
+              ],
+              "rows": [
+                [
+                  "A의 전류(A)",
+                  "0.1",
+                  "0.2",
+                  "0.3",
+                  "0.4"
+                ],
+                [
+                  "B의 전류(A)",
+                  "0.05",
+                  "0.1",
+                  "0.15",
+                  "0.2"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "길이가 2배인 니크롬선의 저항이 2배이다",
+              "길이가 길수록 저항이 작다",
+              "전압이 커지면 저항이 커진다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "A와 B의 저항을 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "resist-shape"
+            },
+            {
+              "value": 2,
+              "misconception": "ohm-calc"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 옴의 법칙과 연결 방법으로 회로를 설명해 봐. **직렬**: 전체 저항 = 저항의 합, 전류는 어디서나 같고 전압이 나뉘어. **병렬**: 각 저항에 같은 전압이 걸리고 전류가 나뉘며, 전체 저항은 가장 작은 저항보다도 작아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "저항의 연결. 1/2 직렬: 두 저항이 전지와 한 줄로 이어져 전류의 길이 하나이다. 2/2 병렬: 두 저항이 나란히 이어져 전류의 길이 둘로 나뉘었다가 다시 합쳐진다.",
+            "caption": "직렬은 길이 하나, 병렬은 길이 여러 갈래야.",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M60 60 L420 60 L420 240 L60 240 Z",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 145.0,
+                "y": 48,
+                "w": 70,
+                "h": 24,
+                "fill": "#fde68a",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 285.0,
+                "y": 48,
+                "w": 70,
+                "h": 24,
+                "fill": "#fde68a",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M60 60 L140 60 M140 60 L140 30 L340 30 L340 60 M140 60 L140 100 L340 100 L340 60 M340 60 L420 60 L420 240 L60 240 L60 60",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 205.0,
+                "y": 18,
+                "w": 70,
+                "h": 24,
+                "fill": "#fde68a",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 205.0,
+                "y": 88,
+                "w": 70,
+                "h": 24,
+                "fill": "#fde68a",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 30,
+                "y": 138,
+                "w": 60,
+                "h": 44,
+                "fill": "white",
+                "stroke": "none"
+              },
+              {
+                "kind": "line",
+                "x1": 38,
+                "y1": 152,
+                "x2": 82,
+                "y2": 152,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 48,
+                "y1": 168,
+                "x2": 72,
+                "y2": 168,
+                "stroke": "ink",
+                "width": 7
+              },
+              {
+                "kind": "rect",
+                "x": 9.0,
+                "y": 104,
+                "w": 32,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 25,
+                "y": 120,
+                "text": "+",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 9.0,
+                "y": 184,
+                "w": 32,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 25,
+                "y": 200,
+                "text": "-",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 150.0,
+                "y": 164,
+                "w": 180,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 180,
+                "text": "전류의 길이 하나",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 155.0,
+                "y": 164,
+                "w": 170,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 180,
+                "text": "전류의 길이 둘",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "직렬",
+              "병렬"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "4 Ω과 6 Ω의 저항을 직렬로 연결하면 전체 저항은 몇 Ω일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "직렬은 더해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2.4,
+              "misconception": "series-parallel"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "앞 문제의 직렬 회로에 전압 5 V를 걸면 회로에 흐르는 전류는 몇 A일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.5
+          },
+          "hints": [
+            "전체 저항 10 Ω이야.",
+            "5 ÷ 10"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "ohm-calc"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "가정에서 전기 기구를 병렬로 연결하는 까닭으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "각 기구에 같은 전압이 걸리고 하나를 꺼도 나머지가 켜져서",
+              "전체 저항이 커져서",
+              "모든 기구에 같은 전류가 흘러서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "병렬의 성질이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "series-parallel"
+            },
+            {
+              "value": 2,
+              "misconception": "series-parallel"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "6 Ω 저항 두 개를 병렬로 연결하면 전체 저항은 몇 Ω일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "같은 저항 두 개면 절반이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 12,
+              "misconception": "series-parallel"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "멀티탭 하나에 전기 기구를 너무 많이 꽂으면 위험한 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전체 저항이 작아져 멀티탭 전선에 센 전류가 흘러서",
+              "전체 저항이 커져 전류가 흐르지 않아서",
+              "전압이 0이 되어서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "병렬로 많이 이으면 전체 저항이 작아져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "series-parallel"
+            },
+            {
+              "value": 2,
+              "misconception": "ohm-calc"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "니크롬선 길이를 바꿔 밝기를 조절하는 간단한 조광기를 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "길이를 길게 하면 저항이 커진다고 썼나요?",
+              "전류가 줄어 어두워진다고 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "직렬과 병렬을 섞어 전구 세 개를 연결하는 방법을 그리고, 어느 전구가 가장 밝을지 예상해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "연결 방법을 분명히 정했나요?",
+              "전류나 전압으로 밝기를 비교했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 병렬 연결에서는 전류가 여러 길로 나뉘어 흐르니 **길이 많아질수록 전체 저항이 작아져**. 두 저항을 병렬로 이으면 전체 저항 R은 **1/R = 1/R₁ + 1/R₂**로 구해. 그래서 병렬로 이은 전체 저항은 **가장 작은 저항보다도 작아**."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "길이 많을수록 잘 빠져나가는 출구. 왼쪽은 출구가 하나인 문 앞에 사람이 줄지어 있고, 오른쪽은 출구가 세 개인 문으로 사람들이 나뉘어 빠져나간다.",
+            "caption": "병렬로 길을 더할수록 전체 저항은 작아져.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 40,
+                "w": 200,
+                "h": 220,
+                "fill": "white",
+                "stroke": "ink-soft",
+                "rx": 10
+              },
+              {
+                "kind": "rect",
+                "x": 260,
+                "y": 40,
+                "w": 200,
+                "h": 220,
+                "fill": "white",
+                "stroke": "ink-soft",
+                "rx": 10
+              },
+              {
+                "kind": "rect",
+                "x": 110,
+                "y": 60,
+                "w": 20,
+                "h": 40,
+                "fill": "#d1d5db",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 110,
+                "y": 130,
+                "w": 20,
+                "h": 40,
+                "fill": "green",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 110,
+                "y": 200,
+                "w": 20,
+                "h": 40,
+                "fill": "#d1d5db",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 350,
+                "y": 60,
+                "w": 20,
+                "h": 40,
+                "fill": "green",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 350,
+                "y": 130,
+                "w": 20,
+                "h": 40,
+                "fill": "green",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 350,
+                "y": 200,
+                "w": 20,
+                "h": 40,
+                "fill": "green",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 80,
+                "cy": 150,
+                "r": 8,
+                "fill": "#fb923c",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 62,
+                "cy": 150,
+                "r": 8,
+                "fill": "#fb923c",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 44,
+                "cy": 150,
+                "r": 8,
+                "fill": "#fb923c",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 80,
+                "cy": 128,
+                "r": 8,
+                "fill": "#fb923c",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 62,
+                "cy": 128,
+                "r": 8,
+                "fill": "#fb923c",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 80,
+                "cy": 172,
+                "r": 8,
+                "fill": "#fb923c",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 62,
+                "cy": 172,
+                "r": 8,
+                "fill": "#fb923c",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 320,
+                "cy": 80,
+                "r": 8,
+                "fill": "#fb923c",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 320,
+                "cy": 150,
+                "r": 8,
+                "fill": "#fb923c",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 320,
+                "cy": 220,
+                "r": 8,
+                "fill": "#fb923c",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 150,
+                "r": 8,
+                "fill": "#fb923c",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 65.0,
+                "y": 266,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 282,
+                "text": "출구 하나",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 275.0,
+                "y": 266,
+                "w": 170,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 282,
+                "text": "출구 셋 = 병렬",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "3 Ω과 6 Ω의 저항을 병렬로 연결하면 전체 저항은 몇 Ω일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "1/R = 1/3 + 1/6",
+            "1/R = 1/2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9,
+              "misconception": "series-parallel"
+            },
+            {
+              "value": 4.5,
+              "misconception": "series-parallel"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "2 Ω과 100 Ω을 병렬로 연결한 전체 저항은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "2 Ω보다 작다",
+              "100 Ω보다 크다",
+              "51 Ω이다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "가장 작은 저항보다도 작아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "series-parallel"
+            },
+            {
+              "value": 2,
+              "misconception": "series-parallel"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "직접 만든 도선으로 법칙을 찾은 옴",
+      "md": "독일의 학교 선생님 게오르크 옴은 1820년대에 굵기와 길이가 다른 도선을 직접 만들어 전류를 쟀어. 그때는 전류계도 지금처럼 정확하지 않아 자석 바늘이 돌아가는 정도로 세기를 비교했지. 그는 전류가 도선의 길이에 반비례하고 전기를 밀어 주는 힘에 비례한다는 것을 밝혔고, 저항의 단위 Ω에 그의 이름이 남았어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "전기를 아끼는 회로를 그리는 전자 회로 설계자",
+      "md": "전자 회로 설계자는 스마트폰이나 가전제품 속 작은 부품들이 알맞은 전류를 받도록 저항과 부품을 직렬과 병렬로 배치해. 옴의 법칙으로 전류와 전압을 계산해 부품이 타지 않게 하고, 전지가 오래가도록 전기를 아끼는 회로를 그려.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "ohm-calc",
+      "description": "옴의 법칙에서 전압, 전류, 저항의 관계를 거꾸로 계산하거나 단위를 혼동함",
+      "hint": "V = I × R, I = V ÷ R, R = V ÷ I이고 저항은 전압에 따라 변하지 않는다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "resist-shape",
+      "description": "도선의 길이와 굵기가 저항에 미치는 영향을 반대로 생각함",
+      "hint": "같은 물질이면 길수록 저항이 크고 굵을수록 저항이 작다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "series-parallel",
+      "description": "직렬과 병렬 연결의 전체 저항, 전류, 전압을 혼동함",
+      "hint": "직렬은 전체 저항이 합이고 전류가 같으며, 병렬은 전압이 같고 전체 저항이 가장 작은 저항보다 작아진다는 것을 떠올리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **기록 읽기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "기록표에서 니크롬선 A에 4.5 V를 걸었을 때 흐르는 전류는 몇 A일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "굵기와 물질은 같고 B가 A보다 2배 긴 니크롬선 A, B에 걸린 전압과 전류 (예시)",
+                "headers": [
+                  "전압(V)",
+                  "1.5",
+                  "3.0",
+                  "4.5",
+                  "6.0"
+                ],
+                "rows": [
+                  [
+                    "A의 전류(A)",
+                    "0.1",
+                    "0.2",
+                    "0.3",
+                    "0.4"
+                  ],
+                  [
+                    "B의 전류(A)",
+                    "0.05",
+                    "0.1",
+                    "0.15",
+                    "0.2"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 0.3
+            },
+            "hints": [
+              "A 줄의 4.5 칸이야.",
+              "0.3이 적혀 있어.",
+              "0.3 A야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 0.15,
+                "misconception": "resist-shape"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "기록표에서 **0.3** A야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "기록표의 관계가 이어진다면 니크롬선 A에 9 V를 걸 때 흐르는 전류는 몇 A일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "굵기와 물질은 같고 B가 A보다 2배 긴 니크롬선 A, B에 걸린 전압과 전류 (예시)",
+                "headers": [
+                  "전압(V)",
+                  "1.5",
+                  "3.0",
+                  "4.5",
+                  "6.0"
+                ],
+                "rows": [
+                  [
+                    "A의 전류(A)",
+                    "0.1",
+                    "0.2",
+                    "0.3",
+                    "0.4"
+                  ],
+                  [
+                    "B의 전류(A)",
+                    "0.05",
+                    "0.1",
+                    "0.15",
+                    "0.2"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 0.6
+            },
+            "hints": [
+              "A의 저항은 15 Ω이야.",
+              "9 ÷ 15",
+              "0.6 A야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 0.3,
+                "misconception": "ohm-calc"
+              }
+            ],
+            "tags": [
+              "predict",
+              "pattern"
+            ],
+            "solution": "9 ÷ 15 = **0.6** A야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "기록표에서 같은 6.0 V를 걸었을 때 A에 흐르는 전류는 B의 몇 배일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "굵기와 물질은 같고 B가 A보다 2배 긴 니크롬선 A, B에 걸린 전압과 전류 (예시)",
+                "headers": [
+                  "전압(V)",
+                  "1.5",
+                  "3.0",
+                  "4.5",
+                  "6.0"
+                ],
+                "rows": [
+                  [
+                    "A의 전류(A)",
+                    "0.1",
+                    "0.2",
+                    "0.3",
+                    "0.4"
+                  ],
+                  [
+                    "B의 전류(A)",
+                    "0.05",
+                    "0.1",
+                    "0.15",
+                    "0.2"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "0.4와 0.2를 비교해.",
+              "0.4 ÷ 0.2",
+              "2배야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 0.5,
+                "misconception": "resist-shape"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "0.4 ÷ 0.2 = **2**배야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **연결 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "기록표의 니크롬선 A와 B를 직렬로 연결하고 9 V를 걸면 흐르는 전류는 몇 A일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "굵기와 물질은 같고 B가 A보다 2배 긴 니크롬선 A, B에 걸린 전압과 전류 (예시)",
+                "headers": [
+                  "전압(V)",
+                  "1.5",
+                  "3.0",
+                  "4.5",
+                  "6.0"
+                ],
+                "rows": [
+                  [
+                    "A의 전류(A)",
+                    "0.1",
+                    "0.2",
+                    "0.3",
+                    "0.4"
+                  ],
+                  [
+                    "B의 전류(A)",
+                    "0.05",
+                    "0.1",
+                    "0.15",
+                    "0.2"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 0.2
+            },
+            "hints": [
+              "A 15 Ω, B 30 Ω이야.",
+              "전체 45 Ω",
+              "9 ÷ 45"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 0.9,
+                "misconception": "series-parallel"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "15 + 30 = 45 Ω, 9 ÷ 45 = **0.2** A야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "앞 문제에서 니크롬선 B의 양 끝에 걸리는 전압은 몇 V일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "굵기와 물질은 같고 B가 A보다 2배 긴 니크롬선 A, B에 걸린 전압과 전류 (예시)",
+                "headers": [
+                  "전압(V)",
+                  "1.5",
+                  "3.0",
+                  "4.5",
+                  "6.0"
+                ],
+                "rows": [
+                  [
+                    "A의 전류(A)",
+                    "0.1",
+                    "0.2",
+                    "0.3",
+                    "0.4"
+                  ],
+                  [
+                    "B의 전류(A)",
+                    "0.05",
+                    "0.1",
+                    "0.15",
+                    "0.2"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "직렬이라 전류는 0.2 A야.",
+              "V = I × R",
+              "0.2 × 30"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 3,
+                "misconception": "series-parallel"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "0.2 × 30 = **6** V야."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "기록표의 니크롬선 A와 B를 병렬로 연결하고 6 V를 걸면 전지에서 나오는 전체 전류는 몇 A일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "굵기와 물질은 같고 B가 A보다 2배 긴 니크롬선 A, B에 걸린 전압과 전류 (예시)",
+                "headers": [
+                  "전압(V)",
+                  "1.5",
+                  "3.0",
+                  "4.5",
+                  "6.0"
+                ],
+                "rows": [
+                  [
+                    "A의 전류(A)",
+                    "0.1",
+                    "0.2",
+                    "0.3",
+                    "0.4"
+                  ],
+                  [
+                    "B의 전류(A)",
+                    "0.05",
+                    "0.1",
+                    "0.15",
+                    "0.2"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 0.6
+            },
+            "hints": [
+              "각각 6 V가 걸려.",
+              "0.4 + 0.2",
+              "0.6 A야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 0.2,
+                "misconception": "series-parallel"
+              }
+            ],
+            "tags": [
+              "model",
+              "data"
+            ],
+            "solution": "0.4 + 0.2 = **0.6** A야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **도선의 모양 추리**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "니크롬선 A와 물질과 길이는 같고 굵기(단면적)만 2배인 니크롬선의 저항은 몇 Ω일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "굵기와 물질은 같고 B가 A보다 2배 긴 니크롬선 A, B에 걸린 전압과 전류 (예시)",
+                "headers": [
+                  "전압(V)",
+                  "1.5",
+                  "3.0",
+                  "4.5",
+                  "6.0"
+                ],
+                "rows": [
+                  [
+                    "A의 전류(A)",
+                    "0.1",
+                    "0.2",
+                    "0.3",
+                    "0.4"
+                  ],
+                  [
+                    "B의 전류(A)",
+                    "0.05",
+                    "0.1",
+                    "0.15",
+                    "0.2"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 7.5
+            },
+            "hints": [
+              "굵을수록 저항이 작아.",
+              "단면적 2배면 저항은 절반이야.",
+              "15 ÷ 2"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 30,
+                "misconception": "resist-shape"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "15 ÷ 2 = **7.5** Ω이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "니크롬선 A를 길이가 같게 5도막으로 잘랐어. 한 도막의 저항은 몇 Ω일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "굵기와 물질은 같고 B가 A보다 2배 긴 니크롬선 A, B에 걸린 전압과 전류 (예시)",
+                "headers": [
+                  "전압(V)",
+                  "1.5",
+                  "3.0",
+                  "4.5",
+                  "6.0"
+                ],
+                "rows": [
+                  [
+                    "A의 전류(A)",
+                    "0.1",
+                    "0.2",
+                    "0.3",
+                    "0.4"
+                  ],
+                  [
+                    "B의 전류(A)",
+                    "0.05",
+                    "0.1",
+                    "0.15",
+                    "0.2"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "길이가 1/5이 돼.",
+              "저항도 1/5이야.",
+              "15 ÷ 5"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 75,
+                "misconception": "resist-shape"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "15 ÷ 5 = **3** Ω이야."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "앞 문제의 다섯 도막을 나란히 병렬로 묶으면 전체 저항은 몇 Ω일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "굵기와 물질은 같고 B가 A보다 2배 긴 니크롬선 A, B에 걸린 전압과 전류 (예시)",
+                "headers": [
+                  "전압(V)",
+                  "1.5",
+                  "3.0",
+                  "4.5",
+                  "6.0"
+                ],
+                "rows": [
+                  [
+                    "A의 전류(A)",
+                    "0.1",
+                    "0.2",
+                    "0.3",
+                    "0.4"
+                  ],
+                  [
+                    "B의 전류(A)",
+                    "0.05",
+                    "0.1",
+                    "0.15",
+                    "0.2"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 0.6
+            },
+            "hints": [
+              "3 Ω 다섯 개를 병렬로 이어.",
+              "1/R = 5/3",
+              "R = 3 ÷ 5"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 15,
+                "misconception": "series-parallel"
+              }
+            ],
+            "tags": [
+              "model",
+              "number-theory"
+            ],
+            "solution": "1/R = 1/3 × 5 = 5/3이므로 R = **0.6** Ω이야. 길이는 1/5, 굵기는 5배가 된 것과 같아."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 **올림피아드: 섞어 연결한 회로**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "6 Ω과 3 Ω을 병렬로 묶고, 여기에 4 Ω을 직렬로 이었어. 전체 저항은 몇 Ω일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "병렬 부분 먼저: 1/R = 1/6 + 1/3",
+              "병렬 부분은 2 Ω이야.",
+              "2 + 4"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 13,
+                "misconception": "series-parallel"
+              }
+            ],
+            "tags": [
+              "model",
+              "logic"
+            ],
+            "solution": "병렬 2 Ω + 4 Ω = **6** Ω이야."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "앞 문제의 회로에 18 V를 걸면 4 Ω 저항에 흐르는 전류는 몇 A일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "전체 6 Ω이야.",
+              "18 ÷ 6",
+              "4 Ω은 전체 전류가 지나가."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 4.5,
+                "misconception": "ohm-calc"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "18 ÷ 6 = **3** A가 4 Ω을 지나가."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "앞 문제에서 6 Ω 저항에 흐르는 전류는 몇 A일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "병렬 부분에 걸린 전압은 3 A × 2 Ω = 6 V야.",
+              "6 Ω에는 6 ÷ 6",
+              "3 Ω에는 2 A가 흘러."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 3,
+                "misconception": "series-parallel"
+              }
+            ],
+            "tags": [
+              "model",
+              "logic"
+            ],
+            "solution": "병렬 부분 전압 6 V, 6 ÷ 6 = **1** A야. 3 Ω에는 2 A가 흘러 합이 3 A야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "다음 개념에서 전류가 만드는 자기장과 전동기를 알아봐."
+    }
+  }
+}

@@ -1,0 +1,2185 @@
+{
+  "id": "s.m2.elec.current",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "m2",
+  "domain": "motion-energy",
+  "title": "전류와 전압",
+  "summary": "전하가 도선을 따라 계속 흐르는 것을 전류라고 하고, 단위는 A(암페어)야. 전류는 전지의 (+)극에서 (-)극 쪽으로 흐른다고 정했고, 실제로 전자는 (-)극에서 (+)극 쪽으로 움직여. 전류를 흐르게 하는 능력을 전압이라고 하고 단위는 V(볼트)야. 전류계는 회로에 직렬로, 전압계는 병렬로 연결해.",
+  "prerequisites": [
+    "s.m2.elec.static",
+    "s.e6.elec.circuit"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**전류**: 전하가 도선을 따라 계속 흐르는 것이 **전류**야. 단위는 **A(암페어)**이고 **1 A = 1000 mA**야. 전류의 방향은 전지의 **(+)극 → (-)극**으로 정했지만, 실제로 움직이는 **전자는 (-)극 → (+)극**으로 이동해. 전구 두 개를 한 줄로 이으면 전류는 **회로 어디에서나 같아**. 전구를 지나도 줄어들지 않아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "전류와 전자의 이동. 사각형 회로의 왼쪽에 전지가 있고 위쪽에 전구 두 개가 한 줄로 이어져 있다. 빨간 화살표가 전지의 (+)극에서 나와 회로를 따라 (-)극으로 들어가는 전류의 방향을 나타내고, 아래쪽 도선의 파란 동그라미(전자)는 반대 방향을 가리키는 화살표와 함께 있다.",
+            "caption": "전류는 (+)극에서 (-)극으로, 전자는 (-)극에서 (+)극으로 움직여.",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M60 60 L420 60 L420 240 L60 240 Z",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 30,
+                "y": 128,
+                "w": 60,
+                "h": 44,
+                "fill": "white",
+                "stroke": "none"
+              },
+              {
+                "kind": "line",
+                "x1": 38,
+                "y1": 142,
+                "x2": 82,
+                "y2": 142,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 48,
+                "y1": 158,
+                "x2": 72,
+                "y2": 158,
+                "stroke": "ink",
+                "width": 7
+              },
+              {
+                "kind": "circle",
+                "cx": 180,
+                "cy": 60,
+                "r": 20,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M172 64 Q180 48 188 64",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 60,
+                "r": 20,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M292 64 Q300 48 308 64",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 380,
+                "y1": 85,
+                "x2": 380,
+                "y2": 140,
+                "stroke": "blood",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 90,
+                "y1": 85,
+                "x2": 140,
+                "y2": 85,
+                "stroke": "blood",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "circle",
+                "cx": 150,
+                "cy": 240,
+                "r": 13,
+                "fill": "#bfdbfe",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 150,
+                "y": 240,
+                "text": "-",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 220,
+                "cy": 240,
+                "r": 13,
+                "fill": "#bfdbfe",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 220,
+                "y": 240,
+                "text": "-",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 290,
+                "cy": 240,
+                "r": 13,
+                "fill": "#bfdbfe",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 290,
+                "y": 240,
+                "text": "-",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 265,
+                "x2": 400,
+                "y2": 265,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 9.0,
+                "y": 94,
+                "w": 32,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 25,
+                "y": 110,
+                "text": "+",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 9.0,
+                "y": 174,
+                "w": 32,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 25,
+                "y": 190,
+                "text": "-",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 260.0,
+                "y": 14,
+                "w": 200,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 30,
+                "text": "전류: (+)극 → (-)극",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 95.0,
+                "y": 266,
+                "w": 150,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 170,
+                "y": 282,
+                "text": "전자는 반대로",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "전류의 단위는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "A(암페어)",
+              "V(볼트)",
+              "Ω(옴)"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "전류의 세기 단위야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "meter-connect"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "전지에 연결된 도선 속에서 전자가 이동하는 방향은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "(-)극에서 (+)극 쪽",
+              "(+)극에서 (-)극 쪽",
+              "움직이지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "전류의 방향과 반대야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "current-dir"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "0.3 A는 몇 mA일까?",
+          "answer": {
+            "kind": "number",
+            "value": 300
+          },
+          "hints": [
+            "1 A = 1000 mA야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 30,
+              "misconception": "meter-connect"
+            },
+            {
+              "value": 3,
+              "misconception": "meter-connect"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**전압과 측정**: **전압**은 회로에 전류를 흐르게 하는 능력이고 단위는 **V(볼트)**야. 물 흐름에 비유하면 **펌프는 전지**, **물의 흐름은 전류**, **물의 높이 차(수압)는 전압**, **물레방아는 전구**, **파이프는 전선**이야. **전류계는 재려는 곳에 직렬로**, **전압계는 재려는 부분의 양 끝에 병렬로** 연결하고, 두 계기 모두 (+)단자를 전지의 (+)극 쪽에 이어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "물 흐름 모형과 전기 회로. 왼쪽 물 흐름 모형에서 펌프가 물을 높은 곳으로 올리고, 물이 파이프를 따라 내려오며 물레방아를 돌린다. 오른쪽 전기 회로에서 전지, 전선, 전구가 같은 자리에 있다.",
+            "caption": "펌프는 전지, 물의 흐름은 전류, 물레방아는 전구에 해당해.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 40,
+                "w": 200,
+                "h": 220,
+                "fill": "white",
+                "stroke": "ink-soft",
+                "rx": 10
+              },
+              {
+                "kind": "rect",
+                "x": 260,
+                "y": 40,
+                "w": 200,
+                "h": 220,
+                "fill": "white",
+                "stroke": "ink-soft",
+                "rx": 10
+              },
+              {
+                "kind": "path",
+                "d": "M60 220 L60 80 L180 80 L180 220 Z",
+                "stroke": "water-deep",
+                "width": 8
+              },
+              {
+                "kind": "circle",
+                "cx": 60,
+                "cy": 190,
+                "r": 20,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 180,
+                "cy": 150,
+                "r": 26,
+                "fill": "#fde68a",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 160,
+                "y1": 150,
+                "x2": 200,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 130,
+                "x2": 180,
+                "y2": 170,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 90,
+                "y1": 66,
+                "x2": 150,
+                "y2": 66,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "path",
+                "d": "M300 220 L300 80 L420 80 L420 220 Z",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 270,
+                "y": 148,
+                "w": 60,
+                "h": 44,
+                "fill": "white",
+                "stroke": "none"
+              },
+              {
+                "kind": "line",
+                "x1": 278,
+                "y1": 162,
+                "x2": 322,
+                "y2": 162,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 288,
+                "y1": 178,
+                "x2": 312,
+                "y2": 178,
+                "stroke": "ink",
+                "width": 7
+              },
+              {
+                "kind": "circle",
+                "cx": 420,
+                "cy": 150,
+                "r": 20,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M412 154 Q420 138 428 154",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 66,
+                "x2": 390,
+                "y2": 66,
+                "stroke": "blood",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 30.0,
+                "y": 224,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 240,
+                "text": "펌프",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 110.0,
+                "y": 184,
+                "w": 100,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 160,
+                "y": 200,
+                "text": "물레방아",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 65.0,
+                "y": 94,
+                "w": 110,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 110,
+                "text": "물의 흐름",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 270.0,
+                "y": 224,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 240,
+                "text": "전지",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 390.0,
+                "y": 184,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 200,
+                "text": "전구",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 330.0,
+                "y": 94,
+                "w": 60,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 110,
+                "text": "전류",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 55.0,
+                "y": 6,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 22,
+                "text": "물 흐름 모형",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 305.0,
+                "y": 6,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 22,
+                "text": "전기 회로",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "물 흐름 모형에서 전압에 해당하는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물의 높이 차",
+              "물의 흐름",
+              "물레방아"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "물을 흐르게 하는 원인이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "current-used"
+            },
+            {
+              "value": 2,
+              "misconception": "current-used"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "전구에 걸리는 전압을 재려면 전압계를 어떻게 연결할까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전구의 양 끝에 병렬로",
+              "전구와 한 줄로 직렬로",
+              "전지에서 떼어 따로"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "전구와 나란히 이어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "meter-connect"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "물 흐름 모형으로 전지, 전류, 전압, 전구의 관계를 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "펌프를 전지에 비유했나요?",
+              "물의 흐름은 전류, 높이 차는 전압이라고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 전류는 줄어들까?** 전구 두 개를 한 줄로 이은 회로에서 전류계를 세 곳에 차례로 놓고 전류를 쟀어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "전류 측정 위치. 전지와 전구 두 개를 한 줄로 이은 회로에 전류계를 놓을 세 곳 A, B, C가 표시되어 있다. A는 전지 (+)극 바로 뒤, B는 두 전구 사이, C는 전지 (-)극 바로 앞이다.",
+            "caption": "전구를 지나기 전과 지난 뒤의 전류를 비교해.",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M60 60 L420 60 L420 240 L60 240 Z",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 30,
+                "y": 128,
+                "w": 60,
+                "h": 44,
+                "fill": "white",
+                "stroke": "none"
+              },
+              {
+                "kind": "line",
+                "x1": 38,
+                "y1": 142,
+                "x2": 82,
+                "y2": 142,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 48,
+                "y1": 158,
+                "x2": 72,
+                "y2": 158,
+                "stroke": "ink",
+                "width": 7
+              },
+              {
+                "kind": "circle",
+                "cx": 180,
+                "cy": 60,
+                "r": 20,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M172 64 Q180 48 188 64",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 320,
+                "cy": 60,
+                "r": 20,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M312 64 Q320 48 328 64",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 9.0,
+                "y": 94,
+                "w": 32,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 25,
+                "y": 110,
+                "text": "+",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 9.0,
+                "y": 174,
+                "w": 32,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 25,
+                "y": 190,
+                "text": "-",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 95,
+                "cy": 60,
+                "r": 19,
+                "fill": "white",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 95,
+                "y": 60,
+                "text": "A",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 250,
+                "cy": 60,
+                "r": 19,
+                "fill": "white",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 60,
+                "text": "B",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 95,
+                "cy": 240,
+                "r": 19,
+                "fill": "white",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 95,
+                "y": 240,
+                "text": "C",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 120.0,
+                "y": 159,
+                "w": 260,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 175,
+                "text": "전류계를 A, B, C에 차례로",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "기록표에서 두 전구 사이 B에서 잰 전류는 몇 mA일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "전구 두 개를 한 줄로 이은 회로의 세 곳에서 잰 전류 (예시)",
+              "headers": [
+                "전류계를 놓은 곳",
+                "A (전지 (+)극 바로 뒤)",
+                "B (두 전구 사이)",
+                "C (전지 (-)극 바로 앞)"
+              ],
+              "rows": [
+                [
+                  "읽은 전류(mA)",
+                  "200",
+                  "200",
+                  "200"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 200
+          },
+          "hints": [
+            "B 칸을 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 100,
+              "misconception": "current-used"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "기록표로 알 수 있는 것은?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "전구 두 개를 한 줄로 이은 회로의 세 곳에서 잰 전류 (예시)",
+              "headers": [
+                "전류계를 놓은 곳",
+                "A (전지 (+)극 바로 뒤)",
+                "B (두 전구 사이)",
+                "C (전지 (-)극 바로 앞)"
+              ],
+              "rows": [
+                [
+                  "읽은 전류(mA)",
+                  "200",
+                  "200",
+                  "200"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "한 줄로 이은 회로에서 전류는 어디서나 같다",
+              "전류는 전구를 지날 때마다 줄어든다",
+              "전류는 (-)극 쪽에서 가장 세다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "세 값을 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "current-used"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "기록표의 전류를 A 단위로 나타내면?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "전구 두 개를 한 줄로 이은 회로의 세 곳에서 잰 전류 (예시)",
+              "headers": [
+                "전류계를 놓은 곳",
+                "A (전지 (+)극 바로 뒤)",
+                "B (두 전구 사이)",
+                "C (전지 (-)극 바로 앞)"
+              ],
+              "rows": [
+                [
+                  "읽은 전류(mA)",
+                  "200",
+                  "200",
+                  "200"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "0.2 A",
+              "2 A",
+              "20 A"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "1000 mA = 1 A야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "meter-connect"
+            },
+            {
+              "value": 2,
+              "misconception": "meter-connect"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 전류와 전압의 성질로 회로를 설명해 봐."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "전류계와 전압계의 연결. 전지와 전구가 이어진 회로에서 전류계 A는 전구와 한 줄로 이어져 있고, 전압계 V는 전구의 양 끝에 나란히 이어져 있다.",
+            "caption": "전류계는 길 위에, 전압계는 양 끝에 연결해.",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M60 80 L420 80 L420 240 L60 240 Z",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M220 80 L220 30 L360 30 L360 80",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 30,
+                "y": 138,
+                "w": 60,
+                "h": 44,
+                "fill": "white",
+                "stroke": "none"
+              },
+              {
+                "kind": "line",
+                "x1": 38,
+                "y1": 152,
+                "x2": 82,
+                "y2": 152,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 48,
+                "y1": 168,
+                "x2": 72,
+                "y2": 168,
+                "stroke": "ink",
+                "width": 7
+              },
+              {
+                "kind": "circle",
+                "cx": 290,
+                "cy": 80,
+                "r": 20,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M282 84 Q290 68 298 84",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 290,
+                "cy": 30,
+                "r": 19,
+                "fill": "white",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 290,
+                "y": 30,
+                "text": "V",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 160,
+                "cy": 80,
+                "r": 19,
+                "fill": "white",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 160,
+                "y": 80,
+                "text": "A",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 9.0,
+                "y": 104,
+                "w": 32,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 25,
+                "y": 120,
+                "text": "+",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 9.0,
+                "y": 184,
+                "w": 32,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 25,
+                "y": 200,
+                "text": "-",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 90.0,
+                "y": 124,
+                "w": 140,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 160,
+                "y": 140,
+                "text": "전류계: 직렬",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 260.0,
+                "y": 134,
+                "w": 140,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 150,
+                "text": "전압계: 병렬",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 75.0,
+                "y": 264,
+                "w": 330,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 280,
+                "text": "두 계기 모두 (+)단자를 (+)극 쪽에",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "전류계를 회로에 연결하는 방법으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "재려는 곳에 직렬로 연결한다",
+              "전구의 양 끝에 병렬로 연결한다",
+              "전지의 두 극에 바로 연결한다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "전류가 전류계를 지나가야 해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "meter-connect"
+            },
+            {
+              "value": 2,
+              "misconception": "meter-connect"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "전류의 세기를 짐작하기 어려울 때 처음 연결할 전류계의 (-)단자는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "가장 큰 값(5 A) 단자",
+              "가장 작은 값(50 mA) 단자",
+              "아무 단자나"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "바늘이 넘치지 않게 해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "meter-connect"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "전지 하나에 전구를 이었을 때보다 같은 전지 두 개를 한 줄로 이었을 때 전구가 더 밝아. 그 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전압이 커져 전류가 더 세게 흘러서",
+              "전자가 전구에서 덜 쓰여서",
+              "전류의 방향이 바뀌어서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "물의 높이 차가 커진 것과 같아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "current-used"
+            },
+            {
+              "value": 2,
+              "misconception": "current-dir"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "물 흐름 모형에서 물레방아에 해당하는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전구",
+              "전지",
+              "전류"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "물의 흐름으로 일을 하는 곳이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "current-used"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "전류계의 바늘이 0 아래쪽(왼쪽)으로 움직였어. 그 까닭으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "(+)단자와 (-)단자를 반대로 연결해서",
+              "전류가 너무 약해서",
+              "전구가 꺼져서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "전류가 단자에 거꾸로 들어갔어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "meter-connect"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "전류와 전압을 물 흐름 말고 다른 것(예: 놀이공원의 미끄럼틀)에 비유하는 모형을 만들어 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "전지, 전류, 전압, 전구에 해당하는 것을 정했나요?",
+              "모형의 한계도 한 가지 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "전구가 하나 끊어지면 다른 전구도 꺼지는 장식 전구가 있어. 그 까닭과 더 좋은 연결 방법을 생각해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "한 줄로 이어져 전류의 길이 끊긴다고 썼나요?",
+              "다른 연결 방법을 제안했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 전류가 흐를 때 전자는 생각보다 **아주 천천히** 움직여. 그런데도 스위치를 켜자마자 전구가 켜지는 것은 도선 속에 전자가 이미 가득 차 있어서, 전지가 연결되는 순간 **도선 전체의 전자가 한꺼번에** 움직이기 시작하기 때문이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "도선 속 전자. 긴 도선 속이 전자를 뜻하는 파란 동그라미로 빈틈없이 차 있고, 1/2 스위치를 켜기 전에는 그대로 있다. 2/2 스위치를 켜자 모든 전자 위에 같은 쪽을 가리키는 화살표가 생겨 한꺼번에 움직이기 시작한다.",
+            "caption": "전자는 느리게 움직여도 도선 전체에서 한꺼번에 움직여서 전구가 바로 켜져.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 120,
+                "w": 440,
+                "h": 60,
+                "fill": "#f1f5f9",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 50,
+                "cy": 150,
+                "r": 13,
+                "fill": "#bfdbfe",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 50,
+                "y": 150,
+                "text": "-",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 88,
+                "cy": 150,
+                "r": 13,
+                "fill": "#bfdbfe",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 88,
+                "y": 150,
+                "text": "-",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 126,
+                "cy": 150,
+                "r": 13,
+                "fill": "#bfdbfe",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 126,
+                "y": 150,
+                "text": "-",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 164,
+                "cy": 150,
+                "r": 13,
+                "fill": "#bfdbfe",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 164,
+                "y": 150,
+                "text": "-",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 202,
+                "cy": 150,
+                "r": 13,
+                "fill": "#bfdbfe",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 202,
+                "y": 150,
+                "text": "-",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 150,
+                "r": 13,
+                "fill": "#bfdbfe",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 150,
+                "text": "-",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 278,
+                "cy": 150,
+                "r": 13,
+                "fill": "#bfdbfe",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 278,
+                "y": 150,
+                "text": "-",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 316,
+                "cy": 150,
+                "r": 13,
+                "fill": "#bfdbfe",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 316,
+                "y": 150,
+                "text": "-",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 354,
+                "cy": 150,
+                "r": 13,
+                "fill": "#bfdbfe",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 354,
+                "y": 150,
+                "text": "-",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 392,
+                "cy": 150,
+                "r": 13,
+                "fill": "#bfdbfe",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 392,
+                "y": 150,
+                "text": "-",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 430,
+                "cy": 150,
+                "r": 13,
+                "fill": "#bfdbfe",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 430,
+                "y": 150,
+                "text": "-",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 200,
+                "x2": 70,
+                "y2": 200,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 116,
+                "y1": 200,
+                "x2": 146,
+                "y2": 200,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 192,
+                "y1": 200,
+                "x2": 222,
+                "y2": 200,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 268,
+                "y1": 200,
+                "x2": 298,
+                "y2": 200,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 344,
+                "y1": 200,
+                "x2": 374,
+                "y2": 200,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 420,
+                "y1": 200,
+                "x2": 450,
+                "y2": 200,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 130.0,
+                "y": 44,
+                "w": 220,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "도선 속은 전자로 가득",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 120.0,
+                "y": 234,
+                "w": 240,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 250,
+                "text": "한꺼번에 움직이기 시작",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "켜기 전",
+              "켠 순간"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "스위치를 켜면 멀리 있는 전구도 곧바로 켜지는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "도선 속 전자가 한꺼번에 움직이기 시작해서",
+              "전자가 빛의 빠르기로 달려가서",
+              "전지에서 빛이 나와서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "도선은 이미 전자로 차 있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "current-dir"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "전구를 지난 뒤에도 전류가 줄어들지 않는다면, 전구에서 쓰이는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전자가 가진 에너지",
+              "전자 자체",
+              "전류의 방향"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "전자의 수는 그대로야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "current-used"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "개구리 다리와 볼타의 전지",
+      "md": "1780년대 이탈리아의 갈바니는 개구리 다리가 두 금속에 닿으면 움찔거리는 것을 보고 동물 몸속에 전기가 있다고 생각했어. 볼타는 다르게 생각해 두 금속 사이에서 전기가 생긴다고 보았지. 1800년 볼타는 아연판과 구리판 사이에 소금물에 적신 천을 끼워 쌓아 처음으로 전류를 계속 흘리는 전지를 만들었고, 전압의 단위 V(볼트)는 그의 이름에서 왔어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "집의 전기를 책임지는 전기 기사",
+      "md": "전기 기사는 건물에 전선을 깔고, 전류계와 전압계로 회로가 안전한지 확인해. 콘센트마다 알맞은 전압이 걸리는지, 전선에 너무 센 전류가 흐르지 않는지 재고, 문제가 생기면 전기를 차단하는 장치를 점검해.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "current-dir",
+      "description": "전류의 방향과 전자가 이동하는 방향을 같게 생각함",
+      "hint": "전류는 (+)극에서 (-)극으로 흐른다고 정했고, 전자는 그 반대인 (-)극에서 (+)극으로 이동한다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "current-used",
+      "description": "전류가 전구를 지나면서 쓰여 줄어든다고 생각하거나 전압과 전류를 혼동함",
+      "hint": "한 줄로 이은 회로에서 전류는 어디서나 같고, 전구에서 쓰이는 것은 전자의 에너지라는 것과 전압은 전류를 흐르게 하는 능력이라는 것을 떠올리게 한다."
+    },
+    {
+      "id": "meter-connect",
+      "description": "전류계와 전압계의 연결 방법이나 단위를 혼동함",
+      "hint": "전류계는 직렬, 전압계는 병렬로 연결하고, 전류는 A(1 A = 1000 mA), 전압은 V로 나타낸다는 것을 떠올리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **기록 읽기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "기록표에서 세 곳의 전류를 비교한 결과는?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "전구 두 개를 한 줄로 이은 회로의 세 곳에서 잰 전류 (예시)",
+                "headers": [
+                  "전류계를 놓은 곳",
+                  "A (전지 (+)극 바로 뒤)",
+                  "B (두 전구 사이)",
+                  "C (전지 (-)극 바로 앞)"
+                ],
+                "rows": [
+                  [
+                    "읽은 전류(mA)",
+                    "200",
+                    "200",
+                    "200"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "모두 같다",
+                "A가 가장 크다",
+                "C가 가장 크다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "세 칸을 봐.",
+              "값이 모두 200이야.",
+              "모두 같아."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "current-used"
+              },
+              {
+                "value": 2,
+                "misconception": "current-used"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "세 곳 모두 200 mA로 **같아**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "기록표의 회로에서 전류계를 C 대신 전지 바로 옆 다른 곳에 놓아도 전류는 몇 mA일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "전구 두 개를 한 줄로 이은 회로의 세 곳에서 잰 전류 (예시)",
+                "headers": [
+                  "전류계를 놓은 곳",
+                  "A (전지 (+)극 바로 뒤)",
+                  "B (두 전구 사이)",
+                  "C (전지 (-)극 바로 앞)"
+                ],
+                "rows": [
+                  [
+                    "읽은 전류(mA)",
+                    "200",
+                    "200",
+                    "200"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 200
+            },
+            "hints": [
+              "한 줄로 이은 회로야.",
+              "어디서나 같아.",
+              "200 mA야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 100,
+                "misconception": "current-used"
+              }
+            ],
+            "tags": [
+              "predict"
+            ],
+            "solution": "한 줄 회로라 어디서나 **200** mA야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "기록표의 전류를 A 단위로 바꾸면 몇 A일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "전구 두 개를 한 줄로 이은 회로의 세 곳에서 잰 전류 (예시)",
+                "headers": [
+                  "전류계를 놓은 곳",
+                  "A (전지 (+)극 바로 뒤)",
+                  "B (두 전구 사이)",
+                  "C (전지 (-)극 바로 앞)"
+                ],
+                "rows": [
+                  [
+                    "읽은 전류(mA)",
+                    "200",
+                    "200",
+                    "200"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 0.2
+            },
+            "hints": [
+              "1000 mA = 1 A야.",
+              "200 ÷ 1000",
+              "0.2 A야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 2,
+                "misconception": "meter-connect"
+              }
+            ],
+            "tags": [
+              "measure"
+            ],
+            "solution": "200 ÷ 1000 = **0.2** A야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **계기 다루기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "전류계의 (-)단자가 500 mA에 연결되어 있고 바늘이 눈금의 절반(250 표시)을 가리켜. 전류는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "250 mA",
+                "2.5 A",
+                "25 mA"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "연결한 단자의 최댓값을 기준으로 읽어.",
+              "500 mA 단자의 눈금이야.",
+              "250 mA야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "meter-connect"
+              },
+              {
+                "value": 2,
+                "misconception": "meter-connect"
+              }
+            ],
+            "tags": [
+              "measure"
+            ],
+            "solution": "500 mA 단자의 눈금이므로 **250 mA**야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "전압계를 실수로 전구와 한 줄로 직렬 연결했어. 어떻게 될까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "전류가 거의 흐르지 않아 전구가 켜지지 않는다",
+                "전구가 더 밝아진다",
+                "전압계가 전류를 잰다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "전압계는 전류를 거의 흘려보내지 않아.",
+              "회로를 막은 것과 같아.",
+              "전구가 켜지지 않아."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 2,
+                "misconception": "meter-connect"
+              }
+            ],
+            "tags": [
+              "predict"
+            ],
+            "solution": "전압계는 전류를 거의 흘리지 않아 **전구가 켜지지 않아**."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "전구에 걸린 전압과 전구로 흐르는 전류를 함께 재려고 해. 알맞은 연결은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "전류계는 전구와 직렬, 전압계는 전구와 병렬",
+                "전류계는 전구와 병렬, 전압계는 전구와 직렬",
+                "둘 다 전구와 직렬"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "전류계는 길 위에 놓아.",
+              "전압계는 양 끝에 대.",
+              "직렬과 병렬이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "meter-connect"
+              },
+              {
+                "value": 2,
+                "misconception": "meter-connect"
+              }
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**전류계는 직렬, 전압계는 병렬**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **모형 추리**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "물 흐름 모형에서 펌프를 더 세게 돌리면 물의 흐름이 빨라지는 것처럼, 전기 회로에서는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "전압이 커지면 전류가 세진다",
+                "전압이 커지면 전류가 약해진다",
+                "전압과 전류는 상관없다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "펌프는 전지야.",
+              "높이 차가 커져.",
+              "전류가 세져."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "current-used"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "**전압이 커지면 전류가 세져**."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "전구의 필라멘트 속을 지나는 전자가 이동하는 방향은 전류의 방향과 비교해 어떨까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "반대이다",
+                "같다",
+                "필라멘트에서는 멈춘다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "전자는 (-)극에서 나와.",
+              "전류는 (+)극에서 나와.",
+              "반대야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "current-dir"
+              }
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "전자는 전류와 **반대 방향**으로 움직여."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "물 흐름 모형에서 밸브를 잠그면 물이 멈춰. 전기 회로에서 밸브에 해당하는 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "스위치",
+                "전구",
+                "전지"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "흐름을 끊고 잇는 것이야.",
+              "열고 닫을 수 있어.",
+              "스위치야."
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "흐름을 끊고 잇는 **스위치**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "다음 개념에서 전류를 방해하는 저항과 옴의 법칙을 알아봐."
+    }
+  }
+}
