@@ -132,7 +132,8 @@ export type MapNode = {
 export type MapGroup = { key: string; label: string; section: { key: string; label: string }; nodes: MapNode[] };
 
 /** 개념 지도: 교육과정 순서대로, 학년·영역별로 묶고 과목·학교급 제목을 단다 */
-export function buildConceptMap(progress: NodeProgress[], nodes: ConceptNode[], order: string[], now: Date): MapGroup[] {
+/** only: 보여 줄 개념 id (T112, 고른 학교급). 잠금·선수 이름은 전체 nodes 로 계산한다 */
+export function buildConceptMap(progress: NodeProgress[], nodes: ConceptNode[], order: string[], now: Date, only?: Set<string>): MapGroup[] {
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const prog = new Map(progress.map((p) => [p.nodeId, p]));
   const mastered = (id: string) => {
@@ -143,7 +144,7 @@ export function buildConceptMap(progress: NodeProgress[], nodes: ConceptNode[], 
   const groups: MapGroup[] = [];
   for (const id of order) {
     const node = byId.get(id);
-    if (!node) continue;
+    if (!node || (only && !only.has(id))) continue;
     const p = prog.get(id);
     const status = p?.status ?? (node.prerequisites.every(mastered) ? "learning" : "locked");
     const currentStage = p?.currentStage ?? "concept";

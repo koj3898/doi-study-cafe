@@ -61,3 +61,22 @@ test("아이 로그인 화면: PIN 4자리를 눌러야 들어가기가 켜진�
   await page.getByRole("button", { name: "지우기" }).click();
   await expect(enter).toBeDisabled();
 });
+
+test("T112 과목 탭 → 학교급: 중등을 고르면 중등 기준으로 보여 주고, 다음에도 기억한다", async ({ page }) => {
+  await page.goto("/");
+  const subjects = page.getByRole("navigation", { name: "과목" });
+  await expect(subjects.getByRole("button", { name: "수학" })).toHaveAttribute("aria-pressed", "true");
+  await expect(subjects.getByRole("button", { name: "과학: 준비 중" })).toBeDisabled();
+  const schools = page.getByRole("navigation", { name: "학교급" });
+  await expect(schools.getByRole("button", { name: "초등" })).toHaveAttribute("aria-pressed", "true");
+  await expect(schools.getByRole("button", { name: "고등: 준비 중" })).toBeDisabled();
+  await schools.getByRole("button", { name: "중등" }).click();
+  await expect(page).toHaveURL(/\?subject=math&school=middle$/);
+  await expect(page.getByRole("navigation", { name: "학교급" }).getByRole("button", { name: "중등" })).toHaveAttribute("aria-pressed", "true");
+  // 처음 시작한 아이는 초등 개념을 익혀야 중등이 열린다
+  await expect(page.getByRole("region", { name: "아직 열리지 않음" })).toContainText("중등 개념은 앞에서 배우는 개념을 익히면 하나씩 열려요");
+  await expect(page.getByRole("button", { name: /시작/ })).toBeDisabled();
+  // 주소 없이 다시 와도 이 기기에서 고른 중등이 열린다
+  await page.goto("/progress");
+  await expect(page.getByRole("region", { name: "개념 지도" }).getByText("중1 · 수와 연산")).toBeVisible();
+});
