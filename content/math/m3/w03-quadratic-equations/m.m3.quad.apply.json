@@ -1,0 +1,565 @@
+{
+  "id": "m.m3.quad.apply",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "change-relation",
+  "title": "이차방정식의 활용",
+  "summary": "문제의 조건을 미지수 x를 써서 이차방정식으로 나타내 풀고, 구한 해 중에서 문제의 조건(자연수, 길이는 양수 등)에 맞는 것만 답으로 고른다.",
+  "prerequisites": [
+    "m.m3.quad.solve"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "구한 해가 **문제의 조건에 맞는지** 꼭 확인해. 길이나 사람 수는 음수가 될 수 없어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "어떤 자연수의 제곱에서 그 수를 뺐더니 30이 됐어. 이 자연수는 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "x² − x = 30.",
+            "(x − 6)(x + 5) = 0."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -5,
+              "misconception": "ignore-condition"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "연속하는 두 자연수의 제곱의 합이 41일 때 두 수 중 큰 수는 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "x² + (x + 1)² = 41."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "가로가 세로의 2배인 직사각형의 넓이가 72 cm²야. 세로의 길이는 몇 cm일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "2x² = 72."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -6,
+              "misconception": "ignore-condition"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "공식으로 나타낸 수에 조건을 넣어 이차방정식을 세워 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "n각형의 대각선은 $\\frac{n(n - 3)}{2}$개야. 대각선이 35개인 다각형은 몇 각형일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "n(n − 3) = 70.",
+            "(n − 10)(n + 7) = 0."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -7,
+              "misconception": "ignore-condition"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "1부터 n까지 자연수의 합은 $\\frac{n(n + 1)}{2}$야. 합이 78이 되는 n은 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "n(n + 1) = 156."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "활용 문제에서 이차방정식의 해를 모두 답으로 쓰면 안 되는 까닭을 넓이 문제를 예로 들어 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "이차방정식의 해가 두 개 나올 수 있다고 했나요?",
+              "길이처럼 음수가 될 수 없는 해는 버린다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "땅에 길을 내거나 공을 던지는 상황을 식으로 나타내 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "가로 12 m, 세로 10 m인 땅에 폭이 같은 길을 가로와 세로로 하나씩 냈더니 남은 땅의 넓이가 80 m²야. 길의 폭은 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "길을 한쪽으로 모으면 남은 땅은 (12 − x)(10 − x).",
+            "x² − 22x + 40 = 0."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20,
+              "misconception": "ignore-condition"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "지면에서 쏘아 올린 공의 t초 뒤 높이가 (30t − 5t²) m야. 공이 다시 지면에 떨어지는 것은 몇 초 뒤일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "30t − 5t² = 0.",
+            "5t(6 − t) = 0, t > 0."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "정사각형 종이의 네 귀퉁이에서 한 변이 2 cm인 정사각형을 잘라 내고 접어 뚜껑 없는 상자를 만들었더니 밑넓이가 36 cm²야. 처음 종이의 한 변은 몇 cm일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "밑면의 한 변은 x − 4.",
+            "(x − 4)² = 36."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -2,
+              "misconception": "ignore-condition"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "조건을 빠짐없이 식에 담고, 답이 조건에 맞는지 확인해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "연속하는 세 자연수에서 가장 큰 수의 제곱이 나머지 두 수의 제곱의 합과 같아. 가장 큰 수는 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "가운데 수를 n 이라 해: (n + 1)² = (n − 1)² + n².",
+            "n² − 4n = 0."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "어떤 양수 x에 3을 더해 제곱했더니 x의 10배보다 9만큼 컸어. x의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "(x + 3)² = 10x + 9.",
+            "x² − 4x = 0."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "둘레가 26 cm이고 넓이가 40 cm²인 직사각형의 긴 변의 길이는 몇 cm일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "한 변을 x 라 하면 다른 변은 13 − x.",
+            "x(13 − x) = 40."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "몇 명의 학생이 서로 한 번씩 악수했더니 악수는 모두 45번이었어. 학생은 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "n(n − 1) ÷ 2 = 45."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -9,
+              "misconception": "ignore-condition"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "직각삼각형의 세 변의 길이가 x, x + 7, x + 8일 때 x의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "가장 긴 변은 x + 8.",
+            "x² + (x + 7)² = (x + 8)².",
+            "x² − 2x − 15 = 0."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -3,
+              "misconception": "ignore-condition"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "자릿수나 잘못 계산한 상황도 이차방정식으로 풀 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "두 자리 자연수에서 십의 자리 숫자는 일의 자리 숫자보다 2 작고, 이 수는 두 숫자의 곱의 3배와 같아. 이 자연수는 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "십의 자리를 a 라 하면 10a + (a + 2) = 3a(a + 2).",
+            "3a² − 5a − 2 = 0."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "어떤 양수를 제곱해야 할 것을 잘못하여 2배를 했더니 원래 결과보다 24만큼 작았어. 그 수는 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "x² − 2x = 24."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **수와 넓이**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "연속하는 두 짝수의 곱이 168일 때 두 수의 합은 얼마일까? (두 수는 자연수)",
+            "answer": {
+              "kind": "number",
+              "value": 26
+            },
+            "hints": [
+              "두 수를 x, x + 2 라 해.",
+              "x² + 2x − 168 = 0.",
+              "(x − 12)(x + 14) = 0."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "12 와 14 이니 합은 **26**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "어떤 자연수와 그 수보다 5 큰 수의 곱이 84일 때 그 자연수는 무엇일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "x(x + 5) = 84.",
+              "(x − 7)(x + 12) = 0.",
+              "x > 0."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "x = **7**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "가로 20 m, 세로 15 m인 직사각형 땅의 가운데에 폭이 같은 십자 모양 길을 냈더니 길의 넓이가 66 m²야. 길의 폭은 몇 m일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "길의 넓이는 20x + 15x − x².",
+              "x² − 35x + 66 = 0.",
+              "(x − 2)(x − 33) = 0, x < 15."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "폭은 **2** m."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **식 세우기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "n각형의 대각선의 수가 변의 수의 3배일 때 n의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "n(n − 3) ÷ 2 = 3n.",
+              "n − 3 = 6.",
+              "n = 9."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "n = **9**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "쏘아 올린 공의 t초 뒤 높이가 (40t − 5t²) m야. 공의 높이가 60 m 이상인 시간은 몇 초 동안일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "40t − 5t² = 60 인 시각을 먼저 구해.",
+              "t² − 8t + 12 = 0 이라 t = 2, 6.",
+              "두 시각 사이에 60 m 이상이야."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "2초부터 6초까지 **4**초 동안."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "어떤 리그에서 모든 팀이 서로 두 번씩 경기했더니 모두 90경기였어. 팀은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "팀 수를 n 이라 하면 n(n − 1) = 90.",
+              "(n − 10)(n + 9) = 0.",
+              "n > 0."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "**10**팀."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **조건 따지기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "각 자리 숫자의 합이 10이고 곱이 21인 두 자리 자연수 중 큰 것은 무엇일까?",
+            "answer": {
+              "kind": "number",
+              "value": 73
+            },
+            "hints": [
+              "두 숫자를 a, 10 − a 라 해.",
+              "a(10 − a) = 21 이라 a = 3, 7.",
+              "37 과 73."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "큰 것은 **73**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "1부터 n까지 자연수의 합이 처음으로 200을 넘게 되는 n은 무엇일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "n(n + 1) ÷ 2 > 200.",
+              "n(n + 1) > 400.",
+              "19 × 20 = 380, 20 × 21 = 420."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "n = **20** 일 때 합이 210."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "짧은 변이 1인 직사각형에서 짧은 변을 한 변으로 하는 정사각형을 잘라 냈더니 남은 직사각형이 처음 직사각형과 닮음이야. 긴 변의 길이를 $\\frac{a + \\sqrt{b}}{2}$로 나타낼 때 a + b의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "긴 변을 x 라 하면 x : 1 = 1 : (x − 1).",
+              "x² − x − 1 = 0.",
+              "근의 공식으로 x > 0 인 해를 구해."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "x = (1 + √5) ÷ 2 이니 a + b = **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "포물선을 그리는 공",
+      "md": "던진 공의 높이는 시간에 대한 이차식으로 나타나. 공이 특정 높이를 지나는 때는 올라갈 때와 내려올 때 두 번이라서 이차방정식의 해도 두 개가 나와.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "황금 직사각형 찾기",
+      "md": "신용카드나 책의 가로세로 길이를 재어 긴 변 ÷ 짧은 변을 계산해 봐. x² − x − 1 = 0 의 양수 해 약 1.618 에 가까운 물건이 있을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "ignore-condition",
+      "description": "이차방정식의 해 중 문제의 조건에 맞지 않는 것을 버리지 않음",
+      "hint": "구한 해를 길이·사람 수 같은 문제 상황에 다시 넣어 말이 되는지 확인하게 한다."
+    }
+  ]
+}
