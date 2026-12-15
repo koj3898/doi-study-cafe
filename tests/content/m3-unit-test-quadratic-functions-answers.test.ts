@@ -236,7 +236,8 @@ describe("T106 중3 이차함수 단원 평가", () => {
       else throw new Error(`${p.id} 정답 형식`);
     }
     expect(Object.keys(checks).length).toBe(allProblems(test).length);
-  });
+    // 모든 경우 대입이 무거워 커버리지 측정 중에는 기본 5초를 넘길 수 있다 (T133)
+  }, 30_000);
 
   it("음수 답에는 부호 입력 안내가 있다", () => {
     for (const p of allProblems(test)) {
