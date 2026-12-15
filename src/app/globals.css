@@ -32,3 +32,15 @@ body {
 
 /* 펜·손가락 조작 시 300ms 지연과 더블탭 확대 방지 */
 button, [role="button"], input { touch-action: manipulation; }
+
+/* 과학 장면 그림 (T116): 장면이 바뀔 때 나타나는 움직임. 움직임 줄이기를 켠 기기에서는 바로 보인다 */
+@keyframes scene-draw-in { to { stroke-dashoffset: 0; } }
+@keyframes scene-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scene-drop-in { from { opacity: 0; transform: translateY(-40px); } to { opacity: 1; transform: translateY(0); } }
+.scene-draw, .scene-draw polyline { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: scene-draw-in 1.4s ease-out forwards; }
+.scene-fade { animation: scene-fade-in 0.8s ease-out both; }
+.scene-drop { animation: scene-drop-in 0.9s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .scene-draw, .scene-draw polyline { animation: none; stroke-dashoffset: 0; stroke-dasharray: none; }
+  .scene-fade, .scene-drop { animation: none; }
+}

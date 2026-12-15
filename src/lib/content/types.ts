@@ -69,8 +69,9 @@ export const THINKING_TAGS: readonly ThinkingTag[] = [
   "data",
 ];
 
-/** data-table: 실험 결과표 (T113 과학). 꺾은선 그래프는 coord-plane 의 xLabel·yLabel·polylines 로 그린다 */
-export type VisualTool = "fraction-bar" | "number-line" | "area-model" | "grid-figure" | "percent-graph" | "coord-plane" | "data-table";
+/** data-table: 실험 결과표 (T113 과학). 꺾은선 그래프는 coord-plane 의 xLabel·yLabel·polylines 로 그린다.
+ * science-scene: 과학 장면 그림 (T116, `src/lib/content/scene.ts`) */
+export type VisualTool = "fraction-bar" | "number-line" | "area-model" | "grid-figure" | "percent-graph" | "coord-plane" | "data-table" | "science-scene";
 export type VisualBlock = { type: "visual"; tool: VisualTool; config?: Record<string, unknown> };
 export type TextBlock = { type: "text"; md: string };
 export type IntroBlock = TextBlock | VisualBlock;

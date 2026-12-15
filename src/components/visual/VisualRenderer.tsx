@@ -8,6 +8,8 @@ import { GridFigure, type GridFigureConfig } from "./GridFigure";
 import { FractionBar, type FractionBarConfig } from "./FractionBar";
 import { NumberLine, type NumberLineConfig } from "./NumberLine";
 import { PercentGraph, type PercentGraphConfig } from "./PercentGraph";
+import { ScienceScene } from "./ScienceScene";
+import type { SceneConfig } from "@/lib/content/scene";
 
 /** 콘텐츠 JSON의 visual 블록을 알맞은 시각 도구로 그린다. */
 export function VisualRenderer({ block, onChange }: { block: VisualBlock; onChange?: (state: unknown) => void }) {
@@ -27,5 +29,7 @@ export function VisualRenderer({ block, onChange }: { block: VisualBlock; onChan
       return <CoordPlane config={config as CoordPlaneConfig} />;
     case "data-table":
       return <DataTable config={config as unknown as DataTableConfig} />;
+    case "science-scene":
+      return <ScienceScene config={config as unknown as SceneConfig} />;
   }
 }

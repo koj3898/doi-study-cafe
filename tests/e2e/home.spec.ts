@@ -93,4 +93,6 @@ test("T114 과학 탭: 과학을 누르면 초등 과학 첫 개념(지층)으�
   const stepper = page.getByTestId("stage-stepper");
   await expect(stepper.locator(":scope > li")).toHaveCount(6);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("지층 · 기본 개념");
+  // T116: 과학 개념은 장면 그림으로 먼저 본다
+  await expect(page.getByTestId("science-scene").first().getByRole("img", { name: /절벽에 진흙층, 모래층/ })).toBeVisible();
 });
