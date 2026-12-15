@@ -1,0 +1,618 @@
+{
+  "id": "m.m3.root.real",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "number-operation",
+  "title": "무리수와 실수",
+  "summary": "분수로 나타낼 수 없는 수, 즉 순환하지 않는 무한소수를 무리수라 하고, 유리수와 무리수를 통틀어 실수라 한다. 실수는 수직선 위의 점과 하나씩 대응하며, 제곱근의 크기는 제곱해서 비교한다.",
+  "prerequisites": [
+    "m.m3.root.meaning",
+    "m.m2.rational.decimal"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "분수로 나타낼 수 없는 수를 **무리수**라 해. √2, √3 처럼 근호 안이 제곱수가 아닌 수는 무리수야. 유리수와 무리수를 합쳐 **실수**라고 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "다음 중 무리수를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$\\sqrt{16}$",
+              "$\\sqrt{12}$",
+              "$0.\\dot{3}$",
+              "$-\\frac{2}{5}$"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "근호를 없앨 수 있는지 확인해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "root-always-irrational"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$\\sqrt{1}, \\sqrt{2}, \\sqrt{3}, \\ldots, \\sqrt{20}$ 중에서 무리수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 16
+          },
+          "hints": [
+            "자연수가 되는 것은 √1, √4, √9, √16."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "root-always-irrational"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "다음 중 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "모든 무리수는 순환소수로 나타낼 수 있다",
+              "실수는 유리수와 무리수로 이루어져 있다",
+              "$\\sqrt{9}$는 무리수이다",
+              "무한소수는 모두 무리수이다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "순환소수는 유리수야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "infinite-decimal-irrational"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "한 변이 1 인 정사각형의 대각선 길이가 √2 야. 이 길이를 컴퍼스로 옮기면 수직선 위에 √2 를 나타낼 수 있어. 두 양수는 제곱해서 크기를 비교해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$\\sqrt{2}$와 $\\sqrt{30}$ 사이에 있는 자연수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "자연수를 제곱해서 2 와 30 사이에 있는지 봐."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "$\\sqrt{7}$은 어느 두 정수 사이에 있을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "1과 2",
+              "2와 3",
+              "3과 4",
+              "6과 8"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "2² = 4, 3² = 9."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "root-between-radicand"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "한 변이 1인 정사각형의 대각선을 이용해 수직선 위에 $\\sqrt{2}$를 나타내는 방법을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "피타고라스 정리로 대각선의 길이가 √2 라고 했나요?",
+              "원점을 중심으로 대각선 길이만큼 원을 그려 수직선과 만나는 점을 찾았나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이로 길이를 정하는 상황에서 길이가 어느 자연수 사이인지 어림해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "넓이가 10 m²인 정사각형 화단의 한 변의 길이는 몇 m와 몇 m 사이일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "2와 3",
+              "3과 4",
+              "4와 5",
+              "10과 11"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "3² = 9, 4² = 16."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "root-between-radicand"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "한 변이 1 m인 정사각형 타일의 대각선의 길이를 $\\sqrt{a}$ m라 할 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "피타고라스 정리: 1² + 1²."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "넓이가 40 cm²인 정사각형의 한 변의 길이보다 작은 자연수 중에서 가장 큰 수는 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "6² = 36, 7² = 49."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "제곱근을 수직선 위에 놓고 크기를 비교하거나 정수 부분을 찾아봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "다음 중 가장 작은 수를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$-\\sqrt{5}$",
+              "$-2$",
+              "$-\\sqrt{3}$",
+              "$-\\frac{5}{2}$"
+            ],
+            "correct": [
+              3
+            ]
+          },
+          "hints": [
+            "음수는 절댓값이 클수록 작아.",
+            "제곱하면 5, 4, 3, 6.25."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "negative-root-order"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$\\sqrt{n}$이 3보다 크고 4보다 작도록 하는 자연수 n은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "9 < n < 16."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$\\sqrt{50}$의 정수 부분은 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "7² = 49, 8² = 64."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "$-\\sqrt{10}$보다 큰 정수 중에서 가장 작은 정수는 무엇일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          },
+          "hints": [
+            "√10 은 3 과 4 사이야.",
+            "−√10 은 −4 와 −3 사이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -4,
+              "misconception": "negative-root-order"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "수직선 위에서 $-\\sqrt{8}$과 $\\sqrt{15}$ 사이에 있는 정수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "−√8 은 −3 과 −2 사이, √15 는 3 과 4 사이야."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "정수 부분과 소수 부분으로 무리수를 나눠 생각해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$\\sqrt{n}$의 정수 부분이 5인 자연수 n은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 11
+          },
+          "hints": [
+            "25 ≤ n < 36."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$\\sqrt{2}$의 소수 부분을 a라 할 때 $(a + 1)^2$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "√2 의 정수 부분은 1 이야.",
+            "a = √2 − 1."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **정수 부분 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$\\sqrt{x}$의 정수 부분이 3인 자연수 x 중에서 가장 큰 수는 무엇일까?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "3 ≤ √x < 4.",
+              "9 ≤ x < 16.",
+              "가장 큰 x 는 15."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**15**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "1부터 50까지의 자연수 n 중에서 $\\sqrt{n}$이 무리수인 것은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 43
+            },
+            "hints": [
+              "제곱수가 아니면 무리수야.",
+              "50 이하 제곱수는 7개.",
+              "50 − 7."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**43**개."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "수직선 위에서 $-\\sqrt{13}$과 $\\sqrt{29}$ 사이에 있는 정수는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "−√13 은 −4 와 −3 사이.",
+              "√29 는 5 와 6 사이.",
+              "−3 부터 5 까지."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**9**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **소수 부분 다루기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "$\\sqrt{5}$의 소수 부분을 a라 할 때 $a(a + 4)$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "√5 의 정수 부분은 2.",
+              "a = √5 − 2, a + 4 = √5 + 2.",
+              "(√5 − 2)(√5 + 2) = 5 − 4."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**1**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$\\sqrt{n}$의 정수 부분이 4인 자연수 n은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "16 ≤ n < 25.",
+              "16 부터 24 까지.",
+              "9개."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**9**개."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "$\\sqrt{1}, \\sqrt{2}, \\ldots, \\sqrt{100}$ 중에서 정수 부분이 짝수인 것은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 45
+            },
+            "hints": [
+              "정수 부분이 k 인 것은 k² 부터 (k+1)² − 1 까지.",
+              "k = 2, 4, 6, 8, 10 일 때를 세.",
+              "5 + 9 + 13 + 17 + 1."
+            ],
+            "tags": [
+              "number-theory",
+              "combinatorics"
+            ],
+            "solution": "**45**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **정수 부분의 합**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "자연수 n에 대해 $\\sqrt{n}$의 정수 부분을 f(n)이라 할 때 f(1) + f(2) + ⋯ + f(30)의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 100
+            },
+            "hints": [
+              "f(n) = 1 인 n 은 1, 2, 3 의 3개.",
+              "f(n) = 2 는 5개, 3 은 7개, 4 는 9개.",
+              "f(n) = 5 는 25 부터 30 까지 6개."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "3 + 10 + 21 + 36 + 30 = **100**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$\\sqrt{n}$의 정수 부분이 3인 자연수 n을 모두 더하면 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 84
+            },
+            "hints": [
+              "9 ≤ n < 16.",
+              "9 + 10 + ⋯ + 15.",
+              "7개의 합."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**84**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "100 이하의 자연수 n 중에서 $\\sqrt{2n}$이 자연수가 되는 n은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "2n 이 제곱수여야 해.",
+              "n = 2m² 꼴.",
+              "m² ≤ 50."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "m = 1 부터 7 까지 **7**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "history",
+      "title": "분수로 나타낼 수 없는 길이",
+      "md": "고대 그리스의 피타고라스 학파는 정사각형의 대각선처럼 분수로 나타낼 수 없는 길이가 있다는 것을 알게 되었어. 이 발견을 히파소스가 했다는 이야기가 전해지지만, 정말 그랬는지는 확실하지 않아.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hippasus"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "수직선 위의 √5",
+      "md": "모눈종이에 가로 2칸, 세로 1칸인 직각삼각형을 그려 빗변의 길이를 구하고, 컴퍼스로 그 길이를 수직선 위로 옮겨 √5 의 자리를 찾아봐. 2 와 3 사이 어디쯤일까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "root-always-irrational",
+      "description": "근호가 있으면 모두 무리수라고 생각함",
+      "hint": "√16 처럼 근호 안이 제곱수이면 근호를 없앨 수 있는지 계산하게 한다."
+    },
+    {
+      "id": "infinite-decimal-irrational",
+      "description": "순환소수도 무한소수이므로 무리수라고 생각함",
+      "hint": "순환소수는 분수로 고칠 수 있으니 유리수라는 것을 0.333… = 1/3 로 확인하게 한다."
+    },
+    {
+      "id": "root-between-radicand",
+      "description": "√a 의 크기를 근호 안의 수 a 근처라고 어림함",
+      "hint": "자연수를 제곱해 a 를 사이에 두는 두 제곱수를 찾게 한다."
+    },
+    {
+      "id": "negative-root-order",
+      "description": "음수끼리 비교할 때 절댓값이 큰 쪽을 큰 수로 봄",
+      "hint": "수직선 위에 점을 찍어 왼쪽에 있는 수가 더 작다는 것을 확인하게 한다."
+    }
+  ]
+}
