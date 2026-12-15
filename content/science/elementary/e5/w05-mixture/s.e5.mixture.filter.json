@@ -1,0 +1,1785 @@
+{
+  "id": "s.e5.mixture.filter",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "e5",
+  "domain": "matter",
+  "title": "거름과 증발",
+  "summary": "물에 녹는 것과 녹지 않는 것이 섞인 혼합물은 물에 녹인 뒤 거름종이로 걸러 녹지 않는 것을 남기고, 거른 액체의 물을 증발시켜 녹아 있던 것을 얻어. 바닷가 염전도 증발을 이용해 소금을 얻어.",
+  "prerequisites": [
+    "s.e5.mixture.sieve",
+    "s.e5.solution.dissolve"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "물에 녹는 것과 녹지 않는 것이 섞인 혼합물은 물에 녹인 뒤 **거름**과 **증발**로 분리해. **거름**: 거름종이를 깐 깔때기로 걸러 녹지 않은 고체를 거름종이에 남기는 것. **증발**: 액체의 물을 날려 보내 녹아 있던 고체를 얻는 것."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "거름 장치. 거름종이를 깐 깔때기를 스탠드에 걸고 아래에 비커를 놓았다. 소금과 모래를 녹인 물을 부으면 모래는 거름종이에 남고 소금물이 비커로 내려온다.",
+            "caption": "물에 녹지 않는 것은 거름종이에 남아.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 70,
+                "y": 20,
+                "w": 12,
+                "h": 270,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 70,
+                "y": 120,
+                "w": 170,
+                "h": 10,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    180,
+                    70
+                  ],
+                  [
+                    300,
+                    70
+                  ],
+                  [
+                    246,
+                    150
+                  ],
+                  [
+                    234,
+                    150
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    190,
+                    76
+                  ],
+                  [
+                    290,
+                    76
+                  ],
+                  [
+                    240,
+                    140
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "line"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 150,
+                "x2": 250,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 5
+              },
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 200,
+                "w": 110,
+                "h": 90,
+                "fill": "glass",
+                "stroke": "ink",
+                "opacity": 0.6
+              },
+              {
+                "kind": "rect",
+                "x": 202,
+                "y": 250,
+                "w": 106,
+                "h": 38,
+                "fill": "water",
+                "opacity": 0.6
+              },
+              {
+                "kind": "circle",
+                "cx": 220,
+                "cy": 108,
+                "r": 4,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 230,
+                "cy": 112,
+                "r": 4,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 108,
+                "r": 4,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 250,
+                "cy": 112,
+                "r": 4,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 260,
+                "cy": 108,
+                "r": 4,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M246 150 L248 190",
+                "stroke": "water-deep",
+                "width": 3,
+                "dashed": true,
+                "animate": "draw"
+              },
+              {
+                "kind": "line",
+                "x1": 314,
+                "y1": 60,
+                "x2": 250,
+                "y2": 106,
+                "stroke": "ink-soft",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 320,
+                "y": 60,
+                "text": "모래가 남아",
+                "size": 20,
+                "anchor": "start",
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 324,
+                "y1": 250,
+                "x2": 300,
+                "y2": 262,
+                "stroke": "ink-soft",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 250,
+                "text": "소금물",
+                "size": 20,
+                "anchor": "start",
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "소금과 모래를 물에 넣어 저은 뒤 거름종이로 거르면 거름종이에 남는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "모래",
+              "소금",
+              "물"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "물에 녹지 않는 것은?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "filter-salt"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "거른 소금물에서 소금을 얻는 방법은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물을 증발시킨다",
+              "다시 거른다",
+              "자석을 쓴다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "소금은 물에 녹아 거름종이를 지나갔어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "filter-salt"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "거름 장치를 꾸밀 때 필요한 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "깔때기와 거름종이",
+              "자석과 체",
+              "돋보기와 렌즈"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "거를 때 쓰는 도구야."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "소금과 모래가 섞여 있으면 ① 물을 부어 소금을 녹이고, ② 거름 장치로 걸러 모래를 거름종이에 남기고, ③ 거른 소금물을 증발 접시에 담아 가열하면 물이 날아가고 소금이 남아. 소금은 물에 녹아 아주 작게 나뉘어 있어서 거름종이를 지나가지만, 모래는 지나가지 못해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "소금과 모래를 분리하는 세 단계. 물을 부어 소금을 녹이고, 거름 장치로 걸러 모래를 남기고, 거른 소금물을 증발 접시에 담아 가열하면 물이 날아가고 소금이 남는다.",
+            "caption": "▶ 버튼을 눌러 세 단계를 따라가 봐. 가열은 꼭 보호자와 함께.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 120,
+                "w": 140,
+                "h": 160,
+                "fill": "glass",
+                "stroke": "ink",
+                "opacity": 0.6,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 172,
+                "y": 170,
+                "w": 136,
+                "h": 108,
+                "fill": "water",
+                "opacity": 0.7,
+                "frames": [
+                  0
+                ],
+                "animate": "drop"
+              },
+              {
+                "kind": "rect",
+                "x": 180,
+                "y": 250,
+                "w": 120,
+                "h": 26,
+                "fill": "sand",
+                "pattern": "sand",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "icon",
+                "x": 330,
+                "y": 80,
+                "char": "💧",
+                "size": 40,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "소금이 녹고 모래는 그대로",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 70,
+                "y": 20,
+                "w": 12,
+                "h": 270,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 70,
+                "y": 120,
+                "w": 170,
+                "h": 10,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    180,
+                    70
+                  ],
+                  [
+                    300,
+                    70
+                  ],
+                  [
+                    246,
+                    150
+                  ],
+                  [
+                    234,
+                    150
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    190,
+                    76
+                  ],
+                  [
+                    290,
+                    76
+                  ],
+                  [
+                    240,
+                    140
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "line",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 150,
+                "x2": 250,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 5,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 200,
+                "w": 110,
+                "h": 90,
+                "fill": "glass",
+                "stroke": "ink",
+                "opacity": 0.6,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 202,
+                "y": 250,
+                "w": 106,
+                "h": 38,
+                "fill": "water",
+                "opacity": 0.6,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 220,
+                "cy": 108,
+                "r": 4,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 230,
+                "cy": 112,
+                "r": 4,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 108,
+                "r": 4,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 250,
+                "cy": 112,
+                "r": 4,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 260,
+                "cy": 108,
+                "r": 4,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 40,
+                "text": "모래는 거름종이에",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M150 200 Q240 260 330 200 Z",
+                "fill": "white",
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 220,
+                "y": 250,
+                "w": 40,
+                "h": 20,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "icon",
+                "x": 240,
+                "y": 285,
+                "char": "🔥",
+                "size": 30,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M200 180 Q190 160 200 140",
+                "stroke": "line",
+                "width": 3,
+                "frames": [
+                  2
+                ],
+                "animate": "draw"
+              },
+              {
+                "kind": "path",
+                "d": "M240 180 Q230 155 240 130",
+                "stroke": "line",
+                "width": 3,
+                "frames": [
+                  2
+                ],
+                "animate": "draw"
+              },
+              {
+                "kind": "path",
+                "d": "M280 180 Q270 160 280 140",
+                "stroke": "line",
+                "width": 3,
+                "frames": [
+                  2
+                ],
+                "animate": "draw"
+              },
+              {
+                "kind": "rect",
+                "x": 190,
+                "y": 208,
+                "w": 9,
+                "h": 9,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 208,
+                "y": 208,
+                "w": 9,
+                "h": 9,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 226,
+                "y": 208,
+                "w": 9,
+                "h": 9,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 244,
+                "y": 208,
+                "w": 9,
+                "h": 9,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 262,
+                "y": 208,
+                "w": 9,
+                "h": 9,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 280,
+                "y": 208,
+                "w": 9,
+                "h": 9,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "물이 날아가고 소금이 남아",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  2
+                ]
+              }
+            ],
+            "frames": [
+              "① 물을 부어 소금을 녹여",
+              "② 걸러서 모래를 남겨",
+              "③ 거른 소금물을 가열해 물을 증발시켜"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "order",
+          "prompt": "소금과 모래 혼합물에서 소금을 얻는 순서를 놓아 봐.",
+          "answer": {
+            "kind": "order",
+            "items": [
+              "거른 소금물을 가열해 물을 증발시킨다",
+              "혼합물에 물을 부어 소금을 녹인다",
+              "거름 장치로 걸러 모래를 남긴다"
+            ],
+            "correct": [
+              1,
+              2,
+              0
+            ]
+          },
+          "hints": [
+            "먼저 소금을 녹여야 해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                2,
+                1,
+                0
+              ],
+              "misconception": "filter-first"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "소금이 거름종이를 지나가는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물에 녹아 아주 작게 나뉘어 있기 때문이다",
+              "소금이 모래보다 무겁기 때문이다",
+              "거름종이가 소금을 끌어당기기 때문이다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "용해를 떠올려 봐."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "물에 녹지 않는 모래와 물에 녹는 설탕이 섞여 있을 때 설탕을 얻는 방법을 차례대로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "물에 녹인 뒤 거른다고 했나요?",
+              "거른 액체의 물을 증발시킨다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 소금과 모래 분리하기** 소금과 모래 혼합물에 물을 붓고 저은 뒤 거름 장치로 걸러. 거른 액체를 증발 접시에 담아 가열해 보자. 가열 실험은 꼭 보호자와 함께하고, 뜨거운 접시는 식은 뒤에 만져."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "깔때기 끝의 긴 쪽이 비커 안쪽 벽에 닿아 있어, 거른 액체가 벽을 타고 흘러내린다.",
+            "shapes": [
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    140,
+                    40
+                  ],
+                  [
+                    300,
+                    40
+                  ],
+                  [
+                    232,
+                    140
+                  ],
+                  [
+                    208,
+                    140
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 220,
+                "y1": 140,
+                "x2": 238,
+                "y2": 200,
+                "stroke": "ink",
+                "width": 6
+              },
+              {
+                "kind": "rect",
+                "x": 150,
+                "y": 150,
+                "w": 180,
+                "h": 140,
+                "fill": "glass",
+                "stroke": "ink",
+                "opacity": 0.5
+              },
+              {
+                "kind": "path",
+                "d": "M238 200 L238 280",
+                "stroke": "water-deep",
+                "width": 3,
+                "dashed": true
+              },
+              {
+                "kind": "rect",
+                "x": 152,
+                "y": 250,
+                "w": 176,
+                "h": 38,
+                "fill": "water",
+                "opacity": 0.6
+              },
+              {
+                "kind": "line",
+                "x1": 264,
+                "y1": 120,
+                "x2": 238,
+                "y2": 196,
+                "stroke": "ink-soft",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 270,
+                "y": 120,
+                "text": "깔때기 끝을 비커 벽에",
+                "size": 20,
+                "anchor": "start",
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "거름 장치를 꾸밀 때 깔때기 끝의 긴 쪽을 비커 벽에 닿게 하는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "액체가 튀지 않고 비커 벽을 타고 흘러내리게 하려고",
+              "거름종이가 빨리 젖게 하려고",
+              "깔때기를 가볍게 하려고"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "액체가 비커에 떨어질 때를 생각해 봐."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "기록표를 보고, 증발시켜 얻은 소금은 몇 g인지 구해 봐. 잃어버린 것은 없다고 하자.",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "소금과 모래 분리 기록 (모둠 기록)",
+              "headers": [
+                "항목",
+                "무게(g)"
+              ],
+              "rows": [
+                [
+                  "처음 혼합물(소금과 모래)",
+                  "50"
+                ],
+                [
+                  "거름종이에 남아 말린 모래",
+                  "32"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "처음 혼합물 = 소금 + 모래",
+            "50에서 32를 빼."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "증발 접시를 가열하는데 소금 알갱이가 튀기 시작했어. 알맞은 행동은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "불을 끄고 남은 열로 물을 날린다",
+              "더 세게 가열한다",
+              "맨손으로 접시를 잡는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "안전한 행동을 골라 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 물에 녹는지, 자석에 붙는지, 알갱이 크기가 어떤지 차례로 따져 분리 순서를 정해 보자."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "바닷가 염전. 바닷물을 넓고 얕은 판에 가두어 두면 햇볕과 바람이 물을 증발시켜 하얀 소금이 남는다.",
+            "caption": "햇볕과 바람이 물을 증발시켜 소금을 남겨.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 0,
+                "w": 480,
+                "h": 120,
+                "fill": "sky"
+              },
+              {
+                "kind": "icon",
+                "x": 80,
+                "y": 50,
+                "char": "☀️",
+                "size": 50
+              },
+              {
+                "kind": "icon",
+                "x": 380,
+                "y": 50,
+                "char": "💨",
+                "size": 40
+              },
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 120,
+                "w": 120,
+                "h": 180,
+                "fill": "water-deep",
+                "pattern": "waves"
+              },
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 100,
+                "text": "바다",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 150,
+                "w": 100,
+                "h": 60,
+                "fill": "water",
+                "stroke": "line",
+                "opacity": 0.8
+              },
+              {
+                "kind": "rect",
+                "x": 250,
+                "y": 150,
+                "w": 100,
+                "h": 60,
+                "fill": "water",
+                "stroke": "line",
+                "opacity": 0.8
+              },
+              {
+                "kind": "rect",
+                "x": 360,
+                "y": 150,
+                "w": 100,
+                "h": 60,
+                "fill": "water",
+                "stroke": "line",
+                "opacity": 0.8
+              },
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 220,
+                "w": 100,
+                "h": 50,
+                "fill": "mirror",
+                "stroke": "line"
+              },
+              {
+                "kind": "rect",
+                "x": 250,
+                "y": 220,
+                "w": 100,
+                "h": 50,
+                "fill": "mirror",
+                "stroke": "line"
+              },
+              {
+                "kind": "rect",
+                "x": 360,
+                "y": 220,
+                "w": 100,
+                "h": 50,
+                "fill": "mirror",
+                "stroke": "line"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    170,
+                    262
+                  ],
+                  [
+                    190,
+                    238
+                  ],
+                  [
+                    210,
+                    262
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    280,
+                    262
+                  ],
+                  [
+                    300,
+                    238
+                  ],
+                  [
+                    320,
+                    262
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    390,
+                    262
+                  ],
+                  [
+                    410,
+                    238
+                  ],
+                  [
+                    430,
+                    262
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 310,
+                "y": 134,
+                "text": "얕게 가둔 바닷물",
+                "size": 20
+              },
+              {
+                "kind": "text",
+                "x": 310,
+                "y": 290,
+                "text": "하얀 소금",
+                "size": 20,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "order",
+          "prompt": "철 가루·소금·모래 혼합물에서 세 가지를 모두 얻는 순서를 놓아 봐.",
+          "answer": {
+            "kind": "order",
+            "items": [
+              "거른 소금물을 증발시켜 소금을 얻는다",
+              "자석으로 철 가루를 모은다",
+              "남은 것에 물을 부어 저은 뒤 걸러 모래를 얻는다"
+            ],
+            "correct": [
+              1,
+              2,
+              0
+            ]
+          },
+          "hints": [
+            "철 가루는 자석에 붙어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                2,
+                1,
+                0
+              ],
+              "misconception": "filter-first"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "흙탕물을 거름 장치로 거르면 어떻게 될까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "흙은 거름종이에 남고 맑아진 물이 내려온다",
+              "흙이 모두 녹아 함께 내려온다",
+              "물이 거름종이에 남는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "흙은 물에 녹지 않아."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "바닷물 1000 g에 소금 같은 물질이 30 g 녹아 있다고 하자. 바닷물 5000 g의 물을 모두 증발시키면 몇 g을 얻을까?",
+          "answer": {
+            "kind": "number",
+            "value": 150
+          },
+          "hints": [
+            "5000 g은 1000 g의 5배야.",
+            "30 × 5"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "바닷가 염전에서 소금을 얻는 데 이용하는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "햇볕과 바람으로 물을 증발시키는 것",
+              "큰 자석",
+              "구멍이 작은 체"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "소금은 바닷물에 녹아 있어."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "설탕과 소금이 섞여 있어. 물에 녹여 거르면 둘을 분리할 수 있을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "없다. 둘 다 물에 녹아 거름종이를 지나가기 때문이다",
+              "있다. 설탕이 거름종이에 남는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "둘 다 물에 녹을까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "filter-salt"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "흙탕물을 맑게 만드는 장치를 설계해 봐. (만든 물은 마시지 않아) 무엇을 어떤 차례로 쌓을지 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "녹지 않는 흙을 거르는 단계가 있나요?",
+              "재료와 차례를 구체적으로 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "생활 속에서 거름이나 증발을 이용하는 예를 두 가지 찾아 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "거름이나 증발을 바르게 골랐나요?",
+              "무엇과 무엇을 나누는지 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 부엌에도 거름 도구가 있고, 증발한 물의 무게도 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "커피를 내릴 때 쓰는 종이 필터와 같은 분리 방법은?",
+          "visual": {
+            "type": "visual",
+            "tool": "science-scene",
+            "config": {
+              "alt": "커피를 내리는 모습. 종이 필터에 커피 가루를 담고 물을 부으면 커피 가루는 필터에 남고 커피 물이 컵으로 내려온다.",
+              "shapes": [
+                {
+                  "kind": "polygon",
+                  "points": [
+                    [
+                      160,
+                      60
+                    ],
+                    [
+                      320,
+                      60
+                    ],
+                    [
+                      250,
+                      150
+                    ],
+                    [
+                      230,
+                      150
+                    ]
+                  ],
+                  "fill": "white",
+                  "stroke": "ink"
+                },
+                {
+                  "kind": "path",
+                  "d": "M180 80 Q240 110 300 80",
+                  "fill": "brown",
+                  "stroke": "ink",
+                  "width": 2
+                },
+                {
+                  "kind": "path",
+                  "d": "M240 150 L240 190",
+                  "stroke": "brown",
+                  "width": 4,
+                  "dashed": true
+                },
+                {
+                  "kind": "rect",
+                  "x": 180,
+                  "y": 190,
+                  "w": 120,
+                  "h": 90,
+                  "fill": "white",
+                  "stroke": "ink",
+                  "rx": 10
+                },
+                {
+                  "kind": "rect",
+                  "x": 184,
+                  "y": 230,
+                  "w": 112,
+                  "h": 46,
+                  "fill": "brown",
+                  "opacity": 0.8
+                },
+                {
+                  "kind": "icon",
+                  "x": 380,
+                  "y": 60,
+                  "char": "💧",
+                  "size": 34
+                },
+                {
+                  "kind": "text",
+                  "x": 380,
+                  "y": 120,
+                  "text": "물",
+                  "size": 20
+                },
+                {
+                  "kind": "text",
+                  "x": 100,
+                  "y": 90,
+                  "text": "종이 필터",
+                  "size": 20,
+                  "bold": true
+                },
+                {
+                  "kind": "line",
+                  "x1": 140,
+                  "y1": 90,
+                  "x2": 170,
+                  "y2": 80,
+                  "stroke": "ink-soft",
+                  "width": 2
+                }
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "거름",
+              "증발",
+              "자석으로 분리하기"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "종이를 지나가지 못하는 것이 남아."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "소금물 200 g의 물을 모두 증발시켰더니 소금 12 g이 남았어. 증발한 물은 몇 g일까?",
+          "answer": {
+            "kind": "number",
+            "value": 188
+          },
+          "hints": [
+            "소금물 = 물 + 소금",
+            "200 − 12"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 200,
+              "misconception": "evaporate-all"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "하얀 소금밭, 염전",
+      "md": "바닷가 염전에서는 바닷물을 넓고 얕은 판에 가두어 둬. 햇볕과 바람이 물을 조금씩 날려 보내면 바닷물이 점점 진해지고, 마침내 하얀 소금 알갱이가 생겨. 증발을 이용해 바닷물에서 소금을 얻는 거야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "정수기 속 필터",
+      "md": "정수기에는 여러 겹의 필터가 들어 있어. 필터는 물에 섞인 작은 찌꺼기를 걸러 내지. 거름종이가 모래를 걸러 내는 것과 같은 원리야. 그래서 필터는 정해진 때에 바꿔 주어야 해.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "filter-salt",
+      "description": "물에 녹은 소금이 거름종이에 걸러진다고 생각함",
+      "hint": "소금은 물에 녹아 아주 작게 나뉘어 거름종이를 지나간다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "filter-first",
+      "description": "물에 녹이기 전에 거르거나, 순서를 바꿔 분리하려 함",
+      "hint": "소금이 녹아야 모래와 나뉜다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "evaporate-all",
+      "description": "증발시키면 아무것도 남지 않는다고 생각함",
+      "hint": "물만 날아가고 녹아 있던 소금은 남는다는 것을 떠올리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **거를까, 증발시킬까**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "multi-answer",
+            "prompt": "① 소금 ② 모래 ③ 설탕 ④ 철 가루 ⑤ 백반 가운데 물에 녹아 거름종이를 지나가는 것의 번호를 모두 써 봐.",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                1,
+                3,
+                5
+              ]
+            },
+            "hints": [
+              "물에 녹는 것을 찾아.",
+              "모래와 철 가루는 물에 녹지 않아.",
+              "소금, 설탕, 백반은 녹아."
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "물에 녹는 소금, 설탕, 백반이 거름종이를 지나가. 그래서 **1, 3, 5**야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "모래와 소금 혼합물 80 g을 분리했더니 모래가 55 g이었어. 소금은 몇 g일까? 잃어버린 것은 없다고 하자.",
+            "answer": {
+              "kind": "number",
+              "value": 25
+            },
+            "hints": [
+              "혼합물 = 모래 + 소금",
+              "80 − 55",
+              "25 g이야."
+            ],
+            "tags": [
+              "measure"
+            ],
+            "solution": "80 − 55 = **25** g이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "거른 소금물을 증발 접시에 담아 가열하면 끝에 남는 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "소금",
+                "모래",
+                "아무것도 남지 않는다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "물만 날아가.",
+              "녹아 있던 것은?",
+              "소금이 남아."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 2,
+                "misconception": "evaporate-all"
+              }
+            ],
+            "tags": [
+              "predict"
+            ],
+            "solution": "물만 증발하고 녹아 있던 **소금**이 남아."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **거름 실험 설계**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "거름종이 종류에 따라 흙탕물이 걸러지는 빠르기를 알아보려고 해. 다르게 해야 할 조건은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "거름종이의 종류",
+                "거르는 흙탕물의 양",
+                "깔때기의 크기"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "알아보려는 것이 무엇이지?",
+              "거름종이 종류에 따른 차이야.",
+              "나머지는 같게 해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "알아보려는 것이 거름종이 종류이니 **거름종이의 종류**만 다르게 해."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "거름종이 가로는 20초에 10 mL가 걸러졌어. 같은 빠르기라면 1분 동안 몇 mL가 걸러질까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "1분은 20초의 몇 배지?",
+              "3배야.",
+              "10 × 3"
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "1분은 20초의 3배이니 10 × 3 = **30** mL야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "거름종이를 두 겹으로 쓰면 거른 물이 더 맑아지는지 알아보려고 해. 다르게 해야 할 조건은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "거름종이의 겹 수",
+                "흙탕물의 양",
+                "깔때기의 모양"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "알아보려는 것이 무엇이지?",
+              "겹 수에 따른 차이야.",
+              "흙탕물과 깔때기는 같게 해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "알아보려는 것이 겹 수이니 **거름종이의 겹 수**만 다르게 해."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **녹는 양과 분리**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "철 가루 12 g, 소금 20 g, 모래 30 g이 섞인 혼합물을 분리했더니 소금이 18 g만 나왔어. 실험 중에 잃어버린 소금은 몇 g일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "처음 소금은 20 g이야.",
+              "얻은 소금은 18 g이야.",
+              "20 − 18"
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "20 − 18 = **2** g을 잃어버렸어. 거름종이나 그릇에 묻어 남았을 수 있어."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "모래와 철 가루가 섞인 혼합물을 물에 넣고 거르면 어떻게 될까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "둘 다 거름종이에 남아 나뉘지 않는다",
+                "철 가루만 거름종이를 지나간다",
+                "모래만 거름종이를 지나간다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "둘 다 물에 녹을까?",
+              "녹지 않는 것은 거름종이에 남아.",
+              "이때는 자석을 써야 해."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "filter-salt"
+              }
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "모래와 철 가루 모두 물에 녹지 않아 **둘 다 거름종이에 남아**. 자석을 써야 나뉘어."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "물 100 g에 소금이 36 g까지 녹는다고 하자. 소금 54 g과 모래가 섞인 혼합물에서 소금을 모두 녹이려면 물이 적어도 몇 g 필요할까?",
+            "answer": {
+              "kind": "number",
+              "value": 150
+            },
+            "hints": [
+              "물 100 g에 36 g이야.",
+              "54는 36의 1.5배야.",
+              "100 × 1.5"
+            ],
+            "tags": [
+              "infer",
+              "data"
+            ],
+            "solution": "54 ÷ 36 = 1.5배이니 물도 100 × 1.5 = **150** g이 필요해."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 **올림피아드**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "바닷물 1 kg에 소금이 35 g 녹아 있다고 하자. 소금 1400 g을 얻으려면 바닷물이 몇 kg 필요할까?",
+            "answer": {
+              "kind": "number",
+              "value": 40
+            },
+            "hints": [
+              "1 kg에서 35 g을 얻어.",
+              "1400 안에 35가 몇 번 들어갈까?",
+              "1400 ÷ 35"
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "1400 ÷ 35 = **40** kg이야."
+          },
+          {
+            "id": "g4-2",
+            "type": "multi-answer",
+            "prompt": "철 가루, 소금, 모래, 플라스틱 구슬(물에 녹지 않음)이 섞인 혼합물에서 자석으로 철 가루를 모은 뒤, 남은 것에 물을 부어 저은 뒤 걸렀어. ① 철 가루 ② 소금 ③ 모래 ④ 플라스틱 구슬 가운데 거름종이에 남는 것의 번호를 모두 써 봐.",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                3,
+                4
+              ]
+            },
+            "hints": [
+              "철 가루는 이미 모았어.",
+              "소금은 물에 녹아 지나가.",
+              "녹지 않는 것이 남아."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "철 가루는 자석으로 이미 빠졌고, 소금은 녹아 지나가. 물에 녹지 않는 **모래와 플라스틱 구슬(3, 4)**이 남아."
+          },
+          {
+            "id": "g4-3",
+            "type": "choice",
+            "prompt": "백반 30 g과 모래가 섞여 있어. 20 °C 물 100 g에 백반이 6 g까지 녹는다면, 20 °C 물 100 g을 부어 저은 뒤 거르고 거른 액체를 증발시켜 얻는 백반은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "6 g",
+                "30 g",
+                "0 g"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "물 100 g에는 6 g만 녹아.",
+              "녹지 않은 백반은 모래와 함께 거름종이에 남아.",
+              "거른 액체에는 6 g이 있어."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "filter-salt"
+              }
+            ],
+            "tags": [
+              "infer",
+              "logic"
+            ],
+            "solution": "물에 녹은 백반 **6 g**만 거름종이를 지나가 증발 뒤에 남아. 나머지 24 g은 모래와 함께 거름종이에 남아."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "중학교에서는 끓는점 차이를 이용한 증류처럼 더 다양한 분리 방법을 배워."
+    }
+  }
+}
