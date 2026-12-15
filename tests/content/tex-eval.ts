@@ -2,7 +2,7 @@ import type { Fraction } from "@/lib/content/types";
 
 /**
  * 단원 평가 정답 검증용 정확한 유리수 계산(중학교 식 문제, T86~).
- * 수, 소수, \frac{식}{식}, + − × ÷, 거듭제곱, ( ) [ ] \{ \}, |절댓값|, 한 글자 문자(변수), 생략된 곱셈을 읽는다.
+ * 수, 소수, \frac{식}{식}, + − × ÷, 거듭제곱(지수에 식·문자도), ( ) [ ] \{ \}, |절댓값|, 한 글자 문자(변수), 생략된 곱셈을 읽는다.
  */
 
 const gcd = (a: number, b: number): number =>
@@ -77,6 +77,14 @@ function tokens(src: string, env: Env): Tok[] {
     } else if (pow) {
       out.push(`^${pow[1] ?? pow[2]}`);
       i += pow[0].length;
+    } else if (rest.startsWith("^{") || /^\^[a-z]/.test(rest)) {
+      // 지수에 식이나 문자가 온 경우(T95~): 값을 구해 0 이상의 정수 지수로 쓴다
+      const [inner, k] = rest[1] === "{" ? braced(s, i + 1) : [rest[1], i + 2];
+      const e = evalTex(inner, env);
+      if (e[1] !== 1 || e[0] < 0)
+        throw new Error(`지수가 0 이상의 정수가 아님: ${src}`);
+      out.push(`^${e[0]}`);
+      i = k;
     } else if (SIMPLE.some(([k]) => rest.startsWith(k))) {
       const [k, tok] = SIMPLE.find(([key]) => rest.startsWith(key))!;
       out.push(tok);
@@ -101,14 +109,17 @@ export function evalTex(src: string, env: Env = {}): Fraction {
       v = t[p++] === "+" ? add(v, term()) : sub(v, term());
     return v;
   };
+  // 생략된 곱셈으로 붙은 단항식(4x^4y^2)은 × ÷ 보다 먼저 한 덩어리로 묶는다(교과서 관례).
   const term = (): Fraction => {
+    let v = implicit();
+    while (t[p] === "*" || t[p] === "/")
+      v = t[p++] === "*" ? mul(v, implicit()) : div(v, implicit());
+    return v;
+  };
+  const implicit = (): Fraction => {
     let v = unary();
-    for (;;) {
-      if (startsAtom(t[p])) v = mul(v, power());
-      else if (t[p] === "*" || t[p] === "/")
-        v = t[p++] === "*" ? mul(v, unary()) : div(v, unary());
-      else return v;
-    }
+    while (startsAtom(t[p])) v = mul(v, power());
+    return v;
   };
   const unary = (): Fraction => {
     if (t[p] === "+" || t[p] === "-") {
@@ -164,10 +175,16 @@ export const nums = (s: string) =>
   );
 
 /** 일차방정식 "좌변 = 우변" 을 문자 v 에 대해 푼다(다른 문자는 env). 일차가 아니면 오류 */
-export function solveLinear(equation: string, v = "x", env: Env = {}): Fraction {
+export function solveLinear(
+  equation: string,
+  v = "x",
+  env: Env = {},
+): Fraction {
   const [left, right] = equation.split(" = ");
-  const f = (t: number) => sub(evalTex(left, { ...env, [v]: t }), evalTex(right, { ...env, [v]: t }));
+  const f = (t: number) =>
+    sub(evalTex(left, { ...env, [v]: t }), evalTex(right, { ...env, [v]: t }));
   const [f0, f1, f2] = [f(0), f(1), f(2)];
-  if (!eq(add(sub(f2, mul(W(2), f1)), f0), W(0)) || eq(f1, f0)) throw new Error(`일차방정식 아님: ${equation}`);
+  if (!eq(add(sub(f2, mul(W(2), f1)), f0), W(0)) || eq(f1, f0))
+    throw new Error(`일차방정식 아님: ${equation}`);
   return div(neg(f0), sub(f1, f0));
 }
