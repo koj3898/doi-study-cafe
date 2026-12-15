@@ -84,7 +84,6 @@ const spread = (p: Problem) => {
   return v[0];
 };
 const MAN = 10000; // "1000만" = 1000 × 10000
-const CM_PER_KM = 100000;
 
 const NODES = ["s.m2.crust.layers", "s.m2.crust.mineral", "s.m2.crust.rock", "s.m2.crust.plate"];
 const problems = unitProblems(NODES, "s.m2.ut.crust");
