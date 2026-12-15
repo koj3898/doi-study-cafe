@@ -1,0 +1,594 @@
+{
+  "id": "m.m3.corr.interpret",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "data-probability",
+  "title": "상관관계의 해석",
+  "summary": "상관관계가 있다고 해서 한 변량이 다른 변량의 원인이라고 말할 수는 없다. 산점도에서 경향에서 크게 벗어난 점을 찾고, 점들의 경향을 이용해 값을 예상할 수 있다.",
+  "prerequisites": [
+    "m.m3.corr.relation"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "상관관계는 두 변량이 함께 움직이는 경향일 뿐, **원인과 결과**를 뜻하지 않아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "아이스크림 판매량과 물놀이 사고 수 사이에 양의 상관관계가 있어. 이것만으로 '아이스크림이 물놀이 사고를 일으킨다'고 말할 수 있을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "말할 수 있다",
+              "말할 수 없다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "두 값을 함께 늘리는 다른 까닭(더운 날씨)을 떠올려 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "corr-causation"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "점 (1, 2), (2, 4), (3, 6), (4, 8), (5, 30), (6, 12) 중 다른 점들의 경향에서 크게 벗어난 점의 x좌표는 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "나머지 점은 y 가 x 의 2배야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 30,
+              "misconception": "outlier-pick-value"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "(공부 시간, 점수)가 (1, 50), (2, 60), (3, 70), (4, 80)처럼 1시간마다 10점씩 오르는 경향이야. 같은 경향이면 5시간 공부한 학생의 점수는 몇 점으로 예상할까?",
+          "answer": {
+            "kind": "number",
+            "value": 90
+          },
+          "hints": [
+            "4시간에서 한 칸 더."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 80,
+              "misconception": "trend-step-miss"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "벗어난 점을 빼면 나머지 점들의 경향이 또렷해져."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "두 변량 사이에 상관관계가 있으면 한쪽이 다른 쪽의 원인이라고 말할 수 있을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "말할 수 있다",
+              "말할 수 없다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "함께 움직이는 것과 원인은 달라."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "corr-causation"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "점 (1, 3), (2, 5), (3, 7), (4, 9), (5, 1)에서 경향에서 벗어난 점 하나를 빼면 나머지 점은 직선 y = ax + b 위에 있어. a + b의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "나머지 점은 x 가 1 커질 때 y 가 2씩 커져.",
+            "y = 2x + 1."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "상관관계와 원인과 결과의 관계가 어떻게 다른지 예를 들어 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "상관관계는 함께 움직이는 경향일 뿐이라고 했나요?",
+              "두 변량을 함께 움직이는 다른 까닭이 있을 수 있다는 예를 들었나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속 자료에서 경향을 읽고 판단해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "(기온 °C, 음료 판매량 병)이 (20, 100), (22, 110), (24, 120), (26, 130)처럼 일정한 경향이야. 같은 경향이면 30 °C에는 몇 병이 팔릴 것으로 예상할까?",
+          "answer": {
+            "kind": "number",
+            "value": 150
+          },
+          "hints": [
+            "기온이 2 °C 오를 때마다 10병씩 늘어.",
+            "26 °C 에서 4 °C 더."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 140,
+              "misconception": "trend-step-miss"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "어느 도시에서 출동한 소방관 수가 많은 날일수록 화재 피해액도 컸어. 이것만으로 '소방관이 피해를 키웠다'고 말할 수 있을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "말할 수 있다",
+              "말할 수 없다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "큰불이 나면 소방관도 많이 출동하고 피해도 커."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "corr-causation"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "학생 6명의 (키 cm, 몸무게 kg)가 (150, 45), (155, 50), (160, 55), (165, 60), (170, 95), (175, 70)일 때 경향에서 크게 벗어난 학생의 키는 몇 cm일까?",
+          "answer": {
+            "kind": "number",
+            "value": 170
+          },
+          "hints": [
+            "키가 5 cm 클 때 몸무게는 5 kg 씩 늘어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 95,
+              "misconception": "outlier-pick-value"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "경향을 식처럼 써서 모르는 값을 예상해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "점 (2, 5), (4, 9), (6, 13), (8, 17)의 경향이 이어진다면 x = 15일 때 y는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 31
+          },
+          "hints": [
+            "x 가 1 커질 때 y 는 2씩 커져.",
+            "y = 2x + 1."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "점 (10, 50), (20, 44), (30, 38), (40, 32)의 경향이 이어진다면 y가 20이 되는 x는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "x 가 10 커질 때 y 는 6씩 줄어."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "점 (1, 10), (2, 8), (3, 15), (4, 4), (5, 2) 중 다른 점들의 경향에서 크게 벗어난 점의 x좌표는 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "나머지 점은 x 가 1 커질 때 y 가 2씩 줄어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 15,
+              "misconception": "outlier-pick-value"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "점 (1, 7), (2, 10), (3, 13), (4, 3), (5, 19)에서 경향에서 벗어난 한 점의 y좌표를 경향에 맞게 고치면 얼마가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 16
+          },
+          "hints": [
+            "나머지 점은 x 가 1 커질 때 y 가 3씩 커져.",
+            "x = 4 이면 13 + 3."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "학생 20명 중 수학 점수가 높은 학생 12명 가운데 9명은 과학 점수도 높았고, 수학 점수가 낮은 학생 8명 가운데 6명은 과학 점수도 낮았어. 두 과목 점수의 높고 낮음이 같은 학생은 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "둘 다 높은 학생과 둘 다 낮은 학생을 더해."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "벗어난 점이 대푯값과 예상을 어떻게 바꾸는지 따져 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "점 (1, 3), (2, 5), (3, 7), (4, 9), (5, 36)에서 경향에서 벗어난 점을 빼면 y의 평균은 처음보다 얼마나 줄어들까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "처음 평균 60 ÷ 5 = 12.",
+            "뺀 뒤 평균 24 ÷ 4 = 6."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "두 점 (2, 9), (6, 21)을 지나는 직선의 경향을 따른다면 y가 30보다 커지는 가장 작은 자연수 x는 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "x 가 4 커질 때 y 가 12 커지니 1 커질 때 3씩.",
+            "y = 3x + 3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **경향으로 예상하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "x가 1 커질 때마다 y가 4씩 커지는 경향이 점 (3, 17)을 지나면 x = 10일 때 y는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 45
+            },
+            "hints": [
+              "x 는 7 커져.",
+              "y 는 4 × 7 = 28 커져.",
+              "17 + 28."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "17 + 28 = **45**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "x = 0일 때 y = 100이고 x가 1 커질 때마다 y가 7씩 작아지는 경향이야. y가 처음으로 0보다 작아지는 자연수 x는 무엇일까?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "y = 100 − 7x.",
+              "x = 14 이면 2.",
+              "x = 15 이면 −5."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "x = **15**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "점 (1, 5), (2, 8), (3, 11), (4, 14), (5, a), (6, 20)이 한 직선 위에 있을 때 a의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 17
+            },
+            "hints": [
+              "x 가 1 커질 때 y 는 3씩 커져.",
+              "14 + 3.",
+              "다음 20 과도 맞아."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "a = **17**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **벗어난 점 판단하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "산점도의 점 20개 중 두 변량이 모두 각 평균보다 큰 점이 7개, 모두 평균보다 작은 점이 8개이고 평균과 같은 값을 가진 점은 없어. (x − x의 평균)(y − y의 평균)이 음수인 점은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "두 편차의 부호가 같으면 곱은 양수.",
+              "부호가 다른 점이 남은 점이야.",
+              "20 − 7 − 8."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**5**개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "앞의 다섯 점 (1, 2), (2, 4), (3, 6), (4, 8), (5, 10)의 경향을 이은 직선에서 점 (6, a)가 위쪽으로 6만큼 떨어져 있어. a의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 18
+            },
+            "hints": [
+              "경향은 y = 2x.",
+              "x = 6 이면 12.",
+              "12 + 6."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "a = **18**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "경향선 y = 2x + 1에서 세로 거리 |y − (2x + 1)|가 3 이상이면 벗어난 점으로 볼 때, 점 (1, 3), (2, 9), (3, 7), (4, 5), (5, 11), (6, 17) 중 벗어난 점은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "각 x 에서 경향선의 값은 3, 5, 7, 9, 11, 13.",
+              "차는 0, 4, 0, 4, 0, 4.",
+              "3 이상인 것을 세."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**3**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **경향선의 식 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "다섯 점의 x좌표가 1, 2, 3, 4, 5이고 모두 직선 y = 3x + b 위에 있어. y의 평균이 14일 때 b의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "y 의 평균은 3 × (x 의 평균) + b.",
+              "x 의 평균은 3.",
+              "9 + b = 14."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "b = **5**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "직선 y = −2x + 30 위의 점 중 x, y가 모두 자연수인 점은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 14
+            },
+            "hints": [
+              "y > 0 이려면 x < 15.",
+              "x = 1 ~ 14.",
+              "y 는 28, 26, …, 2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**14**개."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "직선 y = 4x − 3 위의 점 중 x가 1부터 n까지의 자연수인 n개의 점에서 y좌표를 모두 더하면 66이야. n의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "y 는 1, 5, 9, … 로 4씩 커져.",
+              "합은 2n² − n.",
+              "n = 6 이면 72 − 6."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "n = **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "함께 움직여도 원인은 따로",
+      "md": "여름에는 아이스크림도 많이 팔리고 물놀이 사고도 늘어. 두 값을 함께 움직이게 하는 것은 더운 날씨야. 이렇게 숨은 까닭을 찾는 것이 자료를 해석하는 첫걸음이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "벗어난 점 찾기 놀이",
+      "md": "친구와 번갈아 가며 한 직선 위에 있는 점 다섯 개와 벗어난 점 하나를 순서쌍으로 적어 줘. 서로 상대가 적은 순서쌍에서 벗어난 점을 찾아 보자.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "corr-causation",
+      "description": "상관관계가 있으면 원인과 결과의 관계라고 판단함",
+      "hint": "두 변량을 함께 움직이게 하는 다른 까닭을 찾아보게 한다."
+    },
+    {
+      "id": "outlier-pick-value",
+      "description": "벗어난 점의 위치(x좌표) 대신 그 점의 y값을 답함",
+      "hint": "묻는 것이 어느 좌표인지 다시 읽게 한다."
+    },
+    {
+      "id": "trend-step-miss",
+      "description": "경향을 이어 예상할 때 늘어나는 칸 수를 잘못 셈",
+      "hint": "몇 칸 이동하는지 먼저 세게 한다."
+    }
+  ]
+}

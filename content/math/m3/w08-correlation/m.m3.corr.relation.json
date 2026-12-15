@@ -1,0 +1,645 @@
+{
+  "id": "m.m3.corr.relation",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "data-probability",
+  "title": "상관관계",
+  "summary": "x의 값이 커질수록 y의 값도 대체로 커지면 양의 상관관계, 대체로 작아지면 음의 상관관계가 있다고 한다. 어느 쪽도 아니면 상관관계가 없다. 산점도의 점들이 한 직선 가까이 모일수록 상관관계가 강하다.",
+  "prerequisites": [
+    "m.m3.corr.scatter"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**양의 상관관계**: x가 커질 때 y도 대체로 커짐. **음의 상관관계**: x가 커질 때 y는 대체로 작아짐. 어느 쪽도 아니면 **상관관계가 없다**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "(키 cm, 발 길이 mm)의 순서쌍 (150, 225), (155, 230), (160, 240), (165, 245), (170, 255)로 그린 산점도는 어떤 상관관계를 보일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "양의 상관관계",
+              "음의 상관관계",
+              "상관관계가 없다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "키가 커질 때 발 길이는 어떻게 될까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "corr-sign-swap"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "(하루 게임 시간, 수면 시간)의 순서쌍 (1, 9), (2, 8), (3, 7.5), (4, 6.5), (5, 6)으로 그린 산점도는 어떤 상관관계를 보일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "양의 상관관계",
+              "음의 상관관계",
+              "상관관계가 없다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "게임 시간이 늘 때 수면 시간은 어떻게 될까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "corr-sign-swap"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "(출석 번호, 키 cm)의 순서쌍 (1, 158), (2, 150), (3, 162), (4, 149), (5, 160), (6, 155)로 그린 산점도는 어떤 상관관계를 보일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "양의 상관관계",
+              "음의 상관관계",
+              "상관관계가 없다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "번호가 커질 때 키가 한쪽으로 움직이니?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "corr-any-pattern"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "점들이 직선 가까이 모일수록 상관관계가 **강하다**고 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "x의 값이 커질수록 y의 값이 대체로 작아지는 관계를 무엇이라고 할까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "양의 상관관계",
+              "음의 상관관계",
+              "상관관계가 없다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "오른쪽 아래로 내려가는 모양이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "corr-sign-swap"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "산점도 A의 점은 (1, 2), (2, 4), (3, 6), (4, 8), (5, 10)이고 산점도 B의 점은 (1, 3), (2, 2), (3, 6), (4, 4), (5, 7)이야. 점들이 한 직선에 더 가깝게 모여 상관관계가 더 강한 것은 어느 것일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "A",
+              "B"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "A 는 모든 점이 한 직선 위에 있어."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "양의 상관관계와 음의 상관관계의 차이를 산점도의 모양으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "양의 상관관계는 점들이 오른쪽 위로 올라가는 모양이라고 했나요?",
+              "음의 상관관계는 오른쪽 아래로 내려가는 모양이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속 두 변량의 관계를 살펴봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "(기온 °C, 하루 난방비 만 원)의 순서쌍 (−5, 18), (0, 15), (5, 11), (10, 8), (15, 4)로 그린 산점도는 어떤 상관관계를 보일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "양의 상관관계",
+              "음의 상관관계",
+              "상관관계가 없다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "따뜻해질수록 난방비는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "corr-sign-swap"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "(공부 시간, 점수)의 순서쌍 (1, 55), (2, 62), (3, 60), (4, 75), (5, 80), (6, 84)로 그린 산점도는 어떤 상관관계를 보일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "양의 상관관계",
+              "음의 상관관계",
+              "상관관계가 없다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "한 번 내려간 곳이 있어도 대체로 어떻게 되니?"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "(신발 치수 mm, 수학 점수)의 순서쌍 (230, 80), (240, 65), (250, 90), (235, 70), (245, 85), (255, 60)으로 그린 산점도는 어떤 상관관계를 보일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "양의 상관관계",
+              "음의 상관관계",
+              "상관관계가 없다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "치수가 커질 때 점수가 한쪽으로 움직이니?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "corr-any-pattern"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "상관관계의 방향과 세기를 수로도 따져 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "순서쌍 (1, 3), (2, 5), (3, 4), (4, 7), (5, 8), (6, 10)을 x가 작은 것부터 차례로 이었을 때 y가 커지는 구간은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "이웃한 두 점의 y 를 비교해."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "산점도 A의 점은 (1, 1), (2, 3), (3, 2), (4, 5), (5, 4), B의 점은 (1, 2), (2, 4), (3, 6), (4, 8), (5, 10), C의 점은 (1, 10), (2, 8), (3, 6), (4, 4), (5, 2)야. 양의 상관관계가 가장 강한 것은 어느 것일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "A",
+              "B",
+              "C"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "C 는 음의 상관관계야.",
+            "A 와 B 중 한 직선에 모인 쪽."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "corr-strength-sign"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "x가 1씩 커질 때 y가 2씩 줄어드는 점 (1, 12), (2, 10), (3, 8), (4, 6)의 산점도는 어떤 상관관계를 보일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "양의 상관관계",
+              "음의 상관관계",
+              "상관관계가 없다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "y 가 줄어들어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "corr-sign-swap"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "다섯 점 (1, 4), (2, 6), (3, a), (4, 10), (5, 12)가 한 직선 위에 있을 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "x 가 1 커질 때 y 는 2씩 커져."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "점 (1, 11), (2, 9), (3, 7), (4, 8), (5, 3), (6, 1) 중 하나를 빼면 나머지 점이 모두 한 직선 위에 있어. 빼야 하는 점의 x좌표는 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "x 가 1 커질 때 y 가 2씩 줄어드는지 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**편차의 곱**으로 방향을 확인해 봐. (x − x의 평균)(y − y의 평균)이 양수인 점이 많으면 양의 상관관계에 가까워."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "점 (1, 2), (2, 1), (3, 4), (4, 3), (5, 5)에서 (x − x의 평균)(y − y의 평균)이 양수인 점은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "x, y 의 평균은 모두 3.",
+            "0 이 되는 점은 세지 않아."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "점 (1, 5), (2, 4), (3, 3), (4, 2), (5, 1)에서 (x − x의 평균)(y − y의 평균)을 모두 더하면 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -10,
+            "signed": true
+          },
+          "hints": [
+            "편차는 x 가 −2, −1, 0, 1, 2 이고 y 는 2, 1, 0, −1, −2.",
+            "곱은 −4, −1, 0, −1, −4."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **편차의 곱의 합**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "x가 1, 2, 3, 4, 5이고 y = 2x + 1인 다섯 점에서 (x − x의 평균)(y − y의 평균)을 모두 더하면 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "x 의 편차는 −2, −1, 0, 1, 2.",
+              "y 의 편차는 x 의 편차의 2배.",
+              "2 × (4 + 1 + 0 + 1 + 4)."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "2 × 10 = **20**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "다섯 점 (1, a), (2, 5), (3, 7), (4, 9), (5, 11)이 모두 한 직선 위에 있을 때 a의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "x 가 1 커질 때 y 는 2씩 커져.",
+              "x = 1 은 x = 2 보다 1 작아.",
+              "5 − 2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "a = **3**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "x좌표가 1, 2, 3인 세 점의 y좌표를 1, 2, 3을 한 번씩 써서 정해. x 순서대로 이었을 때 오르는 구간과 내리는 구간이 하나씩 있는 경우는 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "가능한 순서는 6가지.",
+              "1, 2, 3 과 3, 2, 1 은 한 방향뿐이야.",
+              "6 − 2."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "6 − 2 = **4**가지."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **방향과 세기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "x가 1, 2, 3, 4, 5이고 y = 10 − 2x인 다섯 점에서 (x − x의 평균)(y − y의 평균)을 모두 더하면 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -20,
+              "signed": true
+            },
+            "hints": [
+              "y 의 편차는 x 의 편차의 −2배.",
+              "x 의 편차의 제곱의 합은 10.",
+              "−2 × 10."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "−2 × 10 = **−20**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "점 (1, 3), (2, 5), (3, 4), (4, 6), (5, 7)에서 (x − x의 평균)(y − y의 평균)을 모두 더하면 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "x 의 평균 3, y 의 평균 5.",
+              "y 의 편차는 −2, 0, −1, 1, 2.",
+              "4 + 0 + 0 + 1 + 4."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**9**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "점 (1, 4), (2, 2), (3, 3), (4, a), (5, 4)에서 (x − x의 평균)(y − y의 평균)을 모두 더한 값이 0일 때 a의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "x 의 편차의 합이 0 이라 y 대신 y 를 그대로 곱해도 합은 같아.",
+              "−2 × 4 − 1 × 2 + 0 + 1 × a + 2 × 4.",
+              "a − 2 = 0."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "a = **2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **가장 크게, 가장 작게**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "다섯 점의 x좌표는 1, 2, 3, 4, 5이고 y좌표도 1, 2, 3, 4, 5를 한 번씩 써서 정해. (x − 3)(y − 3)의 합이 가장 클 때 그 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "큰 x 에 큰 y 를 짝지을수록 커져.",
+              "y = x 일 때.",
+              "4 + 1 + 0 + 1 + 4."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**10**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "다섯 점의 x좌표는 1, 2, 3, 4, 5이고 y좌표도 1, 2, 3, 4, 5를 한 번씩 써서 정해. (x − 3)(y − 3)의 합이 가장 작을 때 그 값은 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -10,
+              "signed": true
+            },
+            "hints": [
+              "큰 x 에 작은 y 를 짝지어.",
+              "y = 6 − x 일 때.",
+              "−4 − 1 + 0 − 1 − 4."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**−10**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "세 점의 x좌표는 1, 2, 3이고 y좌표는 1, 2, 3을 한 번씩 써서 정해. (x − 2)(y − 2)의 합이 양수인 경우는 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "합은 (x = 3 인 점의 y) − (x = 1 인 점의 y).",
+              "6가지 짝을 모두 봐.",
+              "뒤가 앞보다 큰 경우."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "**3**가지."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "날씨와 판매량",
+      "md": "편의점은 기온과 음료 판매량 사이의 양의 상관관계를 보고 더운 날 음료를 더 많이 들여놓아. 반대로 난방용품은 기온과 음의 상관관계가 있어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "세 가지 산점도 만들기",
+      "md": "양의 상관관계, 음의 상관관계, 상관관계가 없는 산점도를 점 다섯 개씩으로 직접 만들어 봐. 친구에게 보여 주고 어느 것인지 맞혀 보게 하자.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "corr-sign-swap",
+      "description": "양의 상관관계와 음의 상관관계를 거꾸로 판단함",
+      "hint": "x가 커질 때 y가 커지는지 작아지는지 두 점만 골라 확인하게 한다."
+    },
+    {
+      "id": "corr-any-pattern",
+      "description": "흩어진 점들에서도 상관관계가 있다고 판단함",
+      "hint": "점들이 한쪽 방향으로 움직이는지 살피게 한다."
+    },
+    {
+      "id": "corr-strength-sign",
+      "description": "상관관계의 강약과 양·음을 섞어 판단함",
+      "hint": "방향(양·음)을 먼저 정하고, 그다음 직선에 모인 정도를 보게 한다."
+    }
+  ]
+}
