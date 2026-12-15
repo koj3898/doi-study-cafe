@@ -1,0 +1,546 @@
+{
+  "id": "m.m3.qfunc.meaning",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "change-relation",
+  "title": "이차함수의 뜻",
+  "summary": "y가 x에 대한 이차식 y = ax² + bx + c (a ≠ 0)로 나타날 때 y를 x에 대한 이차함수라 한다. f(x)에 수를 넣어 함숫값을 구한다.",
+  "prerequisites": [
+    "m.m2.func.meaning"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "y = ax² + bx + c (a, b, c는 상수, **a ≠ 0**) 꼴이면 y는 x에 대한 **이차함수**야. f(x) 에 수를 넣으면 함숫값이 나와."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "다음 중 y가 x에 대한 이차함수인 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$y = 2x + 1$",
+              "$y = x^2 - 3x$",
+              "$y = \\frac{1}{x^2}$",
+              "$y = x(x + 1) - x^2$"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "식을 정리했을 때 x² 항이 남는지 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "quad-cancel-miss"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$f(x) = x^2 - 2x + 3$일 때 f(3)의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "9 − 6 + 3."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$f(x) = 2x^2$일 때 f(−3)의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "(−3)² = 9."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -18,
+              "misconception": "square-neg-value"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "함숫값 조건을 식에 넣으면 모르는 계수를 찾을 수 있어. x² 의 계수가 0 이 되면 이차함수가 아니야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$f(x) = x^2 + ax - 4$이고 f(2) = 6일 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "4 + 2a − 4 = 6."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "$y = (a - 3)x^2 + 2x + 1$이 이차함수가 되지 않게 하는 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "x² 의 계수가 0 이면 일차함수가 돼."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "$y = x(x + 2) - x^2$이 이차함수가 아닌 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "전개해서 정리하면 y = 2x 라고 했나요?",
+              "x² 항이 없어져 일차함수라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이나 떨어진 거리처럼 이차함수로 나타나는 양이 많아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "한 변이 x cm인 정사각형의 넓이를 y cm²라 할 때 x = 7이면 y의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 49
+          },
+          "hints": [
+            "y = x²."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "가로가 세로보다 3 cm 긴 직사각형의 세로를 x cm, 넓이를 y cm²라 하면 $y = x^2 + ax$야. a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "y = x(x + 3)."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "물체가 t초 동안 떨어진 거리는 $y = 5t^2$ m야. 4초 동안 떨어진 거리는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 80
+          },
+          "hints": [
+            "5 × 4²."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "함숫값을 여러 번 구하거나 조건으로 계수를 찾아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$f(x) = -x^2 + 4x$일 때 f(1) + f(−1)의 값은 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "f(1) = 3, f(−1) = −1 − 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "square-neg-value"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$f(x) = x^2 - 3x + k$이고 f(1) = 4일 때 f(2)의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "1 − 3 + k = 4 에서 k = 6."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$y = ax^2 + bx$에서 x = 1일 때 y = 5, x = 2일 때 y = 14야. ab의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "a + b = 5, 4a + 2b = 14."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "n각형의 대각선 수 y는 $y = \\frac{n(n - 3)}{2}$로 n에 대한 이차함수야. n = 12일 때 y의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 54
+          },
+          "hints": [
+            "12 × 9 ÷ 2."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "$f(x) = 2x^2 - x$일 때 f(a) = 15를 만족하는 양수 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "2a² − a − 15 = 0.",
+            "(2a + 5)(a − 3) = 0."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "f(x + 1) 처럼 x 자리에 식을 넣을 수도 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$f(x) = x^2 + 2x$일 때 f(x + 1)을 정리하면 $x^2 + px + q$야. p + q의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "(x + 1)² + 2(x + 1)."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$f(x) = x^2 - 4x$일 때 f(k) = f(1)을 만족하는 k (k ≠ 1)의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "k² − 4k = −3.",
+            "(k − 1)(k − 3) = 0."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **함숫값 다루기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$f(x) = ax^2$이고 f(2) = 12일 때 f(−3)의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 27
+            },
+            "hints": [
+              "4a = 12.",
+              "a = 3.",
+              "3 × 9."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "a = 3 이니 f(−3) = **27**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$f(x) = x^2 + 1$일 때 f(f(1))의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "f(1) = 2.",
+              "f(2) 를 구해.",
+              "4 + 1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "f(2) = **5**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "1부터 n까지 자연수의 합 $S = \\frac{n(n + 1)}{2}$가 55일 때 n의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "n(n + 1) = 110.",
+              "10 × 11 = 110.",
+              "n = 10."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "n = **10**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **조건으로 식 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "$f(x) = x^2 + bx + c$에서 f(0) = 3, f(1) = 6일 때 f(2)의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 11
+            },
+            "hints": [
+              "c = 3.",
+              "1 + b + 3 = 6 이라 b = 2.",
+              "4 + 4 + 3."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "f(2) = **11**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$f(x) = x^2$일 때 f(a + 1) − f(a) = 9를 만족하는 a의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "(a + 1)² − a² = 2a + 1.",
+              "2a + 1 = 9.",
+              "a = 4."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "a = **4**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "$f(x) = x^2 - x$일 때 f(1) + f(2) + f(3) + f(4) + f(5)의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 40
+            },
+            "hints": [
+              "0, 2, 6, 12, 20.",
+              "모두 더해.",
+              "40."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "0 + 2 + 6 + 12 + 20 = **40**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **함숫값과 방정식**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$f(x) = ax^2 + bx + c$에서 f(0) = 1, f(1) = 4, f(−1) = 0일 때 f(2)의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "c = 1.",
+              "a + b = 3, a − b = −1.",
+              "a = 1, b = 2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "f(x) = x² + 2x + 1 이니 f(2) = **9**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$f(x) = x^2 + 5$일 때 f(x) = 2x + k를 만족하는 x가 하나뿐이도록 하는 k의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "x² − 2x + 5 − k = 0.",
+              "중근을 가져야 해.",
+              "(x − 1)² = 0 이 되려면 5 − k = 1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "k = **4**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "$f(n) = n^2 - 10n$이 음수가 되는 정수 n은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "n(n − 10) < 0.",
+              "n 과 n − 10 의 부호가 달라야 해.",
+              "0 < n < 10."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "n = 1, …, 9 의 **9**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "떨어지는 물체와 이차함수",
+      "md": "공기 저항을 무시하면 물체가 떨어진 거리는 걸린 시간의 제곱에 비례해. 그래서 2초 동안은 1초 동안의 4배를 떨어져.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "악수의 수",
+      "md": "모둠 친구들이 서로 한 번씩 악수하면 모두 몇 번일까? 2명, 3명, 4명, 5명일 때를 세어 표로 만들고, 사람 수가 n 명일 때의 식을 찾아봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "quad-cancel-miss",
+      "description": "식을 정리하면 x² 항이 없어지는데도 이차함수로 판단함",
+      "hint": "전개해서 동류항을 정리한 뒤 x² 항이 남는지 보게 한다."
+    },
+    {
+      "id": "square-neg-value",
+      "description": "음수를 제곱한 값을 음수로 계산함",
+      "hint": "(−3)² = (−3) × (−3) 으로 곱셈을 직접 써 보게 한다."
+    }
+  ]
+}

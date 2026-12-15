@@ -1,0 +1,559 @@
+{
+  "id": "m.m3.qfunc.graph",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "change-relation",
+  "title": "y=ax²의 그래프",
+  "summary": "y = ax²의 그래프는 원점을 꼭짓점으로 하고 y축에 대칭인 포물선이다. a > 0 이면 아래로 볼록, a < 0 이면 위로 볼록이고, |a|가 클수록 폭이 좁다.",
+  "prerequisites": [
+    "m.m3.qfunc.meaning",
+    "m.m1.coord.plane"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "y = ax² 의 그래프는 꼭짓점이 원점, 축이 y축인 **포물선**이야. **a > 0 이면 아래로 볼록, a < 0 이면 위로 볼록**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$y = 2x^2$의 그래프가 점 (3, k)를 지날 때 k의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "x = 3 을 넣어."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "$y = -3x^2$의 그래프는 어느 쪽으로 볼록할까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "아래로 볼록",
+              "위로 볼록"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "x² 의 계수의 부호를 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "parabola-direction"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$y = ax^2$의 그래프가 점 (2, 12)를 지날 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "12 = 4a."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**|a| 가 클수록 폭이 좁아**. y = ax² 와 y = −ax² 의 그래프는 x축에 대해 대칭이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "다음 중 그래프의 폭이 가장 좁은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$y = x^2$",
+              "$y = -4x^2$",
+              "$y = \\frac{1}{2}x^2$",
+              "$y = 3x^2$"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "부호는 빼고 a 의 크기만 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "parabola-width"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "$y = 5x^2$의 그래프와 x축에 대해 대칭인 그래프의 식을 $y = ax^2$이라 할 때 a의 값은 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -5,
+            "signed": true
+          },
+          "hints": [
+            "x축 대칭이면 y 의 부호가 바뀌어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "parabola-direction"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "$y = x^2$의 그래프가 y축에 대해 대칭인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "x 와 −x 를 넣으면 y 값이 같다고 했나요?",
+              "그래서 y축을 접는 선으로 두 쪽이 겹친다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "다리의 아치, 안테나 단면, 떨어지는 공에서 포물선을 찾을 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "다리 아치의 모양을 $y = -\\frac{1}{4}x^2$로 나타냈어. x = 4일 때 y의 값은 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -4,
+            "signed": true
+          },
+          "hints": [
+            "16 ÷ 4 에 부호를 붙여."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "물체가 x초 동안 떨어진 거리는 $y = 5x^2$ m야. 45 m를 떨어지는 데 몇 초가 걸릴까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "5x² = 45, x > 0."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "접시 안테나 단면을 $y = \\frac{1}{8}x^2$로 나타냈어. x = 8일 때 y의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "64 ÷ 8."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "그래프 위의 점을 이용해 a 를 찾고 길이와 넓이를 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$y = ax^2$의 그래프가 두 점 (−2, 8), (3, k)를 지날 때 k의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "8 = 4a 라 a = 2."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$y = -x^2$의 그래프 위의 점 중 y좌표가 −16인 점의 x좌표 중 양수인 것은 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "−x² = −16."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$y = x^2$의 그래프와 직선 y = 9가 만나는 두 점 사이의 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "x = ±3."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "$y = 2x^2$의 그래프 위의 두 점 A(−2, 8), B(2, 8)과 원점 O를 꼭짓점으로 하는 삼각형의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 16
+          },
+          "hints": [
+            "밑변 AB = 4, 높이 8."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "$y = ax^2$ (a는 자연수)의 그래프가 $y = 2x^2$의 그래프보다 폭이 넓을 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "폭이 넓으려면 a 가 2 보다 작아야 해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "parabola-width"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "포물선 위의 점의 좌표 사이 관계를 식으로 써 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$y = x^2$의 그래프 위의 점 P의 x좌표가 양수이고, P에서 x축까지의 거리가 y축까지의 거리의 3배일 때 P의 x좌표는 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "P(t, t²) 이면 t² = 3t."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$y = x^2$의 그래프 위의 두 점 A(1, 1), B(3, 9)를 지나는 직선의 기울기는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "(9 − 1) ÷ (3 − 1)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **그래프 위의 점**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$y = ax^2$의 그래프가 점 (2, −8)을 지날 때 x = −1에서 y의 값은 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -2,
+              "signed": true
+            },
+            "hints": [
+              "−8 = 4a.",
+              "a = −2.",
+              "y = −2 × 1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "a = −2 이니 y = **−2**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$y = 4x^2$과 $y = x^2$의 그래프가 직선 y = 16과 만나는 점 중 x좌표가 양수인 두 점 사이의 거리는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "4x² = 16 에서 x = 2.",
+              "x² = 16 에서 x = 4.",
+              "4 − 2."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**2**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$y = x^2$의 그래프 위의 점 (k, 25)에서 k > 0일 때 k의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "k² = 25.",
+              "k > 0.",
+              "5."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "k = **5**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **포물선과 도형**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "$y = x^2$의 그래프 위의 서로 다른 두 점 A, B의 y좌표가 같고 AB = 8일 때 그 y좌표는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "y축 대칭이라 x좌표는 4 와 −4.",
+              "y = 4².",
+              "16."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**16**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$y = x^2$의 그래프와 직선 y = x + 6의 교점 중 x좌표가 양수인 점의 y좌표는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "x² = x + 6.",
+              "(x − 3)(x + 2) = 0.",
+              "x = 3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "점 (3, 9) 이니 **9**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "$y = x^2$의 그래프 위의 두 점 A(−1, 1), B(2, 4)와 원점 O로 만든 삼각형 OAB의 넓이를 S라 할 때 2S의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "직선 AB 는 y = x + 2.",
+              "y축과 (0, 2) 에서 만나.",
+              "S = 2 × 3 ÷ 2 = 3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "S = 3 이니 2S = **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **격자점과 교점**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$y = x^2$의 그래프 위에서 x, y좌표가 모두 정수이고 y ≤ 50인 점은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "x² ≤ 50.",
+              "x = −7, …, 7.",
+              "개수를 세."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**15**개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$y = x^2$과 $y = -x^2 + 8$의 그래프의 두 교점 사이의 거리는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "x² = −x² + 8.",
+              "x² = 4.",
+              "x = ±2."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "두 교점 (−2, 4), (2, 4) 사이 **4**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "$y = x^2$의 그래프 위의 점 P(t, t²) (t > 0)에서 x축, y축에 수선을 그어 두 축과 함께 만든 직사각형의 넓이가 27일 때 t의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "가로 t, 세로 t².",
+              "t³ = 27.",
+              "t = 3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "t = **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "포물선 모양의 안테나",
+      "md": "위성 접시 안테나의 단면은 포물선이야. 축에 나란히 들어온 전파가 반사되어 한 점(초점)으로 모이기 때문에 신호를 강하게 받을 수 있어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "모눈종이 포물선",
+      "md": "모눈종이에 x = −3, −2, …, 3 일 때 y = x² 의 점을 찍고 이어 봐. 같은 종이에 y = 2x² 도 그리면 어느 쪽 폭이 더 좁을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "parabola-direction",
+      "description": "a 의 부호와 포물선이 볼록한 방향을 반대로 연결함",
+      "hint": "x = 1, −1 을 넣어 y 가 양수인지 음수인지 확인하게 한다."
+    },
+    {
+      "id": "parabola-width",
+      "description": "|a| 가 클수록 폭이 넓다고 생각함",
+      "hint": "x = 1 일 때 y = x² 과 y = 4x² 의 점을 찍어 어느 쪽이 더 가파른지 보게 한다."
+    }
+  ]
+}
