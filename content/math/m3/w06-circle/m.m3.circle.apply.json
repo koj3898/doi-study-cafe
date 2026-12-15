@@ -1,0 +1,547 @@
+{
+  "id": "m.m3.circle.apply",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "geometry-measurement",
+  "title": "원의 성질 활용",
+  "summary": "현의 성질, 원주각, 원에 내접하는 사각형, 접선의 성질을 함께 써서 원과 관련된 길이와 각의 크기를 구한다.",
+  "prerequisites": [
+    "m.m3.circle.angle",
+    "m.m3.circle.tangent"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "원 문제는 **지름 → 직각**, **내접 사각형 → 마주 보는 각의 합 180°**, **접선 → 반지름과 수직** 을 먼저 찾아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "원에 내접하는 사각형 ABCD에서 ∠B = 95°일 때 ∠D의 크기는 몇 도일까? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 85
+          },
+          "hints": [
+            "마주 보는 두 각의 합은 180°."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 95,
+              "misconception": "cyclic-opposite-equal"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "선분 AB가 지름이고 길이가 10인 원 위의 점 P에서 PA = 6일 때 PB의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "∠APB = 90°.",
+            "√(100 − 36)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "semicircle-not-right"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "반지름이 6인 원에서 호 AB에 대한 원주각이 30°일 때 현 AB의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "중심각 60° 라 △OAB 는 정삼각형."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "여러 성질을 이어서 써 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "원 O에서 AB가 지름이고 원 위의 점 C에 대해 AC = 5, BC = 12일 때 AB의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 13
+          },
+          "hints": [
+            "∠ACB = 90°."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "원에 내접하는 사각형 ABCD에서 ∠A = (3x + 10)°, ∠C = (2x + 20)°일 때 x의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "(3x + 10) + (2x + 20) = 180."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "cyclic-opposite-equal"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "원의 지름을 한 변으로 하고 나머지 꼭짓점이 원 위에 있는 삼각형이 직각삼각형인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "지름에 대한 중심각이 180° 라고 했나요?",
+              "원주각은 그 절반인 90° 라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "원 모양 물건에서 길이를 구해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "반지름이 50 cm인 둥근 탁자를 중심에서 30 cm 떨어진 곳에서 곧게 잘랐어. 자른 선의 길이는 몇 cm일까?",
+          "answer": {
+            "kind": "number",
+            "value": 80
+          },
+          "hints": [
+            "현의 절반 √(2500 − 900)."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "원 모양 운동장의 지름 양 끝 A, B와 둘레 위의 점 C가 있어. AC = 60 m, BC = 80 m일 때 운동장의 지름은 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "∠ACB = 90°."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "직각자의 꼭짓점을 원판 위의 한 점에 대었더니 두 변이 원과 만나는 점까지의 길이가 18 cm, 24 cm였어. 원판의 지름은 몇 cm일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "직각이니 두 점을 이은 선분이 지름.",
+            "√(324 + 576)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "원주각, 중심각, 접선을 함께 써서 각과 길이를 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "원 O에 내접하는 삼각형 ABC에서 AB가 지름이고 ∠A = 25°일 때 ∠B의 크기는 몇 도일까? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 65
+          },
+          "hints": [
+            "∠C = 90°."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "원에 내접하는 사각형 ABCD에서 ∠A = 80°, ∠B = 95°일 때 ∠C + ∠D의 값은 얼마일까? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 185
+          },
+          "hints": [
+            "∠C = 100°, ∠D = 85°."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "반지름이 10인 원 O에서 현 AB = 12야. 현 AB의 중점 M과, 작은 호 AB의 중점 N 사이의 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "OM = √(100 − 36) = 8.",
+            "O, M, N 은 한 직선 위에 있어."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "빗변의 길이가 26인 직각삼각형의 외접원의 반지름은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 13
+          },
+          "hints": [
+            "빗변이 지름이야."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "원 O 밖의 점 P에서 그은 두 접선의 접점을 A, B라 하고 점 C는 큰 호 AB 위의 점이야. ∠APB = 40°일 때 ∠ACB의 크기는 몇 도일까? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 70
+          },
+          "hints": [
+            "∠AOB = 140°.",
+            "원주각은 절반."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "지름을 대각선으로 갖는 사각형과 두 현의 교점도 생각해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "반지름이 5인 원에 내접하는 사각형 ABCD에서 대각선 AC가 지름이고 AB = 6, AD = 8이야. 사각형 ABCD의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 48
+          },
+          "hints": [
+            "∠B = ∠D = 90°.",
+            "BC = 8, CD = 6."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "원 안의 점 P에서 두 현 AB, CD가 만나. PA = 4, PB = 6, PC = 3일 때 PD의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "△PAC ∽ △PDB (같은 호의 원주각).",
+            "PA × PB = PC × PD."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **각 구하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "삼각형 ABC의 외접원의 중심을 O라 해. ∠BAC = 40°, ∠ABC = 60°일 때 ∠BOC의 크기는 몇 도일까? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 80
+            },
+            "hints": [
+              "∠BOC 는 호 BC 의 중심각.",
+              "호 BC 의 원주각은 ∠A = 40°.",
+              "2배."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**80**°."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "AB = 12가 지름인 원 위의 점 P에서 ∠PAB = 30°일 때 PB의 길이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "∠APB = 90°.",
+              "PB = AB × sin 30°.",
+              "6."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "PB = **6**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "원에 내접하는 사각형 ABCD에서 ∠B = 50°, ∠A = 2∠B일 때 ∠C의 크기는 몇 도일까? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 80
+            },
+            "hints": [
+              "∠A = 100°.",
+              "∠C = 180° − ∠A.",
+              "80°."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**80**°."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **외접원과 삼각비**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "fraction",
+            "prompt": "외접원의 반지름이 5인 삼각형 ABC에서 BC = 8일 때 sin A의 값을 기약분수로 나타내 봐. (∠A는 예각)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                4,
+                5
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
+            },
+            "hints": [
+              "지름 BD 를 그으면 ∠BCD = 90°, ∠D = ∠A.",
+              "sin A = BC ÷ BD.",
+              "8/10."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "sin A = **4/5**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "한 변이 $6\\sqrt{3}$인 정삼각형의 외접원의 반지름은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "중심은 무게중심이야.",
+              "높이 = 6√3 × sin 60° = 9.",
+              "반지름은 높이의 2/3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "반지름 **6**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "원 위의 네 점 A, B, C, D에서 두 현 AC, BD가 점 P에서 수직으로 만나. PA = 2, PC = 8, PB = 4일 때 PD의 길이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "PA × PC = PB × PD.",
+              "16 = 4 × PD.",
+              "4."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "PD = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **정다각형의 원주각**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "정팔각형 ABCDEFGH에서 ∠ACE의 크기는 몇 도일까? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 90
+            },
+            "hints": [
+              "C 를 포함하지 않는 호 EA 는 E, F, G, H, A.",
+              "중심각 45° × 4 = 180°.",
+              "원주각 90°."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**90**°."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "정십이각형의 꼭짓점을 차례로 A₁, A₂, …, A₁₂라 할 때 ∠A₁A₃A₆의 크기는 몇 도일까? (단위 ° 는 빼고 수만 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": 105
+            },
+            "hints": [
+              "A₃ 을 포함하지 않는 호 A₆A₁ 은 7칸.",
+              "중심각 30° × 7 = 210°.",
+              "절반."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**105**°."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "반지름이 13인 원에 내접하는 이등변삼각형의 밑변이 24이고 원의 중심이 삼각형 안에 있어. 이 삼각형의 높이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 18
+            },
+            "hints": [
+              "중심에서 밑변까지의 거리 √(169 − 144) = 5.",
+              "꼭짓점은 중심을 지나 반대쪽.",
+              "13 + 5."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "높이 **18**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "도시의 원형 교차로",
+      "md": "원형 교차로의 중앙 화단을 설계할 때도 현과 접선의 성질을 써. 들어오는 도로가 원에 접하도록 하면 차가 부드럽게 돌아 나갈 수 있어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "네 점이 한 원 위에?",
+      "md": "종이에 사각형을 그려 마주 보는 두 각의 합을 재어 봐. 합이 180° 인 사각형은 네 꼭짓점을 지나는 원을 그릴 수 있어. 컴퍼스로 실제로 그려서 확인해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "cyclic-opposite-equal",
+      "description": "원에 내접하는 사각형의 마주 보는 두 각이 같다고 생각함",
+      "hint": "두 원주각이 원 전체(360°)의 중심각을 나눠 갖는다는 것을 그림으로 보게 한다."
+    },
+    {
+      "id": "semicircle-not-right",
+      "description": "지름에 대한 원주각이 직각임을 쓰지 않음",
+      "hint": "지름의 양 끝과 원 위의 점을 이어 각도기로 재어 보게 한다."
+    }
+  ]
+}
