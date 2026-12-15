@@ -1,0 +1,1672 @@
+{
+  "id": "s.m3.motion.fall",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "m3",
+  "domain": "motion-energy",
+  "title": "자유 낙하 운동",
+  "summary": "공기 저항 없이 중력만 받아 떨어지는 운동을 자유 낙하 운동이라고 해. 자유 낙하하는 물체의 속력은 1초마다 9.8 m/s씩 일정하게 빨라지는데, 이 9.8을 중력 가속도 상수라고 해. 질량이 m kg인 물체에 작용하는 중력의 크기는 9.8 × m N이야. 공기 저항이 없으면 질량과 관계없이 모든 물체가 똑같이 떨어져.",
+  "prerequisites": [
+    "s.m3.motion.uniform",
+    "s.m1.force.gravity"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**자유 낙하 운동**: 공기 저항 없이 **중력만 받아 떨어지는 운동**이 **자유 낙하 운동**이야. 운동 방향으로 중력이 계속 작용하므로 속력이 **1초마다 9.8 m/s씩 일정하게 증가**해. 질량이 m kg인 물체에 작용하는 **중력의 크기는 9.8 × m (N)**이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "자유 낙하하는 공의 다중 섬광 사진. 위에서 놓은 공이 같은 시간 간격으로 찍혀 있고, 아래로 갈수록 공과 공 사이의 간격이 점점 넓어진다.",
+            "caption": "속력이 점점 빨라져서 같은 시간 동안 더 많이 떨어져.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 30,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 43,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 82,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 147,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 238,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 30,
+                "x2": 240,
+                "y2": 238,
+                "stroke": "ink-soft",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 234,
+                "y1": 30,
+                "x2": 246,
+                "y2": 30,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 234,
+                "y1": 43,
+                "x2": 246,
+                "y2": 43,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 234,
+                "y1": 82,
+                "x2": 246,
+                "y2": 82,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 234,
+                "y1": 147,
+                "x2": 246,
+                "y2": 147,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 234,
+                "y1": 238,
+                "x2": 246,
+                "y2": 238,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 275.0,
+                "y": 44,
+                "w": 150,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 60,
+                "text": "같은 시간 간격",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 245.0,
+                "y": 184,
+                "w": 210,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 200,
+                "text": "간격이 점점 넓어진다",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 65.0,
+                "y": 44,
+                "w": 90,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 60,
+                "text": "놓은 곳",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "자유 낙하 운동이란?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "공기 저항 없이 중력만 받아 떨어지는 운동",
+              "일정한 속력으로 떨어지는 운동",
+              "옆으로 던진 공의 운동"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "중력만 받아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "fall-speed"
+            },
+            {
+              "value": 2,
+              "misconception": "fall-speed"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "자유 낙하하는 물체의 속력은 1초마다 얼마씩 증가할까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "9.8 m/s",
+              "1 m/s",
+              "변하지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "중력 가속도 상수야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "fall-speed"
+            },
+            {
+              "value": 2,
+              "misconception": "fall-speed"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "질량이 2 kg인 물체에 작용하는 중력의 크기는 몇 N일까?",
+          "answer": {
+            "kind": "number",
+            "value": 19.6
+          },
+          "hints": [
+            "9.8 × 질량"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "fall-speed"
+            },
+            {
+              "value": 9.8,
+              "misconception": "fall-speed"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**질량과 낙하**: 질량이 큰 물체는 중력도 크지만 그만큼 움직이기 어려워서, 공기 저항이 없으면 **질량과 관계없이 속력이 똑같이 증가**해. 진공 속에서는 깃털과 쇠구슬이 동시에 떨어져. 공기 중에서 깃털이 늦게 떨어지는 것은 **공기 저항** 때문이야. 정지 상태에서 떨어진 물체가 t초 동안 이동한 거리는 **평균 속력 × 시간**으로 구할 수 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "깃털과 쇠구슬 떨어뜨리기. 1/2 공기 중에서는 같은 시간이 지난 뒤 쇠구슬은 아래쪽에, 깃털은 위쪽에 있다. 2/2 공기를 뺀 진공 관에서는 쇠구슬과 깃털이 같은 높이에 나란히 있다.",
+            "caption": "공기 저항이 없으면 질량과 관계없이 똑같이 떨어져.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 20,
+                "w": 200,
+                "h": 260,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 20,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 20,
+                "w": 200,
+                "h": 260,
+                "fill": "#f1f5f9",
+                "stroke": "ink",
+                "rx": 20,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 220,
+                "r": 13,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M280 90 Q300 70 290 50 Q270 70 280 90 Z",
+                "fill": "white",
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 220,
+                "r": 13,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M280 230 Q300 210 290 190 Q270 210 280 230 Z",
+                "fill": "white",
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 30.0,
+                "y": 204,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 220,
+                "text": "쇠구슬",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 380.0,
+                "y": 54,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 70,
+                "text": "깃털",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 380.0,
+                "y": 194,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 210,
+                "text": "깃털",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 185.0,
+                "y": 266,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 282,
+                "text": "공기 있음",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 210.0,
+                "y": 266,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 282,
+                "text": "진공",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "공기 중",
+              "진공"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "공기가 없는 진공 관에서 깃털과 쇠구슬을 같은 높이에서 동시에 떨어뜨리면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "동시에 떨어진다",
+              "쇠구슬이 먼저 떨어진다",
+              "깃털이 먼저 떨어진다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "공기 저항이 없어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "fall-mass"
+            },
+            {
+              "value": 2,
+              "misconception": "fall-mass"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "공기 중에서 깃털이 쇠구슬보다 늦게 떨어지는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "공기 저항을 크게 받아서",
+              "중력이 작용하지 않아서",
+              "질량이 작으면 중력 가속도가 작아서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "공기가 방해해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "fall-mass"
+            },
+            {
+              "value": 2,
+              "misconception": "fall-mass"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "무거운 물체가 더 빨리 떨어진다는 생각이 왜 틀렸는지 진공 실험을 들어 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "공기 저항이 없으면 동시에 떨어진다고 썼나요?",
+              "공기 저항 때문에 차이가 난다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 떨어지는 물체의 속력** 공기 저항이 없을 때 정지 상태에서 떨어지는 물체의 속력을 1 s마다 정리했어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "자유 낙하하는 물체의 시간-속력 그래프. 가로축은 시간, 세로축은 속력이고, 원점에서 시작해 일정하게 올라가는 직선이다.",
+            "caption": "속력이 시간에 비례해 일정하게 빨라져.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 260,
+                "x2": 60,
+                "y2": 40,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 260,
+                "x2": 450,
+                "y2": 260,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 260,
+                "x2": 400,
+                "y2": 50,
+                "stroke": "blood",
+                "width": 4
+              },
+              {
+                "kind": "rect",
+                "x": 100.0,
+                "y": 24,
+                "w": 60,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 40,
+                "text": "속력",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 370.0,
+                "y": 266,
+                "w": 60,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 282,
+                "text": "시간",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 215.0,
+                "y": 184,
+                "w": 230,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 200,
+                "text": "1 s마다 같은 양씩 증가",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "기록표에서 2 s일 때 속력은 몇 m/s일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "공기 저항이 없을 때 정지 상태에서 떨어지는 물체의 속력",
+              "headers": [
+                "시간(s)",
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "rows": [
+                [
+                  "속력(m/s)",
+                  "0",
+                  "9.8",
+                  "19.6",
+                  "29.4"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 19.6
+          },
+          "hints": [
+            "2 s 칸이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9.8,
+              "misconception": "fall-speed"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "기록표에서 1 s마다 속력은 몇 m/s씩 증가할까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "공기 저항이 없을 때 정지 상태에서 떨어지는 물체의 속력",
+              "headers": [
+                "시간(s)",
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "rows": [
+                [
+                  "속력(m/s)",
+                  "0",
+                  "9.8",
+                  "19.6",
+                  "29.4"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 9.8
+          },
+          "hints": [
+            "두 칸의 차이를 구해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 19.6,
+              "misconception": "fall-speed"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "기록표의 규칙대로라면 4 s일 때 속력은 몇 m/s일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "공기 저항이 없을 때 정지 상태에서 떨어지는 물체의 속력",
+              "headers": [
+                "시간(s)",
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "rows": [
+                [
+                  "속력(m/s)",
+                  "0",
+                  "9.8",
+                  "19.6",
+                  "29.4"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 39.2
+          },
+          "hints": [
+            "29.4 + 9.8"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 29.4,
+              "misconception": "fall-speed"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 속력은 9.8 × 시간, 중력은 9.8 × 질량으로 계산해. 정지 상태에서 t초 동안 떨어진 거리는 처음 속력 0과 나중 속력의 **평균 × t**야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "질량과 중력. 왼쪽 작은 상자와 오른쪽 질량이 2배인 상자에 아래로 향하는 중력 화살표가 그려져 있고, 오른쪽 화살표가 왼쪽보다 2배 길다.",
+            "caption": "질량이 2배면 중력도 2배야.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 250,
+                "w": 480,
+                "h": 50,
+                "fill": "#e5e7eb",
+                "stroke": "ink-soft"
+              },
+              {
+                "kind": "rect",
+                "x": 90,
+                "y": 120,
+                "w": 70,
+                "h": 60,
+                "fill": "#fde68a",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 100,
+                "w": 100,
+                "h": 80,
+                "fill": "#fdba74",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "line",
+                "x1": 125,
+                "y1": 180,
+                "x2": 125,
+                "y2": 220,
+                "stroke": "blood",
+                "width": 5,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 350,
+                "y1": 180,
+                "x2": 350,
+                "y2": 260,
+                "stroke": "blood",
+                "width": 5,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 95.0,
+                "y": 74,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 125,
+                "y": 90,
+                "text": "1 kg",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 320.0,
+                "y": 54,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 70,
+                "text": "2 kg",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 140.0,
+                "y": 14,
+                "w": 200,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "중력 = 9.8 × 질량",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "질량이 5 kg인 물체에 작용하는 중력의 크기는 몇 N일까?",
+          "answer": {
+            "kind": "number",
+            "value": 49
+          },
+          "hints": [
+            "9.8 × 5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "fall-speed"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "정지 상태에서 자유 낙하하는 물체의 2.5 s 뒤 속력은 몇 m/s일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24.5
+          },
+          "hints": [
+            "9.8 × 2.5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2.5,
+              "misconception": "fall-speed"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "진공 속 같은 높이에서 질량 1 kg 공과 3 kg 공을 동시에 떨어뜨리면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "동시에 바닥에 닿는다",
+              "3 kg 공이 먼저 닿는다",
+              "1 kg 공이 먼저 닿는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "질량과 관계없어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "fall-mass"
+            },
+            {
+              "value": 2,
+              "misconception": "fall-mass"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "정지 상태에서 자유 낙하하는 물체가 처음 1 s 동안 떨어진 거리는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4.9
+          },
+          "hints": [
+            "0과 9.8의 평균 × 1"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9.8,
+              "misconception": "fall-speed"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "자유 낙하 운동의 시간-속력 그래프 모양은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "원점을 지나는 기울어진 직선",
+              "시간축에 나란한 직선",
+              "점점 내려가는 직선"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "속력이 일정하게 늘어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "fall-speed"
+            },
+            {
+              "value": 2,
+              "misconception": "fall-speed"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "종이 한 장과 같은 종이를 구긴 공을 떨어뜨려 공기 저항의 영향을 보여 주는 실험을 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "질량은 같게 했나요?",
+              "모양만 달라진다는 점을 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "달에서 망치와 깃털을 떨어뜨리면 어떻게 될지 예상하고 까닭을 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "달에 공기가 거의 없다는 점을 썼나요?",
+              "동시에 떨어진다고 예상했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 공기 중에서 떨어지는 물체는 빨라질수록 공기 저항이 커져. 낙하산을 펴면 공기 저항이 매우 커져서 곧 **공기 저항과 중력이 같아지고, 그 뒤로는 일정한 속력**으로 내려와. 그래서 안전하게 땅에 닿을 수 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "낙하산. 펼친 낙하산 아래 사람이 매달려 있고, 아래로 향하는 중력 화살표와 위로 향하는 공기 저항 화살표의 길이가 같다.",
+            "caption": "공기 저항과 중력이 같아지면 일정한 속력으로 내려와.",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M140 120 Q240 10 340 120 Z",
+                "fill": "#fca5a5",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 120,
+                "x2": 240,
+                "y2": 190,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 120,
+                "x2": 240,
+                "y2": 190,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 200,
+                "r": 12,
+                "fill": "skin",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 212,
+                "x2": 240,
+                "y2": 255,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 255,
+                "x2": 226,
+                "y2": 288,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 255,
+                "x2": 254,
+                "y2": 288,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 230,
+                "x2": 300,
+                "y2": 285,
+                "stroke": "blood",
+                "width": 5,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 110,
+                "x2": 300,
+                "y2": 50,
+                "stroke": "vein",
+                "width": 5,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 350.0,
+                "y": 254,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 270,
+                "text": "중력",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 335.0,
+                "y": 44,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 60,
+                "text": "공기 저항",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 35.0,
+                "y": 254,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 270,
+                "text": "일정한 속력",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "낙하산이 펴진 뒤 한참 지나면 낙하산의 운동은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "일정한 속력으로 내려온다",
+              "속력이 계속 9.8 m/s씩 빨라진다",
+              "위로 올라간다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "공기 저항과 중력이 같아져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "fall-speed"
+            },
+            {
+              "value": 2,
+              "misconception": "fall-speed"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "정지 상태에서 자유 낙하하는 물체가 처음 2 s 동안 떨어진 거리는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 19.6
+          },
+          "hints": [
+            "2 s 때 속력은 19.6 m/s야.",
+            "평균 속력은 9.8 m/s야.",
+            "9.8 × 2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 39.2,
+              "misconception": "fall-speed"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "떨어지는 물체를 실험으로 따진 갈릴레이",
+      "md": "갈릴레오 갈릴레이는 1564년 이탈리아 피사에서 태어났어. 아버지 빈첸초 갈릴레이는 음악 선생님이자 뛰어난 류트 연주자였고, 갈릴레이는 어린 시절 발롬브로사의 수도원에서 공부했어. 아버지는 맏아들이 의사가 되기를 바랐지만 그는 수학과 자연에 끌렸지. 그는 피사에서 운동에 관한 글을 쓰며 빗면으로 낙하를 느리게 만들어 재자는 생각을 했고, 뒤에 떨어지는 물체의 법칙을 밝혀냈어.",
+      "sources": [
+        "https://mathshistory.st-andrews.ac.uk/Biographies/Galileo/"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "달에서 떨어뜨린 망치와 깃털",
+      "md": "1971년 아폴로 15호 우주 비행사 데이비드 스콧은 달 표면에서 한 손에는 망치를, 다른 손에는 깃털을 들고 동시에 놓았어. 공기가 거의 없는 달에서 두 물체는 나란히 떨어져 동시에 땅에 닿았어. 갈릴레이의 생각이 달에서 확인된 순간이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "안전하게 내려오는 낙하산 설계자",
+      "md": "낙하산 설계자는 천의 넓이와 모양, 줄의 길이를 바꾸어 공기 저항을 조절해. 사람이나 화물이 안전한 속력으로 내려오도록 계산하고 시험 낙하를 거듭하지.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "fall-mass",
+      "description": "무거운 물체가 더 빨리 떨어진다거나 질량이 작으면 속력이 덜 증가한다고 생각함",
+      "hint": "공기 저항이 없으면 질량과 관계없이 모든 물체의 속력이 1초마다 9.8 m/s씩 똑같이 증가한다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "fall-speed",
+      "description": "자유 낙하하는 물체의 속력이 일정하다고 생각하거나 중력과 속력 계산에서 9.8을 빠뜨림",
+      "hint": "자유 낙하하는 물체의 속력은 9.8 × 시간으로 증가하고, 중력의 크기는 9.8 × 질량이라는 것을 떠올리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **기록 읽기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "기록표에서 0 s부터 3 s까지 속력은 모두 몇 m/s 증가했을까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "공기 저항이 없을 때 정지 상태에서 떨어지는 물체의 속력",
+                "headers": [
+                  "시간(s)",
+                  "0",
+                  "1",
+                  "2",
+                  "3"
+                ],
+                "rows": [
+                  [
+                    "속력(m/s)",
+                    "0",
+                    "9.8",
+                    "19.6",
+                    "29.4"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 29.4
+            },
+            "hints": [
+              "29.4 − 0",
+              "3 s 동안이야.",
+              "29.4 m/s야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 9.8,
+                "misconception": "fall-speed"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "29.4 − 0 = **29.4** m/s야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "기록표에서 1 s와 3 s일 때 속력의 차이는 몇 m/s일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "공기 저항이 없을 때 정지 상태에서 떨어지는 물체의 속력",
+                "headers": [
+                  "시간(s)",
+                  "0",
+                  "1",
+                  "2",
+                  "3"
+                ],
+                "rows": [
+                  [
+                    "속력(m/s)",
+                    "0",
+                    "9.8",
+                    "19.6",
+                    "29.4"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 19.6
+            },
+            "hints": [
+              "29.4 − 9.8",
+              "2 s 동안의 증가야.",
+              "19.6이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 29.4,
+                "misconception": "fall-speed"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "29.4 − 9.8 = **19.6** m/s야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "기록표를 시간-속력 그래프로 그리면?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "공기 저항이 없을 때 정지 상태에서 떨어지는 물체의 속력",
+                "headers": [
+                  "시간(s)",
+                  "0",
+                  "1",
+                  "2",
+                  "3"
+                ],
+                "rows": [
+                  [
+                    "속력(m/s)",
+                    "0",
+                    "9.8",
+                    "19.6",
+                    "29.4"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "원점을 지나는 기울어진 직선",
+                "시간축에 나란한 직선",
+                "점점 완만해지는 곡선"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "1 s마다 같은 양씩 늘어.",
+              "일정하게 늘면 직선이야.",
+              "0에서 시작해."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "fall-speed"
+              },
+              {
+                "value": 2,
+                "misconception": "fall-speed"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "일정하게 늘어 **원점을 지나는 직선**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **중력과 거리**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "중력의 크기가 98 N인 물체의 질량은 몇 kg일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "중력 = 9.8 × 질량",
+              "98 ÷ 9.8",
+              "10 kg이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 98,
+                "misconception": "fall-speed"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "98 ÷ 9.8 = **10** kg이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "정지 상태에서 자유 낙하하는 물체가 처음 3 s 동안 떨어진 거리는 몇 m일까?",
+            "answer": {
+              "kind": "number",
+              "value": 44.1
+            },
+            "hints": [
+              "3 s 때 속력은 29.4 m/s야.",
+              "평균 속력은 14.7 m/s야.",
+              "14.7 × 3"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 88.2,
+                "misconception": "fall-speed"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "14.7 × 3 = **44.1** m야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "중력이 지구보다 약한 달에서 같은 물체를 떨어뜨리면 1초마다 속력이 증가하는 양은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "지구보다 작다",
+                "지구보다 크다",
+                "지구와 같다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "중력이 약해.",
+              "속력이 덜 빨라져.",
+              "작아."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "fall-speed"
+              },
+              {
+                "value": 2,
+                "misconception": "fall-mass"
+              }
+            ],
+            "tags": [
+              "predict"
+            ],
+            "solution": "중력이 약해 증가량이 **지구보다 작아**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **낙하 추리**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "정지 상태에서 자유 낙하하는 물체의 속력이 49 m/s가 되는 것은 몇 s 뒤일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "속력 = 9.8 × 시간",
+              "49 ÷ 9.8",
+              "5 s야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 49,
+                "misconception": "fall-speed"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "49 ÷ 9.8 = **5** s야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "정지 상태에서 자유 낙하하는 물체가 2 s부터 3 s까지 1 s 동안 떨어진 거리는 몇 m일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24.5
+            },
+            "hints": [
+              "3 s까지 44.1 m, 2 s까지 19.6 m야.",
+              "두 거리의 차이야.",
+              "44.1 − 19.6"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 44.1,
+                "misconception": "fall-speed"
+              }
+            ],
+            "tags": [
+              "model",
+              "logic"
+            ],
+            "solution": "44.1 − 19.6 = **24.5** m야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "질량이 2배인 물체를 자유 낙하시킬 때의 설명으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "중력은 2배이지만 1초마다 속력 증가량은 같다",
+                "중력과 속력 증가량 모두 2배이다",
+                "중력은 같고 속력 증가량이 2배이다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "중력 = 9.8 × 질량이야.",
+              "움직이기도 2배 어려워.",
+              "속력 증가량은 같아."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "fall-mass"
+              },
+              {
+                "value": 2,
+                "misconception": "fall-mass"
+              }
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**중력은 2배, 속력 증가량은 같아**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "다음 개념에서 힘을 주어 물체를 움직일 때 하는 일을 알아봐."
+    }
+  }
+}
