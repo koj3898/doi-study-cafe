@@ -54,7 +54,7 @@ describe("과목·학교급 선택", () => {
   });
 
   it("개념 지도는 고른 학교급만 보여 주고, 다른 학교급 선수 개념도 이름으로 알려 준다", () => {
-    const only = new Set(nodes.filter((n) => n.grade.startsWith("m")).map((n) => n.id));
+    const only = new Set(nodes.filter((n) => n.subject === "math" && n.grade.startsWith("m")).map((n) => n.id));
     const groups = buildConceptMap(unlockReady([], nodes), nodes, order, NOW, only);
     expect(groups.every((g) => g.section.label === "중등 수학")).toBe(true);
     const needs = groups.flatMap((g) => g.nodes.flatMap((n) => n.needs));
