@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { startFromBeginning } from "./helpers";
 
 // 교육과정 순서의 첫 노드 (선수 노드가 없는 노드부터 열린다)
 const NODE = "m.e5.divisor.meaning";
@@ -66,7 +67,7 @@ test("T112 과목 탭 → 학교급: 중등을 고르면 중등 기준으로 보
   await page.goto("/");
   const subjects = page.getByRole("navigation", { name: "과목" });
   await expect(subjects.getByRole("button", { name: "수학" })).toHaveAttribute("aria-pressed", "true");
-  await expect(subjects.getByRole("button", { name: "과학: 준비 중" })).toBeDisabled();
+  await expect(subjects.getByRole("button", { name: "영어: 준비 중" })).toBeDisabled();
   const schools = page.getByRole("navigation", { name: "학교급" });
   await expect(schools.getByRole("button", { name: "초등" })).toHaveAttribute("aria-pressed", "true");
   await expect(schools.getByRole("button", { name: "고등: 준비 중" })).toBeDisabled();
@@ -79,4 +80,17 @@ test("T112 과목 탭 → 학교급: 중등을 고르면 중등 기준으로 보
   // 주소 없이 다시 와도 이 기기에서 고른 중등이 열린다
   await page.goto("/progress");
   await expect(page.getByRole("region", { name: "개념 지도" }).getByText("중1 · 수와 연산")).toBeVisible();
+});
+
+test("T114 과학 탭: 과학을 누르면 초등 과학 첫 개념(지층)으로 시작할 수 있다", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "과목" }).getByRole("button", { name: "과학" }).click();
+  await expect(page).toHaveURL(/\?subject=science&school=elementary$/);
+  await expect(page.getByRole("navigation", { name: "과목" }).getByRole("button", { name: "과학" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("지층", { exact: true }).first()).toBeVisible();
+  await page.goto("/learn/s.e5.strata.layer");
+  await startFromBeginning(page);
+  const stepper = page.getByTestId("stage-stepper");
+  await expect(stepper.locator(":scope > li")).toHaveCount(6);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("지층 · 기본 개념");
 });

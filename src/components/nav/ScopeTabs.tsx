@@ -17,7 +17,8 @@ export function ScopeTabs({ tabs }: { tabs: Tabs }) {
     for (const [k, v] of new URLSearchParams(scopeQuery(next))) q.set(k, v);
     router.push(`${pathname}?${q.toString()}`);
   };
-  const firstSchool = (subject: Scope["subject"]) => (subject === tabs.current.subject ? tabs.current.school : (tabs.schools.find((s) => s.enabled)?.id ?? "elementary"));
+  // 다른 과목으로 가면 그 과목에 콘텐츠가 있는 첫 학교급을 연다 (T114)
+  const firstSchool = (subject: Scope["subject"]) => (subject === tabs.current.subject ? tabs.current.school : (tabs.subjects.find((s) => s.id === subject)?.school ?? "elementary"));
 
   return (
     <div className="flex flex-col gap-3">

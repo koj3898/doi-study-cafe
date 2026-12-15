@@ -13,25 +13,29 @@ import { buildConceptMap } from "@/lib/learn/tools";
 /** T111: content/<과목>/<학교급>/<학년>/ 구조 */
 describe("과목 · 학교급 구조", () => {
   it("수학이 초등(e5, e6)·중등(m1~m3)으로 나뉘어 있다", () => {
-    expect(gradeDirs(join(process.cwd(), "content")).map((d) => `${d.subject}/${d.school}/${d.grade}`)).toEqual([
+    const dirs = gradeDirs(join(process.cwd(), "content"));
+    expect(dirs.filter((d) => d.subject === "math").map((d) => `${d.subject}/${d.school}/${d.grade}`)).toEqual([
       "math/elementary/e5",
       "math/elementary/e6",
       "math/middle/m1",
       "math/middle/m2",
       "math/middle/m3",
     ]);
+    // T113: 과학 폴더는 수학 다음에 읽는다
+    const firstScience = dirs.findIndex((d) => d.subject === "science");
+    if (firstScience >= 0) expect(dirs.slice(firstScience).every((d) => d.subject === "science")).toBe(true);
   });
 
   it("옮긴 뒤에도 노드·단원 평가·단원 도전이 모두 읽힌다", () => {
-    expect(loadAllNodes()).toHaveLength(182);
+    expect(loadAllNodes().filter((n) => n.subject === "math")).toHaveLength(182);
     const tests = loadUnitTests();
-    expect(tests).toHaveLength(49);
-    expect(tests.every((t) => t.subject === "math")).toBe(true);
+    expect(tests.filter((t) => t.subject === "math")).toHaveLength(49);
+    expect(tests.every((t) => t.subject === "math" || t.subject === "science")).toBe(true);
     expect(loadChallenges().length).toBeGreaterThan(0);
   });
 
-  it("학습 순서는 초등 노드가 모두 끝난 뒤 중등 노드가 온다", () => {
-    const nodes = loadAllNodes();
+  it("학습 순서는 초등 노드가 모두 끝난 뒤 중등 노드가 온다 (수학)", () => {
+    const nodes = loadAllNodes().filter((n) => n.subject === "math");
     const grade = new Map(nodes.map((n) => [n.id, n.grade]));
     const schools = curriculumOrder(nodes).map((id) => schoolOf(grade.get(id)!));
     expect(schools.lastIndexOf("elementary")).toBeLessThan(schools.indexOf("middle"));
@@ -54,7 +58,9 @@ describe("과목 · 학교급 구조", () => {
     const nodes = loadAllNodes();
     const groups = buildConceptMap([], nodes, curriculumOrder(nodes), new Date("2027-03-10T09:00:00+09:00"));
     const sections = groups.map((g) => g.section.label).filter((l, i, a) => l !== a[i - 1]);
-    expect(sections).toEqual(["초등 수학", "중등 수학"]);
+    expect(new Set(sections).size).toBe(sections.length);
+    expect(sections.slice(0, 2)).toEqual(["초등 수학", "중등 수학"]);
+    expect(sections).toContain("초등 과학");
   });
 
   it("단원 평가의 학년이 폴더와 다르면 예외", () => {
