@@ -16,6 +16,144 @@
         {
           "type": "text",
           "md": "**반사**: 빛이 거울 같은 물체에 부딪혀 방향을 바꾸어 되돌아 나오는 것. **굴절**: 빛이 공기에서 물로 비스듬히 들어갈 때처럼 서로 다른 물질의 경계에서 꺾여 나아가는 것. 평면거울에 비친 모습은 **좌우가 바뀌어** 보여."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "왼쪽: 거울에 비스듬히 들어간 빛이 방향을 바꾸어 되돌아 나오는 반사. 오른쪽: 공기에서 물로 비스듬히 들어간 빛이 경계에서 꺾이는 굴절.",
+            "caption": "반사는 되돌아 나오고, 굴절은 경계에서 꺾여.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 228,
+                "w": 200,
+                "h": 10,
+                "fill": "mirror",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 238,
+                "w": 200,
+                "h": 16,
+                "fill": "line",
+                "pattern": "stripes"
+              },
+              {
+                "kind": "line",
+                "x1": 120,
+                "y1": 70,
+                "x2": 120,
+                "y2": 226,
+                "stroke": "line",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    40,
+                    70
+                  ],
+                  [
+                    120,
+                    226
+                  ],
+                  [
+                    200,
+                    70
+                  ]
+                ],
+                "animate": "draw"
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 26,
+                "text": "반사",
+                "size": 24,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 278,
+                "text": "거울",
+                "size": 20
+              },
+              {
+                "kind": "rect",
+                "x": 250,
+                "y": 50,
+                "w": 220,
+                "h": 110,
+                "fill": "air"
+              },
+              {
+                "kind": "rect",
+                "x": 250,
+                "y": 160,
+                "w": 220,
+                "h": 120,
+                "fill": "water",
+                "pattern": "waves"
+              },
+              {
+                "kind": "line",
+                "x1": 360,
+                "y1": 90,
+                "x2": 360,
+                "y2": 260,
+                "stroke": "line",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    270,
+                    60
+                  ],
+                  [
+                    360,
+                    160
+                  ],
+                  [
+                    395,
+                    272
+                  ]
+                ],
+                "animate": "draw"
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 26,
+                "text": "굴절",
+                "size": 24,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 430,
+                "y": 80,
+                "text": "공기",
+                "size": 20
+              },
+              {
+                "kind": "text",
+                "x": 430,
+                "y": 250,
+                "text": "물",
+                "size": 20
+              }
+            ]
+          }
         }
       ],
       "problems": [
@@ -105,6 +243,211 @@
         {
           "type": "text",
           "md": "빛은 물에서 공기로, 공기에서 물로 **비스듬히** 지날 때 경계에서 꺾여. 그래서 물에 넣은 젓가락이 꺾여 보이고, 물속 물체는 실제보다 **떠올라** 보여. 경계에 **수직으로** 들어가는 빛은 꺾이지 않아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "물이 든 컵에 비스듬히 넣은 젓가락. 물 위 부분은 곧은데, 물속 부분은 꺾여 떠오른 것처럼 보인다. 점선은 실제 젓가락 자리다.",
+            "caption": "물속 부분이 떠올라 꺾여 보여.",
+            "shapes": [
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    150,
+                    60
+                  ],
+                  [
+                    330,
+                    60
+                  ],
+                  [
+                    310,
+                    280
+                  ],
+                  [
+                    170,
+                    280
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "line"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    157,
+                    140
+                  ],
+                  [
+                    323,
+                    140
+                  ],
+                  [
+                    310,
+                    278
+                  ],
+                  [
+                    170,
+                    278
+                  ]
+                ],
+                "fill": "water",
+                "opacity": 0.8
+              },
+              {
+                "kind": "line",
+                "x1": 360,
+                "y1": 20,
+                "x2": 270,
+                "y2": 140,
+                "stroke": "brown",
+                "width": 9
+              },
+              {
+                "kind": "line",
+                "x1": 270,
+                "y1": 140,
+                "x2": 195,
+                "y2": 240,
+                "stroke": "brown",
+                "width": 5,
+                "dashed": true,
+                "opacity": 0.6
+              },
+              {
+                "kind": "line",
+                "x1": 270,
+                "y1": 140,
+                "x2": 185,
+                "y2": 192,
+                "stroke": "brown",
+                "width": 9
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 140,
+                "text": "물 표면",
+                "size": 20
+              },
+              {
+                "kind": "line",
+                "x1": 380,
+                "y1": 140,
+                "x2": 330,
+                "y2": 140,
+                "stroke": "ink-soft",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 175,
+                "text": "보이는 자리",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 262,
+                "text": "실제 자리",
+                "size": 20
+              }
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "수조의 물에 빛을 비춘다. 수면에 수직으로 들어간 빛은 곧게 나아가고, 비스듬히 들어간 빛은 수면에서 꺾인다.",
+            "caption": "▶ 버튼을 눌러 두 경우를 비교해 봐.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 150,
+                "w": 480,
+                "h": 150,
+                "fill": "water",
+                "pattern": "waves"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 60,
+                "x2": 240,
+                "y2": 290,
+                "stroke": "line",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 130,
+                "text": "공기",
+                "size": 20
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 175,
+                "text": "물",
+                "size": 20
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    240,
+                    20
+                  ],
+                  [
+                    240,
+                    150
+                  ],
+                  [
+                    240,
+                    285
+                  ]
+                ],
+                "frames": [
+                  0
+                ],
+                "animate": "draw"
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    110,
+                    30
+                  ],
+                  [
+                    240,
+                    150
+                  ],
+                  [
+                    295,
+                    285
+                  ]
+                ],
+                "frames": [
+                  1
+                ],
+                "animate": "draw"
+              }
+            ],
+            "frames": [
+              "수직으로 들어갈 때: 꺾이지 않고 곧게 나아가",
+              "비스듬히 들어갈 때: 경계에서 꺾여"
+            ]
+          }
         }
       ],
       "problems": [
@@ -185,6 +528,95 @@
         {
           "type": "text",
           "md": "🔬 **탐구: 빛이 꺾이는 모습 관찰하기** 수조 물에 우유를 몇 방울 떨어뜨리고, 수조 위에는 분무기로 물 안개를 뿌린 뒤 레이저 빛을 비춰 보자. 레이저 빛은 절대 눈에 비추지 않아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "수조 실험 장치. 수조 위에는 물 안개가 있고, 물에는 우유를 조금 떨어뜨렸다. 레이저 빛이 물 안개와 물을 지나며 지나간 길이 보이고, 수면에서 꺾인다.",
+            "caption": "레이저 빛은 절대 눈에 비추지 않아.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 150,
+                "w": 360,
+                "h": 115,
+                "fill": "water",
+                "opacity": 0.7
+              },
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 150,
+                "w": 360,
+                "h": 115,
+                "fill": "white",
+                "opacity": 0.35
+              },
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 40,
+                "w": 360,
+                "h": 110,
+                "fill": "gas",
+                "pattern": "bubbles",
+                "opacity": 0.5
+              },
+              {
+                "kind": "rect",
+                "x": 58,
+                "y": 38,
+                "w": 364,
+                "h": 229,
+                "fill": "none",
+                "stroke": "ink"
+              },
+              {
+                "kind": "icon",
+                "x": 40,
+                "y": 40,
+                "char": "🔦",
+                "size": 40
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    70,
+                    55
+                  ],
+                  [
+                    250,
+                    150
+                  ],
+                  [
+                    300,
+                    258
+                  ]
+                ],
+                "color": "heat",
+                "animate": "draw"
+              },
+              {
+                "kind": "text",
+                "x": 340,
+                "y": 70,
+                "text": "물 안개",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "우유 몇 방울을 떨어뜨린 물",
+                "size": 20,
+                "bold": true
+              }
+            ]
+          }
         }
       ],
       "problems": [
@@ -257,6 +689,83 @@
           "id": "r3",
           "type": "choice",
           "prompt": "컵 바닥에 동전을 놓고 동전이 컵 가장자리에 막 가려져 안 보이는 자리에서 보았어. 컵에 물을 부으면 동전이 다시 보이는 까닭은?",
+          "visual": {
+            "type": "visual",
+            "tool": "science-scene",
+            "config": {
+              "alt": "컵 바닥에 동전이 있고, 오른쪽 위에서 보는 눈에는 동전이 컵 가장자리에 가려 보이지 않는다.",
+              "shapes": [
+                {
+                  "kind": "rect",
+                  "x": 180,
+                  "y": 130,
+                  "w": 8,
+                  "h": 135,
+                  "fill": "glass",
+                  "stroke": "line"
+                },
+                {
+                  "kind": "rect",
+                  "x": 332,
+                  "y": 130,
+                  "w": 8,
+                  "h": 135,
+                  "fill": "glass",
+                  "stroke": "line"
+                },
+                {
+                  "kind": "rect",
+                  "x": 180,
+                  "y": 262,
+                  "w": 160,
+                  "h": 8,
+                  "fill": "glass",
+                  "stroke": "line"
+                },
+                {
+                  "kind": "ellipse",
+                  "cx": 240,
+                  "cy": 255,
+                  "rx": 18,
+                  "ry": 6,
+                  "fill": "yellow",
+                  "stroke": "brown"
+                },
+                {
+                  "kind": "icon",
+                  "x": 430,
+                  "y": 65,
+                  "char": "👁️",
+                  "size": 44
+                },
+                {
+                  "kind": "line",
+                  "x1": 410,
+                  "y1": 75,
+                  "x2": 336,
+                  "y2": 130,
+                  "stroke": "ink-soft",
+                  "width": 2,
+                  "dashed": true
+                },
+                {
+                  "kind": "text",
+                  "x": 240,
+                  "y": 286,
+                  "text": "동전",
+                  "size": 20
+                },
+                {
+                  "kind": "text",
+                  "x": 120,
+                  "y": 60,
+                  "text": "물 없는 컵",
+                  "size": 20,
+                  "bold": true
+                }
+              ]
+            }
+          },
           "answer": {
             "kind": "choice",
             "options": [
@@ -289,6 +798,146 @@
         {
           "type": "text",
           "md": "🕵️ **추리**: 반사와 굴절로 생활 속 현상을 설명해 보자. 거울은 빛의 방향을 바꾸고, 물과 공기의 경계는 빛을 꺾어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "빈 컵에서는 동전이 컵 가장자리에 가려 보이지 않는다. 물을 부으면 동전에서 나온 빛이 수면에서 꺾여 눈으로 들어와 동전이 보인다.",
+            "caption": "▶ 버튼을 눌러 물을 부어 봐.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 180,
+                "y": 130,
+                "w": 8,
+                "h": 135,
+                "fill": "glass",
+                "stroke": "line"
+              },
+              {
+                "kind": "rect",
+                "x": 332,
+                "y": 130,
+                "w": 8,
+                "h": 135,
+                "fill": "glass",
+                "stroke": "line"
+              },
+              {
+                "kind": "rect",
+                "x": 180,
+                "y": 262,
+                "w": 160,
+                "h": 8,
+                "fill": "glass",
+                "stroke": "line"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 255,
+                "rx": 18,
+                "ry": 6,
+                "fill": "yellow",
+                "stroke": "brown"
+              },
+              {
+                "kind": "icon",
+                "x": 430,
+                "y": 60,
+                "char": "👁️",
+                "size": 44
+              },
+              {
+                "kind": "line",
+                "x1": 410,
+                "y1": 72,
+                "x2": 336,
+                "y2": 130,
+                "stroke": "ink-soft",
+                "width": 2,
+                "dashed": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 336,
+                "y1": 130,
+                "x2": 190,
+                "y2": 240,
+                "stroke": "ink-soft",
+                "width": 2,
+                "dashed": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 60,
+                "text": "안 보여",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 188,
+                "y": 150,
+                "w": 144,
+                "h": 112,
+                "fill": "water",
+                "opacity": 0.8,
+                "frames": [
+                  1
+                ],
+                "animate": "drop"
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    242,
+                    250
+                  ],
+                  [
+                    290,
+                    150
+                  ],
+                  [
+                    408,
+                    72
+                  ]
+                ],
+                "frames": [
+                  1
+                ],
+                "animate": "draw"
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 60,
+                "text": "보여!",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  1
+                ],
+                "animate": "fade"
+              }
+            ],
+            "frames": [
+              "빈 컵: 동전이 가장자리에 가려",
+              "물을 부으면: 빛이 꺾여 눈에 들어와"
+            ]
+          }
         }
       ],
       "problems": [
@@ -296,6 +945,68 @@
           "id": "a1",
           "type": "choice",
           "prompt": "물 밖에서 물속 물고기를 보았어. 물고기의 실제 위치는 보이는 곳과 비교해 어디일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "science-scene",
+            "config": {
+              "alt": "물 밖에서 눈으로 물속 물고기를 내려다본다. 물고기는 그림의 자리에 있는 것처럼 보인다.",
+              "shapes": [
+                {
+                  "kind": "rect",
+                  "x": 0,
+                  "y": 0,
+                  "w": 480,
+                  "h": 130,
+                  "fill": "air"
+                },
+                {
+                  "kind": "rect",
+                  "x": 0,
+                  "y": 130,
+                  "w": 480,
+                  "h": 170,
+                  "fill": "water",
+                  "pattern": "waves"
+                },
+                {
+                  "kind": "icon",
+                  "x": 400,
+                  "y": 55,
+                  "char": "👁️",
+                  "size": 50
+                },
+                {
+                  "kind": "icon",
+                  "x": 210,
+                  "y": 200,
+                  "char": "🐟",
+                  "size": 56
+                },
+                {
+                  "kind": "text",
+                  "x": 210,
+                  "y": 250,
+                  "text": "보이는 물고기",
+                  "size": 20,
+                  "bold": true
+                },
+                {
+                  "kind": "text",
+                  "x": 60,
+                  "y": 110,
+                  "text": "공기",
+                  "size": 20
+                },
+                {
+                  "kind": "text",
+                  "x": 60,
+                  "y": 160,
+                  "text": "물",
+                  "size": 20
+                }
+              ]
+            }
+          },
           "answer": {
             "kind": "choice",
             "options": [
@@ -464,6 +1175,84 @@
           "id": "d1",
           "type": "number",
           "prompt": "빛이 거울에 반사될 때 '들어오는 빛이 거울과 이루는 각'과 '나가는 빛이 거울과 이루는 각'이 같다고 하자. 들어오는 빛이 거울과 30°를 이루면 나가는 빛은 거울과 몇 도를 이룰까?",
+          "visual": {
+            "type": "visual",
+            "tool": "science-scene",
+            "config": {
+              "alt": "평면거울에 빛이 들어온다. 들어오는 빛은 거울과 30°를 이루고, 나가는 빛이 거울과 이루는 각은 물음표로 표시되어 있다.",
+              "shapes": [
+                {
+                  "kind": "rect",
+                  "x": 40,
+                  "y": 220,
+                  "w": 400,
+                  "h": 10,
+                  "fill": "mirror",
+                  "stroke": "ink"
+                },
+                {
+                  "kind": "rect",
+                  "x": 40,
+                  "y": 230,
+                  "w": 400,
+                  "h": 16,
+                  "fill": "line",
+                  "pattern": "stripes"
+                },
+                {
+                  "kind": "ray",
+                  "points": [
+                    [
+                      52,
+                      100
+                    ],
+                    [
+                      260,
+                      220
+                    ]
+                  ],
+                  "animate": "draw"
+                },
+                {
+                  "kind": "ray",
+                  "points": [
+                    [
+                      260,
+                      220
+                    ],
+                    [
+                      468,
+                      100
+                    ]
+                  ],
+                  "dashed": true
+                },
+                {
+                  "kind": "text",
+                  "x": 185,
+                  "y": 200,
+                  "text": "30°",
+                  "size": 22,
+                  "bold": true
+                },
+                {
+                  "kind": "text",
+                  "x": 335,
+                  "y": 200,
+                  "text": "?°",
+                  "size": 22,
+                  "bold": true
+                },
+                {
+                  "kind": "text",
+                  "x": 240,
+                  "y": 272,
+                  "text": "거울",
+                  "size": 20
+                }
+              ]
+            }
+          },
           "answer": {
             "kind": "number",
             "value": 30

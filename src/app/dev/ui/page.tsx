@@ -146,7 +146,7 @@ export default function UiGallery() {
         </Card>
       </Section>
 
-      <Section title="과학 (T113): 6단계 표시줄, 결과표, 순서·짝 맞추기">
+      <Section title="과학 (T113·T116): 6단계 표시줄, 결과표, 순서·짝 맞추기, 장면 그림">
         <Card data-testid="science-stepper">
           <StageStepper current="reallife" passed={["concept", "principle"]} order={SCIENCE_STAGE_ORDER} subject="science" />
         </Card>
@@ -155,6 +155,9 @@ export default function UiGallery() {
         </Card>
         <Card>
           <ScienceDemo problems={[scienceSample.order, scienceSample.match] as Problem[]} />
+        </Card>
+        <Card data-testid="demo-science-scene">
+          <VisualRenderer block={scienceSample.scene as VisualBlock} />
         </Card>
       </Section>
 

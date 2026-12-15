@@ -66,3 +66,27 @@ test("UI 견본: 과학 6단계 표시줄·결과표·순서·짝 맞추기 (T11
   await expect(match.getByText("채점: 맞았어")).toBeVisible();
   await page.getByTestId("science-order").screenshot({ path: "test-results/science-order.png" });
 });
+
+test("UI 견본: 과학 장면 그림을 ◀ ▶ 버튼으로 한 장씩 넘겨 본다 (T116)", async ({ page }) => {
+  await page.goto("/dev/ui");
+  const scene = page.getByTestId("demo-science-scene");
+  await expect(scene.getByRole("img", { name: /투명한 통에 자갈, 모래, 진흙/ })).toBeVisible();
+  const frame = scene.getByTestId("scene-frame");
+  await expect(frame).toHaveText("1/4 빈 투명한 통을 준비해");
+  await expect(scene.getByRole("button", { name: "앞 장면" })).toBeDisabled();
+  await expect(scene.getByText("자갈", { exact: true })).toHaveCount(0);
+  await scene.getByRole("button", { name: "다음 장면" }).click();
+  await expect(frame).toHaveText("2/4 자갈을 넣어");
+  await expect(scene.getByText("자갈", { exact: true })).toBeVisible();
+  await scene.getByRole("button", { name: "다음 장면" }).click();
+  await scene.getByRole("button", { name: "다음 장면" }).click();
+  await expect(frame).toHaveText("4/4 진흙을 넣고 옆에서 관찰해");
+  // 마지막 장면에서는 처음부터 다시 볼 수 있다
+  await scene.getByRole("button", { name: "처음 장면부터 다시 보기" }).click();
+  await expect(frame).toHaveText("1/4 빈 투명한 통을 준비해");
+  // 버튼은 48px 이상
+  const box = await scene.getByRole("button", { name: "다음 장면" }).boundingBox();
+  expect(box!.width).toBeGreaterThanOrEqual(48);
+  expect(box!.height).toBeGreaterThanOrEqual(48);
+  await scene.screenshot({ path: "test-results/science-scene.png" });
+});
