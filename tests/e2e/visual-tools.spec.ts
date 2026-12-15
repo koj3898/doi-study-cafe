@@ -98,17 +98,23 @@ test("넓이 모형: 누를 수 있으면 안내가 보이고, 누를 수 없는
 
 test("단계 표시: 휴대폰 폭에서도 단계 버튼 글자가 한 줄로 보인다", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  const stepper = page.getByTestId("stage-stepper");
-  await expect(stepper).toBeVisible();
-  const items = stepper.locator(":scope > li > span:first-child, :scope > li > button");
-  const n = await items.count();
-  expect(n).toBe(5);
-  for (let i = 0; i < n; i++) {
-    const box = await items.nth(i).boundingBox();
-    expect(box?.height ?? 0).toBeLessThan(64); // 한 줄이면 48px 안팎, 글자가 세로로 깨지면 훨씬 커진다
-    expect(box?.width ?? 0).toBeGreaterThanOrEqual(48);
+  // 수학 5단계와 과학 6단계(T113, 과학 견본 카드 안) 표시줄을 모두 본다
+  for (const [stepper, count, current] of [
+    [page.getByTestId("stage-stepper").first(), 5, "실생활"],
+    [page.getByTestId("science-stepper").getByTestId("stage-stepper"), 6, "탐구"],
+  ] as const) {
+    await stepper.scrollIntoViewIfNeeded();
+    await expect(stepper).toBeVisible();
+    const items = stepper.locator(":scope > li > span:first-child, :scope > li > button");
+    const n = await items.count();
+    expect(n).toBe(count);
+    for (let i = 0; i < n; i++) {
+      const box = await items.nth(i).boundingBox();
+      expect(box?.height ?? 0).toBeLessThan(64); // 한 줄이면 48px 안팎, 글자가 세로로 깨지면 훨씬 커진다
+      expect(box?.width ?? 0).toBeGreaterThanOrEqual(48);
+    }
+    await expect(stepper.getByText(current, { exact: true })).toBeVisible(); // 지금 단계 이름은 보인다
   }
-  await expect(stepper.getByText("실생활")).toBeVisible(); // 지금 단계 이름은 보인다
   await page.screenshot({ path: "test-results/stepper-phone.png" });
 });
 

@@ -97,9 +97,7 @@ function MatchAnswer({ left, right, disabled, onChange }: { left: string[]; righ
     <div className="flex flex-col gap-4">
       {left.map((l, i) => (
         <div key={i} className="flex flex-col gap-2">
-          <p className="text-xl font-semibold">
-            <MathText md={l} />
-          </p>
+          <MathText md={l} className="text-xl font-semibold" />
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={`${l}의 짝`}>
             {right.map((r, j) => {
               const on = pairs[i] === j;
