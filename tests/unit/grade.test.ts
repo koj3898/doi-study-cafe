@@ -6,7 +6,7 @@ import { gcd, isSimplest } from "@/lib/engine/fraction";
 
 const node = loadNode("m.e5.frac.simplify");
 const p = (stage: StageName, id: string): Problem => {
-  const found = node.stages[stage].problems.find((x) => x.id === id);
+  const found = node.stages[stage]?.problems.find((x) => x.id === id);
   if (!found) throw new Error(`${stage}/${id} 없음`);
   return found;
 };

@@ -3,6 +3,7 @@
 import type { VisualBlock } from "@/lib/content/types";
 import { AreaModel, type AreaModelConfig } from "./AreaModel";
 import { CoordPlane, type CoordPlaneConfig } from "./CoordPlane";
+import { DataTable, type DataTableConfig } from "./DataTable";
 import { GridFigure, type GridFigureConfig } from "./GridFigure";
 import { FractionBar, type FractionBarConfig } from "./FractionBar";
 import { NumberLine, type NumberLineConfig } from "./NumberLine";
@@ -24,5 +25,7 @@ export function VisualRenderer({ block, onChange }: { block: VisualBlock; onChan
       return <PercentGraph config={config as PercentGraphConfig} />;
     case "coord-plane":
       return <CoordPlane config={config as CoordPlaneConfig} />;
+    case "data-table":
+      return <DataTable config={config as unknown as DataTableConfig} />;
   }
 }

@@ -53,7 +53,12 @@
         "number-operation",
         "change-relation",
         "geometry-measurement",
-        "data-probability"
+        "data-probability",
+        "motion-energy",
+        "matter",
+        "life",
+        "earth-space",
+        "science-society"
       ]
     },
     "title": {
@@ -100,6 +105,9 @@
           "$ref": "#/$defs/stage"
         },
         "deepen": {
+          "$ref": "#/$defs/stage"
+        },
+        "creative": {
           "$ref": "#/$defs/stage"
         }
       }
@@ -168,7 +176,8 @@
             "area-model",
             "grid-figure",
             "percent-graph",
-            "coord-plane"
+            "coord-plane",
+            "data-table"
           ]
         },
         "config": {
@@ -264,7 +273,9 @@
             "choice",
             "multi-answer",
             "explain",
-            "create"
+            "create",
+            "order",
+            "match"
           ]
         },
         "prompt": {
@@ -308,7 +319,15 @@
               "pattern",
               "geometry",
               "logic",
-              "proof"
+              "proof",
+              "observe",
+              "classify",
+              "measure",
+              "predict",
+              "infer",
+              "variables",
+              "model",
+              "data"
             ]
           },
           "minItems": 1,
@@ -490,6 +509,78 @@
               "type": "boolean"
             }
           }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "items",
+            "correct"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "order"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 3,
+              "maxItems": 6
+            },
+            "correct": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 3,
+              "maxItems": 6,
+              "uniqueItems": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "left",
+            "right",
+            "correct"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "match"
+            },
+            "left": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 5
+            },
+            "right": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 6
+            },
+            "correct": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 5
+            }
+          }
         }
       ]
     },
@@ -515,7 +606,8 @@
             "history",
             "person",
             "field",
-            "puzzle"
+            "puzzle",
+            "story"
           ]
         },
         "title": {
@@ -654,5 +746,44 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "subject": {
+            "const": "science"
+          }
+        },
+        "required": [
+          "subject"
+        ]
+      },
+      "then": {
+        "properties": {
+          "stages": {
+            "required": [
+              "concept",
+              "principle",
+              "reallife",
+              "apply",
+              "creative",
+              "deepen"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "stages": {
+            "not": {
+              "required": [
+                "creative"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
 }

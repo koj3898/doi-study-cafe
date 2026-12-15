@@ -36,6 +36,10 @@ function isBlank(r: Response): boolean {
     case "number-set":
     case "fraction-set":
       return r.values.length === 0;
+    case "order":
+      return r.sequence.length === 0;
+    case "match":
+      return r.pairs.every((v) => v < 0);
     default:
       return false;
   }

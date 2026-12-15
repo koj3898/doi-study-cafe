@@ -69,6 +69,11 @@ export function publicAnswer(a: Answer): Answer {
       return { kind: "number-set", values: [] };
     case "fraction-set":
       return { kind: "fraction-set", values: [] };
+    // 순서·짝 맞추기 (T113): 보기는 보내고 정답 순서는 뺀다
+    case "order":
+      return { kind: "order", items: a.items, correct: [] };
+    case "match":
+      return { kind: "match", left: a.left, right: a.right, correct: [] };
     default:
       return a;
   }
@@ -108,6 +113,10 @@ export function answerText(p: UnitTestProblem): string {
       return `$${a.values.join(", ")}$`;
     case "fraction-set":
       return `$${a.values.map((v) => frac(v)).join(", ")}$`;
+    case "order":
+      return a.correct.map((i) => a.items[i]).join(" → ");
+    case "match":
+      return a.left.map((l, i) => `${l} - ${a.right[a.correct[i]]}`).join(", ");
     default:
       return "";
   }

@@ -13,7 +13,7 @@ export const SUBJECTS: readonly {
   active: boolean;
 }[] = [
   { id: "math", label: "수학", active: true },
-  { id: "science", label: "과학", active: false },
+  { id: "science", label: "과학", active: true },
   { id: "english", label: "영어", active: false },
   { id: "korean", label: "국어", active: false },
 ];

@@ -31,8 +31,19 @@ content/
 
 1. `src/lib/content/catalog.ts` 의 `SUBJECTS` 에서 그 과목을 `active: true` 로 바꾼다(목록에 없으면 `types.ts` 의 `Subject` 와 스키마 `subject` 에 먼저 추가).
 2. `content/<과목>/<학교급>/<학년>/<단원 폴더>/` 에 노드를 둔다. 불러오기 코드는 고치지 않아도 된다.
-3. 노드 ID 첫 칸은 과목 약자로 정한다(수학 `m`). 다른 과목은 명세에서 정한다.
-4. 영역(`domain`) 목록은 지금 수학용이다. 다른 과목을 넣을 때 명세로 영역을 먼저 정한다.
+3. 노드 ID 첫 칸은 과목 약자로 정한다(수학 `m`, 과학 `s`). 다른 과목은 명세에서 정한다.
+4. 영역(`domain`)과 단계 순서는 과목마다 명세로 먼저 정한다. 과학은 아래 "과학 노드 (T113)".
+
+## 과학 노드 (T113)
+
+- 폴더: `content/science/<학교급>/<학년>/<단원 폴더>/`, ID 예: `s.e5.strata.layer`.
+- 영역: `motion-energy` 운동과 에너지, `matter` 물질, `life` 생명, `earth-space` 지구와 우주, `science-society` 과학과 사회.
+- 단계는 같은 키를 쓰고 이름만 다르며, `creative`(창의 사고)가 하나 더 있다. 순서: `concept` 기본 개념(3) → `principle` 원리(3, 설명 1개는 `self-check`) → `reallife` 탐구(3) → `apply` 추리(5) → `creative` 창의 사고(2, 모두 `self-check`) → `deepen` 더 생각해 보기(2, 선택). 과학 노드는 `creative` 가 꼭 있고, 다른 과목 노드에는 없다(스키마가 검사).
+- 익힘 판정은 수학처럼 `apply`(추리) 통과로 한다. 추리를 통과하면 진도는 창의 사고로 넘어간다.
+- 쉬어가기 카드: `story` 재미난 과학 이야기, `person` 과학자의 어린 시절(출처 https + `reviewed`), `field` 실생활 속 과학. 노드마다 1장 이상, 단원 안에 세 종류가 모두 있게 쓴다.
+- 영재 트랙·올림피아드 4층·단원 평가(3회 × 25문항)는 수학과 같은 형식이다. 사고력 태그는 `observe` 관찰, `classify` 분류, `measure` 측정, `predict` 예상, `infer` 추리, `variables` 변인 통제, `model` 모형, `data` 자료 해석.
+- 실험 결과표는 시각 도구 `data-table`(`{ "caption", "headers": [...], "rows": [[...]] }`, 모르는 칸은 `"?"`), 꺾은선 그래프는 `coord-plane` 의 `xLabel`·`yLabel`·`polylines` 로 그린다.
+- 집에서 해 볼 활동은 안전한 생활 재료만 쓰고 필요하면 "보호자와 함께"를 적는다. 불·산·염기를 쓰는 실험은 화면 속 결과로만 다룬다.
 
 ## 노드 ID 규칙
 
@@ -45,14 +56,14 @@ ID는 한 번 정하면 바꾸지 않는다(학습 기록이 ID에 묶인다).
 | --- | --- | --- |
 | id | O | 노드 ID |
 | version | O | 콘텐츠 형식 버전, 현재 `0.1` |
-| subject | O | `math` (향후 `science`, `english`, `korean`) |
+| subject | O | `math`, `science` (향후 `english`, `korean`) |
 | grade | O | `e4`~`e6`, `m1`~`m3` (향후 `h1`~`h3`) |
-| domain | O | `number-operation` 수와 연산, `change-relation` 변화와 관계, `geometry-measurement` 도형과 측정, `data-probability` 자료와 가능성 |
+| domain | O | 수학: `number-operation` 수와 연산, `change-relation` 변화와 관계, `geometry-measurement` 도형과 측정, `data-probability` 자료와 가능성. 과학: 위 "과학 노드 (T113)" |
 | title | O | 아이에게 보이는 이름 |
 | summary | O | 한 문장 요약 |
 | prerequisites | O | 선수 노드 ID 배열 (없으면 빈 배열) |
 | estimatedMinutes | O | 5단계 전체 예상 시간(분) |
-| stages | O | `concept`, `principle`, `reallife`, `apply`, `deepen` 다섯 단계 |
+| stages | O | 수학 `concept`, `principle`, `reallife`, `apply`, `deepen` 다섯 단계. 과학은 `creative` 를 더한 여섯 단계 |
 | breakCards | - | 쉬어가기 카드 배열 |
 | misconceptions | - | 이 개념의 대표 오개념 목록 (튜터·채점 피드백에 사용) |
 
@@ -69,7 +80,7 @@ ID는 한 번 정하면 바꾸지 않는다(학습 기록이 ID에 묶인다).
 | 필드 | 설명 |
 | --- | --- |
 | id | 노드 안에서 유일한 ID (예: `c1`, `p2`) |
-| type | `number`, `fraction`, `choice`, `multi-answer`, `explain`, `create` |
+| type | `number`, `fraction`, `choice`, `multi-answer`, `explain`, `create`, `order`, `match` |
 | prompt | 지문 (마크다운 + KaTeX `$...$`) |
 | visual | (선택) 문제와 함께 띄울 시각 도구 |
 | answer | 정답 규격 (아래) |
@@ -86,12 +97,14 @@ ID는 한 번 정하면 바꾸지 않는다(학습 기록이 ID에 묶인다).
 | `fraction-set` | `{ "kind": "fraction-set", "values": [[4,6],[6,9]], "exact": true }` | 아이 답의 집합 = 정답 집합 (여러 답 찾기) |
 | `rule` | `{ "kind": "rule", "rule": "equivalent-fraction", "params": { "to": [3,4], "notEqual": true } }` | 규칙 함수로 판정 (문제 만들기·열린 문제) |
 | `self-check` | `{ "kind": "self-check", "rubric": ["...", "..."] }` | 자동 채점 안 함. 아이가 기준표로 스스로 확인, 2단계부터 튜터 피드백 |
+| `order` | `{ "kind": "order", "items": ["굳는다", "쌓인다", "누른다"], "correct": [1, 2, 0] }` | 순서 맞추기(T113). 아이가 카드를 차례대로 놓은 순서 = `correct`(items 번호). `items` 는 정답 순서와 다르게 섞어 쓴다. 3~6개 |
+| `match` | `{ "kind": "match", "left": ["진흙", "모래"], "right": ["사암", "이암"], "correct": [1, 0] }` | 짝 맞추기(T113). `left[i]` 의 짝이 `right[correct[i]]`. 모두 맞아야 정답, 안 고른 칸이 있으면 입력 안내 |
 
 `rule` 의 규칙 함수 목록은 채점 엔진(T05)에서 관리한다. v0.1 규칙: `equivalent-fraction`.
 
 ## 쉬어가기 카드(breakCards)
 
-`{ "after": "principle" | "apply", "type": "history" | "person" | "field" | "puzzle", "title": "...", "md": "...", "sources": ["url"], "reviewed": false }`
+`{ "after": "principle" | "apply", "type": "history" | "person" | "field" | "puzzle" | "story", "title": "...", "md": "...", "sources": ["url"], "reviewed": false }` (`story` 는 과학 이야기, T113)
 
 `reviewed: true` 가 되기 전까지 카드는 화면에 노출하지 않는다. `history`, `person` 카드는 `sources` 에 https 출처를 1개 이상 달아야 `reviewed: true` 로 올릴 수 있다(T15, 콘텐츠 테스트가 검사).
 

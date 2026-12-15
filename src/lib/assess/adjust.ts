@@ -93,7 +93,7 @@ export function adaptivePlan(
 
 /** 확인 문제 (T13 §3-1): 개념·원리 단계에서 자동 채점되는 첫 문제 하나씩. 새 콘텐츠 없이 뽑는다 */
 export function testOutProblems(node: ConceptNode): { stage: StageName; problem: Problem }[] {
-  const pick = (stage: StageName) => node.stages[stage].problems.find((p) => p.answer.kind !== "self-check");
+  const pick = (stage: StageName) => node.stages[stage]?.problems.find((p) => p.answer.kind !== "self-check");
   return (["concept", "principle"] as const).flatMap((stage) => {
     const problem = pick(stage);
     return problem ? [{ stage, problem }] : [];

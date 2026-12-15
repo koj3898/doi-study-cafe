@@ -4,9 +4,25 @@ export type Fraction = [numerator: number, denominator: number];
 
 export type Subject = "math" | "science" | "english" | "korean";
 export type Grade = "e4" | "e5" | "e6" | "m1" | "m2" | "m3" | "h1" | "h2" | "h3";
-export type Domain = "number-operation" | "change-relation" | "geometry-measurement" | "data-probability";
-export type StageName = "concept" | "principle" | "reallife" | "apply" | "deepen";
+/** 수학 4영역 + 과학 5영역 (T113) */
+export type MathDomain = "number-operation" | "change-relation" | "geometry-measurement" | "data-probability";
+export type ScienceDomain = "motion-energy" | "matter" | "life" | "earth-space" | "science-society";
+export type Domain = MathDomain | ScienceDomain;
+/**
+ * 학습 단계 키 (T113). 과학은 같은 키에 다른 이름을 붙이고 creative(창의 사고)를 하나 더 쓴다.
+ * 수학: concept 개념 · principle 원리 · reallife 실생활 · apply 응용 · deepen 심화
+ * 과학: concept 기본 개념 · principle 원리 · reallife 탐구 · apply 추리 · creative 창의 사고 · deepen 더 생각해 보기
+ */
+export type StageName = "concept" | "principle" | "reallife" | "apply" | "creative" | "deepen";
+/** 모든 과목을 합친 단계 순서. 과목별 순서는 이 순서를 지키며 일부를 고른다 */
+export const ALL_STAGES: readonly StageName[] = ["concept", "principle", "reallife", "apply", "creative", "deepen"];
+/** 수학 단계 순서 (기본값) */
 export const STAGE_ORDER: readonly StageName[] = ["concept", "principle", "reallife", "apply", "deepen"];
+export const SCIENCE_STAGE_ORDER: readonly StageName[] = ["concept", "principle", "reallife", "apply", "creative", "deepen"];
+/** 과목의 단계 순서. 과학만 창의 사고 단계가 있다 */
+export function stageOrderOf(subject: Subject | undefined): readonly StageName[] {
+  return subject === "science" ? SCIENCE_STAGE_ORDER : STAGE_ORDER;
+}
 
 /** 영재 심화 트랙 층 (T11). 4층은 올림피아드 (T60, 단원마다 한 노드) */
 export type GiftedTier = 1 | 2 | 3 | 4;
@@ -20,11 +36,41 @@ export function tierOfStage(stage: string): GiftedTier | null {
   return m ? (Number(m[1]) as GiftedTier) : null;
 }
 
-/** 사고력 주제 태그 */
-export type ThinkingTag = "number-theory" | "combinatorics" | "pattern" | "geometry" | "logic" | "proof";
-export const THINKING_TAGS: readonly ThinkingTag[] = ["number-theory", "combinatorics", "pattern", "geometry", "logic", "proof"];
+/** 사고력 주제 태그. 앞 6개는 수학, 뒤 8개는 과학 탐구 기능 (T113) */
+export type ThinkingTag =
+  | "number-theory"
+  | "combinatorics"
+  | "pattern"
+  | "geometry"
+  | "logic"
+  | "proof"
+  | "observe"
+  | "classify"
+  | "measure"
+  | "predict"
+  | "infer"
+  | "variables"
+  | "model"
+  | "data";
+export const THINKING_TAGS: readonly ThinkingTag[] = [
+  "number-theory",
+  "combinatorics",
+  "pattern",
+  "geometry",
+  "logic",
+  "proof",
+  "observe",
+  "classify",
+  "measure",
+  "predict",
+  "infer",
+  "variables",
+  "model",
+  "data",
+];
 
-export type VisualTool = "fraction-bar" | "number-line" | "area-model" | "grid-figure" | "percent-graph" | "coord-plane";
+/** data-table: 실험 결과표 (T113 과학). 꺾은선 그래프는 coord-plane 의 xLabel·yLabel·polylines 로 그린다 */
+export type VisualTool = "fraction-bar" | "number-line" | "area-model" | "grid-figure" | "percent-graph" | "coord-plane" | "data-table";
 export type VisualBlock = { type: "visual"; tool: VisualTool; config?: Record<string, unknown> };
 export type TextBlock = { type: "text"; md: string };
 export type IntroBlock = TextBlock | VisualBlock;
@@ -47,9 +93,13 @@ export type FractionSetAnswer = { kind: "fraction-set"; values: Fraction[]; exac
 export type RuleAnswer = { kind: "rule"; rule: "equivalent-fraction"; params?: Record<string, unknown> };
 export type SelfCheckAnswer = { kind: "self-check"; rubric: string[] };
 export type NumberSetAnswer = { kind: "number-set"; values: number[]; exact?: boolean };
-export type Answer = NumberAnswer | FractionAnswer | ChoiceAnswer | FractionSetAnswer | RuleAnswer | SelfCheckAnswer | NumberSetAnswer;
+/** 순서 맞추기 (T113): items 를 correct 순서(items 의 번호)로 늘어놓는다 */
+export type OrderAnswer = { kind: "order"; items: string[]; correct: number[] };
+/** 짝 맞추기 (T113): left[i] 의 짝은 right[correct[i]] */
+export type MatchAnswer = { kind: "match"; left: string[]; right: string[]; correct: number[] };
+export type Answer = NumberAnswer | FractionAnswer | ChoiceAnswer | FractionSetAnswer | RuleAnswer | SelfCheckAnswer | NumberSetAnswer | OrderAnswer | MatchAnswer;
 
-export type ProblemType = "number" | "fraction" | "choice" | "multi-answer" | "explain" | "create";
+export type ProblemType = "number" | "fraction" | "choice" | "multi-answer" | "explain" | "create" | "order" | "match";
 
 export type Problem = {
   id: string;
@@ -71,9 +121,12 @@ export type Stage = {
   pass: { minCorrect: number; of: number; optional?: boolean };
 };
 
+/** story: 재미난 과학 이야기 (T113). person 은 과학에서 과학자의 어린 시절, field 는 실생활 속 과학 */
+export type BreakCardType = "history" | "person" | "field" | "puzzle" | "story";
+
 export type BreakCard = {
   after: "principle" | "apply";
-  type: "history" | "person" | "field" | "puzzle";
+  type: BreakCardType;
   title: string;
   md: string;
   sources?: string[];
@@ -102,11 +155,22 @@ export type ConceptNode = {
   summary: string;
   prerequisites: string[];
   estimatedMinutes: number;
-  stages: Record<StageName, Stage>;
+  /** creative(창의 사고)는 과학 노드에만 있다 (T113) */
+  stages: Record<Exclude<StageName, "creative">, Stage> & { creative?: Stage };
   breakCards?: BreakCard[];
   misconceptions?: Misconception[];
   gifted?: Gifted;
 };
+
+/** 노드의 단계 순서 */
+export const stagesOf = (node: Pick<ConceptNode, "subject">): readonly StageName[] => stageOrderOf(node.subject);
+
+/** 노드의 한 단계. 그 노드에 없는 단계면 오류 */
+export function stageOf(node: Pick<ConceptNode, "id" | "stages">, name: StageName): Stage {
+  const stage = node.stages[name];
+  if (!stage) throw new Error(`${node.id} 에 ${name} 단계가 없습니다`);
+  return stage;
+}
 
 /** 단원 평가 문제 수준 (T64) */
 export const UNIT_TEST_LEVELS = ["basic", "apply", "composite", "gifted", "olympiad"] as const;

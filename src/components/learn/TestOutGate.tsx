@@ -88,7 +88,7 @@ export function TestOutGate({ node, store, text, onDone }: Props) {
   }
 
   if (!item) return null;
-  const introVisuals = node.stages[item.stage].intro.filter((b): b is VisualBlock => b.type === "visual");
+  const introVisuals = (node.stages[item.stage] ?? node.stages.concept).intro.filter((b): b is VisualBlock => b.type === "visual");
   const check = () => {
     if (!response || (last && last.status !== "invalid")) return;
     const result = grade(item.problem, response);

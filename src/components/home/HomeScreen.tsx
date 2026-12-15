@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, type PointerEvent } from "react";
 import { BigButton } from "@/components/ui/BigButton";
 import { ListenButton } from "@/components/ui/ListenButton";
-import { STAGE_LABEL } from "@/components/ui/StageStepper";
+import { stageLabel } from "@/lib/content/stage-labels";
 import type { GiftedTier } from "@/lib/content/types";
 import { TIER_LABEL } from "@/lib/learn/gifted";
 import { LevelBadge } from "@/components/rewards/LevelBadge";
@@ -154,7 +154,7 @@ function HomeScreenBody({ data, together = false }: { data: HomeData; together?:
                     <span className="text-lg text-ink-soft">{card.summary}</span>
                     {card.kind === "resume" && card.stage && (
                       <span className="mt-auto text-lg font-semibold text-brand-dark">
-                        {STAGE_LABEL[card.stage].icon} {STAGE_LABEL[card.stage].label} 단계부터
+                        {stageLabel(card.stage, card.subject).icon} {stageLabel(card.stage, card.subject).label} 단계부터
                       </span>
                     )}
                     {card.kind === "gifted" && card.tier && (
