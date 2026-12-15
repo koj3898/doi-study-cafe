@@ -1,0 +1,578 @@
+{
+  "id": "m.m3.stat.compare",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "data-probability",
+  "title": "자료의 분포 비교",
+  "summary": "평균이 같은 두 자료는 표준편차를 비교해 흩어진 정도를 판단한다. 표준편차가 작은 쪽이 더 고르게 분포한다. 평균과 표준편차가 다른 자료는 (변량 − 평균) ÷ (표준편차)로 상대적 위치를 비교할 수 있다.",
+  "prerequisites": [
+    "m.m3.stat.representative",
+    "m.m3.stat.standard"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "평균이 같으면 **표준편차가 작은 쪽이 더 고르게** 분포해. 평균만으로는 흩어진 정도를 알 수 없어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "두 반의 수학 점수 평균이 같고 표준편차가 A반 3점, B반 5점이야. 점수가 더 고르게 분포한 반은 어디일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "A반",
+              "B반",
+              "알 수 없어"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "표준편차가 작을수록 고르게 분포해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sd-larger-better"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "자료 A는 5, 5, 5, 5, 5이고 자료 B는 1, 3, 5, 7, 9야. B의 분산에서 A의 분산을 빼면 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "A 의 분산은 0.",
+            "B 의 분산 (16 + 4 + 0 + 4 + 16) ÷ 5."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "평균이 같은 두 자료의 흩어진 정도를 비교할 때 쓰는 값을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "최빈값",
+              "표준편차",
+              "중앙값"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "대푯값이 아니라 흩어진 정도를 나타내는 값이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "compare-mean-only"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "흩어진 정도는 분산이나 표준편차의 비로도 비교할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "자료 A는 2, 4, 6이고 자료 B는 0, 4, 8이야. B의 분산은 A의 분산의 몇 배일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "B 의 편차는 A 의 2배.",
+            "분산은 4배."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "평균이 70점, 표준편차가 5점인 반에서 80점은 평균보다 표준편차의 몇 배만큼 높은 점수일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "(80 − 70) ÷ 5."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "평균이 같은 두 자료에서 표준편차가 작은 쪽이 더 고르게 분포한다는 뜻을 예를 들어 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "예로 든 두 자료의 평균이 같았나요?",
+              "표준편차가 작은 자료의 변량이 평균 가까이에 모여 있다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "운동 기록, 기온, 생산품에서 분포를 비교해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "두 양궁 선수의 평균 점수가 9점으로 같고 표준편차가 각각 0.5점, 1.2점이야. 기록이 더 안정적인 선수는 누구일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "표준편차가 0.5점인 선수",
+              "표준편차가 1.2점인 선수"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "표준편차가 작을수록 기록이 고르게 나와."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sd-larger-better"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "두 지역의 하루 기온의 분산이 9와 25야. 두 지역의 기온의 표준편차의 차는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "√25 − √9."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "자료 A는 7, 8, 9, B는 6, 8, 10, C는 5, 8, 11이야. 분산이 가장 큰 자료의 분산은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "평균은 모두 8.",
+            "C 의 편차가 가장 커."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "평균과 표준편차가 다른 자료는 상대적 위치로 비교해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "자료 A는 3, 5, 7, 9이고 자료 B는 1, 5, 7, 11이야. A와 B의 분산의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "두 자료 모두 평균 6.",
+            "A 의 분산 5, B 의 분산 13."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "국어는 평균 60점, 표준편차 8점이고 수학은 평균 70점, 표준편차 5점이야. 국어 76점과 수학 85점은 각각 평균보다 표준편차의 몇 배만큼 높을까? 둘 중 더 큰 값을 답해.",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "국어 (76 − 60) ÷ 8 = 2.",
+            "수학 (85 − 70) ÷ 5 = 3."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "A반 5명의 점수는 4, 6, 6, 8, 6이고 B반 5명의 점수는 2, 6, 6, 10, 6이야. B반의 분산은 A반의 분산의 몇 배일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "두 반 모두 평균 6.",
+            "B 반의 편차는 A 반의 2배."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "두 자료의 평균이 모두 50이고 표준편차가 A는 12, B는 4야. 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "A가 더 고르게 분포해",
+              "B가 더 고르게 분포해",
+              "두 자료의 흩어진 정도는 같아"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "평균이 같아도 표준편차는 달라."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "compare-mean-only"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "자료 A의 모든 변량에 10을 더해 자료 B를 만들었어. A의 분산이 7일 때 B의 분산은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "편차가 그대로라 분산도 그대로."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 집단을 합친 자료의 분산을 생각해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "남학생 10명의 평균이 70, 분산이 4이고 여학생 10명의 평균이 70, 분산이 16이야. 20명 전체의 분산은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "평균이 같으니 편차 제곱의 합을 더해.",
+            "(40 + 160) ÷ 20."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "A집단 5명의 평균이 4, 분산이 2이고 B집단 5명의 평균이 6, 분산이 2야. 10명 전체의 분산은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "전체 평균 5.",
+            "A 의 편차 제곱의 합(전체 평균 기준) = 5 × (2 + 1²).",
+            "B 도 같아서 (15 + 15) ÷ 10."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **비율로 비교**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "자료 1, 2, 3과 자료 2, 4, 6의 표준편차의 비를 1 : k라 할 때 k의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "둘째 자료는 첫째의 2배.",
+              "표준편차도 2배.",
+              "k = 2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "k = **2**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "자료 x, y, z의 분산이 5일 때 x + 2, y + 2, z + 2의 표준편차를 √a로 나타내면 a의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "더하기는 분산을 바꾸지 않아.",
+              "분산 5.",
+              "√5."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "a = **5**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "자료 1, 2, 3, 4, 5의 분산과 자료 10, 20, 30, 40, 50의 분산을 비교하면 뒤의 것은 앞의 것의 몇 배일까?",
+            "answer": {
+              "kind": "number",
+              "value": 100
+            },
+            "hints": [
+              "뒤의 자료는 앞의 10배.",
+              "분산은 10² 배.",
+              "100."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**100**배."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **두 집단 합치기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "남학생 4명의 평균이 6, 분산이 3이고 여학생 6명의 평균이 6, 분산이 8이야. 10명 전체의 분산은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "평균이 같으니 편차 제곱의 합을 더해.",
+              "4 × 3 + 6 × 8 = 60.",
+              "60 ÷ 10."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**6**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "A집단 5명의 평균이 10, 분산이 4이고 B집단 5명의 평균이 14, 분산이 4야. 10명 전체의 분산은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "전체 평균 12.",
+              "각 집단의 편차 제곱의 합(12 기준) = 5 × (4 + 2²) = 40.",
+              "80 ÷ 10."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**8**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "평균이 50점, 표준편차가 10점인 시험에서 (점수 − 평균) ÷ (표준편차)가 1.5인 점수는 몇 점일까?",
+            "answer": {
+              "kind": "number",
+              "value": 65
+            },
+            "hints": [
+              "점수 − 50 = 15.",
+              "1.5 × 10 = 15.",
+              "65."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**65**점."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **분산이 가장 작아질 때**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "자료 2, 4, 6, 8, x의 분산이 가장 작아지도록 하는 x의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "x 가 나머지 네 수의 평균과 같으면 흩어짐이 가장 작아.",
+              "나머지 평균 5.",
+              "x = 5."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "x = **5**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "자료 1, 3, 5, x (x > 5)의 분산이 5일 때 x의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "x = 7 이면 평균 4.",
+              "편차 −3, −1, 1, 3.",
+              "분산 20 ÷ 4 = 5."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "x = **7**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "자연수 1, 2, …, n의 분산이 10일 때 n의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 11
+            },
+            "hints": [
+              "n 을 바꾸며 분산을 계산해 봐: 1~7 은 4.",
+              "분산은 (n² − 1) ÷ 12 로 나타나.",
+              "n² − 1 = 120."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "n = **11**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "평균만 보면 놓치는 것",
+      "md": "두 버스 노선의 평균 대기 시간이 같아도 한쪽은 늘 5분, 다른 쪽은 1분일 때도 15분일 때도 있다면 사람들은 앞쪽을 더 좋아해. 표준편차가 작아 예측하기 쉽기 때문이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "점 그래프로 비교하기",
+      "md": "평균이 같은 두 자료 4, 5, 6 과 1, 5, 9 를 수직선 위에 점으로 찍어 봐. 어느 쪽이 더 넓게 퍼져 있는지 눈으로 보고 표준편차로 확인해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "compare-mean-only",
+      "description": "평균이나 대푯값만 보고 흩어진 정도를 판단함",
+      "hint": "평균이 같은 두 자료를 수직선에 찍어 퍼진 정도를 비교하게 한다."
+    },
+    {
+      "id": "sd-larger-better",
+      "description": "표준편차가 클수록 더 고르게 분포한다고 생각함",
+      "hint": "표준편차가 0 인 자료(모두 같은 값)를 떠올려 보게 한다."
+    }
+  ]
+}

@@ -1,0 +1,554 @@
+{
+  "id": "m.m3.stat.standard",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "data-probability",
+  "title": "표준편차",
+  "summary": "표준편차는 분산의 음이 아닌 제곱근으로, 변량과 같은 단위를 갖는다. 표준편차가 작을수록 자료가 평균 가까이에 모여 있다.",
+  "prerequisites": [
+    "m.m3.stat.deviation",
+    "m.m3.root.calc"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**표준편차 = √(분산)**. 단위가 변량과 같아서 흩어진 정도를 비교하기 좋아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "분산이 16인 자료의 표준편차는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "√16."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 16,
+              "misconception": "sd-equals-variance"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "자료 2, 4, 6, 8의 표준편차를 √a로 나타낼 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "평균 5, 편차 −3, −1, 1, 3.",
+            "분산 20 ÷ 4."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "자료 3, 7, 11, 15의 표준편차를 $a\\sqrt{b}$로 나타낼 때 a + b의 값은 얼마일까? (b는 가능한 한 가장 작은 자연수)",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "평균 9, 분산 (36 + 4 + 4 + 36) ÷ 4 = 20.",
+            "√20 = 2√5."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "모든 변량에 같은 수를 더해도 표준편차는 그대로이고, k배 하면 표준편차도 k배야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "표준편차가 3인 자료의 분산은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "3²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "sd-equals-variance"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "표준편차가 2인 자료의 모든 변량에 5를 더한 자료의 표준편차는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "편차가 그대로야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 7,
+              "misconception": "sd-scale-shift"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "표준편차가 작을수록 자료가 평균 가까이에 모여 있다고 하는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "표준편차는 편차의 크기를 반영한다고 했나요?",
+              "편차가 작으면 변량이 평균에 가깝다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "측정값과 기록의 표준편차를 구해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "5개의 측정값의 편차의 제곱의 합이 45일 때 표준편차는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "분산 45 ÷ 5 = 9."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "공장에서 만든 제품 5개 무게의 편차가 −2, 1, −1, 2, 0 g이야. 표준편차를 √a g으로 나타낼 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "분산 (4 + 1 + 1 + 4 + 0) ÷ 5."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "3일 동안 기온이 9, 12, 15 ℃였어. 표준편차를 √a ℃로 나타낼 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "평균 12, 편차 −3, 0, 3.",
+            "18 ÷ 3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "분산을 먼저 구하고 제곱근을 씌워. 근호는 간단히 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "자료 6, 8, 10, 12, 14의 표준편차를 $a\\sqrt{b}$로 나타낼 때 a + b의 값은 얼마일까? (b는 가능한 한 가장 작은 자연수)",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "분산 (16 + 4 + 0 + 4 + 16) ÷ 5 = 8.",
+            "√8 = 2√2."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "자료 x, 5, 7, 9의 평균이 6일 때 표준편차를 √a로 나타내면 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "x = 3.",
+            "편차 −3, −1, 1, 3."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "표준편차가 4인 자료의 모든 변량을 3배 한 자료의 표준편차는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "표준편차도 3배."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "sd-scale-shift"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "4개의 변량의 평균이 10이고 표준편차가 3일 때 변량의 제곱의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 436
+          },
+          "hints": [
+            "분산 = (제곱의 평균) − (평균)².",
+            "제곱의 평균 = 9 + 100."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "자료 1, 1, 1, 9의 표준편차를 $a\\sqrt{b}$로 나타낼 때 a + b의 값은 얼마일까? (b는 가능한 한 가장 작은 자연수)",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "평균 3, 분산 (4 + 4 + 4 + 36) ÷ 4 = 12.",
+            "√12 = 2√3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 자료의 흩어진 정도를 비교하거나 변환한 자료의 표준편차를 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "평균이 같은 두 집단의 표준편차가 2와 5야. 더 고르게 분포한 집단의 표준편차는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "표준편차가 작을수록 고르게 분포해."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "평균이 4이고 표준편차가 √2인 자료 a, b, c에서 3a, 3b, 3c의 분산은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "분산 2 가 9배."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **표준편차 계산**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "자료 1, 2, 3, 4, 5, 6, 7의 표준편차는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "평균 4.",
+              "분산 28 ÷ 7 = 4.",
+              "√4."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**2**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "자료 −3, −1, 1, 3의 표준편차를 √a로 나타낼 때 a의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "평균 0.",
+              "분산 (9 + 1 + 1 + 9) ÷ 4.",
+              "5."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "a = **5**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "자료 x, x + 3, x + 6의 표준편차를 √a로 나타낼 때 a의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "평균 x + 3.",
+              "편차 −3, 0, 3.",
+              "분산 6."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "a = **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **변환한 자료**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "평균이 5, 표준편차가 2인 자료의 모든 변량 x를 2x − 3으로 바꿨어. 새 자료의 평균과 표준편차의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 11
+            },
+            "hints": [
+              "평균 2 × 5 − 3 = 7.",
+              "표준편차 2 × 2 = 4.",
+              "7 + 4."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**11**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "10명의 점수의 분산이 6.4일 때 편차의 제곱의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 64
+            },
+            "hints": [
+              "분산 × 10.",
+              "6.4 × 10.",
+              "64."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**64**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "자료 A는 4, 6, 8이고 자료 B는 2, 6, 10이야. A와 B의 표준편차의 비를 1 : k라 할 때 k의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "B 의 편차는 A 의 편차의 2배.",
+              "표준편차도 2배.",
+              "k = 2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "k = **2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **자료를 더하고 맞추기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "fraction",
+            "prompt": "평균이 6, 표준편차가 2인 5개의 자료에 변량 6을 하나 더했어. 새 자료의 분산을 기약분수로 나타내 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                10,
+                3
+              ],
+              "acceptEquivalent": true,
+              "requireSimplest": true
+            },
+            "hints": [
+              "편차의 제곱의 합 4 × 5 = 20.",
+              "6 의 편차는 0.",
+              "20 ÷ 6."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**10/3**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "자연수 a, b (a < b)에 대해 자료 a, b, 5, 6, 7의 평균이 6이고 분산이 4일 때 ab의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 27
+            },
+            "hints": [
+              "a + b = 12.",
+              "(a − 6)² + (b − 6)² + 1 + 0 + 1 = 20.",
+              "a − 6 = −3, b − 6 = 3."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "a = 3, b = 9 이니 **27**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "자료 3, 3, 3, x, 3의 표준편차가 0일 때 x의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "표준편차 0 이면 편차가 모두 0.",
+              "모든 값이 평균과 같아.",
+              "x = 3."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "x = **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "품질 관리와 표준편차",
+      "md": "공장에서는 제품의 무게나 길이의 표준편차를 계속 재. 표준편차가 커지면 기계에 문제가 생겼다는 신호라서 바로 점검해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "공 던지기 표준편차",
+      "md": "종이 공을 바구니에 10번 던져 바구니 중심에서 떨어진 거리를 재 봐. 친구와 표준편차를 비교하면 누가 더 일정하게 던지는지 알 수 있을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "sd-equals-variance",
+      "description": "표준편차와 분산을 같은 값으로 봄",
+      "hint": "분산에 제곱근을 씌워야 표준편차가 된다는 것을 단위로 확인하게 한다."
+    },
+    {
+      "id": "sd-scale-shift",
+      "description": "모든 변량에 같은 수를 더하면 표준편차가 변하고, k배 하면 그대로라고 생각함",
+      "hint": "작은 자료에 직접 더하거나 곱해 편차가 어떻게 바뀌는지 계산하게 한다."
+    }
+  ]
+}
