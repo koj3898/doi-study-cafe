@@ -1,0 +1,572 @@
+{
+  "id": "m.m3.poly.factor",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "change-relation",
+  "title": "인수분해",
+  "summary": "하나의 다항식을 두 개 이상의 다항식의 곱으로 나타내는 것을 인수분해라 한다. 공통인수로 묶기, 완전제곱식, 합과 차의 곱, x² + (a + b)x + ab = (x + a)(x + b) 꼴을 이용한다.",
+  "prerequisites": [
+    "m.m3.poly.identities",
+    "m.m1.prime.factorize"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "곱셈 공식을 거꾸로 쓰면 **인수분해**야. 먼저 공통인수가 있으면 묶어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$x^2 + 5x + 6 = (x + a)(x + b)$일 때 b의 값은 얼마일까? (a < b)",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "곱해서 6, 더해서 5 인 두 수."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$x^2 - 9 = (x + a)(x - a)$일 때 양수 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "9 = 3² 이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9,
+              "misconception": "factor-diff-square-root"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$3x^2 + 6x = 3x(x + a)$일 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "3x 로 묶으면 남는 것은?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "x² + px + q 는 **곱해서 q, 더해서 p** 인 두 수를 찾아. 완전제곱식은 상수항이 (x 의 계수 ÷ 2)² 이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$x^2 - 2x - 15 = (x + a)(x + b)$일 때 a의 값은 얼마일까? (a < b) (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -5,
+            "signed": true
+          },
+          "hints": [
+            "곱해서 −15, 더해서 −2.",
+            "−5 와 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -3,
+              "misconception": "factor-sign-pair"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "$x^2 + 10x + k$가 완전제곱식이 되도록 하는 k의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "hints": [
+            "(10 ÷ 2)²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 100,
+              "misconception": "perfect-square-half"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "인수분해가 전개의 반대 과정인 까닭을 $(x + 2)(x + 3)$을 예로 들어 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "(x + 2)(x + 3) 을 전개하면 x² + 5x + 6 이 된다고 했나요?",
+              "거꾸로 x² + 5x + 6 을 두 식의 곱으로 나타내는 것이 인수분해라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이를 나타내는 식을 인수분해하면 가로와 세로가 보여."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "넓이가 $x^2 + 7x + 12$인 직사각형의 가로가 x + 4일 때 세로는 x + a야. a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "곱해서 12, 더해서 7."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "넓이가 $x^2 + 6x + 9$인 정사각형의 한 변의 길이가 x + a일 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "완전제곱식이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9,
+              "misconception": "factor-diff-square-root"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "$53^2 - 47^2$을 인수분해를 이용해 계산하면 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 600
+          },
+          "hints": [
+            "(53 + 47)(53 − 47)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "x² 의 계수가 1 이 아니면 (ax + b)(cx + d) 꼴을 찾아. 대각선으로 곱해 더한 값이 x 의 계수야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$2x^2 + 7x + 3 = (2x + a)(x + b)$일 때 a + b의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "2x × b + a × x = 7x, ab = 3.",
+            "a = 1, b = 3."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$4x^2 - 12x + 9 = (ax - b)^2$일 때 a + b의 값은 얼마일까? (a, b는 자연수)",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "4x² = (2x)², 9 = 3²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "perfect-square-half"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$x^2 + ax + 12$가 (x + m)(x + n) (m, n은 자연수)으로 인수분해될 때 a가 될 수 있는 수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "mn = 12 인 자연수 쌍.",
+            "(1, 12), (2, 6), (3, 4)."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "$x^2y - 4y = y(x + a)(x - a)$일 때 양수 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "y 로 묶은 뒤 x² − 4 를 인수분해해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "factor-diff-square-root"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "$3x^2 - 12 = a(x + b)(x - b)$일 때 a + b의 값은 얼마일까? (a, b는 자연수)",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "3 으로 묶어."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "인수분해 결과를 다시 전개해서 맞는지 확인하는 습관을 들이자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$6x^2 + x - 2 = (ax + b)(cx + d)$일 때 a + b + c + d의 값은 얼마일까? (a, c는 자연수, a > c, b, d는 정수)",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "ac = 6, bd = −2.",
+            "(3x + 2)(2x − 1)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "factor-sign-pair"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$x^2 - kx + 16$이 완전제곱식이 되도록 하는 양수 k의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "(x − 4)² = x² − 8x + 16."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **두 수 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$x^2 + 4x - 21 = (x + a)(x + b)$일 때 a − b의 값은 얼마일까? (a > b)",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "곱해서 −21, 더해서 4.",
+              "7 과 −3.",
+              "7 − (−3)."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**10**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "a + b = 9, a − b = 4일 때 $a^2 - b^2$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 36
+            },
+            "hints": [
+              "a² − b² = (a + b)(a − b).",
+              "9 × 4.",
+              "36."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**36**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$x^2 - 8x + k$가 완전제곱식이 되도록 하는 k의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "(8 ÷ 2)².",
+              "(x − 4)².",
+              "16."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**16**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **여러 번 인수분해하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "$x^4 - 1 = (x - 1)(x + 1)(x^2 + a)$일 때 a의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "x⁴ − 1 = (x² − 1)(x² + 1).",
+              "x² − 1 을 한 번 더.",
+              "a = 1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**1**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$x^2 + ax - 24$가 (x + m)(x + n) (m, n은 정수)으로 인수분해될 때 a가 될 수 있는 수는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "mn = −24 인 정수 쌍을 모두 찾아.",
+              "한쪽은 양수, 다른 쪽은 음수.",
+              "a = m + n."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "a = ±23, ±10, ±5, ±2 로 **8**개."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "$(x + 1)^2 - 9 = (x + a)(x + b)$일 때 ab의 값은 얼마일까? (a > b) (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -8,
+              "signed": true
+            },
+            "hints": [
+              "x + 1 을 한 덩어리로 봐.",
+              "(x + 1 + 3)(x + 1 − 3).",
+              "a = 4, b = −2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**−8**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **인수분해로 수 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$x^2 - y^2 + 2y - 1 = (x + y + a)(x - y + b)$일 때 a − b의 값은 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -2,
+              "signed": true
+            },
+            "hints": [
+              "−y² + 2y − 1 = −(y − 1)².",
+              "x² − (y − 1)².",
+              "(x + y − 1)(x − y + 1)."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "a = −1, b = 1 이니 **−2**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$2025^2 - 2024^2$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4049
+            },
+            "hints": [
+              "합과 차의 곱.",
+              "(2025 + 2024) × 1.",
+              "4049."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**4049**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "$n^2 + 12n$이 어떤 자연수의 제곱이 되도록 하는 자연수 n은 무엇일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "n² + 12n = (n + 6)² − 36.",
+              "(n + 6)² − m² = 36.",
+              "(n + 6 − m)(n + 6 + m) = 2 × 18."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "n + 6 = 10, m = 8 이니 n = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "소인수분해와 인수분해",
+      "md": "60 = 2² × 3 × 5 처럼 수를 소수의 곱으로 나누는 것과, x² − 1 = (x − 1)(x + 1) 처럼 식을 곱으로 나누는 것은 같은 생각이야. 그래서 이름도 비슷해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "타일로 직사각형 만들기",
+      "md": "큰 정사각형 x² 1장, 막대 x 7개, 작은 정사각형 1 12개로 빈틈없는 직사각형을 만들어 봐. 가로와 세로가 x + 3, x + 4 가 되는지 확인해 보자.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "factor-diff-square-root",
+      "description": "a² − b² 이나 완전제곱식에서 제곱근 대신 그 수를 그대로 씀",
+      "hint": "x² − 9 = (x + 9)(x − 9) 를 전개해 보면 x² − 81 이 된다는 것을 확인하게 한다."
+    },
+    {
+      "id": "factor-sign-pair",
+      "description": "곱과 합을 맞출 때 두 수의 부호를 바꿔 씀",
+      "hint": "찾은 두 수를 다시 더하고 곱해 원래 계수와 같은지 확인하게 한다."
+    },
+    {
+      "id": "perfect-square-half",
+      "description": "완전제곱식의 상수항을 x 의 계수를 반으로 나누지 않고 제곱해 구함",
+      "hint": "(x + 5)² 을 전개하면 x 의 계수가 10 이 된다는 것으로 거꾸로 확인하게 한다."
+    }
+  ]
+}

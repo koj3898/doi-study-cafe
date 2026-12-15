@@ -1,0 +1,556 @@
+{
+  "id": "m.m3.poly.multiply",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "change-relation",
+  "title": "다항식의 곱셈",
+  "summary": "다항식과 다항식의 곱은 분배법칙으로 각 항끼리 빠짐없이 곱한 뒤 동류항끼리 정리한다. (a + b)(c + d) = ac + ad + bc + bd.",
+  "prerequisites": [
+    "m.m2.expr.polynomial"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "분배법칙으로 **각 항끼리 빠짐없이** 곱하고 동류항끼리 모아:  \n(a + b)(c + d) = ac + ad + bc + bd."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$(x + 3)(x + 5)$를 전개하면 $x^2 + ax + 15$야. a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "3x 와 5x 가 생겨."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$(2x - 1)(x + 4)$를 전개했을 때 x의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "2x × 4 와 (−1) × x 를 더해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "expand-missing-term"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$(a + 2)(b + 3)$을 전개했을 때 상수항은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "문자가 없는 항끼리의 곱이야."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "항이 m 개인 식과 n 개인 식을 곱하면 처음에는 m × n 개의 항이 생겨. 부호도 함께 곱해야 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$(x + 2)(x^2 + x + 3)$을 전개했을 때 $x^2$의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "x × x 와 2 × x² 에서 x² 이 나와."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "$(3x + 2)(2x - 5)$를 전개했을 때 x의 계수는 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -11,
+            "signed": true
+          },
+          "hints": [
+            "3x × (−5) + 2 × 2x."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 19,
+              "misconception": "expand-sign-error"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "$(a + b)(c + d)$를 전개하면 항이 4개 생기는 까닭을 직사각형의 넓이 그림으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "가로 a + b, 세로 c + d 인 직사각형을 4조각으로 나눴나요?",
+              "각 조각의 넓이가 ac, ad, bc, bd 라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "길이가 식으로 주어진 직사각형의 넓이를 전개해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "가로가 (x + 4) m, 세로가 (x + 2) m인 직사각형 밭의 넓이를 $x^2 + ax + b$로 나타낼 때 a + b의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 14
+          },
+          "hints": [
+            "(x + 4)(x + 2) 를 전개해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "expand-missing-term"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "한 변이 x cm인 정사각형의 가로를 3 cm 늘이고 세로를 1 cm 줄인 직사각형의 넓이를 $x^2 + ax + b$로 나타낼 때 a + b의 값은 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "(x + 3)(x − 1)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "expand-sign-error"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "가로가 (2x + 1) cm, 세로가 (x + 3) cm인 직사각형에서 x = 2일 때 넓이는 몇 cm²일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "hints": [
+            "x = 2 를 넣으면 가로 5, 세로 5."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "전개한 식의 계수를 비교해서 모르는 수를 찾아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$(x - 3)(2x + 1) - x(x - 4)$를 간단히 하면 $ax^2 + bx + c$야. a + b + c의 값은 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          },
+          "hints": [
+            "앞의 곱은 2x² − 5x − 3.",
+            "x(x − 4) = x² − 4x."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -11,
+              "misconception": "expand-sign-error"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$(x + a)(x - 2)$를 전개했을 때 x의 계수가 5야. a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "x 의 계수는 a − 2."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$(2x + 3y)(x - y)$를 전개했을 때 xy의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "2x × (−y) + 3y × x."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "$(x + 1)(x + 2)(x + 3)$을 전개했을 때 $x^2$의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "앞의 두 식을 먼저 곱해: x² + 3x + 2.",
+            "다시 (x + 3) 을 곱해."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "$(ax + 1)(x + b)$를 전개한 식이 $3x^2 + 7x + 2$일 때 a + b의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "x² 의 계수에서 a = 3.",
+            "상수항에서 b = 2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "여러 식의 곱도 순서대로 전개하면 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$(x^2 + x + 1)(x^2 - x + 1)$을 전개했을 때 $x^2$의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "(x² + 1 + x)(x² + 1 − x) 로 보면 (x² + 1)² − x²."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$(x + 2)(x + k)$를 전개한 식의 상수항이 x의 계수보다 4만큼 클 때 k의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "상수항 2k, x 의 계수 k + 2.",
+            "2k = k + 2 + 4."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **곱해서 정리하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$(x + 1)(x + 2)(x + 3)(x + 4)$를 전개했을 때 상수항은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24
+            },
+            "hints": [
+              "상수항끼리만 곱해.",
+              "1 × 2 × 3 × 4.",
+              "24."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**24**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$(x + y + 1)(x - y + 1)$을 전개했을 때 x의 계수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "x + 1 을 한 덩어리로 봐.",
+              "(x + 1)² − y².",
+              "x 의 계수는 2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**2**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "x = 3일 때 $(x - 1)(x^2 + x + 1)$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 26
+            },
+            "hints": [
+              "전개하면 x³ − 1.",
+              "3³ − 1.",
+              "26."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**26**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **계수 따지기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "$(x + a)(x + b)$를 전개하면 $x^2 + 5x + c$야. a, b가 자연수일 때 c의 값 중 가장 큰 것은 무엇일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "a + b = 5, c = ab.",
+              "(1, 4), (2, 3).",
+              "2 × 3 = 6."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**6**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$(x + 1)(x + 2)(x + 3)(x + 4)(x + 5)$를 전개했을 때 $x^4$의 계수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "x 네 개와 상수 하나를 골라 곱해.",
+              "상수 1, 2, 3, 4, 5 를 더해.",
+              "15."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**15**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "$(3x + 1)(x - 2)$를 전개한 식의 계수와 상수항을 모두 더하면 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -4,
+              "signed": true
+            },
+            "hints": [
+              "x = 1 을 넣으면 모두 더한 값이 돼.",
+              "4 × (−1).",
+              "−4."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**−4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **전개의 구조**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$(1 + x)(1 + x^2)(1 + x^4)$를 전개하면 항은 모두 몇 개일까? (동류항은 정리해서 세.)",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "각 괄호에서 하나씩 골라 곱해.",
+              "지수가 0 부터 7 까지 하나씩 나와.",
+              "8개."
+            ],
+            "tags": [
+              "pattern",
+              "combinatorics"
+            ],
+            "solution": "1 + x + ⋯ + x⁷ 로 **8**개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$(x^2 + ax + 6)(x - 2)$를 전개했을 때 x의 계수가 0이야. a의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "x 의 계수는 6 − 2a.",
+              "6 − 2a = 0.",
+              "a = 3."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "a = **3**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "$(x^2 + x + 1)^2$을 전개했을 때 $x^2$의 계수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "x² 이 나오는 곱: x² × 1, x × x, 1 × x².",
+              "1 + 1 + 1.",
+              "3."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "넓이로 보는 곱셈",
+      "md": "가로를 a + b, 세로를 c + d 로 나눈 직사각형 땅은 네 조각으로 나뉘어. 건축 도면에서 방 넓이를 계산할 때도 이렇게 조각마다 더해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "빠진 조각 찾기",
+      "md": "종이에 가로 x + 3, 세로 x + 2 인 직사각형을 그리고 네 조각에 넓이를 적어 봐. x² + 5x + 6 의 5x 는 어느 두 조각에서 왔을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "expand-missing-term",
+      "description": "전개할 때 바깥끼리·안쪽끼리 곱한 항을 빠뜨림",
+      "hint": "넓이 그림의 네 조각을 하나씩 짚으며 곱하게 한다."
+    },
+    {
+      "id": "expand-sign-error",
+      "description": "음수 항을 곱할 때 부호를 빠뜨림",
+      "hint": "각 항을 부호까지 한 덩어리로 묶어 괄호를 치고 곱하게 한다."
+    }
+  ]
+}
