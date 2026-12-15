@@ -1,0 +1,531 @@
+{
+  "id": "m.m3.qfunc.expression",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "change-relation",
+  "title": "이차함수의 식 구하기",
+  "summary": "꼭짓점 (p, q)가 주어지면 y = a(x − p)² + q, x축과 만나는 두 점 (α, 0), (β, 0)이 주어지면 y = a(x − α)(x − β), 세 점이 주어지면 y = ax² + bx + c 로 놓고 점을 대입해 식을 구한다.",
+  "prerequisites": [
+    "m.m3.qfunc.transform"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**꼭짓점 (p, q) 를 알면 y = a(x − p)² + q** 로 놓고 다른 한 점을 넣어 a 를 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "꼭짓점이 (2, 3)이고 점 (3, 5)를 지나는 포물선을 $y = a(x - 2)^2 + 3$이라 할 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "5 = a + 3."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$y = x^2 + bx + c$의 그래프가 두 점 (0, 4), (1, 7)을 지날 때 b의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "c = 4.",
+            "1 + b + 4 = 7."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "꼭짓점이 (−1, 2)이고 점 (1, 14)를 지나는 포물선을 $y = a(x - p)^2 + q$라 할 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "y = a(x + 1)² + 2.",
+            "14 = 4a + 2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**x축과 (α, 0), (β, 0) 에서 만나면 y = a(x − α)(x − β)** 로 놓아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "x축과 두 점 (1, 0), (5, 0)에서 만나고 점 (0, 10)을 지나는 포물선을 $y = a(x - 1)(x - 5)$라 할 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "10 = a × (−1) × (−5)."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "축이 x = 2이고 두 점 (0, 1), (1, −2)를 지나는 포물선을 $y = a(x - 2)^2 + q$라 할 때 a + q의 값은 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "4a + q = 1, a + q = −2."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "꼭짓점이 주어질 때와 세 점이 주어질 때 이차함수의 식을 세우는 방법을 비교해서 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "꼭짓점이면 y = a(x − p)² + q 로 놓고 한 점을 넣는다고 했나요?",
+              "세 점이면 y = ax² + bx + c 에 세 점을 넣어 a, b, c 를 구한다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "다리 아치나 공의 높이에서 꼭짓점과 지나는 점을 찾아 식을 세워."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "양 끝이 (0, 0), (20, 0)이고 가장 높은 곳의 높이가 10인 아치를 $y = a(x - 10)^2 + 10$으로 나타냈어. $a = -\\frac{1}{k}$일 때 k의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "(0, 0) 을 넣으면 100a + 10 = 0."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "지면에서 던진 공이 3초 뒤 가장 높은 45 m에 올랐어. 높이를 $y = a(t - 3)^2 + 45$라 하고 t = 0일 때 y = 0이면 a의 값은 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -5,
+            "signed": true
+          },
+          "hints": [
+            "9a + 45 = 0."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "지면의 (0, 0)에서 쏜 물줄기가 꼭짓점 (2, 8)을 지나는 포물선을 그려. 물줄기가 다시 지면에 닿는 곳의 x좌표는 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "축이 x = 2 라서 (0, 0) 과 대칭인 점을 찾아."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "조건을 알맞은 꼴의 식에 넣어 계수를 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$y = ax^2 + bx + c$의 그래프가 세 점 (0, 3), (1, 6), (−1, 4)를 지날 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "c = 3.",
+            "a + b = 3, a − b = 1."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "꼭짓점이 (1, −4)이고 y축과 점 (0, −3)에서 만나는 포물선이 x축과 만나는 두 점 사이의 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "y = a(x − 1)² − 4 에 (0, −3) 을 넣으면 a = 1.",
+            "(x − 1)² = 4."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "x축과 두 점 (−2, 0), (4, 0)에서 만나고 꼭짓점의 y좌표가 −9인 포물선을 $y = a(x + 2)(x - 4)$라 할 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "축은 x = 1.",
+            "a × 3 × (−3) = −9."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "$y = x^2$의 그래프를 평행이동한 그래프의 꼭짓점이 (3, k)이고 점 (5, 7)을 지날 때 k의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "y = (x − 3)² + k.",
+            "4 + k = 7."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "$y = 2x^2 + bx + c$의 그래프의 꼭짓점이 (−1, 3)일 때 b + c의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "2(x + 1)² + 3 을 전개해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "vertex-form-sign"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "최댓값, 축, 지나는 점을 모아 식을 완성해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$y = -x^2 + bx + c$의 그래프의 축이 x = 3이고 가장 큰 값이 10일 때 c의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "−(x − 3)² + 10 을 전개해."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "세 점 (1, 0), (3, 0), (2, −1)을 지나는 포물선이 y축과 만나는 점의 y좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "y = a(x − 1)(x − 3), (2, −1) 에서 a = 1."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **대칭 이용하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "꼭짓점이 (2, 1)이고 점 (4, 9)를 지나는 이차함수에서 x = 0일 때 y의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "축 x = 2 에 대해 4 와 0 은 대칭이야.",
+              "또는 a(4 − 2)² + 1 = 9 에서 a = 2.",
+              "2 × 4 + 1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**9**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$y = x^2 + bx + c$의 그래프가 두 점 (1, 0), (2, 0)을 지날 때 x = 4에서 y의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "y = (x − 1)(x − 2).",
+              "x = 4 를 넣어.",
+              "3 × 2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**6**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$y = a(x - 1)^2 + q$의 그래프가 두 점 (0, 3), (3, 15)를 지날 때 q의 값은 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "a + q = 3.",
+              "4a + q = 15.",
+              "a = 4."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "q = **−1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **조건 모으기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "꼭짓점이 (2, −9)인 포물선 $y = x^2 + bx + c$에서 c의 값은 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -5,
+              "signed": true
+            },
+            "hints": [
+              "y = (x − 2)² − 9.",
+              "전개하면 x² − 4x − 5.",
+              "c = −5."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "c = **−5**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$y = 2x^2$의 그래프를 평행이동했더니 두 점 (0, 1), (2, 1)을 지났어. 이 그래프의 꼭짓점의 y좌표는 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "축은 x = 1.",
+              "y = 2(x − 1)² + q.",
+              "2 + q = 1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**−1**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "x축과 두 점 (−1, 0), (3, 0)에서 만나고 y축과 점 (0, 6)에서 만나는 포물선의 꼭짓점의 y좌표는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "y = a(x + 1)(x − 3).",
+              "−3a = 6 이라 a = −2.",
+              "x = 1 을 넣어."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "−2 × 2 × (−2) = **8**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **함숫값의 규칙**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$f(x) = x^2 + bx + c$에서 f(1) = f(5), f(0) = 7일 때 f(3)의 값은 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -2,
+              "signed": true
+            },
+            "hints": [
+              "f(1) = f(5) 이면 축은 x = 3.",
+              "b = −6, c = 7.",
+              "9 − 18 + 7."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "f(3) = **−2**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "이차함수 f(x)에서 f(0) = 1, f(1) = 3, f(2) = 7일 때 f(3)의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 13
+            },
+            "hints": [
+              "f(x) = ax² + bx + c 로 놓아.",
+              "c = 1, a + b = 2, 4a + 2b = 6.",
+              "a = 1, b = 1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "f(x) = x² + x + 1 이니 f(3) = **13**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "x축과 두 점 (1, 0), (7, 0)에서 만나고 y축과 점 (0, 7)에서 만나는 포물선의 꼭짓점의 y좌표는 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -9,
+              "signed": true
+            },
+            "hints": [
+              "y = a(x − 1)(x − 7).",
+              "7a = 7 이라 a = 1.",
+              "축 x = 4 에서 3 × (−3)."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**−9**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "다리의 아치 설계",
+      "md": "아치형 다리를 설계할 때는 양 끝과 가장 높은 곳의 위치를 먼저 정하고, 그 점들을 지나는 포물선의 식으로 중간 기둥의 높이를 계산해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "세 점으로 그리는 포물선",
+      "md": "모눈종이에 (0, 1), (1, 3), (2, 7) 세 점을 찍어 봐. 이 세 점을 지나는 포물선은 (3, ?) 를 지나. y 값이 늘어나는 양 2, 4, 6, … 의 규칙으로 먼저 짐작한 뒤 식을 구해 확인해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "vertex-form-sign",
+      "description": "꼭짓점이 (p, q) 일 때 식을 y = a(x + p)² + q 로 부호를 바꿔 세움",
+      "hint": "세운 식에 x = p 를 넣어 꼭짓점의 y좌표 q 가 나오는지 확인하게 한다."
+    }
+  ]
+}
