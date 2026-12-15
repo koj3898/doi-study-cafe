@@ -1,0 +1,555 @@
+{
+  "id": "m.m3.circle.chord",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "geometry-measurement",
+  "title": "원의 현",
+  "summary": "원의 중심에서 현에 내린 수선은 그 현을 이등분하고, 현의 수직이등분선은 원의 중심을 지난다. 한 원에서 중심으로부터 같은 거리에 있는 두 현의 길이는 같다.",
+  "prerequisites": [
+    "m.m2.tri.center"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**원의 중심에서 현에 내린 수선은 현을 이등분**해. 반지름, 중심까지의 거리, 현의 절반이 직각삼각형을 이뤄."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "반지름이 5인 원 O에서 중심 O와 현 AB 사이의 거리가 3일 때 AB의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "현의 절반은 √(25 − 9) = 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "chord-half-only"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "원 O의 중심에서 현 AB에 내린 수선의 발을 M이라 해. AM = 6일 때 AB의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "M 은 AB 의 중점이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "chord-half-only"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "반지름이 13인 원 O에서 길이가 24인 현과 중심 사이의 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "현의 절반은 12.",
+            "√(169 − 144)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "한 원에서 **중심에서 같은 거리의 현은 길이가 같고**, 중심에 가까울수록 현이 길어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "원 O에서 두 현 AB, CD가 중심으로부터 같은 거리에 있어. AB = 10일 때 CD의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "중심에서 같은 거리의 현은 길이가 같아."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "한 원에서 중심으로부터 더 가까운 현과 더 먼 현 중 길이가 긴 것은 어느 쪽일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "더 가까운 현",
+              "더 먼 현",
+              "언제나 같아"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "반지름은 같고 중심까지의 거리가 작을수록 현의 절반이 커져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "chord-dist-inverse"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "원의 중심에서 현에 내린 수선이 그 현을 이등분하는 까닭을 삼각형의 합동으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "OA = OB (반지름) 라고 했나요?",
+              "OM 은 공통, ∠OMA = ∠OMB = 90° 라고 했나요?",
+              "그래서 △OAM ≡ △OBM (RHS) 이고 AM = BM 이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "통나무 단면, 연못, 깨진 접시처럼 원의 일부에서 길이를 구해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "지름이 20 cm인 둥근 통나무의 단면에서, 중심으로부터 6 cm 떨어진 곳을 곧게 잘랐어. 자른 선의 길이는 몇 cm일까?",
+          "answer": {
+            "kind": "number",
+            "value": 16
+          },
+          "hints": [
+            "반지름 10.",
+            "현의 절반 √(100 − 36)."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "반지름이 10 m인 원 모양 연못에 길이 16 m인 곧은 다리가 양 끝이 연못 가장자리에 닿게 놓여 있어. 다리와 연못 중심 사이의 거리는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "다리의 절반은 8.",
+            "√(100 − 64)."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "깨진 둥근 접시 조각에서 현의 길이가 24 cm이고, 현의 중점에서 호까지의 높이가 8 cm야. 접시의 반지름은 몇 cm일까?",
+          "answer": {
+            "kind": "number",
+            "value": 13
+          },
+          "hints": [
+            "반지름을 r 이라 하면 중심에서 현까지 r − 8.",
+            "r² = 12² + (r − 8)²."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "반지름, 중심까지의 거리, 현의 길이 중 두 개를 알면 나머지를 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "반지름이 17인 원에서 중심으로부터 8만큼 떨어진 현의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "현의 절반 √(289 − 64) = 15."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 15,
+              "misconception": "chord-half-only"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "원 O에서 현 AB = 16이고 중심에서 AB까지의 거리가 6일 때 원의 지름은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "반지름 √(64 + 36)."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "한 원에서 길이 6인 현과 중심 사이의 거리가 4야. 같은 원에서 길이 8인 현과 중심 사이의 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "반지름 √(9 + 16) = 5.",
+            "√(25 − 16)."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "반지름이 25인 원에서 길이가 48, 14인 평행한 두 현이 중심을 기준으로 같은 쪽에 있어. 두 현 사이의 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 17
+          },
+          "hints": [
+            "중심까지의 거리는 7 과 24."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "길이 10인 현에서 그 현의 중점과 호의 가장 높은 곳 사이의 높이가 1이야. 원의 반지름은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 13
+          },
+          "hints": [
+            "r² = 5² + (r − 1)²."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "현이 두 개이거나 세 점이 주어져도 같은 원리를 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "반지름이 10인 원에서 길이가 16, 12인 평행한 두 현이 중심을 사이에 두고 반대쪽에 있어. 두 현 사이의 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 14
+          },
+          "hints": [
+            "중심까지의 거리는 6 과 8."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "좌표평면에서 세 점 (0, 0), (8, 0), (0, 6)을 지나는 원의 반지름은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "두 현의 수직이등분선 x = 4, y = 3 이 만나는 점이 중심이야."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **현과 거리**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "반지름이 13인 원에서 길이가 10인 현과 중심 사이의 거리는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "현의 절반 5.",
+              "√(169 − 25).",
+              "12."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**12**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "반지름이 8인 원에서 중심으로부터 4만큼 떨어진 현의 길이를 $a\\sqrt{3}$으로 나타낼 때 a의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "현의 절반 √(64 − 16) = √48.",
+              "√48 = 4√3.",
+              "현은 8√3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "a = **8**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "중심이 같은 두 원에서 큰 원의 현이 작은 원에 접하고 그 현의 길이가 24야. 두 원 사이 고리 모양의 넓이를 $a\\pi$로 나타낼 때 a의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 144
+            },
+            "hints": [
+              "접점은 현의 중점이고 작은 원의 반지름과 수직이야.",
+              "R² − r² = 12².",
+              "고리 넓이 π(R² − r²)."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "a = **144**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **가장 짧은 현, 가장 긴 현**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "반지름이 5인 원에서 길이가 6, 8인 평행한 두 현이 중심을 기준으로 같은 쪽에 있어. 두 현 사이의 거리는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "중심까지 4 와 3.",
+              "같은 쪽이니 빼.",
+              "1."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**1**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "반지름이 5인 원 안의 점 P와 중심 사이의 거리가 3이야. P를 지나는 현 중 가장 짧은 현의 길이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "OP 에 수직인 현이 가장 짧아.",
+              "중심까지의 거리가 3 으로 가장 멀어.",
+              "2√(25 − 9)."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**8**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "반지름이 5인 원 안의 점 P와 중심 사이의 거리가 3이야. P를 지나는 현 중 가장 긴 현의 길이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "중심을 지나는 현이 가장 길어.",
+              "지름이야.",
+              "10."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "지름 **10**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **원과 격자점**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "좌표평면에서 원점을 중심으로 하고 반지름이 5인 원 위의 점 중 x, y좌표가 모두 정수인 점은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "x² + y² = 25.",
+              "(±5, 0), (0, ±5).",
+              "(±3, ±4), (±4, ±3)."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "**12**개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "반지름이 10인 원 안의 점 P와 중심 사이의 거리가 6이야. P를 지나는 현 중 길이가 정수인 것의 길이는 모두 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "가장 짧은 현 2√(100 − 36) = 16.",
+              "가장 긴 현은 지름 20.",
+              "16 부터 20 까지."
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "16, 17, 18, 19, 20 의 **5**가지."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "가로 12, 세로 16인 직사각형의 네 꼭짓점을 지나는 원의 넓이를 $a\\pi$로 나타낼 때 a의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 100
+            },
+            "hints": [
+              "대각선이 지름이야.",
+              "대각선 √(144 + 256) = 20.",
+              "반지름 10."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "a = **100**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "깨진 접시로 원래 크기 알기",
+      "md": "유물을 복원하는 사람은 깨진 그릇 조각의 현과 높이를 재어 원래 그릇의 반지름을 계산해. 현의 수직이등분선이 중심을 지난다는 성질 덕분이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "원의 중심 찾기",
+      "md": "종이에 컵을 대고 원을 그려 봐. 현을 두 개 긋고 각각의 수직이등분선을 그리면 두 선이 만나는 점이 있어. 그 점에서 원 위 여러 점까지의 거리를 재어 모두 같은지 확인해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "chord-half-only",
+      "description": "피타고라스 정리로 구한 현의 절반을 현 전체 길이로 답함",
+      "hint": "그림에서 직각삼각형의 변이 현의 절반이라는 것을 표시하게 한다."
+    },
+    {
+      "id": "chord-dist-inverse",
+      "description": "중심에서 멀수록 현이 길다고 생각함",
+      "hint": "원 안에 중심 가까이와 가장자리 가까이에 현을 그어 길이를 비교하게 한다."
+    }
+  ]
+}

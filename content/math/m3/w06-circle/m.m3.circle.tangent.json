@@ -1,0 +1,550 @@
+{
+  "id": "m.m3.circle.tangent",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "geometry-measurement",
+  "title": "원의 접선",
+  "summary": "원의 접선은 접점을 지나는 반지름에 수직이다. 원 밖의 한 점에서 그은 두 접선의 길이는 같다. 이 성질로 삼각형의 내접원과 원에 외접하는 사각형의 변의 길이를 구한다.",
+  "prerequisites": [
+    "m.m3.circle.chord",
+    "m.m2.pyth.theorem"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**접선 ⟂ 접점을 지나는 반지름**이야. 원 밖의 한 점에서 그은 **두 접선의 길이는 같아**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "원 O 밖의 점 P에서 그은 접선의 접점을 A라 해. OA = 5, PO = 13일 때 PA의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "∠OAP = 90°.",
+            "√(169 − 25)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "tangent-not-perp"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "원 밖의 점 P에서 그은 두 접선의 접점을 A, B라 해. PA = 7일 때 PB의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "두 접선의 길이는 같아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 14,
+              "misconception": "tangent-length-unequal"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "원 O의 접선 PA와 반지름 OA가 이루는 각의 크기는 몇 도일까? (A는 접점) (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 90
+          },
+          "hints": [
+            "접선은 반지름에 수직."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "사각형 PAOB 에서 ∠A = ∠B = 90° 라 ∠APB + ∠AOB = 180° 야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "원 O 밖의 점 P에서 그은 두 접선의 접점을 A, B라 해. ∠APB = 50°일 때 ∠AOB의 크기는 몇 도일까? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 130
+          },
+          "hints": [
+            "사각형 PAOB 의 네 각의 합은 360°.",
+            "∠A = ∠B = 90°."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 50,
+              "misconception": "tangent-not-perp"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "원 O 밖의 점 P에서 그은 접선의 접점이 A야. PA = 8, OA = 6일 때 PO의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "√(64 + 36)."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "원 밖의 한 점에서 그은 두 접선의 길이가 같은 까닭을 삼각형의 합동으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "∠OAP = ∠OBP = 90° 라고 했나요?",
+              "OA = OB, OP 공통이라고 했나요?",
+              "RHS 합동으로 PA = PB 라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "분수대, 트랙, 화단처럼 원과 직선이 닿는 곳을 생각해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "반지름이 7 m인 원 모양 분수대의 중심에서 25 m 떨어진 곳에서 분수대 가장자리에 스치듯 닿는 곧은 길을 냈어. 출발점에서 닿는 점까지의 거리는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "√(625 − 49)."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "반지름이 9인 원 모양 트랙 밖의 한 점에서 트랙에 그은 접선의 길이가 12야. 그 점과 트랙 중심 사이의 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "√(81 + 144)."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "세 변의 길이가 6, 8, 10인 직각삼각형 모양 땅에 세 변에 모두 닿는 원 모양 화단을 만들었어. 화단의 반지름은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "직각 쪽 접선 길이를 r 이라 하면 빗변 = (6 − r) + (8 − r).",
+            "10 = 14 − 2r."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "내접원과 외접 사각형에서 같은 길이의 접선을 짝지어 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "삼각형 ABC의 내접원이 BC, CA, AB와 각각 D, E, F에서 접해. AF = 3, BD = 4, CE = 5일 때 삼각형 ABC의 둘레는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "AE = 3, BF = 4, CD = 5.",
+            "2 × (3 + 4 + 5)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 12,
+              "misconception": "tangent-length-unequal"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "세 변의 길이가 5, 12, 13인 직각삼각형의 내접원의 반지름은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "(5 + 12 − 13) ÷ 2."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "원 O 밖의 점 P에서 그은 두 접선의 접점을 A, B라 해. ∠AOB = 110°일 때 ∠APB의 크기는 몇 도일까? (단위 ° 는 빼고 수만 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": 70
+          },
+          "hints": [
+            "180 − 110."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "원에 외접하는 사각형 ABCD에서 AB = 7, BC = 6, CD = 9일 때 AD의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "AB + CD = BC + AD."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "원 밖의 점 P에서 그은 두 접선의 접점을 A, B라 해. PA = 12이고 ∠APB = 60°일 때 AB의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "PA = PB, 끼인각 60° 라 정삼각형."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "접선이 만드는 넓이와 내접원의 넓이 공식을 이용해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "반지름이 3인 원 O 밖의 점 P와 O 사이의 거리가 5야. P에서 그은 두 접선의 접점을 A, B라 할 때 사각형 PAOB의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "PA = 4.",
+            "직각삼각형 2개: 2 × (3 × 4 ÷ 2)."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "둘레가 30이고 내접원의 반지름이 2인 삼각형의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "내접원 중심과 세 꼭짓점을 이으면 높이가 2 인 삼각형 3개.",
+            "½ × 2 × 30."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **접선의 길이**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "원 O 밖의 점 P와 O 사이의 거리가 17이고 원의 반지름이 8일 때 P에서 그은 접선의 길이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "∠OAP = 90°.",
+              "√(289 − 64).",
+              "15."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**15**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "원에 외접하는 사각형 ABCD의 둘레가 40일 때 AB + CD의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "AB + CD = BC + AD.",
+              "둘레의 절반.",
+              "20."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**20**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "원 O의 접선 PA에서 ∠POA = 60°, OA = 4일 때 PA의 길이를 $a\\sqrt{3}$으로 나타내면 a의 값은 얼마일까? (A는 접점)",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "∠OAP = 90°.",
+              "PA = OA × tan 60°.",
+              "4√3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "a = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **두 원의 공통접선**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "반지름이 9, 4인 두 원의 중심 사이의 거리가 13이야. 두 원의 공통외접선에서 두 접점 사이의 거리는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "두 접점과 두 중심으로 사다리꼴을 만들어.",
+              "작은 원 중심에서 큰 반지름에 수선: 높이차 5.",
+              "√(169 − 25)."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**12**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "반지름이 5, 3인 두 원의 중심 사이의 거리가 10이야. 두 원의 공통내접선에서 두 접점 사이의 거리는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "반지름을 더한 8 을 한 변으로 하는 직각삼각형을 만들어.",
+              "√(100 − 64).",
+              "6."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "**6**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "세 변의 길이가 8, 15, 17인 직각삼각형의 내접원의 반지름은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "직각 쪽 접선 길이는 r.",
+              "17 = (8 − r) + (15 − r).",
+              "r = 3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "r = **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **내접원의 접점**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "AB = 13, BC = 14, CA = 15인 삼각형 ABC의 내접원이 BC와 D에서 접할 때 BD의 길이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "BD = BF = x, CD = CE = 14 − x, AE = AF = 13 − x.",
+              "(13 − x) + (14 − x) = 15.",
+              "x = 6."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "BD = **6**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "AB = 13, BC = 14, CA = 15인 삼각형의 넓이가 84일 때 내접원의 반지름은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "넓이 = ½ × r × 둘레.",
+              "84 = ½ × r × 42.",
+              "r = 4."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "r = **4**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "원 밖의 점 P에서 그은 접선의 길이 PT가 6이고, P를 지나는 직선이 원과 두 점 A, B에서 만나 PA = 4야. PB의 길이는 얼마일까? (A가 P에 더 가까워)",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "△PTA ∽ △PBT 이니 PT² = PA × PB.",
+              "36 = 4 × PB.",
+              "9."
+            ],
+            "tags": [
+              "geometry",
+              "proof"
+            ],
+            "solution": "PB = **9**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "바퀴와 도로",
+      "md": "굴러가는 바퀴는 도로와 한 점에서만 닿아. 그 점에서 바퀴의 중심까지 그은 반지름은 도로에 수직이라서 바퀴가 위아래로 흔들리지 않고 굴러가.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "끈으로 접선 길이 재기",
+      "md": "둥근 깡통을 책상 위에 놓고 한 점에 핀을 꽂아 깡통 양쪽에 끈을 팽팽하게 대어 봐. 핀에서 두 접점까지 끈의 길이를 재면 같을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "tangent-not-perp",
+      "description": "접선과 반지름이 수직이라는 것을 쓰지 않고 길이나 각을 구함",
+      "hint": "접점에 직각 표시를 먼저 하고 직각삼각형을 찾게 한다."
+    },
+    {
+      "id": "tangent-length-unequal",
+      "description": "한 점에서 그은 두 접선의 길이가 같다는 것을 쓰지 않음",
+      "hint": "한 점에서 나온 두 접선에 같은 표시를 하게 한다."
+    }
+  ]
+}
