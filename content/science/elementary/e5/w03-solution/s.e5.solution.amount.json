@@ -1,0 +1,1945 @@
+{
+  "id": "s.e5.solution.amount",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "e5",
+  "domain": "matter",
+  "title": "용질이 녹는 양",
+  "summary": "같은 온도, 같은 양의 물에 녹는 양은 용질마다 달라. 물의 양이 많을수록 용질이 많이 녹고, 백반처럼 많은 고체는 물의 온도가 높을수록 많이 녹아. 따뜻한 물에 녹인 백반 용액을 식히면 백반이 다시 알갱이로 나와.",
+  "prerequisites": [
+    "s.e5.solution.dissolve"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "같은 온도, 같은 양의 물에 녹는 양은 **용질마다 달라**. 용질을 계속 넣으면 어느 만큼에서 더 녹지 않고 바닥에 남아. 물의 **양이 많을수록**, 그리고 백반처럼 많은 고체는 물의 **온도가 높을수록** 더 많이 녹아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "물이 든 컵에 소금을 한 숟가락씩 넣으며 젓는다. 처음에는 모두 녹지만, 계속 넣으면 어느 만큼부터 녹지 않고 바닥에 남는다.",
+            "caption": "▶ 버튼을 눌러 녹을 수 있는 양에 끝이 있는 것을 봐.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 150,
+                "y": 100,
+                "w": 180,
+                "h": 160,
+                "fill": "water",
+                "opacity": 0.75
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 60,
+                "x2": 150,
+                "y2": 260,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 60,
+                "x2": 330,
+                "y2": 260,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 260,
+                "x2": 330,
+                "y2": 260,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "icon",
+                "x": 380,
+                "y": 80,
+                "char": "🥄",
+                "size": 40
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 130,
+                "text": "한 숟가락씩",
+                "size": 20
+              },
+              {
+                "kind": "rect",
+                "x": 152,
+                "y": 102,
+                "w": 176,
+                "h": 156,
+                "fill": "white",
+                "pattern": "dots",
+                "opacity": 0.25,
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    170,
+                    258
+                  ],
+                  [
+                    310,
+                    258
+                  ],
+                  [
+                    290,
+                    240
+                  ],
+                  [
+                    190,
+                    240
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ],
+                "animate": "drop"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 286,
+                "text": "녹지 않고 남은 소금",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  2
+                ]
+              }
+            ],
+            "frames": [
+              "소금을 넣고 저으면 녹아",
+              "더 넣어도 아직 녹아",
+              "계속 넣으면 더 녹지 않고 바닥에 남아"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "20 °C 물 50 mL가 든 세 컵에 설탕, 소금, 베이킹 소다를 한 숟가락씩 넣으며 저었어. 녹는 양에 대해 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "용질마다 녹는 양이 다르다",
+              "세 용질이 똑같이 녹는다",
+              "계속 저으면 끝없이 녹는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "같은 조건에서 녹는 양을 비교해 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "same-amount"
+            },
+            {
+              "value": 2,
+              "misconception": "dissolve-endless"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "물에 소금을 계속 넣어 저었더니 바닥에 소금이 남았어. 그 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "그 물에 녹을 수 있는 양보다 많이 넣었기 때문이다",
+              "덜 저었기 때문이다",
+              "소금이 물을 싫어하기 때문이다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "물에 녹을 수 있는 양에는 끝이 있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "dissolve-endless"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "백반이 더 많이 녹는 물은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "따뜻한 물 50 mL",
+              "차가운 물 50 mL"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "백반은 물의 온도에 따라 녹는 양이 달라져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "temp-no-effect"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "녹을 수 있는 만큼 녹은 뒤에 더 넣은 용질은 녹지 않고 남아. 같은 온도에서 물의 양을 2배로 하면 녹는 양도 2배가 돼. 백반을 따뜻한 물에 녹인 뒤 식히면, 녹아 있을 수 없게 된 백반이 다시 알갱이로 나와 바닥에 가라앉아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "같은 온도의 물 50 mL에는 소금이 5숟가락까지, 물 100 mL에는 10숟가락까지 녹는다. 물이 2배이면 녹는 양도 2배다.",
+            "caption": "물이 많을수록 더 많이 녹아.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 200,
+                "w": 150,
+                "h": 60,
+                "fill": "water",
+                "opacity": 0.75
+              },
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 120,
+                "x2": 40,
+                "y2": 260,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 190,
+                "y1": 120,
+                "x2": 190,
+                "y2": 260,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 260,
+                "x2": 190,
+                "y2": 260,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "text",
+                "x": 115.0,
+                "y": 280,
+                "text": "물 50 mL",
+                "size": 20
+              },
+              {
+                "kind": "rect",
+                "x": 270,
+                "y": 140,
+                "w": 150,
+                "h": 120,
+                "fill": "water",
+                "opacity": 0.75
+              },
+              {
+                "kind": "line",
+                "x1": 270,
+                "y1": 60,
+                "x2": 270,
+                "y2": 260,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 420,
+                "y1": 60,
+                "x2": 420,
+                "y2": 260,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 270,
+                "y1": 260,
+                "x2": 420,
+                "y2": 260,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "text",
+                "x": 345.0,
+                "y": 280,
+                "text": "물 100 mL",
+                "size": 20
+              },
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 90,
+                "w": 18,
+                "h": 18,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 3
+              },
+              {
+                "kind": "rect",
+                "x": 82,
+                "y": 90,
+                "w": 18,
+                "h": 18,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 3
+              },
+              {
+                "kind": "rect",
+                "x": 104,
+                "y": 90,
+                "w": 18,
+                "h": 18,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 3
+              },
+              {
+                "kind": "rect",
+                "x": 126,
+                "y": 90,
+                "w": 18,
+                "h": 18,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 3
+              },
+              {
+                "kind": "rect",
+                "x": 148,
+                "y": 90,
+                "w": 18,
+                "h": 18,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 3
+              },
+              {
+                "kind": "rect",
+                "x": 290,
+                "y": 30,
+                "w": 18,
+                "h": 18,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 3
+              },
+              {
+                "kind": "rect",
+                "x": 312,
+                "y": 30,
+                "w": 18,
+                "h": 18,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 3
+              },
+              {
+                "kind": "rect",
+                "x": 334,
+                "y": 30,
+                "w": 18,
+                "h": 18,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 3
+              },
+              {
+                "kind": "rect",
+                "x": 356,
+                "y": 30,
+                "w": 18,
+                "h": 18,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 3
+              },
+              {
+                "kind": "rect",
+                "x": 378,
+                "y": 30,
+                "w": 18,
+                "h": 18,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 3
+              },
+              {
+                "kind": "rect",
+                "x": 290,
+                "y": 8,
+                "w": 18,
+                "h": 18,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 3
+              },
+              {
+                "kind": "rect",
+                "x": 312,
+                "y": 8,
+                "w": 18,
+                "h": 18,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 3
+              },
+              {
+                "kind": "rect",
+                "x": 334,
+                "y": 8,
+                "w": 18,
+                "h": 18,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 3
+              },
+              {
+                "kind": "rect",
+                "x": 356,
+                "y": 8,
+                "w": 18,
+                "h": 18,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 3
+              },
+              {
+                "kind": "rect",
+                "x": 378,
+                "y": 8,
+                "w": 18,
+                "h": 18,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 3
+              },
+              {
+                "kind": "text",
+                "x": 115,
+                "y": 50,
+                "text": "5숟가락",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 345,
+                "y": 100,
+                "text": "10숟가락",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 200,
+                "y1": 200,
+                "x2": 260,
+                "y2": 200,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 230,
+                "y": 176,
+                "text": "2배",
+                "size": 20,
+                "bold": true
+              }
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "따뜻한 물에 백반을 녹을 만큼 녹인 뒤, 비커를 얼음물에 담가 식히면 백반 알갱이가 생겨 바닥에 가라앉는다.",
+            "caption": "▶ 버튼을 눌러 식힐 때 일어나는 일을 봐.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 100,
+                "w": 140,
+                "h": 150,
+                "fill": "water",
+                "opacity": 0.75
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 60,
+                "x2": 170,
+                "y2": 250,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 310,
+                "y1": 60,
+                "x2": 310,
+                "y2": 250,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 250,
+                "x2": 310,
+                "y2": 250,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "icon",
+                "x": 240,
+                "y": 280,
+                "char": "🔥",
+                "size": 34,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "따뜻한 백반 용액",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 120,
+                "y": 150,
+                "w": 240,
+                "h": 110,
+                "fill": "ice",
+                "stroke": "cold",
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "icon",
+                "x": 140,
+                "y": 140,
+                "char": "🧊",
+                "size": 30,
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "icon",
+                "x": 345,
+                "y": 140,
+                "char": "🧊",
+                "size": 30,
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 280,
+                "text": "얼음물",
+                "size": 20,
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 100,
+                "w": 140,
+                "h": 150,
+                "fill": "water",
+                "opacity": 0.75,
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 60,
+                "x2": 170,
+                "y2": 250,
+                "stroke": "line",
+                "width": 4,
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 310,
+                "y1": 60,
+                "x2": 310,
+                "y2": 250,
+                "stroke": "line",
+                "width": 4,
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 250,
+                "x2": 310,
+                "y2": 250,
+                "stroke": "line",
+                "width": 4,
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    185,
+                    248
+                  ],
+                  [
+                    194,
+                    236
+                  ],
+                  [
+                    203,
+                    248
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ],
+                "animate": "drop"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    203,
+                    248
+                  ],
+                  [
+                    212,
+                    236
+                  ],
+                  [
+                    221,
+                    248
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ],
+                "animate": "drop"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    221,
+                    248
+                  ],
+                  [
+                    230,
+                    236
+                  ],
+                  [
+                    239,
+                    248
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ],
+                "animate": "drop"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    239,
+                    248
+                  ],
+                  [
+                    248,
+                    236
+                  ],
+                  [
+                    257,
+                    248
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ],
+                "animate": "drop"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    257,
+                    248
+                  ],
+                  [
+                    266,
+                    236
+                  ],
+                  [
+                    275,
+                    248
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ],
+                "animate": "drop"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    275,
+                    248
+                  ],
+                  [
+                    284,
+                    236
+                  ],
+                  [
+                    293,
+                    248
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ],
+                "animate": "drop"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "백반 알갱이가 생겨",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  2
+                ]
+              }
+            ],
+            "frames": [
+              "따뜻한 물에 백반을 녹을 만큼 녹여",
+              "얼음물에 담가 식혀",
+              "녹아 있을 수 없게 된 백반이 알갱이로 나와"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "물 50 mL에 소금이 8숟가락까지 녹았어. 같은 온도의 물 100 mL에는 소금이 몇 숟가락까지 녹을까?",
+          "answer": {
+            "kind": "number",
+            "value": 16
+          },
+          "hints": [
+            "물의 양이 몇 배가 되었지?",
+            "100 mL는 50 mL의 2배야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "water-amount-no-effect"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "따뜻한 물에 백반을 녹을 만큼 녹인 뒤 얼음물에 담가 식혔어. 어떻게 될까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "백반 알갱이가 생겨 가라앉는다",
+              "아무 변화가 없다",
+              "용액이 더 투명해진다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "차가운 물에는 백반이 적게 녹아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "temp-no-effect"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "컵 바닥에 녹지 않고 남은 백반을 더 녹이는 방법을 두 가지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "물을 따뜻하게 한다고 했나요?",
+              "물을 더 넣는다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 물의 온도와 백반이 녹는 양** 온도가 다른 물을 같은 양씩 준비해 백반을 한 숟가락씩 넣고 저으며, 다 녹은 숟가락 수를 세어 기록해. 뜨거운 물은 꼭 보호자와 함께 다루어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "온도가 10 °C, 30 °C, 50 °C로 다른 물을 같은 양씩 비커에 담고, 백반을 한 숟가락씩 넣으며 녹은 숟가락 수를 센다.",
+            "caption": "뜨거운 물은 꼭 보호자와 함께 다루어.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 30,
+                "y": 140,
+                "w": 110,
+                "h": 110,
+                "fill": "water",
+                "opacity": 0.75
+              },
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 100,
+                "x2": 30,
+                "y2": 250,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 140,
+                "y1": 100,
+                "x2": 140,
+                "y2": 250,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 250,
+                "x2": 140,
+                "y2": 250,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "text",
+                "x": 85.0,
+                "y": 270,
+                "text": "10 °C",
+                "size": 20
+              },
+              {
+                "kind": "rect",
+                "x": 185,
+                "y": 140,
+                "w": 110,
+                "h": 110,
+                "fill": "water",
+                "opacity": 0.75
+              },
+              {
+                "kind": "line",
+                "x1": 185,
+                "y1": 100,
+                "x2": 185,
+                "y2": 250,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 295,
+                "y1": 100,
+                "x2": 295,
+                "y2": 250,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 185,
+                "y1": 250,
+                "x2": 295,
+                "y2": 250,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "text",
+                "x": 240.0,
+                "y": 270,
+                "text": "30 °C",
+                "size": 20
+              },
+              {
+                "kind": "rect",
+                "x": 340,
+                "y": 140,
+                "w": 110,
+                "h": 110,
+                "fill": "water",
+                "opacity": 0.75
+              },
+              {
+                "kind": "line",
+                "x1": 340,
+                "y1": 100,
+                "x2": 340,
+                "y2": 250,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 450,
+                "y1": 100,
+                "x2": 450,
+                "y2": 250,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 340,
+                "y1": 250,
+                "x2": 450,
+                "y2": 250,
+                "stroke": "line",
+                "width": 4
+              },
+              {
+                "kind": "text",
+                "x": 395.0,
+                "y": 270,
+                "text": "50 °C",
+                "size": 20
+              },
+              {
+                "kind": "icon",
+                "x": 85,
+                "y": 70,
+                "char": "🌡️",
+                "size": 30
+              },
+              {
+                "kind": "icon",
+                "x": 240,
+                "y": 70,
+                "char": "🌡️",
+                "size": 30
+              },
+              {
+                "kind": "icon",
+                "x": 395,
+                "y": 70,
+                "char": "🌡️",
+                "size": 30
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 24,
+                "text": "물의 양은 모두 50 mL",
+                "size": 20,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "기록표에서 50 °C 물에 녹은 백반은 10 °C 물에 녹은 백반의 몇 배일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "물 50 mL에 녹은 백반 (모둠 기록)",
+              "headers": [
+                "물의 온도(°C)",
+                "다 녹은 백반(숟가락)"
+              ],
+              "rows": [
+                [
+                  "10",
+                  "1"
+                ],
+                [
+                  "30",
+                  "2"
+                ],
+                [
+                  "50",
+                  "4"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "두 숟가락 수를 찾아봐.",
+            "4는 1의 몇 배일까?"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "이 실험에서 다르게 한 조건은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물의 온도",
+              "물의 양",
+              "용질의 종류"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "기록표의 첫 칸을 봐."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "기록표를 보고 알 수 있는 것은?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "물 50 mL에 녹은 백반 (모둠 기록)",
+              "headers": [
+                "물의 온도(°C)",
+                "다 녹은 백반(숟가락)"
+              ],
+              "rows": [
+                [
+                  "10",
+                  "1"
+                ],
+                [
+                  "30",
+                  "2"
+                ],
+                [
+                  "50",
+                  "4"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물의 온도가 높을수록 백반이 많이 녹는다",
+              "물의 온도가 낮을수록 백반이 많이 녹는다",
+              "물의 온도와 녹는 양은 관계가 없다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "온도가 올라갈 때 숟가락 수가 어떻게 되었지?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "temp-no-effect"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 녹는 양은 용질의 종류, 물의 양, 물의 온도에 따라 달라져. 기록에서 규칙을 찾아 예상해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "기록표에서 가장 적게 녹은 용질은?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "20 °C 물 50 mL에 녹은 양 (모둠 기록)",
+              "headers": [
+                "용질",
+                "다 녹은 양(숟가락)"
+              ],
+              "rows": [
+                [
+                  "설탕",
+                  "20 넘게"
+                ],
+                [
+                  "소금",
+                  "8"
+                ],
+                [
+                  "베이킹 소다",
+                  "1"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "베이킹 소다",
+              "소금",
+              "설탕"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "숟가락 수가 가장 작은 것을 찾아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "same-amount"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "물 100 mL에 베이킹 소다가 2숟가락까지 녹았어. 같은 온도의 물 300 mL에는 몇 숟가락까지 녹을까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "물이 몇 배가 되었지?",
+            "300 mL는 100 mL의 3배야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "water-amount-no-effect"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "설탕을 녹을 만큼 많이 녹인 따뜻한 설탕물을 냉장고에 오래 두었더니 컵 바닥에 설탕 알갱이가 생겼어. 그 까닭은?",
+          "visual": {
+            "type": "visual",
+            "tool": "science-scene",
+            "config": {
+              "alt": "냉장고 안에 둔 설탕물 컵 바닥에 설탕 알갱이가 생겨 있다.",
+              "shapes": [
+                {
+                  "kind": "rect",
+                  "x": 110,
+                  "y": 20,
+                  "w": 260,
+                  "h": 270,
+                  "fill": "ice",
+                  "stroke": "line",
+                  "rx": 14
+                },
+                {
+                  "kind": "line",
+                  "x1": 130,
+                  "y1": 120,
+                  "x2": 350,
+                  "y2": 120,
+                  "stroke": "line",
+                  "width": 3
+                },
+                {
+                  "kind": "text",
+                  "x": 240,
+                  "y": 50,
+                  "text": "냉장고 안",
+                  "size": 20,
+                  "bold": true
+                },
+                {
+                  "kind": "rect",
+                  "x": 185,
+                  "y": 170,
+                  "w": 110,
+                  "h": 90,
+                  "fill": "water",
+                  "opacity": 0.75
+                },
+                {
+                  "kind": "line",
+                  "x1": 185,
+                  "y1": 140,
+                  "x2": 185,
+                  "y2": 260,
+                  "stroke": "line",
+                  "width": 4
+                },
+                {
+                  "kind": "line",
+                  "x1": 295,
+                  "y1": 140,
+                  "x2": 295,
+                  "y2": 260,
+                  "stroke": "line",
+                  "width": 4
+                },
+                {
+                  "kind": "line",
+                  "x1": 185,
+                  "y1": 260,
+                  "x2": 295,
+                  "y2": 260,
+                  "stroke": "line",
+                  "width": 4
+                },
+                {
+                  "kind": "polygon",
+                  "points": [
+                    [
+                      195,
+                      258
+                    ],
+                    [
+                      203,
+                      248
+                    ],
+                    [
+                      211,
+                      258
+                    ]
+                  ],
+                  "fill": "white",
+                  "stroke": "ink"
+                },
+                {
+                  "kind": "polygon",
+                  "points": [
+                    [
+                      211,
+                      258
+                    ],
+                    [
+                      219,
+                      248
+                    ],
+                    [
+                      227,
+                      258
+                    ]
+                  ],
+                  "fill": "white",
+                  "stroke": "ink"
+                },
+                {
+                  "kind": "polygon",
+                  "points": [
+                    [
+                      227,
+                      258
+                    ],
+                    [
+                      235,
+                      248
+                    ],
+                    [
+                      243,
+                      258
+                    ]
+                  ],
+                  "fill": "white",
+                  "stroke": "ink"
+                },
+                {
+                  "kind": "polygon",
+                  "points": [
+                    [
+                      243,
+                      258
+                    ],
+                    [
+                      251,
+                      248
+                    ],
+                    [
+                      259,
+                      258
+                    ]
+                  ],
+                  "fill": "white",
+                  "stroke": "ink"
+                },
+                {
+                  "kind": "polygon",
+                  "points": [
+                    [
+                      259,
+                      258
+                    ],
+                    [
+                      267,
+                      248
+                    ],
+                    [
+                      275,
+                      258
+                    ]
+                  ],
+                  "fill": "white",
+                  "stroke": "ink"
+                },
+                {
+                  "kind": "polygon",
+                  "points": [
+                    [
+                      275,
+                      258
+                    ],
+                    [
+                      283,
+                      248
+                    ],
+                    [
+                      291,
+                      258
+                    ]
+                  ],
+                  "fill": "white",
+                  "stroke": "ink"
+                },
+                {
+                  "kind": "text",
+                  "x": 240,
+                  "y": 96,
+                  "text": "바닥에 설탕 알갱이",
+                  "size": 20,
+                  "bold": true
+                },
+                {
+                  "kind": "line",
+                  "x1": 240,
+                  "y1": 112,
+                  "x2": 240,
+                  "y2": 236,
+                  "stroke": "ink-soft",
+                  "width": 2,
+                  "arrow": "end"
+                }
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "온도가 낮아져 녹아 있을 수 있는 양이 줄었기 때문이다",
+              "설탕이 새로 생겨났기 때문이다",
+              "냉장고 안의 먼지가 들어갔기 때문이다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "백반 용액을 식혔을 때를 떠올려 봐."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "order",
+          "prompt": "백반이 많이 녹는 물부터 순서대로 놓아 봐. (물의 양은 모두 같아)",
+          "answer": {
+            "kind": "order",
+            "items": [
+              "30 °C 물",
+              "60 °C 물",
+              "10 °C 물"
+            ],
+            "correct": [
+              1,
+              0,
+              2
+            ]
+          },
+          "hints": [
+            "백반은 따뜻할수록 많이 녹아."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "20 °C 물 50 mL에 소금이 8숟가락까지 녹는다고 하자. 같은 온도의 물 50 mL에 소금 11숟가락을 넣고 충분히 저으면, 녹지 않고 남는 소금은 몇 숟가락일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "8숟가락까지만 녹아.",
+            "11 − 8"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "dissolve-endless"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "차가운 물에 설탕 시럽을 빨리 많이 만들어야 해. 어떤 방법을 쓸지 계획하고 까닭을 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "물의 온도나 물의 양을 바꾸는 방법을 생각했나요?",
+              "녹는 양이 왜 늘어나는지 까닭을 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "백반 알갱이를 크게 키워 보는 실험을 설계해 봐. 무엇을 준비하고 어떤 순서로 할지 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "따뜻한 물에 백반을 많이 녹이는 단계가 있나요?",
+              "천천히 식히거나 오래 두는 단계가 있나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 녹는 양이 온도에 따라 많이 바뀌는 물질도 있고, 조금만 바뀌는 물질도 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "기록표를 보고 알맞은 것을 골라 봐.",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "물 100 g에 녹을 수 있는 양(g, 반올림)",
+              "headers": [
+                "물질",
+                "20 °C",
+                "60 °C"
+              ],
+              "rows": [
+                [
+                  "소금",
+                  "36",
+                  "37"
+                ],
+                [
+                  "백반",
+                  "6",
+                  "25"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "백반은 온도에 따라 녹는 양이 크게 바뀌고, 소금은 조금만 바뀐다",
+              "두 물질 모두 온도에 따라 녹는 양이 똑같이 바뀐다",
+              "소금은 온도가 높을수록 적게 녹는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "20 °C와 60 °C의 차이를 물질마다 계산해 봐."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "기록표를 보자. 60 °C 물 100 g에 백반을 녹을 만큼 녹인 뒤 20 °C로 식히면 알갱이로 나오는 백반은 몇 g일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "물 100 g에 녹을 수 있는 양(g, 반올림)",
+              "headers": [
+                "물질",
+                "20 °C",
+                "60 °C"
+              ],
+              "rows": [
+                [
+                  "소금",
+                  "36",
+                  "37"
+                ],
+                [
+                  "백반",
+                  "6",
+                  "25"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 19
+          },
+          "hints": [
+            "60 °C에서 녹아 있던 양은 25 g이야.",
+            "20 °C에서는 6 g만 녹아 있을 수 있어."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "꿀이 하얗게 굳는 까닭",
+      "md": "꿀에는 물에 녹을 수 있는 양보다 많은 당분이 들어 있어. 그래서 꿀을 추운 곳에 오래 두면 녹아 있던 당분이 알갱이로 나와 하얗게 굳기도 해. 상한 것이 아니야. 따뜻한 물에 병째 담가 두면 다시 녹아.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "따뜻할 때 만드는 설탕 시럽",
+      "md": "카페에서 쓰는 설탕 시럽은 보통 물을 데워 설탕을 녹여 만들어. 따뜻한 물에는 설탕이 더 빨리, 더 많이 녹기 때문이야. 집에서 만들 때는 뜨거운 물을 꼭 어른과 함께 다루어.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "dissolve-endless",
+      "description": "용질은 계속 저으면 끝없이 녹는다고 생각함",
+      "hint": "바닥에 남은 용질은 아무리 저어도 녹지 않는 실험을 떠올리게 한다."
+    },
+    {
+      "id": "same-amount",
+      "description": "같은 조건이면 모든 용질이 같은 양만큼 녹는다고 생각함",
+      "hint": "설탕, 소금, 베이킹 소다의 숟가락 수 기록을 비교하게 한다."
+    },
+    {
+      "id": "temp-no-effect",
+      "description": "물의 온도는 녹는 양과 관계가 없다고 생각함",
+      "hint": "온도가 다른 물에 녹은 백반의 숟가락 수를 비교하게 한다."
+    },
+    {
+      "id": "water-amount-no-effect",
+      "description": "물의 양이 늘어도 녹는 양은 그대로라고 생각함",
+      "hint": "물이 2배가 되면 녹을 자리도 2배가 된다고 생각해 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **녹는 양 늘리기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "물 50 mL에 설탕이 20숟가락까지 녹는다면, 같은 온도의 물 25 mL에는 몇 숟가락까지 녹을까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "물의 양이 어떻게 되었지?",
+              "25 mL는 50 mL의 반이야.",
+              "20 ÷ 2"
+            ],
+            "tags": [
+              "predict"
+            ],
+            "solution": "물이 반이 되면 녹는 양도 반이니 20 ÷ 2 = **10**숟가락이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "multi-answer",
+            "prompt": "① 물을 따뜻하게 한다 ② 물을 더 넣는다 ③ 물을 차갑게 한다 ④ 물을 덜어 낸다 가운데 백반을 더 많이 녹이는 방법의 번호를 모두 써 봐.",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                1,
+                2
+              ]
+            },
+            "hints": [
+              "백반은 따뜻할수록 많이 녹아.",
+              "물이 많을수록 많이 녹아.",
+              "차갑게 하거나 물을 덜면 오히려 줄어."
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "물을 따뜻하게 하거나 물을 더 넣으면 백반이 더 많이 녹아. 그래서 **1, 2**야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "60 °C 물 100 g에 백반이 25 g까지 녹는다고 하자. 60 °C 물 200 g에는 백반이 몇 g까지 녹을까?",
+            "answer": {
+              "kind": "number",
+              "value": 50
+            },
+            "hints": [
+              "물의 양이 몇 배지?",
+              "200 g은 100 g의 2배야.",
+              "25 × 2"
+            ],
+            "tags": [
+              "measure"
+            ],
+            "solution": "물이 2배이니 녹는 양도 2배, 25 × 2 = **50** g이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **녹는 양 실험 설계**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "물의 양이 백반이 녹는 양에 주는 영향을 알아보려고 해. 다르게 해야 할 조건은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "물의 양",
+                "물의 온도",
+                "용질의 종류"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "알아보려는 것이 무엇이지?",
+              "물의 양에 따른 차이야.",
+              "온도와 용질은 같게 해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "알아보려는 것이 물의 양이니 **물의 양**만 다르게 하고 온도와 용질은 같게 해."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "20 °C 물 100 g에 소금이 36 g까지 녹아. 20 °C 물 250 g에는 소금이 몇 g까지 녹을까?",
+            "answer": {
+              "kind": "number",
+              "value": 90
+            },
+            "hints": [
+              "물 100 g에 36 g이야.",
+              "250 g은 100 g의 2.5배야.",
+              "36 × 2.5"
+            ],
+            "tags": [
+              "data",
+              "predict"
+            ],
+            "solution": "물이 2.5배이니 36 × 2.5 = **90** g까지 녹아."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "백반 용액을 식혀 백반 알갱이를 많이 얻고 싶어. 가장 알맞은 방법은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "뜨거운 물에 백반을 녹을 만큼 녹인 뒤 식힌다",
+                "차가운 물에 백반을 조금 녹인다",
+                "뜨거운 물에 백반을 조금만 녹인다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "식힐 때 녹아 있을 수 없게 되는 양이 알갱이로 나와.",
+              "처음에 많이 녹아 있어야 많이 나와.",
+              "뜨거운 물에 많이 녹일 수 있어."
+            ],
+            "tags": [
+              "predict"
+            ],
+            "solution": "뜨거운 물에 녹을 만큼 많이 녹인 뒤 식히면 녹아 있을 수 없게 된 백반이 많이 나와. 그래서 **뜨거운 물에 녹을 만큼 녹인 뒤 식히는** 방법이 알맞아."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **식히면 나오는 양**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "60 °C 물 200 g에 백반 40 g을 모두 녹인 뒤 20 °C로 식혔어. 20 °C 물 100 g에는 백반이 6 g까지 녹는다면, 알갱이로 나오는 백반은 몇 g일까?",
+            "answer": {
+              "kind": "number",
+              "value": 28
+            },
+            "hints": [
+              "20 °C 물 200 g에는 백반이 몇 g까지 녹을까?",
+              "6 × 2 = 12 g까지 녹아 있을 수 있어.",
+              "40 − 12"
+            ],
+            "tags": [
+              "infer",
+              "data"
+            ],
+            "solution": "20 °C 물 200 g에는 6 × 2 = 12 g까지 녹아 있을 수 있으니 40 − 12 = **28** g이 알갱이로 나와."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "20 °C 물 100 g에 설탕이 약 200 g까지 녹는다고 하자. 20 °C 물 30 g에는 설탕이 몇 g까지 녹을까?",
+            "answer": {
+              "kind": "number",
+              "value": 60
+            },
+            "hints": [
+              "물 100 g에 200 g이면 물 1 g에는 2 g이야.",
+              "물 30 g에는?",
+              "30 × 2"
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "물 1 g에 설탕 2 g꼴이니 물 30 g에는 30 × 2 = **60** g까지 녹아."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "같은 온도의 물 100 g이 든 두 컵에 각각 소금과 설탕을 녹을 만큼 녹였더니 소금은 36 g, 설탕은 200 g이 녹았어. 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "설탕이 소금보다 더 많이 녹았다",
+                "두 용질이 같은 무게만큼 녹았다",
+                "소금이 설탕보다 더 많이 녹았다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "두 무게를 비교해 봐.",
+              "200 g과 36 g이야.",
+              "용질마다 녹는 양이 달라."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "same-amount"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "설탕은 200 g, 소금은 36 g이 녹았으니 **설탕이 더 많이** 녹았어. 용질마다 녹는 양이 달라."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "중학교에서는 녹는 양을 '용해도'라는 수로 나타내고, 온도에 따라 그린 그래프로 녹는 양을 비교해."
+    }
+  }
+}
