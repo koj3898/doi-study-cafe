@@ -1,0 +1,1886 @@
+{
+  "id": "s.m3.weather.atmos",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "m3",
+  "domain": "earth-space",
+  "title": "기권과 지구 온난화",
+  "summary": "지구를 둘러싼 대기층을 기권이라고 해. 기권은 높이에 따른 기온 변화로 대류권, 성층권, 중간권, 열권으로 나뉘어. 지구는 흡수한 태양 복사 에너지만큼 지구 복사 에너지를 우주로 내보내 평균 기온이 거의 일정한 복사 평형을 이루어. 대기가 지표에서 나오는 복사 에너지를 흡수했다가 다시 지표로 내보내 지표를 따뜻하게 하는 것을 온실 효과라고 하고, 온실 기체가 늘어나 지구의 평균 기온이 높아지는 현상을 지구 온난화라고 해.",
+  "prerequisites": [
+    "s.m1.heat.move"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**기권의 층**: 높이에 따라 기온이 어떻게 변하는지로 기권을 네 층으로 나눠. 지표에서 약 11 km까지는 **대류권**으로 위로 갈수록 기온이 **낮아지고** 구름, 비 같은 **기상 현상**이 일어나. 약 50 km까지는 **성층권**으로 **오존층**이 자외선을 흡수해 위로 갈수록 기온이 **높아져**. 약 80 km까지는 **중간권**으로 다시 기온이 **낮아지고**, 그 위 **열권**은 기온이 **높아지며 오로라**가 나타나."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "기권의 층. 아래부터 대류권, 성층권, 중간권, 열권이 띠로 쌓여 있다. 오른쪽의 기온 그래프 선은 대류권에서 위로 갈수록 왼쪽(낮은 기온)으로, 성층권에서 오른쪽으로, 중간권에서 다시 왼쪽으로, 열권에서 오른쪽으로 꺾인다. 대류권에는 구름, 성층권에는 오존층, 열권에는 오로라가 있다.",
+            "caption": "빨간 선은 기온이고 오른쪽일수록 높아. 기온 변화로 기권을 네 층으로 나눠.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 230,
+                "w": 440,
+                "h": 50,
+                "fill": "#dbeafe",
+                "stroke": "ink-soft"
+              },
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 165,
+                "w": 440,
+                "h": 65,
+                "fill": "#e0e7ff",
+                "stroke": "ink-soft"
+              },
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 100,
+                "w": 440,
+                "h": 65,
+                "fill": "#ede9fe",
+                "stroke": "ink-soft"
+              },
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 20,
+                "w": 440,
+                "h": 80,
+                "fill": "#fae8ff",
+                "stroke": "ink-soft"
+              },
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 200,
+                "w": 440,
+                "h": 10,
+                "fill": "#fdba74",
+                "stroke": "none",
+                "opacity": 0.6
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    400,
+                    280
+                  ],
+                  [
+                    330,
+                    230
+                  ],
+                  [
+                    400,
+                    165
+                  ],
+                  [
+                    320,
+                    100
+                  ],
+                  [
+                    420,
+                    20
+                  ]
+                ],
+                "color": "blood",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M200 60 Q230 40 260 60 Q290 80 320 60",
+                "stroke": "green",
+                "width": 5
+              },
+              {
+                "kind": "path",
+                "d": "M210 75 Q240 55 270 75",
+                "stroke": "purple",
+                "width": 4
+              },
+              {
+                "kind": "path",
+                "d": "M223.4 266.0 L276.6 266.0 Q285.0 264.6 280.8 254.8 Q283.6 245.0 272.4 245.0 Q272.4 231.0 259.8 232.4 Q252.8 222.6 243.0 231.0 Q230.4 228.2 229.0 243.6 Q216.4 245.0 219.2 254.8 Q213.6 264.6 223.4 266.0 Z",
+                "fill": "white",
+                "stroke": "ink-soft",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 50.0,
+                "y": 239,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 255,
+                "text": "대류권",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 50.0,
+                "y": 181,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 197,
+                "text": "성층권",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 50.0,
+                "y": 116,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 132,
+                "text": "중간권",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 60.0,
+                "y": 29,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 45,
+                "text": "열권",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 180.0,
+                "y": 166,
+                "w": 80,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 220,
+                "y": 182,
+                "text": "오존층",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 310.0,
+                "y": 44,
+                "w": 80,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 60,
+                "text": "오로라",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "구름이나 비 같은 기상 현상이 일어나는 층은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "대류권",
+              "성층권",
+              "열권"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "수증기가 대부분 있는 층이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "layer-temp"
+            },
+            {
+              "value": 2,
+              "misconception": "layer-temp"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "오존층이 있어 높이 올라갈수록 기온이 높아지는 층은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "성층권",
+              "대류권",
+              "중간권"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "자외선을 흡수하는 층이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "layer-temp"
+            },
+            {
+              "value": 2,
+              "misconception": "layer-temp"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "오로라가 나타나는 층은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "열권",
+              "대류권",
+              "성층권"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "가장 높은 층이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "layer-temp"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**복사 평형과 온실 효과**: 지구는 태양 복사 에너지를 흡수하는 만큼 **지구 복사 에너지를 우주로 내보내** 평균 기온이 거의 일정해. 이것을 **복사 평형**이라고 해. 대기 속 수증기, 이산화 탄소, 메테인 같은 **온실 기체**는 지표에서 나오는 복사 에너지를 흡수했다가 다시 지표로 내보내. 이 **온실 효과** 덕분에 지구의 평균 기온은 약 15 ℃로 생물이 살기 알맞아. 그런데 화석 연료 사용으로 온실 기체가 늘면 온실 효과가 커져 **지구 온난화**가 일어나."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "복사 평형과 온실 효과. 1/2 복사 평형: 태양에서 오는 화살표가 지구로 들어오고, 같은 굵기의 화살표가 지구에서 우주로 나간다. 2/2 온실 효과: 지표에서 나간 화살표 일부가 대기층에 흡수되었다가 다시 지표로 돌아온다.",
+            "caption": "온실 기체가 지구 복사 에너지를 붙잡아 지표를 데워 줘.",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 300,
+                "rx": 260,
+                "ry": 70,
+                "fill": "#86efac",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 60,
+                "cy": 50,
+                "r": 26,
+                "fill": "light",
+                "stroke": "ray",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    85,
+                    70
+                  ],
+                  [
+                    200,
+                    230
+                  ]
+                ],
+                "color": "ray",
+                "width": 5,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    280,
+                    230
+                  ],
+                  [
+                    400,
+                    70
+                  ]
+                ],
+                "color": "blood",
+                "width": 5,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 120,
+                "w": 480,
+                "h": 40,
+                "fill": "#bae6fd",
+                "stroke": "none",
+                "opacity": 0.7,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 200,
+                "y1": 235,
+                "x2": 200,
+                "y2": 135,
+                "stroke": "blood",
+                "width": 5,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 280,
+                "y1": 135,
+                "x2": 280,
+                "y2": 230,
+                "stroke": "blood",
+                "width": 5,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 235,
+                "x2": 380,
+                "y2": 60,
+                "stroke": "blood",
+                "width": 4,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 115.0,
+                "y": 24,
+                "w": 170,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 40,
+                "text": "들어오는 에너지",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 325.0,
+                "y": 189,
+                "w": 150,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 205,
+                "text": "나가는 에너지",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 45.0,
+                "y": 124,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 140,
+                "text": "온실 기체",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 315.0,
+                "y": 174,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 190,
+                "text": "다시 지표로",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "복사 평형",
+              "온실 효과"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "지구가 복사 평형을 이룬다는 뜻은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "흡수하는 에너지와 내보내는 에너지의 양이 같다",
+              "에너지를 흡수하지 않는다",
+              "에너지를 내보내지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "들어오는 양과 나가는 양을 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "radiation-eq"
+            },
+            {
+              "value": 2,
+              "misconception": "radiation-eq"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "대기가 없다면 지구의 평균 기온은 지금과 비교해 어떨까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "더 낮다",
+              "더 높다",
+              "같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "온실 효과가 사라져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "greenhouse"
+            },
+            {
+              "value": 2,
+              "misconception": "greenhouse"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "온실 효과와 지구 온난화가 어떻게 다른지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "온실 효과는 원래 있는 자연 현상이라고 썼나요?",
+              "온실 기체가 늘어 온실 효과가 커진 것이 온난화라고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 지구의 에너지 나누기** 지구에 들어오는 태양 복사 에너지를 100이라고 할 때 어디로 가는지 정리했어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "지구의 에너지 나누기. 왼쪽 위 태양에서 오는 빛 가운데 일부는 구름에서 반사되어 우주로 돌아가고, 일부는 지표에서 반사되며, 나머지는 대기와 지표에 흡수된다.",
+            "caption": "반사한 것과 흡수한 것을 나누어 더해 봐.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 230,
+                "w": 480,
+                "h": 70,
+                "fill": "#bbf7d0",
+                "stroke": "ink-soft"
+              },
+              {
+                "kind": "circle",
+                "cx": 50,
+                "cy": 45,
+                "r": 26,
+                "fill": "light",
+                "stroke": "ray"
+              },
+              {
+                "kind": "path",
+                "d": "M184.4 134.0 L275.6 134.0 Q290.0 131.6 282.8 114.8 Q287.6 98.0 268.4 98.0 Q268.4 74.0 246.8 76.4 Q234.8 59.6 218.0 74.0 Q196.4 69.2 194.0 95.6 Q172.4 98.0 177.2 114.8 Q167.6 131.6 184.4 134.0 Z",
+                "fill": "white",
+                "stroke": "ink-soft",
+                "width": 2
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    80,
+                    60
+                  ],
+                  [
+                    200,
+                    105
+                  ],
+                  [
+                    290,
+                    30
+                  ]
+                ],
+                "color": "ray",
+                "width": 4
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    85,
+                    75
+                  ],
+                  [
+                    330,
+                    235
+                  ],
+                  [
+                    440,
+                    120
+                  ]
+                ],
+                "color": "ray",
+                "width": 4
+              },
+              {
+                "kind": "ray",
+                "points": [
+                  [
+                    75,
+                    80
+                  ],
+                  [
+                    160,
+                    235
+                  ]
+                ],
+                "color": "ray",
+                "width": 4
+              },
+              {
+                "kind": "rect",
+                "x": 265.0,
+                "y": 24,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 40,
+                "text": "구름이 반사",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 345.0,
+                "y": 154,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 170,
+                "text": "지표가 반사",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 45.0,
+                "y": 249,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 265,
+                "text": "지표가 흡수",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "기록표에서 지구가 반사하는 에너지는 모두 얼마일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "지구에 들어오는 태양 복사 에너지를 100이라고 할 때 (예시)",
+              "headers": [
+                "구분",
+                "양"
+              ],
+              "rows": [
+                [
+                  "대기와 구름이 반사",
+                  "25"
+                ],
+                [
+                  "지표가 반사",
+                  "5"
+                ],
+                [
+                  "대기와 구름이 흡수",
+                  "20"
+                ],
+                [
+                  "지표가 흡수",
+                  "50"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "대기와 구름이 반사한 것과 지표가 반사한 것을 더해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 25,
+              "misconception": "radiation-eq"
+            },
+            {
+              "value": 5,
+              "misconception": "radiation-eq"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "기록표에서 지구가 흡수하는 에너지는 모두 얼마일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "지구에 들어오는 태양 복사 에너지를 100이라고 할 때 (예시)",
+              "headers": [
+                "구분",
+                "양"
+              ],
+              "rows": [
+                [
+                  "대기와 구름이 반사",
+                  "25"
+                ],
+                [
+                  "지표가 반사",
+                  "5"
+                ],
+                [
+                  "대기와 구름이 흡수",
+                  "20"
+                ],
+                [
+                  "지표가 흡수",
+                  "50"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 70
+          },
+          "hints": [
+            "대기와 구름이 흡수한 것과 지표가 흡수한 것을 더해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 50,
+              "misconception": "radiation-eq"
+            },
+            {
+              "value": 30,
+              "misconception": "radiation-eq"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "지구가 복사 평형을 이룬다면 기록표의 지구가 우주로 내보내는 에너지는 얼마일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "지구에 들어오는 태양 복사 에너지를 100이라고 할 때 (예시)",
+              "headers": [
+                "구분",
+                "양"
+              ],
+              "rows": [
+                [
+                  "대기와 구름이 반사",
+                  "25"
+                ],
+                [
+                  "지표가 반사",
+                  "5"
+                ],
+                [
+                  "대기와 구름이 흡수",
+                  "20"
+                ],
+                [
+                  "지표가 흡수",
+                  "50"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 70
+          },
+          "hints": [
+            "흡수한 만큼 내보내."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 100,
+              "misconception": "radiation-eq"
+            },
+            {
+              "value": 30,
+              "misconception": "radiation-eq"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 기권의 성질과 지구 온난화를 생활과 연결해 봐."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "여객기가 나는 높이. 아래쪽 대류권에는 구름과 비가 있고, 그 위쪽 대류권 꼭대기와 성층권 아래쪽 맑은 하늘에 여객기가 날고 있다.",
+            "caption": "구름과 비가 거의 없는 높이를 날면 흔들림이 적어.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 130,
+                "w": 480,
+                "h": 170,
+                "fill": "#dbeafe",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 0,
+                "w": 480,
+                "h": 130,
+                "fill": "#e0e7ff",
+                "stroke": "none"
+              },
+              {
+                "kind": "line",
+                "x1": 0,
+                "y1": 130,
+                "x2": 480,
+                "y2": 130,
+                "stroke": "ink-soft",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "path",
+                "d": "M190 110 L290 100 L300 92 L310 100 L330 102 L310 108 L210 118 Z",
+                "fill": "white",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M240 106 L265 85 L275 88 L260 108 Z",
+                "fill": "gray",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M72.0 220.0 L148.0 220.0 Q160.0 218.0 154.0 204.0 Q158.0 190.0 142.0 190.0 Q142.0 170.0 124.0 172.0 Q114.0 158.0 100.0 170.0 Q82.0 166.0 80.0 188.0 Q62.0 190.0 66.0 204.0 Q58.0 218.0 72.0 220.0 Z",
+                "fill": "gray",
+                "stroke": "ink-soft",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M318.2 232.0 L401.8 232.0 Q415.0 229.8 408.4 214.4 Q412.8 199.0 395.2 199.0 Q395.2 177.0 375.4 179.2 Q364.4 163.8 349.0 177.0 Q329.2 172.6 327.0 196.8 Q307.2 199.0 311.6 214.4 Q302.8 229.8 318.2 232.0 Z",
+                "fill": "gray",
+                "stroke": "ink-soft",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 95,
+                "y1": 228,
+                "x2": 90,
+                "y2": 248,
+                "stroke": "vein",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 105,
+                "y1": 228,
+                "x2": 100,
+                "y2": 248,
+                "stroke": "vein",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 115,
+                "y1": 228,
+                "x2": 110,
+                "y2": 248,
+                "stroke": "vein",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 125,
+                "y1": 228,
+                "x2": 120,
+                "y2": 248,
+                "stroke": "vein",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 360.0,
+                "y": 44,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 60,
+                "text": "성층권",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 360.0,
+                "y": 144,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 160,
+                "text": "대류권",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 185.0,
+                "y": 254,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "기상 현상",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "여객기가 대류권 위쪽이나 성층권 아래쪽을 나는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "그 높이는 기상 현상이 거의 없어 안정적이어서",
+              "그 높이는 기온이 가장 높아서",
+              "그 높이에 오로라가 있어서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "구름과 비가 거의 없는 곳이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "layer-temp"
+            },
+            {
+              "value": 2,
+              "misconception": "layer-temp"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "높은 산에 오를수록 기온이 낮아지는 까닭과 관계있는 층은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "대류권",
+              "성층권",
+              "열권"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "산은 지표 가까이 있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "layer-temp"
+            },
+            {
+              "value": 2,
+              "misconception": "layer-temp"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "다음 가운데 지구 온난화를 줄이는 방법은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "대중교통을 이용해 화석 연료 사용을 줄인다",
+              "숲을 베어 농지를 만든다",
+              "냉방 온도를 더 낮춘다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "이산화 탄소 배출을 줄이는 방법이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "greenhouse"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "지구 온난화로 나타날 수 있는 일이 아닌 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "오존층이 두꺼워진다",
+              "빙하가 녹는다",
+              "해수면이 높아진다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "온난화는 기온이 올라가는 거야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "greenhouse"
+            },
+            {
+              "value": 2,
+              "misconception": "greenhouse"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "중간권에서도 대류가 일어나지만 기상 현상이 나타나지 않는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "수증기가 거의 없어서",
+              "기온이 높아서",
+              "오존이 많아서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "구름이 생기려면 무엇이 필요할까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "layer-temp"
+            },
+            {
+              "value": 2,
+              "misconception": "layer-temp"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "우리 학교의 이산화 탄소 배출을 줄이는 캠페인을 세 가지 활동으로 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "화석 연료 사용을 줄이는 활동인가요?",
+              "학생들이 실제로 할 수 있는 활동인가요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "투명한 상자 두 개와 온도계로 온실 효과를 보여 주는 실험을 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "다르게 할 조건과 같게 할 조건을 나누었나요?",
+              "무엇을 잴지 정했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 하와이 마우나로아 관측소에서는 1958년부터 공기 속 이산화 탄소 농도를 재고 있어. 그래프는 해마다 오르내리면서도 **전체적으로 계속 높아지고** 있어. 봄과 여름에 식물이 광합성을 많이 하면 조금 낮아지고, 가을과 겨울에는 다시 높아져."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "마우나로아 이산화 탄소 그래프의 모양. 가로축은 연도, 세로축은 이산화 탄소 농도이다. 선은 해마다 작게 오르내리면서도 전체적으로 오른쪽 위로 올라간다.",
+            "caption": "작게 오르내리면서도 꾸준히 높아지고 있어.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 260,
+                "x2": 60,
+                "y2": 30,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 260,
+                "x2": 450,
+                "y2": 260,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "path",
+                "d": "M70 230 Q80 213 95 225 T125 215 Q110 198 125 210 T155 200 Q140 183 155 195 T185 185 Q170 168 185 180 T215 170 Q200 153 215 165 T245 155 Q230 138 245 150 T275 140 Q260 123 275 135 T305 125 Q290 108 305 120 T335 110 Q320 93 335 105 T365 95 Q350 78 365 90 T395 80 Q380 63 395 75 T425 65 Q410 48 425 60 T455 50",
+                "stroke": "blood",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 360.0,
+                "y": 266,
+                "w": 60,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 282,
+                "text": "연도",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 50.0,
+                "y": 14,
+                "w": 180,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 140,
+                "y": 30,
+                "text": "이산화 탄소 농도",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "마우나로아의 이산화 탄소 농도 그래프가 전체적으로 높아지는 까닭으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "화석 연료를 많이 태워서",
+              "오존이 늘어나서",
+              "태양이 가까워져서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "사람의 활동을 생각해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "greenhouse"
+            },
+            {
+              "value": 2,
+              "misconception": "greenhouse"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "북반구의 여름에 이산화 탄소 농도가 조금 낮아지는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "식물이 광합성으로 이산화 탄소를 많이 흡수해서",
+              "사람이 숨을 쉬지 않아서",
+              "바다가 이산화 탄소를 내보내서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "광합성에 필요한 기체야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "greenhouse"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "공기를 끈질기게 잰 킬링",
+      "md": "찰스 데이비드 킬링은 1928년 미국 펜실베이니아주 스크랜턴에서 태어났어. 다섯 살 무렵 아버지가 별 이야기를 들려주며 천문학에 대한 호기심을 키워 주었고, 어머니에게서는 평생 음악을 사랑하는 마음을 물려받았어. 대학에서 화학을 공부한 그는 1958년부터 하와이 마우나로아에서 공기 속 이산화 탄소를 꾸준히 재었어. 이 기록은 이산화 탄소가 해마다 늘고 있다는 것을 보여 주어 '킬링 곡선'이라고 불려.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Charles_David_Keeling",
+        "https://scrippsco2.ucsd.edu/history_legacy/charles_david_keeling_biography"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "오존층을 지킨 세계의 약속",
+      "md": "냉장고와 스프레이에 쓰이던 프레온 가스가 성층권의 오존층을 파괴한다는 사실이 알려지자, 세계 여러 나라는 1987년 몬트리올 의정서를 맺어 프레온 가스 사용을 줄이기로 했어. 그 뒤 오존층은 천천히 회복되고 있어. 지구 환경 문제도 함께 노력하면 바꿀 수 있다는 좋은 예야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "미래 기후를 계산하는 기후 과학자",
+      "md": "기후 과학자는 기온, 바닷물, 빙하, 이산화 탄소 농도 같은 자료를 모아 컴퓨터 모형으로 미래의 기후를 예측해. 그 결과는 나라와 도시가 홍수와 폭염에 대비하는 계획을 세우는 데 쓰여.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "layer-temp",
+      "description": "기권의 모든 층에서 높이 올라갈수록 기온이 낮아진다고 생각하거나 층의 특징을 혼동함",
+      "hint": "대류권과 중간권은 위로 갈수록 기온이 낮아지고, 성층권과 열권은 높아진다는 것과 각 층의 특징을 떠올리게 한다."
+    },
+    {
+      "id": "greenhouse",
+      "description": "온실 효과 자체를 나쁜 것으로 보거나 지구 온난화의 원인과 결과를 혼동함",
+      "hint": "온실 효과는 지구를 생물이 살기 알맞게 해 주는 자연 현상이고, 온실 기체가 늘어 온실 효과가 커진 것이 지구 온난화라는 것을 떠올리게 한다."
+    },
+    {
+      "id": "radiation-eq",
+      "description": "복사 평형이면 에너지를 흡수하거나 내보내지 않는다고 생각함",
+      "hint": "복사 평형은 흡수하는 에너지와 내보내는 에너지의 양이 같은 상태라는 것을 떠올리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **기록 읽기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "기록표에서 지표가 흡수하는 에너지는 대기와 구름이 흡수하는 에너지의 몇 배일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "지구에 들어오는 태양 복사 에너지를 100이라고 할 때 (예시)",
+                "headers": [
+                  "구분",
+                  "양"
+                ],
+                "rows": [
+                  [
+                    "대기와 구름이 반사",
+                    "25"
+                  ],
+                  [
+                    "지표가 반사",
+                    "5"
+                  ],
+                  [
+                    "대기와 구름이 흡수",
+                    "20"
+                  ],
+                  [
+                    "지표가 흡수",
+                    "50"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 2.5
+            },
+            "hints": [
+              "50과 20을 비교해.",
+              "50 ÷ 20",
+              "2.5배야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 30,
+                "misconception": "radiation-eq"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "50 ÷ 20 = **2.5**배야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "기록표에서 대기와 구름이 반사하거나 흡수하는 에너지는 모두 얼마일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "지구에 들어오는 태양 복사 에너지를 100이라고 할 때 (예시)",
+                "headers": [
+                  "구분",
+                  "양"
+                ],
+                "rows": [
+                  [
+                    "대기와 구름이 반사",
+                    "25"
+                  ],
+                  [
+                    "지표가 반사",
+                    "5"
+                  ],
+                  [
+                    "대기와 구름이 흡수",
+                    "20"
+                  ],
+                  [
+                    "지표가 흡수",
+                    "50"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 45
+            },
+            "hints": [
+              "대기와 구름이 들어간 두 줄이야.",
+              "25 + 20",
+              "45야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 25,
+                "misconception": "radiation-eq"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "25 + 20 = **45**야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "기록표에서 가장 많은 에너지가 가는 곳은?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "지구에 들어오는 태양 복사 에너지를 100이라고 할 때 (예시)",
+                "headers": [
+                  "구분",
+                  "양"
+                ],
+                "rows": [
+                  [
+                    "대기와 구름이 반사",
+                    "25"
+                  ],
+                  [
+                    "지표가 반사",
+                    "5"
+                  ],
+                  [
+                    "대기와 구름이 흡수",
+                    "20"
+                  ],
+                  [
+                    "지표가 흡수",
+                    "50"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "지표가 흡수",
+                "대기와 구름이 반사",
+                "지표가 반사"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "가장 큰 수를 찾아.",
+              "50이야.",
+              "지표가 흡수하는 것이야."
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "**지표가 흡수**하는 50이 가장 커."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **층 분류**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "높이 올라갈수록 기온이 낮아지는 층을 모두 고른 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "대류권과 중간권",
+                "성층권과 열권",
+                "대류권과 성층권"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "네 층을 하나씩 떠올려.",
+              "오존층이 있는 층은 높아져.",
+              "대류권과 중간권이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "layer-temp"
+              },
+              {
+                "value": 2,
+                "misconception": "layer-temp"
+              }
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "**대류권과 중간권**은 위로 갈수록 기온이 낮아져."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "공기가 위아래로 섞이는 대류가 일어나는 층을 모두 고른 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "대류권과 중간권",
+                "성층권과 열권",
+                "성층권만"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "아래가 따뜻하고 위가 차가우면 대류가 일어나.",
+              "기온이 위로 갈수록 낮아지는 층이야.",
+              "대류권과 중간권이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "layer-temp"
+              },
+              {
+                "value": 2,
+                "misconception": "layer-temp"
+              }
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "위가 더 차가운 **대류권과 중간권**에서 대류가 일어나."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "온실 기체가 아닌 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "질소",
+                "이산화 탄소",
+                "메테인"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "대기에 가장 많은 기체야.",
+              "지구 복사 에너지를 거의 흡수하지 않아.",
+              "질소야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "greenhouse"
+              },
+              {
+                "value": 2,
+                "misconception": "greenhouse"
+              }
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "**질소**는 지구 복사 에너지를 거의 흡수하지 않아."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **에너지 추리**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "온실 기체가 늘어난 직후 지구가 흡수하는 에너지가 내보내는 에너지보다 많아지면 지구의 평균 기온은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "높아지다가 새로운 복사 평형에서 일정해진다",
+                "계속 낮아진다",
+                "전혀 변하지 않는다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "들어오는 것이 더 많아.",
+              "기온이 오르면 내보내는 양도 늘어.",
+              "새로운 평형에 이르러."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "radiation-eq"
+              },
+              {
+                "value": 2,
+                "misconception": "radiation-eq"
+              }
+            ],
+            "tags": [
+              "predict",
+              "model"
+            ],
+            "solution": "기온이 **높아지다가 새로운 복사 평형**에서 일정해져."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "달은 지구와 태양에서 거리가 비슷하지만 낮과 밤의 기온 차가 매우 커. 그 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "대기가 없어 온실 효과가 없어서",
+                "오존층이 두꺼워서",
+                "바다가 넓어서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "달에는 무엇이 없을까?",
+              "에너지를 붙잡아 둘 대기가 없어.",
+              "온실 효과가 없어."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "greenhouse"
+              }
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "**대기가 없어 온실 효과가 없어서** 밤에 빠르게 식어."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "빙하가 녹아 땅과 바다가 드러나면 지구 온난화가 더 빨라질 수 있어. 그 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "반사하는 태양 에너지가 줄고 흡수하는 에너지가 늘어서",
+                "반사하는 태양 에너지가 늘어서",
+                "오존층이 얇아져서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "하얀 얼음은 빛을 잘 반사해.",
+              "어두운 땅과 바다는 더 많이 흡수해.",
+              "흡수가 늘어."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "radiation-eq"
+              },
+              {
+                "value": 2,
+                "misconception": "greenhouse"
+              }
+            ],
+            "tags": [
+              "infer",
+              "model"
+            ],
+            "solution": "**반사가 줄고 흡수가 늘어** 기온이 더 올라."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "다음 개념에서 공기 속 수증기와 습도를 알아봐."
+    }
+  }
+}

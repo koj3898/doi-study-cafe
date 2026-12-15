@@ -1,0 +1,2362 @@
+{
+  "id": "s.m3.weather.front",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "m3",
+  "domain": "earth-space",
+  "title": "기압과 바람, 기단과 전선",
+  "summary": "공기가 누르는 힘을 기압이라고 하고, 바람은 기압 차이 때문에 기압이 높은 곳에서 낮은 곳으로 불어. 고기압 중심에서는 하강 기류가 생겨 날씨가 맑고, 저기압 중심에서는 상승 기류가 생겨 구름이 끼고 비가 와. 성질이 비슷한 큰 공기 덩어리를 기단이라고 하며, 성질이 다른 두 기단이 만나는 경계면이 지표와 만나는 선을 전선이라고 해. 한랭 전선이 지나가면 기온이 내려가고, 온난 전선이 지나가면 기온이 올라가.",
+  "prerequisites": [
+    "s.m3.weather.cloud",
+    "s.e5.weather.wind"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**기압과 바람**: 공기가 단위 넓이를 누르는 힘이 **기압**이야. 해수면의 기압을 **1기압**이라고 하며 약 **1013 hPa**이고, 수은 기둥 약 76 cm가 누르는 압력과 같아. 높이 올라갈수록 공기가 적어 기압은 **낮아져**. 두 곳의 기압이 다르면 공기가 **기압이 높은 곳에서 낮은 곳으로** 움직이는데, 이것이 **바람**이야. 기압 차이가 클수록 바람이 **강해**. 바람의 이름은 **불어오는 방향**으로 붙여서 남서풍은 남서쪽에서 불어오는 바람이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "해풍과 육풍. 왼쪽은 육지, 오른쪽은 바다이다. 1/2 낮에는 육지가 더 빠르게 데워져 육지 쪽 기압이 낮아지고 바다에서 육지로 해풍이 분다. 2/2 밤에는 육지가 더 빠르게 식어 육지 쪽 기압이 높아지고 육지에서 바다로 육풍이 분다.",
+            "caption": "바람은 기압이 높은 곳에서 낮은 곳으로 불어.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 220,
+                "w": 230,
+                "h": 80,
+                "fill": "#d6b48a",
+                "stroke": "ink-soft"
+              },
+              {
+                "kind": "rect",
+                "x": 230,
+                "y": 230,
+                "w": 250,
+                "h": 70,
+                "fill": "water",
+                "stroke": "ink-soft"
+              },
+              {
+                "kind": "circle",
+                "cx": 410,
+                "cy": 50,
+                "r": 26,
+                "fill": "light",
+                "stroke": "ray",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M405 30 A24 24 0 1 0 430 70 A18 18 0 1 1 405 30 Z",
+                "fill": "#fde68a",
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 380,
+                "y1": 200,
+                "x2": 120,
+                "y2": 200,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 110,
+                "y1": 200,
+                "x2": 370,
+                "y2": 200,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 60.0,
+                "y": 134,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 115,
+                "y": 150,
+                "text": "기압 낮음",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 290.0,
+                "y": 134,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 345,
+                "y": 150,
+                "text": "기압 높음",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 210.0,
+                "y": 84,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 100,
+                "text": "해풍",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 60.0,
+                "y": 134,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 115,
+                "y": 150,
+                "text": "기압 높음",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 290.0,
+                "y": 134,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 345,
+                "y": 150,
+                "text": "기압 낮음",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 210.0,
+                "y": 84,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 100,
+                "text": "육풍",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 85.0,
+                "y": 246,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 115,
+                "y": 262,
+                "text": "육지",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 325.0,
+                "y": 252,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 355,
+                "y": 268,
+                "text": "바다",
+                "size": 19,
+                "bold": true
+              }
+            ],
+            "frames": [
+              "낮",
+              "밤"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "바람이 부는 방향은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "기압이 높은 곳에서 낮은 곳으로",
+              "기압이 낮은 곳에서 높은 곳으로",
+              "기온이 낮은 곳에서 높은 곳으로만"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "공기가 밀려나는 쪽을 생각해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "wind-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "wind-dir"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "북풍은 어느 쪽에서 불어오는 바람일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "북쪽",
+              "남쪽",
+              "동쪽"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "불어오는 방향으로 이름을 붙여."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "wind-dir"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "높은 산에 올라가면 과자 봉지가 부풀어 오르는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "바깥 기압이 낮아져서",
+              "바깥 기압이 높아져서",
+              "봉지 속 과자가 커져서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "높이 올라가면 공기가 적어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "pressure-weather"
+            },
+            {
+              "value": 2,
+              "misconception": "pressure-weather"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**고기압·저기압과 전선**: **고기압** 중심에서는 공기가 **내려와**(하강 기류) 구름이 사라져 **맑고**, 북반구에서는 바람이 **시계 방향으로 불어 나가**. **저기압** 중심에서는 공기가 모여 **올라가**(상승 기류) **구름이 끼고 비가 와**. 찬 기단이 따뜻한 기단 아래로 파고들면 **한랭 전선**이 생겨 적운형 구름과 **소나기**가 내리고 지나간 뒤 **기온이 내려가**. 따뜻한 기단이 찬 기단 위로 천천히 올라가면 **온난 전선**이 생겨 층운형 구름과 **넓은 지역에 약한 비**가 내리고 지나간 뒤 **기온이 올라가**."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "전선의 단면. 1/2 한랭 전선: 찬 공기가 따뜻한 공기 밑으로 가파르게 파고들어 따뜻한 공기가 빠르게 올라가고 높이 솟은 적운형 구름에서 소나기가 내린다. 2/2 온난 전선: 따뜻한 공기가 찬 공기 위로 완만하게 올라가 넓게 퍼진 층운형 구름에서 넓은 지역에 약한 비가 내린다.",
+            "caption": "따뜻한 공기가 올라가는 모습이 달라 구름과 비가 달라.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 270,
+                "w": 480,
+                "h": 30,
+                "fill": "#bbf7d0",
+                "stroke": "ink-soft"
+              },
+              {
+                "kind": "path",
+                "d": "M40 270 L40 150 Q150 150 230 270 Z",
+                "fill": "cold",
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 255,
+                "x2": 225,
+                "y2": 165,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M480 270 L480 120 Q300 140 60 270 Z",
+                "fill": "cold",
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 110,
+                "y1": 212,
+                "x2": 330,
+                "y2": 128,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M130 125 L250 125 Q270 125 262 106 Q280 88 258 74 Q262 44 232 42 Q218 18 192 32 Q164 26 164 58 Q136 66 148 90 Q122 108 130 125 Z",
+                "fill": "white",
+                "stroke": "ink-soft",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 132,
+                "x2": 165,
+                "y2": 152,
+                "stroke": "vein",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 182,
+                "y1": 132,
+                "x2": 177,
+                "y2": 152,
+                "stroke": "vein",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 194,
+                "y1": 132,
+                "x2": 189,
+                "y2": 152,
+                "stroke": "vein",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 206,
+                "y1": 132,
+                "x2": 201,
+                "y2": 152,
+                "stroke": "vein",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 218,
+                "y1": 132,
+                "x2": 213,
+                "y2": 152,
+                "stroke": "vein",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 110,
+                "y": 60,
+                "w": 300,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink-soft",
+                "rx": 16,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 130,
+                "y1": 100,
+                "x2": 127,
+                "y2": 112,
+                "stroke": "vein",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 160,
+                "y1": 100,
+                "x2": 157,
+                "y2": 112,
+                "stroke": "vein",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 190,
+                "y1": 100,
+                "x2": 187,
+                "y2": 112,
+                "stroke": "vein",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 220,
+                "y1": 100,
+                "x2": 217,
+                "y2": 112,
+                "stroke": "vein",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 250,
+                "y1": 100,
+                "x2": 247,
+                "y2": 112,
+                "stroke": "vein",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 280,
+                "y1": 100,
+                "x2": 277,
+                "y2": 112,
+                "stroke": "vein",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 310,
+                "y1": 100,
+                "x2": 307,
+                "y2": 112,
+                "stroke": "vein",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 340,
+                "y1": 100,
+                "x2": 337,
+                "y2": 112,
+                "stroke": "vein",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 370,
+                "y1": 100,
+                "x2": 367,
+                "y2": 112,
+                "stroke": "vein",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 45.0,
+                "y": 209,
+                "w": 90,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 225,
+                "text": "찬 공기",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 335.0,
+                "y": 174,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 190,
+                "text": "따뜻한 공기",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 355.0,
+                "y": 209,
+                "w": 90,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 225,
+                "text": "찬 공기",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 35.0,
+                "y": 154,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 170,
+                "text": "따뜻한 공기",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "한랭 전선",
+              "온난 전선"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "고기압 중심의 날씨가 맑은 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "하강 기류가 생겨 구름이 사라져서",
+              "상승 기류가 생겨서",
+              "바람이 모여들어서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "내려오는 공기는 데워져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "pressure-weather"
+            },
+            {
+              "value": 2,
+              "misconception": "pressure-weather"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "한랭 전선이 지나간 뒤 그 지역의 기온은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "내려간다",
+              "올라간다",
+              "변하지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "찬 기단이 들어와."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "front-type"
+            },
+            {
+              "value": 2,
+              "misconception": "front-type"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "한랭 전선과 온난 전선에서 비가 내리는 모습이 다른 까닭을 공기가 올라가는 빠르기로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "한랭 전선은 공기가 빠르게 올라간다고 썼나요?",
+              "온난 전선은 천천히 올라가 넓게 비가 온다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 관측 기록 읽기** 어느 날 한 관측소에서 3시간마다 날씨를 기록했어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "간이 기상 관측소. 왼쪽에 기온을 재는 온도계, 가운데에 기압을 재는 기압계, 오른쪽에 바람이 불어오는 방향을 가리키는 풍향계가 있다.",
+            "caption": "3시간마다 기온, 기압, 풍향, 날씨를 기록해.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 250,
+                "w": 480,
+                "h": 50,
+                "fill": "#bbf7d0",
+                "stroke": "ink-soft"
+              },
+              {
+                "kind": "rect",
+                "x": 74,
+                "y": 70,
+                "w": 12,
+                "h": 150,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 80,
+                "cy": 228,
+                "r": 12,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 77,
+                "y": 140,
+                "w": 6,
+                "h": 85,
+                "fill": "heat",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 140,
+                "r": 55,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 140,
+                "x2": 270,
+                "y2": 110,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 140,
+                "r": 5,
+                "fill": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 400,
+                "y1": 250,
+                "x2": 400,
+                "y2": 120,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    350,
+                    110
+                  ],
+                  [
+                    440,
+                    110
+                  ],
+                  [
+                    440,
+                    95
+                  ],
+                  [
+                    370,
+                    95
+                  ]
+                ],
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    350,
+                    103
+                  ],
+                  [
+                    365,
+                    90
+                  ],
+                  [
+                    365,
+                    116
+                  ]
+                ],
+                "fill": "ink-soft",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 40.0,
+                "y": 14,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 30,
+                "text": "온도계",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 200.0,
+                "y": 209,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 225,
+                "text": "기압계",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 360.0,
+                "y": 44,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 60,
+                "text": "풍향계",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "기록표에서 09시와 12시 사이에 기온은 몇 ℃ 내려갔을까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "어느 날 한 관측소의 기상 기록 (예시)",
+              "headers": [
+                "시각",
+                "기온(℃)",
+                "기압(hPa)",
+                "풍향",
+                "날씨"
+              ],
+              "rows": [
+                [
+                  "06시",
+                  "20",
+                  "1006",
+                  "남서풍",
+                  "흐림"
+                ],
+                [
+                  "09시",
+                  "21",
+                  "1004",
+                  "남서풍",
+                  "흐림"
+                ],
+                [
+                  "12시",
+                  "14",
+                  "1008",
+                  "북서풍",
+                  "소나기"
+                ],
+                [
+                  "15시",
+                  "13",
+                  "1010",
+                  "북서풍",
+                  "갬"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "21 − 14"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 14,
+              "misconception": "front-type"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "기록표에서 09시 이후 풍향은 어떻게 바뀌었을까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "어느 날 한 관측소의 기상 기록 (예시)",
+              "headers": [
+                "시각",
+                "기온(℃)",
+                "기압(hPa)",
+                "풍향",
+                "날씨"
+              ],
+              "rows": [
+                [
+                  "06시",
+                  "20",
+                  "1006",
+                  "남서풍",
+                  "흐림"
+                ],
+                [
+                  "09시",
+                  "21",
+                  "1004",
+                  "남서풍",
+                  "흐림"
+                ],
+                [
+                  "12시",
+                  "14",
+                  "1008",
+                  "북서풍",
+                  "소나기"
+                ],
+                [
+                  "15시",
+                  "13",
+                  "1010",
+                  "북서풍",
+                  "갬"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "남서풍에서 북서풍으로",
+              "북서풍에서 남서풍으로",
+              "바뀌지 않았다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "풍향 열을 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "wind-dir"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "기록표로 볼 때 09시와 12시 사이에 지나간 전선은?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "어느 날 한 관측소의 기상 기록 (예시)",
+              "headers": [
+                "시각",
+                "기온(℃)",
+                "기압(hPa)",
+                "풍향",
+                "날씨"
+              ],
+              "rows": [
+                [
+                  "06시",
+                  "20",
+                  "1006",
+                  "남서풍",
+                  "흐림"
+                ],
+                [
+                  "09시",
+                  "21",
+                  "1004",
+                  "남서풍",
+                  "흐림"
+                ],
+                [
+                  "12시",
+                  "14",
+                  "1008",
+                  "북서풍",
+                  "소나기"
+                ],
+                [
+                  "15시",
+                  "13",
+                  "1010",
+                  "북서풍",
+                  "갬"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "한랭 전선",
+              "온난 전선",
+              "전선이 지나가지 않았다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "기온이 내려가고 소나기가 내렸어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "front-type"
+            },
+            {
+              "value": 2,
+              "misconception": "front-type"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 우리나라 날씨에 영향을 주는 기단도 알아봐. 겨울에는 춥고 건조한 **시베리아 기단**, 여름에는 덥고 습한 **북태평양 기단**, 초여름에는 차고 습한 **오호츠크해 기단**, 봄과 가을에는 따뜻하고 건조한 **양쯔강 기단**의 영향을 받아. 바닷가에서는 낮에 육지가 더 빠르게 데워져 바다에서 육지로 **해풍**이, 밤에는 육지에서 바다로 **육풍**이 불어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "우리나라 주변의 기단. 가운데 우리나라를 두고 북서쪽 대륙에 시베리아 기단, 북동쪽 바다에 오호츠크해 기단, 서쪽 대륙에 양쯔강 기단, 남동쪽 바다에 북태평양 기단이 있다.",
+            "caption": "대륙에서 생긴 기단은 건조하고 바다에서 생긴 기단은 습해.",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 110,
+                "cy": 55,
+                "rx": 100,
+                "ry": 40,
+                "fill": "#bfdbfe",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 380,
+                "cy": 55,
+                "rx": 95,
+                "ry": 40,
+                "fill": "#a5f3fc",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 95,
+                "cy": 215,
+                "rx": 90,
+                "ry": 40,
+                "fill": "#fde68a",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 385,
+                "cy": 240,
+                "rx": 90,
+                "ry": 40,
+                "fill": "#fecaca",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 205,
+                "y": 115,
+                "w": 70,
+                "h": 70,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 85,
+                "x2": 210,
+                "y2": 120,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 310,
+                "y1": 85,
+                "x2": 270,
+                "y2": 120,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 195,
+                "x2": 210,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 305,
+                "y1": 220,
+                "x2": 270,
+                "y2": 180,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 210.0,
+                "y": 134,
+                "w": 60,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 150,
+                "text": "한국",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 60.0,
+                "y": 39,
+                "w": 100,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 55,
+                "text": "시베리아",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 320.0,
+                "y": 39,
+                "w": 120,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 55,
+                "text": "오호츠크해",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 55.0,
+                "y": 199,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 95,
+                "y": 215,
+                "text": "양쯔강",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 335.0,
+                "y": 224,
+                "w": 100,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 385,
+                "y": 240,
+                "text": "북태평양",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "우리나라의 덥고 습한 여름 날씨에 영향을 주는 기단은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "북태평양 기단",
+              "시베리아 기단",
+              "양쯔강 기단"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "바다 위에서 생긴 따뜻한 기단이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "air-mass"
+            },
+            {
+              "value": 2,
+              "misconception": "air-mass"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "맑은 날 낮에 바닷가에서 부는 바람은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "바다에서 육지로 부는 해풍",
+              "육지에서 바다로 부는 육풍",
+              "바람이 불지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "낮에는 육지가 더 빠르게 데워져 기압이 낮아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "wind-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "wind-dir"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "넓은 지역에 오랫동안 이슬비가 내리다가 그친 뒤 기온이 올랐어. 지나간 전선은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "온난 전선",
+              "한랭 전선",
+              "정체 전선"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "층운형 구름과 약한 비야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "front-type"
+            },
+            {
+              "value": 2,
+              "misconception": "front-type"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "기록표에서 09시부터 15시까지 기압은 몇 hPa 올라갔을까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "어느 날 한 관측소의 기상 기록 (예시)",
+              "headers": [
+                "시각",
+                "기온(℃)",
+                "기압(hPa)",
+                "풍향",
+                "날씨"
+              ],
+              "rows": [
+                [
+                  "06시",
+                  "20",
+                  "1006",
+                  "남서풍",
+                  "흐림"
+                ],
+                [
+                  "09시",
+                  "21",
+                  "1004",
+                  "남서풍",
+                  "흐림"
+                ],
+                [
+                  "12시",
+                  "14",
+                  "1008",
+                  "북서풍",
+                  "소나기"
+                ],
+                [
+                  "15시",
+                  "13",
+                  "1010",
+                  "북서풍",
+                  "갬"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "1010 − 1004"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "pressure-weather"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "일기도에서 저기압 중심 근처의 날씨로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "구름이 끼고 비가 오기 쉽다",
+              "맑고 건조하다",
+              "바람이 바깥으로 불어 나간다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "공기가 모여 올라가."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "pressure-weather"
+            },
+            {
+              "value": 2,
+              "misconception": "wind-dir"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "학교 옥상에 간이 기상 관측소를 만든다면 어떤 도구로 무엇을 기록할지 계획해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "기온, 기압, 풍향 같은 항목을 정했나요?",
+              "기록하는 시간과 방법을 정했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "내일 한랭 전선이 지나간다는 예보를 들었을 때 소풍 계획을 어떻게 바꿀지 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "소나기와 기온 하강을 고려했나요?",
+              "까닭을 함께 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 일기도에서 기압이 같은 곳을 이은 선을 **등압선**이라고 해. 등압선 사이가 **좁을수록** 짧은 거리에서 기압이 크게 달라져 **바람이 강해**. 태풍은 등압선이 매우 촘촘한 강한 저기압이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "등압선과 바람. 저기압 중심 L을 둘러싼 닫힌 곡선들이 있다. 오른쪽은 곡선 사이가 촘촘하고, 왼쪽은 곡선 사이가 넓다. 촘촘한 쪽의 바람 화살표가 더 굵고 길다.",
+            "caption": "기압 차이가 클수록 바람이 강해.",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 280,
+                "cy": 150,
+                "rx": 40,
+                "ry": 30,
+                "fill": "none",
+                "stroke": "ink-soft"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 270,
+                "cy": 150,
+                "rx": 80,
+                "ry": 60,
+                "fill": "none",
+                "stroke": "ink-soft"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 260,
+                "cy": 150,
+                "rx": 120,
+                "ry": 90,
+                "fill": "none",
+                "stroke": "ink-soft"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 250,
+                "cy": 150,
+                "rx": 160,
+                "ry": 120,
+                "fill": "none",
+                "stroke": "ink-soft"
+              },
+              {
+                "kind": "line",
+                "x1": 465,
+                "y1": 150,
+                "x2": 400,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 5,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 150,
+                "x2": 80,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 263.0,
+                "y": 134,
+                "w": 34,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 280,
+                "y": 150,
+                "text": "L",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 300.0,
+                "y": 266,
+                "w": 170,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 385,
+                "y": 282,
+                "text": "촘촘: 강한 바람",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 10.0,
+                "y": 2,
+                "w": 170,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 95,
+                "y": 18,
+                "text": "넓음: 약한 바람",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "일기도에서 바람이 가장 강하게 부는 곳은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "등압선 사이가 가장 좁은 곳",
+              "등압선 사이가 가장 넓은 곳",
+              "고기압 중심"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "기압 차이가 큰 곳이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "wind-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "pressure-weather"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "태풍의 중심 부근 기압으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "매우 낮다",
+              "매우 높다",
+              "주위와 같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "태풍은 강한 저기압이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "pressure-weather"
+            },
+            {
+              "value": 2,
+              "misconception": "pressure-weather"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "세종 때 만든 측우기",
+      "md": "조선 세종 때인 1441년, 비의 양을 정확하게 재기 위한 측우기가 만들어졌어. 같은 크기의 측우기를 전국에 두고 빗물의 깊이를 재어 기록하게 했지. 덕분에 지역마다 비가 얼마나 내렸는지 비교할 수 있었고, 이 기록은 농사 계획을 세우는 데 쓰였어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "내일 날씨를 알려 주는 기상 예보관",
+      "md": "기상 예보관은 전국의 관측소, 기상 위성, 레이더 자료와 컴퓨터 예측 결과를 함께 보고 앞으로의 날씨를 판단해. 고기압과 저기압, 전선이 어떻게 움직일지 따져 태풍이나 폭우 같은 위험한 날씨를 미리 알려 줘.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "wind-dir",
+      "description": "바람이 기압이 낮은 곳에서 높은 곳으로 분다고 생각하거나 풍향을 불어 가는 방향으로 읽음",
+      "hint": "바람은 기압이 높은 곳에서 낮은 곳으로 불고, 풍향은 바람이 불어오는 방향이라는 것을 떠올리게 한다."
+    },
+    {
+      "id": "front-type",
+      "description": "한랭 전선과 온난 전선의 구름, 비, 통과 뒤 기온 변화를 혼동함",
+      "hint": "한랭 전선은 적운형 구름과 소나기, 통과 뒤 기온 하강이고, 온난 전선은 층운형 구름과 넓은 지역의 약한 비, 통과 뒤 기온 상승이라는 것을 떠올리게 한다."
+    },
+    {
+      "id": "pressure-weather",
+      "description": "고기압과 저기압의 기류와 날씨를 혼동하거나 높이에 따른 기압 변화를 거꾸로 생각함",
+      "hint": "고기압은 하강 기류로 맑고 저기압은 상승 기류로 흐리며, 높이 올라갈수록 기압은 낮아진다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "air-mass",
+      "description": "기단이 생긴 곳과 성질, 영향을 주는 계절을 혼동함",
+      "hint": "대륙에서 생긴 기단은 건조하고 바다에서 생긴 기단은 습하며, 북쪽은 차고 남쪽은 따뜻하다는 것을 떠올리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **기록 읽기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "기록표에서 기압이 가장 낮았던 때의 기압은 몇 hPa일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "어느 날 한 관측소의 기상 기록 (예시)",
+                "headers": [
+                  "시각",
+                  "기온(℃)",
+                  "기압(hPa)",
+                  "풍향",
+                  "날씨"
+                ],
+                "rows": [
+                  [
+                    "06시",
+                    "20",
+                    "1006",
+                    "남서풍",
+                    "흐림"
+                  ],
+                  [
+                    "09시",
+                    "21",
+                    "1004",
+                    "남서풍",
+                    "흐림"
+                  ],
+                  [
+                    "12시",
+                    "14",
+                    "1008",
+                    "북서풍",
+                    "소나기"
+                  ],
+                  [
+                    "15시",
+                    "13",
+                    "1010",
+                    "북서풍",
+                    "갬"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 1004
+            },
+            "hints": [
+              "기압 열에서 가장 작은 값이야.",
+              "09시야.",
+              "1004 hPa야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1010,
+                "misconception": "pressure-weather"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "09시의 **1004** hPa야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "기록표에서 06시부터 15시까지 기온은 몇 ℃ 내려갔을까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "어느 날 한 관측소의 기상 기록 (예시)",
+                "headers": [
+                  "시각",
+                  "기온(℃)",
+                  "기압(hPa)",
+                  "풍향",
+                  "날씨"
+                ],
+                "rows": [
+                  [
+                    "06시",
+                    "20",
+                    "1006",
+                    "남서풍",
+                    "흐림"
+                  ],
+                  [
+                    "09시",
+                    "21",
+                    "1004",
+                    "남서풍",
+                    "흐림"
+                  ],
+                  [
+                    "12시",
+                    "14",
+                    "1008",
+                    "북서풍",
+                    "소나기"
+                  ],
+                  [
+                    "15시",
+                    "13",
+                    "1010",
+                    "북서풍",
+                    "갬"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "20과 13이야.",
+              "20 − 13",
+              "7 ℃야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 8,
+                "misconception": "front-type"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "20 − 13 = **7** ℃야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "기록표에서 소나기가 내린 시각은?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "어느 날 한 관측소의 기상 기록 (예시)",
+                "headers": [
+                  "시각",
+                  "기온(℃)",
+                  "기압(hPa)",
+                  "풍향",
+                  "날씨"
+                ],
+                "rows": [
+                  [
+                    "06시",
+                    "20",
+                    "1006",
+                    "남서풍",
+                    "흐림"
+                  ],
+                  [
+                    "09시",
+                    "21",
+                    "1004",
+                    "남서풍",
+                    "흐림"
+                  ],
+                  [
+                    "12시",
+                    "14",
+                    "1008",
+                    "북서풍",
+                    "소나기"
+                  ],
+                  [
+                    "15시",
+                    "13",
+                    "1010",
+                    "북서풍",
+                    "갬"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "12시",
+                "09시",
+                "15시"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "날씨 열을 봐.",
+              "기온이 크게 내려간 때야.",
+              "12시야."
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "**12시**에 소나기가 내렸어."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **기단과 전선 분류**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "차고 건조한 기단이 생기기 알맞은 곳은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "북쪽의 넓은 대륙",
+                "남쪽의 넓은 바다",
+                "북쪽의 넓은 바다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "차려면 북쪽, 건조하려면 대륙이야.",
+              "시베리아를 떠올려.",
+              "북쪽 대륙이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "air-mass"
+              },
+              {
+                "value": 2,
+                "misconception": "air-mass"
+              }
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "**북쪽 대륙**에서 차고 건조한 기단이 생겨."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "초여름에 우리나라 동해안 쪽에 서늘하고 습한 날씨를 가져오는 기단은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "오호츠크해 기단",
+                "양쯔강 기단",
+                "시베리아 기단"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "차고 습한 기단이야.",
+              "북쪽 바다에서 생겨.",
+              "오호츠크해 기단이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "air-mass"
+              },
+              {
+                "value": 2,
+                "misconception": "air-mass"
+              }
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "북쪽 바다에서 생긴 **오호츠크해 기단**이야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "온난 전선이 다가올 때 하늘에서 가장 먼저 볼 수 있는 구름의 특징은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "높은 하늘에 넓게 퍼진 층운형 구름",
+                "높게 솟은 적운형 구름",
+                "구름이 전혀 없다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "따뜻한 공기가 완만하게 올라가.",
+              "전선 앞쪽 넓은 하늘에 구름이 생겨.",
+              "층운형이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "front-type"
+              },
+              {
+                "value": 2,
+                "misconception": "front-type"
+              }
+            ],
+            "tags": [
+              "predict"
+            ],
+            "solution": "완만한 경계면을 따라 **넓게 퍼진 층운형 구름**이 먼저 보여."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **날씨 추리**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "기록표에서 12시 이후 기압이 올라간 까닭으로 알맞은 것은?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "어느 날 한 관측소의 기상 기록 (예시)",
+                "headers": [
+                  "시각",
+                  "기온(℃)",
+                  "기압(hPa)",
+                  "풍향",
+                  "날씨"
+                ],
+                "rows": [
+                  [
+                    "06시",
+                    "20",
+                    "1006",
+                    "남서풍",
+                    "흐림"
+                  ],
+                  [
+                    "09시",
+                    "21",
+                    "1004",
+                    "남서풍",
+                    "흐림"
+                  ],
+                  [
+                    "12시",
+                    "14",
+                    "1008",
+                    "북서풍",
+                    "소나기"
+                  ],
+                  [
+                    "15시",
+                    "13",
+                    "1010",
+                    "북서풍",
+                    "갬"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "찬 공기가 들어와서",
+                "따뜻한 공기가 들어와서",
+                "구름이 늘어서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "찬 공기는 밀도가 커.",
+              "한랭 전선 뒤에는 찬 기단이 있어.",
+              "찬 공기야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "front-type"
+              },
+              {
+                "value": 2,
+                "misconception": "pressure-weather"
+              }
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "한랭 전선 뒤 **찬 공기가 들어와** 기압이 올라."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "밤에 바닷가에서 육풍이 부는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "육지가 더 빠르게 식어 육지의 기압이 바다보다 높아져서",
+                "바다가 더 빠르게 식어서",
+                "육지의 기압이 낮아져서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "육지는 바다보다 빠르게 데워지고 빠르게 식어.",
+              "찬 쪽의 기압이 높아.",
+              "육지가 고기압이 돼."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "wind-dir"
+              },
+              {
+                "value": 2,
+                "misconception": "wind-dir"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "육지가 **더 빠르게 식어 고기압**이 되어 바다로 불어."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "북반구의 저기압 중심 주위에서 바람이 부는 모습은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "시계 반대 방향으로 돌며 불어 들어간다",
+                "시계 방향으로 돌며 불어 나간다",
+                "중심에서 곧게 불어 나간다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "저기압으로 공기가 모여.",
+              "고기압과 반대야.",
+              "시계 반대 방향이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "wind-dir"
+              },
+              {
+                "value": 2,
+                "misconception": "wind-dir"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "**시계 반대 방향으로 불어 들어가**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "다음 단원에서 바다의 물과 해수의 순환을 알아봐."
+    }
+  }
+}
