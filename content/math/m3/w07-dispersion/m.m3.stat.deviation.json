@@ -1,0 +1,550 @@
+{
+  "id": "m.m3.stat.deviation",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "data-probability",
+  "title": "편차와 분산",
+  "summary": "편차는 (변량) − (평균)이고 편차의 합은 항상 0이다. 분산은 편차의 제곱의 평균으로, 자료가 평균을 중심으로 흩어진 정도를 나타낸다.",
+  "prerequisites": [
+    "m.m3.stat.representative",
+    "m.m3.root.meaning"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**편차 = 변량 − 평균**, 편차의 합은 항상 **0** 이야. **분산 = (편차)² 의 평균**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "자료 4, 6, 8, 10, 7의 평균이 7일 때 변량 10의 편차는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "10 − 7."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "네 변량의 편차가 −2, 3, x, 1일 때 x의 값은 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "편차의 합은 0."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "deviation-sum-nonzero"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "자료 3, 5, 7, 9의 분산은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "평균 6, 편차 −3, −1, 1, 3.",
+            "(9 + 1 + 1 + 9) ÷ 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "variance-no-square"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "편차를 제곱해서 평균을 내야 음수와 양수가 지워지지 않아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "다섯 변량의 편차가 −3, −1, 0, 1, 3일 때 분산은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "(9 + 1 + 0 + 1 + 9) ÷ 5."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "평균이 70인 자료에서 어떤 변량 x의 편차가 −8일 때 x의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 62
+          },
+          "hints": [
+            "x − 70 = −8."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "편차의 합이 항상 0이 되는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "편차의 합은 (변량의 합) − (평균 × 개수) 라고 했나요?",
+              "평균 × 개수 = 변량의 합이라 0 이 된다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "기온, 기록, 체력 측정 자료의 편차와 분산을 구해 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "5일 동안의 최고 기온이 12, 14, 15, 16, 18 ℃로 평균이 15 ℃야. 18 ℃의 편차는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "18 − 15."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "어떤 선수의 다섯 경기 기록의 편차가 2, −1, −3, x, 0이야. x의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "합이 0 이 되게."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -2,
+              "misconception": "deviation-sum-nonzero"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "4명의 윗몸일으키기 횟수가 20, 24, 28, 32회야. 분산은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "평균 26.",
+            "편차 −6, −2, 2, 6."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "variance-no-square"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "분산과 편차의 제곱의 합, 변량의 제곱의 합 사이의 관계를 써 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "자료 1, 3, 5, 7, 9의 분산은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "평균 5.",
+            "(16 + 4 + 0 + 4 + 16) ÷ 5."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "네 변량의 편차가 −3, x, 1, 1일 때 분산은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "x = 1.",
+            "(9 + 1 + 1 + 1) ÷ 4."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "변량 5개의 평균이 10이고 분산이 4일 때 편차의 제곱의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "분산 × 개수."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "세 변량 a, b, c의 평균이 5이고 분산이 2일 때 $a^2 + b^2 + c^2$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 81
+          },
+          "hints": [
+            "분산 = (제곱의 평균) − (평균)².",
+            "제곱의 평균 = 2 + 25 = 27."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "자료 x, 6, 8, 10의 평균이 8일 때 분산은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "x = 8.",
+            "편차 0, −2, 0, 2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "모든 변량에 같은 수를 더하거나 곱하면 분산이 어떻게 될까?"
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "분산이 5인 자료의 모든 변량에 3을 더한 자료의 분산은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "편차는 그대로야."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "분산이 3인 자료의 모든 변량을 2배 한 자료의 분산은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "편차가 2배, 제곱은 4배."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **분산 구하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "자료 2, 4, 6, 8, 10의 분산은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "평균 6.",
+              "편차 −4, −2, 0, 2, 4.",
+              "40 ÷ 5."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**8**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "네 변량의 편차가 a, −2, 4, b이고 a = b일 때 a의 값은 얼마일까? (음수는 부호 버튼 −, 양수는 + 로 답해.)",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "편차의 합 0.",
+              "2a + 2 = 0.",
+              "a = −1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "a = **−1**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "자료 4, 6, 8, x, y (x < y)의 평균이 6이고 분산이 8일 때 y의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "x + y = 12.",
+              "편차 제곱의 합 40 = 4 + 0 + 4 + (x − 6)² + (y − 6)².",
+              "x − 6 = −4, y − 6 = 4."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "y = **10**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **연속한 수의 분산**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "자료 1, 2, 3, 4, 5의 분산은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "평균 3.",
+              "(4 + 1 + 0 + 1 + 4) ÷ 5.",
+              "2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**2**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "1부터 7까지 자연수의 분산은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "평균 4.",
+              "편차 −3, …, 3.",
+              "(9 + 4 + 1 + 0 + 1 + 4 + 9) ÷ 7."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**4**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "학생 수와 평균이 같은 두 반의 분산이 각각 4, 6일 때 두 반을 합친 자료의 분산은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "평균이 같으니 편차는 그대로.",
+              "편차 제곱의 합 4n + 6n.",
+              "10n ÷ 2n."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**5**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **변환과 조건**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "평균이 4, 분산이 3인 자료의 모든 변량 x를 2x + 1로 바꾼 자료의 분산은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "+1 은 분산을 바꾸지 않아.",
+              "2배 하면 분산은 4배.",
+              "12."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**12**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "자료 a − 3, a, a + 3의 분산은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "평균은 a.",
+              "편차 −3, 0, 3.",
+              "18 ÷ 3."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**6**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "서로 다른 다섯 정수로 된 자료의 평균이 5이고 분산이 2일 때 가장 큰 값은 무엇일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "편차의 제곱의 합은 10.",
+              "서로 다른 정수 편차 5개로 합 0, 제곱의 합 10.",
+              "−2, −1, 0, 1, 2 뿐이야."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "5 + 2 = **7**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "날씨 예보의 편차",
+      "md": "기상청은 오늘 기온이 평년(30년 평균)보다 몇 도 높은지 알려 줘. 이것이 바로 편차야. 편차가 양수면 평년보다 덥고, 음수면 평년보다 춥다는 뜻이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "편차 그림 그리기",
+      "md": "친구 5명의 키를 재어 평균을 구하고, 평균을 가로선으로 그린 뒤 각자의 편차만큼 위아래 막대를 그려 봐. 위 막대 길이의 합과 아래 막대 길이의 합이 같은지 확인해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "deviation-sum-nonzero",
+      "description": "편차의 합이 0 이라는 성질을 쓰지 않음",
+      "hint": "구한 편차를 모두 더해 0 이 되는지 확인하게 한다."
+    },
+    {
+      "id": "variance-no-square",
+      "description": "분산을 편차의 절댓값의 평균으로 계산함",
+      "hint": "편차를 각각 제곱한 뒤 평균을 내게 한다."
+    }
+  ]
+}

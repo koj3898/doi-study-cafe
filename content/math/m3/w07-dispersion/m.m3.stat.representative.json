@@ -1,0 +1,537 @@
+{
+  "id": "m.m3.stat.representative",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m3",
+  "domain": "data-probability",
+  "title": "중앙값과 최빈값",
+  "summary": "자료를 크기 순서로 늘어놓았을 때 한가운데 있는 값이 중앙값이고(짝수 개면 가운데 두 값의 평균), 가장 많이 나타나는 값이 최빈값이다. 극단적인 값이 있으면 평균보다 중앙값이 자료를 더 잘 나타낸다.",
+  "prerequisites": [
+    "m.m1.stat.average"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**중앙값**: 크기 순서로 늘어놓은 한가운데 값(짝수 개면 가운데 두 값의 평균). **최빈값**: 가장 많이 나온 값."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "자료 3, 9, 1, 7, 4의 중앙값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "먼저 작은 것부터 늘어놓아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "median-unsorted"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "자료 2, 4, 4, 5, 7, 4, 9의 최빈값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "가장 많이 나온 값."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "자료 6, 2, 8, 4의 중앙값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "2, 4, 6, 8 의 가운데 두 값의 평균."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "median-even-pick"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "세 대푯값을 함께 구하고 비교해 봐. 극단적인 값은 평균을 크게 움직이지만 중앙값은 거의 그대로야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "평균이 6인 자료 4, 5, x, 7, 8에서 x의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "합은 6 × 5 = 30."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "자료 12, 15, 15, 18, 20, 20, 20의 최빈값과 중앙값의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 38
+          },
+          "hints": [
+            "최빈값 20, 중앙값은 4번째 값."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "자료에 매우 크거나 작은 값이 있을 때 평균보다 중앙값이 자료를 더 잘 나타내는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "극단적인 값이 평균을 크게 끌어당긴다고 했나요?",
+              "중앙값은 순서만 보니 극단값의 영향을 적게 받는다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속 자료에서 알맞은 대푯값을 골라 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "다섯 가구의 한 달 전기 사용량이 210, 180, 650, 200, 190 kWh야. 중앙값은 몇 kWh일까?",
+          "answer": {
+            "kind": "number",
+            "value": 200
+          },
+          "hints": [
+            "180, 190, 200, 210, 650."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "신발 가게에서 팔린 신발 치수가 230, 240, 240, 235, 240, 250이야. 가장 많이 준비해야 할 치수(최빈값)는 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 240
+          },
+          "hints": [
+            "가장 많이 팔린 치수."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "6명의 턱걸이 횟수가 3, 8, 5, 10, 7, 4야. 중앙값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "3, 4, 5, 7, 8, 10 의 가운데 두 값 5, 7."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "median-even-pick"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "대푯값 조건으로 모르는 값을 찾아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "크기 순서로 늘어놓은 자료 5, 8, x, 12의 중앙값이 9일 때 x의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "(8 + x) ÷ 2 = 9."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "자료 3, 5, 7, 9, a (a > 9)의 평균과 중앙값이 같을 때 a의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 11
+          },
+          "hints": [
+            "중앙값은 7.",
+            "(24 + a) ÷ 5 = 7."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "점수가 6점인 학생 3명, 7점 5명, 8점 5명, 9점 1명일 때 점수의 중앙값은 몇 점일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "14명이니 7번째와 8번째 점수의 평균."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "자료 4, 6, 6, x, 9의 최빈값이 6이고 평균이 7일 때 x의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "합은 35."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "평균이 72점인 9명과 82점인 1명을 합친 10명의 평균은 몇 점일까?",
+          "answer": {
+            "kind": "number",
+            "value": 73
+          },
+          "hints": [
+            "(72 × 9 + 82) ÷ 10."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "대푯값 사이의 조건을 함께 따져 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "자연수 1, 2, 3, …, n (n은 홀수)의 중앙값이 15일 때 n의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 29
+          },
+          "hints": [
+            "가운데 값이 15 이면 앞뒤로 14개씩."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "다섯 개의 자연수로 된 자료의 평균이 6, 중앙값이 7이고 최빈값은 8 하나뿐이야. 가장 작은 값이 될 수 있는 수 중 가장 큰 것은 무엇일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "자료는 a, b, 7, 8, 8 (a < b < 7).",
+            "a + b = 7."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **세 대푯값**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "자료 2, 5, 5, 7, 8, 9의 평균, 중앙값, 최빈값을 모두 더하면 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 17
+            },
+            "hints": [
+              "평균 36 ÷ 6 = 6.",
+              "중앙값 (5 + 7) ÷ 2 = 6.",
+              "최빈값 5."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "6 + 6 + 5 = **17**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "1부터 10까지 자연수의 중앙값의 2배는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 11
+            },
+            "hints": [
+              "가운데 두 수는 5, 6.",
+              "중앙값 5.5.",
+              "2배."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**11**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "자료 x, x + 2, x + 4, x + 6, x + 8의 중앙값이 12일 때 평균은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "중앙값은 x + 4.",
+              "평균도 (5x + 20) ÷ 5 = x + 4.",
+              "12."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**12**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **평균으로 거꾸로 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "다섯 수의 평균이 10인데, 그중 한 수를 빼니 나머지 네 수의 평균이 9가 됐어. 뺀 수는 무엇일까?",
+            "answer": {
+              "kind": "number",
+              "value": 14
+            },
+            "hints": [
+              "처음 합 50.",
+              "남은 합 36.",
+              "50 − 36."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**14**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "자료 3, 5, 7, x (x > 7)의 중앙값과 평균이 같을 때 x의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "중앙값 (5 + 7) ÷ 2 = 6.",
+              "합이 24.",
+              "x = 9."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "x = **9**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "학생 20명의 평균이 65점이고 그중 8명의 평균이 59점일 때 나머지 12명의 평균은 몇 점일까?",
+            "answer": {
+              "kind": "number",
+              "value": 69
+            },
+            "hints": [
+              "전체 합 1300.",
+              "8명 합 472.",
+              "828 ÷ 12."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**69**점."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **조건 맞추기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "다섯 개의 자연수로 된 자료의 중앙값이 5, 최빈값은 7 하나뿐이고 평균이 5야. 가장 작은 수는 무엇일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "자료는 a, b, 5, 7, 7.",
+              "a + b = 6, a < b < 5.",
+              "a = b 이면 최빈값이 둘이 돼."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "(2, 4) 이니 **2**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "자연수 1, 2, …, n의 평균과 중앙값이 모두 8일 때 n의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "평균 (n + 1) ÷ 2.",
+              "(n + 1) ÷ 2 = 8.",
+              "n = 15."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "n = **15**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "7개의 자료의 중앙값이 20이야. 큰 쪽 세 개의 값을 각각 10씩 늘리면 중앙값은 얼마가 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "가운데 값(4번째)은 그대로야.",
+              "큰 쪽 값만 커져.",
+              "20."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**20**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "집값은 왜 중앙값으로 말할까",
+      "md": "아주 비싼 집 몇 채가 섞이면 평균 집값이 크게 올라가. 그래서 부동산 통계에서는 보통 사람들이 느끼는 값에 가까운 중앙값을 함께 발표하는 경우가 많아.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "우리 반 대푯값",
+      "md": "우리 모둠 친구들의 한 주 독서 시간을 조사해 평균, 중앙값, 최빈값을 구해 봐. 한 명이 아주 많이 읽었다면 어떤 대푯값이 모둠을 가장 잘 나타낼까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "median-unsorted",
+      "description": "자료를 크기 순서로 늘어놓지 않고 가운데 값을 중앙값으로 고름",
+      "hint": "먼저 작은 수부터 다시 쓰게 한다."
+    },
+    {
+      "id": "median-even-pick",
+      "description": "자료가 짝수 개일 때 가운데 두 값 중 하나를 중앙값으로 고름",
+      "hint": "가운데 두 값을 더해 2 로 나누게 한다."
+    }
+  ]
+}
