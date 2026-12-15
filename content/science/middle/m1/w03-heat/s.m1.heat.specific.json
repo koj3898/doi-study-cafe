@@ -1,0 +1,2130 @@
+{
+  "id": "s.m1.heat.specific",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "m1",
+  "domain": "motion-energy",
+  "title": "비열",
+  "summary": "비열은 어떤 물질 1 kg의 온도를 1 °C 높이는 데 필요한 열량이야. 물질마다 비열이 달라서, 같은 열을 받아도 비열이 큰 물질은 온도가 천천히 변해. 물체가 얻거나 잃은 열량은 비열 × 질량 × 온도 변화로 구해. 물은 비열이 커서 기온 변화를 줄이고 냉각수나 찜질팩에 쓰여.",
+  "prerequisites": [
+    "s.m1.heat.move"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**열량과 비열**: 물체 사이에서 이동한 열의 양을 **열량**이라고 해(단위 kcal). **비열**은 어떤 물질 **1 kg의 온도를 1 °C 높이는 데 필요한 열량**이야(단위 kcal/(kg·°C)). 물의 비열은 1 kcal/(kg·°C)로 다른 물질보다 큰 편이야. 비열이 큰 물질일수록 온도를 높이는 데 열이 많이 들어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "같은 질량의 물과 식용유를 같은 가열 장치로 데우는 장면. 첫 장면은 데우기 전으로 두 온도계 눈금이 같다. 둘째 장면은 몇 분 뒤로 식용유의 온도계 눈금이 물보다 더 높이 올라가 있다.",
+            "caption": "▶ 버튼을 눌러 데워 봐. 어느 쪽 온도가 더 빨리 오를까?",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 80,
+                "y": 120,
+                "w": 100,
+                "h": 110,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 4,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 82,
+                "y": 150,
+                "w": 96,
+                "h": 78,
+                "fill": "water",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 70,
+                "y": 230,
+                "w": 120,
+                "h": 14,
+                "fill": "shadow",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M130 249.6 Q140.8 264.0 136.0 270 Q130 273.6 124.0 270 Q119.2 264.0 130 249.6 Z",
+                "fill": "fire",
+                "stroke": "heat",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M130 259.2 Q134.8 266.4 132.4 270 Q130 271.8 127.6 270 Q125.2 266.4 130 259.2 Z",
+                "fill": "yellow",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 143,
+                "y": 40,
+                "w": 14,
+                "h": 150,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 7,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 150,
+                "cy": 196,
+                "r": 11,
+                "fill": "cold",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 147,
+                "y": 161.2,
+                "w": 6,
+                "h": 32.8,
+                "fill": "cold",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 105,
+                "y": 100,
+                "text": "물",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 290,
+                "y": 120,
+                "w": 100,
+                "h": 110,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 4,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 292,
+                "y": 150,
+                "w": 96,
+                "h": 78,
+                "fill": "yellow",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 280,
+                "y": 230,
+                "w": 120,
+                "h": 14,
+                "fill": "shadow",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M340 249.6 Q350.8 264.0 346.0 270 Q340 273.6 334.0 270 Q329.2 264.0 340 249.6 Z",
+                "fill": "fire",
+                "stroke": "heat",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M340 259.2 Q344.8 266.4 342.4 270 Q340 271.8 337.6 270 Q335.2 266.4 340 259.2 Z",
+                "fill": "yellow",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 353,
+                "y": 40,
+                "w": 14,
+                "h": 150,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 7,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 360,
+                "cy": 196,
+                "r": 11,
+                "fill": "cold",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 357,
+                "y": 161.2,
+                "w": 6,
+                "h": 32.8,
+                "fill": "cold",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 315,
+                "y": 100,
+                "text": "식용유",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 80,
+                "y": 120,
+                "w": 100,
+                "h": 110,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 4,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 82,
+                "y": 150,
+                "w": 96,
+                "h": 78,
+                "fill": "water",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 70,
+                "y": 230,
+                "w": 120,
+                "h": 14,
+                "fill": "shadow",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M130 249.6 Q140.8 264.0 136.0 270 Q130 273.6 124.0 270 Q119.2 264.0 130 249.6 Z",
+                "fill": "fire",
+                "stroke": "heat",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M130 259.2 Q134.8 266.4 132.4 270 Q130 271.8 127.6 270 Q125.2 266.4 130 259.2 Z",
+                "fill": "yellow",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 143,
+                "y": 40,
+                "w": 14,
+                "h": 150,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 7,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 150,
+                "cy": 196,
+                "r": 11,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 147,
+                "y": 132.4,
+                "w": 6,
+                "h": 61.6,
+                "fill": "heat",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 105,
+                "y": 100,
+                "text": "물",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 290,
+                "y": 120,
+                "w": 100,
+                "h": 110,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 4,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 292,
+                "y": 150,
+                "w": 96,
+                "h": 78,
+                "fill": "yellow",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 280,
+                "y": 230,
+                "w": 120,
+                "h": 14,
+                "fill": "shadow",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M340 249.6 Q350.8 264.0 346.0 270 Q340 273.6 334.0 270 Q329.2 264.0 340 249.6 Z",
+                "fill": "fire",
+                "stroke": "heat",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M340 259.2 Q344.8 266.4 342.4 270 Q340 271.8 337.6 270 Q335.2 266.4 340 259.2 Z",
+                "fill": "yellow",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 353,
+                "y": 40,
+                "w": 14,
+                "h": 150,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 7,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 360,
+                "cy": 196,
+                "r": 11,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 357,
+                "y": 82.0,
+                "w": 6,
+                "h": 112.0,
+                "fill": "heat",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 315,
+                "y": 100,
+                "text": "식용유",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 140.0,
+                "y": 4,
+                "w": 200,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 20,
+                "text": "같은 질량, 같은 열",
+                "size": 19,
+                "bold": true
+              }
+            ],
+            "frames": [
+              "데우기 전",
+              "몇 분 뒤"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "어떤 물질 1 kg의 온도를 1 °C 높이는 데 필요한 열량은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "비열",
+              "열평형",
+              "열팽창"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "물질마다 다른 값이야."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "같은 질량의 물과 식용유에 같은 열을 가했어. 온도가 더 천천히 오르는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물",
+              "식용유"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "물은 비열이 커."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "big-c-fast"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "비열의 단위는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "kcal/(kg·°C)",
+              "kg",
+              "°C"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "열량을 질량과 온도로 나눠."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**열량 구하기**: 물체가 얻거나 잃은 열량은 **열량 = 비열 × 질량 × 온도 변화**로 구해. 같은 열량을 받으면 비열이나 질량이 클수록 온도 변화가 작아. 그래서 비열이 큰 물은 쉽게 데워지지도, 쉽게 식지도 않아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "열량을 구하는 식. 열량은 비열과 질량과 온도 변화를 곱한 값이다. 각 칸 아래에 단위 kcal, kcal/(kg·°C), kg, °C 가 적혀 있다.",
+            "caption": "열량 = 비열 × 질량 × 온도 변화",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 70,
+                "w": 90,
+                "h": 70,
+                "fill": "light",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 65,
+                "y": 105,
+                "text": "열량",
+                "size": 22,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 128,
+                "y": 105,
+                "text": "=",
+                "size": 28,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 145,
+                "y": 70,
+                "w": 90,
+                "h": 70,
+                "fill": "pink",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 190,
+                "y": 105,
+                "text": "비열",
+                "size": 22,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 253,
+                "y": 105,
+                "text": "×",
+                "size": 28,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 270,
+                "y": 70,
+                "w": 80,
+                "h": 70,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 310,
+                "y": 105,
+                "text": "질량",
+                "size": 22,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 368,
+                "y": 105,
+                "text": "×",
+                "size": 28,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 385,
+                "y": 70,
+                "w": 85,
+                "h": 70,
+                "fill": "leaf",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 427,
+                "y": 95,
+                "text": "온도",
+                "size": 21,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 427,
+                "y": 120,
+                "text": "변화",
+                "size": 21,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 65,
+                "y": 170,
+                "text": "kcal",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 190,
+                "y": 170,
+                "text": "kcal/(kg·°C)",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 310,
+                "y": 170,
+                "text": "kg",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 427,
+                "y": 170,
+                "text": "°C",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 75.0,
+                "y": 224,
+                "w": 330,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 240,
+                "text": "비열·질량이 크면 온도가 덜 변해",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "물 2 kg의 온도를 10 °C 높이는 데 필요한 열량은 몇 kcal일까? (물의 비열 1 kcal/(kg·°C))",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "1 × 2 × 10"
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "같은 열량을 받았을 때 온도 변화가 가장 작은 경우는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "비열과 질량이 큰 물체",
+              "비열과 질량이 작은 물체",
+              "비열이 작고 질량이 큰 물체"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "둘 다 클수록 온도가 덜 변해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "big-c-fast"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "찜질팩에 물이나 젤을 넣는 까닭을 비열로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "비열이 크다고 썼나요?",
+              "천천히 식어 오래 따뜻하다고 연결했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 물질의 비열 비교** 여러 물질의 비열을 표로 정리했어. 이 값으로 열량을 구하고 온도 변화를 비교해 봐."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "비열 비교하기. 물, 모래, 알루미늄, 철, 구리를 1 kg씩 준비해 온도를 1 °C 높이는 데 드는 열량을 비교한다.",
+            "caption": "이 열량이 바로 그 물질의 비열이야.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 18,
+                "y": 90,
+                "w": 80,
+                "h": 80,
+                "fill": "water",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 58,
+                "y": 130,
+                "text": "1 kg",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 58,
+                "y": 195,
+                "text": "물",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 110,
+                "y": 90,
+                "w": 80,
+                "h": 80,
+                "fill": "sand",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 150,
+                "y": 130,
+                "text": "1 kg",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 150,
+                "y": 195,
+                "text": "모래",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 202,
+                "y": 90,
+                "w": 80,
+                "h": 80,
+                "fill": "metal",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 242,
+                "y": 130,
+                "text": "1 kg",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 242,
+                "y": 195,
+                "text": "알루미늄",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 294,
+                "y": 90,
+                "w": 80,
+                "h": 80,
+                "fill": "#a8a29e",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 334,
+                "y": 130,
+                "text": "1 kg",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 334,
+                "y": 195,
+                "text": "철",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 386,
+                "y": 90,
+                "w": 80,
+                "h": 80,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 426,
+                "y": 130,
+                "text": "1 kg",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 426,
+                "y": 195,
+                "text": "구리",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 75.0,
+                "y": 29,
+                "w": 330,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 45,
+                "text": "1 kg을 1 °C 높이는 데 드는 열량",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 260,
+                "text": "값은 기록표에서 확인해",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "기록표에서 비열이 가장 큰 물질은?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "여러 물질의 비열 (단위 kcal/(kg·°C), 대략)",
+              "headers": [
+                "물질",
+                "물",
+                "모래",
+                "알루미늄",
+                "철",
+                "구리"
+              ],
+              "rows": [
+                [
+                  "비열",
+                  "1",
+                  "0.19",
+                  "0.21",
+                  "0.11",
+                  "0.09"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물",
+              "알루미늄",
+              "구리"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "가장 큰 수를 찾아."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "기록표를 보고 철 1 kg의 온도를 10 °C 높이는 데 필요한 열량을 구해 봐. (단위: kcal)",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "여러 물질의 비열 (단위 kcal/(kg·°C), 대략)",
+              "headers": [
+                "물질",
+                "물",
+                "모래",
+                "알루미늄",
+                "철",
+                "구리"
+              ],
+              "rows": [
+                [
+                  "비열",
+                  "1",
+                  "0.19",
+                  "0.21",
+                  "0.11",
+                  "0.09"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 1.1
+          },
+          "hints": [
+            "0.11 × 1 × 10"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "같은 질량의 모래와 물에 같은 열을 가하면 온도가 더 빨리 오르는 것은?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "여러 물질의 비열 (단위 kcal/(kg·°C), 대략)",
+              "headers": [
+                "물질",
+                "물",
+                "모래",
+                "알루미늄",
+                "철",
+                "구리"
+              ],
+              "rows": [
+                [
+                  "비열",
+                  "1",
+                  "0.19",
+                  "0.21",
+                  "0.11",
+                  "0.09"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "모래",
+              "물"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "비열이 작은 쪽이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "big-c-fast"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 비열의 차이로 생활 속 현상을 설명하고 열량을 계산해 봐."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "찜질팩. 물이나 젤이 든 찜질팩을 데워 어깨에 올려 두면 오랫동안 따뜻하다. 비열이 큰 물이 천천히 식기 때문이다.",
+            "caption": "오래 따뜻하게 쓰려면 비열이 큰 물질이 좋아.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 110,
+                "w": 200,
+                "h": 120,
+                "fill": "pink",
+                "stroke": "ink",
+                "width": 3,
+                "rx": 30
+              },
+              {
+                "kind": "path",
+                "d": "M70 145 Q100 133 130 145 T190 145 T215 141",
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M70 173 Q100 161 130 173 T190 173 T215 169",
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M70 201 Q100 189 130 201 T190 201 T215 197",
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M100 95 Q92 80 102 65 Q110 52 100 40",
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M140 95 Q132 80 142 65 Q150 52 140 40",
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M180 95 Q172 80 182 65 Q190 52 180 40",
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 70.0,
+                "y": 244,
+                "w": 140,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 140,
+                "y": 260,
+                "text": "데운 찜질팩",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 270,
+                "y": 80,
+                "w": 190,
+                "h": 140,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 365,
+                "y": 110,
+                "text": "찜질팩 속",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 365,
+                "y": 145,
+                "text": "물·젤",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 365,
+                "y": 180,
+                "text": "비열이 커서",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 365,
+                "y": 205,
+                "text": "천천히 식어",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "한낮에 바닷가 모래사장은 뜨거운데 바닷물은 덜 뜨거운 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "모래의 비열이 물보다 작아서",
+              "모래의 비열이 물보다 커서",
+              "바닷물이 햇빛을 받지 않아서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "비열이 작으면 온도가 빨리 올라."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "big-c-fast"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "물 0.5 kg의 온도를 20 °C에서 60 °C로 높이는 데 필요한 열량은 몇 kcal일까? (물의 비열 1 kcal/(kg·°C))",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "온도 변화는 40 °C야.",
+            "1 × 0.5 × 40"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "자동차 엔진을 식히는 냉각수로 물을 쓰는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "비열이 커서 많은 열을 받아도 온도가 덜 올라서",
+              "비열이 작아 빨리 뜨거워져서",
+              "물은 열을 전혀 받지 않아서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "열을 많이 받아도 괜찮아야 해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "big-c-fast"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "기록표를 보고 구리 2 kg의 온도를 5 °C 높이는 데 필요한 열량을 구해 봐. (단위: kcal)",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "여러 물질의 비열 (단위 kcal/(kg·°C), 대략)",
+              "headers": [
+                "물질",
+                "물",
+                "모래",
+                "알루미늄",
+                "철",
+                "구리"
+              ],
+              "rows": [
+                [
+                  "비열",
+                  "1",
+                  "0.19",
+                  "0.21",
+                  "0.11",
+                  "0.09"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 0.9
+          },
+          "hints": [
+            "0.09 × 2 × 5"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "같은 열량을 가했을 때 물 1 kg은 10 °C 올랐어. 물 2 kg에 같은 열량을 가하면 몇 °C 오를까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "5 °C",
+              "10 °C",
+              "20 °C"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "질량이 2배야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "mass-ignore"
+            },
+            {
+              "value": 2,
+              "misconception": "mass-ignore"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "비열이 큰 물질과 작은 물질의 성질을 이용한 생활용품(예: 오래 따뜻한 도시락, 빨리 식는 그릇)을 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "어떤 물질을 쓸지 정했나요?",
+              "비열로 까닭을 설명했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "물의 비열이 지금보다 훨씬 작다면 바닷가의 날씨와 우리 생활이 어떻게 달라질지 상상해 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "기온 변화가 어떻게 될지 썼나요?",
+              "생활의 변화를 구체적으로 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 바닷가에서는 맑은 날 낮에 육지가 바다보다 빨리 데워져 육지 위 공기가 올라가고, 바다에서 육지로 바람이 불어(해풍). 밤에는 육지가 더 빨리 식어 반대로 육지에서 바다로 바람이 불어(육풍). 물과 땅의 비열 차이와 대류가 함께 만드는 바람이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "해풍과 육풍. 첫 장면은 낮으로, 빨리 데워진 육지 위 공기가 올라가고 바다에서 육지로 바람이 분다. 둘째 장면은 밤으로, 빨리 식은 육지보다 따뜻한 바다 위 공기가 올라가고 육지에서 바다로 바람이 분다.",
+            "caption": "▶ 버튼을 눌러 밤이 되게 해 봐.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 0,
+                "w": 480,
+                "h": 300,
+                "fill": "air",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 200,
+                "w": 230,
+                "h": 100,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 230,
+                "y": 200,
+                "w": 250,
+                "h": 100,
+                "fill": "water-deep",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "icon",
+                "x": 60,
+                "y": 40,
+                "char": "☀️",
+                "size": 44,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 115,
+                "y1": 190,
+                "x2": 115,
+                "y2": 70,
+                "stroke": "heat",
+                "width": 4,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M340 70 Q115 50 115 60",
+                "stroke": "ink-soft",
+                "width": 2,
+                "dashed": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 360,
+                "y1": 160,
+                "x2": 150,
+                "y2": 160,
+                "stroke": "blue",
+                "width": 5,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 125.0,
+                "y": 109,
+                "w": 230,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 125,
+                "text": "해풍: 바다에서 육지로",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 115,
+                "y": 250,
+                "text": "육지",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 315.0,
+                "y": 234,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 355,
+                "y": 250,
+                "text": "바다",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 0,
+                "w": 480,
+                "h": 300,
+                "fill": "#c7d2fe",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 200,
+                "w": 230,
+                "h": 100,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 230,
+                "y": 200,
+                "w": 250,
+                "h": 100,
+                "fill": "water-deep",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "icon",
+                "x": 60,
+                "y": 40,
+                "char": "🌙",
+                "size": 40,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 355,
+                "y1": 190,
+                "x2": 355,
+                "y2": 70,
+                "stroke": "heat",
+                "width": 4,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 130,
+                "y1": 160,
+                "x2": 330,
+                "y2": 160,
+                "stroke": "blue",
+                "width": 5,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 95.0,
+                "y": 109,
+                "w": 230,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 210,
+                "y": 125,
+                "text": "육풍: 육지에서 바다로",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 115,
+                "y": 250,
+                "text": "육지",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 315.0,
+                "y": 234,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 355,
+                "y": 250,
+                "text": "바다",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "낮",
+              "밤"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "맑은 날 낮에 바닷가에서 부는 바람의 방향은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "바다에서 육지로",
+              "육지에서 바다로"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "낮에는 육지가 더 따뜻해."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "해풍과 육풍이 생기는 가장 큰 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물과 땅의 비열이 달라 온도가 다르게 변해서",
+              "바닷물의 소금 때문에",
+              "달이 바닷물을 끌어당겨서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "데워지고 식는 빠르기가 달라."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "양조장 집 소년, 제임스 줄",
+      "md": "제임스 프레스콧 줄은 1818년 12월 24일 영국 랭커셔의 솔퍼드에서 태어났어. 집안은 양조장 사업이 잘되어 넉넉한 편이었지. 줄은 10대 때 맨체스터에서 유명한 화학자 존 돌턴에게 과학을 배웠고, 1838년 전자기 엔진에 관한 첫 논문을 냈어. 그 뒤 열과 에너지를 꼼꼼히 측정하는 연구를 이어 갔고, 오늘날 에너지 단위 '줄(J)'에 그의 이름이 남아 있어.",
+      "sources": [
+        "https://nationalmaglab.org/magnet-academy/history-of-electricity-magnetism/pioneers/james-joule/"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "바닷가 도시와 내륙 도시의 기온",
+      "md": "기상청 자료를 보면 바닷가 도시는 내륙 도시보다 여름과 겨울, 낮과 밤의 기온 차이가 작은 편이야. 비열이 큰 바닷물이 천천히 데워지고 천천히 식으면서 주변 공기의 온도 변화를 줄여 주기 때문이야.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "big-c-fast",
+      "description": "비열이 큰 물질일수록 온도가 빨리 변한다고 생각함",
+      "hint": "비열이 크면 같은 열을 받아도 온도가 천천히 변한다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "mass-ignore",
+      "description": "질량이 달라도 같은 열을 받으면 온도 변화가 같다고 생각함",
+      "hint": "열량 = 비열 × 질량 × 온도 변화에서 질량이 커지면 온도 변화가 작아진다는 것을 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **열량 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "물 3 kg의 온도를 5 °C 높이는 데 필요한 열량은 몇 kcal일까? (물의 비열 1 kcal/(kg·°C))",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "열량 = 비열 × 질량 × 온도 변화",
+              "1 × 3 × 5",
+              "15야."
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "1 × 3 × 5 = **15** kcal야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "기록표를 보고 알루미늄 1 kg의 온도를 20 °C 높이는 데 필요한 열량을 구해 봐. (단위: kcal)",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "여러 물질의 비열 (단위 kcal/(kg·°C), 대략)",
+                "headers": [
+                  "물질",
+                  "물",
+                  "모래",
+                  "알루미늄",
+                  "철",
+                  "구리"
+                ],
+                "rows": [
+                  [
+                    "비열",
+                    "1",
+                    "0.19",
+                    "0.21",
+                    "0.11",
+                    "0.09"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 4.2
+            },
+            "hints": [
+              "알루미늄의 비열은 0.21이야.",
+              "0.21 × 1 × 20",
+              "4.2야."
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "0.21 × 1 × 20 = **4.2** kcal야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "기록표에서 같은 질량에 같은 열을 가할 때 온도가 가장 빨리 오르는 물질은?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "여러 물질의 비열 (단위 kcal/(kg·°C), 대략)",
+                "headers": [
+                  "물질",
+                  "물",
+                  "모래",
+                  "알루미늄",
+                  "철",
+                  "구리"
+                ],
+                "rows": [
+                  [
+                    "비열",
+                    "1",
+                    "0.19",
+                    "0.21",
+                    "0.11",
+                    "0.09"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "구리",
+                "물",
+                "모래"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "비열이 작을수록 빨리 올라.",
+              "가장 작은 비열을 찾아.",
+              "0.09야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "big-c-fast"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "비열이 가장 작은 **구리**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **비열 비교**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "어떤 물질 2 kg에 열량 6 kcal을 가했더니 온도가 15 °C 올랐어. 이 물질의 비열은 몇 kcal/(kg·°C)일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.2
+            },
+            "hints": [
+              "비열 = 열량 ÷ (질량 × 온도 변화)",
+              "6 ÷ (2 × 15)",
+              "6 ÷ 30"
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "6 ÷ (2 × 15) = **0.2** kcal/(kg·°C)야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "같은 질량의 A, B에 같은 열을 가했더니 A는 10 °C, B는 25 °C 올랐어. 비열이 큰 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "A",
+                "B"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "온도가 덜 오른 쪽은?",
+              "비열이 크면 덜 올라.",
+              "A야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "big-c-fast"
+              }
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "온도가 덜 오른 **A**의 비열이 커."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "같은 질량의 A, B에 같은 열을 가했더니 A는 10 °C, B는 25 °C 올랐어. A의 비열은 B의 몇 배일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2.5
+            },
+            "hints": [
+              "비열과 온도 변화는 반비례해.",
+              "25 ÷ 10",
+              "2.5야."
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "비열과 온도 변화는 반비례하니 25 ÷ 10 = **2.5**배야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **비열과 열평형**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "90 °C 물 1 kg과 30 °C 물 2 kg을 섞으면 열평형 온도는 몇 °C일까? (열이 밖으로 빠져나가지 않는다고 해.)",
+            "answer": {
+              "kind": "number",
+              "value": 50
+            },
+            "hints": [
+              "1 × (90 − T) = 2 × (T − 30)",
+              "90 − T = 2T − 60",
+              "T = 50"
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "90 − T = 2T − 60 에서 T = **50** °C야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "물 1 kg을 가열기로 가열했더니 1분에 2 °C씩 올랐어. 같은 가열기로 물 0.5 kg을 가열하면 1분에 몇 °C씩 오를까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "같은 열량을 받아.",
+              "질량이 반이야.",
+              "온도 변화는 2배야."
+            ],
+            "tags": [
+              "predict"
+            ],
+            "solution": "질량이 반이니 온도 변화는 2배인 **4** °C야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "모래 1 kg과 물 1 kg이 같은 양의 열을 받으면 모래의 온도 변화는 물의 대략 몇 배일까? (기록표 이용)",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "여러 물질의 비열 (단위 kcal/(kg·°C), 대략)",
+                "headers": [
+                  "물질",
+                  "물",
+                  "모래",
+                  "알루미늄",
+                  "철",
+                  "구리"
+                ],
+                "rows": [
+                  [
+                    "비열",
+                    "1",
+                    "0.19",
+                    "0.21",
+                    "0.11",
+                    "0.09"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "약 5배",
+                "약 2배",
+                "약 0.2배"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "온도 변화는 비열에 반비례해.",
+              "1 ÷ 0.19",
+              "5에 가까워."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 2,
+                "misconception": "big-c-fast"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "1 ÷ 0.19 ≈ 5.3이니 **약 5배**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 **올림피아드**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "80 °C인 철 덩어리 1 kg을 20 °C 물 1 kg에 넣었어. 열평형 온도는 약 몇 °C일까? (철의 비열 0.11, 물의 비열 1 kcal/(kg·°C), 열 손실 없음, 소수 첫째 자리에서 반올림)",
+            "answer": {
+              "kind": "number",
+              "value": 26
+            },
+            "hints": [
+              "철이 잃은 열 = 물이 얻은 열",
+              "0.11 × (80 − T) = 1 × (T − 20)",
+              "1.11T = 28.8"
+            ],
+            "tags": [
+              "model",
+              "data"
+            ],
+            "solution": "0.11 × (80 − T) = T − 20 → 1.11T = 28.8 → T ≈ 25.9, 반올림하면 **26** °C야. 비열이 큰 물 쪽 온도에 훨씬 가까워."
+          },
+          {
+            "id": "g4-2",
+            "type": "choice",
+            "prompt": "같은 질량의 물과 식용유를 같은 가열기로 가열하며 잰 온도 그래프에서, 식용유의 기울기가 물의 약 2배였어. 식용유의 비열은 물의 약 몇 배일까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "약 0.5배",
+                "약 2배",
+                "같다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "같은 시간에 같은 열을 받아.",
+              "온도가 2배 빨리 올랐어.",
+              "비열은 반이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "big-c-fast"
+              }
+            ],
+            "tags": [
+              "model",
+              "data"
+            ],
+            "solution": "같은 열에 온도가 2배 빨리 오르니 비열은 **약 0.5배**야."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "질량이 같은 물체 A(비열 0.2)와 B(비열 0.5)에 같은 열량을 주었더니 A의 온도가 30 °C 올랐어. B는 몇 °C 올랐을까? (비열 단위 kcal/(kg·°C))",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "열량 = 비열 × 질량 × 온도 변화",
+              "0.2 × 30 = 0.5 × t",
+              "t = 12"
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "0.2 × 30 = 0.5 × t 이므로 t = **12** °C야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "다음 개념에서 온도에 따라 물체의 부피가 변하는 열팽창을 알아봐."
+    }
+  }
+}
