@@ -1,0 +1,2355 @@
+{
+  "id": "s.m2.elec.magnet",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "m2",
+  "domain": "motion-energy",
+  "title": "전류의 자기 작용",
+  "summary": "자석 주위처럼 자기력이 작용하는 공간을 자기장이라고 하고, 나침반 N극이 가리키는 쪽이 자기장의 방향이야. 전류가 흐르는 도선 주위에도 자기장이 생겨. 직선 도선은 오른손 엄지를 전류 방향으로 할 때 네 손가락이 감는 방향으로, 코일은 네 손가락을 전류 방향으로 감을 때 엄지가 N극이야. 자기장 속 도선에 전류가 흐르면 힘을 받고, 전동기는 이 힘으로 코일을 돌려.",
+  "prerequisites": [
+    "s.m2.elec.current",
+    "s.e6.elec.magnet"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**자기장**: 자석 주위처럼 **자기력이 작용하는 공간**이 **자기장**이야. 자기장의 방향은 그곳에 놓은 **나침반 N극이 가리키는 방향**이고, 자기력선은 자석의 **N극에서 나와 S극으로 들어가**. 1820년 외르스테드는 전류가 흐르는 도선 옆의 나침반 바늘이 움직이는 것을 보고, **전류가 흐르면 주위에 자기장이 생긴다**는 것을 알아냈어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "막대자석의 자기장. 가운데 왼쪽이 N극(빨강), 오른쪽이 S극(파랑)인 막대자석이 있고, N극에서 나와 S극으로 들어가는 곡선 자기력선이 위아래로 그려져 있다. 둘레의 나침반 바늘이 자기력선을 따라 놓여 있다.",
+            "caption": "자기력선은 N극에서 나와 S극으로 들어가.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 160,
+                "y": 130,
+                "w": 80,
+                "h": 40,
+                "fill": "#f87171",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 240,
+                "y": 130,
+                "w": 80,
+                "h": 40,
+                "fill": "#93c5fd",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M175 130 Q240 20 305 130",
+                "stroke": "ink-soft",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M175 170 Q240 280 305 170",
+                "stroke": "ink-soft",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M165 130 Q240 -80 315 130",
+                "stroke": "ink-soft",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M165 170 Q240 380 315 170",
+                "stroke": "ink-soft",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 232,
+                "y1": 75,
+                "x2": 248,
+                "y2": 75,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 232,
+                "y1": 225,
+                "x2": 248,
+                "y2": 225,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 232,
+                "y1": 25,
+                "x2": 248,
+                "y2": 25,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 232,
+                "y1": 275,
+                "x2": 248,
+                "y2": 275,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 182.0,
+                "y": 134,
+                "w": 36,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 150,
+                "text": "N",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 262.0,
+                "y": 134,
+                "w": 36,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 280,
+                "y": 150,
+                "text": "S",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 80,
+                "cy": 150,
+                "r": 22,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    62,
+                    150
+                  ],
+                  [
+                    80,
+                    144
+                  ],
+                  [
+                    80,
+                    156
+                  ]
+                ],
+                "fill": "#f87171",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    98,
+                    150
+                  ],
+                  [
+                    80,
+                    144
+                  ],
+                  [
+                    80,
+                    156
+                  ]
+                ],
+                "fill": "#93c5fd",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 400,
+                "cy": 150,
+                "r": 22,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    382,
+                    150
+                  ],
+                  [
+                    400,
+                    144
+                  ],
+                  [
+                    400,
+                    156
+                  ]
+                ],
+                "fill": "#f87171",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    418,
+                    150
+                  ],
+                  [
+                    400,
+                    144
+                  ],
+                  [
+                    400,
+                    156
+                  ]
+                ],
+                "fill": "#93c5fd",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 40.0,
+                "y": 194,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 210,
+                "text": "나침반",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 365.0,
+                "y": 44,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 60,
+                "text": "N에서 S로",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "자기장의 방향을 정하는 기준은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "나침반 N극이 가리키는 방향",
+              "나침반 S극이 가리키는 방향",
+              "전자가 움직이는 방향"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "N극을 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "field-dir"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "막대자석 바깥에서 자기력선의 방향은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "N극에서 나와 S극으로 들어간다",
+              "S극에서 나와 N극으로 들어간다",
+              "양쪽 극으로 들어간다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "N극에서 출발해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "field-dir"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "전류가 흐르는 도선 가까이 나침반을 놓으면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "바늘이 움직인다",
+              "아무 변화가 없다",
+              "바늘이 녹는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "전류 주위에 자기장이 생겨."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "field-dir"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**전류가 만드는 자기장**: **직선 도선**: 오른손 **엄지를 전류 방향**으로 하고 도선을 감아쥐면 **네 손가락이 감는 방향**이 자기장의 방향이야. 자기장은 도선을 중심으로 한 **동심원** 모양이고 도선에 가까울수록 세. **코일**: 오른손 **네 손가락을 전류 방향**으로 감아쥐면 **엄지가 가리키는 쪽이 N극**이야. 전류가 셀수록, 감은 수가 많을수록 자기장이 세지고, 속에 철심을 넣으면 **전자석**이 돼."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "전류가 만드는 자기장. 1/2 직선 도선: 판을 수직으로 뚫은 도선에 위쪽으로 전류가 흐르고, 판 위에 도선을 둘러싼 동심원 자기장이 있다. 앞쪽(아래) 곡선의 화살표는 오른쪽, 뒤쪽(위) 곡선의 화살표는 왼쪽을 가리켜 위에서 보면 시계 반대 방향이다. 2/2 코일: 가로로 놓인 코일에서 앞쪽(진한 선) 도선의 전류가 아래쪽으로 흐르고 뒤쪽은 점선이다. 오른쪽 끝이 N극, 왼쪽 끝이 S극이다.",
+            "caption": "오른손으로 전류의 방향과 자기장의 방향을 찾아.",
+            "shapes": [
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    60,
+                    180
+                  ],
+                  [
+                    360,
+                    180
+                  ],
+                  [
+                    420,
+                    240
+                  ],
+                  [
+                    120,
+                    240
+                  ]
+                ],
+                "fill": "#f1f5f9",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 280,
+                "x2": 240,
+                "y2": 30,
+                "stroke": "blood",
+                "width": 5,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 210,
+                "rx": 60,
+                "ry": 16,
+                "stroke": "ink-soft",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 210,
+                "rx": 110,
+                "ry": 26,
+                "stroke": "ink-soft",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 185,
+                "y1": 233,
+                "x2": 210,
+                "y2": 235,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 186,
+                "x2": 275,
+                "y2": 184,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 255,
+                "y1": 225,
+                "x2": 272,
+                "y2": 222,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 225,
+                "y1": 195,
+                "x2": 208,
+                "y2": 198,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 270.0,
+                "y": 44,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 60,
+                "text": "전류",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 270.0,
+                "y": 124,
+                "w": 160,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 140,
+                "text": "시계 반대 방향",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M140 210 A18 60 0 0 1 140 90",
+                "stroke": "#d6a77a",
+                "width": 3,
+                "dashed": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M180 210 A18 60 0 0 1 180 90",
+                "stroke": "#d6a77a",
+                "width": 3,
+                "dashed": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M220 210 A18 60 0 0 1 220 90",
+                "stroke": "#d6a77a",
+                "width": 3,
+                "dashed": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M260 210 A18 60 0 0 1 260 90",
+                "stroke": "#d6a77a",
+                "width": 3,
+                "dashed": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M300 210 A18 60 0 0 1 300 90",
+                "stroke": "#d6a77a",
+                "width": 3,
+                "dashed": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M340 210 A18 60 0 0 1 340 90",
+                "stroke": "#d6a77a",
+                "width": 3,
+                "dashed": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M140 90 A18 60 0 0 1 140 210",
+                "stroke": "#b45309",
+                "width": 5,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M180 90 A18 60 0 0 1 180 210",
+                "stroke": "#b45309",
+                "width": 5,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M220 90 A18 60 0 0 1 220 210",
+                "stroke": "#b45309",
+                "width": 5,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M260 90 A18 60 0 0 1 260 210",
+                "stroke": "#b45309",
+                "width": 5,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M300 90 A18 60 0 0 1 300 210",
+                "stroke": "#b45309",
+                "width": 5,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M340 90 A18 60 0 0 1 340 210",
+                "stroke": "#b45309",
+                "width": 5,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 158,
+                "y1": 130,
+                "x2": 158,
+                "y2": 172,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 238,
+                "y1": 130,
+                "x2": 238,
+                "y2": 172,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 318,
+                "y1": 130,
+                "x2": 318,
+                "y2": 172,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 150,
+                "x2": 120,
+                "y2": 150,
+                "stroke": "#b45309",
+                "width": 4,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 45.0,
+                "y": 134,
+                "w": 50,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 150,
+                "text": "S극",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 395.0,
+                "y": 134,
+                "w": 50,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 150,
+                "text": "N극",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 115.0,
+                "y": 234,
+                "w": 250,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 250,
+                "text": "앞쪽 도선의 전류: 아래로",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "직선 도선",
+              "코일"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "직선 도선 주위의 자기장 모양은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "도선을 중심으로 한 동심원",
+              "도선과 나란한 직선",
+              "도선 한쪽에만 생긴다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "도선을 감아쥔 손가락 모양이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "field-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "field-dir"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "코일의 자기장을 세게 하는 방법으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전류를 세게 하고 감은 수를 늘린다",
+              "전류를 약하게 한다",
+              "감은 수를 줄인다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "전자석을 세게 만드는 방법이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "coil-pole"
+            },
+            {
+              "value": 2,
+              "misconception": "coil-pole"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "오른손을 써서 코일의 N극을 찾는 방법을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "네 손가락을 전류 방향으로 감는다고 썼나요?",
+              "엄지가 가리키는 쪽이 N극이라고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 자기장 속에서 전류가 받는 힘** 말굽자석 사이에 도선을 매달고 전류의 방향과 자석의 극을 바꿔 가며 도선이 움직이는 쪽을 관찰했어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "자기장 속 도선. 말굽자석의 두 극 사이 공간으로 그네처럼 매단 도선이 지나가고(도선의 세로 부분은 자석 뒤쪽에 있다), 도선의 양 끝은 전지에 이어져 있다. 위쪽 극이 N극, 아래쪽 극이 S극이다.",
+            "caption": "도선이 어느 쪽으로 움직이는지 관찰해.",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M240 20 L240 150 L380 150 L380 20",
+                "stroke": "#b45309",
+                "width": 4
+              },
+              {
+                "kind": "path",
+                "d": "M330 90 L180 90 Q120 90 120 150 Q120 210 180 210 L330 210 L330 180 L185 180 Q150 180 150 150 Q150 120 185 120 L330 120 Z",
+                "fill": "#d1d5db",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 290,
+                "y": 90,
+                "w": 40,
+                "h": 30,
+                "fill": "#f87171",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 290,
+                "y": 180,
+                "w": 40,
+                "h": 30,
+                "fill": "#93c5fd",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 337.0,
+                "y": 89,
+                "w": 36,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 355,
+                "y": 105,
+                "text": "N",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 337.0,
+                "y": 179,
+                "w": 36,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 355,
+                "y": 195,
+                "text": "S",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "path",
+                "d": "M240 20 L60 20 L60 280 L440 280 L440 20 L380 20",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 410,
+                "y": 128,
+                "w": 60,
+                "h": 44,
+                "fill": "white",
+                "stroke": "none"
+              },
+              {
+                "kind": "line",
+                "x1": 418,
+                "y1": 142,
+                "x2": 462,
+                "y2": 142,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 428,
+                "y1": 158,
+                "x2": 452,
+                "y2": 158,
+                "stroke": "ink",
+                "width": 7
+              },
+              {
+                "kind": "rect",
+                "x": 410.0,
+                "y": 189,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 440,
+                "y": 205,
+                "text": "전지",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 115.0,
+                "y": 224,
+                "w": 270,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 240,
+                "text": "전류와 자석의 극을 바꿔 봐",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "기록표에서 실험 1과 2를 비교하면 알 수 있는 것은?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "말굽자석 사이에 매단 도선에 전류를 흘렸을 때 도선이 움직인 쪽",
+              "headers": [
+                "실험",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "rows": [
+                [
+                  "전류의 방향",
+                  "처음과 같음",
+                  "반대로",
+                  "처음과 같음",
+                  "반대로"
+                ],
+                [
+                  "자석의 극",
+                  "처음과 같음",
+                  "처음과 같음",
+                  "반대로",
+                  "반대로"
+                ],
+                [
+                  "도선이 움직인 쪽",
+                  "자석 바깥쪽",
+                  "자석 안쪽",
+                  "자석 안쪽",
+                  "자석 바깥쪽"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전류의 방향을 바꾸면 힘의 방향이 반대가 된다",
+              "전류의 방향은 힘과 관계없다",
+              "자석의 극을 바꾸면 힘이 사라진다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "전류만 바꾼 두 실험이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "force-dir"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "기록표에서 실험 4처럼 전류의 방향과 자석의 극을 모두 바꾸면 도선이 움직이는 쪽은?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "말굽자석 사이에 매단 도선에 전류를 흘렸을 때 도선이 움직인 쪽",
+              "headers": [
+                "실험",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "rows": [
+                [
+                  "전류의 방향",
+                  "처음과 같음",
+                  "반대로",
+                  "처음과 같음",
+                  "반대로"
+                ],
+                [
+                  "자석의 극",
+                  "처음과 같음",
+                  "처음과 같음",
+                  "반대로",
+                  "반대로"
+                ],
+                [
+                  "도선이 움직인 쪽",
+                  "자석 바깥쪽",
+                  "자석 안쪽",
+                  "자석 안쪽",
+                  "자석 바깥쪽"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "실험 1과 같은 쪽",
+              "실험 1과 반대쪽",
+              "움직이지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "두 번 뒤집으면 원래대로야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "force-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "force-dir"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "기록표에서 실험 1과 3을 비교하면 알 수 있는 것은?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "말굽자석 사이에 매단 도선에 전류를 흘렸을 때 도선이 움직인 쪽",
+              "headers": [
+                "실험",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "rows": [
+                [
+                  "전류의 방향",
+                  "처음과 같음",
+                  "반대로",
+                  "처음과 같음",
+                  "반대로"
+                ],
+                [
+                  "자석의 극",
+                  "처음과 같음",
+                  "처음과 같음",
+                  "반대로",
+                  "반대로"
+                ],
+                [
+                  "도선이 움직인 쪽",
+                  "자석 바깥쪽",
+                  "자석 안쪽",
+                  "자석 안쪽",
+                  "자석 바깥쪽"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "자석의 극을 바꾸면 힘의 방향이 반대가 된다",
+              "자석의 극은 힘과 관계없다",
+              "전류의 방향을 바꾸면 힘이 커진다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "자석만 바꾼 두 실험이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "force-dir"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 자기장 속 도선이 받는 힘의 방향은 오른손을 펴서 **엄지를 전류**, **네 손가락을 자기장(N → S)** 방향으로 할 때 **손바닥이 향하는 쪽**이야. 힘은 전류가 셀수록, 자석이 셀수록 커지고, 전류와 자기장이 나란하면 힘을 받지 않아. **전동기**는 이 힘으로 코일을 계속 돌려."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "전동기의 구조. 왼쪽 N극(빨강)과 오른쪽 S극(파랑) 자석 사이에 직사각형 코일이 있고, 코일 아래 끝은 반으로 나뉜 고리 모양 정류자와 이어져 있다. 정류자에는 브러시 두 개가 닿아 있고 브러시는 전지와 이어져 있다. 코일 위에 회전 방향을 나타내는 굽은 화살표가 있다.",
+            "caption": "자기장 속 코일의 양쪽이 반대 방향으로 힘을 받아 돌아.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 70,
+                "w": 70,
+                "h": 120,
+                "fill": "#f87171",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 370,
+                "y": 70,
+                "w": 70,
+                "h": 120,
+                "fill": "#93c5fd",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M170 80 L310 80 L310 180 L250 180 M230 180 L170 180 Z",
+                "stroke": "#b45309",
+                "width": 5
+              },
+              {
+                "kind": "line",
+                "x1": 230,
+                "y1": 180,
+                "x2": 230,
+                "y2": 220,
+                "stroke": "#b45309",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 250,
+                "y1": 180,
+                "x2": 250,
+                "y2": 220,
+                "stroke": "#b45309",
+                "width": 4
+              },
+              {
+                "kind": "path",
+                "d": "M226 220 A18 18 0 0 0 226 256",
+                "stroke": "ink",
+                "width": 6
+              },
+              {
+                "kind": "path",
+                "d": "M254 220 A18 18 0 0 1 254 256",
+                "stroke": "ink",
+                "width": 6
+              },
+              {
+                "kind": "rect",
+                "x": 196,
+                "y": 230,
+                "w": 18,
+                "h": 16,
+                "fill": "#9ca3af",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 266,
+                "y": 230,
+                "w": 18,
+                "h": 16,
+                "fill": "#9ca3af",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M196 238 L130 238 L130 270 L225 270",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M284 238 L350 238 L350 270 L255 270",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M200 50 Q240 30 278 46",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 272,
+                "y1": 43,
+                "x2": 286,
+                "y2": 50,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 218,
+                "y": 240,
+                "w": 44,
+                "h": 60,
+                "fill": "white",
+                "stroke": "none"
+              },
+              {
+                "kind": "line",
+                "x1": 232,
+                "y1": 248,
+                "x2": 232,
+                "y2": 292,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 248,
+                "y1": 258,
+                "x2": 248,
+                "y2": 282,
+                "stroke": "ink",
+                "width": 7
+              },
+              {
+                "kind": "rect",
+                "x": 57.0,
+                "y": 114,
+                "w": 36,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 75,
+                "y": 130,
+                "text": "N",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 387.0,
+                "y": 114,
+                "w": 36,
+                "h": 32,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 405,
+                "y": 130,
+                "text": "S",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 210.0,
+                "y": 114,
+                "w": 60,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 130,
+                "text": "코일",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 40.0,
+                "y": 214,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 230,
+                "text": "정류자",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 120,
+                "y1": 230,
+                "x2": 208,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 370.0,
+                "y": 214,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 230,
+                "text": "브러시",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 370,
+                "y1": 230,
+                "x2": 284,
+                "y2": 238,
+                "stroke": "ink",
+                "width": 2
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "자기장 속에서 도선이 받는 힘을 더 크게 하는 방법은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전류를 세게 한다",
+              "전류의 방향을 바꾼다",
+              "도선을 자기장과 나란하게 놓는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "힘의 크기를 키우는 방법이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "force-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "force-dir"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "전동기의 원리로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "자기장 속 코일이 전류 때문에 힘을 받아 돈다",
+              "코일이 마찰 전기로 돈다",
+              "전지가 직접 코일을 민다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "자기장 속 전류가 받는 힘이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "force-dir"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "코일에 전류를 흘렸더니 오른쪽 끝이 N극이 되었어. 전류의 방향만 반대로 하면 오른쪽 끝은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "S극",
+              "N극",
+              "극이 사라진다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "엄지 방향이 반대가 돼."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "coil-pole"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "전동기를 이용한 기구가 아닌 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전기다리미",
+              "선풍기",
+              "세탁기"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "회전하지 않는 것을 찾아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "force-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "force-dir"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "남북 방향으로 놓은 도선 바로 위에 나침반을 놓고 전류를 흘렸더니 바늘이 돌았어. 전류의 방향을 반대로 하면 바늘은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "반대쪽으로 돈다",
+              "같은 쪽으로 더 돈다",
+              "움직이지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "자기장의 방향도 반대가 돼."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "field-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "field-dir"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "전자석을 이용해 무거운 철 조각을 옮겼다가 원하는 곳에 내려놓는 기계를 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "전류를 켜고 끄는 방법을 썼나요?",
+              "전자석을 세게 하는 방법도 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "전동기로 움직이는 장난감을 하나 생각하고, 더 빨리 돌게 하는 방법을 두 가지 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "전류를 세게 하는 방법을 썼나요?",
+              "자석이나 코일을 바꾸는 방법을 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 전동기의 코일이 반 바퀴 돌 때마다 코일 속 전류의 방향을 바꿔 주지 않으면 코일은 앞뒤로 흔들리다 멈춰. 그래서 전동기에는 **정류자**가 있어 반 바퀴마다 전류의 방향을 바꿔, 코일이 **한 방향으로 계속** 돌게 해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "정류자의 역할. 1/2 코일이 수평일 때 브러시가 정류자의 두 조각에 닿아 전류가 흐른다. 2/2 코일이 반 바퀴 돌자 정류자 두 조각이 서로 자리를 바꿔 각 브러시가 다른 조각에 닿는다.",
+            "caption": "정류자 덕분에 코일은 한 방향으로 계속 돌아.",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M222 90 A60 60 0 0 0 222 210",
+                "stroke": "#f59e0b",
+                "width": 14,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M258 90 A60 60 0 0 1 258 210",
+                "stroke": "#60a5fa",
+                "width": 14,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M222 90 A60 60 0 0 0 222 210",
+                "stroke": "#60a5fa",
+                "width": 14,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M258 90 A60 60 0 0 1 258 210",
+                "stroke": "#f59e0b",
+                "width": 14,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 130,
+                "y": 135,
+                "w": 40,
+                "h": 30,
+                "fill": "#9ca3af",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 310,
+                "y": 135,
+                "w": 40,
+                "h": 30,
+                "fill": "#9ca3af",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 60.0,
+                "y": 194,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 210,
+                "text": "브러시",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 340.0,
+                "y": 194,
+                "w": 80,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 210,
+                "text": "브러시",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 120,
+                "y1": 194,
+                "x2": 140,
+                "y2": 166,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 360,
+                "y1": 194,
+                "x2": 340,
+                "y2": 166,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 160.0,
+                "y": 14,
+                "w": 160,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "정류자 두 조각",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 95.0,
+                "y": 249,
+                "w": 290,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 265,
+                "text": "반 바퀴마다 닿는 조각이 바뀜",
+                "size": 19,
+                "bold": true
+              }
+            ],
+            "frames": [
+              "처음",
+              "반 바퀴 뒤"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "전동기의 정류자가 하는 일은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "반 바퀴마다 코일의 전류 방향을 바꾼다",
+              "자석의 극을 바꾼다",
+              "전압을 높인다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "한 방향으로 계속 돌게 해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "force-dir"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "전동기의 코일을 더 빨리 돌게 하는 방법은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "코일의 감은 수를 늘린다",
+              "자석을 약한 것으로 바꾼다",
+              "전류를 약하게 한다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "힘을 크게 하는 방법이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "force-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "force-dir"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "책을 묶으며 과학을 읽은 마이클 패러데이",
+      "md": "마이클 패러데이는 1791년 9월 22일 영국 런던 근처 뉴잉턴 버츠에서 대장장이의 아들로 태어났어. 학교는 읽기, 쓰기, 셈을 배운 정도였지. 열세 살쯤 책방 심부름을 하다가 1805년부터 7년 동안 책을 묶는 일을 배우며, 손에 들어온 과학책을 열심히 읽었어. 1812년 데이비의 강연을 듣고 꼼꼼히 정리한 노트를 보낸 것이 계기가 되어 1813년 왕립 연구소의 조수가 되었고, 1821년 전류와 자석으로 도선을 돌게 하는 실험을 발표했어.",
+      "sources": [
+        "https://mathshistory.st-andrews.ac.uk/Biographies/Faraday.html"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "전기차의 심장을 만드는 전동기 연구원",
+      "md": "전기 자동차는 엔진 대신 전동기로 바퀴를 돌려. 전동기 연구원은 더 센 자석과 알맞은 코일을 골라 같은 전기로 더 큰 힘을 내게 하고, 열이 덜 나도록 설계해. 엘리베이터, 지하철, 로봇 팔에도 이들이 만든 전동기가 들어가.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "field-dir",
+      "description": "자기장의 방향을 나침반 S극으로 정하거나 직선 도선 주위 자기장의 모양과 방향을 혼동함",
+      "hint": "자기장의 방향은 나침반 N극이 가리키는 방향이고, 직선 도선 주위에는 오른손 엄지를 전류 방향으로 할 때 네 손가락이 감는 방향으로 동심원 자기장이 생긴다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "coil-pole",
+      "description": "코일의 N극을 찾는 방법이나 전자석을 세게 하는 방법을 혼동함",
+      "hint": "네 손가락을 전류 방향으로 감으면 엄지 쪽이 N극이고, 전류가 셀수록 감은 수가 많을수록 자기장이 세다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "force-dir",
+      "description": "자기장 속 전류가 받는 힘의 방향과 크기를 바꾸는 조건을 혼동함",
+      "hint": "전류나 자석 가운데 하나만 바꾸면 힘이 반대가 되고 둘 다 바꾸면 그대로이며, 전류가 셀수록 자석이 셀수록 힘이 커진다는 것을 떠올리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **기록 읽기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "기록표에서 도선이 자석 안쪽으로 움직인 실험을 모두 고른 것은?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "말굽자석 사이에 매단 도선에 전류를 흘렸을 때 도선이 움직인 쪽",
+                "headers": [
+                  "실험",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ],
+                "rows": [
+                  [
+                    "전류의 방향",
+                    "처음과 같음",
+                    "반대로",
+                    "처음과 같음",
+                    "반대로"
+                  ],
+                  [
+                    "자석의 극",
+                    "처음과 같음",
+                    "처음과 같음",
+                    "반대로",
+                    "반대로"
+                  ],
+                  [
+                    "도선이 움직인 쪽",
+                    "자석 바깥쪽",
+                    "자석 안쪽",
+                    "자석 안쪽",
+                    "자석 바깥쪽"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "2와 3",
+                "1과 4",
+                "1, 2, 3"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "움직인 쪽 줄을 봐.",
+              "안쪽이 적힌 칸이야.",
+              "2와 3이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "force-dir"
+              }
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "**2와 3**이 안쪽이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "기록표에서 전류의 방향 또는 자석의 극 가운데 하나만 바꾼 실험은?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "말굽자석 사이에 매단 도선에 전류를 흘렸을 때 도선이 움직인 쪽",
+                "headers": [
+                  "실험",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ],
+                "rows": [
+                  [
+                    "전류의 방향",
+                    "처음과 같음",
+                    "반대로",
+                    "처음과 같음",
+                    "반대로"
+                  ],
+                  [
+                    "자석의 극",
+                    "처음과 같음",
+                    "처음과 같음",
+                    "반대로",
+                    "반대로"
+                  ],
+                  [
+                    "도선이 움직인 쪽",
+                    "자석 바깥쪽",
+                    "자석 안쪽",
+                    "자석 안쪽",
+                    "자석 바깥쪽"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "2와 3",
+                "1과 4",
+                "4만"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "'반대로'가 한 번만 있는 실험이야.",
+              "2는 전류, 3은 자석만 바꿨어.",
+              "2와 3이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "force-dir"
+              }
+            ],
+            "tags": [
+              "data",
+              "classify"
+            ],
+            "solution": "하나만 바꾼 **2와 3**이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "기록표로 볼 때 실험 3에서 전류의 방향까지 바꾸면 도선이 움직이는 쪽은?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "말굽자석 사이에 매단 도선에 전류를 흘렸을 때 도선이 움직인 쪽",
+                "headers": [
+                  "실험",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ],
+                "rows": [
+                  [
+                    "전류의 방향",
+                    "처음과 같음",
+                    "반대로",
+                    "처음과 같음",
+                    "반대로"
+                  ],
+                  [
+                    "자석의 극",
+                    "처음과 같음",
+                    "처음과 같음",
+                    "반대로",
+                    "반대로"
+                  ],
+                  [
+                    "도선이 움직인 쪽",
+                    "자석 바깥쪽",
+                    "자석 안쪽",
+                    "자석 안쪽",
+                    "자석 바깥쪽"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "자석 바깥쪽",
+                "자석 안쪽",
+                "움직이지 않는다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "그러면 실험 4와 같아져.",
+              "실험 4는 바깥쪽이야.",
+              "바깥쪽이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "force-dir"
+              }
+            ],
+            "tags": [
+              "predict"
+            ],
+            "solution": "실험 4와 같아져 **자석 바깥쪽**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **오른손 규칙**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "종이 면을 수직으로 뚫고 지나가는 도선에 종이 위쪽(보는 사람 쪽)으로 전류가 흘러. 위에서 볼 때 도선 둘레의 자기장 방향은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "시계 반대 방향",
+                "시계 방향",
+                "자기장이 생기지 않는다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "엄지를 나를 향하게 해.",
+              "네 손가락이 감는 방향을 봐.",
+              "시계 반대 방향이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "field-dir"
+              }
+            ],
+            "tags": [
+              "geometry",
+              "logic"
+            ],
+            "solution": "엄지를 보는 사람 쪽으로 하면 손가락은 **시계 반대 방향**으로 감겨."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "앞 문제에서 전류의 방향을 반대로 하면 자기장 방향은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "시계 방향",
+                "시계 반대 방향",
+                "자기장이 사라진다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "엄지를 반대로 해.",
+              "손가락도 반대로 감겨.",
+              "시계 방향이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "field-dir"
+              }
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "반대가 되어 **시계 방향**이야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "전자석의 한쪽 끝에 나침반을 가까이 했더니 나침반의 S극이 끌려왔어. 전자석의 그 끝은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "N극",
+                "S극",
+                "극이 없다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "다른 극끼리 끌어당겨.",
+              "S극을 끌어당기는 극이야.",
+              "N극이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "coil-pole"
+              }
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "S극을 끌어당기니 **N극**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **전동기 추리**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "자기장과 나란하게 놓인 도선에 전류를 흘리면?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "힘을 받지 않는다",
+                "가장 큰 힘을 받는다",
+                "자기장 방향으로 움직인다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "전류와 자기장이 나란해.",
+              "힘은 서로 비스듬하거나 수직일 때 생겨.",
+              "힘을 받지 않아."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "force-dir"
+              }
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "나란하면 **힘을 받지 않아**."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "전동기의 자석을 거꾸로 끼우고 전지도 거꾸로 연결하면 전동기가 도는 방향은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "처음과 같다",
+                "처음과 반대이다",
+                "돌지 않는다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "두 가지를 모두 바꿨어.",
+              "기록표 실험 4와 같아.",
+              "처음과 같아."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "force-dir"
+              },
+              {
+                "value": 2,
+                "misconception": "force-dir"
+              }
+            ],
+            "tags": [
+              "logic",
+              "predict"
+            ],
+            "solution": "둘 다 바꾸면 힘의 방향이 그대로라 **처음과 같아**."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "코일 속에 철심을 넣은 전자석이 막대자석보다 편리한 점은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "전류를 끄고 켜거나 세기와 극을 바꿀 수 있다",
+                "전류 없이도 늘 자석이다",
+                "극이 하나뿐이다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "전류로 조절할 수 있어.",
+              "끄면 자석이 아니야.",
+              "조절할 수 있어."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "coil-pole"
+              }
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "전류로 **끄고 켜거나 세기와 극을 바꿀 수 있어**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "다음 단원에서 별과 우주를 알아봐."
+    }
+  }
+}
