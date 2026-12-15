@@ -16,6 +16,14 @@ export const TAG_LABEL: Record<ThinkingTag, string> = {
   geometry: "도형 감각",
   logic: "논리와 추론",
   proof: "설명과 증명",
+  observe: "관찰",
+  classify: "분류",
+  measure: "측정",
+  predict: "예상",
+  infer: "추리",
+  variables: "변인 통제",
+  model: "모형",
+  data: "자료 해석",
 };
 
 export function parseTier(raw: string | null | undefined): GiftedTier | undefined {

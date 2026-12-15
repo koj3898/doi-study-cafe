@@ -5,8 +5,8 @@ import { useState } from "react";
 import { ChildNav } from "@/components/nav/ChildNav";
 import { LevelBadge } from "@/components/rewards/LevelBadge";
 import { ListenButton } from "@/components/ui/ListenButton";
-import { STAGE_LABEL } from "@/components/ui/StageStepper";
-import { GIFTED_TIERS, STAGE_ORDER } from "@/lib/content/types";
+import { GIFTED_TIERS, type StageName } from "@/lib/content/types";
+import { stageLabels } from "@/lib/content/stage-labels";
 import { TIER_LABEL } from "@/lib/learn/gifted";
 import { nodeAction, type MapNode } from "@/lib/learn/tools";
 import type { ProgressView } from "@/lib/learn/views";
@@ -25,10 +25,10 @@ function look(n: MapNode) {
   return STATUS[n.due ? "due" : n.status];
 }
 
-function StageDots({ done }: { done: number }) {
+function StageDots({ done, stages }: { done: number; stages: readonly StageName[] }) {
   return (
-    <span className="flex gap-1" aria-label={`5단계 중 ${done}단계 지남`}>
-      {STAGE_ORDER.map((s, i) => (
+    <span className="flex gap-1" aria-label={`${stages.length}단계 중 ${done}단계 지남`}>
+      {stages.map((s, i) => (
         <span key={s} aria-hidden="true" className={`size-3 rounded-full ${i < done ? "bg-success" : "bg-line"}`} />
       ))}
     </span>
@@ -80,7 +80,8 @@ function GiftedRow({ node, readOnly }: { node: MapNode; readOnly: boolean }) {
 function NodeSheet({ node, readOnly, onClose }: { node: MapNode; readOnly: boolean; onClose: () => void }) {
   const l = look(node);
   const action = readOnly ? null : nodeAction(node);
-  const opened = node.status === "locked" ? 0 : Math.max(node.stagesDone, STAGE_ORDER.indexOf(node.currentStage));
+  const opened = node.status === "locked" ? 0 : Math.max(node.stagesDone, node.stages.indexOf(node.currentStage));
+  const labels = stageLabels(node.subject);
   return (
     <div role="dialog" aria-modal="true" aria-label={node.title} className="fixed inset-0 z-20 flex items-end justify-center bg-ink/30" onClick={onClose}>
       <div className="flex w-full max-w-3xl flex-col gap-5 rounded-t-[var(--radius-card)] bg-paper p-8" onClick={(e) => e.stopPropagation()}>
@@ -109,10 +110,10 @@ function NodeSheet({ node, readOnly, onClose }: { node: MapNode; readOnly: boole
               </div>
               <span className="font-bold">{node.mastery}</span>
             </div>
-            <ol className="grid grid-cols-5 gap-2" aria-label="단계 고르기">
-              {STAGE_ORDER.map((s, i) => {
-                const open = i <= opened || (s === "deepen" && node.stagesDone >= 4);
-                const { icon, label } = STAGE_LABEL[s];
+            <ol className={`grid gap-2 ${node.stages.length > 5 ? "grid-cols-3 sm:grid-cols-6" : "grid-cols-5"}`} aria-label="단계 고르기">
+              {node.stages.map((s, i) => {
+                const open = i <= opened || (s === "deepen" && node.stagesDone >= node.stages.length - 1);
+                const { icon, label } = labels[s];
                 return (
                   <li key={s}>
                     {open && !readOnly ? (
@@ -249,7 +250,7 @@ export function ProgressScreen({ view, together = false }: { view: ProgressView;
                         <span className="font-semibold">{l.label}</span>
                         {n.status !== "locked" && (
                           <span className="ml-auto">
-                            <StageDots done={n.stagesDone} />
+                            <StageDots done={n.stagesDone} stages={n.stages} />
                           </span>
                         )}
                       </span>

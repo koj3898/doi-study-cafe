@@ -19,7 +19,7 @@ const range = (from: number, to: number) => Array.from({ length: Math.max(0, to 
 
 function problems(nodeId: string): Map<string, Problem> {
   const n = loadNode(nodeId);
-  const all = [...STAGE_ORDER.flatMap((s) => n.stages[s].problems), ...[1, 2, 3].flatMap((t) => tierData(n, t as 1 | 2 | 3)?.problems ?? [])];
+  const all = [...STAGE_ORDER.flatMap((s) => n.stages[s]?.problems ?? []), ...[1, 2, 3].flatMap((t) => tierData(n, t as 1 | 2 | 3)?.problems ?? [])];
   return new Map(all.map((p) => [p.id, p]));
 }
 function check(nodeId: string, table: Record<string, Q | number | number[]>) {

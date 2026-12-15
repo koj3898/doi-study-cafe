@@ -88,13 +88,17 @@ export function completeGiftedTier(p: NodeProgress, tier: number, passed: boolea
   return { ...p, giftedTier: Math.max(p.giftedTier ?? 0, tier) };
 }
 
-/** 한 단계(라운드 포함)를 마쳤을 때 호출. passed 는 콘텐츠의 pass 기준으로 판단한 값 */
-export function completeStage(p: NodeProgress, stage: StageName, passed: boolean, now: Date): NodeProgress {
+/**
+ * 한 단계(라운드 포함)를 마쳤을 때 호출. passed 는 콘텐츠의 pass 기준으로 판단한 값.
+ * order 는 노드의 단계 순서 (T113: 과학은 추리 다음에 창의 사고가 있다). 익힘 판정은 과목과 관계없이 apply 통과로 한다.
+ */
+export function completeStage(p: NodeProgress, stage: StageName, passed: boolean, now: Date, order: readonly StageName[] = STAGE_ORDER): NodeProgress {
   const next = { ...refresh(p, now) };
-  const idx = STAGE_ORDER.indexOf(stage);
-  if (passed && idx >= STAGE_ORDER.indexOf(next.currentStage)) {
-    // deepen 은 선택이므로 apply 다음 기본 위치는 apply 에 머문다
-    next.currentStage = STAGE_ORDER[Math.min(idx + 1, STAGE_ORDER.indexOf("apply"))] ?? "apply";
+  const idx = order.indexOf(stage);
+  // deepen 은 선택이므로 기본 위치는 deepen 바로 앞 단계(수학 apply, 과학 creative)에서 멈춘다
+  const last = order.indexOf("deepen") > 0 ? order.indexOf("deepen") - 1 : order.length - 1;
+  if (passed && idx >= 0 && idx >= order.indexOf(next.currentStage)) {
+    next.currentStage = order[Math.min(idx + 1, last)] ?? next.currentStage;
   }
   if (stage === "apply") next.consecutivePasses = passed ? next.consecutivePasses + 1 : 0;
   if (stage === "deepen" && passed) next.deepenDone = true;

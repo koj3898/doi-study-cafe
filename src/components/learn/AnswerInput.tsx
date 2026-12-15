@@ -31,7 +31,98 @@ export function AnswerInput({ problem, disabled, onChange }: Props) {
       return <NumberSetAnswer disabled={disabled} onChange={onChange} />;
     case "self-check":
       return <SelfCheckAnswer rubric={answer.rubric} disabled={disabled} onChange={onChange} />;
+    case "order":
+      return <OrderAnswer items={answer.items} disabled={disabled} onChange={onChange} />;
+    case "match":
+      return <MatchAnswer left={answer.left} right={answer.right} disabled={disabled} onChange={onChange} />;
   }
+}
+
+/** 순서 맞추기 (T113): 카드를 차례대로 누르면 위 줄에 번호와 함께 놓인다. 놓인 카드를 누르면 빠진다 */
+function OrderAnswer({ items, disabled, onChange }: { items: string[]; disabled: boolean; onChange: (r: Response) => void }) {
+  const [sequence, setSequence] = useState<number[]>([]);
+  const update = (next: number[]) => {
+    setSequence(next);
+    onChange({ kind: "order", sequence: next });
+  };
+  const rest = items.map((_, i) => i).filter((i) => !sequence.includes(i));
+  return (
+    <div className="flex flex-col gap-4">
+      <p className="text-lg text-ink-soft">먼저 오는 것부터 차례대로 눌러 봐.</p>
+      <ol className="flex flex-col gap-2" aria-label="내가 놓은 순서">
+        {sequence.map((i, k) => (
+          <li key={i}>
+            <button
+              type="button"
+              disabled={disabled}
+              aria-label={`${k + 1}번째 ${items[i]} 빼기`}
+              onClick={() => update(sequence.filter((x) => x !== i))}
+              className="flex min-h-12 w-full items-center gap-3 rounded-2xl border-2 border-brand bg-retry-soft px-4 text-left text-xl font-semibold"
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand text-white">{k + 1}</span>
+              <MathText md={items[i]} className="flex-1" />
+            </button>
+          </li>
+        ))}
+      </ol>
+      {rest.length > 0 && (
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" role="group" aria-label="남은 카드">
+          {rest.map((i) => (
+            <button
+              key={i}
+              type="button"
+              disabled={disabled}
+              aria-label={`${items[i]} 놓기`}
+              onClick={() => update([...sequence, i])}
+              className="flex min-h-12 items-center rounded-2xl border-2 border-line bg-white px-4 text-left text-xl"
+            >
+              <MathText md={items[i]} />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** 짝 맞추기 (T113): 왼쪽 항목마다 알맞은 짝을 하나씩 고른다 */
+function MatchAnswer({ left, right, disabled, onChange }: { left: string[]; right: string[]; disabled: boolean; onChange: (r: Response) => void }) {
+  const [pairs, setPairs] = useState<number[]>(left.map(() => -1));
+  const pick = (i: number, j: number) => {
+    const next = pairs.map((v, k) => (k === i ? j : v));
+    setPairs(next);
+    onChange({ kind: "match", pairs: next });
+  };
+  return (
+    <div className="flex flex-col gap-4">
+      {left.map((l, i) => (
+        <div key={i} className="flex flex-col gap-2">
+          <p className="text-xl font-semibold">
+            <MathText md={l} />
+          </p>
+          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={`${l}의 짝`}>
+            {right.map((r, j) => {
+              const on = pairs[i] === j;
+              return (
+                <button
+                  key={j}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  aria-label={`${l} - ${r}`}
+                  disabled={disabled}
+                  onClick={() => pick(i, j)}
+                  className={`min-h-12 rounded-full border-2 px-4 text-lg ${on ? "border-brand bg-retry-soft font-semibold" : "border-line bg-white"}`}
+                >
+                  <MathText md={r} />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 /** 수 하나 입력: "25,000"처럼 세 자리마다 쓴 쉼표는 빼고 읽는다. 소수점도 받는다. */

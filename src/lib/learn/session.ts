@@ -1,4 +1,4 @@
-import { STAGE_ORDER, type BreakCard, type ConceptNode, type Problem, type StageName } from "@/lib/content/types";
+import { STAGE_ORDER, stageOf, type BreakCard, type ConceptNode, type Problem, type StageName } from "@/lib/content/types";
 import type { GradeResult } from "@/lib/engine/grade";
 
 /** 한 문제에서 이 횟수 안에 맞히면 단계 통과 개수로 센다. */
@@ -11,6 +11,8 @@ export type Phase = "intro" | "problem" | "stage-done" | "break" | "deepen-offer
 export type ProblemState = { attempts: number; hintLevel: number; solved: boolean; countedCorrect: boolean; last?: GradeResult };
 
 export type SessionState = {
+  /** 이 노드의 단계 순서 (과목마다 다르다, T113). stageIdx 는 이 순서의 번호 */
+  order: readonly StageName[];
   stageIdx: number;
   phase: Phase;
   queue: string[]; // 이번 라운드에 풀 문제 id 순서
@@ -36,18 +38,19 @@ export type Action =
 const freshProblem = (): ProblemState => ({ attempts: 0, hintLevel: 0, solved: false, countedCorrect: false });
 
 export function stageName(state: SessionState): StageName {
-  return STAGE_ORDER.at(state.stageIdx) ?? "deepen";
+  return state.order.at(state.stageIdx) ?? "deepen";
 }
 
 export function currentProblem(node: ConceptNode, state: SessionState): Problem | undefined {
   const id = state.queue.at(state.qIdx);
-  return node.stages[stageName(state)].problems.find((p) => p.id === id);
+  return stageOf(node, stageName(state)).problems.find((p) => p.id === id);
 }
 
-/** start 를 주면 그 단계부터 시작한다 (이어 하기·단계 고르기). 심화는 바로 문제 안내로. */
-export function initSession(start: StageName = "concept"): SessionState {
-  const stageIdx = Math.max(0, STAGE_ORDER.indexOf(start));
+/** start 를 주면 그 단계부터 시작한다 (이어 하기·단계 고르기). 심화는 바로 문제 안내로. order 는 노드의 단계 순서 */
+export function initSession(start: StageName = "concept", order: readonly StageName[] = STAGE_ORDER): SessionState {
+  const stageIdx = Math.max(0, order.indexOf(start));
   return {
+    order,
     stageIdx,
     phase: "intro",
     queue: [],
@@ -61,7 +64,7 @@ export function initSession(start: StageName = "concept"): SessionState {
 }
 
 function enterStage(node: ConceptNode, state: SessionState, stageIdx: number): SessionState {
-  const name = STAGE_ORDER.at(stageIdx);
+  const name = state.order.at(stageIdx);
   if (!name) return { ...state, phase: "node-done" };
   if (name === "deepen") return { ...state, stageIdx, phase: "deepen-offer" };
   return { ...state, stageIdx, phase: "intro", queue: [], qIdx: 0, round: 1 };
@@ -73,7 +76,7 @@ function breaksAfter(node: ConceptNode, stage: StageName): BreakCard[] {
 
 function finishRound(node: ConceptNode, state: SessionState): SessionState {
   const name = stageName(state);
-  const stage = node.stages[name];
+  const stage = stageOf(node, name);
   const stageProblems = stage.problems.map((p) => p.id);
   const correct = stageProblems.filter((id) => state.problems[id]?.countedCorrect).length;
   const passed = correct >= stage.pass.minCorrect;
@@ -99,7 +102,7 @@ function finishRound(node: ConceptNode, state: SessionState): SessionState {
 export function reduce(node: ConceptNode, state: SessionState, action: Action): SessionState {
   switch (action.type) {
     case "start-problems": {
-      const ids = node.stages[stageName(state)].problems.map((p) => p.id);
+      const ids = stageOf(node, stageName(state)).problems.map((p) => p.id);
       const problems = { ...state.problems };
       for (const id of ids) problems[id] = freshProblem();
       return { ...state, phase: "problem", queue: ids, qIdx: 0, round: 1, problems };
@@ -151,7 +154,7 @@ export function reduce(node: ConceptNode, state: SessionState, action: Action): 
     case "confidence":
       return { ...state, confidence: Math.max(1, Math.min(5, action.value)) };
     case "goto-stage": {
-      const idx = STAGE_ORDER.indexOf(action.stage);
+      const idx = state.order.indexOf(action.stage);
       if (idx < 0) return state;
       // 고른 단계는 안내부터 다시. 심화도 아이가 직접 골랐으므로 제안 화면 없이 안내로 간다.
       return { ...state, stageIdx: idx, phase: "intro", queue: [], qIdx: 0, round: 1, pendingBreaks: [] };

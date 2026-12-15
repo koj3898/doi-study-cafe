@@ -2,16 +2,19 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildGraph, loadAllNodes } from "@/lib/content/loader";
-import { STAGE_ORDER as STAGES } from "@/lib/content/types";
+import { stageOf, stagesOf, type StageName } from "@/lib/content/types";
 
 /** T14 §2 노드 작성 기준: 모든 교과 노드가 같은 분량·형식을 지킨다 */
 const nodes = loadAllNodes();
-const COUNTS = { concept: 3, principle: 3, reallife: 3, apply: 5, deepen: 2 } as const;
+/** 단계별 문제 수. 과학은 탐구(reallife)·추리(apply) 다음에 창의 사고(creative) 2문제가 있다 (T113) */
+const COUNTS: Record<StageName, number> = { concept: 3, principle: 3, reallife: 3, apply: 5, creative: 2, deepen: 2 };
 
-describe("노드 작성 기준 (T14 §2)", () => {
+describe("노드 작성 기준 (T14 §2, 과학 T113)", () => {
   it.each(nodes.map((n) => [n.id, n] as const))("%s", (_id, n) => {
+    const STAGES = stagesOf(n);
+    expect(Object.keys(n.stages).sort(), "단계 목록").toEqual([...STAGES].sort());
     for (const s of STAGES) {
-      const st = n.stages[s];
+      const st = stageOf(n, s);
       expect(st.problems.length, `${s} 문제 수`).toBe(COUNTS[s]);
       expect(st.pass.of).toBe(st.problems.length);
       expect(new Set(st.problems.map((p) => p.id)).size).toBe(st.problems.length);
@@ -19,8 +22,15 @@ describe("노드 작성 기준 (T14 §2)", () => {
     expect(n.stages.deepen.pass.optional).toBe(true);
     expect(n.stages.principle.problems.some((p) => p.answer.kind === "self-check"), "원리 설명 문제").toBe(true);
     const cards = n.breakCards ?? [];
-    expect(cards.length).toBeGreaterThanOrEqual(2);
-    expect(cards.some((c) => c.type === "puzzle"), "퍼즐 카드").toBe(true);
+    if (n.subject === "science") {
+      // 창의 사고는 정답이 없는 열린 질문: 스스로 점검만 한다
+      expect(stageOf(n, "creative").problems.every((p) => p.answer.kind === "self-check"), "창의 사고는 스스로 점검").toBe(true);
+      expect(cards.length, "흥미 카드").toBeGreaterThanOrEqual(1);
+      expect(cards.every((c) => ["story", "person", "field", "history", "puzzle"].includes(c.type))).toBe(true);
+    } else {
+      expect(cards.length).toBeGreaterThanOrEqual(2);
+      expect(cards.some((c) => c.type === "puzzle"), "퍼즐 카드").toBe(true);
+    }
     // T15: 역사·인물 카드는 출처를 확인한 뒤에만 보인다
     for (const c of cards) {
       if (c.reviewed && (c.type === "history" || c.type === "person")) {
@@ -30,7 +40,7 @@ describe("노드 작성 기준 (T14 §2)", () => {
     }
     const ids = new Set((n.misconceptions ?? []).map((m) => m.id));
     expect(ids.size).toBeGreaterThan(0);
-    const used = STAGES.flatMap((s) => n.stages[s].problems.flatMap((p) => (p.wrongAnswers ?? []).map((w) => w.misconception)));
+    const used = STAGES.flatMap((s) => stageOf(n, s).problems.flatMap((p) => (p.wrongAnswers ?? []).map((w) => w.misconception)));
     for (const m of used) expect(ids.has(m), `${m} 정의`).toBe(true);
     for (const m of ids) expect(used.includes(m), `${m} 연결된 오답`).toBe(true);
     expect(n.gifted?.tiers.map((t) => t.tier).slice(0, 3)).toEqual([1, 2, 3]);
@@ -48,7 +58,7 @@ describe("노드 작성 기준 (T14 §2)", () => {
   it("올림피아드 4층은 T60 표의 노드(단원마다 하나)에만 있다", () => {
     const doc = readFileSync(join(process.cwd(), "docs/tasks/T60-olympiad-tier.md"), "utf8");
     const listed = [...doc.matchAll(/^\| (?:초|중)\d \| [^|]+ \| (m\.[a-z0-9.-]+) \|$/gm)].map((m) => m[1]).sort();
-    const withT4 = nodes.filter((n) => n.gifted?.tiers.some((t) => t.tier === 4)).map((n) => n.id).sort();
+    const withT4 = nodes.filter((n) => n.subject === "math" && n.gifted?.tiers.some((t) => t.tier === 4)).map((n) => n.id).sort();
     expect(listed.length).toBe(34);
     expect(withT4).toEqual(listed);
   });

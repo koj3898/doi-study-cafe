@@ -1,28 +1,33 @@
-import { STAGE_ORDER, tierOfStage, type AttemptStage, type ConceptNode, type Problem, type StageName } from "@/lib/content/types";
+import { ALL_STAGES, STAGE_ORDER, stagesOf, tierOfStage, type AttemptStage, type ConceptNode, type Problem, type StageName, type Subject } from "@/lib/content/types";
 import { GRADE_LABEL, sectionOf } from "@/lib/content/catalog";
 import { findGiftedProblem, tierAccess } from "./gifted";
 import type { NodeProgress } from "@/lib/engine/mastery";
 
-const idx = (s: StageName) => STAGE_ORDER.indexOf(s);
-const APPLY = idx("apply");
-
 /**
  * 단계 표시줄에서 누를 수 있는 단계 (T10 §1).
  * 저장된 진도의 현재 단계까지 + 이번 세션에서 연 단계까지. 심화는 응용을 한 번 통과했거나 익힌 노드일 때.
+ * order 는 노드의 단계 순서 (T113, 기본 수학). session.stageIdx 도 이 순서의 번호다.
  */
-export function reachableStages(progress: NodeProgress | undefined, session: { stageIdx: number; passed: StageName[] }): StageName[] {
-  const saved = progress ? idx(progress.currentStage) : 0;
-  const max = Math.max(saved, Math.min(session.stageIdx, APPLY));
+export function reachableStages(
+  progress: NodeProgress | undefined,
+  session: { stageIdx: number; passed: StageName[] },
+  order: readonly StageName[] = STAGE_ORDER,
+): StageName[] {
+  const idx = (s: StageName) => order.indexOf(s);
+  const deepenAt = idx("deepen");
+  const last = deepenAt > 0 ? deepenAt - 1 : order.length - 1;
+  const saved = progress ? Math.max(0, idx(progress.currentStage)) : 0;
+  const max = Math.max(saved, Math.min(session.stageIdx, last));
   const deepenOpen =
-    session.stageIdx >= idx("deepen") ||
+    (deepenAt >= 0 && session.stageIdx >= deepenAt) ||
     session.passed.includes("apply") ||
     (progress !== undefined && (progress.deepenDone || progress.consecutivePasses > 0 || progress.status === "mastered" || progress.status === "review"));
-  return STAGE_ORDER.filter((s) => (s === "deepen" ? deepenOpen : idx(s) <= max));
+  return order.filter((s) => (s === "deepen" ? deepenOpen : idx(s) <= max));
 }
 
-/** 주소의 ?stage= 값을 안전하게 읽는다. 모르는 값이면 undefined */
+/** 주소의 ?stage= 값을 안전하게 읽는다. 모르는 값이면 undefined. 노드에 없는 단계는 initSession 이 처음 단계로 돌린다 */
 export function parseStage(raw: string | null | undefined): StageName | undefined {
-  return STAGE_ORDER.find((s) => s === raw);
+  return ALL_STAGES.find((s) => s === raw);
 }
 
 /** 홈 "이어 하기" 대상: 학습 중이고 개념보다 뒤 단계에 있는 노드 중 가장 최근 것 */
@@ -105,6 +110,11 @@ export const DOMAIN_LABEL: Record<ConceptNode["domain"], string> = {
   "change-relation": "변화와 관계",
   "geometry-measurement": "도형과 측정",
   "data-probability": "자료와 가능성",
+  "motion-energy": "운동과 에너지",
+  matter: "물질",
+  life: "생명",
+  "earth-space": "지구와 우주",
+  "science-society": "과학과 사회",
 };
 
 export { GRADE_LABEL };
@@ -116,7 +126,10 @@ export type MapNode = {
   status: NodeProgress["status"];
   mastery: number;
   currentStage: StageName;
-  /** 지나온 단계 수 (0~5) */
+  /** 이 노드의 단계 순서 (T113: 수학 5단계, 과학 6단계) */
+  stages: readonly StageName[];
+  subject: Subject;
+  /** 지나온 단계 수 (0~stages.length) */
   stagesDone: number;
   due: boolean;
   /** 잠겨 있을 때 먼저 익힐 노드 이름 */
@@ -148,8 +161,15 @@ export function buildConceptMap(progress: NodeProgress[], nodes: ConceptNode[], 
     const p = prog.get(id);
     const status = p?.status ?? (node.prerequisites.every(mastered) ? "learning" : "locked");
     const currentStage = p?.currentStage ?? "concept";
+    const stages = stagesOf(node);
     const stagesDone =
-      status === "mastered" || status === "review" ? (p?.deepenDone ? 5 : 4) : status === "locked" ? 0 : idx(currentStage);
+      status === "mastered" || status === "review"
+        ? p?.deepenDone
+          ? stages.length
+          : stages.length - 1
+        : status === "locked"
+          ? 0
+          : Math.max(0, stages.indexOf(currentStage));
     const item: MapNode = {
       nodeId: id,
       title: node.title,
@@ -157,6 +177,8 @@ export function buildConceptMap(progress: NodeProgress[], nodes: ConceptNode[], 
       status,
       mastery: p?.mastery ?? 0,
       currentStage,
+      stages,
+      subject: node.subject,
       stagesDone,
       due: p !== undefined && dueReviews([p], now).length > 0,
       needs: status === "locked" ? node.prerequisites.filter((r) => !mastered(r)).map((r) => byId.get(r)?.title ?? r) : [],

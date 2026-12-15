@@ -11,6 +11,9 @@ import { loadNode } from "@/lib/content/loader";
 import type { VisualBlock } from "@/lib/content/types";
 import { FractionDemo } from "./FractionDemo";
 import { SignedDemo } from "./SignedDemo";
+import { ScienceDemo } from "./ScienceDemo";
+import scienceSample from "../../../../content/meta/science-ui-sample.json";
+import { SCIENCE_STAGE_ORDER, type Problem } from "@/lib/content/types";
 
 export const metadata = { title: "UI 견본 | DOI STUDY CAFE" };
 
@@ -140,6 +143,18 @@ export default function UiGallery() {
         </Card>
         <Card data-testid="demo-coord-figure">
           <VisualRenderer block={{ type: "visual", tool: "coord-plane", config: { xMin: 0, xMax: 10, yMin: 0, yMax: 6, grid: false, axes: false, polylines: [{ points: [[0, 1], [10, 5]] }, { points: [[1, 5], [9, 1]] }], points: [{ x: 5, y: 3, label: "O" }], texts: [{ x: 8, y: 3.3, text: "40°" }] } }} />
+        </Card>
+      </Section>
+
+      <Section title="과학 (T113): 6단계 표시줄, 결과표, 순서·짝 맞추기">
+        <Card data-testid="science-stepper">
+          <StageStepper current="reallife" passed={["concept", "principle"]} order={SCIENCE_STAGE_ORDER} subject="science" />
+        </Card>
+        <Card data-testid="demo-data-table">
+          <VisualRenderer block={scienceSample.table as VisualBlock} />
+        </Card>
+        <Card>
+          <ScienceDemo problems={[scienceSample.order, scienceSample.match] as Problem[]} />
         </Card>
       </Section>
 

@@ -1,0 +1,33 @@
+{
+  "note": "UI 견본(/dev/ui)에서만 쓰는 과학 입력 견본 (T113). 실제 학습 콘텐츠가 아니다.",
+  "table": {
+    "type": "visual",
+    "tool": "data-table",
+    "config": {
+      "caption": "물의 온도에 따라 녹은 백반의 양",
+      "headers": ["물의 온도(°C)", "녹은 백반(숟가락)"],
+      "rows": [["20", "2"], ["40", "4"], ["60", "?"]]
+    }
+  },
+  "order": {
+    "id": "ui-order",
+    "type": "order",
+    "prompt": "지층이 만들어지는 순서대로 놓아 봐.",
+    "answer": {
+      "kind": "order",
+      "items": ["오랜 시간 눌려 단단해진다", "물에 실려 온 자갈·모래·진흙이 쌓인다", "그 위에 또 쌓이며 아래층을 누른다"],
+      "correct": [1, 2, 0]
+    }
+  },
+  "match": {
+    "id": "ui-match",
+    "type": "match",
+    "prompt": "알갱이에 맞는 퇴적암을 골라 봐.",
+    "answer": {
+      "kind": "match",
+      "left": ["진흙", "모래", "자갈"],
+      "right": ["사암", "역암", "이암"],
+      "correct": [2, 0, 1]
+    }
+  }
+}

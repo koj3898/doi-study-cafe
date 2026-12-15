@@ -1,4 +1,4 @@
-import { STAGE_ORDER, type ConceptNode, type Domain, type StageName } from "@/lib/content/types";
+import { ALL_STAGES, type ConceptNode, type MathDomain, type StageName } from "@/lib/content/types";
 import { DAY_MS } from "@/lib/engine/config";
 import { grade, type Response } from "@/lib/engine/grade";
 import type { NodeProgress } from "@/lib/engine/mastery";
@@ -16,7 +16,8 @@ export type AssessAttempt = {
 };
 
 /** 영역 4개 + 전체 */
-export type DomainKey = Domain | "all";
+/** 학습 레벨 영역: 지금은 수학 4영역만 (T113: 과학 노드는 "all" 에만 들어간다) */
+export type DomainKey = MathDomain | "all";
 export const DOMAIN_KEYS: readonly DomainKey[] = ["all", "number-operation", "change-relation", "geometry-measurement", "data-probability"];
 
 export type MisconceptionCount = { nodeId: string; id: string; count: number };
@@ -49,13 +50,13 @@ export type Metrics = {
 const KST_MS = 9 * 60 * 60 * 1000;
 export const kstDay = (iso: string) => Math.floor((Date.parse(iso) + KST_MS) / DAY_MS);
 const isRight = (r: string) => r === "correct" || r === "self";
-const isStage = (s: string): s is StageName => (STAGE_ORDER as readonly string[]).includes(s);
+const isStage = (s: string): s is StageName => (ALL_STAGES as readonly string[]).includes(s);
 const mastered = (p: NodeProgress) => p.status === "mastered" || p.status === "review";
 
 /** 다시 채점해서 오개념 id 를 찾는다. 기록된 답이 지금 콘텐츠와 맞지 않으면 없음 */
 export function misconceptionOf(node: ConceptNode | undefined, a: AssessAttempt): string | undefined {
   if (!node || a.result !== "wrong" || !isStage(a.stage) || a.response == null) return undefined;
-  const problem = node.stages[a.stage].problems.find((p) => p.id === a.problem_id);
+  const problem = node.stages[a.stage]?.problems.find((p) => p.id === a.problem_id);
   if (!problem) return undefined;
   try {
     return grade(problem, a.response as Response).misconception;

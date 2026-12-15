@@ -11,7 +11,11 @@ export type Response =
   | { kind: "choice"; selected: number[] }
   | { kind: "fraction-set"; values: Fraction[] }
   | { kind: "self-check"; checked: boolean[] }
-  | { kind: "number-set"; values: number[] };
+  | { kind: "number-set"; values: number[] }
+  /** 순서 맞추기: 고른 차례대로 items 의 번호 (T113) */
+  | { kind: "order"; sequence: number[] }
+  /** 짝 맞추기: left[i] 에 고른 right 번호, 아직 안 고르면 -1 (T113) */
+  | { kind: "match"; pairs: number[] };
 
 /** correct/wrong 은 시도로 센다. invalid 는 입력 안내만, self 는 자기 점검(자동 채점 없음). */
 export type GradeStatus = "correct" | "wrong" | "invalid" | "self";
@@ -99,6 +103,17 @@ function gradeCore(answer: Answer, response: Response): GradeResult {
       if (answer.exact === false) return ok;
       return given.length === want.size ? ok : wrong();
     }
+    case "order": {
+      // 모두 늘어놓기 전에는 입력 안내 (시도로 세지 않음)
+      if (response.kind !== "order" || response.sequence.length !== answer.items.length) return invalid;
+      if (new Set(response.sequence).size !== answer.items.length || response.sequence.some((i) => !Number.isInteger(i) || i < 0 || i >= answer.items.length)) return invalid;
+      return response.sequence.every((v, i) => v === answer.correct[i]) ? ok : wrong();
+    }
+    case "match": {
+      if (response.kind !== "match" || response.pairs.length !== answer.left.length) return invalid;
+      if (response.pairs.some((v) => !Number.isInteger(v) || v < 0 || v >= answer.right.length)) return invalid;
+      return response.pairs.every((v, i) => v === answer.correct[i]) ? ok : wrong();
+    }
     case "self-check":
       // 설명을 쓰지 않았으면(checked 가 빈 배열) 입력 안내
       if (response.kind !== "self-check" || response.checked.length === 0) return invalid;
@@ -115,6 +130,10 @@ function responseValue(response: Response): unknown {
       return response.values;
     case "self-check":
       return response.checked;
+    case "order":
+      return response.sequence;
+    case "match":
+      return response.pairs;
     default:
       return response.value;
   }

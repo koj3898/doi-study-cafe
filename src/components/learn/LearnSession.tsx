@@ -10,11 +10,12 @@ import { FeedbackBubble } from "@/components/ui/FeedbackBubble";
 import { ListenButton } from "@/components/ui/ListenButton";
 import { StudyTimer } from "./StudyTimer";
 import { MathText } from "@/components/ui/MathText";
-import { STAGE_LABEL, StageStepper } from "@/components/ui/StageStepper";
+import { StageStepper } from "@/components/ui/StageStepper";
+import { SCIENCE_BREAK_LABEL, stageLabels } from "@/lib/content/stage-labels";
 import { VisualRenderer } from "@/components/visual/VisualRenderer";
 import { applyAllFirstTry, misconceptionJustRepeated, type AdjustKind } from "@/lib/assess/adjust";
 import { fill, pickNodeFeedback, type FeedbackText, type SessionAttempt } from "@/lib/assess/feedback";
-import type { ConceptNode, IntroBlock, StageName, VisualBlock } from "@/lib/content/types";
+import { stagesOf, type ConceptNode, type IntroBlock, type StageName, type VisualBlock } from "@/lib/content/types";
 import type { NodeProgress } from "@/lib/engine/mastery";
 import { reachableStages } from "@/lib/learn/tools";
 import { grade, type Response } from "@/lib/engine/grade";
@@ -64,7 +65,7 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
   const [state, dispatch] = useReducer(
     (s: ReturnType<typeof initSession>, a: Parameters<typeof reduce>[2]) => reduce(node, s, a),
     startStage,
-    (start?: StageName) => initSession(start),
+    (start?: StageName) => initSession(start, stagesOf(node)),
   );
   const [response, setResponse] = useState<Response | null>(null);
   const startedAt = useRef(0);
@@ -79,7 +80,8 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
   const adjustOn = autoAdjust && !!feedbackText;
 
   const stage = stageName(state);
-  const stageData = node.stages[stage];
+  const stageData = node.stages[stage] ?? node.stages.concept;
+  const labels = stageLabels(node.subject);
   const problem = currentProblem(node, state);
   const pState = problem ? state.problems[problem.id] : undefined;
 
@@ -118,7 +120,7 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
 
   const next = () => {
     const outcome = stageOutcome(node, state, reduce(node, state, { type: "next" }));
-    if (outcome) void store.completeStage({ nodeId: node.id, ...outcome });
+    if (outcome) void store.completeStage({ nodeId: node.id, ...outcome, subject: node.subject });
     setMisCard(null);
     if (outcome && adjustOn) {
       // 두 라운드 모두 통과 못 함 → 선수 개념 복습 추천
@@ -136,7 +138,9 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
         <StageStepper
           current={stage}
           passed={state.passed}
-          reachable={reachableStages(progress, state)}
+          reachable={reachableStages(progress, state, state.order)}
+          order={state.order}
+          subject={node.subject}
           onSelect={(s) => {
             dispatch({ type: "goto-stage", stage: s });
             resetInput();
@@ -227,7 +231,7 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
       {state.phase === "intro" && (
         <Card className="flex flex-1 flex-col gap-8">
           <h1 className="text-2xl font-bold">
-            {STAGE_LABEL[stage].icon} {node.title} · {STAGE_LABEL[stage].label}
+            {labels[stage].icon} {node.title} · {labels[stage].label}
           </h1>
           <IntroBlocks blocks={stageData.intro} />
           <div className="mt-auto flex justify-end">
@@ -311,7 +315,7 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
         <Card className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
           <p className="text-6xl" aria-hidden="true">{state.lastStagePassed ? "🎉" : "🌱"}</p>
           <h2 className="text-3xl font-bold">
-            {STAGE_LABEL[stage].label} 단계 {state.lastStagePassed ? "통과!" : "끝!"}
+            {labels[stage].label} 단계 {state.lastStagePassed ? "통과!" : "끝!"}
           </h2>
           {!state.lastStagePassed && <p className="text-xl">조금 어려웠지? 다음에 복습으로 한 번 더 만나자.</p>}
           {!state.lastStagePassed && adjustOn && prereq && feedbackText && (
@@ -334,6 +338,7 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
       {state.phase === "break" && state.pendingBreaks[0] && (
         <Card className="flex flex-1 flex-col gap-6">
           <p className="text-lg font-semibold text-change">☕ 쉬어가기</p>
+          {node.subject === "science" && <p className="-mt-4 text-lg font-semibold">{SCIENCE_BREAK_LABEL[state.pendingBreaks[0].type]}</p>}
           <h2 className="text-2xl font-bold">{state.pendingBreaks[0].title}</h2>
           <div className="flex items-start gap-3">
             <MathText md={state.pendingBreaks[0].md} className="flex-1 text-xl" />
