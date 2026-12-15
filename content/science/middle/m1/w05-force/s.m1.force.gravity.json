@@ -1,0 +1,1778 @@
+{
+  "id": "s.m1.force.gravity",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "m1",
+  "domain": "motion-energy",
+  "title": "중력과 탄성력",
+  "summary": "중력은 지구가 물체를 지구 중심 쪽으로 당기는 힘이고, 물체에 작용하는 중력의 크기가 무게야. 질량은 물체의 고유한 양으로 장소에 따라 변하지 않지만 무게는 장소에 따라 달라. 탄성력은 변형된 물체가 원래 모양으로 돌아가려는 힘으로, 변형된 방향과 반대로 작용하고 변형이 클수록 커.",
+  "prerequisites": [
+    "s.m1.force.show"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**중력, 무게, 질량**: **중력**은 지구가 물체를 **지구 중심 쪽(연직 아래)**으로 당기는 힘이야. 물체에 작용하는 중력의 크기를 **무게**라 하고 단위는 N이야. **질량**은 물체가 가진 물질의 양으로 단위는 kg이고, 장소가 바뀌어도 변하지 않아. 지구에서 질량 1 kg인 물체의 무게는 약 **9.8 N**이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "지구와 중력의 방향. 가운데 큰 지구 둘레의 위, 오른쪽, 왼쪽 아래에 사람이 서 있고, 각 사람에게서 지구 중심을 향하는 화살표가 그려져 있다.",
+            "caption": "어디에 있든 중력은 지구 중심을 향해.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 160,
+                "r": 100,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M180 110 Q210 90 250 110 Q270 140 240 160 Q200 170 185 140 Z",
+                "fill": "leaf"
+              },
+              {
+                "kind": "path",
+                "d": "M260 190 Q300 180 310 210 Q290 240 260 225 Z",
+                "fill": "leaf"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 160,
+                "r": 5,
+                "fill": "ink"
+              },
+              {
+                "kind": "icon",
+                "x": 240,
+                "y": 40,
+                "char": "🧍",
+                "size": 40
+              },
+              {
+                "kind": "icon",
+                "x": 370,
+                "y": 160,
+                "char": "🧍",
+                "size": 40
+              },
+              {
+                "kind": "icon",
+                "x": 140,
+                "y": 245,
+                "char": "🧍",
+                "size": 40
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 68,
+                "x2": 240,
+                "y2": 140,
+                "stroke": "heat",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 345,
+                "y1": 160,
+                "x2": 262,
+                "y2": 160,
+                "stroke": "heat",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 160,
+                "y1": 228,
+                "x2": 225,
+                "y2": 175,
+                "stroke": "heat",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 320.0,
+                "y": 24,
+                "w": 140,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 40,
+                "text": "지구 중심 쪽",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "중력이 작용하는 방향은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "지구 중심 쪽",
+              "하늘 쪽",
+              "물체가 움직이는 쪽"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "사과가 떨어지는 쪽이야."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "장소가 바뀌어도 변하지 않는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "질량",
+              "무게",
+              "중력의 크기"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "물체가 가진 물질의 양이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "mass-weight"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "지구에서 질량이 2 kg인 물체의 무게는 약 몇 N일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "19.6 N",
+              "2 N",
+              "9.8 N"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "1 kg은 약 9.8 N이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "mass-weight"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**탄성력**: 용수철이나 고무줄처럼 힘을 받아 모양이 변했다가 원래대로 돌아가려는 성질을 **탄성**, 이때 작용하는 힘을 **탄성력**이라고 해. 탄성력은 **변형된 방향과 반대 방향**으로 작용하고, **많이 변형될수록 커**. 용수철이 **늘어난 길이**는 매단 무게에 비례해서 용수철저울로 힘을 잴 수 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "용수철과 추. 첫 장면은 아무것도 매달지 않은 용수철이다. 둘째 장면은 추를 매달아 용수철이 늘어났고, 추에는 아래로 중력, 위로 용수철의 탄성력이 같은 크기로 그려져 있다.",
+            "caption": "▶ 버튼을 눌러 추를 매달아 봐.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 90,
+                "y": 270,
+                "w": 120,
+                "h": 14,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 144,
+                "y": 30,
+                "w": 12,
+                "h": 240,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 144,
+                "y": 30,
+                "w": 90,
+                "h": 12,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M234 42 L248 44.75 L220 50.25 L248 55.75 L220 61.25 L248 66.75 L220 72.25 L248 77.75 L220 83.25 L248 88.75 L220 94.25 L248 99.75 L220 105.25 L248 110.75 L220 116.25 L248 121.75 L220 127.25 L234 130",
+                "stroke": "metal",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M234 42 L248 46.625 L220 55.875 L248 65.125 L220 74.375 L248 83.625 L220 92.875 L248 102.125 L220 111.375 L248 120.625 L220 129.875 L248 139.125 L220 148.375 L248 157.625 L220 166.875 L248 176.125 L220 185.375 L234 190",
+                "stroke": "metal",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 212.0,
+                "y": 198,
+                "w": 44,
+                "h": 40,
+                "fill": "shadow",
+                "stroke": "ink",
+                "rx": 4,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 226,
+                "y": 190,
+                "w": 16,
+                "h": 8,
+                "fill": "shadow",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 210,
+                "x2": 300,
+                "y2": 140,
+                "stroke": "blue",
+                "width": 5,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 230,
+                "x2": 300,
+                "y2": 290,
+                "stroke": "heat",
+                "width": 5,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 325.0,
+                "y": 124,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 140,
+                "text": "탄성력(위)",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 325.0,
+                "y": 254,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 270,
+                "text": "중력(아래)",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 325.0,
+                "y": 64,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 80,
+                "text": "아직 그대로",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              }
+            ],
+            "frames": [
+              "매달기 전",
+              "추를 매단 뒤"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "용수철을 아래로 잡아당겼을 때 탄성력의 방향은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "위쪽",
+              "아래쪽",
+              "옆쪽"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "원래 모양으로 돌아가려는 방향이야."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "용수철에 매단 추의 무게를 2배로 하면 늘어난 길이는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "2배가 된다",
+              "그대로다",
+              "반이 된다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "늘어난 길이는 무게에 비례해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "spring-length"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "트램펄린에서 높이 튀어 오를 수 있는 까닭을 탄성력으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "그물이 늘어난다고 썼나요?",
+              "탄성력이 위쪽으로 밀어 준다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 용수철의 늘어난 길이** 용수철에 무게가 다른 추를 차례로 매달고, 용수철이 처음보다 늘어난 길이를 쟀어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "용수철 실험 장치. 스탠드에 용수철을 매달고 옆에 세로 자를 세웠다. 오른쪽에는 같은 추 네 개가 놓여 있다.",
+            "caption": "늘어난 길이는 기록표에서 확인해.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 50,
+                "y": 270,
+                "w": 120,
+                "h": 14,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 104,
+                "y": 30,
+                "w": 12,
+                "h": 240,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 104,
+                "y": 30,
+                "w": 90,
+                "h": 12,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M194 42 L208 45.375 L180 52.125 L208 58.875 L180 65.625 L208 72.375 L180 79.125 L208 85.875 L180 92.625 L208 99.375 L180 106.125 L208 112.875 L180 119.625 L208 126.375 L180 133.125 L208 139.875 L180 146.625 L194 150",
+                "stroke": "metal",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 225,
+                "y": 40,
+                "w": 26,
+                "h": 230,
+                "fill": "light-soft",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 225,
+                "y1": 50,
+                "x2": 245,
+                "y2": 50,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 225,
+                "y1": 70,
+                "x2": 238,
+                "y2": 70,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 225,
+                "y1": 90,
+                "x2": 245,
+                "y2": 90,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 225,
+                "y1": 110,
+                "x2": 238,
+                "y2": 110,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 225,
+                "y1": 130,
+                "x2": 245,
+                "y2": 130,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 225,
+                "y1": 150,
+                "x2": 238,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 225,
+                "y1": 170,
+                "x2": 245,
+                "y2": 170,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 225,
+                "y1": 190,
+                "x2": 238,
+                "y2": 190,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 225,
+                "y1": 210,
+                "x2": 245,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 225,
+                "y1": 230,
+                "x2": 238,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 225,
+                "y1": 250,
+                "x2": 245,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 300.0,
+                "y": 120,
+                "w": 40,
+                "h": 36,
+                "fill": "shadow",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "rect",
+                "x": 312,
+                "y": 112,
+                "w": 16,
+                "h": 8,
+                "fill": "shadow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 370.0,
+                "y": 120,
+                "w": 40,
+                "h": 36,
+                "fill": "shadow",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "rect",
+                "x": 382,
+                "y": 112,
+                "w": 16,
+                "h": 8,
+                "fill": "shadow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 300.0,
+                "y": 200,
+                "w": 40,
+                "h": 36,
+                "fill": "shadow",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "rect",
+                "x": 312,
+                "y": 192,
+                "w": 16,
+                "h": 8,
+                "fill": "shadow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 370.0,
+                "y": 200,
+                "w": 40,
+                "h": 36,
+                "fill": "shadow",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "rect",
+                "x": 382,
+                "y": 192,
+                "w": 16,
+                "h": 8,
+                "fill": "shadow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 355,
+                "y": 268,
+                "text": "1 N 추 네 개",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "기록표에서 3 N 추를 매달았을 때 늘어난 길이는 몇 cm일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "용수철에 추를 매달아 늘어난 길이 (처음 길이는 따로 잼, 예시)",
+              "headers": [
+                "추의 무게(N)",
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "rows": [
+                [
+                  "용수철이 늘어난 길이(cm)",
+                  "0",
+                  "2",
+                  "4",
+                  "6",
+                  "8"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "3 N 칸을 찾아."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "기록표에서 추의 무게가 1 N 늘 때마다 용수철은 몇 cm씩 더 늘어날까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "용수철에 추를 매달아 늘어난 길이 (처음 길이는 따로 잼, 예시)",
+              "headers": [
+                "추의 무게(N)",
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "rows": [
+                [
+                  "용수철이 늘어난 길이(cm)",
+                  "0",
+                  "2",
+                  "4",
+                  "6",
+                  "8"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "2, 4, 6, 8로 늘어."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "기록표에서 추의 무게와 늘어난 길이의 관계는?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "용수철에 추를 매달아 늘어난 길이 (처음 길이는 따로 잼, 예시)",
+              "headers": [
+                "추의 무게(N)",
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "rows": [
+                [
+                  "용수철이 늘어난 길이(cm)",
+                  "0",
+                  "2",
+                  "4",
+                  "6",
+                  "8"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "비례한다",
+              "반비례한다",
+              "관계없다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "무게가 2배면 길이도 2배야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "spring-length"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 중력과 탄성력으로 생활 속 현상을 설명해 봐."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "지구와 달에서 같은 상자를 용수철저울로 재는 모습. 왼쪽 지구에서는 용수철이 많이 늘어났고, 오른쪽 달에서는 같은 용수철이 조금만 늘어났다. 두 상자의 질량은 같다.",
+            "caption": "질량은 같지만 무게는 중력에 따라 달라.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 10,
+                "y": 20,
+                "w": 220,
+                "h": 260,
+                "fill": "air",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "rect",
+                "x": 250,
+                "y": 20,
+                "w": 220,
+                "h": 260,
+                "fill": "gray",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "rect",
+                "x": 70,
+                "y": 40,
+                "w": 100,
+                "h": 10,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 310,
+                "y": 40,
+                "w": 100,
+                "h": 10,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M120 50 L134 54.6875 L106 64.0625 L134 73.4375 L106 82.8125 L134 92.1875 L106 101.5625 L134 110.9375 L106 120.3125 L134 129.6875 L106 139.0625 L134 148.4375 L106 157.8125 L134 167.1875 L106 176.5625 L134 185.9375 L106 195.3125 L120 200",
+                "stroke": "metal",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M360 50 L374 51.875 L346 55.625 L374 59.375 L346 63.125 L374 66.875 L346 70.625 L374 74.375 L346 78.125 L374 81.875 L346 85.625 L374 89.375 L346 93.125 L374 96.875 L346 100.625 L374 104.375 L346 108.125 L360 110",
+                "stroke": "metal",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 95,
+                "y": 200,
+                "w": 50,
+                "h": 40,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "rect",
+                "x": 335,
+                "y": 110,
+                "w": 50,
+                "h": 40,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "icon",
+                "x": 195,
+                "y": 250,
+                "char": "🌍",
+                "size": 40
+              },
+              {
+                "kind": "icon",
+                "x": 435,
+                "y": 250,
+                "char": "🌕",
+                "size": 40
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 265,
+                "text": "지구",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 265,
+                "text": "달",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 295.0,
+                "y": 184,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 200,
+                "text": "질량은 같아",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "달의 중력은 지구의 약 1/6이야. 지구에서 60 N인 물체를 달에서 재면 무게는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "약 10 N",
+              "60 N",
+              "약 360 N"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "무게는 장소에 따라 달라."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "moon-mass"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "지구에서 질량이 6 kg인 물체를 달에 가져가면 질량은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "6 kg",
+              "1 kg",
+              "36 kg"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "질량은 장소에 따라 변하지 않아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "moon-mass"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "활시위를 당겼다 놓으면 화살이 날아가는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "늘어난 활시위의 탄성력이 화살을 밀어서",
+              "화살의 중력이 앞쪽으로 작용해서",
+              "공기가 화살을 밀어서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "시위가 원래대로 돌아가려 해."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "기록표를 보고 이 용수철이 5 cm 늘어났을 때 매단 추의 무게를 구해 봐. (단위: N)",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "용수철에 추를 매달아 늘어난 길이 (처음 길이는 따로 잼, 예시)",
+              "headers": [
+                "추의 무게(N)",
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "rows": [
+                [
+                  "용수철이 늘어난 길이(cm)",
+                  "0",
+                  "2",
+                  "4",
+                  "6",
+                  "8"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 2.5
+          },
+          "hints": [
+            "1 N에 2 cm야.",
+            "5 ÷ 2"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "체중계는 사람이 올라서면 안쪽 용수철이 눌리는 정도로 무게를 재. 이용한 힘은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "탄성력",
+              "마찰력",
+              "부력"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "눌린 용수철이 밀어내."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "고무줄과 종이컵으로 간단한 '고무줄 저울'을 만드는 방법을 설계하고 눈금을 어떻게 매길지 생각해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "무게를 아는 물체로 눈금을 매겼나요?",
+              "늘어난 길이를 이용했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "중력이 지금의 절반이 된다면 학교 생활에서 무엇이 달라질지 세 가지 상상해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "무게가 줄어든다는 것을 이용했나요?",
+              "질량은 그대로라는 것을 생각했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 용수철을 너무 세게 당기면 원래 모양으로 돌아가지 않아. 탄성을 가지는 데는 한계가 있어서, 용수철저울은 정해진 무게까지만 쓸 수 있어. 또 늘어난 길이는 **전체 길이에서 처음 길이를 뺀** 값이라는 것을 기억해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "용수철의 처음 길이와 늘어난 길이. 왼쪽은 아무것도 매달지 않은 용수철로 처음 길이가 표시되어 있다. 오른쪽은 추를 매단 용수철로, 처음 길이 아래에 더 늘어난 부분이 늘어난 길이로 표시되어 있다.",
+            "caption": "늘어난 길이 = 전체 길이 - 처음 길이",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 30,
+                "w": 360,
+                "h": 10,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M150 40 L164 43.125 L136 49.375 L164 55.625 L136 61.875 L164 68.125 L136 74.375 L164 80.625 L136 86.875 L164 93.125 L136 99.375 L164 105.625 L136 111.875 L164 118.125 L136 124.375 L164 130.625 L136 136.875 L150 140",
+                "stroke": "metal",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M330 40 L344 45.3125 L316 55.9375 L344 66.5625 L316 77.1875 L344 87.8125 L316 98.4375 L344 109.0625 L316 119.6875 L344 130.3125 L316 140.9375 L344 151.5625 L316 162.1875 L344 172.8125 L316 183.4375 L344 194.0625 L316 204.6875 L330 210",
+                "stroke": "metal",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 308.0,
+                "y": 218,
+                "w": 44,
+                "h": 40,
+                "fill": "shadow",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "rect",
+                "x": 322,
+                "y": 210,
+                "w": 16,
+                "h": 8,
+                "fill": "shadow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 40,
+                "x2": 100,
+                "y2": 140,
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 92,
+                "y1": 40,
+                "x2": 108,
+                "y2": 40,
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 92,
+                "y1": 140,
+                "x2": 108,
+                "y2": 140,
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 390,
+                "y1": 40,
+                "x2": 390,
+                "y2": 140,
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 382,
+                "y1": 140,
+                "x2": 398,
+                "y2": 140,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 390,
+                "y1": 140,
+                "x2": 390,
+                "y2": 210,
+                "stroke": "heat",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 382,
+                "y1": 210,
+                "x2": 398,
+                "y2": 210,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 140,
+                "x2": 330,
+                "y2": 140,
+                "stroke": "ink-soft",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "rect",
+                "x": 45.0,
+                "y": 159,
+                "w": 110,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 175,
+                "text": "처음 길이",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 340.0,
+                "y": 244,
+                "w": 130,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 405,
+                "y": 260,
+                "text": "늘어난 길이",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 405,
+                "y1": 244,
+                "x2": 394,
+                "y2": 190,
+                "stroke": "ink",
+                "width": 2
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "처음 길이가 10 cm인 이 기록표의 용수철에 3 N 추를 매달면 전체 길이는?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "용수철에 추를 매달아 늘어난 길이 (처음 길이는 따로 잼, 예시)",
+              "headers": [
+                "추의 무게(N)",
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "rows": [
+                [
+                  "용수철이 늘어난 길이(cm)",
+                  "0",
+                  "2",
+                  "4",
+                  "6",
+                  "8"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "16 cm",
+              "6 cm",
+              "13 cm"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "늘어난 길이 6 cm를 처음 길이에 더해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "spring-length"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "용수철저울에 너무 무거운 물체를 매달면 안 되는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "탄성 한계를 넘으면 원래 모양으로 돌아오지 않아서",
+              "중력이 사라져서",
+              "질량이 변해서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "탄성에도 한계가 있어."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "생쥐가 돌리는 풍차를 만든 소년, 뉴턴",
+      "md": "아이작 뉴턴은 1642년 12월 25일 영국 울즈소프의 농가에서 태어났어. 어린 시절 그는 집 벽에 목탄으로 그림을 가득 그리고 모형 만들기를 좋아했지. 열두 살쯤 그랜섬의 학교에 다닐 때는 교과서보다 기계 만들기에 빠져, 생쥐가 돌리는 작은 풍차 모형을 만들었대. 1665년 전염병을 피해 고향에 머무는 동안 그는 모든 물체가 서로 끌어당긴다는 생각을 키웠어.",
+      "sources": [
+        "https://nationaltrust.org.uk/visit/nottinghamshire-lincolnshire/woolsthorpe-manor/history-of-woolsthorpe-manor"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "번지점프 줄의 탄성",
+      "md": "번지점프에 쓰는 줄은 고무를 여러 가닥 묶어 만든 탄성 줄이야. 뛰어내리면 중력 때문에 아래로 떨어지다가, 줄이 늘어나면서 커지는 탄성력이 몸을 위로 당겨 멈추게 해. 사람의 몸무게에 맞춰 줄의 길이와 굵기를 고르는 것이 안전의 핵심이야.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mass-weight",
+      "description": "질량과 무게를 같은 것으로 생각함",
+      "hint": "질량은 물질의 양(kg)이고, 무게는 중력의 크기(N)라는 것을 구분하게 한다."
+    },
+    {
+      "id": "moon-mass",
+      "description": "장소가 바뀌면 질량도 변하거나 무게는 변하지 않는다고 생각함",
+      "hint": "질량은 그대로이고 무게만 중력에 따라 달라진다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "spring-length",
+      "description": "용수철 전체 길이와 늘어난 길이를 구분하지 못하거나 비례 관계를 놓침",
+      "hint": "늘어난 길이가 무게에 비례하고, 전체 길이는 처음 길이를 더한 값이라는 것을 떠올리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **무게와 질량**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "우주 정거장에서 둥둥 떠 있는 우주인에 대한 설명으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "질량은 지구에서와 같다",
+                "질량이 0이 되었다",
+                "질량이 지구에서보다 커졌다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "질량은 물질의 양이야.",
+              "물질이 사라지지 않았어.",
+              "질량은 그대로야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "moon-mass"
+              },
+              {
+                "value": 2,
+                "misconception": "moon-mass"
+              }
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "몸을 이루는 물질은 그대로라 **질량은 같아**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "기록표에서 용수철이 8 cm 늘어났을 때 매단 추의 무게는 몇 N일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "용수철에 추를 매달아 늘어난 길이 (처음 길이는 따로 잼, 예시)",
+                "headers": [
+                  "추의 무게(N)",
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ],
+                "rows": [
+                  [
+                    "용수철이 늘어난 길이(cm)",
+                    "0",
+                    "2",
+                    "4",
+                    "6",
+                    "8"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "8 cm 칸을 찾아.",
+              "위 칸의 무게를 읽어.",
+              "4 N이야."
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "8 cm는 **4** N 추야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "질량이 같은 물체를 지구와 달에서 용수철저울로 쟀어. 눈금이 더 크게 나오는 곳은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "지구",
+                "달",
+                "같다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "용수철저울은 무게를 재.",
+              "지구의 중력이 더 커.",
+              "지구야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 2,
+                "misconception": "mass-weight"
+              }
+            ],
+            "tags": [
+              "predict"
+            ],
+            "solution": "중력이 큰 **지구**에서 무게가 더 커."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **두 가지 저울**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "달에 윗접시저울과 용수철저울을 가져가 같은 물체를 쟀어. 지구에서와 값이 달라지는 저울은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "용수철저울",
+                "윗접시저울",
+                "둘 다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "윗접시저울은 양쪽을 비교해.",
+              "양쪽 모두 중력이 같이 줄어.",
+              "용수철저울은 무게를 재."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "mass-weight"
+              }
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "윗접시저울은 질량을 비교해 그대로이고, **용수철저울**은 무게를 재서 줄어들어."
+          },
+          {
+            "id": "g2-2",
+            "type": "multi-answer",
+            "prompt": "① 활 ② 트램펄린 ③ 미끄럼틀 ④ 용수철저울 ⑤ 낙하산 가운데 탄성력을 이용한 것을 모두 골라 번호를 써 봐.",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                1,
+                2,
+                4
+              ]
+            },
+            "hints": [
+              "모양이 변했다 돌아가는 것을 찾아.",
+              "미끄럼틀은 중력, 낙하산은 공기 저항이야.",
+              "1, 2, 4야."
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "활, 트램펄린, 용수철저울이 **탄성력**을 이용해."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "물체를 높은 곳에서 떨어뜨리면 점점 빨라지는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "중력이 계속 아래로 작용해서",
+                "공기가 물체를 밀어서",
+                "물체의 질량이 커져서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "운동 상태를 바꾸는 힘을 찾아.",
+              "아래로 당기는 힘이야.",
+              "중력이야."
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "**중력**이 계속 아래로 작용해 운동 상태가 바뀌어 빨라져."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **비례 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "기록표의 용수철에 3.5 N 추를 매달면 몇 cm 늘어날까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "용수철에 추를 매달아 늘어난 길이 (처음 길이는 따로 잼, 예시)",
+                "headers": [
+                  "추의 무게(N)",
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ],
+                "rows": [
+                  [
+                    "용수철이 늘어난 길이(cm)",
+                    "0",
+                    "2",
+                    "4",
+                    "6",
+                    "8"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "1 N에 2 cm야.",
+              "3.5 × 2",
+              "7"
+            ],
+            "tags": [
+              "data",
+              "model"
+            ],
+            "solution": "3.5 × 2 = **7** cm야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "지구에서 무게가 49 N인 물체의 질량은 몇 kg일까? (질량 1 kg의 무게는 9.8 N)",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "1 kg당 9.8 N이야.",
+              "49 ÷ 9.8",
+              "5"
+            ],
+            "wrongAnswers": [
+              {
+                "value": 49,
+                "misconception": "mass-weight"
+              }
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "49 ÷ 9.8 = **5** kg이야."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "기록표의 용수철(처음 길이 10 cm)에 무게를 모르는 물체를 매달았더니 전체 길이가 15 cm가 되었어. 물체의 무게는 몇 N일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "용수철에 추를 매달아 늘어난 길이 (처음 길이는 따로 잼, 예시)",
+                "headers": [
+                  "추의 무게(N)",
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ],
+                "rows": [
+                  [
+                    "용수철이 늘어난 길이(cm)",
+                    "0",
+                    "2",
+                    "4",
+                    "6",
+                    "8"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 2.5
+            },
+            "hints": [
+              "늘어난 길이는 15 − 10이야.",
+              "5 cm 늘어났어.",
+              "1 N에 2 cm야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 7.5,
+                "misconception": "spring-length"
+              }
+            ],
+            "tags": [
+              "data",
+              "model"
+            ],
+            "solution": "늘어난 길이 5 cm ÷ 2 = **2.5** N이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "다음 개념에서 운동을 방해하는 마찰력을 알아봐."
+    }
+  }
+}

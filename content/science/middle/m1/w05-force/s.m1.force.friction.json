@@ -1,0 +1,1662 @@
+{
+  "id": "s.m1.force.friction",
+  "version": "0.2",
+  "subject": "science",
+  "grade": "m1",
+  "domain": "motion-energy",
+  "title": "마찰력",
+  "summary": "마찰력은 두 물체의 접촉면에서 물체의 운동을 방해하는 힘으로, 물체가 움직이려는 방향과 반대로 작용해. 접촉면이 거칠수록, 물체의 무게가 클수록 마찰력이 커. 마찰력은 미끄러지지 않게 도와주기도 하고, 기계를 닳게 하기도 해서 필요에 따라 크게 하거나 작게 해.",
+  "prerequisites": [
+    "s.m1.force.gravity"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**마찰력**: 두 물체가 맞닿은 면에서 **운동을 방해하는 힘**이 마찰력이야. 마찰력은 물체가 **움직이거나 움직이려는 방향과 반대 방향**으로 작용해. 접촉면이 **거칠수록**, 물체의 **무게가 클수록** 마찰력이 커."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "마찰력의 방향. 손이 상자를 오른쪽으로 밀고 있고, 바닥과 맞닿은 상자 아래쪽에는 왼쪽을 향하는 마찰력 화살표가 그려져 있다.",
+            "caption": "마찰력은 움직이려는 방향과 반대로 작용해.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 220,
+                "w": 440,
+                "h": 40,
+                "fill": "fossil",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 180,
+                "y": 130,
+                "w": 140,
+                "h": 90,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 6
+              },
+              {
+                "kind": "icon",
+                "x": 140,
+                "y": 170,
+                "char": "✋",
+                "size": 50
+              },
+              {
+                "kind": "line",
+                "x1": 320,
+                "y1": 170,
+                "x2": 430,
+                "y2": 170,
+                "stroke": "heat",
+                "width": 5,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 250,
+                "y1": 230,
+                "x2": 140,
+                "y2": 230,
+                "stroke": "blue",
+                "width": 5,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 340.0,
+                "y": 104,
+                "w": 100,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 120,
+                "text": "미는 힘",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 60.0,
+                "y": 264,
+                "w": 100,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 280,
+                "text": "마찰력",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 130,
+                "y1": 264,
+                "x2": 160,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 2
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "상자를 오른쪽으로 밀 때 바닥이 상자에 작용하는 마찰력의 방향은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "왼쪽",
+              "오른쪽",
+              "위쪽"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "운동을 방해하는 방향이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "friction-dir"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "같은 상자를 밀 때 마찰력이 가장 큰 바닥은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "거친 시멘트 바닥",
+              "매끄러운 얼음 바닥",
+              "왁스를 칠한 마루"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "거칠수록 커."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "같은 바닥에서 마찰력이 더 큰 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "책을 10권 넣은 상자",
+              "책을 1권 넣은 상자",
+              "같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "무게가 클수록 커."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**마찰력을 키우고 줄이기**: 마찰력은 나쁘기만 한 힘이 아니야. 걸을 때 미끄러지지 않고, 자동차가 멈출 수 있는 것도 마찰력 덕분이야. 미끄럼을 막으려면 **표면을 거칠게**(운동화 바닥 무늬, 모래 뿌리기) 하고, 부드럽게 움직이게 하려면 **윤활유를 바르거나 바퀴·베어링을 써**서 마찰력을 줄여."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "마찰력을 키우는 예와 줄이는 예. 왼쪽은 울퉁불퉁한 무늬가 있는 운동화 바닥, 오른쪽은 바퀴를 단 수레와 기름통이다.",
+            "caption": "필요에 따라 마찰력을 크게도, 작게도 해.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 10,
+                "y": 20,
+                "w": 225,
+                "h": 260,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "rect",
+                "x": 245,
+                "y": 20,
+                "w": 225,
+                "h": 260,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "path",
+                "d": "M40 200 Q30 110 90 100 L180 100 Q215 110 205 200 Z",
+                "fill": "shadow",
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M50 190 l11 -14 l11 14",
+                "stroke": "yellow",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M72 190 l11 -14 l11 14",
+                "stroke": "yellow",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M94 190 l11 -14 l11 14",
+                "stroke": "yellow",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M116 190 l11 -14 l11 14",
+                "stroke": "yellow",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M138 190 l11 -14 l11 14",
+                "stroke": "yellow",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M160 190 l11 -14 l11 14",
+                "stroke": "yellow",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M182 190 l11 -14 l11 14",
+                "stroke": "yellow",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 290,
+                "y": 130,
+                "w": 140,
+                "h": 60,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 6
+              },
+              {
+                "kind": "circle",
+                "cx": 315,
+                "cy": 200,
+                "r": 14,
+                "fill": "shadow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 405,
+                "cy": 200,
+                "r": 14,
+                "fill": "shadow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "icon",
+                "x": 315,
+                "y": 85,
+                "char": "🛢️",
+                "size": 40
+              },
+              {
+                "kind": "text",
+                "x": 345,
+                "y": 85,
+                "text": "기름",
+                "size": 19,
+                "bold": true,
+                "anchor": "start"
+              },
+              {
+                "kind": "rect",
+                "x": 42.0,
+                "y": 229,
+                "w": 160,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 122,
+                "y": 245,
+                "text": "무늬로 키우기",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 257.0,
+                "y": 229,
+                "w": 200,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 357,
+                "y": 245,
+                "text": "바퀴·기름으로 줄이기",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "눈 쌓인 길에 모래를 뿌리는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "마찰력을 크게 해 미끄러지지 않게 하려고",
+              "마찰력을 작게 하려고",
+              "눈을 녹이려고만"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "거칠게 만들어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "friction-bad"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "자전거 체인에 기름을 칠하는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "마찰력을 줄여 부드럽게 움직이게 하려고",
+              "마찰력을 키우려고",
+              "체인을 무겁게 하려고"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "기름은 면을 미끄럽게 해."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "마찰력이 전혀 없는 세상이 된다면 생활에서 어떤 일이 생길지 두 가지 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "걷기나 멈추기처럼 마찰력이 필요한 예를 썼나요?",
+              "마찰력이 운동을 방해한다는 것을 이용했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 마찰력의 크기** 나무 도막을 용수철저울로 천천히 당겨, 움직이기 시작할 때의 눈금을 면의 종류와 도막 수를 바꾸어 가며 쟀어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "마찰력 실험 장치. 판 위의 나무 도막에 용수철저울을 걸어 오른쪽으로 천천히 당긴다. 아래에는 실험에 쓰는 유리판, 나무판, 사포 세 가지 면이 놓여 있다.",
+            "caption": "눈금 값은 기록표에서 확인해.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 30,
+                "y": 120,
+                "w": 420,
+                "h": 20,
+                "fill": "fossil",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 80,
+                "y": 80,
+                "w": 100,
+                "h": 40,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 4
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 100,
+                "x2": 260,
+                "y2": 100,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 260,
+                "y": 88,
+                "w": 90,
+                "h": 24,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 6
+              },
+              {
+                "kind": "line",
+                "x1": 272,
+                "y1": 92,
+                "x2": 272,
+                "y2": 100,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 286,
+                "y1": 92,
+                "x2": 286,
+                "y2": 100,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 92,
+                "x2": 300,
+                "y2": 100,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 314,
+                "y1": 92,
+                "x2": 314,
+                "y2": 100,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 328,
+                "y1": 92,
+                "x2": 328,
+                "y2": 100,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "icon",
+                "x": 380,
+                "y": 100,
+                "char": "✋",
+                "size": 40
+              },
+              {
+                "kind": "rect",
+                "x": 30,
+                "y": 190,
+                "w": 120,
+                "h": 50,
+                "fill": "glass",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 180,
+                "y": 190,
+                "w": 120,
+                "h": 50,
+                "fill": "fossil",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 330,
+                "y": 190,
+                "w": 120,
+                "h": 50,
+                "fill": "sand",
+                "stroke": "ink",
+                "pattern": "sand"
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 265,
+                "text": "유리판",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 265,
+                "text": "나무판",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 265,
+                "text": "사포",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 95.0,
+                "y": 24,
+                "w": 290,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 40,
+                "text": "움직이기 시작할 때 눈금 읽기",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "기록표에서 나무 도막 1개일 때 마찰력이 가장 큰 면은?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "나무 도막이 움직이기 시작할 때 용수철저울의 눈금 (예시)",
+              "headers": [
+                "면",
+                "유리판",
+                "나무판",
+                "사포"
+              ],
+              "rows": [
+                [
+                  "나무 도막 1개(N)",
+                  "0.6",
+                  "1.0",
+                  "1.8"
+                ],
+                [
+                  "나무 도막 2개(N)",
+                  "1.2",
+                  "2.0",
+                  "3.6"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "사포",
+              "나무판",
+              "유리판"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "가장 큰 수를 찾아."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "기록표에서 나무판 위에서 도막을 2개로 늘리면 마찰력은 몇 N 커질까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "나무 도막이 움직이기 시작할 때 용수철저울의 눈금 (예시)",
+              "headers": [
+                "면",
+                "유리판",
+                "나무판",
+                "사포"
+              ],
+              "rows": [
+                [
+                  "나무 도막 1개(N)",
+                  "0.6",
+                  "1.0",
+                  "1.8"
+                ],
+                [
+                  "나무 도막 2개(N)",
+                  "1.2",
+                  "2.0",
+                  "3.6"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "2.0 − 1.0"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "기록표에서 도막을 1개에서 2개로 늘렸을 때 마찰력은 어떻게 변했을까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "나무 도막이 움직이기 시작할 때 용수철저울의 눈금 (예시)",
+              "headers": [
+                "면",
+                "유리판",
+                "나무판",
+                "사포"
+              ],
+              "rows": [
+                [
+                  "나무 도막 1개(N)",
+                  "0.6",
+                  "1.0",
+                  "1.8"
+                ],
+                [
+                  "나무 도막 2개(N)",
+                  "1.2",
+                  "2.0",
+                  "3.6"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "모든 면에서 2배가 되었다",
+              "모든 면에서 그대로였다",
+              "모든 면에서 줄었다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "1.2는 0.6의 몇 배일까?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리**: 마찰력을 키우거나 줄이는 생활 속 방법을 찾아봐."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "젖은 길 위의 자동차 타이어. 타이어 바닥면에 깊은 홈이 파여 있고, 홈을 따라 빗물이 양옆으로 빠져나가는 파란 화살표가 그려져 있다.",
+            "caption": "홈이 닳으면 빗길에서 미끄러지기 쉬워.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 230,
+                "w": 440,
+                "h": 40,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 222,
+                "w": 440,
+                "h": 8,
+                "fill": "water",
+                "opacity": 0.8
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 130,
+                "r": 95,
+                "fill": "black",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 130,
+                "r": 45,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 150,
+                "y": 205,
+                "w": 180,
+                "h": 20,
+                "fill": "shadow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 160,
+                "y1": 207,
+                "x2": 160,
+                "y2": 223,
+                "stroke": "black",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 207,
+                "x2": 180,
+                "y2": 223,
+                "stroke": "black",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 200,
+                "y1": 207,
+                "x2": 200,
+                "y2": 223,
+                "stroke": "black",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 220,
+                "y1": 207,
+                "x2": 220,
+                "y2": 223,
+                "stroke": "black",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 207,
+                "x2": 240,
+                "y2": 223,
+                "stroke": "black",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 260,
+                "y1": 207,
+                "x2": 260,
+                "y2": 223,
+                "stroke": "black",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 280,
+                "y1": 207,
+                "x2": 280,
+                "y2": 223,
+                "stroke": "black",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 207,
+                "x2": 300,
+                "y2": 223,
+                "stroke": "black",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 320,
+                "y1": 207,
+                "x2": 320,
+                "y2": 223,
+                "stroke": "black",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 215,
+                "x2": 80,
+                "y2": 200,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 215,
+                "x2": 400,
+                "y2": 200,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 320.0,
+                "y": 34,
+                "w": 140,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 50,
+                "text": "홈이 물을 빼",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "운동화 바닥에 울퉁불퉁한 무늬를 넣는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "마찰력을 크게 해 미끄러지지 않게 하려고",
+              "신발을 가볍게 하려고",
+              "마찰력을 줄이려고"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "바닥을 거칠게 해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "friction-bad"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "무거운 가구를 옮길 때 밑에 바퀴 달린 판을 받치는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "마찰력을 줄이려고",
+              "마찰력을 키우려고",
+              "가구의 질량을 줄이려고"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "굴러가면 덜 방해받아."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "같은 나무 도막을 넓은 면이 바닥에 닿게 놓을 때와 좁은 면이 닿게 놓을 때, 마찰력은 어떻게 될까? (무게와 면의 종류는 같음)",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "거의 같다",
+              "넓은 면이 훨씬 크다",
+              "좁은 면이 훨씬 크다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "무게와 거친 정도가 같아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "friction-area"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "기록표에서 사포 위의 나무 도막 1개는 유리판 위보다 마찰력이 몇 배일까?",
+          "visual": {
+            "type": "visual",
+            "tool": "data-table",
+            "config": {
+              "caption": "나무 도막이 움직이기 시작할 때 용수철저울의 눈금 (예시)",
+              "headers": [
+                "면",
+                "유리판",
+                "나무판",
+                "사포"
+              ],
+              "rows": [
+                [
+                  "나무 도막 1개(N)",
+                  "0.6",
+                  "1.0",
+                  "1.8"
+                ],
+                [
+                  "나무 도막 2개(N)",
+                  "1.2",
+                  "2.0",
+                  "3.6"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "1.8 ÷ 0.6"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "비탈길에 멈춰 있는 상자에 작용하는 마찰력의 방향은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "비탈 위쪽",
+              "비탈 아래쪽",
+              "작용하지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "상자는 아래로 미끄러지려 해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "friction-dir"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "비 오는 날 학교 현관 계단에서 미끄러지지 않게 하는 방법을 마찰력을 이용해 세 가지 제안해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "마찰력을 크게 하는 방법인가요?",
+              "실제로 할 수 있는 방법인가요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "마찰력을 줄여야 하는 곳과 키워야 하는 곳을 우리 집에서 하나씩 찾아 방법을 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "두 곳을 찾았나요?",
+              "방법을 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 **더 생각해 보기**: 가만히 있는 물체를 살짝 밀었는데 움직이지 않으면, 미는 힘과 같은 크기의 마찰력이 반대로 작용해 **평형**을 이룬 거야. 더 세게 밀어 마찰력이 버틸 수 있는 한계를 넘으면 물체가 움직이기 시작해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "밀어도 움직이지 않는 무거운 상자. 손이 상자를 오른쪽으로 미는 화살표와, 바닥에서 왼쪽으로 작용하는 마찰력 화살표가 같은 길이로 그려져 있다.",
+            "caption": "미는 힘이 커지면 마찰력도 함께 커지다가, 한계를 넘으면 움직여.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 220,
+                "w": 440,
+                "h": 40,
+                "fill": "fossil",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 110,
+                "w": 160,
+                "h": 110,
+                "fill": "brown",
+                "stroke": "ink",
+                "rx": 6
+              },
+              {
+                "kind": "icon",
+                "x": 130,
+                "y": 165,
+                "char": "✋",
+                "size": 50
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 165,
+                "x2": 430,
+                "y2": 165,
+                "stroke": "heat",
+                "width": 5,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 270,
+                "y1": 232,
+                "x2": 170,
+                "y2": 232,
+                "stroke": "blue",
+                "width": 5,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 340.0,
+                "y": 99,
+                "w": 100,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 115,
+                "text": "미는 힘",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 60.0,
+                "y": 264,
+                "w": 100,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 280,
+                "text": "마찰력",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 115.0,
+                "y": 24,
+                "w": 270,
+                "h": 32,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 40,
+                "text": "멈춰 있으면 두 힘이 평형",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "멈춰 있는 상자를 5 N으로 밀었는데 움직이지 않았어. 이때 마찰력은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "5 N",
+              "0 N",
+              "5 N보다 크다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "평형을 이뤘어."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "컬링 선수가 얼음판을 솔로 문지르는 까닭으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "스톤과 얼음 사이 마찰력을 줄여 더 멀리 가게 하려고",
+              "마찰력을 키워 멈추게 하려고",
+              "얼음을 더 거칠게 하려고"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "스톤이 더 미끄러지게 해."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "빗길 타이어의 홈",
+      "md": "자동차 타이어에는 깊은 홈이 파여 있어. 비가 오면 이 홈이 물을 빼내 타이어가 길에 잘 맞닿게 해서 마찰력을 지켜 줘. 홈이 닳아 얕아지면 빗길에서 미끄러지기 쉬워서, 정비사들은 홈의 깊이를 재서 타이어를 바꿀 때를 알려 줘.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "friction-dir",
+      "description": "마찰력이 운동 방향과 같은 쪽으로 작용한다고 생각함",
+      "hint": "마찰력은 움직이거나 움직이려는 방향과 반대로 작용한다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "friction-area",
+      "description": "접촉 면적이 넓을수록 마찰력이 크다고 생각함",
+      "hint": "무게와 접촉면의 거친 정도가 같으면 닿는 면적이 달라도 마찰력은 거의 같다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "friction-bad",
+      "description": "마찰력은 항상 없애야 하는 나쁜 힘이라고 생각함",
+      "hint": "걷기, 멈추기처럼 마찰력이 꼭 필요한 경우가 있다는 것을 떠올리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **마찰력 비교**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "책상 위의 지우개를 손가락으로 왼쪽으로 밀었어. 책상이 지우개에 작용하는 마찰력의 방향은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "오른쪽",
+                "왼쪽",
+                "아래쪽"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "운동 방향은 왼쪽이야.",
+              "마찰력은 반대야.",
+              "오른쪽이야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "friction-dir"
+              }
+            ],
+            "tags": [
+              "predict"
+            ],
+            "solution": "왼쪽으로 움직이니 마찰력은 **오른쪽**으로 작용해."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "기록표에서 사포 위의 나무 도막 2개는 유리판 위의 나무 도막 1개보다 마찰력이 몇 N 더 클까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "나무 도막이 움직이기 시작할 때 용수철저울의 눈금 (예시)",
+                "headers": [
+                  "면",
+                  "유리판",
+                  "나무판",
+                  "사포"
+                ],
+                "rows": [
+                  [
+                    "나무 도막 1개(N)",
+                    "0.6",
+                    "1.0",
+                    "1.8"
+                  ],
+                  [
+                    "나무 도막 2개(N)",
+                    "1.2",
+                    "2.0",
+                    "3.6"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "사포 2개는 3.6 N이야.",
+              "유리판 1개는 0.6 N이야.",
+              "3.6 − 0.6"
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "3.6 − 0.6 = **3** N 더 커."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "기록표에서 마찰력을 가장 작게 하는 조합은?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "나무 도막이 움직이기 시작할 때 용수철저울의 눈금 (예시)",
+                "headers": [
+                  "면",
+                  "유리판",
+                  "나무판",
+                  "사포"
+                ],
+                "rows": [
+                  [
+                    "나무 도막 1개(N)",
+                    "0.6",
+                    "1.0",
+                    "1.8"
+                  ],
+                  [
+                    "나무 도막 2개(N)",
+                    "1.2",
+                    "2.0",
+                    "3.6"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "유리판, 도막 1개",
+                "사포, 도막 2개",
+                "나무판, 도막 2개"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "매끄러운 면을 찾아.",
+              "가벼운 쪽을 찾아.",
+              "유리판, 1개야."
+            ],
+            "tags": [
+              "data"
+            ],
+            "solution": "매끄럽고 가벼운 **유리판, 도막 1개**가 0.6 N으로 가장 작아."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **실험 설계**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "접촉면의 거친 정도에 따른 마찰력을 비교할 때 같게 해야 하는 조건은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "나무 도막의 무게",
+                "접촉면의 종류",
+                "용수철저울을 당기는 사람의 이름"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "바꾸는 조건은 면의 종류야.",
+              "나머지는 같게 해.",
+              "무게를 같게 해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "면의 종류만 바꾸고 **나무 도막의 무게**는 같게 해야 해."
+          },
+          {
+            "id": "g2-2",
+            "type": "multi-answer",
+            "prompt": "① 운동화 바닥 무늬 ② 문 경첩에 기름 칠하기 ③ 눈길에 모래 뿌리기 ④ 스케이트 날 ⑤ 미끄럼 방지 장갑 가운데 마찰력을 크게 하는 것을 모두 골라 번호를 써 봐.",
+            "answer": {
+              "kind": "number-set",
+              "values": [
+                1,
+                3,
+                5
+              ]
+            },
+            "hints": [
+              "거칠게 만드는 것을 찾아.",
+              "기름과 스케이트 날은 줄여.",
+              "1, 3, 5야."
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "운동화 무늬, 모래 뿌리기, 미끄럼 방지 장갑이 **마찰력을 크게** 해."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "마찰력이 필요한 경우는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "자전거 브레이크로 바퀴를 멈출 때",
+                "기계 부품이 닳을 때",
+                "썰매가 눈 위를 미끄러질 때"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "마찰력 덕분에 되는 일을 찾아.",
+              "멈추는 데 필요해.",
+              "브레이크야."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "friction-bad"
+              }
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "**브레이크**는 마찰력으로 바퀴를 멈춰."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **비례로 예상하기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "기록표에서 마찰력은 도막 수에 비례했어. 나무판 위에 나무 도막 3개를 올리면 마찰력은 몇 N일까?",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "나무 도막이 움직이기 시작할 때 용수철저울의 눈금 (예시)",
+                "headers": [
+                  "면",
+                  "유리판",
+                  "나무판",
+                  "사포"
+                ],
+                "rows": [
+                  [
+                    "나무 도막 1개(N)",
+                    "0.6",
+                    "1.0",
+                    "1.8"
+                  ],
+                  [
+                    "나무 도막 2개(N)",
+                    "1.2",
+                    "2.0",
+                    "3.6"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "1개에 1.0 N이야.",
+              "3개면 3배야.",
+              "1.0 × 3"
+            ],
+            "tags": [
+              "data",
+              "pattern"
+            ],
+            "solution": "1.0 × 3 = **3** N이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "기록표에서 유리판 위 나무 도막 4개의 마찰력은 몇 N일까? (도막 수에 비례)",
+            "visual": {
+              "type": "visual",
+              "tool": "data-table",
+              "config": {
+                "caption": "나무 도막이 움직이기 시작할 때 용수철저울의 눈금 (예시)",
+                "headers": [
+                  "면",
+                  "유리판",
+                  "나무판",
+                  "사포"
+                ],
+                "rows": [
+                  [
+                    "나무 도막 1개(N)",
+                    "0.6",
+                    "1.0",
+                    "1.8"
+                  ],
+                  [
+                    "나무 도막 2개(N)",
+                    "1.2",
+                    "2.0",
+                    "3.6"
+                  ]
+                ]
+              }
+            },
+            "answer": {
+              "kind": "number",
+              "value": 2.4
+            },
+            "hints": [
+              "1개에 0.6 N이야.",
+              "4배야.",
+              "0.6 × 4"
+            ],
+            "tags": [
+              "data",
+              "pattern"
+            ],
+            "solution": "0.6 × 4 = **2.4** N이야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "같은 무게의 나무 도막을 세워서 끌면 눕혀서 끌 때보다 마찰력이 거의 같았어. 이 결과로 알 수 있는 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "마찰력은 접촉 면적과 거의 관계없다",
+                "마찰력은 접촉 면적에 비례한다",
+                "세우면 무게가 줄어든다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "무게와 면이 같아.",
+              "닿는 넓이만 달라.",
+              "넓이와는 관계없어."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "friction-area"
+              }
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "무게와 면이 같으면 **접촉 면적과 거의 관계없이** 마찰력이 같아."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ],
+    "preview": {
+      "md": "다음 개념에서 물이 물체를 위로 밀어 올리는 부력을 알아봐."
+    }
+  }
+}
