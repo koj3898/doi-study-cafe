@@ -5,7 +5,7 @@ import { FractionInput } from "@/components/ui/FractionInput";
 import { SignButton } from "@/components/ui/SignButton";
 import { MathText } from "@/components/ui/MathText";
 import type { Fraction, Problem } from "@/lib/content/types";
-import type { Response } from "@/lib/engine/grade";
+import { ESSAY_MAX_CHARS, essayLength, type Response } from "@/lib/engine/grade";
 
 type Props = { problem: Problem; disabled: boolean; onChange: (response: Response) => void };
 
@@ -35,7 +35,129 @@ export function AnswerInput({ problem, disabled, onChange }: Props) {
       return <OrderAnswer items={answer.items} disabled={disabled} onChange={onChange} />;
     case "match":
       return <MatchAnswer left={answer.left} right={answer.right} disabled={disabled} onChange={onChange} />;
+    case "text":
+      return <TextAnswer disabled={disabled} onChange={onChange} />;
+    case "highlight":
+      return <HighlightAnswer sentences={answer.sentences} disabled={disabled} onChange={onChange} />;
+    case "essay":
+      return <EssayAnswer minChars={answer.minChars} maxChars={answer.maxChars ?? ESSAY_MAX_CHARS} rubric={answer.rubric} frame={answer.frame} disabled={disabled} onChange={onChange} />;
   }
+}
+
+/** 짧은 답 (T155): 낱말이나 짧은 구절 한 줄 */
+function TextAnswer({ disabled, onChange }: { disabled: boolean; onChange: (r: Response) => void }) {
+  return (
+    <input
+      type="text"
+      aria-label="답"
+      disabled={disabled}
+      autoComplete="off"
+      maxLength={60}
+      placeholder="여기에 답을 써 봐"
+      className="h-16 w-full max-w-md rounded-xl border-2 border-line px-4 text-2xl font-bold"
+      onChange={(e) => onChange({ kind: "text", value: e.target.value })}
+    />
+  );
+}
+
+/** 근거 고르기 (T155): 근거가 되는 문장 카드를 누르면 형광펜처럼 칠해진다. 다시 누르면 지운다 */
+function HighlightAnswer({ sentences, disabled, onChange }: { sentences: string[]; disabled: boolean; onChange: (r: Response) => void }) {
+  const [selected, setSelected] = useState<number[]>([]);
+  const toggle = (i: number) => {
+    const next = selected.includes(i) ? selected.filter((x) => x !== i) : [...selected, i].sort((a, b) => a - b);
+    setSelected(next);
+    onChange({ kind: "highlight", selected: next });
+  };
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-lg text-ink-soft">🖍️ 근거가 되는 문장을 눌러 칠해 봐. 다시 누르면 지워져.</p>
+      <div className="flex flex-col gap-2" role="group" aria-label="문장 고르기">
+        {sentences.map((text, i) => {
+          const on = selected.includes(i);
+          return (
+            <button
+              key={i}
+              type="button"
+              role="checkbox"
+              aria-checked={on}
+              aria-label={`문장 ${i + 1}: ${text}`}
+              disabled={disabled}
+              onClick={() => toggle(i)}
+              className={`flex min-h-12 items-start gap-3 rounded-2xl border-2 px-4 py-3 text-left text-xl ${on ? "border-data bg-[#fff3b0] font-semibold" : "border-line bg-white"}`}
+            >
+              <span aria-hidden="true" className="shrink-0">{on ? "🖍️" : "▫️"}</span>
+              <span className="flex-1">{text}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/** 긴 글 (T155): 점수 없이 쓰고 스스로 점검한다. 글자 수를 보여 주고, 문장 틀이 있으면 위에 보인다 */
+function EssayAnswer({
+  minChars,
+  maxChars,
+  rubric,
+  frame,
+  disabled,
+  onChange,
+}: {
+  minChars: number;
+  maxChars: number;
+  rubric: string[];
+  frame?: string;
+  disabled: boolean;
+  onChange: (r: Response) => void;
+}) {
+  const [checked, setChecked] = useState<boolean[]>(rubric.map(() => false));
+  const [text, setText] = useState("");
+  const emit = (t: string, c: boolean[]) => onChange({ kind: "essay", text: t, checked: c });
+  const len = essayLength(text);
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-base text-ink-soft">🔒 이름·학교·사는 곳은 쓰지 않아요.</p>
+      {frame && (
+        <p className="rounded-xl bg-paper px-4 py-3 text-lg">
+          <span aria-hidden="true">🧱 </span>문장 틀: <span className="font-semibold">{frame}</span>
+        </p>
+      )}
+      <textarea
+        aria-label="내 글"
+        disabled={disabled}
+        rows={8}
+        maxLength={maxChars}
+        value={text}
+        onChange={(e) => {
+          setText(e.target.value);
+          emit(e.target.value, checked);
+        }}
+        placeholder="내 생각을 자유롭게 써 봐"
+        className="w-full rounded-xl border-2 border-line p-4 text-xl leading-relaxed"
+      />
+      <p className={`text-lg ${len >= minChars ? "text-success" : "text-ink-soft"}`} aria-live="polite">
+        {len >= minChars ? "✅" : "✏️"} {len}자 / {minChars}자 이상 써 보기
+      </p>
+      <p className="font-semibold">다 썼으면 스스로 확인해 봐</p>
+      {rubric.map((item, i) => (
+        <label key={i} className="flex min-h-12 items-center gap-3 text-lg">
+          <input
+            type="checkbox"
+            disabled={disabled}
+            checked={checked[i]}
+            onChange={() => {
+              const next = checked.map((v, j) => (j === i ? !v : v));
+              setChecked(next);
+              emit(text, next);
+            }}
+            className="size-7 accent-[var(--color-success)]"
+          />
+          <MathText md={item} className="flex-1" />
+        </label>
+      ))}
+    </div>
+  );
 }
 
 /** 순서 맞추기 (T113): 카드를 차례대로 누르면 위 줄에 번호와 함께 놓인다. 놓인 카드를 누르면 빠진다 */

@@ -7,7 +7,11 @@ export type Grade = "e4" | "e5" | "e6" | "m1" | "m2" | "m3" | "h1" | "h2" | "h3"
 /** 수학 4영역 + 과학 5영역 (T113) */
 export type MathDomain = "number-operation" | "change-relation" | "geometry-measurement" | "data-probability";
 export type ScienceDomain = "motion-energy" | "matter" | "life" | "earth-space" | "science-society";
-export type Domain = MathDomain | ScienceDomain;
+/** 국어 6영역 (T155, 2022 개정 국어과) */
+export type KoreanDomain = "listen-speak" | "reading" | "writing" | "grammar" | "literature" | "media";
+export type Domain = MathDomain | ScienceDomain | KoreanDomain;
+/** 노드 종류 (T155). theme 은 국어 생각 테마(논술형) 노드 */
+export type NodeKind = "concept" | "theme";
 /**
  * 학습 단계 키 (T113). 과학은 같은 키에 다른 이름을 붙이고 creative(창의 사고)를 하나 더 쓴다.
  * 수학: concept 개념 · principle 원리 · reallife 실생활 · apply 응용 · deepen 심화
@@ -19,9 +23,9 @@ export const ALL_STAGES: readonly StageName[] = ["concept", "principle", "realli
 /** 수학 단계 순서 (기본값) */
 export const STAGE_ORDER: readonly StageName[] = ["concept", "principle", "reallife", "apply", "deepen"];
 export const SCIENCE_STAGE_ORDER: readonly StageName[] = ["concept", "principle", "reallife", "apply", "creative", "deepen"];
-/** 과목의 단계 순서. 과학만 창의 사고 단계가 있다 */
+/** 과목의 단계 순서. 과학·국어는 creative 단계가 있다 (국어 T155) */
 export function stageOrderOf(subject: Subject | undefined): readonly StageName[] {
-  return subject === "science" ? SCIENCE_STAGE_ORDER : STAGE_ORDER;
+  return subject === "science" || subject === "korean" ? SCIENCE_STAGE_ORDER : STAGE_ORDER;
 }
 
 /** 영재 심화 트랙 층 (T11). 4층은 올림피아드 (T60, 단원마다 한 노드) */
@@ -36,7 +40,7 @@ export function tierOfStage(stage: string): GiftedTier | null {
   return m ? (Number(m[1]) as GiftedTier) : null;
 }
 
-/** 사고력 주제 태그. 앞 6개는 수학, 뒤 8개는 과학 탐구 기능 (T113) */
+/** 사고력 주제 태그. 앞 6개는 수학, 다음 8개는 과학 탐구 기능 (T113), 뒤 7개는 국어 (T155, infer 는 과학과 함께 씀) */
 export type ThinkingTag =
   | "number-theory"
   | "combinatorics"
@@ -51,7 +55,14 @@ export type ThinkingTag =
   | "infer"
   | "variables"
   | "model"
-  | "data";
+  | "data"
+  | "evaluate"
+  | "structure"
+  | "vocab"
+  | "grammar"
+  | "perspective"
+  | "argue"
+  | "create";
 export const THINKING_TAGS: readonly ThinkingTag[] = [
   "number-theory",
   "combinatorics",
@@ -67,6 +78,13 @@ export const THINKING_TAGS: readonly ThinkingTag[] = [
   "variables",
   "model",
   "data",
+  "evaluate",
+  "structure",
+  "vocab",
+  "grammar",
+  "perspective",
+  "argue",
+  "create",
 ];
 
 /** data-table: 실험 결과표 (T113 과학). 꺾은선 그래프는 coord-plane 의 xLabel·yLabel·polylines 로 그린다.
@@ -74,7 +92,9 @@ export const THINKING_TAGS: readonly ThinkingTag[] = [
 export type VisualTool = "fraction-bar" | "number-line" | "area-model" | "grid-figure" | "percent-graph" | "coord-plane" | "data-table" | "science-scene";
 export type VisualBlock = { type: "visual"; tool: VisualTool; config?: Record<string, unknown> };
 export type TextBlock = { type: "text"; md: string };
-export type IntroBlock = TextBlock | VisualBlock;
+/** 지문 (T155 국어): 문단마다 번호와 듣기 버튼. made 면 "공부를 위해 만든 이야기예요" */
+export type PassageBlock = { type: "passage"; title?: string; paragraphs: string[]; source?: string; made?: boolean };
+export type IntroBlock = TextBlock | VisualBlock | PassageBlock;
 
 /** signed: 음수도 답할 수 있게 입력칸에 부호(+/−) 버튼을 둔다 (T41). 답이 양수여도 같은 단원이면 함께 켠다. */
 export type NumberAnswer = { kind: "number"; value: number; signed?: boolean };
@@ -98,9 +118,15 @@ export type NumberSetAnswer = { kind: "number-set"; values: number[]; exact?: bo
 export type OrderAnswer = { kind: "order"; items: string[]; correct: number[] };
 /** 짝 맞추기 (T113): left[i] 의 짝은 right[correct[i]] */
 export type MatchAnswer = { kind: "match"; left: string[]; right: string[]; correct: number[] };
-export type Answer = NumberAnswer | FractionAnswer | ChoiceAnswer | FractionSetAnswer | RuleAnswer | SelfCheckAnswer | NumberSetAnswer | OrderAnswer | MatchAnswer;
+/** 짧은 답 (T155): 띄어쓰기·앞뒤 공백·끝 문장 부호를 빼고 accept 중 하나와 같으면 정답 */
+export type TextAnswer = { kind: "text"; accept: string[] };
+/** 근거 고르기 (T155): sentences 중 correct 묶음을 고른다 */
+export type HighlightAnswer = { kind: "highlight"; sentences: string[]; correct: number[] };
+/** 긴 글 (T155): 점수 없이 스스로 점검. minChars 보다 짧으면 입력 안내. frame 은 문장 틀 */
+export type EssayAnswer = { kind: "essay"; minChars: number; maxChars?: number; rubric: string[]; frame?: string };
+export type Answer = TextAnswer | HighlightAnswer | EssayAnswer | NumberAnswer | FractionAnswer | ChoiceAnswer | FractionSetAnswer | RuleAnswer | SelfCheckAnswer | NumberSetAnswer | OrderAnswer | MatchAnswer;
 
-export type ProblemType = "number" | "fraction" | "choice" | "multi-answer" | "explain" | "create" | "order" | "match";
+export type ProblemType = "number" | "fraction" | "choice" | "multi-answer" | "explain" | "create" | "order" | "match" | "text" | "highlight" | "essay";
 
 export type Problem = {
   id: string;
@@ -122,7 +148,8 @@ export type Stage = {
   pass: { minCorrect: number; of: number; optional?: boolean };
 };
 
-/** story: 재미난 과학 이야기 (T113). person 은 과학에서 과학자의 어린 시절, field 는 실생활 속 과학 */
+/** story: 재미난 과학 이야기 (T113). person 은 과학에서 과학자의 어린 시절, field 는 실생활 속 과학.
+ * 국어(T155): person 작가 이야기, history 낱말의 역사, field 생활 속 국어, puzzle 낱말 퍼즐, story 오늘의 생각 질문 */
 export type BreakCardType = "history" | "person" | "field" | "puzzle" | "story";
 
 export type BreakCard = {
@@ -152,11 +179,13 @@ export type ConceptNode = {
   subject: Subject;
   grade: Grade;
   domain: Domain;
+  /** 없으면 concept. theme 은 국어 생각 테마 노드 (T155) */
+  kind?: NodeKind;
   title: string;
   summary: string;
   prerequisites: string[];
   estimatedMinutes: number;
-  /** creative(창의 사고)는 과학 노드에만 있다 (T113) */
+  /** creative 는 과학(창의 사고)·국어(내 생각 쓰기 / 반대편 생각) 노드에만 있다 (T113, T155) */
   stages: Record<Exclude<StageName, "creative">, Stage> & { creative?: Stage };
   breakCards?: BreakCard[];
   misconceptions?: Misconception[];

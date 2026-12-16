@@ -81,7 +81,7 @@ function NodeSheet({ node, readOnly, onClose }: { node: MapNode; readOnly: boole
   const l = look(node);
   const action = readOnly ? null : nodeAction(node);
   const opened = node.status === "locked" ? 0 : Math.max(node.stagesDone, node.stages.indexOf(node.currentStage));
-  const labels = stageLabels(node.subject);
+  const labels = stageLabels(node.subject, node.kind);
   return (
     <div role="dialog" aria-modal="true" aria-label={node.title} className="fixed inset-0 z-20 flex items-end justify-center bg-ink/30" onClick={onClose}>
       <div className="flex w-full max-w-3xl flex-col gap-5 rounded-t-[var(--radius-card)] bg-paper p-8" onClick={(e) => e.stopPropagation()}>

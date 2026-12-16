@@ -1,11 +1,11 @@
-import type { ConceptNode, StageName, Subject } from "@/lib/content/types";
+import type { ConceptNode, NodeKind, StageName, Subject } from "@/lib/content/types";
 import type { AdaptivePlan } from "@/lib/assess/adjust";
 import type { NodeProgress, TodayPlan } from "@/lib/engine/mastery";
 
 export type CardKind = "resume" | "new" | "review" | "challenge" | "gifted";
 
 /** subject: 단계 이름을 과목에 맞게 보이려고 둔다 (T113) */
-export type HomeCard = { kind: CardKind; nodeId: string; title: string; summary: string; stage?: StageName; tier?: number; subject?: Subject };
+export type HomeCard = { kind: CardKind; nodeId: string; title: string; summary: string; stage?: StageName; tier?: number; subject?: Subject; nodeKind?: NodeKind };
 
 /** 카드를 눌렀을 때 갈 주소. 이어 하기는 멈춘 단계부터, 영재 트랙은 그 층으로 */
 export function cardHref(card: HomeCard): string {
@@ -17,7 +17,7 @@ export function cardHref(card: HomeCard): string {
 export function withResume(cards: HomeCard[], resume: NodeProgress | undefined, nodes: ConceptNode[]): HomeCard[] {
   const node = resume ? nodes.find((n) => n.id === resume.nodeId) : undefined;
   if (!resume || !node) return cards;
-  const card: HomeCard = { kind: "resume", nodeId: node.id, title: node.title, summary: node.summary, stage: resume.currentStage, subject: node.subject };
+  const card: HomeCard = { kind: "resume", nodeId: node.id, title: node.title, summary: node.summary, stage: resume.currentStage, subject: node.subject, ...(node.kind ? { nodeKind: node.kind } : {}) };
   return [card, ...cards.filter((c) => c.nodeId !== node.id)];
 }
 

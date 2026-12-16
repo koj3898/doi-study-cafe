@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnswerInput } from "@/components/learn/AnswerInput";
+import { IntroBlocks } from "@/components/learn/IntroBlocks";
 import { RewardSummaryView } from "@/components/rewards/RewardSummaryView";
 import { BigButton } from "@/components/ui/BigButton";
 import { Card } from "@/components/ui/Card";
@@ -12,7 +13,7 @@ import { FeedbackBubble } from "@/components/ui/FeedbackBubble";
 import { ListenButton } from "@/components/ui/ListenButton";
 import { MathText } from "@/components/ui/MathText";
 import { VisualRenderer } from "@/components/visual/VisualRenderer";
-import { giftedStage, type ConceptNode, type GiftedTier, type GiftedTierData } from "@/lib/content/types";
+import { giftedStage, type ConceptNode, type GiftedTier, type GiftedTierData, type PassageBlock } from "@/lib/content/types";
 import { grade, type GradeResult, type Response } from "@/lib/engine/grade";
 import { HINT_EMPHASIS_AFTER } from "@/lib/learn/session";
 import { TAG_LABEL, TIER_LABEL, canShowSolution, tierPassed } from "@/lib/learn/gifted";
@@ -112,16 +113,7 @@ export function GiftedSession({ node, tier, data, store, afterSave }: Props) {
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 p-6">
         {header}
         <Card className="flex flex-1 flex-col gap-6">
-          {data.intro.map((b, i) =>
-            b.type === "text" ? (
-              <div key={i} className="flex items-start gap-3">
-                <MathText md={b.md} className="flex-1 text-xl" />
-                <ListenButton text={b.md} />
-              </div>
-            ) : (
-              <VisualRenderer key={i} block={b} />
-            ),
-          )}
+          <IntroBlocks blocks={data.intro} />
           <p className="text-lg text-ink-soft">
             문제 {data.problems.length}개 중 {data.pass.minCorrect}개를 해결하면 통과야. 시간은 얼마나 걸려도 괜찮아.
           </p>
@@ -178,6 +170,8 @@ export function GiftedSession({ node, tier, data, store, afterSave }: Props) {
       {header}
       <div className="grid flex-1 grid-cols-1 gap-6 lg:grid-cols-[55fr_45fr]">
         <Card className="flex flex-col gap-4">
+          {/* 국어 영재 문제(T155)는 긴 지문을 보며 푼다 */}
+          {data.intro.some((b) => b.type === "passage") && <IntroBlocks blocks={data.intro.filter((b): b is PassageBlock => b.type === "passage")} />}
           {problem.visual && <VisualRenderer key={problem.id} block={problem.visual} />}
           <ScratchPad />
         </Card>
