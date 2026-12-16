@@ -27,7 +27,7 @@ export function Passage({ block }: { block: PassageBlock }) {
         ))}
       </ol>
       {(block.made || block.source) && (
-        <p className="text-base text-ink-soft">
+        <p className="text-lg text-ink-soft">
           {block.made && "✏️ 공부를 위해 만든 이야기예요."}
           {block.made && block.source && " "}
           {block.source && <>출처: {block.source}</>}

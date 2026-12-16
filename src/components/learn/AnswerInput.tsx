@@ -117,7 +117,7 @@ function EssayAnswer({
   const len = essayLength(text);
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-base text-ink-soft">🔒 이름·학교·사는 곳은 쓰지 않아요.</p>
+      <p className="text-lg text-ink-soft">🔒 이름·학교·사는 곳은 쓰지 않아요.</p>
       {frame && (
         <p className="rounded-xl bg-paper px-4 py-3 text-lg">
           <span aria-hidden="true">🧱 </span>문장 틀: <span className="font-semibold">{frame}</span>
