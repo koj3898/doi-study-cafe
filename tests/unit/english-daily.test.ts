@@ -80,6 +80,13 @@ describe("간격 복습 상자 (T242)", () => {
     expect(s.get("mom")).toEqual({ box: 1, last: "2026-12-02" });
   });
 
+  it("같은 날 같은 단어는 처음 기록만 센다 (다시 보낸 제출이 상자를 여러 칸 올리지 않는다)", () => {
+    const once = [row("2026-12-01", [{ word: "dad", correct: true }])];
+    const twice = [...once, { created_at: "2026-12-01T11:00:00Z", items: [{ word: "dad", correct: true }] }];
+    expect(wordStates(twice).get("dad")).toEqual(wordStates(once).get("dad"));
+    expect(wordStates([...twice, row("2026-12-02", [{ word: "dad", correct: true }])]).get("dad")?.box).toBe(2);
+  });
+
   it("상자 5를 넘지 않고, 다시 볼 날은 1·2·4·7·14일 뒤", () => {
     const days = Array.from({ length: 7 }, (_, i) => addDays("2026-11-01", i * 15));
     const s = wordStates(days.map((d) => row(d, [{ word: "dad", correct: true }])));

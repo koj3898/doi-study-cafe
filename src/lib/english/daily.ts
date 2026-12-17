@@ -75,7 +75,7 @@ export function wordPool(nodes: ConceptNode[]): DailyWord[] {
 export type DailyRow = { items: unknown; created_at: string };
 export type WordState = { box: number; last: string };
 
-/** 기록으로 단어마다 상자와 마지막으로 본 날을 계산한다. 그날 그 단어 문제를 모두 맞히면 한 칸 올라가고, 하나라도 틀리면 상자 1 */
+/** 기록으로 단어마다 상자와 마지막으로 본 날을 계산한다. 그날 그 단어 문제를 모두 맞히면 한 칸 올라가고, 하나라도 틀리면 상자 1. 하루에 한 번만 센다 */
 export function wordStates(rows: DailyRow[], timeZone = TIME_ZONE): Map<string, WordState> {
   const states = new Map<string, WordState>();
   for (const row of [...rows].sort((a, b) => a.created_at.localeCompare(b.created_at))) {
@@ -88,6 +88,8 @@ export function wordStates(rows: DailyRow[], timeZone = TIME_ZONE): Map<string, 
     }
     for (const [key, passed] of byWord) {
       const prev = states.get(key);
+      // 같은 날 같은 단어는 처음 기록만 센다(다시 보낸 제출·다른 탭에서 낸 제출이 상자를 여러 칸 올리지 않게)
+      if (prev?.last === day) continue;
       states.set(key, { box: passed ? Math.min(BOX_DAYS.length, (prev?.box ?? 0) + 1) : 1, last: day });
     }
   }
