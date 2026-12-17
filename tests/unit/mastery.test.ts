@@ -118,7 +118,7 @@ describe("completeStage", () => {
   });
   it("응용을 못 넘긴 채 뒤 단계를 통과해도 이어 하기 위치는 응용에 머문다 (T254)", () => {
     const sci = ["concept", "principle", "reallife", "apply", "creative", "deepen"] as const;
-    let p = { ...newProgress("n", true), currentStage: "apply" as const, mastery: 100 };
+    let p: NodeProgress = { ...newProgress("n", true), currentStage: "apply", mastery: 100 };
     p = completeStage(p, "apply", false, T0, sci);
     p = completeStage(p, "creative", true, T0, sci);
     expect(p.currentStage).toBe("apply");
@@ -129,7 +129,7 @@ describe("completeStage", () => {
     expect(p.status).toBe("mastered");
   });
   it("앞 단계를 못 넘기면 뒤 단계를 통과해도 그 단계에 머문다 (수학) (T254)", () => {
-    let p = { ...newProgress("n", true), currentStage: "principle" as const };
+    let p: NodeProgress = { ...newProgress("n", true), currentStage: "principle" };
     p = completeStage(p, "principle", false, T0);
     p = completeStage(p, "reallife", true, T0);
     expect(p.currentStage).toBe("principle");
