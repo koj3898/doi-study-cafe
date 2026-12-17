@@ -67,7 +67,7 @@ test("T112 과목 탭 → 학교급: 중등을 고르면 중등 기준으로 보
   await page.goto("/");
   const subjects = page.getByRole("navigation", { name: "과목" });
   await expect(subjects.getByRole("button", { name: "수학" })).toHaveAttribute("aria-pressed", "true");
-  await expect(subjects.getByRole("button", { name: "영어: 준비 중" })).toBeDisabled();
+  await expect(subjects.getByRole("button", { name: "영어", exact: true })).toBeEnabled();
   const schools = page.getByRole("navigation", { name: "학교급" });
   await expect(schools.getByRole("button", { name: "초등" })).toHaveAttribute("aria-pressed", "true");
   await expect(schools.getByRole("button", { name: "고등: 준비 중" })).toBeDisabled();
