@@ -39,7 +39,8 @@ const EXPECTED: Record<string, unknown> = {
     "My mom is a doctor. She helps sick people."
   ],
   "en.e6.dream.jobs/r3": [
-    "chef"
+    "chef",
+    "cook"
   ],
   "en.e6.dream.jobs/a1": [
     "과학자"
@@ -481,7 +482,8 @@ const EXPECTED: Record<string, unknown> = {
     "scientist"
   ],
   "en.e6.ut.dream/r2-04": [
-    "chef"
+    "chef",
+    "cook"
   ],
   "en.e6.ut.dream/r2-05": [
     "I want to be a pilot."
