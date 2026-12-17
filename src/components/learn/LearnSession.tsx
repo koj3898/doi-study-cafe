@@ -11,11 +11,11 @@ import { ListenButton } from "@/components/ui/ListenButton";
 import { StudyTimer } from "./StudyTimer";
 import { MathText } from "@/components/ui/MathText";
 import { StageStepper } from "@/components/ui/StageStepper";
-import { SCIENCE_BREAK_LABEL, stageLabels } from "@/lib/content/stage-labels";
+import { breakLabelOf, stageLabels } from "@/lib/content/stage-labels";
 import { VisualRenderer } from "@/components/visual/VisualRenderer";
 import { applyAllFirstTry, misconceptionJustRepeated, type AdjustKind } from "@/lib/assess/adjust";
 import { fill, pickNodeFeedback, type FeedbackText, type SessionAttempt } from "@/lib/assess/feedback";
-import { stagesOf, type ConceptNode, type IntroBlock, type StageName, type VisualBlock } from "@/lib/content/types";
+import { stagesOf, type ConceptNode, type PassageBlock, type StageName, type VisualBlock } from "@/lib/content/types";
 import type { NodeProgress } from "@/lib/engine/mastery";
 import { reachableStages } from "@/lib/learn/tools";
 import { grade, type Response } from "@/lib/engine/grade";
@@ -24,6 +24,7 @@ import { localProgressStore, type ProgressStore } from "@/lib/progress/store";
 import type { RewardSummary } from "@/lib/rewards/server";
 import { RewardSummaryView } from "@/components/rewards/RewardSummaryView";
 import { AnswerInput } from "./AnswerInput";
+import { IntroBlocks } from "./IntroBlocks";
 
 type Props = {
   node: ConceptNode;
@@ -43,23 +44,6 @@ type Props = {
   /** 자동 조정이 일어났을 때 (기록용) */
   onAdjust?: (kind: AdjustKind, detail?: string) => void;
 };
-
-function IntroBlocks({ blocks }: { blocks: IntroBlock[] }) {
-  return (
-    <div className="flex flex-col gap-5">
-      {blocks.map((b, i) =>
-        b.type === "text" ? (
-          <div key={i} className="flex items-start gap-3">
-            <MathText md={b.md} className="flex-1 text-xl" />
-            <ListenButton text={b.md} />
-          </div>
-        ) : (
-          <VisualRenderer key={i} block={b} />
-        ),
-      )}
-    </div>
-  );
-}
 
 export function LearnSession({ node, store = localProgressStore, afterSave, startStage, progress, feedbackText, autoAdjust = false, prereq, onAdjust }: Props) {
   const [state, dispatch] = useReducer(
@@ -81,7 +65,7 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
 
   const stage = stageName(state);
   const stageData = node.stages[stage] ?? node.stages.concept;
-  const labels = stageLabels(node.subject);
+  const labels = stageLabels(node.subject, node.kind);
   const problem = currentProblem(node, state);
   const pState = problem ? state.problems[problem.id] : undefined;
 
@@ -120,7 +104,7 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
 
   const next = () => {
     const outcome = stageOutcome(node, state, reduce(node, state, { type: "next" }));
-    if (outcome) void store.completeStage({ nodeId: node.id, ...outcome, subject: node.subject });
+    if (outcome) void store.completeStage({ nodeId: node.id, ...outcome, subject: node.subject, ...(node.kind ? { kind: node.kind } : {}) });
     setMisCard(null);
     if (outcome && adjustOn) {
       // 두 라운드 모두 통과 못 함 → 선수 개념 복습 추천
@@ -141,6 +125,7 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
           reachable={reachableStages(progress, state, state.order)}
           order={state.order}
           subject={node.subject}
+          kind={node.kind}
           onSelect={(s) => {
             dispatch({ type: "goto-stage", stage: s });
             resetInput();
@@ -246,9 +231,11 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
         <div className="grid flex-1 grid-cols-1 gap-6 lg:grid-cols-[55fr_45fr]">
           <Card className="flex flex-col gap-5">
             {state.round === 2 && <p className="font-semibold text-retry">틀렸던 문제를 한 번 더 풀어 보자!</p>}
+            {/* 지문(T155)은 문제를 푸는 동안 왼쪽 칸에 그대로 남는다 */}
+            {stageData.intro.some((b) => b.type === "passage") && <IntroBlocks blocks={stageData.intro.filter((b): b is PassageBlock => b.type === "passage")} />}
             {problem.visual ? (
               <VisualRenderer key={`${state.round}-${problem.id}`} block={problem.visual} />
-            ) : stageData.intro.some((b) => b.type === "visual") ? (
+            ) : stageData.intro.some((b) => b.type === "passage") ? null : stageData.intro.some((b) => b.type === "visual") ? (
               <IntroBlocks blocks={stageData.intro.filter((b): b is VisualBlock => b.type === "visual")} />
             ) : (
               <IntroBlocks blocks={stageData.intro} />
@@ -338,7 +325,7 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
       {state.phase === "break" && state.pendingBreaks[0] && (
         <Card className="flex flex-1 flex-col gap-6">
           <p className="text-lg font-semibold text-change">☕ 쉬어가기</p>
-          {node.subject === "science" && <p className="-mt-4 text-lg font-semibold">{SCIENCE_BREAK_LABEL[state.pendingBreaks[0].type]}</p>}
+          {breakLabelOf(node.subject, state.pendingBreaks[0].type) && <p className="-mt-4 text-lg font-semibold">{breakLabelOf(node.subject, state.pendingBreaks[0].type)}</p>}
           <h2 className="text-2xl font-bold">{state.pendingBreaks[0].title}</h2>
           <div className="flex items-start gap-3">
             <MathText md={state.pendingBreaks[0].md} className="flex-1 text-xl" />

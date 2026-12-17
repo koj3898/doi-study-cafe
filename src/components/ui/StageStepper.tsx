@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { STAGE_ORDER, type StageName, type Subject } from "@/lib/content/types";
+import { STAGE_ORDER, type NodeKind, type StageName, type Subject } from "@/lib/content/types";
 import { stageLabels } from "@/lib/content/stage-labels";
 
 /** 수학 단계 이름표 (과목별 이름은 stageLabel(stage, subject)) */
@@ -16,11 +16,13 @@ type Props = {
   /** 노드의 단계 순서와 과목 (T113: 과학은 6단계, 이름이 다르다). 없으면 수학 5단계 */
   order?: readonly StageName[];
   subject?: Subject;
+  /** 노드 종류 (T155 국어 생각 테마는 단계 이름이 다르다) */
+  kind?: NodeKind;
 };
 
 /** 단계 진행 표시. 통과 단계는 체크, 현재 단계는 강조. reachable 을 주면 지나온 단계를 눌러 다시 시작할 수 있다. */
-export function StageStepper({ current, passed, reachable, onSelect, order = STAGE_ORDER, subject }: Props) {
-  const labels = stageLabels(subject);
+export function StageStepper({ current, passed, reachable, onSelect, order = STAGE_ORDER, subject, kind }: Props) {
+  const labels = stageLabels(subject, kind);
   const listRef = useRef<HTMLOListElement>(null);
   // 좁은 화면에서 옆으로 밀리는 경우 지금 단계가 보이게 한다
   useEffect(() => {

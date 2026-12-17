@@ -74,6 +74,11 @@ export function publicAnswer(a: Answer): Answer {
       return { kind: "order", items: a.items, correct: [] };
     case "match":
       return { kind: "match", left: a.left, right: a.right, correct: [] };
+    // 짧은 답·근거 고르기 (T155): 정답 낱말과 정답 문장 번호는 빼고, 문장 카드만 보낸다
+    case "text":
+      return { kind: "text", accept: [] };
+    case "highlight":
+      return { kind: "highlight", sentences: a.sentences, correct: [] };
     default:
       return a;
   }
@@ -117,6 +122,10 @@ export function answerText(p: UnitTestProblem): string {
       return a.correct.map((i) => a.items[i]).join(" → ");
     case "match":
       return a.left.map((l, i) => `${l} - ${a.right[a.correct[i]]}`).join(", ");
+    case "text":
+      return a.accept[0] ?? "";
+    case "highlight":
+      return a.correct.map((i) => a.sentences[i]).join(" / ");
     default:
       return "";
   }

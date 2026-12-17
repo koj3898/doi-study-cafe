@@ -154,7 +154,7 @@ function HomeScreenBody({ data, together = false }: { data: HomeData; together?:
                     <span className="text-lg text-ink-soft">{card.summary}</span>
                     {card.kind === "resume" && card.stage && (
                       <span className="mt-auto text-lg font-semibold text-brand-dark">
-                        {stageLabel(card.stage, card.subject).icon} {stageLabel(card.stage, card.subject).label} 단계부터
+                        {stageLabel(card.stage, card.subject, card.nodeKind).icon} {stageLabel(card.stage, card.subject, card.nodeKind).label} 단계부터
                       </span>
                     )}
                     {card.kind === "gifted" && card.tier && (

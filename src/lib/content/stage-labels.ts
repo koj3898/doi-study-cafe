@@ -1,4 +1,4 @@
-import type { BreakCardType, StageName, Subject } from "./types";
+import type { BreakCardType, NodeKind, StageName, Subject } from "./types";
 
 export type StageLabel = { label: string; icon: string };
 
@@ -22,12 +22,34 @@ const SCIENCE: Record<StageName, StageLabel> = {
   deepen: { label: "더 생각해 보기", icon: "🧭" },
 };
 
-/** 과목에 맞는 단계 이름표. 과목을 모르면 수학 이름 */
-export function stageLabels(subject?: Subject): Record<StageName, StageLabel> {
-  return subject === "science" ? SCIENCE : MATH;
+/** 국어 개념 노드 단계 이름 (T155) */
+const KOREAN: Record<StageName, StageLabel> = {
+  concept: { label: "기본 개념", icon: "🌱" },
+  principle: { label: "원리", icon: "⚙️" },
+  reallife: { label: "실제 글 읽기", icon: "📖" },
+  apply: { label: "응용", icon: "🧩" },
+  creative: { label: "내 생각 쓰기", icon: "✍️" },
+  deepen: { label: "더 생각해 보기", icon: "🧭" },
+};
+
+/** 국어 생각 테마(논술형) 노드 단계 이름 (T155) */
+const KOREAN_THEME: Record<StageName, StageLabel> = {
+  concept: { label: "읽고 확인", icon: "📰" },
+  principle: { label: "쟁점 찾기", icon: "🔎" },
+  reallife: { label: "근거 나누기", icon: "⚖️" },
+  apply: { label: "내 생각 쓰기", icon: "✍️" },
+  creative: { label: "반대편 생각", icon: "🔄" },
+  deepen: { label: "예시 글 견주기", icon: "🪞" },
+};
+
+/** 과목(과 노드 종류)에 맞는 단계 이름표. 과목을 모르면 수학 이름 */
+export function stageLabels(subject?: Subject, kind?: NodeKind): Record<StageName, StageLabel> {
+  if (subject === "science") return SCIENCE;
+  if (subject === "korean") return kind === "theme" ? KOREAN_THEME : KOREAN;
+  return MATH;
 }
 
-export const stageLabel = (stage: StageName, subject?: Subject): StageLabel => stageLabels(subject)[stage];
+export const stageLabel = (stage: StageName, subject?: Subject, kind?: NodeKind): StageLabel => stageLabels(subject, kind)[stage];
 
 /** 과학 쉬어가기 카드 종류 이름 (T113). 수학 카드는 지금처럼 "쉬어가기"만 보인다 */
 export const SCIENCE_BREAK_LABEL: Record<BreakCardType, string> = {
@@ -37,3 +59,19 @@ export const SCIENCE_BREAK_LABEL: Record<BreakCardType, string> = {
   history: "📜 과학의 역사",
   puzzle: "🧩 생각 퍼즐",
 };
+
+/** 국어 쉬어가기 카드 종류 이름 (T155) */
+export const KOREAN_BREAK_LABEL: Record<BreakCardType, string> = {
+  person: "✒️ 작가 이야기",
+  history: "📜 낱말의 역사",
+  field: "🏠 생활 속 국어",
+  puzzle: "🧩 낱말 퍼즐",
+  story: "💭 오늘의 생각 질문",
+};
+
+/** 과목별 쉬어가기 카드 종류 이름. 수학은 없음(지금처럼 "쉬어가기"만) */
+export function breakLabelOf(subject: Subject | undefined, type: BreakCardType): string | null {
+  if (subject === "science") return SCIENCE_BREAK_LABEL[type];
+  if (subject === "korean") return KOREAN_BREAK_LABEL[type];
+  return null;
+}

@@ -10,6 +10,7 @@ export const FEEDBACK_TEXT: Record<FeedbackKey, { icon: string; text: string; to
   "not-mixed": { icon: "🔢", text: "대분수로 바르게 써 볼까? 분수 부분은 분모보다 작아야 해.", tone: "info" },
   wrong: { icon: "🌱", text: "아깝다! 다시 해 볼까?", tone: "retry" },
   "self-check": { icon: "📝", text: "기준표를 보고 스스로 확인해 보자.", tone: "info" },
+  "too-short": { icon: "✍️", text: "좋은 시작이야! 조금만 더 써 볼까?", tone: "info" },
 };
 
 const toneClass = {

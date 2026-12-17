@@ -37,7 +37,7 @@ const depthP = (step: number, dp: number, p0: number, depth: number) => p0 + (de
 const LAW: Record<string, string> = {
   "열기구가 떠오른다": "온도", "높은 산에서 과자 봉지가 부푼다": "압력", "찌그러진 탁구공이 뜨거운 물에서 펴진다": "온도", "찌그러진 탁구공을 뜨거운 물에 넣으면 펴진다": "온도",
   "잠수부의 공기 방울이 올라가며 커진다": "압력", "겨울에 풍선이 쭈그러든다": "온도", "입구를 막은 주사기를 누르면 부피가 준다": "압력",
-  "여름에 자동차 타이어가 팽팽해진다": "온도", "공기를 넣을수록 타이어가 단단해진다": "입자 수",
+  "공기를 넣을수록 타이어가 단단해진다": "입자 수",
 };
 const law = (x: string) => { if (x in LAW) return LAW[x]; throw new Error(`사실 표에 없는 현상: ${x}`); };
 const LAW_NAME: Record<string, string> = { 압력: "압력과 부피의 관계", 온도: "온도와 부피의 관계", "입자 수": "입자 수와 압력의 관계" };

@@ -8,11 +8,13 @@ import { StageStepper } from "@/components/ui/StageStepper";
 import type { FeedbackKey } from "@/lib/engine/grade";
 import { VisualRenderer } from "@/components/visual/VisualRenderer";
 import { loadNode } from "@/lib/content/loader";
-import type { VisualBlock } from "@/lib/content/types";
+import type { PassageBlock, VisualBlock } from "@/lib/content/types";
 import { FractionDemo } from "./FractionDemo";
 import { SignedDemo } from "./SignedDemo";
 import { ScienceDemo } from "./ScienceDemo";
 import scienceSample from "../../../../content/meta/science-ui-sample.json";
+import koreanSample from "../../../../content/meta/korean-ui-sample.json";
+import { IntroBlocks } from "@/components/learn/IntroBlocks";
 import { SCIENCE_STAGE_ORDER, type Problem } from "@/lib/content/types";
 
 export const metadata = { title: "UI 견본 | DOI STUDY CAFE" };
@@ -158,6 +160,21 @@ export default function UiGallery() {
         </Card>
         <Card data-testid="demo-science-scene">
           <VisualRenderer block={scienceSample.scene as VisualBlock} />
+        </Card>
+      </Section>
+
+      <Section title="국어 (T155): 단계 표시줄, 지문, 짧은 답·근거 고르기·긴 글">
+        <Card data-testid="korean-stepper">
+          <StageStepper current="reallife" passed={["concept", "principle"]} order={SCIENCE_STAGE_ORDER} subject="korean" />
+        </Card>
+        <Card data-testid="korean-theme-stepper">
+          <StageStepper current="apply" passed={["concept", "principle", "reallife"]} order={SCIENCE_STAGE_ORDER} subject="korean" kind="theme" />
+        </Card>
+        <Card data-testid="demo-passage">
+          <IntroBlocks blocks={[koreanSample.passage as PassageBlock]} />
+        </Card>
+        <Card>
+          <ScienceDemo prefix="korean" problems={[koreanSample.text, koreanSample.highlight, koreanSample.essay] as Problem[]} />
         </Card>
       </Section>
 

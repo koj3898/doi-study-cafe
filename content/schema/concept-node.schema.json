@@ -58,7 +58,19 @@
         "matter",
         "life",
         "earth-space",
-        "science-society"
+        "science-society",
+        "listen-speak",
+        "reading",
+        "writing",
+        "grammar",
+        "literature",
+        "media"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "concept",
+        "theme"
       ]
     },
     "title": {
@@ -202,6 +214,38 @@
         }
       }
     },
+    "passageBlock": {
+      "type": "object",
+      "required": [
+        "type",
+        "paragraphs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "passage"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "paragraphs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "made": {
+          "type": "boolean"
+        }
+      }
+    },
     "stage": {
       "type": "object",
       "required": [
@@ -220,6 +264,9 @@
               },
               {
                 "$ref": "#/$defs/visual"
+              },
+              {
+                "$ref": "#/$defs/passageBlock"
               }
             ]
           }
@@ -276,7 +323,10 @@
             "explain",
             "create",
             "order",
-            "match"
+            "match",
+            "text",
+            "highlight",
+            "essay"
           ]
         },
         "prompt": {
@@ -328,7 +378,14 @@
               "infer",
               "variables",
               "model",
-              "data"
+              "data",
+              "evaluate",
+              "structure",
+              "vocab",
+              "grammar",
+              "perspective",
+              "argue",
+              "create"
             ]
           },
           "minItems": 1,
@@ -582,6 +639,93 @@
               "maxItems": 5
             }
           }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "accept"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "text"
+            },
+            "accept": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "sentences",
+            "correct"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "highlight"
+            },
+            "sentences": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 2,
+              "maxItems": 8
+            },
+            "correct": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "minChars",
+            "rubric"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "essay"
+            },
+            "minChars": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maxChars": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2000
+            },
+            "rubric": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "frame": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         }
       ]
     },
@@ -676,6 +820,9 @@
               },
               {
                 "$ref": "#/$defs/visual"
+              },
+              {
+                "$ref": "#/$defs/passageBlock"
               }
             ]
           }
@@ -753,7 +900,10 @@
       "if": {
         "properties": {
           "subject": {
-            "const": "science"
+            "enum": [
+              "science",
+              "korean"
+            ]
           }
         },
         "required": [
@@ -782,6 +932,25 @@
                 "creative"
               ]
             }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "theme"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subject": {
+            "const": "korean"
           }
         }
       }

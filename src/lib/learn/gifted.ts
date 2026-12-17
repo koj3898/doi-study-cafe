@@ -24,6 +24,13 @@ export const TAG_LABEL: Record<ThinkingTag, string> = {
   variables: "변인 통제",
   model: "모형",
   data: "자료 해석",
+  evaluate: "평가와 비판",
+  structure: "글의 짜임",
+  vocab: "어휘",
+  grammar: "어법",
+  perspective: "관점",
+  argue: "논증",
+  create: "창의 표현",
 };
 
 export function parseTier(raw: string | null | undefined): GiftedTier | undefined {

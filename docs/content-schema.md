@@ -32,7 +32,7 @@ content/
 1. `src/lib/content/catalog.ts` 의 `SUBJECTS` 에서 그 과목을 `active: true` 로 바꾼다(목록에 없으면 `types.ts` 의 `Subject` 와 스키마 `subject` 에 먼저 추가).
 2. `content/<과목>/<학교급>/<학년>/<단원 폴더>/` 에 노드를 둔다. 불러오기 코드는 고치지 않아도 된다.
 3. 노드 ID 첫 칸은 과목 약자로 정한다(수학 `m`, 과학 `s`). 다른 과목은 명세에서 정한다.
-4. 영역(`domain`)과 단계 순서는 과목마다 명세로 먼저 정한다. 과학은 아래 "과학 노드 (T113)".
+4. 영역(`domain`)과 단계 순서는 과목마다 명세로 먼저 정한다. 과학은 아래 "과학 노드 (T113)", 국어는 "국어 노드 (T155)".
 
 ## 과학 노드 (T113)
 
@@ -48,6 +48,18 @@ content/
 - 과학 노드마다 기본 개념·원리·탐구 소개에 장면 그림을 하나 이상 두고, 노드 전체에 장면 그림 5개 이상, 단원마다 넘겨 보는 과정 그림 하나 이상을 둔다(보호자 2026-12-15 "시각적 자료도 충분히"). 문제에 붙이는 그림은 상황만 보여 주고 정답을 그려 넣지 않는다.
 - 집에서 해 볼 활동은 안전한 생활 재료만 쓰고 필요하면 "보호자와 함께"를 적는다. 불·산·염기를 쓰는 실험은 화면 속 결과로만 다룬다.
 
+## 국어 노드 (T155)
+
+- 폴더: `content/korean/<학교급>/<학년>/<단원 폴더>/`, ID 예: `k.e5.summary.main-sentence`.
+- 영역: `listen-speak` 듣기·말하기, `reading` 읽기, `writing` 쓰기, `grammar` 문법, `literature` 문학, `media` 매체.
+- 노드 종류 `kind`: 없거나 `"concept"` 이면 개념 노드, `"theme"` 이면 생각 테마(논술형) 노드. `theme` 은 국어 노드에만 쓸 수 있다(스키마가 검사).
+- 개념 노드 단계(과학과 같은 6개 키, `creative` 필수): `concept` 기본 개념(3) → `principle` 원리(3, 설명 1개는 `self-check`) → `reallife` 실제 글 읽기(3) → `apply` 응용(5) → `creative` 내 생각 쓰기(2, `self-check` 또는 `essay`) → `deepen` 더 생각해 보기(2, 선택). 익힘은 다른 과목처럼 `apply` 통과로.
+- 생각 테마 노드 단계: `concept` 읽고 확인(2, 채점) → `principle` 쟁점 찾기(2, 채점) → `reallife` 근거 나누기(2, 채점) → `apply` 내 생각 쓰기(1, `essay`) → `creative` 반대편 생각(1, `essay`) → `deepen` 예시 글 견주기(1, `essay`, 선택). 첫 단계 안내에 지문(`passage`)이 꼭 있다. **`creative` 까지 끝내면 익힘**이 되고 간격 복습은 잡지 않는다. 생각 테마에는 영재 트랙을 두지 않는다.
+- 지문 블록(안내 `intro` 에 넣음): `{ "type": "passage", "title"?, "paragraphs": ["...", ...], "source"?, "made"? }`. 문단마다 번호와 듣기 버튼이 붙고, 문제 화면에서도 왼쪽 칸에 남는다. 직접 지어 쓴 글은 `"made": true`("공부를 위해 만든 이야기예요"), 실제 자료를 바탕으로 한 글은 `source` 에 출처를 적는다. 현대 문학 원문·시중 번역본·신문 기사 문장은 옮기지 않는다.
+- 쉬어가기 카드: `person` 작가 이야기(출처 https + `reviewed`), `history` 낱말의 역사, `field` 생활 속 국어, `puzzle` 낱말 퍼즐, `story` 오늘의 생각 질문. 개념 노드마다 1장 이상.
+- 사고력 태그: `infer` 추론, `evaluate` 평가와 비판, `structure` 글의 짜임, `vocab` 어휘, `grammar` 어법, `perspective` 관점, `argue` 논증, `create` 창의 표현. 올림피아드 4층은 `choice`·`text`·`highlight`·`order`·`match` 만 쓴다.
+- 아이가 쓴 긴 글은 문제 기록(`attempts.response`)에 남고, 보호자 화면 "글 모아 보기"(`/parent/writing`)에서 볼 수 있다.
+
 ## 노드 ID 규칙
 
 `과목.학년.주제.개념` 소문자·점 구분. 예: `m.e5.frac.simplify` (수학·초5·분수·약분).
@@ -59,14 +71,15 @@ ID는 한 번 정하면 바꾸지 않는다(학습 기록이 ID에 묶인다).
 | --- | --- | --- |
 | id | O | 노드 ID |
 | version | O | 콘텐츠 형식 버전, 현재 `0.1` |
-| subject | O | `math`, `science` (향후 `english`, `korean`) |
+| subject | O | `math`, `science`, `korean` (향후 `english`) |
 | grade | O | `e4`~`e6`, `m1`~`m3` (향후 `h1`~`h3`) |
-| domain | O | 수학: `number-operation` 수와 연산, `change-relation` 변화와 관계, `geometry-measurement` 도형과 측정, `data-probability` 자료와 가능성. 과학: 위 "과학 노드 (T113)" |
+| domain | O | 수학: `number-operation` 수와 연산, `change-relation` 변화와 관계, `geometry-measurement` 도형과 측정, `data-probability` 자료와 가능성. 과학: 위 "과학 노드 (T113)". 국어: 위 "국어 노드 (T155)" |
+| kind | - | `concept`(기본) 또는 `theme`(국어 생각 테마, T155) |
 | title | O | 아이에게 보이는 이름 |
 | summary | O | 한 문장 요약 |
 | prerequisites | O | 선수 노드 ID 배열 (없으면 빈 배열) |
 | estimatedMinutes | O | 5단계 전체 예상 시간(분) |
-| stages | O | 수학 `concept`, `principle`, `reallife`, `apply`, `deepen` 다섯 단계. 과학은 `creative` 를 더한 여섯 단계 |
+| stages | O | 수학 `concept`, `principle`, `reallife`, `apply`, `deepen` 다섯 단계. 과학·국어는 `creative` 를 더한 여섯 단계 |
 | breakCards | - | 쉬어가기 카드 배열 |
 | misconceptions | - | 이 개념의 대표 오개념 목록 (튜터·채점 피드백에 사용) |
 
@@ -102,6 +115,10 @@ ID는 한 번 정하면 바꾸지 않는다(학습 기록이 ID에 묶인다).
 | `self-check` | `{ "kind": "self-check", "rubric": ["...", "..."] }` | 자동 채점 안 함. 아이가 기준표로 스스로 확인, 2단계부터 튜터 피드백 |
 | `order` | `{ "kind": "order", "items": ["굳는다", "쌓인다", "누른다"], "correct": [1, 2, 0] }` | 순서 맞추기(T113). 아이가 카드를 차례대로 놓은 순서 = `correct`(items 번호). `items` 는 정답 순서와 다르게 섞어 쓴다. 3~6개 |
 | `match` | `{ "kind": "match", "left": ["진흙", "모래"], "right": ["사암", "이암"], "correct": [1, 0] }` | 짝 맞추기(T113). `left[i]` 의 짝이 `right[correct[i]]`. 모두 맞아야 정답, 안 고른 칸이 있으면 입력 안내 |
+
+| `text` | `{ "kind": "text", "accept": ["용돈 기입장", "용돈기입장"] }` | 짧은 답(T155). 앞뒤 공백·띄어쓰기·끝 문장 부호를 빼고 `accept` 중 하나와 같으면 정답. 빈칸은 입력 안내 |
+| `highlight` | `{ "kind": "highlight", "sentences": ["...", "..."], "correct": [2] }` | 근거 고르기(T155). 문장 카드를 눌러 칠한 묶음 = `correct`. 2~8문장 |
+| `essay` | `{ "kind": "essay", "minChars": 30, "maxChars": 600, "rubric": ["...", "..."], "frame": "나는 ___라고 생각한다." }` | 긴 글(T155). 자동 채점 안 함, 스스로 점검. `minChars` 보다 짧으면 "조금만 더 써 볼까?" 입력 안내. `maxChars` 기본 2000. 단원 평가에는 쓸 수 없다 |
 
 `rule` 의 규칙 함수 목록은 채점 엔진(T05)에서 관리한다. v0.1 규칙: `equivalent-fraction`.
 

@@ -1,4 +1,4 @@
-import { STAGE_ORDER, type ConceptNode, type StageName } from "@/lib/content/types";
+import { STAGE_ORDER, type ConceptNode, type NodeKind, type StageName } from "@/lib/content/types";
 import { MASTERY_CONFIG as C, DAY_MS } from "./config";
 import type { GradeStatus } from "./grade";
 
@@ -91,8 +91,9 @@ export function completeGiftedTier(p: NodeProgress, tier: number, passed: boolea
 /**
  * 한 단계(라운드 포함)를 마쳤을 때 호출. passed 는 콘텐츠의 pass 기준으로 판단한 값.
  * order 는 노드의 단계 순서 (T113: 과학은 추리 다음에 창의 사고가 있다). 익힘 판정은 과목과 관계없이 apply 통과로 한다.
+ * kind = "theme" (T155 국어 생각 테마)는 점수 대신 creative(반대편에서 생각하기)까지 끝내면 익힘이 되고, 간격 복습은 잡지 않는다.
  */
-export function completeStage(p: NodeProgress, stage: StageName, passed: boolean, now: Date, order: readonly StageName[] = STAGE_ORDER): NodeProgress {
+export function completeStage(p: NodeProgress, stage: StageName, passed: boolean, now: Date, order: readonly StageName[] = STAGE_ORDER, kind?: NodeKind): NodeProgress {
   const next = { ...refresh(p, now) };
   const idx = order.indexOf(stage);
   // deepen 은 선택이므로 기본 위치는 deepen 바로 앞 단계(수학 apply, 과학 creative)에서 멈춘다
@@ -102,6 +103,16 @@ export function completeStage(p: NodeProgress, stage: StageName, passed: boolean
   }
   if (stage === "apply") next.consecutivePasses = passed ? next.consecutivePasses + 1 : 0;
   if (stage === "deepen" && passed) next.deepenDone = true;
+
+  if (kind === "theme") {
+    if (stage === "creative" && passed && next.status === "learning") {
+      next.status = "mastered";
+      next.mastery = Math.max(next.mastery, C.masteredMin);
+      next.nextReviewAt = null;
+      if (!next.masteredAt) next.masteredAt = now.toISOString();
+    }
+    return next;
+  }
 
   if (next.status === "learning" && next.mastery >= C.masteredMin && next.consecutivePasses >= C.applyPassesToMaster) {
     next.status = "mastered";

@@ -95,7 +95,7 @@ export function createSupabaseProgressStore(deps: Deps): ProgressStore {
     },
     async completeStage(record) {
       const p = await loadOne(deps, record.nodeId);
-      await save(deps, completeStage(p, record.stage, record.passed, now(), stageOrderOf(record.subject)));
+      await save(deps, completeStage(p, record.stage, record.passed, now(), stageOrderOf(record.subject), record.kind));
     },
     async completeGiftedTier(record) {
       if (!record.passed) return;

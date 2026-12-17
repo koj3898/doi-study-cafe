@@ -1,4 +1,4 @@
-import type { AttemptStage, GiftedTier, StageName, Subject } from "@/lib/content/types";
+import type { AttemptStage, GiftedTier, NodeKind, StageName, Subject } from "@/lib/content/types";
 import type { GradeStatus } from "@/lib/engine/grade";
 
 /** attempts 테이블과 같은 모양 */
@@ -14,7 +14,8 @@ export type AttemptRecord = {
 };
 
 /** subject 를 주면 그 과목의 단계 순서로 다음 단계를 정한다 (T113, 없으면 수학) */
-export type StageRecord = { nodeId: string; stage: StageName; passed: boolean; subject?: Subject };
+/** kind 는 노드 종류 (T155: 국어 생각 테마는 끝까지 하면 익힘) */
+export type StageRecord = { nodeId: string; stage: StageName; passed: boolean; subject?: Subject; kind?: NodeKind };
 
 export type GiftedTierRecord = { nodeId: string; tier: GiftedTier; passed: boolean };
 

@@ -1,4 +1,4 @@
-import { ALL_STAGES, STAGE_ORDER, stagesOf, tierOfStage, type AttemptStage, type ConceptNode, type Problem, type StageName, type Subject } from "@/lib/content/types";
+import { ALL_STAGES, STAGE_ORDER, stagesOf, tierOfStage, type AttemptStage, type ConceptNode, type NodeKind, type Problem, type StageName, type Subject } from "@/lib/content/types";
 import { GRADE_LABEL, sectionOf } from "@/lib/content/catalog";
 import { findGiftedProblem, tierAccess } from "./gifted";
 import type { NodeProgress } from "@/lib/engine/mastery";
@@ -115,6 +115,12 @@ export const DOMAIN_LABEL: Record<ConceptNode["domain"], string> = {
   life: "생명",
   "earth-space": "지구와 우주",
   "science-society": "과학과 사회",
+  "listen-speak": "듣기·말하기",
+  reading: "읽기",
+  writing: "쓰기",
+  grammar: "문법",
+  literature: "문학",
+  media: "매체",
 };
 
 export { GRADE_LABEL };
@@ -129,6 +135,8 @@ export type MapNode = {
   /** 이 노드의 단계 순서 (T113: 수학 5단계, 과학 6단계) */
   stages: readonly StageName[];
   subject: Subject;
+  /** 노드 종류 (T155 국어 생각 테마). 단계 이름표에 쓴다 */
+  kind?: NodeKind;
   /** 지나온 단계 수 (0~stages.length) */
   stagesDone: number;
   due: boolean;
@@ -179,6 +187,7 @@ export function buildConceptMap(progress: NodeProgress[], nodes: ConceptNode[], 
       currentStage,
       stages,
       subject: node.subject,
+      ...(node.kind ? { kind: node.kind } : {}),
       stagesDone,
       due: p !== undefined && dueReviews([p], now).length > 0,
       needs: status === "locked" ? node.prerequisites.filter((r) => !mastered(r)).map((r) => byId.get(r)?.title ?? r) : [],
