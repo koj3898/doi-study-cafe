@@ -6,7 +6,7 @@ import type { UnitTest, UnitTestProblem } from "@/lib/content/types";
 import { allProblems, correctResponse } from "./unit-test-helpers";
 
 /**
- * T258 초5 4단원 약분과 통분, 5단원 분수의 덧셈과 뺄셈 단원 평가.
+ * T261 초5 4단원 약분과 통분, 5단원 분수의 덧셈과 뺄셈 단원 평가.
  * 문제 문장에 쓰인 수를 차례로 읽어(대분수·분수·자연수) 같은 번호 문제의 규칙대로 다시 계산하고, 완전 탐색으로 센다.
  * 문제를 고치면 아래 번호별 계산도 고칠 것.
  */
@@ -169,7 +169,7 @@ function common(test: UnitTest) {
   });
 }
 
-describe("T258 초5 4단원 약분과 통분 단원 평가", () => {
+describe("T261 초5 4단원 약분과 통분 단원 평가", () => {
   const test = loadUnitTest("m.e5.ut.frac-simplify")!;
   it("75문항을 문장 속 수로 다시 계산한다", () => check(test, U4));
   it("4단원 개념 노드 네 개를 모두 익혀야 열린다", () => {
@@ -178,7 +178,7 @@ describe("T258 초5 4단원 약분과 통분 단원 평가", () => {
   common(test);
 });
 
-describe("T258 초5 5단원 분수의 덧셈과 뺄셈 단원 평가", () => {
+describe("T261 초5 5단원 분수의 덧셈과 뺄셈 단원 평가", () => {
   const test = loadUnitTest("m.e5.ut.frac-add-sub")!;
   it("75문항을 문장 속 수로 다시 계산한다", () => check(test, U5));
   it("5단원 개념 노드 네 개를 모두 익혀야 열린다", () => {

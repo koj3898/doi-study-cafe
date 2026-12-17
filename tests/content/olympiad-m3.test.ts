@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { loadNode } from "@/lib/content/loader";
 import { answerOf, range, combinations, product } from "./olympiad-helpers";
 
-/** T257 중3 올림피아드 4층 정답 검증: 손으로 믿지 않고 계산·완전 탐색·좌표로 다시 구한다 */
+/** T260 중3 올림피아드 4층 정답 검증: 손으로 믿지 않고 계산·완전 탐색·좌표로 다시 구한다 */
 const node = (id: string) => loadNode(id);
 const a = (id: string, pid: string) => answerOf(node(id), pid);
 type Pt = [number, number];

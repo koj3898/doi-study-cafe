@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { loadNode } from "@/lib/content/loader";
 import { answerOf, fr, range, permutations, product } from "./olympiad-helpers";
 
-/** T257 중2 올림피아드 4층 정답 검증: 손으로 믿지 않고 계산·완전 탐색·좌표로 다시 구한다 */
+/** T260 중2 올림피아드 4층 정답 검증: 손으로 믿지 않고 계산·완전 탐색·좌표로 다시 구한다 */
 const a = (node: string, id: string) => answerOf(loadNode(node), id);
 type Pt = [number, number];
 const close = (x: number, y: number) => Math.abs(x - y) < 1e-6;
