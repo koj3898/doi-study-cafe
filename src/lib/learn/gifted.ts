@@ -1,5 +1,5 @@
 import { tierOfStage, type ConceptNode, type GiftedTier, type GiftedTierData, type Problem, type ThinkingTag } from "@/lib/content/types";
-import type { NodeProgress } from "@/lib/engine/mastery";
+import { newProgress, type NodeProgress } from "@/lib/engine/mastery";
 
 /** 층 이름·아이콘 (아이 화면) */
 export const TIER_LABEL: Record<GiftedTier, { icon: string; label: string }> = {
@@ -69,6 +69,21 @@ export function tierAccess(node: ConceptNode, tier: GiftedTier, p: NodeProgress 
   const missing = (node.gifted?.requires ?? []).filter((id) => !masteredStatus(others.find((o) => o.nodeId === id)));
   if (missing.length > 0) return { open: false, reason: `먼저 ${missing.map((id) => titles.get(id) ?? id).join(", ")}을(를) 익히면 열려요.` };
   return { open: true };
+}
+
+export type NextTier = { tier: GiftedTier; access: TierAccess };
+
+/**
+ * `passedTier` 층을 통과한 바로 뒤 다음 층이 열리는지 (T252).
+ * 마침 화면이 "다음 층이 열렸어"라고 말하기 전에 확인한다. 3층은 2층 통과만으로는 안 열리고 개념을 익혀야 한다.
+ * 다음 층 문제가 없으면 null.
+ */
+export function nextTierAccess(node: ConceptNode, passedTier: GiftedTier, p: NodeProgress | undefined, others: NodeProgress[] = [], titles: Map<string, string> = new Map()): NextTier | null {
+  if (passedTier >= 4) return null;
+  const tier = (passedTier + 1) as GiftedTier;
+  if (!tierData(node, tier)) return null;
+  const before = p ?? newProgress(node.id, true);
+  return { tier, access: tierAccess(node, tier, { ...before, giftedTier: Math.max(before.giftedTier ?? 0, passedTier) }, others, titles) };
 }
 
 /** 한 층을 통과했는지: 맞힌(또는 스스로 확인한) 문제 수 >= minCorrect */

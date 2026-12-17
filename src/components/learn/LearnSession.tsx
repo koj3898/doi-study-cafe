@@ -11,7 +11,7 @@ import { ListenButton, ReadModeProvider } from "@/components/ui/ListenButton";
 import { StudyTimer } from "./StudyTimer";
 import { MathText } from "@/components/ui/MathText";
 import { StageStepper } from "@/components/ui/StageStepper";
-import { breakLabelOf, stageLabels } from "@/lib/content/stage-labels";
+import { breakLabelOf, deepenOffer, stageLabels } from "@/lib/content/stage-labels";
 import { VisualRenderer } from "@/components/visual/VisualRenderer";
 import { applyAllFirstTry, misconceptionJustRepeated, type AdjustKind } from "@/lib/assess/adjust";
 import { fill, pickNodeFeedback, type FeedbackText, type SessionAttempt } from "@/lib/assess/feedback";
@@ -341,16 +341,17 @@ function LearnSessionInner({ node, store = localProgressStore, afterSave, startS
 
       {state.phase === "deepen-offer" && (
         <Card className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
-          <p className="text-6xl" aria-hidden="true">🚀</p>
+          {/* 영재 2층 "🚀 도전 문제"와 헷갈리지 않게 과목의 심화 단계 이름으로 부른다 (T252) */}
+          <p className="text-6xl" aria-hidden="true">{deepenOffer(node.subject, node.kind).icon}</p>
           <h2 className="text-3xl font-bold">
-            {adjustOn && feedbackText && applyAllFirstTry(node, sessionAttempts) ? feedbackText.adjust["fast-track"] : "도전 문제에 도전해 볼래?"}
+            {adjustOn && feedbackText && applyAllFirstTry(node, sessionAttempts) ? feedbackText.adjust["fast-track"] : deepenOffer(node.subject, node.kind).title}
           </h2>
           <p className="text-xl">어려울 수 있지만, 건너뛰어도 괜찮아.</p>
           <div className="flex items-center gap-4">
             <button type="button" onClick={() => dispatch({ type: "skip-deepen" })} className="min-h-12 rounded-full px-6 text-lg text-ink-soft underline">
               다음에 할래
             </button>
-            <BigButton icon="🚀" onClick={() => { dispatch({ type: "accept-deepen" }); resetInput(); }}>
+            <BigButton icon={deepenOffer(node.subject, node.kind).icon} onClick={() => { dispatch({ type: "accept-deepen" }); resetInput(); }}>
               도전!
             </BigButton>
           </div>
