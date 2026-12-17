@@ -100,7 +100,7 @@ const EXPECTED: Record<string, unknown> = {
     "저 학생은 우리 반 반장이 아니다."
   ],
   "k.m2.sentence.simple/g3-1": [
-    "형이 키가 크다. 형이 문을 열었다."
+    "형이 착하다. 형이 문을 열었다."
   ],
   "k.m2.sentence.simple/g3-2": [
     "앞 문장의 '얼음이'는 보어이고, 뒤 문장의 '얼음으로'는 부사어이다"
