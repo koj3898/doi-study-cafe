@@ -166,8 +166,7 @@ const EXPECTED: Record<string, unknown> = {
     "만약 비가 오면 소풍을 미룰 것이다."
   ],
   "k.e5.sentence.agree/a2": [
-    "어머니께서 시장에 가셨다.",
-    "아버지께서 회사에 가신다."
+    "삼촌께서 집에 왔다."
   ],
   "k.e5.sentence.agree/a3": [
     "갈 것이다",
@@ -181,7 +180,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.e5.sentence.agree/a5": [
     [
-      "할아버지가 주무신다.",
+      "할아버지께서 잔다.",
       "높임의 호응"
     ],
     [
@@ -266,8 +265,8 @@ const EXPECTED: Record<string, unknown> = {
       "'갔다'를 '갈 것이다'로"
     ],
     [
-      "이모가 집에 오셨다.",
-      "'이모가'를 '이모께서'로"
+      "이모께서 집에 왔다.",
+      "'왔다'를 '오셨다'로"
     ],
     [
       "내 목표는 책을 많이 읽겠다.",
@@ -363,8 +362,8 @@ const EXPECTED: Record<string, unknown> = {
       "그 동네 방언도 함께"
     ],
     [
-      "학급 신문에 기사를 쓸 때",
-      "표준어로 정확하게"
+      "의사 선생님이 어린 환자에게 병을 설명할 때",
+      "어려운 전문 용어를 쉬운 말로 풀어서"
     ]
   ],
   "k.e5.sentence.dialect/g3-1": [
@@ -479,7 +478,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.e5.ut.sentence/r1-20": [
     [
-      "할아버지가 진지를 드셨다.",
+      "할아버지께서 진지를 먹었다.",
       "할아버지께서 진지를 드셨다."
     ],
     [
@@ -585,8 +584,8 @@ const EXPECTED: Record<string, unknown> = {
       "방언도 자연스럽다"
     ],
     [
-      "다른 지역 관광객에게 길을 알려 줄 때",
-      "알아듣기 쉬운 표준어"
+      "요리사가 처음 요리를 배우는 어린이에게 설명할 때",
+      "전문 용어를 쉬운 말로 풀어서"
     ]
   ],
   "k.e5.ut.sentence/r2-19": [
@@ -609,8 +608,8 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.e5.ut.sentence/r2-24": [
     [
-      "할머니가 시장에 가셨다.",
-      "'할머니가'를 '할머니께서'로"
+      "할머니께서 시장에 갔다.",
+      "'갔다'를 '가셨다'로"
     ],
     [
       "내 목표는 매일 운동하겠다.",
@@ -702,7 +701,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.e5.ut.sentence/r3-19": [
     [
-      "어머니가 주무신다.",
+      "어머니께서 잔다.",
       "높임의 호응"
     ],
     [
