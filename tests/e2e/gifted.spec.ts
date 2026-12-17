@@ -32,7 +32,7 @@ test("영재 심화 3층은 앞 층을 통과하기 전에는 잠겨 있다", as
 
 test("나의 진도 노드 시트에 영재 심화 줄", async ({ page }) => {
   await page.goto("/progress");
-  await page.getByRole("region", { name: "개념 지도" }).getByRole("button", { name: /약수: 배우는 중/ }).click();
+  await page.getByRole("region", { name: "개념 지도" }).getByRole("button", { name: /약수: 시작 전/ }).click();
   const rows = page.getByRole("dialog", { name: "약수" }).getByRole("list", { name: "영재 심화 층" });
   await expect(rows.getByLabel("생각 넓히기: 아직 잠김")).toBeVisible();
   await expect(rows.getByLabel("영재 문제: 아직 잠김")).toBeVisible();
