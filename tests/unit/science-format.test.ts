@@ -14,7 +14,7 @@ import { buildConceptMap, parseStage, reachableStages } from "@/lib/learn/tools"
 import { answerText, publicAnswer } from "@/lib/learn/unit-test";
 
 /** T113 과학 준비: 과학 노드 형식, 창의 사고 단계, 순서·짝 맞추기, 결과표, 과학 이야기 카드 */
-const math = JSON.parse(readFileSync(join(process.cwd(), "content/math/elementary/e5/fractions/m.e5.frac.simplify.json"), "utf8")) as ConceptNode;
+const math = JSON.parse(readFileSync(join(process.cwd(), "content/math/elementary/e5/w04-fractions/m.e5.frac.simplify.json"), "utf8")) as ConceptNode;
 
 const order: Problem = {
   id: "o1",
