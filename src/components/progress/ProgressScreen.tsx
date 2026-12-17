@@ -14,7 +14,7 @@ import { ScopeTabs } from "@/components/nav/ScopeTabs";
 
 const STATUS: Record<MapNode["status"] | "due" | "ready", { label: string; icon: string; card: string; chip: string }> = {
   locked: { label: "잠김", icon: "🔒", card: "border-line bg-line/40 text-ink-soft", chip: "bg-line" },
-  // T257: 열렸지만 아직 한 문제도 안 푼 개념
+  // T259: 열렸지만 아직 한 문제도 안 푼 개념
   ready: { label: "시작 전", icon: "🌱", card: "border-dashed border-data bg-white", chip: "bg-line/60" },
   learning: { label: "배우는 중", icon: "✏️", card: "border-data bg-white", chip: "bg-retry-soft" },
   mastered: { label: "익힘", icon: "⭐", card: "border-success bg-white", chip: "bg-success-soft" },

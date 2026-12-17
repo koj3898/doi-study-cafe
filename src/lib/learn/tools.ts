@@ -158,7 +158,7 @@ export type MapNode = {
   title: string;
   summary: string;
   status: NodeProgress["status"];
-  /** 열린 뒤 한 문제라도 풀어 봤는지 (T257). 배우는 중인데 false 면 화면에 "시작 전" */
+  /** 열린 뒤 한 문제라도 풀어 봤는지 (T259). 배우는 중인데 false 면 화면에 "시작 전" */
   started: boolean;
   mastery: number;
   currentStage: StageName;

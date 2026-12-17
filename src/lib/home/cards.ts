@@ -22,7 +22,7 @@ export function withResume(cards: HomeCard[], resume: NodeProgress | undefined, 
   return [card, ...cards.filter((c) => c.nodeId !== node.id)];
 }
 
-/** started: 한 문제라도 풀어 봤는지 (T257). 배우는 중인데 false 면 "시작 전" 으로 보인다 */
+/** started: 한 문제라도 풀어 봤는지 (T259). 배우는 중인데 false 면 "시작 전" 으로 보인다 */
 export type NodeChoice = { nodeId: string; title: string; summary: string; status: "learning" | "mastered" | "review"; started: boolean };
 
 export type HomeReward = { level: import("@/lib/rewards/level").LevelInfo; available: number };

@@ -5,12 +5,12 @@ import { buildChoices } from "@/lib/home/cards";
 import { hasStarted } from "@/lib/learn/started";
 import { buildConceptMap } from "@/lib/learn/tools";
 
-/** T257: 열렸지만 한 문제도 안 푼 개념은 화면에 "시작 전" */
+/** T259: 열렸지만 한 문제도 안 푼 개념은 화면에 "시작 전" */
 const nodes = loadAllNodes();
 const math = { subject: "math" as const };
 const fresh = (over: Partial<NodeProgress> = {}): NodeProgress => ({ ...newProgress("x", true), ...over });
 
-describe("hasStarted (T257)", () => {
+describe("hasStarted (T259)", () => {
   it("열리기만 한 노드는 시작 전", () => {
     expect(hasStarted(fresh(), math)).toBe(false);
     expect(hasStarted(undefined, math)).toBe(false);
@@ -31,7 +31,7 @@ describe("hasStarted (T257)", () => {
   });
 });
 
-describe("나의 진도·홈 개념 목록 (T257)", () => {
+describe("나의 진도·홈 개념 목록 (T259)", () => {
   const order = curriculumOrder(nodes);
   const now = new Date("2026-12-17T13:00:00Z");
   const first = "m.e5.divisor.meaning";
