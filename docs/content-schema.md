@@ -1,7 +1,7 @@
 # 학습 콘텐츠 데이터 형식 (v0.2)
 
 학습 콘텐츠는 코드와 분리해 `content/` 아래 JSON 파일로 둔다. 개념 노드 하나 = 파일 하나.
-기계 검증용 스키마는 `content/schema/concept-node.schema.json`, 예시는 `content/math/elementary/e5/fractions/m.e5.frac.simplify.json`.
+기계 검증용 스키마는 `content/schema/concept-node.schema.json`, 예시는 `content/math/elementary/e5/w04-fractions/m.e5.frac.simplify.json`.
 
 ## 폴더 구조
 
