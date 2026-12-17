@@ -143,7 +143,7 @@ const EXPECTED: Record<string, unknown> = {
     "㉢"
   ],
   "k.m2.irony.paradox/r2": [
-    "말 자체는 말이 되지만, 처한 상황과 속뜻이 반대이기 때문에"
+    "말 자체는 말이 되지만, 겉말이 실제 상황과 어긋나 속뜻이 겉말과 반대이기 때문에"
   ],
   "k.m2.irony.paradox/r3": [
     "많이 알수록 자기가 모르는 것이 얼마나 많은지 깨닫게 된다"
