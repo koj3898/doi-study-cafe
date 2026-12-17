@@ -9,7 +9,7 @@ const MATH: Record<StageName, StageLabel> = {
   reallife: { label: "실생활", icon: "🏠" },
   apply: { label: "응용", icon: "🧩" },
   creative: { label: "창의 사고", icon: "🎨" },
-  // 🚀 은 영재 2층 "도전 문제" 아이콘이라 심화에는 쓰지 않는다 (T252)
+  // 🚀 은 영재 2층 "도전 문제" 아이콘이라 심화에는 쓰지 않는다 (T253)
   deepen: { label: "심화", icon: "🧭" },
 };
 
@@ -74,7 +74,7 @@ export function stageLabels(subject?: Subject, kind?: NodeKind): Record<StageNam
 export const stageLabel = (stage: StageName, subject?: Subject, kind?: NodeKind): StageLabel => stageLabels(subject, kind)[stage];
 
 /**
- * 응용 뒤 심화(deepen)를 권하는 화면의 제목과 아이콘 (T252).
+ * 응용 뒤 심화(deepen)를 권하는 화면의 제목과 아이콘 (T253).
  * 예전 제목 "🚀 도전 문제에 도전해 볼래?"는 영재 2층 "🚀 도전 문제"와 이름·아이콘이 같아,
  * 아이가 심화를 풀고 2층을 푼 줄 알았다. 과목의 단계 이름(국어 "더 생각해 보기")으로 부른다.
  */

@@ -74,7 +74,7 @@ export function tierAccess(node: ConceptNode, tier: GiftedTier, p: NodeProgress 
 export type NextTier = { tier: GiftedTier; access: TierAccess };
 
 /**
- * `passedTier` 층을 통과한 바로 뒤 다음 층이 열리는지 (T252).
+ * `passedTier` 층을 통과한 바로 뒤 다음 층이 열리는지 (T253).
  * 마침 화면이 "다음 층이 열렸어"라고 말하기 전에 확인한다. 3층은 2층 통과만으로는 안 열리고 개념을 익혀야 한다.
  * 다음 층 문제가 없으면 null.
  */

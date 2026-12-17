@@ -18,7 +18,7 @@ import { GiftedSession } from "./GiftedSession";
 
 const configured = isSupabaseConfigured();
 
-/** tier: 이 확인이 어느 층 것인지. 층을 바꾸면(다음 층 바로 하기) 새로 확인할 때까지 기다린다 (T252) */
+/** tier: 이 확인이 어느 층 것인지. 층을 바꾸면(다음 층 바로 하기) 새로 확인할 때까지 기다린다 (T253) */
 type Loaded = { tier: number; store: ProgressStore; access: TierAccess; next: NextTier | null };
 
 /**

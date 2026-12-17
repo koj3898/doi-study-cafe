@@ -10,7 +10,7 @@ import { createSupabaseProgressStore } from "@/lib/progress/supabase-store";
 import { FakeSupabase } from "./fake-supabase";
 
 /**
- * T252: 국어 '대화에서 생략된 내용 짐작하기'에서 아이가 도전 문제를 풀었다고 했는데 영재 문제가 잠겨 있던 일.
+ * T253: 국어 '대화에서 생략된 내용 짐작하기'에서 아이가 도전 문제를 풀었다고 했는데 영재 문제가 잠겨 있던 일.
  * 운영 기록(2026-12-17): 생각 넓히기(1층) 통과 뒤 2층 기록은 없고, 심화(deepen) d1·d2 를 두 번 더 풀었다.
  * 심화 제안 화면이 "🚀 도전 문제에 도전해 볼래?"라서 2층 "🚀 도전 문제"와 이름·아이콘이 같았다.
  */

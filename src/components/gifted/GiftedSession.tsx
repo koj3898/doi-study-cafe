@@ -27,7 +27,7 @@ type Props = {
   data: GiftedTierData;
   store: ProgressStore;
   afterSave?: () => Promise<RewardSummary | null>;
-  /** 이 층을 통과하면 다음 층이 열리는지 (T252). 없으면 다음 층 문제가 없다 */
+  /** 이 층을 통과하면 다음 층이 열리는지 (T253). 없으면 다음 층 문제가 없다 */
   next?: NextTier | null;
 };
 
@@ -48,7 +48,7 @@ function GiftedSessionInner({ node, tier, data, store, afterSave, next: nextTier
   const [summary, setSummary] = useState<RewardSummary | null>(null);
   const [saving, setSaving] = useState(false);
   const startedAt = useRef(0);
-  // 층 통과 저장이 끝나야 다음 층 입장 확인에서 열린다 (T252)
+  // 층 통과 저장이 끝나야 다음 층 입장 확인에서 열린다 (T253)
   const tierSaved = useRef<Promise<void>>(Promise.resolve());
   // 문제가 화면에 나온 때부터 잰다: 답을 적기 전에 생각한 시간도 공부 시간 (T63)
   useEffect(() => {

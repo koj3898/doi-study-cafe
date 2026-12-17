@@ -341,7 +341,7 @@ function LearnSessionInner({ node, store = localProgressStore, afterSave, startS
 
       {state.phase === "deepen-offer" && (
         <Card className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
-          {/* 영재 2층 "🚀 도전 문제"와 헷갈리지 않게 과목의 심화 단계 이름으로 부른다 (T252) */}
+          {/* 영재 2층 "🚀 도전 문제"와 헷갈리지 않게 과목의 심화 단계 이름으로 부른다 (T253) */}
           <p className="text-6xl" aria-hidden="true">{deepenOffer(node.subject, node.kind).icon}</p>
           <h2 className="text-3xl font-bold">
             {adjustOn && feedbackText && applyAllFirstTry(node, sessionAttempts) ? feedbackText.adjust["fast-track"] : deepenOffer(node.subject, node.kind).title}
