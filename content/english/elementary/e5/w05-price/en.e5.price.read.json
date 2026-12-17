@@ -1,0 +1,920 @@
+{
+  "id": "en.e5.price.read",
+  "version": "0.1",
+  "subject": "english",
+  "grade": "e5",
+  "domain": "reading",
+  "title": "가게 안내문 읽고 정보 찾기",
+  "summary": "문구점 안내문에서 찾을 낱말(물건 이름, Open, Closed, Sale)을 먼저 찾고 그 줄의 값·시간·행사 조건을 읽어 필요한 정보를 찾아.",
+  "prerequisites": [
+    "en.e5.price.howmuch"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🌱 **안내문에서 정보 찾기**\n\n안내문은 처음부터 끝까지 다 읽지 않아도 돼. 찾는 정보의 **낱말**(물건 이름, Open, Sale, Closed)을 먼저 찾고, 그 줄만 자세히 읽어.\n\n- **Open**: 여는 시간 · **Closed**: 닫는 날 · **Sale**: 할인·덤 행사 · **free**: 공짜\n\n🏪 **Happy Stationery** (문구점 안내문)\n\n- ✏️ pencil: 500 won\n- 🧽 eraser: 700 won\n- 📏 ruler: 1,200 won\n- 📒 notebook: 1,500 won\n- 🖍️ crayons: 3,000 won\n- 🎒 bag: 15,000 won\n\n⭐ **Sale**: Buy two notebooks, get one pencil free! (공책 두 권을 사면 연필 한 자루를 그냥 줘요)\n🕘 Open: 9 a.m. – 8 p.m. · Closed on Sundays"
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "안내문을 보고, 공책은 얼마일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "1,500원",
+              "500원",
+              "1,200원"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "en-price-scan"
+            }
+          ],
+          "hints": [
+            "notebook 줄을 찾아."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "문구점이 문을 닫는 날은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "월요일",
+              "일요일",
+              "토요일"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "en-price-scan"
+            }
+          ],
+          "hints": [
+            "Closed를 찾아."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "text",
+          "prompt": "안내문에서 '공짜'를 뜻하는 낱말을 찾아 써 봐.",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "free"
+            ],
+            "lang": "en"
+          },
+          "wrongAnswers": [
+            {
+              "value": "sale",
+              "misconception": "en-price-sale"
+            }
+          ],
+          "hints": [
+            "Sale 줄을 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "⚙️ **안내문을 읽는 순서**\n\n1. 질문에서 **찾을 낱말**을 정해. (예: 지우개 값 → eraser)\n2. 안내문에서 그 낱말이 있는 **줄**을 찾아.\n3. 그 줄의 수·시간을 읽어. 행사(Sale)는 **조건**(두 권을 사면)까지 읽어.\n\n🏪 **Happy Stationery** (문구점 안내문)\n\n- ✏️ pencil: 500 won\n- 🧽 eraser: 700 won\n- 📏 ruler: 1,200 won\n- 📒 notebook: 1,500 won\n- 🖍️ crayons: 3,000 won\n- 🎒 bag: 15,000 won\n\n⭐ **Sale**: Buy two notebooks, get one pencil free! (공책 두 권을 사면 연필 한 자루를 그냥 줘요)\n🕘 Open: 9 a.m. – 8 p.m. · Closed on Sundays"
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "안내문의 Sale을 바르게 이해한 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "연필 두 자루를 사면 공책 한 권을 받는다.",
+              "모든 물건이 공짜다.",
+              "공책 두 권을 사면 연필 한 자루를 받는다."
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "en-price-sale"
+            }
+          ],
+          "hints": [
+            "Buy two notebooks"
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "match",
+          "prompt": "물건과 안내문의 값을 짝지어 봐.",
+          "answer": {
+            "kind": "match",
+            "left": [
+              "eraser",
+              "ruler",
+              "crayons"
+            ],
+            "right": [
+              "1,200 won",
+              "3,000 won",
+              "700 won"
+            ],
+            "correct": [
+              2,
+              0,
+              1
+            ]
+          },
+          "hints": [
+            "물건 이름 줄을 찾아."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "안내문에서 원하는 정보를 빨리 찾는 방법을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "찾을 낱말을 먼저 정한다고 했나요?",
+              "그 낱말이 있는 줄만 자세히 읽는다고 했나요?",
+              "행사는 조건까지 읽는다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📖 미나가 안내문을 보며 살 것을 정해. 안내문과 견주며 읽어 보자.\n\n🏪 **Happy Stationery** (문구점 안내문)\n\n- ✏️ pencil: 500 won\n- 🧽 eraser: 700 won\n- 📏 ruler: 1,200 won\n- 📒 notebook: 1,500 won\n- 🖍️ crayons: 3,000 won\n- 🎒 bag: 15,000 won\n\n⭐ **Sale**: Buy two notebooks, get one pencil free! (공책 두 권을 사면 연필 한 자루를 그냥 줘요)\n🕘 Open: 9 a.m. – 8 p.m. · Closed on Sundays"
+        },
+        {
+          "type": "passage",
+          "title": "Mina's Shopping",
+          "paragraphs": [
+            "Mina: I need two notebooks and an eraser.",
+            "Mina: The notebooks are one thousand five hundred won each.",
+            "Mina: The eraser is seven hundred won.",
+            "Mina: Oh, look! I can get a free pencil, too!"
+          ],
+          "made": true,
+          "glossary": [
+            {
+              "word": "need",
+              "meaning": "필요하다"
+            },
+            {
+              "word": "each",
+              "meaning": "하나에, 각각"
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "미나가 연필을 공짜로 받는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "공책을 두 권 사서",
+              "지우개를 사서",
+              "일요일이라서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "en-price-sale"
+            }
+          ],
+          "hints": [
+            "Sale 줄과 1번 문단."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "highlight",
+          "prompt": "미나가 행사를 알아챈 문단을 골라 봐.",
+          "answer": {
+            "kind": "highlight",
+            "sentences": [
+              "Mina: I need two notebooks and an eraser.",
+              "Mina: The notebooks are one thousand five hundred won each.",
+              "Mina: The eraser is seven hundred won.",
+              "Mina: Oh, look! I can get a free pencil, too!"
+            ],
+            "correct": [
+              3
+            ]
+          },
+          "hints": [
+            "free를 찾아."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "text",
+          "prompt": "미나가 낼 돈은 모두 얼마일까? 숫자로 써 봐. (원은 빼고)",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "3700",
+              "3,700"
+            ],
+            "lang": "en"
+          },
+          "wrongAnswers": [
+            {
+              "value": "4200",
+              "misconception": "en-price-sale"
+            }
+          ],
+          "hints": [
+            "1,500 × 2 + 700, 연필은 공짜."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧩 안내문을 보며 묻고 답해 보자.\n\n🏪 **Happy Stationery** (문구점 안내문)\n\n- ✏️ pencil: 500 won\n- 🧽 eraser: 700 won\n- 📏 ruler: 1,200 won\n- 📒 notebook: 1,500 won\n- 🖍️ crayons: 3,000 won\n- 🎒 bag: 15,000 won\n\n⭐ **Sale**: Buy two notebooks, get one pencil free! (공책 두 권을 사면 연필 한 자루를 그냥 줘요)\n🕘 Open: 9 a.m. – 8 p.m. · Closed on Sundays"
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "잘 듣고, 안내문과 맞는 대답을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "They're three thousand won.",
+              "It's seven hundred won.",
+              "It's five hundred won."
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "en-price-scan"
+            }
+          ],
+          "hints": [
+            "eraser 줄."
+          ],
+          "audio": "How much is the eraser?"
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "문구점은 몇 시에 문을 열까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "오후 8시",
+              "오전 8시",
+              "오전 9시"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "en-price-scan"
+            }
+          ],
+          "hints": [
+            "Open 줄."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "text",
+          "prompt": "안내문에서 가장 비싼 물건의 영어 이름을 써 봐.",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "bag",
+              "a bag",
+              "the bag"
+            ],
+            "lang": "en"
+          },
+          "wrongAnswers": [
+            {
+              "value": "crayons",
+              "misconception": "en-price-scan"
+            }
+          ],
+          "hints": [
+            "값이 가장 큰 줄."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "order",
+          "prompt": "값이 싼 것부터 차례대로 놓아 봐.",
+          "answer": {
+            "kind": "order",
+            "items": [
+              "ruler",
+              "pencil",
+              "notebook",
+              "eraser"
+            ],
+            "correct": [
+              1,
+              3,
+              0,
+              2
+            ]
+          },
+          "hints": [
+            "500 → 700 → 1,200 → 1,500"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "연필 한 자루와 자 하나를 사면 모두 얼마일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "1,700원",
+              "1,200원",
+              "2,000원"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "en-price-scan"
+            }
+          ],
+          "hints": [
+            "500 + 1,200"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "✍️ 안내문을 보며 물건을 사는 말을 따라 하고, 내 장보기 목록을 써 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "speak",
+          "prompt": "듣고 따라 말해 봐.",
+          "answer": {
+            "kind": "speak",
+            "text": "How much is the ruler? It's one thousand two hundred won. I'll take it."
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "essay",
+          "prompt": "안내문을 보고 사고 싶은 물건 두 가지와 값을 영어로 써 봐.",
+          "answer": {
+            "kind": "essay",
+            "minChars": 25,
+            "rubric": [
+              "물건 이름을 영어로 썼나요?",
+              "값을 영어 수로 썼나요?"
+            ],
+            "frame": "I want a ___. It's ___ won. I want a ___, too. It's ___ won."
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 한 걸음 더! **% off**는 '~% 할인'이야. **50% off**는 반값.\n\n- Bags 50% off! 가방 반값!\n\n🏪 **Happy Stationery** (문구점 안내문)\n\n- ✏️ pencil: 500 won\n- 🧽 eraser: 700 won\n- 📏 ruler: 1,200 won\n- 📒 notebook: 1,500 won\n- 🖍️ crayons: 3,000 won\n- 🎒 bag: 15,000 won\n\n⭐ **Sale**: Buy two notebooks, get one pencil free! (공책 두 권을 사면 연필 한 자루를 그냥 줘요)\n🕘 Open: 9 a.m. – 8 p.m. · Closed on Sundays"
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "'Caps 50% off'의 뜻은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "모자를 팔지 않는다.",
+              "모자를 반값에 판다.",
+              "모자를 50개 판다."
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "off는 할인."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "안내문의 가방이 50% off라면 얼마일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "15,000원",
+              "5,000원",
+              "7,500원"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "15,000의 반."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "puzzle",
+      "title": "전단지 보물찾기",
+      "md": "마트 전단지를 펼치고 가족이 '가장 싼 과일은?'처럼 문제를 내. 찾을 낱말부터 정하고 그 줄만 읽어서 답을 찾아봐.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "영어권 가게의 안내문",
+      "md": "영어권 가게 문에는 OPEN·CLOSED 팻말이 걸려 있고, 'Buy one, get one free'(하나 사면 하나 더)처럼 덤 행사를 알리는 안내문이 많아.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "en-price-scan",
+      "description": "안내문에서 다른 줄의 값·시간을 읽음",
+      "hint": "찾을 낱말에 동그라미를 치고, 같은 줄의 수만 읽게 한다."
+    },
+    {
+      "id": "en-price-sale",
+      "description": "행사(Sale)의 조건과 덤을 바꾸어 이해함",
+      "hint": "'무엇을 사면 → 무엇을 받는지'를 화살표로 적어 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **안내문 읽기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "안내문을 보고, 크레용과 지우개를 사면 모두 얼마일까?\n\n🏪 **Happy Stationery** (문구점 안내문)\n\n- ✏️ pencil: 500 won\n- 🧽 eraser: 700 won\n- 📏 ruler: 1,200 won\n- 📒 notebook: 1,500 won\n- 🖍️ crayons: 3,000 won\n- 🎒 bag: 15,000 won\n\n⭐ **Sale**: Buy two notebooks, get one pencil free! (공책 두 권을 사면 연필 한 자루를 그냥 줘요)\n🕘 Open: 9 a.m. – 8 p.m. · Closed on Sundays",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "3,700원",
+                "3,000원",
+                "2,300원"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "crayons 3,000",
+              "eraser 700",
+              "3,700"
+            ],
+            "tags": [
+              "read"
+            ],
+            "solution": "3,000 + 700 = **3,700원**."
+          },
+          {
+            "id": "g1-2",
+            "type": "text",
+            "prompt": "안내문을 보고 질문에 영어로 대답해 봐.\n\nIs the shop open on Sundays?\n\n🏪 **Happy Stationery** (문구점 안내문)\n\n- ✏️ pencil: 500 won\n- 🧽 eraser: 700 won\n- 📏 ruler: 1,200 won\n- 📒 notebook: 1,500 won\n- 🖍️ crayons: 3,000 won\n- 🎒 bag: 15,000 won\n\n⭐ **Sale**: Buy two notebooks, get one pencil free! (공책 두 권을 사면 연필 한 자루를 그냥 줘요)\n🕘 Open: 9 a.m. – 8 p.m. · Closed on Sundays",
+            "answer": {
+              "kind": "text",
+              "accept": [
+                "No, it isn't.",
+                "No, it is not.",
+                "No, it's not.",
+                "No"
+              ],
+              "lang": "en"
+            },
+            "wrongAnswers": [
+              {
+                "value": "yes it is",
+                "misconception": "en-price-scan"
+              }
+            ],
+            "hints": [
+              "Closed on Sundays",
+              "열지 않아.",
+              "No, it isn't."
+            ],
+            "tags": [
+              "read",
+              "express"
+            ],
+            "solution": "일요일엔 닫으니 **No, it isn't.**"
+          },
+          {
+            "id": "g1-3",
+            "type": "match",
+            "prompt": "안내문의 낱말과 뜻을 짝지어 봐.\n\n🏪 **Happy Stationery** (문구점 안내문)\n\n- ✏️ pencil: 500 won\n- 🧽 eraser: 700 won\n- 📏 ruler: 1,200 won\n- 📒 notebook: 1,500 won\n- 🖍️ crayons: 3,000 won\n- 🎒 bag: 15,000 won\n\n⭐ **Sale**: Buy two notebooks, get one pencil free! (공책 두 권을 사면 연필 한 자루를 그냥 줘요)\n🕘 Open: 9 a.m. – 8 p.m. · Closed on Sundays",
+            "answer": {
+              "kind": "match",
+              "left": [
+                "Open",
+                "Closed",
+                "free"
+              ],
+              "right": [
+                "공짜",
+                "여는 시간",
+                "닫는 날"
+              ],
+              "correct": [
+                1,
+                2,
+                0
+              ]
+            },
+            "hints": [
+              "Open은 열다.",
+              "Closed는 닫다.",
+              "free는 공짜."
+            ],
+            "tags": [
+              "vocab"
+            ],
+            "solution": "Open 여는 시간, Closed 닫는 날, free 공짜."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **듣고 견주기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "잘 듣고, 안내문과 **다른** 말을 골라 봐.\n\n🏪 **Happy Stationery** (문구점 안내문)\n\n- ✏️ pencil: 500 won\n- 🧽 eraser: 700 won\n- 📏 ruler: 1,200 won\n- 📒 notebook: 1,500 won\n- 🖍️ crayons: 3,000 won\n- 🎒 bag: 15,000 won\n\n⭐ **Sale**: Buy two notebooks, get one pencil free! (공책 두 권을 사면 연필 한 자루를 그냥 줘요)\n🕘 Open: 9 a.m. – 8 p.m. · Closed on Sundays",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "The bag is fifteen thousand won.",
+                "The ruler is two thousand won.",
+                "The pencil is five hundred won."
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": 2,
+                "misconception": "en-price-scan"
+              }
+            ],
+            "hints": [
+              "하나씩 견줘.",
+              "ruler 줄",
+              "1,200원"
+            ],
+            "tags": [
+              "listen",
+              "read"
+            ],
+            "solution": "ruler는 1,200원이라 'two thousand won'이 안내문과 달라.",
+            "audio": "The pencil is five hundred won. The ruler is two thousand won. The bag is fifteen thousand won."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "공책 네 권을 사면 연필은 몇 자루를 공짜로 받을까?\n\n🏪 **Happy Stationery** (문구점 안내문)\n\n- ✏️ pencil: 500 won\n- 🧽 eraser: 700 won\n- 📏 ruler: 1,200 won\n- 📒 notebook: 1,500 won\n- 🖍️ crayons: 3,000 won\n- 🎒 bag: 15,000 won\n\n⭐ **Sale**: Buy two notebooks, get one pencil free! (공책 두 권을 사면 연필 한 자루를 그냥 줘요)\n🕘 Open: 9 a.m. – 8 p.m. · Closed on Sundays",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "1자루",
+                "4자루",
+                "2자루"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "hints": [
+              "두 권마다 한 자루.",
+              "4 ÷ 2",
+              "2자루"
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "두 권마다 한 자루라서 네 권이면 **2자루**."
+          },
+          {
+            "id": "g2-3",
+            "type": "highlight",
+            "prompt": "안내문과 **맞는** 문장을 모두 골라 봐.\n\n🏪 **Happy Stationery** (문구점 안내문)\n\n- ✏️ pencil: 500 won\n- 🧽 eraser: 700 won\n- 📏 ruler: 1,200 won\n- 📒 notebook: 1,500 won\n- 🖍️ crayons: 3,000 won\n- 🎒 bag: 15,000 won\n\n⭐ **Sale**: Buy two notebooks, get one pencil free! (공책 두 권을 사면 연필 한 자루를 그냥 줘요)\n🕘 Open: 9 a.m. – 8 p.m. · Closed on Sundays",
+            "answer": {
+              "kind": "highlight",
+              "sentences": [
+                "The shop opens at 9 a.m.",
+                "The eraser is cheaper than the pencil.",
+                "Crayons are three thousand won.",
+                "The shop is open on Sundays."
+              ],
+              "correct": [
+                0,
+                2
+              ]
+            },
+            "hints": [
+              "Open 줄",
+              "eraser 700, pencil 500",
+              "Closed on Sundays"
+            ],
+            "tags": [
+              "read"
+            ],
+            "solution": "9시에 열고 크레용은 3,000원. 지우개(700)는 연필(500)보다 비싸고, 일요일엔 닫아."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **따져 보며 읽기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "5,000원으로 안내문의 물건을 사려고 해. 살 수 **없는** 것은?\n\n🏪 **Happy Stationery** (문구점 안내문)\n\n- ✏️ pencil: 500 won\n- 🧽 eraser: 700 won\n- 📏 ruler: 1,200 won\n- 📒 notebook: 1,500 won\n- 🖍️ crayons: 3,000 won\n- 🎒 bag: 15,000 won\n\n⭐ **Sale**: Buy two notebooks, get one pencil free! (공책 두 권을 사면 연필 한 자루를 그냥 줘요)\n🕘 Open: 9 a.m. – 8 p.m. · Closed on Sundays",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "bag",
+                "crayons",
+                "notebook"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "5,000보다 비싼 것.",
+              "bag 15,000",
+              "bag"
+            ],
+            "tags": [
+              "read",
+              "infer"
+            ],
+            "solution": "bag은 15,000원이라 5,000원으로 살 수 없어."
+          },
+          {
+            "id": "g3-2",
+            "type": "text",
+            "prompt": "안내문을 보고 빈칸을 채워 봐. (지우개는 공책보다 싸.)\n\nThe eraser is ___ than the notebook.\n\n🏪 **Happy Stationery** (문구점 안내문)\n\n- ✏️ pencil: 500 won\n- 🧽 eraser: 700 won\n- 📏 ruler: 1,200 won\n- 📒 notebook: 1,500 won\n- 🖍️ crayons: 3,000 won\n- 🎒 bag: 15,000 won\n\n⭐ **Sale**: Buy two notebooks, get one pencil free! (공책 두 권을 사면 연필 한 자루를 그냥 줘요)\n🕘 Open: 9 a.m. – 8 p.m. · Closed on Sundays",
+            "answer": {
+              "kind": "text",
+              "accept": [
+                "cheaper"
+              ],
+              "lang": "en"
+            },
+            "hints": [
+              "싼 = cheap",
+              "더 싼",
+              "cheaper"
+            ],
+            "tags": [
+              "grammar"
+            ],
+            "solution": "700 < 1,500이니 eraser is **cheaper** than the notebook."
+          },
+          {
+            "id": "g3-3",
+            "type": "order",
+            "prompt": "미나가 안내문을 읽은 차례대로 놓아 봐: 지우개 값 찾기.",
+            "answer": {
+              "kind": "order",
+              "items": [
+                "Read the price next to it.",
+                "Find the word 'eraser'.",
+                "Decide what to look for."
+              ],
+              "correct": [
+                2,
+                1,
+                0
+              ]
+            },
+            "hints": [
+              "찾을 것 정하기",
+              "낱말 찾기",
+              "값 읽기"
+            ],
+            "tags": [
+              "read"
+            ],
+            "solution": "무엇을 찾을지 정하기 → eraser 찾기 → 옆의 값 읽기."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 4층 **올림피아드: 알뜰 쇼핑 탐정**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "choice",
+            "prompt": "준은 6,000원이 있어. 공책 두 권을 사고 남은 돈으로 지우개를 몇 개까지 살 수 있을까?\n\n🏪 **Happy Stationery** (문구점 안내문)\n\n- ✏️ pencil: 500 won\n- 🧽 eraser: 700 won\n- 📏 ruler: 1,200 won\n- 📒 notebook: 1,500 won\n- 🖍️ crayons: 3,000 won\n- 🎒 bag: 15,000 won\n\n⭐ **Sale**: Buy two notebooks, get one pencil free! (공책 두 권을 사면 연필 한 자루를 그냥 줘요)\n🕘 Open: 9 a.m. – 8 p.m. · Closed on Sundays",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "2개",
+                "4개",
+                "3개"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "hints": [
+              "6,000 − 3,000 = 3,000",
+              "3,000 ÷ 700",
+              "4개(2,800원)"
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "공책 두 권 3,000원, 남은 3,000원으로 700원 지우개 4개(2,800원)까지. 5개면 3,500원이라 모자라."
+          },
+          {
+            "id": "g4-2",
+            "type": "text",
+            "prompt": "공책 두 권과 크레용을 사고 10,000원을 냈어. 거스름돈을 숫자로 써 봐. (원은 빼고)\n\n🏪 **Happy Stationery** (문구점 안내문)\n\n- ✏️ pencil: 500 won\n- 🧽 eraser: 700 won\n- 📏 ruler: 1,200 won\n- 📒 notebook: 1,500 won\n- 🖍️ crayons: 3,000 won\n- 🎒 bag: 15,000 won\n\n⭐ **Sale**: Buy two notebooks, get one pencil free! (공책 두 권을 사면 연필 한 자루를 그냥 줘요)\n🕘 Open: 9 a.m. – 8 p.m. · Closed on Sundays",
+            "answer": {
+              "kind": "text",
+              "accept": [
+                "4000",
+                "4,000"
+              ],
+              "lang": "en"
+            },
+            "hints": [
+              "1,500 × 2 + 3,000",
+              "6,000",
+              "10,000 − 6,000"
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "3,000 + 3,000 = 6,000원, 거스름돈 **4,000원**. 연필은 덤이라 셈에 넣지 않아."
+          },
+          {
+            "id": "g4-3",
+            "type": "highlight",
+            "prompt": "안내문을 보고 **5,000원으로 한 번에 살 수 있는** 묶음을 모두 골라 봐.\n\n🏪 **Happy Stationery** (문구점 안내문)\n\n- ✏️ pencil: 500 won\n- 🧽 eraser: 700 won\n- 📏 ruler: 1,200 won\n- 📒 notebook: 1,500 won\n- 🖍️ crayons: 3,000 won\n- 🎒 bag: 15,000 won\n\n⭐ **Sale**: Buy two notebooks, get one pencil free! (공책 두 권을 사면 연필 한 자루를 그냥 줘요)\n🕘 Open: 9 a.m. – 8 p.m. · Closed on Sundays",
+            "answer": {
+              "kind": "highlight",
+              "sentences": [
+                "two notebooks and crayons",
+                "a ruler, an eraser and two pencils",
+                "crayons and an eraser and a ruler",
+                "three notebooks and an eraser"
+              ],
+              "correct": [
+                1,
+                2
+              ]
+            },
+            "hints": [
+              "묶음마다 더해 봐.",
+              "3,000 + 3,000 = 6,000",
+              "1,500 × 3 + 700 = 5,200"
+            ],
+            "tags": [
+              "read",
+              "infer"
+            ],
+            "solution": "공책 둘+크레용 6,000원(넘음), 자+지우개+연필 둘 2,900원, 크레용+지우개+자 4,900원, 공책 셋+지우개 5,200원(넘음)."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
