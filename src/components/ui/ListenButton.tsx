@@ -1,14 +1,34 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { pickKoreanVoice, splitSentences, voiceSettings } from "@/lib/speech/voice";
+import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { hasSpeech, speakParts, speechParts, stopSpeaking, type ReadMode } from "@/lib/speech/speak";
+import type { Subject } from "@/lib/content/types";
 
 const noopSubscribe = () => () => {};
-const hasSpeech = () => "speechSynthesis" in window;
 
-/** 기기 목소리 목록에서 가장 자연스러운 한국어 목소리 (목록은 늦게 채워질 수 있어 매번 다시 확인) */
-function bestVoice(): SpeechSynthesisVoice | null {
-  return pickKoreanVoice(window.speechSynthesis.getVoices());
+/** 읽기 방식 (T200). 영어 과목 화면은 한글은 한국어·영어는 영어 목소리로 읽는다. 기본은 한국어 */
+const ReadModeContext = createContext<ReadMode>("ko");
+
+/** 과목에 맞는 읽기 방식을 아래 듣기 버튼들에 알려 준다 (영어 → 섞어 읽기) */
+export function ReadModeProvider({ subject, children }: { subject: Subject | undefined; children: ReactNode }) {
+  return <ReadModeContext.Provider value={subject === "english" ? "mixed" : "ko"}>{children}</ReadModeContext.Provider>;
+}
+
+export const useReadMode = () => useContext(ReadModeContext);
+
+/** 목소리 목록을 미리 불러 둔다 (크롬 등은 늦게 채운다). 화면을 떠나면 읽기를 멈춘다 */
+export function useWarmVoices() {
+  useEffect(() => {
+    if (!hasSpeech()) return;
+    const synth = window.speechSynthesis;
+    const warm = () => void synth.getVoices();
+    warm();
+    synth.addEventListener?.("voiceschanged", warm);
+    return () => {
+      synth.removeEventListener?.("voiceschanged", warm);
+      stopSpeaking();
+    };
+  }, []);
 }
 
 /** 수식 기호를 소리 내어 읽기 좋은 말로 바꾼다. 예: $\frac{3}{4}$ → 4분의 3 */
@@ -35,49 +55,25 @@ export function toSpeech(text: string): string {
     .trim();
 }
 
-/** 지문 듣기 버튼 (브라우저 음성 합성, 기기에서 가장 자연스러운 한국어 목소리) */
-export function ListenButton({ text }: { text: string }) {
+/**
+ * 지문 듣기 버튼 (브라우저 음성 합성, 기기에서 가장 자연스러운 목소리).
+ * lang 을 주지 않으면 화면의 읽기 방식(ReadModeProvider)을 따른다: 보통은 한국어, 영어 과목은 섞어 읽기 (T200)
+ */
+export function ListenButton({ text, lang }: { text: string; lang?: ReadMode }) {
   const [speaking, setSpeaking] = useState(false);
   const supported = useSyncExternalStore(noopSubscribe, hasSpeech, () => false);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    // 크롬 등은 목소리 목록을 늦게 불러온다. 미리 불러 두어 첫 재생부터 좋은 목소리를 쓰게 한다.
-    const synth = window.speechSynthesis;
-    const warm = () => void synth.getVoices();
-    warm();
-    synth.addEventListener?.("voiceschanged", warm);
-    return () => {
-      synth.removeEventListener?.("voiceschanged", warm);
-      if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
-    };
-  }, []);
+  const contextMode = useReadMode();
+  useWarmVoices();
 
   if (!supported) return null;
 
   const toggle = () => {
-    const synth = window.speechSynthesis;
     if (speaking) {
-      synth.cancel();
+      stopSpeaking();
       setSpeaking(false);
       return;
     }
-    const sentences = splitSentences(toSpeech(text));
-    if (sentences.length === 0) return;
-    const voice = bestVoice();
-    const { rate, pitch } = voiceSettings(voice);
-    synth.cancel();
-    sentences.forEach((sentence, i) => {
-      const utter = new SpeechSynthesisUtterance(sentence);
-      utter.lang = voice?.lang.replace("_", "-") ?? "ko-KR";
-      if (voice) utter.voice = voice;
-      utter.rate = rate;
-      utter.pitch = pitch;
-      utter.onerror = () => setSpeaking(false);
-      if (i === sentences.length - 1) utter.onend = () => setSpeaking(false);
-      synth.speak(utter);
-    });
-    setSpeaking(true);
+    if (speakParts(speechParts(text, lang ?? contextMode, toSpeech), { onEnd: () => setSpeaking(false) })) setSpeaking(true);
   };
 
   return (

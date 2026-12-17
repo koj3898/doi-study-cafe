@@ -27,7 +27,7 @@ export function unitTestIssues(data: unknown): string[] {
       ids.add(p.id);
       if (!UNIT_TEST_LEVELS.includes(p.level)) issues.push(`${p.id} level`);
       if (!p.prompt || !p.answer) issues.push(`${p.id} prompt/answer 없음`);
-      if (p.type === "explain" || p.type === "create" || p.type === "essay" || p.answer?.kind === "self-check" || p.answer?.kind === "essay") issues.push(`${p.id} 평가는 채점되는 문제만 (explain·create·essay 금지)`);
+      if (p.type === "explain" || p.type === "create" || p.type === "essay" || p.type === "speak" || p.answer?.kind === "self-check" || p.answer?.kind === "essay" || p.answer?.kind === "speak") issues.push(`${p.id} 평가는 채점되는 문제만 (explain·create·essay·speak 금지)`);
       if (NEEDS_SOLUTION.has(p.level) && !p.solution) issues.push(`${p.id} 복합·영재·올림피아드는 풀이 필수`);
     }
   }

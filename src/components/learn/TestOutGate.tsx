@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { BigButton } from "@/components/ui/BigButton";
 import { Card } from "@/components/ui/Card";
 import { FeedbackBubble } from "@/components/ui/FeedbackBubble";
-import { ListenButton } from "@/components/ui/ListenButton";
+import { ListenButton, ReadModeProvider } from "@/components/ui/ListenButton";
 import { MathText } from "@/components/ui/MathText";
 import { VisualRenderer } from "@/components/visual/VisualRenderer";
 import { testOutProblems } from "@/lib/assess/adjust";
@@ -26,7 +26,7 @@ type Props = {
  * 확인 문제로 건너뛰기 (T13 §3-1). 개념·원리에서 하나씩, 힌트 없이 한 번에 맞히면
  * 두 단계를 통과로 저장하고 실생활부터 시작한다. 원하면 언제든 처음부터 할 수 있다.
  */
-export function TestOutGate({ node, store, text, onDone }: Props) {
+function TestOutGateInner({ node, store, text, onDone }: Props) {
   const items = testOutProblems(node);
   const [phase, setPhase] = useState<"offer" | "problem" | "result">("offer");
   const [idx, setIdx] = useState(0);
@@ -158,5 +158,14 @@ export function TestOutGate({ node, store, text, onDone }: Props) {
         </Card>
       </div>
     </main>
+  );
+}
+
+/** 과목에 맞는 듣기 목소리(영어는 섞어 읽기, T200)로 감싼다 */
+export function TestOutGate(props: Props) {
+  return (
+    <ReadModeProvider subject={props.node.subject}>
+      <TestOutGateInner {...props} />
+    </ReadModeProvider>
   );
 }

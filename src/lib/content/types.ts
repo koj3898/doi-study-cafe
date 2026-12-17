@@ -9,8 +9,10 @@ export type MathDomain = "number-operation" | "change-relation" | "geometry-meas
 export type ScienceDomain = "motion-energy" | "matter" | "life" | "earth-space" | "science-society";
 /** 국어 6영역 (T155, 2022 개정 국어과) */
 export type KoreanDomain = "listen-speak" | "reading" | "writing" | "grammar" | "literature" | "media";
-export type Domain = MathDomain | ScienceDomain | KoreanDomain;
-/** 노드 종류 (T155). theme 은 국어 생각 테마(논술형) 노드 */
+/** 영어 6영역 (T200). 2022 개정 영어과의 이해(listening·reading)·표현(speaking·writing)에 단어(vocab)·문장 규칙(form)을 더해 화면에서 나눠 보인다 */
+export type EnglishDomain = "listening" | "speaking" | "reading" | "writing" | "vocab" | "form";
+export type Domain = MathDomain | ScienceDomain | KoreanDomain | EnglishDomain;
+/** 노드 종류 (T155). theme 은 국어 생각 테마(논술형)·영어 월드 테마(T200) 노드 */
 export type NodeKind = "concept" | "theme";
 /**
  * 학습 단계 키 (T113). 과학은 같은 키에 다른 이름을 붙이고 creative(창의 사고)를 하나 더 쓴다.
@@ -23,9 +25,9 @@ export const ALL_STAGES: readonly StageName[] = ["concept", "principle", "realli
 /** 수학 단계 순서 (기본값) */
 export const STAGE_ORDER: readonly StageName[] = ["concept", "principle", "reallife", "apply", "deepen"];
 export const SCIENCE_STAGE_ORDER: readonly StageName[] = ["concept", "principle", "reallife", "apply", "creative", "deepen"];
-/** 과목의 단계 순서. 과학·국어는 creative 단계가 있다 (국어 T155) */
+/** 과목의 단계 순서. 과학·국어·영어는 creative 단계가 있다 (국어 T155, 영어 T200) */
 export function stageOrderOf(subject: Subject | undefined): readonly StageName[] {
-  return subject === "science" || subject === "korean" ? SCIENCE_STAGE_ORDER : STAGE_ORDER;
+  return subject === "science" || subject === "korean" || subject === "english" ? SCIENCE_STAGE_ORDER : STAGE_ORDER;
 }
 
 /** 영재 심화 트랙 층 (T11). 4층은 올림피아드 (T60, 단원마다 한 노드) */
@@ -40,7 +42,8 @@ export function tierOfStage(stage: string): GiftedTier | null {
   return m ? (Number(m[1]) as GiftedTier) : null;
 }
 
-/** 사고력 주제 태그. 앞 6개는 수학, 다음 8개는 과학 탐구 기능 (T113), 뒤 7개는 국어 (T155, infer 는 과학과 함께 씀) */
+/** 사고력 주제 태그. 앞 6개는 수학, 다음 8개는 과학 탐구 기능 (T113), 다음 7개는 국어 (T155, infer 는 과학과 함께 씀),
+ * 뒤 4개는 영어 (T200, vocab·grammar·infer 는 국어와 함께 씀) */
 export type ThinkingTag =
   | "number-theory"
   | "combinatorics"
@@ -62,7 +65,11 @@ export type ThinkingTag =
   | "grammar"
   | "perspective"
   | "argue"
-  | "create";
+  | "create"
+  | "listen"
+  | "read"
+  | "express"
+  | "culture";
 export const THINKING_TAGS: readonly ThinkingTag[] = [
   "number-theory",
   "combinatorics",
@@ -85,6 +92,10 @@ export const THINKING_TAGS: readonly ThinkingTag[] = [
   "perspective",
   "argue",
   "create",
+  "listen",
+  "read",
+  "express",
+  "culture",
 ];
 
 /** data-table: 실험 결과표 (T113 과학). 꺾은선 그래프는 coord-plane 의 xLabel·yLabel·polylines 로 그린다.
@@ -93,7 +104,16 @@ export type VisualTool = "fraction-bar" | "number-line" | "area-model" | "grid-f
 export type VisualBlock = { type: "visual"; tool: VisualTool; config?: Record<string, unknown> };
 export type TextBlock = { type: "text"; md: string };
 /** 지문 (T155 국어): 문단마다 번호와 듣기 버튼. made 면 "공부를 위해 만든 이야기예요" */
-export type PassageBlock = { type: "passage"; title?: string; paragraphs: string[]; source?: string; made?: boolean };
+export type PassageBlock = {
+  type: "passage";
+  title?: string;
+  paragraphs: string[];
+  source?: string;
+  made?: boolean;
+  /** 영어 지문의 단어 상자 (T200): 지문 아래에 단어·뜻을 듣기 버튼과 함께 보인다 */
+  glossary?: GlossaryEntry[];
+};
+export type GlossaryEntry = { word: string; meaning: string };
 export type IntroBlock = TextBlock | VisualBlock | PassageBlock;
 
 /** signed: 음수도 답할 수 있게 입력칸에 부호(+/−) 버튼을 둔다 (T41). 답이 양수여도 같은 단원이면 함께 켠다. */
@@ -114,24 +134,31 @@ export type FractionSetAnswer = { kind: "fraction-set"; values: Fraction[]; exac
 export type RuleAnswer = { kind: "rule"; rule: "equivalent-fraction"; params?: Record<string, unknown> };
 export type SelfCheckAnswer = { kind: "self-check"; rubric: string[] };
 export type NumberSetAnswer = { kind: "number-set"; values: number[]; exact?: boolean };
-/** 순서 맞추기 (T113): items 를 correct 순서(items 의 번호)로 늘어놓는다 */
-export type OrderAnswer = { kind: "order"; items: string[]; correct: number[] };
+/** 순서 맞추기 (T113): items 를 correct 순서(items 의 번호)로 늘어놓는다.
+ * sentence 면 영어 문장 만들기(T200): 단어 카드를 한 줄로 이어 놓고 만든 문장을 보여 준다 */
+export type OrderAnswer = { kind: "order"; items: string[]; correct: number[]; sentence?: boolean };
 /** 짝 맞추기 (T113): left[i] 의 짝은 right[correct[i]] */
 export type MatchAnswer = { kind: "match"; left: string[]; right: string[]; correct: number[] };
-/** 짧은 답 (T155): 띄어쓰기·앞뒤 공백·끝 문장 부호를 빼고 accept 중 하나와 같으면 정답 */
-export type TextAnswer = { kind: "text"; accept: string[] };
+/** 짧은 답 (T155): 띄어쓰기·앞뒤 공백·끝 문장 부호를 빼고 accept 중 하나와 같으면 정답.
+ * lang "en" 이면 영어 받아쓰기 규칙(T200): 대소문자·문장 부호는 너그럽게, 낱말 사이 띄어쓰기는 한 칸으로 맞춰 비교 */
+export type TextAnswer = { kind: "text"; accept: string[]; lang?: "en" };
 /** 근거 고르기 (T155): sentences 중 correct 묶음을 고른다 */
 export type HighlightAnswer = { kind: "highlight"; sentences: string[]; correct: number[] };
 /** 긴 글 (T155): 점수 없이 스스로 점검. minChars 보다 짧으면 입력 안내. frame 은 문장 틀 */
 export type EssayAnswer = { kind: "essay"; minChars: number; maxChars?: number; rubric: string[]; frame?: string };
-export type Answer = TextAnswer | HighlightAnswer | EssayAnswer | NumberAnswer | FractionAnswer | ChoiceAnswer | FractionSetAnswer | RuleAnswer | SelfCheckAnswer | NumberSetAnswer | OrderAnswer | MatchAnswer;
+/** 따라 말하기 (T200): text 를 원어민 목소리로 듣고 녹음해 내 목소리와 비교한 뒤 스스로 고른다. 점수 없음.
+ * 녹음은 기기 메모리에만 있고 저장·전송하지 않는다 */
+export type SpeakAnswer = { kind: "speak"; text: string };
+export type Answer = SpeakAnswer | TextAnswer | HighlightAnswer | EssayAnswer | NumberAnswer | FractionAnswer | ChoiceAnswer | FractionSetAnswer | RuleAnswer | SelfCheckAnswer | NumberSetAnswer | OrderAnswer | MatchAnswer;
 
-export type ProblemType = "number" | "fraction" | "choice" | "multi-answer" | "explain" | "create" | "order" | "match" | "text" | "highlight" | "essay";
+export type ProblemType = "number" | "fraction" | "choice" | "multi-answer" | "explain" | "create" | "order" | "match" | "text" | "highlight" | "essay" | "speak";
 
 export type Problem = {
   id: string;
   type: ProblemType;
   prompt: string;
+  /** 영어 듣기 문제 (T200): 이 영어 문장을 들려준다(보통·천천히). 글자는 보이지 않는다 */
+  audio?: string;
   visual?: VisualBlock;
   answer: Answer;
   hints?: string[];
@@ -149,7 +176,8 @@ export type Stage = {
 };
 
 /** story: 재미난 과학 이야기 (T113). person 은 과학에서 과학자의 어린 시절, field 는 실생활 속 과학.
- * 국어(T155): person 작가 이야기, history 낱말의 역사, field 생활 속 국어, puzzle 낱말 퍼즐, story 오늘의 생각 질문 */
+ * 국어(T155): person 작가 이야기, history 낱말의 역사, field 생활 속 국어, puzzle 낱말 퍼즐, story 오늘의 생각 질문
+ * 영어(T200): person 영어권 인물, history 단어의 역사, field 세계의 생활, puzzle 단어 퍼즐, story 오늘의 영어 속담 */
 export type BreakCardType = "history" | "person" | "field" | "puzzle" | "story";
 
 export type BreakCard = {
@@ -179,13 +207,13 @@ export type ConceptNode = {
   subject: Subject;
   grade: Grade;
   domain: Domain;
-  /** 없으면 concept. theme 은 국어 생각 테마 노드 (T155) */
+  /** 없으면 concept. theme 은 국어 생각 테마 노드 (T155)·영어 월드 테마 노드 (T200) */
   kind?: NodeKind;
   title: string;
   summary: string;
   prerequisites: string[];
   estimatedMinutes: number;
-  /** creative 는 과학(창의 사고)·국어(내 생각 쓰기 / 반대편 생각) 노드에만 있다 (T113, T155) */
+  /** creative 는 과학(창의 사고)·국어(내 생각 쓰기 / 반대편 생각)·영어(말하고 쓰기 / 반대편 생각) 노드에만 있다 (T113, T155, T200) */
   stages: Record<Exclude<StageName, "creative">, Stage> & { creative?: Stage };
   breakCards?: BreakCard[];
   misconceptions?: Misconception[];

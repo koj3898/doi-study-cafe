@@ -31,6 +31,10 @@ export const TAG_LABEL: Record<ThinkingTag, string> = {
   perspective: "관점",
   argue: "논증",
   create: "창의 표현",
+  listen: "듣기 이해",
+  read: "읽기 이해",
+  express: "영어 표현",
+  culture: "문화 이해",
 };
 
 export function parseTier(raw: string | null | undefined): GiftedTier | undefined {

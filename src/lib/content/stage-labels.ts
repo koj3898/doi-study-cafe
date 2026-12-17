@@ -42,10 +42,31 @@ const KOREAN_THEME: Record<StageName, StageLabel> = {
   deepen: { label: "예시 글 견주기", icon: "🪞" },
 };
 
+/** 영어 개념 노드 단계 이름 (T200) */
+const ENGLISH: Record<StageName, StageLabel> = {
+  concept: { label: "단어와 소리", icon: "🌱" },
+  principle: { label: "문장 규칙", icon: "⚙️" },
+  reallife: { label: "듣고 읽기", icon: "📖" },
+  apply: { label: "응용", icon: "🧩" },
+  creative: { label: "말하고 쓰기", icon: "✍️" },
+  deepen: { label: "더 해 보기", icon: "🧭" },
+};
+
+/** 영어 월드 테마 노드 단계 이름 (T200) */
+const ENGLISH_THEME: Record<StageName, StageLabel> = {
+  concept: { label: "읽고 확인", icon: "📰" },
+  principle: { label: "핵심 표현", icon: "🔎" },
+  reallife: { label: "의견 표현", icon: "💬" },
+  apply: { label: "내 생각 쓰기", icon: "✍️" },
+  creative: { label: "반대편 생각", icon: "🔄" },
+  deepen: { label: "예시 글 듣기", icon: "🪞" },
+};
+
 /** 과목(과 노드 종류)에 맞는 단계 이름표. 과목을 모르면 수학 이름 */
 export function stageLabels(subject?: Subject, kind?: NodeKind): Record<StageName, StageLabel> {
   if (subject === "science") return SCIENCE;
   if (subject === "korean") return kind === "theme" ? KOREAN_THEME : KOREAN;
+  if (subject === "english") return kind === "theme" ? ENGLISH_THEME : ENGLISH;
   return MATH;
 }
 
@@ -69,9 +90,19 @@ export const KOREAN_BREAK_LABEL: Record<BreakCardType, string> = {
   story: "💭 오늘의 생각 질문",
 };
 
+/** 영어 쉬어가기 카드 종류 이름 (T200) */
+export const ENGLISH_BREAK_LABEL: Record<BreakCardType, string> = {
+  person: "🧑 영어권 인물",
+  history: "📜 단어의 역사",
+  field: "🌏 세계의 생활",
+  puzzle: "🧩 단어 퍼즐",
+  story: "💬 오늘의 영어 속담",
+};
+
 /** 과목별 쉬어가기 카드 종류 이름. 수학은 없음(지금처럼 "쉬어가기"만) */
 export function breakLabelOf(subject: Subject | undefined, type: BreakCardType): string | null {
   if (subject === "science") return SCIENCE_BREAK_LABEL[type];
   if (subject === "korean") return KOREAN_BREAK_LABEL[type];
+  if (subject === "english") return ENGLISH_BREAK_LABEL[type];
   return null;
 }

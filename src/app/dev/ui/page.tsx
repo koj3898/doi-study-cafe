@@ -1,7 +1,7 @@
 import { BigButton } from "@/components/ui/BigButton";
 import { Card } from "@/components/ui/Card";
 import { FEEDBACK_TEXT, FeedbackBubble } from "@/components/ui/FeedbackBubble";
-import { ListenButton } from "@/components/ui/ListenButton";
+import { ListenButton, ReadModeProvider } from "@/components/ui/ListenButton";
 import { MathText } from "@/components/ui/MathText";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { StageStepper } from "@/components/ui/StageStepper";
@@ -14,6 +14,7 @@ import { SignedDemo } from "./SignedDemo";
 import { ScienceDemo } from "./ScienceDemo";
 import scienceSample from "../../../../content/meta/science-ui-sample.json";
 import koreanSample from "../../../../content/meta/korean-ui-sample.json";
+import englishSample from "../../../../content/meta/english-ui-sample.json";
 import { IntroBlocks } from "@/components/learn/IntroBlocks";
 import { SCIENCE_STAGE_ORDER, type Problem } from "@/lib/content/types";
 
@@ -176,6 +177,23 @@ export default function UiGallery() {
         <Card>
           <ScienceDemo prefix="korean" problems={[koreanSample.text, koreanSample.highlight, koreanSample.essay] as Problem[]} />
         </Card>
+      </Section>
+
+      <Section title="영어 (T200): 단계 표시줄, 지문·단어 상자, 듣고 고르기·받아쓰기·문장 만들기·따라 말하기">
+        <ReadModeProvider subject="english">
+          <Card data-testid="english-stepper">
+            <StageStepper current="reallife" passed={["concept", "principle"]} order={SCIENCE_STAGE_ORDER} subject="english" />
+          </Card>
+          <Card data-testid="english-theme-stepper">
+            <StageStepper current="apply" passed={["concept", "principle", "reallife"]} order={SCIENCE_STAGE_ORDER} subject="english" kind="theme" />
+          </Card>
+          <Card data-testid="demo-english-passage">
+            <IntroBlocks blocks={[englishSample.passage as PassageBlock]} />
+          </Card>
+          <Card>
+            <ScienceDemo prefix="english" problems={[englishSample.listen, englishSample.dictation, englishSample.sentence, englishSample.speak] as Problem[]} />
+          </Card>
+        </ReadModeProvider>
       </Section>
 
       <Section title="예시 노드(약분)의 시각 자료 그대로">

@@ -3,7 +3,27 @@
 import { ListenButton } from "@/components/ui/ListenButton";
 import { MathText } from "@/components/ui/MathText";
 import { VisualRenderer } from "@/components/visual/VisualRenderer";
-import type { IntroBlock, PassageBlock } from "@/lib/content/types";
+import type { GlossaryEntry, IntroBlock, PassageBlock } from "@/lib/content/types";
+
+/** 영어 지문의 단어 상자 (T200): 단어마다 영어 듣기 버튼과 뜻 */
+function Glossary({ entries }: { entries: GlossaryEntry[] }) {
+  return (
+    <section aria-label="단어 상자" className="flex flex-col gap-2 rounded-2xl bg-paper p-4" data-testid="glossary">
+      <h3 className="text-xl font-bold">📒 단어 상자</h3>
+      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {entries.map((e) => (
+          <li key={e.word} className="flex items-center gap-3 rounded-xl bg-white px-3 py-2">
+            <ListenButton text={e.word} lang="en" />
+            <span className="text-xl font-bold" lang="en">
+              {e.word}
+            </span>
+            <span className="text-lg text-ink-soft">{e.meaning}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 /** 지문 (T155 국어): 문단마다 번호와 듣기 버튼. 출처나 "공부를 위해 만든 이야기" 표시를 아래에 단다 */
 export function Passage({ block }: { block: PassageBlock }) {
@@ -26,6 +46,7 @@ export function Passage({ block }: { block: PassageBlock }) {
           </li>
         ))}
       </ol>
+      {block.glossary && block.glossary.length > 0 && <Glossary entries={block.glossary} />}
       {(block.made || block.source) && (
         <p className="text-lg text-ink-soft">
           {block.made && "✏️ 공부를 위해 만든 이야기예요."}

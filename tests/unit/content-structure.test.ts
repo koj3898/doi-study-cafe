@@ -48,7 +48,7 @@ describe("과목 · 학교급 구조", () => {
     const all = SCHOOL_LEVELS.flatMap((l) => l.grades);
     expect(new Set(all).size).toBe(all.length);
     expect(Object.keys(GRADE_LABEL).sort()).toEqual([...all].sort());
-    expect(SUBJECTS.filter((s) => s.active).map((s) => s.id)).toEqual(["math", "science", "korean"]);
+    expect(SUBJECTS.filter((s) => s.active).map((s) => s.id)).toEqual(["math", "science", "english", "korean"]);
   });
 
   it("화면 제목은 학교급 + 과목", () => {

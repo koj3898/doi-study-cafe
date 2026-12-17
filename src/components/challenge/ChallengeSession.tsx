@@ -10,14 +10,16 @@ import { RewardSummaryView } from "@/components/rewards/RewardSummaryView";
 import { BigButton } from "@/components/ui/BigButton";
 import { Card } from "@/components/ui/Card";
 import { FeedbackBubble } from "@/components/ui/FeedbackBubble";
-import { ListenButton } from "@/components/ui/ListenButton";
+import { ListenButton, ReadModeProvider } from "@/components/ui/ListenButton";
 import { MathText } from "@/components/ui/MathText";
-import type { Problem } from "@/lib/content/types";
+import type { Problem, Subject } from "@/lib/content/types";
 import type { Response } from "@/lib/engine/grade";
 import { TAG_LABEL } from "@/lib/learn/gifted";
 import type { RewardSummary } from "@/lib/rewards/server";
 
 type Props = {
+  /** 듣기 목소리용 과목 (T200: 영어면 영어 목소리로 섞어 읽기) */
+  subject?: Subject;
   title: string;
   intro: string;
   problems: Problem[];
@@ -30,7 +32,7 @@ type Props = {
  * 단원 도전 (T12 §6). 채점·저장은 서버가 한다. 힌트는 3단계까지, 풀이는 맞힌 뒤에만.
  * 하루에 다 못 풀어도 되고, 푼 문제는 다시 들어와도 풀이와 함께 남아 있다.
  */
-export function ChallengeSession({ title, intro, problems, solved: solvedInit, team, submit }: Props) {
+function ChallengeSessionInner({ title, intro, problems, solved: solvedInit, team, submit }: Props) {
   const [idx, setIdx] = useState(() => Math.max(0, problems.findIndex((p) => !solvedInit.includes(p.id))));
   const [solved, setSolved] = useState<string[]>(solvedInit);
   const [solutions, setSolutions] = useState<Record<string, string>>(() =>
@@ -176,5 +178,14 @@ export function ChallengeSession({ title, intro, problems, solved: solvedInit, t
         </Card>
       </div>
     </main>
+  );
+}
+
+/** 과목에 맞는 듣기 목소리(영어는 섞어 읽기, T200)로 감싼다 */
+export function ChallengeSession(props: Props) {
+  return (
+    <ReadModeProvider subject={props.subject}>
+      <ChallengeSessionInner {...props} />
+    </ReadModeProvider>
   );
 }

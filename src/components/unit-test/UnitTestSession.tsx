@@ -6,15 +6,17 @@ import type { UnitTestSubmit } from "@/app/actions/unit-test";
 import { AnswerInput } from "@/components/learn/AnswerInput";
 import { BigButton } from "@/components/ui/BigButton";
 import { Card } from "@/components/ui/Card";
-import { ListenButton } from "@/components/ui/ListenButton";
+import { ListenButton, ReadModeProvider } from "@/components/ui/ListenButton";
 import { MathText } from "@/components/ui/MathText";
 import { VisualRenderer } from "@/components/visual/VisualRenderer";
-import type { UnitTestProblem } from "@/lib/content/types";
+import type { Subject, UnitTestProblem } from "@/lib/content/types";
 import type { Response } from "@/lib/engine/grade";
 import { LEVEL_LABEL } from "@/lib/learn/unit-test";
 import { UnitTestResultView } from "./UnitTestResultView";
 
 type Props = {
+  /** 듣기 목소리용 과목 (T200: 영어면 영어 목소리로 섞어 읽기) */
+  subject?: Subject;
   title: string;
   round: number;
   problems: UnitTestProblem[];
@@ -45,7 +47,7 @@ function isBlank(r: Response): boolean {
   }
 }
 
-export function UnitTestSession({ title, round, problems, submit }: Props) {
+function UnitTestSessionInner({ title, round, problems, submit }: Props) {
   const [idx, setIdx] = useState(0);
   const [responses, setResponses] = useState<Record<string, Response | undefined>>({});
   const [busy, setBusy] = useState(false);
@@ -146,5 +148,14 @@ export function UnitTestSession({ title, round, problems, submit }: Props) {
         )}
       </Card>
     </main>
+  );
+}
+
+/** 과목에 맞는 듣기 목소리(영어는 섞어 읽기, T200)로 감싼다 */
+export function UnitTestSession(props: Props) {
+  return (
+    <ReadModeProvider subject={props.subject}>
+      <UnitTestSessionInner {...props} />
+    </ReadModeProvider>
   );
 }

@@ -12,12 +12,12 @@ const COUNTS: Record<StageName, number> = { concept: 3, principle: 3, reallife: 
 const THEME_COUNTS: Record<StageName, number> = { concept: 2, principle: 2, reallife: 2, apply: 1, creative: 1, deepen: 1 };
 const GRADED_KINDS = new Set(["number", "fraction", "number-set", "fraction-set", "choice", "order", "match", "text", "highlight", "rule"]);
 
-describe("국어 생각 테마 노드 기준 (T155)", () => {
+describe("국어 생각 테마·영어 월드 테마 노드 기준 (T155, T200)", () => {
   const themes = nodes.filter((n) => n.kind === "theme");
   const rows: [string, ConceptNode | null][] = themes.length ? themes.map((n) => [n.id, n]) : [["(아직 없음)", null]];
   it.each(rows)("%s", (_id, n) => {
     if (!n) return;
-    expect(n.subject).toBe("korean");
+    expect(["korean", "english"]).toContain(n.subject);
     const STAGES = stagesOf(n);
     expect(Object.keys(n.stages).sort(), "단계 목록").toEqual([...STAGES].sort());
     for (const s of STAGES) {
@@ -26,7 +26,8 @@ describe("국어 생각 테마 노드 기준 (T155)", () => {
       expect(st.pass.of).toBe(st.problems.length);
       const writing = s === "apply" || s === "creative" || s === "deepen";
       for (const p of st.problems) {
-        if (writing) expect(p.answer.kind, `${s} ${p.id} 는 긴 글`).toBe("essay");
+        // 영어 월드 테마(T200)는 예시 글을 듣고 따라 말하기(speak)도 쓸 수 있다
+        if (writing) expect(n.subject === "english" && s === "deepen" ? ["essay", "speak"] : ["essay"], `${s} ${p.id} 는 긴 글`).toContain(p.answer.kind);
         else expect(GRADED_KINDS.has(p.answer.kind), `${s} ${p.id} 는 채점 문제`).toBe(true);
       }
     }
@@ -52,6 +53,10 @@ describe("노드 작성 기준 (T14 §2, 과학 T113)", () => {
     if (n.subject === "korean") {
       // 국어 내 생각 쓰기(T155)는 정답이 없는 열린 질문: 스스로 점검·긴 글만
       expect(stageOf(n, "creative").problems.every((p) => p.answer.kind === "self-check" || p.answer.kind === "essay"), "내 생각 쓰기는 스스로 점검").toBe(true);
+      expect(cards.length, "흥미 카드").toBeGreaterThanOrEqual(1);
+    } else if (n.subject === "english") {
+      // 영어 말하고 쓰기(T200)는 따라 말하기·내 문장 쓰기: 스스로 점검·긴 글·따라 말하기만
+      expect(stageOf(n, "creative").problems.every((p) => ["self-check", "essay", "speak"].includes(p.answer.kind)), "말하고 쓰기는 스스로 점검").toBe(true);
       expect(cards.length, "흥미 카드").toBeGreaterThanOrEqual(1);
     } else if (n.subject === "science") {
       // 창의 사고는 정답이 없는 열린 질문: 스스로 점검만 한다
@@ -83,7 +88,7 @@ describe("노드 작성 기준 (T14 §2, 과학 T113)", () => {
       expect(t4.pass).toEqual({ minCorrect: 1, of: 3 });
       expect(new Set(t4.problems.map((p) => p.id))).toEqual(new Set(["g4-1", "g4-2", "g4-3"]));
       // 국어(T155)는 짧은 답·근거 고르기·순서·짝 맞추기도 쓸 수 있다
-      const allowed = n.subject === "korean" ? ["choice", "text", "highlight", "order", "match"] : ["number", "fraction", "number-set", "choice"];
+      const allowed = n.subject === "korean" || n.subject === "english" ? ["choice", "text", "highlight", "order", "match"] : ["number", "fraction", "number-set", "choice"];
       for (const p of t4.problems) expect(allowed).toContain(p.answer.kind);
     }
   });

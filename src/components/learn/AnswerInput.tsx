@@ -4,13 +4,25 @@ import { useState } from "react";
 import { FractionInput } from "@/components/ui/FractionInput";
 import { SignButton } from "@/components/ui/SignButton";
 import { MathText } from "@/components/ui/MathText";
+import { SpeakAnswer } from "@/components/speech/SpeakAnswer";
+import { ProblemAudio } from "@/components/speech/ProblemAudio";
 import type { Fraction, Problem } from "@/lib/content/types";
 import { ESSAY_MAX_CHARS, essayLength, type Response } from "@/lib/engine/grade";
 
 type Props = { problem: Problem; disabled: boolean; onChange: (response: Response) => void };
 
-/** 문제 종류에 맞는 입력 도구. 문제 문장은 콘텐츠에서만 가져온다. */
-export function AnswerInput({ problem, disabled, onChange }: Props) {
+/** 문제 종류에 맞는 입력 도구. 문제 문장은 콘텐츠에서만 가져온다. 영어 듣기 문제(T200)는 위에 듣기 버튼을 둔다 */
+export function AnswerInput(props: Props) {
+  if (!props.problem.audio) return <AnswerField {...props} />;
+  return (
+    <div className="flex flex-col gap-4">
+      <ProblemAudio audio={props.problem.audio} />
+      <AnswerField {...props} />
+    </div>
+  );
+}
+
+function AnswerField({ problem, disabled, onChange }: Props) {
   const { answer } = problem;
   switch (answer.kind) {
     case "fraction":
@@ -32,11 +44,17 @@ export function AnswerInput({ problem, disabled, onChange }: Props) {
     case "self-check":
       return <SelfCheckAnswer rubric={answer.rubric} disabled={disabled} onChange={onChange} />;
     case "order":
-      return <OrderAnswer items={answer.items} disabled={disabled} onChange={onChange} />;
+      return answer.sentence ? (
+        <SentenceAnswer words={answer.items} disabled={disabled} onChange={onChange} />
+      ) : (
+        <OrderAnswer items={answer.items} disabled={disabled} onChange={onChange} />
+      );
     case "match":
       return <MatchAnswer left={answer.left} right={answer.right} disabled={disabled} onChange={onChange} />;
     case "text":
-      return <TextAnswer disabled={disabled} onChange={onChange} />;
+      return <TextAnswer english={answer.lang === "en"} disabled={disabled} onChange={onChange} />;
+    case "speak":
+      return <SpeakAnswer text={answer.text} disabled={disabled} onChange={onChange} />;
     case "highlight":
       return <HighlightAnswer sentences={answer.sentences} disabled={disabled} onChange={onChange} />;
     case "essay":
@@ -44,19 +62,69 @@ export function AnswerInput({ problem, disabled, onChange }: Props) {
   }
 }
 
-/** 짧은 답 (T155): 낱말이나 짧은 구절 한 줄 */
-function TextAnswer({ disabled, onChange }: { disabled: boolean; onChange: (r: Response) => void }) {
+/** 짧은 답 (T155): 낱말이나 짧은 구절 한 줄. english 면 영어 받아쓰기 칸 (T200: 더 길게, 자동 고침 끔) */
+function TextAnswer({ english = false, disabled, onChange }: { english?: boolean; disabled: boolean; onChange: (r: Response) => void }) {
   return (
     <input
       type="text"
       aria-label="답"
+      lang={english ? "en" : undefined}
       disabled={disabled}
       autoComplete="off"
-      maxLength={60}
-      placeholder="여기에 답을 써 봐"
-      className="h-16 w-full max-w-md rounded-xl border-2 border-line px-4 text-2xl font-bold"
+      autoCapitalize={english ? "off" : undefined}
+      autoCorrect={english ? "off" : undefined}
+      spellCheck={english ? false : undefined}
+      maxLength={english ? 120 : 60}
+      placeholder={english ? "영어로 써 봐 (Type here)" : "여기에 답을 써 봐"}
+      className={`h-16 w-full rounded-xl border-2 border-line px-4 text-2xl font-bold ${english ? "max-w-2xl" : "max-w-md"}`}
       onChange={(e) => onChange({ kind: "text", value: e.target.value })}
     />
+  );
+}
+
+/** 영어 문장 만들기 (T200): 단어 카드를 차례로 누르면 한 줄로 이어져 문장이 된다. 놓인 카드를 누르면 빠진다 */
+function SentenceAnswer({ words, disabled, onChange }: { words: string[]; disabled: boolean; onChange: (r: Response) => void }) {
+  const [sequence, setSequence] = useState<number[]>([]);
+  const update = (next: number[]) => {
+    setSequence(next);
+    onChange({ kind: "order", sequence: next });
+  };
+  const rest = words.map((_, i) => i).filter((i) => !sequence.includes(i));
+  return (
+    <div className="flex flex-col gap-4">
+      <p className="text-lg text-ink-soft">단어를 차례대로 눌러 문장을 만들어 봐.</p>
+      <div className="flex min-h-16 flex-wrap items-center gap-2 rounded-2xl border-2 border-dashed border-brand bg-retry-soft p-3" role="group" aria-label="내가 만든 문장" lang="en">
+        {sequence.length === 0 && <span className="text-xl text-ink-soft">여기에 문장이 만들어져요</span>}
+        {sequence.map((i, k) => (
+          <button
+            key={i}
+            type="button"
+            disabled={disabled}
+            aria-label={`${k + 1}번째 ${words[i]} 빼기`}
+            onClick={() => update(sequence.filter((x) => x !== i))}
+            className="flex min-h-12 min-w-12 items-center justify-center rounded-xl border-2 border-brand bg-white px-4 text-2xl font-semibold"
+          >
+            {words[i]}
+          </button>
+        ))}
+      </div>
+      {rest.length > 0 && (
+        <div className="flex flex-wrap gap-2" role="group" aria-label="남은 단어" lang="en">
+          {rest.map((i) => (
+            <button
+              key={i}
+              type="button"
+              disabled={disabled}
+              aria-label={`${words[i]} 놓기`}
+              onClick={() => update([...sequence, i])}
+              className="flex min-h-12 min-w-12 items-center justify-center rounded-xl border-2 border-line bg-white px-4 text-2xl"
+            >
+              {words[i]}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 

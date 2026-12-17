@@ -5,9 +5,10 @@ import { AnswerInput } from "@/components/learn/AnswerInput";
 import { BigButton } from "@/components/ui/BigButton";
 import { Card } from "@/components/ui/Card";
 import { FeedbackBubble } from "@/components/ui/FeedbackBubble";
-import { ListenButton } from "@/components/ui/ListenButton";
+import { ListenButton, ReadModeProvider } from "@/components/ui/ListenButton";
 import { MathText } from "@/components/ui/MathText";
 import { VisualRenderer } from "@/components/visual/VisualRenderer";
+import { subjectOfId } from "@/lib/content/catalog";
 import type { AttemptStage, Problem } from "@/lib/content/types";
 import { grade, type GradeResult, type Response } from "@/lib/engine/grade";
 import { HINT_EMPHASIS_AFTER } from "@/lib/learn/session";
@@ -67,6 +68,7 @@ export function RetrySession({ items, store, onDone }: Props) {
   };
 
   return (
+    <ReadModeProvider subject={subjectOfId(item.nodeId)}>
     <div className="grid flex-1 grid-cols-1 gap-6 lg:grid-cols-[55fr_45fr]">
       <Card className="flex flex-col gap-4">
         <p className="text-lg font-semibold text-retry">🔁 다시 도전 · {item.nodeTitle}</p>
@@ -128,5 +130,6 @@ export function RetrySession({ items, store, onDone }: Props) {
         </div>
       </Card>
     </div>
+    </ReadModeProvider>
   );
 }

@@ -34,5 +34,5 @@ async function Loader({ params, searchParams }: Pick<PageProps<"/unit-test/[id]"
   if (me.profile.role !== "child") redirect("/parent");
   const state = await loadUnitTestState(me.client, me.profile.id, test, new Map(loadAllNodes().map((n) => [n.id, n.title])));
   if (!state.access.open) redirect("/unit-test");
-  return <UnitTestSession title={test.title} round={round} problems={publicRound(r.problems)} submit={submitUnitTestRound.bind(null, test.id, round)} />;
+  return <UnitTestSession subject={test.subject} title={test.title} round={round} problems={publicRound(r.problems)} submit={submitUnitTestRound.bind(null, test.id, round)} />;
 }
