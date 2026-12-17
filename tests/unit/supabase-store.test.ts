@@ -68,6 +68,28 @@ describe("Supabase 진도 저장소", () => {
     expect(await recommendTodayFor(deps, [node("a"), node("b", ["a"])])).toEqual({ newConcept: "b", review: "a" });
   });
 
+  it("기다리지 않고 연달아 저장해도 단계 이동과 숙달도가 서로 덮어쓰지 않는다 (T254)", async () => {
+    const { store, deps } = setup();
+    // 학습 화면은 채점 기록과 단계 마침을 기다리지 않고 보낸다 (마지막 문제 확인 → 바로 '다음')
+    const a = store.recordAttempt(rec({ stage: "concept" }));
+    const b = store.completeStage({ nodeId: "a", stage: "concept", passed: true });
+    await Promise.all([a, b]);
+    const [p] = await loadProgress(deps);
+    expect(p?.mastery).toBe(12);
+    expect(p?.currentStage).toBe("principle");
+  });
+
+  it("앞 저장이 실패해도 다음 저장은 한다 (T254)", async () => {
+    const { store, deps, fake } = setup();
+    fake.failOn = "insert:attempts";
+    const a = store.recordAttempt(rec());
+    const b = store.completeStage({ nodeId: "a", stage: "concept", passed: true });
+    await expect(a).rejects.toThrow("fail");
+    await b;
+    const [p] = await loadProgress(deps);
+    expect(p?.currentStage).toBe("principle");
+  });
+
   it("운영 DB에 mastered_at 열이 없으면 그 열만 빼고 저장한다", async () => {
     const { store, deps, fake } = setup();
     fake.missingColumn = "mastered_at";

@@ -6,7 +6,7 @@ import { offerTestOut, weakestPrereq, type AdjustKind } from "@/lib/assess/adjus
 import type { FeedbackText } from "@/lib/assess/feedback";
 import type { ConceptNode } from "@/lib/content/types";
 import { newProgress, type NodeProgress } from "@/lib/engine/mastery";
-import { parseStage } from "@/lib/learn/tools";
+import { defaultStartStage, parseStage } from "@/lib/learn/tools";
 import { progressFromRow, type NodeProgressRow } from "@/lib/progress/rows";
 import { createClient } from "@/lib/db/client";
 import { isSupabaseConfigured } from "@/lib/db/env";
@@ -94,7 +94,7 @@ export function LearnWithStore({ node, feedbackText, catalog = [] }: Props) {
       node={node}
       store={store}
       afterSave={configured ? syncMyRewards : undefined}
-      startStage={testOut ? "reallife" : startStage}
+      startStage={testOut ? "reallife" : (startStage ?? defaultStartStage(progress))}
       progress={progress}
       feedbackText={feedbackText}
       autoAdjust={autoAdjust}

@@ -7,8 +7,10 @@ import { initSession, reduce } from "@/lib/learn/session";
 import {
   buildConceptMap,
   buildPracticeView,
+  defaultStartStage,
   dueReviews,
   findProblem,
+  giftedAfterNode,
   nodeAction,
   parseStage,
   pickResume,
@@ -78,6 +80,29 @@ describe("이어 하기", () => {
     expect(cardHref(out[1] as HomeCard)).toBe("/learn/other");
     expect(withResume(cards, undefined, [node])).toBe(cards);
     expect(withResume(cards, p({ nodeId: "missing" }), [node])).toBe(cards);
+  });
+});
+
+describe("멈춘 단계부터 이어 하기 (T254)", () => {
+  it("단계를 붙이지 않은 링크로 와도 학습 중 노드는 멈춘 단계부터", () => {
+    expect(defaultStartStage(p({ currentStage: "apply" }))).toBe("apply");
+    expect(defaultStartStage(p({ currentStage: "creative" }))).toBe("creative");
+    // 처음 여는 노드, 개념 단계, 익힌 노드(복습)는 처음부터
+    expect(defaultStartStage(undefined)).toBeUndefined();
+    expect(defaultStartStage(p())).toBeUndefined();
+    expect(defaultStartStage(p({ status: "mastered", currentStage: "apply" }))).toBeUndefined();
+  });
+  it("이어 하기로 응용을 건너 시작해도 마침 화면에서 다음 영재 층을 권한다", () => {
+    const fresh = { passed: [] as NodeProgress["currentStage"][], triedApply: false };
+    expect(giftedAfterNode(node, p({ currentStage: "apply", consecutivePasses: 1 }), fresh)).toBe(1);
+    expect(giftedAfterNode(node, p({ consecutivePasses: 1, giftedTier: 1 }), fresh)).toBe(2);
+    // 3층부터는 익힘 조건이 있어 여기서 권하지 않는다
+    expect(giftedAfterNode(node, p({ status: "mastered", giftedTier: 2 }), fresh)).toBeNull();
+    // 이번에 응용을 통과했으면 권하고, 이번에 응용을 못 넘겼으면 권하지 않는다
+    expect(giftedAfterNode(node, p(), { passed: ["apply"], triedApply: true })).toBe(1);
+    expect(giftedAfterNode(node, p({ consecutivePasses: 1 }), { passed: [], triedApply: true })).toBeNull();
+    expect(giftedAfterNode(node, p(), fresh)).toBeNull();
+    expect(giftedAfterNode({}, p({ consecutivePasses: 1 }), fresh)).toBeNull();
   });
 });
 
