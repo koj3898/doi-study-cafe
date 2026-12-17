@@ -143,6 +143,8 @@ export type MapNode = {
   kind?: NodeKind;
   /** 지나온 단계 수 (0~stages.length) */
   stagesDone: number;
+  /** 더 생각해 보기(deepen)를 통과했는지 (T254). 학습 중이어도 통과했으면 열리고 ✓ 표시 */
+  deepenDone: boolean;
   due: boolean;
   /** 잠겨 있을 때 먼저 익힐 노드 이름 */
   needs: string[];
@@ -193,6 +195,7 @@ export function buildConceptMap(progress: NodeProgress[], nodes: ConceptNode[], 
       subject: node.subject,
       ...(node.kind ? { kind: node.kind } : {}),
       stagesDone,
+      deepenDone: status !== "locked" && (p?.deepenDone ?? false),
       due: p !== undefined && dueReviews([p], now).length > 0,
       needs: status === "locked" ? node.prerequisites.filter((r) => !mastered(r)).map((r) => byId.get(r)?.title ?? r) : [],
       giftedTiers: node.gifted?.tiers.length ?? 0,

@@ -25,11 +25,14 @@ function look(n: MapNode) {
   return STATUS[n.due ? "due" : n.status];
 }
 
-function StageDots({ done, stages }: { done: number; stages: readonly StageName[] }) {
+/** 단계 점. 더 생각해 보기를 통과했으면 학습 중이어도 마지막 점을 채운다 (T254) */
+function StageDots({ done, stages, deepenDone }: { done: number; stages: readonly StageName[]; deepenDone: boolean }) {
+  const lit = (s: StageName, i: number) => i < done || (s === "deepen" && deepenDone);
+  const count = stages.filter(lit).length;
   return (
-    <span className="flex gap-1" aria-label={`${stages.length}단계 중 ${done}단계 지남`}>
+    <span className="flex gap-1" aria-label={`${stages.length}단계 중 ${count}단계 지남`}>
       {stages.map((s, i) => (
-        <span key={s} aria-hidden="true" className={`size-3 rounded-full ${i < done ? "bg-success" : "bg-line"}`} />
+        <span key={s} aria-hidden="true" className={`size-3 rounded-full ${lit(s, i) ? "bg-success" : "bg-line"}`} />
       ))}
     </span>
   );
@@ -112,7 +115,9 @@ function NodeSheet({ node, readOnly, onClose }: { node: MapNode; readOnly: boole
             </div>
             <ol className={`grid gap-2 ${node.stages.length > 5 ? "grid-cols-3 sm:grid-cols-6" : "grid-cols-5"}`} aria-label="단계 고르기">
               {node.stages.map((s, i) => {
-                const open = i <= opened || (s === "deepen" && node.stagesDone >= node.stages.length - 1);
+                // 더 생각해 보기: 앞 단계를 다 지났거나, 이미 통과했으면 열린다 (T254)
+                const done = i < node.stagesDone || (s === "deepen" && node.deepenDone);
+                const open = i <= opened || (s === "deepen" && (node.stagesDone >= node.stages.length - 1 || node.deepenDone));
                 const { icon, label } = labels[s];
                 return (
                   <li key={s}>
@@ -122,7 +127,7 @@ function NodeSheet({ node, readOnly, onClose }: { node: MapNode; readOnly: boole
                         className="flex min-h-14 flex-col items-center justify-center rounded-2xl border-2 border-line bg-white text-lg font-semibold"
                         aria-label={`${label} 단계부터 하기`}
                       >
-                        <span aria-hidden="true">{i < node.stagesDone ? "✓" : icon}</span>
+                        <span aria-hidden="true">{done ? "✓" : icon}</span>
                         {label}
                       </Link>
                     ) : (
@@ -250,7 +255,7 @@ export function ProgressScreen({ view, together = false }: { view: ProgressView;
                         <span className="font-semibold">{l.label}</span>
                         {n.status !== "locked" && (
                           <span className="ml-auto">
-                            <StageDots done={n.stagesDone} stages={n.stages} />
+                            <StageDots done={n.stagesDone} stages={n.stages} deepenDone={n.deepenDone} />
                           </span>
                         )}
                       </span>
