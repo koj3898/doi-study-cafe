@@ -35,7 +35,7 @@ describe("과목 · 학교급 구조", () => {
   it("옮긴 뒤에도 노드·단원 평가·단원 도전이 모두 읽힌다", () => {
     expect(loadAllNodes().filter((n) => n.subject === "math")).toHaveLength(182);
     const tests = loadUnitTests();
-    expect(tests.filter((t) => t.subject === "math")).toHaveLength(49);
+    expect(tests.filter((t) => t.subject === "math")).toHaveLength(51);
     expect(tests.every((t) => t.subject === "math" || t.subject === "science" || t.subject === "english" || t.subject === "korean")).toBe(true);
     expect(loadChallenges().length).toBeGreaterThan(0);
   });

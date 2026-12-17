@@ -70,8 +70,25 @@ T11 의 3층 위에 4층을 하나 더 둔다.
 | 중1 | 8 평면도형의 성질 | m.m1.poly.angles |
 | 중1 | 9 입체도형의 성질 | m.m1.solid.pyramid-sphere |
 | 중1 | 10 자료의 정리와 해석 | m.m1.stat.relative |
+| 중2 | 1 유리수와 순환소수 | m.m2.rational.to-frac |
+| 중2 | 2 식의 계산 | m.m2.expr.mixed |
+| 중2 | 3 일차부등식 | m.m2.ineq.apply |
+| 중2 | 4 연립일차방정식 | m.m2.system.apply |
+| 중2 | 5 일차함수 | m.m2.func.relation |
+| 중2 | 6 삼각형과 사각형의 성질 | m.m2.quad.properties |
+| 중2 | 7 도형의 닮음 | m.m2.sim.apply |
+| 중2 | 8 피타고라스 정리 | m.m2.pyth.distance |
+| 중2 | 9 경우의 수와 확률 | m.m2.prob.calc |
+| 중3 | 1 제곱근과 실수 | m.m3.root.calc |
+| 중3 | 2 다항식의 곱셈과 인수분해 | m.m3.poly.factor-apply |
+| 중3 | 3 이차방정식 | m.m3.quad.apply |
+| 중3 | 4 이차함수 | m.m3.qfunc.expression |
+| 중3 | 5 삼각비 | m.m3.trig.apply |
+| 중3 | 6 원의 성질 | m.m3.circle.apply |
+| 중3 | 7 대푯값과 산포도 | m.m3.stat.standard |
+| 중3 | 8 상관관계 | m.m3.corr.interpret |
 
-- 중2 는 진행 중인 중2 단원 PR 이 병합된 뒤, 중3 은 중3 콘텐츠를 만든 뒤 같은 방식으로 추가한다(별도 작업).
+- 중2·중3 17개 단원은 T260(2026-12-17)에서 같은 방식으로 추가했다.
 
 ## 4. 완료 기준
 
@@ -83,4 +100,4 @@ T11 의 3층 위에 4층을 하나 더 둔다.
 
 ## 범위 밖
 
-- 실제 기출 수록, 시간 재기 모의고사, 서술형(증명) 올림피아드 문제, 중2·중3 4층(후속 작업).
+- 실제 기출 수록, 시간 재기 모의고사, 서술형(증명) 올림피아드 문제. (중2·중3 4층은 T260 에서 추가)
