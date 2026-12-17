@@ -235,7 +235,7 @@ const EXPECTED: Record<string, unknown> = {
   "k.m1.poem.image/g3-2": [
     "창문으로 햇살이 들어온다",
     "부엌에서 달그락 소리가 난다",
-    "따끈한 국물이 혀에 닿는다"
+    "짭조름한 국물 맛이 혀끝에 퍼진다"
   ],
   "k.m1.poem.image/g3-3": [
     "미각",
