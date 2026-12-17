@@ -13,7 +13,8 @@ import { isSupabaseConfigured } from "@/lib/db/env";
 import { createServiceClient } from "@/lib/db/server";
 import { loadPhonicsCheck } from "@/lib/english/phonics-content";
 import { loadPhonicsState } from "@/lib/english/phonics-server";
-import { englishCheckCard } from "@/lib/home/cards";
+import { dailyCardInfo, loadDailyState } from "@/lib/english/daily-server";
+import { englishCheckCard, englishDailyCard } from "@/lib/home/cards";
 import { guestHomeData, loadHomeData } from "@/lib/home/data";
 import { loadRewardStatus, syncRewards } from "@/lib/rewards/server";
 import { awardTeamBadge, hasTogether, loadTogether } from "@/lib/together/server";
@@ -51,13 +52,16 @@ async function HomeLoader({ searchParams }: Pick<PageProps<"/">, "searchParams">
   if (together) await awardTeamBadge(admin, me.profile.id, await loadTogether(me.client));
   const status = await loadRewardStatus(me.client, me.profile.id);
   // 영어 탭이면 소리·철자 진단·보충 카드 안내 (T243)
-  const englishCheck = data.scope?.current.subject === "english" ? englishCheckCard(await loadPhonicsState(me.client, me.profile.id, loadPhonicsCheck())) : undefined;
+  const onEnglish = data.scope?.current.subject === "english";
+  const englishCheck = onEnglish ? englishCheckCard(await loadPhonicsState(me.client, me.profile.id, loadPhonicsCheck())) : undefined;
+  // 영어 탭이면 오늘의 영어 5분 (T242)
+  const englishDaily = onEnglish ? englishDailyCard(dailyCardInfo(await loadDailyState(me.client, me.profile.id, nodes), nodes, new Date())) : undefined;
   const text = loadFeedbackText();
   const levelUp = snap?.change === "up" ? levelUpText(text, snap.level) : undefined;
   const suggestion = snap?.change === "down" ? text.levelDownSuggest : undefined;
   return (
     <HomeScreen
-      data={{ ...data, reward: { level: status.level, available: status.available }, ...(englishCheck ? { englishCheck } : {}), ...(levelUp ? { levelUp } : {}), ...(suggestion ? { suggestion } : {}) }}
+      data={{ ...data, reward: { level: status.level, available: status.available }, ...(englishCheck ? { englishCheck } : {}), ...(englishDaily ? { englishDaily } : {}), ...(levelUp ? { levelUp } : {}), ...(suggestion ? { suggestion } : {}) }}
       together={together}
     />
   );
