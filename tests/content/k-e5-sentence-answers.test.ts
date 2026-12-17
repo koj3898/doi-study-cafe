@@ -160,7 +160,9 @@ const EXPECTED: Record<string, unknown> = {
     "왜냐하면 오래된 그릇이 신기했기 때문이다."
   ],
   "k.e5.sentence.agree/r3": [
-    "다녀왔다"
+    "다녀왔다",
+    "다녀왔습니다",
+    "다녀왔어요"
   ],
   "k.e5.sentence.agree/a1": [
     "만약 비가 오면 소풍을 미룰 것이다."
@@ -173,7 +175,11 @@ const EXPECTED: Record<string, unknown> = {
     "가겠다",
     "간다",
     "갈 거야",
-    "가요"
+    "가요",
+    "갈 거예요",
+    "갑니다",
+    "가겠습니다",
+    "갈 겁니다"
   ],
   "k.e5.sentence.agree/a4": [
     "이 문제는 아마 어려울 것이다."
@@ -557,7 +563,8 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.e5.ut.sentence/r2-13": [
     "썼다",
-    "썼어요"
+    "썼어요",
+    "썼습니다"
   ],
   "k.e5.ut.sentence/r2-14": [
     "할머니께서",
@@ -664,7 +671,10 @@ const EXPECTED: Record<string, unknown> = {
     "간다",
     "갈 거야",
     "가요",
-    "갈 거예요"
+    "갈 거예요",
+    "갑니다",
+    "가겠습니다",
+    "갈 겁니다"
   ],
   "k.e5.ut.sentence/r3-13": [
     [
