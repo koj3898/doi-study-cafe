@@ -225,7 +225,7 @@ const EXPECTED: Record<string, unknown> = {
     "I visited Jeju."
   ],
   "en.e5.past.diary/c3": [
-    "gyeongbokgung"
+    "Gyeongbokgung"
   ],
   "en.e5.past.diary/p1": [
     "we played soccer.",
