@@ -58,7 +58,7 @@ const RELEASE = new Set(["응고", "액화", GAS_TO_SOLID]);
 const CHANGE_NAME: Record<string, string> = { 융해: "융해", 응고: "응고", 기화: "기화", 액화: "액화", "고체가 기체로 되는 승화": SOLID_TO_GAS };
 const name = (x: string) => { if (x in CHANGE_NAME) return CHANGE_NAME[x]; throw new Error(`사실 표에 없는 이름: ${x}`); };
 /** 실온(약 20 °C)에서의 상태 */
-const ROOM: Record<string, string> = { 소금: "고체", 모래: "고체", 얼음: "고체", 우유: "액체", 식용유: "액체", 수은: "액체", 산소: "기체", 수소: "기체", 철: "고체" };
+const ROOM: Record<string, string> = { 소금: "고체", 모래: "고체", 우유: "액체", 식용유: "액체", 수은: "액체", 산소: "기체", 수소: "기체", 철: "고체" };
 const roomState = (x: string) => { if (x in ROOM) return ROOM[x]; throw new Error(`사실 표에 없는 물질: ${x}`); };
 const ARRANGE: Record<string, string> = { 고체: "규칙적으로 촘촘히 놓여 제자리에서 떤다", 액체: "불규칙하게 비교적 가까이 있고 자리를 바꾼다", 기체: "매우 멀리 떨어져 자유롭게 움직인다" };
 const pairs = (keys: string[], f: (k: string) => string) => keys.map((k) => [k, f(k)]);

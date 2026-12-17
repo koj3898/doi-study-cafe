@@ -1,4 +1,4 @@
-import { describe, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { Problem } from "@/lib/content/types";
 import { checkUnit, circled, nums, pick, sum, unitProblems, value, type Value } from "./science-key";
 
@@ -231,5 +231,14 @@ describe("우리 몸의 구조와 기능 정답 (개념 노드와 단원 평가)
         "r3-20": ["근육에 필요한 산소를 더 많이 받아들이려고"],
       },
     });
+  });
+  it("날숨 기체 문항은 들이쉰 공기와 비교하는 기준이 있다 (날숨엔 산소가 이산화 탄소보다 많음)", () => {
+    for (const id of [O + "a5", "r2-05"]) {
+      const p = problems.get(id);
+      expect(p, id).toBeDefined();
+      if (p && p.answer.kind === "choice" && p.answer.correct.some((i) => p.answer.kind === "choice" && p.answer.options[i] === "이산화 탄소")) {
+        expect(p.prompt, id).toContain("들이쉰 공기보다");
+      }
+    }
   });
 });
