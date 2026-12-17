@@ -104,9 +104,22 @@ export const hasSpeech = () => typeof window !== "undefined" && "speechSynthesis
 /** 지금 읽는 차례. 새로 읽거나 멈추면 앞 차례의 알림(끝남·오류·다시 읽기 기다림)은 무시한다 (T258) */
 let currentRun = 0;
 
+/**
+ * 지금 읽는 쪽의 끝 알림 (T262 Codex). 다른 버튼이 새로 읽거나 멈추면 앞 차례의 끝 알림은 무시되므로,
+ * 끊기는 쪽(듣기 버튼이 멈추기 모양으로 남지 않게)에 먼저 끝났다고 알린다.
+ */
+let activeEnd: (() => void) | null = null;
+
+function interruptActive() {
+  const prev = activeEnd;
+  activeEnd = null;
+  prev?.();
+}
+
 export function stopSpeaking() {
   // 읽기 시작 전에 멈춰도, 기다리던 다시 읽기가 나중에 소리를 내지 않게 차례를 넘긴다 (T258 Codex)
   currentRun++;
+  interruptActive();
   if (hasSpeech()) window.speechSynthesis.cancel();
 }
 
@@ -134,8 +147,18 @@ export function speakParts(
   // 미리 듣기(fallback: false)는 고른 목소리를 그대로 들려준다. 한 번 실패한 목소리도 다시 들어 볼 수 있게 (T258 Codex)
   const usable = (v: SpeechSynthesisVoice | null) => (v && (opts.fallback === false || !silentVoices.has(v.voiceURI)) ? v : null);
   const chosen = { ko: usable(resolveVoice(voices, "ko", pref("ko")).voice), en: usable(resolveVoice(voices, "en", pref("en")).voice) };
+  // 다른 버튼이 읽던 것을 끊으면 그 버튼에 끝났다고 알린다. 이번 끝 알림은 한 번만 (다시 읽기를 해도)
+  interruptActive();
+  let notified = false;
+  const notify = () => {
+    if (notified) return;
+    notified = true;
+    if (activeEnd === notify) activeEnd = null;
+    opts.onEnd?.();
+  };
+  activeEnd = notify;
   synth.cancel();
-  run(synth, parts, chosen, opts, opts.fallback !== false);
+  run(synth, parts, chosen, { ...opts, onEnd: notify }, opts.fallback !== false);
   return true;
 }
 
