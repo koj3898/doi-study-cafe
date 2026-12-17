@@ -145,6 +145,8 @@ function gradeCore(answer: Answer, response: Response): GradeResult {
       // 모두 늘어놓기 전에는 입력 안내 (시도로 세지 않음)
       if (response.kind !== "order" || response.sequence.length !== answer.items.length) return invalid;
       if (new Set(response.sequence).size !== answer.items.length || response.sequence.some((i) => !Number.isInteger(i) || i < 0 || i >= answer.items.length)) return invalid;
+      // 문장 만들기는 같은 단어 카드가 둘 이상일 수 있어, 카드 번호가 아니라 놓인 단어로 비교한다
+      if (answer.sentence) return response.sequence.every((v, i) => answer.items[v] === answer.items[answer.correct[i]]) ? ok : wrong();
       return response.sequence.every((v, i) => v === answer.correct[i]) ? ok : wrong();
     }
     case "match": {

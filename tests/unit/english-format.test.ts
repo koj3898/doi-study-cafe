@@ -156,6 +156,11 @@ describe("T200 받아쓰기·문장 만들기·따라 말하기 채점", () => {
     expect(grade(sentence, { kind: "order", sequence: [1, 3, 0, 2] }).status).toBe("correct");
     expect(grade(sentence, { kind: "order", sequence: [1, 0, 3, 2] }).status).toBe("wrong");
     expect(grade(sentence, { kind: "order", sequence: [1, 3] }).status).toBe("invalid");
+    // 같은 단어 카드가 둘이면 어느 카드를 놓아도 같은 문장이므로 정답 (Codex P2)
+    const twin = { ...sentence, answer: { kind: "order", items: ["I", "think", "I", "can."], correct: [0, 1, 2, 3], sentence: true } } as Problem;
+    expect(grade(twin, { kind: "order", sequence: [2, 1, 0, 3] }).status).toBe("correct");
+    expect(grade(twin, { kind: "order", sequence: [1, 0, 2, 3] }).status).toBe("wrong");
+    expect(grade(twin, { kind: "order", sequence: [0, 0, 2, 3] }).status).toBe("invalid");
   });
 
   it("듣고 고르기: audio 가 있어도 채점은 고르기와 같다", () => {
