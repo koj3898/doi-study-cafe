@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { speakParts } from "@/lib/speech/speak";
+import { START_TIMEOUT_MS, speakParts } from "@/lib/speech/speak";
 import type { VoiceLike } from "@/lib/speech/voice";
 import { getVoicePref, setVoicePref, subscribeVoicePref } from "@/lib/speech/voice-pref";
 
 /** 브라우저 흉내: localStorage 와 음성 합성 (T255) */
 function fakeBrowser(voices: VoiceLike[], storage: Storage | null = memoryStorage()) {
-  const spoken: { text: string; lang: string; voice: VoiceLike | null; rate: number }[] = [];
+  const spoken: { text: string; lang: string; voice: VoiceLike | null; rate: number; utter: FakeUtterance }[] = [];
   const win = Object.assign(new EventTarget(), {
     localStorage: storage,
-    speechSynthesis: { getVoices: () => voices, cancel: () => {}, speak: (u: FakeUtterance) => spoken.push({ text: u.text, lang: u.lang, voice: u.voice, rate: u.rate }) },
+    speechSynthesis: { getVoices: () => voices, cancel: () => {}, speak: (u: FakeUtterance) => spoken.push({ text: u.text, lang: u.lang, voice: u.voice, rate: u.rate, utter: u }) },
   });
   vi.stubGlobal("window", win);
   vi.stubGlobal("SpeechSynthesisUtterance", FakeUtterance);
@@ -20,8 +20,9 @@ class FakeUtterance {
   voice: VoiceLike | null = null;
   rate = 1;
   pitch = 1;
+  onstart: (() => void) | null = null;
   onend: (() => void) | null = null;
-  onerror: (() => void) | null = null;
+  onerror: ((e?: { error: string }) => void) | null = null;
   text: string;
   constructor(text: string) {
     this.text = text;
@@ -45,7 +46,12 @@ function memoryStorage(): Storage {
 const aaron = (q: string): VoiceLike => ({ name: "Aaron", lang: "en-US", voiceURI: `com.apple.voice.${q}.en-US.Aaron`, localService: true, default: true });
 const yuna: VoiceLike = { name: "Yuna", lang: "ko-KR", voiceURI: "com.apple.voice.compact.ko-KR.Yuna", localService: true, default: true };
 
-afterEach(() => vi.unstubAllGlobals());
+// 읽기 시작 기다리기(T258) 타이머가 다른 테스트로 넘어가지 않게 가짜 시계를 쓴다
+beforeEach(() => void vi.useFakeTimers());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
 
 describe("기기별 목소리 선택 저장 (T255)", () => {
   beforeEach(() => void fakeBrowser([]));
@@ -115,5 +121,88 @@ describe("speakParts 가 저장한 선택을 따른다 (T255)", () => {
   it("읽을 조각이 없으면 아무것도 하지 않는다", () => {
     fakeBrowser(voices);
     expect(speakParts([])).toBe(false);
+  });
+});
+
+describe("정한 목소리가 재생되지 않으면 기기 기본 목소리로 다시 읽기 (T258)", () => {
+  // 목소리마다 따로 기억하므로 테스트마다 다른 목소리를 쓴다
+  const voice = (n: string): VoiceLike => ({ name: n, lang: "en-US", voiceURI: `com.apple.voice.enhanced.en-US.${n}`, localService: true, default: true });
+
+  it("오류가 나면 목소리 없이 처음부터 다시 읽고, 다음에는 바로 기본 목소리", () => {
+    const spoken = fakeBrowser([voice("Ava")]);
+    const onEnd = vi.fn();
+    speakParts([{ lang: "en", text: "Hi." }, { lang: "en", text: "Bye." }], { onEnd });
+    expect(spoken.map((x) => x.voice?.name ?? null)).toEqual(["Ava", "Ava"]);
+    spoken[0].utter.onerror?.({ error: "synthesis-failed" });
+    expect(spoken.slice(2).map((x) => [x.text, x.voice, x.lang])).toEqual([
+      ["Hi.", null, "en-US"],
+      ["Bye.", null, "en-US"],
+    ]);
+    expect(onEnd).not.toHaveBeenCalled();
+    spoken[3].utter.onend?.();
+    expect(onEnd).toHaveBeenCalledTimes(1);
+
+    speakParts([{ lang: "en", text: "Again." }]);
+    expect(spoken.at(-1)?.voice).toBeNull();
+  });
+
+  it("정한 시간 안에 읽기 시작하지 않으면 다시 읽는다", () => {
+    const spoken = fakeBrowser([voice("Zoe")]);
+    speakParts([{ lang: "en", text: "Hi." }]);
+    vi.advanceTimersByTime(START_TIMEOUT_MS);
+    expect(spoken.map((x) => x.voice?.name ?? null)).toEqual(["Zoe", null]);
+  });
+
+  it("읽기 시작했으면 다시 읽지 않고, 오류가 나도 끝으로 본다", () => {
+    const spoken = fakeBrowser([voice("Evan")]);
+    const onEnd = vi.fn();
+    speakParts([{ lang: "en", text: "Hi." }], { onEnd });
+    spoken[0].utter.onstart?.();
+    vi.advanceTimersByTime(START_TIMEOUT_MS);
+    spoken[0].utter.onerror?.({ error: "audio-busy" });
+    expect(spoken).toHaveLength(1);
+    expect(onEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it("멈추기로 끊긴 것은 다시 읽지 않는다", () => {
+    const spoken = fakeBrowser([voice("Nathan")]);
+    const onEnd = vi.fn();
+    speakParts([{ lang: "en", text: "Hi." }], { onEnd });
+    spoken[0].utter.onerror?.({ error: "interrupted" });
+    vi.advanceTimersByTime(START_TIMEOUT_MS);
+    expect(spoken).toHaveLength(1);
+    expect(onEnd).toHaveBeenCalledTimes(1);
+    // 끝난 뒤 늦게 온 알림은 다시 알리지 않는다
+    spoken[0].utter.onend?.();
+    expect(onEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it("다시 읽기도 한 번만: 기본 목소리도 실패하면 끝", () => {
+    const spoken = fakeBrowser([voice("Joelle")]);
+    const onEnd = vi.fn();
+    speakParts([{ lang: "en", text: "Hi." }], { onEnd });
+    spoken[0].utter.onerror?.({ error: "synthesis-failed" });
+    spoken[1].utter.onerror?.({ error: "synthesis-failed" });
+    expect(spoken).toHaveLength(2);
+    expect(onEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it("목소리 미리 듣기(fallback: false)는 다시 읽지 않는다", () => {
+    const spoken = fakeBrowser([voice("Noelle")]);
+    const onEnd = vi.fn();
+    speakParts([{ lang: "en", text: "Hi." }], { onEnd, fallback: false });
+    spoken[0].utter.onerror?.({ error: "synthesis-failed" });
+    expect(spoken).toHaveLength(1);
+    expect(onEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it("목소리를 정하지 않았으면 기다리지 않는다", () => {
+    const spoken = fakeBrowser([]);
+    const onEnd = vi.fn();
+    speakParts([{ lang: "ko", text: "안녕." }], { onEnd });
+    vi.advanceTimersByTime(START_TIMEOUT_MS);
+    expect(spoken).toHaveLength(1);
+    spoken[0].utter.onerror?.({ error: "synthesis-failed" });
+    expect(onEnd).toHaveBeenCalledTimes(1);
   });
 });
