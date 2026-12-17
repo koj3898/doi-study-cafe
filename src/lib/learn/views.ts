@@ -2,7 +2,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { ConceptNode } from "@/lib/content/types";
 import { autoScope, inScope, resolveScope, scopeTabs, type Scope, type ScopeTabs } from "@/lib/content/scope";
-import { curriculumOrder, unlockReady } from "@/lib/engine/mastery";
+import { curriculumOrder, promoteReady, unlockReady } from "@/lib/engine/mastery";
 import { loadProgress } from "@/lib/progress/supabase-store";
 import { goalText, type FeedbackText } from "@/lib/assess/feedback";
 import { DOMAIN_NAME } from "@/lib/assess/report";
@@ -82,7 +82,8 @@ export async function loadProgressView(
       times.map((t) => t.created_at),
       now,
     ),
-    ...conceptMap(unlockReady(progress, nodes), nodes, now, requested),
+    // 홈에서 저장하기 전이라도 바뀐 익힘 기준(T252)으로 보여 준다 (보호자 화면은 읽기만)
+    ...conceptMap(unlockReady(promoteReady(progress, nodes, now), nodes), nodes, now, requested),
     thinking: thinkingStats(all, nodes),
     levels: levelLines(assessments, loadFeedbackText()),
     readOnly,

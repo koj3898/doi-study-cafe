@@ -7,6 +7,7 @@ import {
   completeStage,
   curriculumOrder,
   newProgress,
+  promoteReady,
   recommendToday,
   unlockReady,
   type NodeProgress,
@@ -52,11 +53,11 @@ async function save(deps: Deps, p: NodeProgress) {
   if (error) throw error;
 }
 
-/** 선수 관계로 잠금을 풀고 저장한 뒤 오늘의 추천을 돌려준다 */
+/** 지금 기준으로 익힘을 다시 판정하고(T252) 선수 관계로 잠금을 풀어 저장한 뒤 오늘의 추천을 돌려준다 */
 export async function recommendTodayFor(deps: Deps, nodes: ConceptNode[]): Promise<TodayPlan> {
   const now = deps.now?.() ?? new Date();
   const before = await loadProgress(deps);
-  const after = unlockReady(before, nodes);
+  const after = unlockReady(promoteReady(before, nodes, now), nodes);
   const changed = after.filter((p) => {
     const prev = before.find((b) => b.nodeId === p.nodeId);
     return !prev || prev.status !== p.status;

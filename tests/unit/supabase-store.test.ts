@@ -137,6 +137,18 @@ describe("Supabase 진도 저장소", () => {
     expect(fake.tables.node_progress?.some((r) => r.gifted_tier === null)).toBe(false);
   });
 
+  it("바뀐 익힘 기준(apply 1회)을 채운 기존 학습 중 기록은 익힘으로 저장되고 다음 노드가 열린다 (T252)", async () => {
+    const { fake, deps } = setup();
+    fake.tables.node_progress = [
+      { child_id: CHILD, node_id: "a", mastery: 100, status: "learning", current_stage: "creative", consecutive_passes: 1, last_studied_at: "2027-03-01T00:00:00Z", next_review_at: null, review_step: 0, deepen_done: false, gifted_tier: 0, mastered_at: null },
+      { child_id: CHILD, node_id: "b", mastery: 0, status: "locked", current_stage: "concept", consecutive_passes: 0, last_studied_at: null, next_review_at: null, review_step: 0, deepen_done: false, gifted_tier: 0, mastered_at: null },
+    ];
+    await recommendTodayFor(deps, [node("a"), node("b", ["a"])]);
+    const a = fake.tables.node_progress?.find((r) => r.node_id === "a");
+    expect(a).toMatchObject({ status: "mastered", review_step: 0, next_review_at: at(1).toISOString(), mastered_at: T0.toISOString() });
+    expect(fake.tables.node_progress?.find((r) => r.node_id === "b")?.status).toBe("learning");
+  });
+
   it("DB 오류는 그대로 알린다", async () => {
     const { fake, store, deps } = setup();
     fake.failOn = "insert:attempts";

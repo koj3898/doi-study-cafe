@@ -114,13 +114,33 @@ export function completeStage(p: NodeProgress, stage: StageName, passed: boolean
     return next;
   }
 
-  if (next.status === "learning" && next.mastery >= C.masteredMin && next.consecutivePasses >= C.applyPassesToMaster) {
-    next.status = "mastered";
-    next.reviewStep = 0;
-    next.nextReviewAt = addDays(now, C.reviewIntervalsDays[0]);
-    if (!next.masteredAt) next.masteredAt = now.toISOString();
-  }
-  return next;
+  return readyToMaster(next) ? markMastered(next, now) : next;
+}
+
+/** 개념 노드(생각 테마 제외)의 익힘 조건: 학습 중 + 숙달도 80 이상 + apply 통과 수 (config) */
+function readyToMaster(p: NodeProgress): boolean {
+  return p.status === "learning" && p.mastery >= C.masteredMin && p.consecutivePasses >= C.applyPassesToMaster;
+}
+
+/** 익힘으로 바꾸고 첫 복습을 1일 뒤로 잡는다. 처음 익힌 시각은 한 번만 적는다. */
+function markMastered(p: NodeProgress, now: Date): NodeProgress {
+  return {
+    ...p,
+    status: "mastered",
+    reviewStep: 0,
+    nextReviewAt: addDays(now, C.reviewIntervalsDays[0]),
+    masteredAt: p.masteredAt || now.toISOString(),
+  };
+}
+
+/**
+ * 저장된 진도를 지금 익힘 기준으로 다시 판정한다 (T252).
+ * 기준이 바뀌기 전에 조건을 이미 채운 학습 중 노드(예: 숙달도 100, apply 1회 통과)를 익힘으로 올린다.
+ * 생각 테마(kind = "theme")와 콘텐츠에 없는 노드는 건드리지 않는다. 바뀐 행은 호출한 쪽이 저장한다.
+ */
+export function promoteReady(progress: NodeProgress[], nodes: ConceptNode[], now: Date): NodeProgress[] {
+  const kinds = new Map(nodes.map((n) => [n.id, n.kind]));
+  return progress.map((p) => (kinds.has(p.nodeId) && kinds.get(p.nodeId) !== "theme" && readyToMaster(p) ? markMastered(p, now) : p));
 }
 
 /**

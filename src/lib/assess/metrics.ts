@@ -104,6 +104,7 @@ export function applyPasses(node: ConceptNode, attempts: AssessAttempt[]): numbe
 /**
  * 익힘이 된 날. 저장된 masteredAt 이 있으면 그 날,
  * 없으면(T13-2 전 기록) 익힘에 필요한 응용 2회 통과 중 두 번째 통과의 날로 어림한다 (같은 날 두 번 통과면 그날).
+ * T252 에서 기준이 1회 통과로 바뀌었지만 masteredAt 이 없는 행은 모두 옛 기준(2회)으로 익힌 것이라 그대로 둔다.
  */
 export function masteredDay(node: ConceptNode, p: NodeProgress, attempts: AssessAttempt[]): number | undefined {
   if (p.masteredAt) return kstDay(p.masteredAt);
