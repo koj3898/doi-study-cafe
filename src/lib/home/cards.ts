@@ -66,9 +66,12 @@ export function buildCards(plan: TodayPlan, nodes: ConceptNode[]): HomeCard[] {
   ];
   return slots.flatMap(([kind, id]) => {
     const node = id ? byId.get(id) : undefined;
-    return node ? [{ kind, nodeId: node.id, title: node.title, summary: node.summary }] : [];
+    return node ? [{ kind, nodeId: node.id, title: node.title, summary: node.summary, ...deepenStage(kind) }] : [];
   });
 }
+
+/** 도전 카드는 익힌 개념의 심화(더 생각해 보기) 단계로 바로 간다 (T254). 개념부터 다시 하지 않는다 */
+const deepenStage = (kind: CardKind): { stage?: StageName } => (kind === "challenge" ? { stage: "deepen" } : {});
 
 /**
  * 학습 레벨을 반영한 추천을 카드로 (T13 §3-2).
@@ -78,7 +81,7 @@ export function buildAdaptiveCards(plan: AdaptivePlan, nodes: ConceptNode[]): Ho
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const card = (kind: CardKind, id: string | undefined, tier?: number): HomeCard[] => {
     const node = id ? byId.get(id) : undefined;
-    return node ? [{ kind, nodeId: node.id, title: node.title, summary: node.summary, ...(tier ? { tier } : {}) }] : [];
+    return node ? [{ kind, nodeId: node.id, title: node.title, summary: node.summary, ...deepenStage(kind), ...(tier ? { tier } : {}) }] : [];
   };
   const fresh = [...card("new", plan.newConcept), ...plan.moreNew.flatMap((id) => card("new", id))];
   const review = card("review", plan.review);

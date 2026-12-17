@@ -30,6 +30,29 @@ export function parseStage(raw: string | null | undefined): StageName | undefine
   return ALL_STAGES.find((s) => s === raw);
 }
 
+/**
+ * 주소에 ?stage= 가 없을 때 시작할 단계 (T254). 학습 중인 노드는 멈춘 단계부터 이어 한다.
+ * 홈의 새 개념 카드·다른 개념 고르기·선수 개념 다시 보기처럼 단계를 붙이지 않은 링크로 들어와도 개념부터 다시 하지 않게 한다.
+ * 익힌 노드(복습)와 처음 여는 노드는 처음(개념)부터. 앞 단계는 단계 표시줄에서 언제든 고를 수 있다.
+ */
+export function defaultStartStage(progress: NodeProgress | undefined): StageName | undefined {
+  return progress?.status === "learning" && progress.currentStage !== "concept" ? progress.currentStage : undefined;
+}
+
+/**
+ * 학습을 마친 화면에서 권할 영재 트랙 층 (T254). 없으면 null.
+ * 응용을 이번에 통과했거나, 전에 통과했고 이번에 응용을 다시 풀지 않았으면 다음 층(통과한 층 + 1)을 권한다.
+ * 3층부터는 개념 익힘·다른 개념 조건이 있어 여기서 권하지 않는다(홈 카드·나의 진도가 맡는다).
+ */
+export function giftedAfterNode(node: Pick<ConceptNode, "gifted">, progress: NodeProgress | undefined, session: { passed: StageName[]; triedApply: boolean }): 1 | 2 | null {
+  const tiers = node.gifted?.tiers.length ?? 0;
+  const before = progress !== undefined && (progress.consecutivePasses >= 1 || progress.status === "mastered" || progress.status === "review" || (progress.giftedTier ?? 0) >= 1);
+  const applyOk = session.passed.includes("apply") || (!session.triedApply && before);
+  if (!applyOk) return null;
+  const next = (progress?.giftedTier ?? 0) + 1;
+  return next <= Math.min(2, tiers) ? (next as 1 | 2) : null;
+}
+
 /** 홈 "이어 하기" 대상: 학습 중이고 개념보다 뒤 단계에 있는 노드 중 가장 최근 것 */
 export function pickResume(progress: NodeProgress[]): NodeProgress | undefined {
   return progress

@@ -119,8 +119,10 @@ function TestOutGateInner({ node, store, text, onDone }: Props) {
     }
     if (rights === items.length) {
       // 개념·원리를 통과로 저장 → 진도의 현재 단계가 실생활이 된다
-      await store.completeStage({ nodeId: node.id, stage: "concept", passed: true });
-      await store.completeStage({ nodeId: node.id, stage: "principle", passed: true });
+      // 과목의 단계 순서로 저장한다 (T254, 학습 화면과 같게)
+      const meta = { subject: node.subject, ...(node.kind ? { kind: node.kind } : {}) };
+      await store.completeStage({ nodeId: node.id, stage: "concept", passed: true, ...meta });
+      await store.completeStage({ nodeId: node.id, stage: "principle", passed: true, ...meta });
     }
     setPhase("result");
   };

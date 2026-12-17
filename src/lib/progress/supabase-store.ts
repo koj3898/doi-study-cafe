@@ -81,8 +81,16 @@ export function createSupabaseProgressStore(deps: Deps): ProgressStore {
   const now = () => deps.now?.() ?? new Date();
   // 이미 익힌 노드를 다시 풀면 복습으로 본다. 노드별로 이번 세션에 틀린 적이 있는지 기억한다.
   const reviewHadWrong = new Map<string, boolean>();
+  // 저장은 모두 "읽고 → 고쳐 → 쓰기"라서, 화면이 기다리지 않고 연달아 부르면(문제 채점 직후 '다음') 먼저 읽은 쪽이
+  // 나중에 써서 단계 이동·숙달도를 덮어쓴다 (T254). 같은 저장소의 일은 부른 순서대로 하나씩 한다. 앞 일이 실패해도 다음 일은 한다.
+  let chain: Promise<unknown> = Promise.resolve();
+  const inOrder = <T>(fn: () => Promise<T>): Promise<T> => {
+    const run = chain.then(() => fn());
+    chain = run.catch(() => undefined);
+    return run;
+  };
 
-  return {
+  const store: ProgressStore = {
     async recordAttempt(record) {
       const { error } = await deps.client.from("attempts").insert(attemptToRow(deps.childId, record));
       if (error) throw error;
@@ -127,5 +135,11 @@ export function createSupabaseProgressStore(deps: Deps): ProgressStore {
         }
       }
     },
+  };
+  return {
+    recordAttempt: (r) => inOrder(async () => store.recordAttempt(r)),
+    completeStage: (r) => inOrder(async () => store.completeStage(r)),
+    completeGiftedTier: (r) => inOrder(async () => store.completeGiftedTier(r)),
+    saveNodeResult: (r) => inOrder(async () => store.saveNodeResult(r)),
   };
 }

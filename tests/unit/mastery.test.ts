@@ -116,6 +116,27 @@ describe("completeStage", () => {
     const p = completeStage({ ...newProgress("t", true), mastery: 100 }, "apply", true, T0, undefined, "theme");
     expect(p.status).toBe("learning");
   });
+  it("응용을 못 넘긴 채 뒤 단계를 통과해도 이어 하기 위치는 응용에 머문다 (T254)", () => {
+    const sci = ["concept", "principle", "reallife", "apply", "creative", "deepen"] as const;
+    let p: NodeProgress = { ...newProgress("n", true), currentStage: "apply", mastery: 100 };
+    p = completeStage(p, "apply", false, T0, sci);
+    p = completeStage(p, "creative", true, T0, sci);
+    expect(p.currentStage).toBe("apply");
+    expect(p.status).toBe("learning");
+    // 다음에 응용을 통과하면 창의 단계로 나아가고 익힘이 된다
+    p = completeStage(p, "apply", true, at(1), sci);
+    expect(p.currentStage).toBe("creative");
+    expect(p.status).toBe("mastered");
+  });
+  it("앞 단계를 못 넘기면 뒤 단계를 통과해도 그 단계에 머문다 (수학) (T254)", () => {
+    let p: NodeProgress = { ...newProgress("n", true), currentStage: "principle" };
+    p = completeStage(p, "principle", false, T0);
+    p = completeStage(p, "reallife", true, T0);
+    expect(p.currentStage).toBe("principle");
+    // 확인 문제로 건너뛸 때처럼 차례대로 통과하면 한 칸씩 나아간다
+    const q = completeStage(completeStage(newProgress("m", true), "concept", true, T0), "principle", true, T0);
+    expect(q.currentStage).toBe("reallife");
+  });
   it("deepen 통과는 deepenDone 으로 기록", () => {
     expect(completeStage(mastered(), "deepen", true, T0).deepenDone).toBe(true);
     expect(completeStage(mastered(), "deepen", false, T0).deepenDone).toBe(false);

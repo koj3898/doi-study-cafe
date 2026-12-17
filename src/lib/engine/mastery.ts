@@ -98,7 +98,11 @@ export function completeStage(p: NodeProgress, stage: StageName, passed: boolean
   const idx = order.indexOf(stage);
   // deepen 은 선택이므로 기본 위치는 deepen 바로 앞 단계(수학 apply, 과학 creative)에서 멈춘다
   const last = order.indexOf("deepen") > 0 ? order.indexOf("deepen") - 1 : order.length - 1;
-  if (passed && idx >= 0 && idx >= order.indexOf(next.currentStage)) {
+  // 지금 단계(이어 하기 위치)를 통과했을 때만 한 칸 나아간다 (T254).
+  // 세션은 못 넘긴 단계가 있어도 다음 단계로 계속 가므로, 뒤 단계를 통과했다고 못 넘긴 단계를 건너뛰면
+  // 이어 하기·개념 지도가 통과하지 않은 단계를 "지난 단계"로 보이고 익힘에 필요한 응용을 다시 안 하게 된다.
+  const current = order.indexOf(next.currentStage);
+  if (passed && idx >= 0 && (idx === current || current < 0)) {
     next.currentStage = order[Math.min(idx + 1, last)] ?? next.currentStage;
   }
   if (stage === "apply") next.consecutivePasses = passed ? next.consecutivePasses + 1 : 0;

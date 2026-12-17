@@ -17,7 +17,8 @@ import { applyAllFirstTry, misconceptionJustRepeated, type AdjustKind } from "@/
 import { fill, pickNodeFeedback, type FeedbackText, type SessionAttempt } from "@/lib/assess/feedback";
 import { stagesOf, type ConceptNode, type PassageBlock, type StageName, type VisualBlock } from "@/lib/content/types";
 import type { NodeProgress } from "@/lib/engine/mastery";
-import { reachableStages } from "@/lib/learn/tools";
+import { giftedAfterNode, reachableStages } from "@/lib/learn/tools";
+import { TIER_LABEL } from "@/lib/learn/gifted";
 import { grade, type Response } from "@/lib/engine/grade";
 import { HINT_EMPHASIS_AFTER, currentProblem, initSession, reduce, stageName, stageOutcome } from "@/lib/learn/session";
 import { localProgressStore, type ProgressStore } from "@/lib/progress/store";
@@ -144,6 +145,8 @@ function LearnSessionInner({ node, store = localProgressStore, afterSave, startS
 
   // ---- 노드 완료 ----
   if (state.phase === "node-done") {
+    // 이어 하기로 응용 뒤부터 시작해도 다음 층을 권한다 (T254)
+    const giftedTier = giftedAfterNode(node, progress, { passed: state.passed, triedApply: sessionAttempts.some((a) => a.stage === "apply") });
     const feedback = feedbackText ? pickNodeFeedback(feedbackText, node, sessionAttempts, state.passed) : null;
     return (
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-8 p-8 text-center">
@@ -190,7 +193,7 @@ function LearnSessionInner({ node, store = localProgressStore, afterSave, startS
         >
           저장하고 나가기
         </BigButton>
-        {node.gifted && state.passed.includes("apply") && (
+        {giftedTier && (
           <button
             type="button"
             disabled={!state.confidence || saving}
@@ -198,11 +201,11 @@ function LearnSessionInner({ node, store = localProgressStore, afterSave, startS
               setSaving(true);
               await store.saveNodeResult({ nodeId: node.id, passedStages: state.passed, confidence: state.confidence ?? null, finishedAt: new Date().toISOString() });
               if (afterSave) await afterSave().catch(() => null);
-              router.push(`/learn/${node.id}/gifted?tier=1`);
+              router.push(`/learn/${node.id}/gifted?tier=${giftedTier}`);
             }}
             className="min-h-12 rounded-full px-5 text-xl font-semibold text-brand underline disabled:opacity-40"
           >
-            🧩 저장하고 생각 넓히기 도전
+            {TIER_LABEL[giftedTier].icon} 저장하고 {TIER_LABEL[giftedTier].label} 도전
           </button>
         )}
       </main>
