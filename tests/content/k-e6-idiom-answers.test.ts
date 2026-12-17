@@ -318,7 +318,7 @@ const EXPECTED: Record<string, unknown> = {
     "해거름이 되자 하늘이 붉게 물들었다."
   ],
   "k.e6.idiom.native/g2-3": [
-    "책두레"
+    "글벗모임"
   ],
   "k.e6.idiom.native/g3-1": [
     "고유어에는 우리 겨레의 생활과 느낌이 담겨 있어서"
