@@ -49,7 +49,7 @@ export function VoiceSettings() {
       setPlaying(null);
       return;
     }
-    if (speakParts([{ lang, text: SAMPLE[lang] }], { prefs: lang === "en" ? { en: pref } : { ko: pref }, onEnd: () => setPlaying(null) })) setPlaying(key);
+    if (speakParts([{ lang, text: SAMPLE[lang] }], { prefs: lang === "en" ? { en: pref } : { ko: pref }, fallback: pref === "auto", onEnd: () => setPlaying(null) })) setPlaying(key);
   };
 
   return (
@@ -58,7 +58,9 @@ export function VoiceSettings() {
         <LangVoices key={lang} lang={lang} voices={voices} playing={playing} onPreview={preview} />
       ))}
       <section aria-label="보호자 안내" className="rounded-[var(--radius-card)] bg-retry-soft p-5 text-lg">
-        <p className="font-bold">원하는 목소리가 목록에 없나요?</p>
+        <p className="font-bold">▶ 를 눌러도 소리가 안 나나요?</p>
+        <p className="mt-1">그 목소리는 이 기기에서 재생되지 않는 거예요. 다른 목소리나 &ldquo;기기 설정 목소리&rdquo;를 골라 주세요. 자동으로 고르기는 소리가 안 나면 기기 기본 목소리로 다시 읽어요.</p>
+        <p className="mt-3 font-bold">원하는 목소리가 목록에 없나요?</p>
         <p className="mt-1">
           아이패드·아이폰 사파리는 설정에서 따로 내려받은 고품질 목소리를 사이트에 넘겨주지 않을 수 있어요. 그럴 때는 &ldquo;기기 설정 목소리&rdquo;를 골라
           미리 들어 보세요. 목소리를 내려받은 뒤에는 사파리를 완전히 닫았다가 다시 열어야 목록에 나타날 수 있어요.

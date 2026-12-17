@@ -21,7 +21,7 @@ test("나의 진도: 레벨·이번 주·개념 지도, 노드 시트에서 시�
   await expect(page.getByRole("region", { name: "이번 주" })).toBeVisible();
   const map = page.getByRole("region", { name: "개념 지도" });
   await expect(map.getByText("초5 · 수와 연산")).toBeVisible();
-  await map.getByRole("button", { name: /약수: 배우는 중/ }).click();
+  await map.getByRole("button", { name: /약수: 시작 전/ }).click();
   const sheet = page.getByRole("dialog", { name: "약수" });
   await expect(sheet).toBeVisible();
   await expect(sheet.getByRole("link", { name: "개념 단계부터 하기" })).toBeVisible();

@@ -307,7 +307,7 @@ function LearnSessionInner({ node, store = localProgressStore, afterSave, startS
           <h2 className="text-3xl font-bold">
             {labels[stage].label} 단계 {state.lastStagePassed ? "통과!" : "끝!"}
           </h2>
-          {!state.lastStagePassed && <p className="text-xl">조금 어려웠지? 다음에 복습으로 한 번 더 만나자.</p>}
+          {!state.lastStagePassed && <p className="text-xl">조금 어려웠지? 다음에 이 단계부터 다시 해 보자.</p>}
           {!state.lastStagePassed && adjustOn && prereq && feedbackText && (
             <div className="flex flex-col items-center gap-3 rounded-2xl bg-success-soft px-6 py-4">
               <div className="flex items-center gap-3">

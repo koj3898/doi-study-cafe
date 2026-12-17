@@ -232,9 +232,9 @@ function HomeScreenBody({ data, together = false }: { data: HomeData; together?:
                     }}
                     className="flex min-h-14 w-full items-center gap-3 rounded-xl border-2 border-line px-4 text-left text-xl"
                   >
-                    <span aria-hidden="true">{c.status === "learning" ? "🌱" : "⭐"}</span>
+                    <span aria-hidden="true">{c.status !== "learning" ? "⭐" : c.started ? "✏️" : "🌱"}</span>
                     {c.title}
-                    <span className="ml-auto text-base text-ink-soft">{c.status === "learning" ? "배우는 중" : "익힘"}</span>
+                    <span className="ml-auto text-base text-ink-soft">{c.status !== "learning" ? "익힘" : c.started ? "배우는 중" : "시작 전"}</span>
                   </button>
                 </li>
               ))}

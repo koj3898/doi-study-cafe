@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildGraph, listNodes, loadAllNodes, loadNode } from "@/lib/content/loader";
 
-const sample = JSON.parse(readFileSync(join(process.cwd(), "content/math/elementary/e5/fractions/m.e5.frac.simplify.json"), "utf8"));
+const sample = JSON.parse(readFileSync(join(process.cwd(), "content/math/elementary/e5/w04-fractions/m.e5.frac.simplify.json"), "utf8"));
 
 /** 임시 content 폴더. 파일 이름에 경로가 없으면 math/elementary/e5/ 에 둔다 (T111 구조) */
 function tempContent(files: Record<string, unknown>): string {

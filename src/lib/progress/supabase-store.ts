@@ -97,7 +97,8 @@ export function createSupabaseProgressStore(deps: Deps): ProgressStore {
       // 영재 트랙 문제는 기록만 남기고 숙달도는 건드리지 않는다 (T11 §1)
       if (tierOfStage(record.stage) !== null) return;
       const p = await loadOne(deps, record.nodeId);
-      const isReview = p.status === "mastered" || p.status === "review";
+      // 익힌 개념을 다시 풀면 복습으로 친다. 심화(deepen)만 풀면 기본 개념을 다시 본 게 아니라 복습으로 치지 않는다 (T257, 보호자 결정)
+      const isReview = (p.status === "mastered" || p.status === "review") && record.stage !== "deepen";
       if (isReview && record.result === "wrong") reviewHadWrong.set(record.nodeId, true);
       else if (isReview && !reviewHadWrong.has(record.nodeId)) reviewHadWrong.set(record.nodeId, false);
       await save(deps, applyAttempt(p, { result: record.result, hintLevel: record.hintLevel, isReview }, now()));

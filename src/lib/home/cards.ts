@@ -1,6 +1,7 @@
 import type { ConceptNode, NodeKind, StageName, Subject } from "@/lib/content/types";
 import type { AdaptivePlan } from "@/lib/assess/adjust";
 import type { NodeProgress, TodayPlan } from "@/lib/engine/mastery";
+import { hasStarted } from "@/lib/learn/started";
 
 export type CardKind = "resume" | "new" | "review" | "challenge" | "gifted";
 
@@ -21,7 +22,8 @@ export function withResume(cards: HomeCard[], resume: NodeProgress | undefined, 
   return [card, ...cards.filter((c) => c.nodeId !== node.id)];
 }
 
-export type NodeChoice = { nodeId: string; title: string; summary: string; status: "learning" | "mastered" | "review" };
+/** started: 한 문제라도 풀어 봤는지 (T259). 배우는 중인데 false 면 "시작 전" 으로 보인다 */
+export type NodeChoice = { nodeId: string; title: string; summary: string; status: "learning" | "mastered" | "review"; started: boolean };
 
 export type HomeReward = { level: import("@/lib/rewards/level").LevelInfo; available: number };
 
@@ -106,7 +108,7 @@ export function buildChoices(progress: NodeProgress[], nodes: ConceptNode[], ord
     .sort((a, b) => order.indexOf(a.nodeId) - order.indexOf(b.nodeId))
     .map((p) => {
       const node = byId.get(p.nodeId) as ConceptNode;
-      return { nodeId: p.nodeId, title: node.title, summary: node.summary, status: p.status };
+      return { nodeId: p.nodeId, title: node.title, summary: node.summary, status: p.status, started: hasStarted(p, node) };
     });
 }
 

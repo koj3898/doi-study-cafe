@@ -81,12 +81,12 @@ describe("홈 카드", () => {
   });
   it("다른 개념을 고르면 첫 카드로, 같은 노드 카드는 빠진다", () => {
     const cards = buildCards({ newConcept: "a", review: "b" }, nodes);
-    const next = chooseNode(cards, { nodeId: "b", title: "통분", summary: "", status: "mastered" });
+    const next = chooseNode(cards, { nodeId: "b", title: "통분", summary: "", status: "mastered", started: true });
     expect(next.map((c) => [c.kind, c.nodeId])).toEqual([
       ["review", "b"],
       ["new", "a"],
     ]);
-    expect(chooseNode([], { nodeId: "c", title: "크기 비교", summary: "", status: "learning" })[0]?.kind).toBe("new");
+    expect(chooseNode([], { nodeId: "c", title: "크기 비교", summary: "", status: "learning", started: false })[0]?.kind).toBe("new");
   });
   it("호격 조사: 받침 있으면 아, 없으면 야", () => {
     expect(vocative("도윤")).toBe("도윤아");
