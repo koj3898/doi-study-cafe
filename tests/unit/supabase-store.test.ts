@@ -90,7 +90,7 @@ describe("Supabase 진도 저장소", () => {
     expect(p?.currentStage).toBe("principle");
   });
 
-  it("익힌 개념에서 심화만 풀면 복습으로 치지 않는다 (T255)", async () => {
+  it("익힌 개념에서 심화만 풀면 복습으로 치지 않는다 (T257)", async () => {
     const { store, deps, fake } = setup();
     const due = at(-1).toISOString();
     fake.tables.node_progress.push({ child_id: CHILD, node_id: "a", mastery: 90, status: "mastered", current_stage: "apply", consecutive_passes: 1, last_studied_at: T0.toISOString(), next_review_at: due, review_step: 1, deepen_done: false, gifted_tier: 0 });
@@ -103,7 +103,7 @@ describe("Supabase 진도 저장소", () => {
     expect(p?.reviewStep).toBe(1);
   });
 
-  it("익힌 개념을 개념~응용부터 다시 풀면 지금처럼 복습으로 친다 (T255)", async () => {
+  it("익힌 개념을 개념~응용부터 다시 풀면 지금처럼 복습으로 친다 (T257)", async () => {
     const { store, deps, fake } = setup();
     fake.tables.node_progress.push({ child_id: CHILD, node_id: "a", mastery: 90, status: "mastered", current_stage: "apply", consecutive_passes: 1, last_studied_at: T0.toISOString(), next_review_at: at(-1).toISOString(), review_step: 1, deepen_done: false, gifted_tier: 0 });
     await store.recordAttempt(rec({ stage: "concept" }));
