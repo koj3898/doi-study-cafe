@@ -194,7 +194,7 @@ const EXPECTED: Record<string, unknown> = {
     "우리가 갈 곳은 바닷가이다."
   ],
   "k.m2.sentence.complex/g2-3": [
-    "안긴 절이 목적어 자리를 채우고 있다"
+    "'기다렸다'의 목적어"
   ],
   "k.m2.sentence.complex/g3-1": [
     "두세 문장으로 나누어 무엇을 했고 그 결과가 무엇인지 또렷이 쓴다"
