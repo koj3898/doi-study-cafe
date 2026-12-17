@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isKorean, pickKoreanVoice, scoreVoice, splitSentences, voiceSettings, type VoiceLike } from "@/lib/speech/voice";
+import { isKorean, pickKoreanVoice, pickVoice, resolveVoice, scoreVoice, splitSentences, voiceChoices, voiceQuality, voiceSettings, type VoiceLike } from "@/lib/speech/voice";
 
 const v = (name: string, lang = "ko-KR", extra: Partial<VoiceLike> = {}): VoiceLike => ({
   name,
@@ -74,5 +74,76 @@ describe("splitSentences", () => {
 
   it("빈 글은 빈 목록", () => {
     expect(splitSentences("  ")).toEqual([]);
+  });
+});
+
+// 애플 기기는 이름에 품질 표시가 없고 내부 이름(voiceURI)에만 적는다 (T255)
+const apple = (name: string, quality: "compact" | "enhanced" | "premium", lang = "en-US"): VoiceLike => ({
+  name,
+  lang,
+  voiceURI: `com.apple.voice.${quality}.${lang}.${name}`,
+  localService: true,
+  default: true,
+});
+
+describe("voiceURI 로 고품질 음성 알아보기 (T255)", () => {
+  it("이름이 같아도 내부 이름이 enhanced·premium 이면 고품질로 고른다", () => {
+    expect(pickVoice([apple("Aaron", "compact"), apple("Aaron", "enhanced")], "en")?.voiceURI).toBe("com.apple.voice.enhanced.en-US.Aaron");
+    expect(pickVoice([apple("Aaron", "enhanced"), apple("Ava", "premium")], "en")?.name).toBe("Ava");
+    expect(pickKoreanVoice([apple("Yuna", "compact", "ko-KR"), apple("Yuna", "enhanced", "ko-KR")])?.voiceURI).toContain("enhanced");
+  });
+
+  it("고품질 음성(compact 아님)이 다른 이름의 기본 음성보다 앞선다", () => {
+    expect(pickVoice([apple("Aaron", "compact"), apple("Samantha", "compact"), apple("Nicky", "enhanced")], "en")?.name).toBe("Nicky");
+  });
+
+  it("compact 는 표시 없는 같은 음성보다 조금 뒤", () => {
+    expect(scoreVoice(apple("Aaron", "compact"), "en")).toBeLessThan(scoreVoice(v("Aaron", "en-US", { default: true }), "en"));
+  });
+
+  it("고품질은 원래 속도에 가깝게 읽는다", () => {
+    expect(voiceSettings(apple("Aaron", "enhanced"), "en").rate).toBe(0.9);
+    expect(voiceSettings(apple("Aaron", "compact"), "en").rate).toBe(0.85);
+  });
+
+  it("내부 이름에 장난감 목소리가 있으면 빼고, 이름이 같은 음성도 뺀다", () => {
+    expect(scoreVoice({ name: "Grandpa (영어(미국))", lang: "en-US", voiceURI: "com.apple.eloquence.en-US.Grandpa", localService: true, default: true }, "en")).toBe(-1);
+    expect(scoreVoice({ name: "Rocko", lang: "en-US", voiceURI: "com.apple.eloquence.en-US.Rocko", localService: true, default: true }, "en")).toBe(-1);
+  });
+
+  it("품질 표시", () => {
+    expect(voiceQuality(apple("Aaron", "enhanced"))).toBe("고품질");
+    expect(voiceQuality(apple("Ava", "premium"))).toBe("고품질");
+    expect(voiceQuality(v("Microsoft Aria Online (Natural) - English (United States)", "en-US"))).toBe("고품질");
+    expect(voiceQuality(apple("Aaron", "compact"))).toBe("기본");
+    expect(voiceQuality(v("Google US English", "en-US"))).toBeNull();
+  });
+});
+
+describe("voiceChoices / resolveVoice (T255)", () => {
+  const voices = [apple("Aaron", "compact"), apple("Aaron", "enhanced"), apple("Aaron", "enhanced"), v("Rocko", "en-US"), apple("Yuna", "compact", "ko-KR")];
+
+  it("고르기 목록: 언어에 맞는 것만, 좋은 순, 같은 voiceURI 는 하나", () => {
+    expect(voiceChoices(voices, "en").map((x) => x.voiceURI)).toEqual(["com.apple.voice.enhanced.en-US.Aaron", "com.apple.voice.compact.en-US.Aaron"]);
+    expect(voiceChoices(voices, "ko").map((x) => x.name)).toEqual(["Yuna"]);
+    expect(voiceChoices([v("B", "en-US"), v("A", "en-US")], "en").map((x) => x.name)).toEqual(["A", "B"]);
+  });
+
+  it("자동이거나 선택이 없으면 가장 자연스러운 목소리", () => {
+    expect(resolveVoice(voices, "en", "auto")).toEqual({ voice: voices[1], system: false });
+    expect(resolveVoice(voices, "en", null).voice?.voiceURI).toContain("enhanced");
+  });
+
+  it("고른 목소리가 있으면 그 목소리", () => {
+    expect(resolveVoice(voices, "en", "com.apple.voice.compact.en-US.Aaron").voice).toBe(voices[0]);
+  });
+
+  it("고른 목소리가 없거나 언어가 다르면 자동으로", () => {
+    expect(resolveVoice(voices, "en", "com.apple.voice.enhanced.en-US.Zoe").voice).toBe(voices[1]);
+    expect(resolveVoice(voices, "ko", "com.apple.voice.compact.en-US.Aaron").voice?.name).toBe("Yuna");
+  });
+
+  it("기기 설정 목소리는 목소리를 정하지 않는다", () => {
+    expect(resolveVoice(voices, "en", "system")).toEqual({ voice: null, system: true });
   });
 });
