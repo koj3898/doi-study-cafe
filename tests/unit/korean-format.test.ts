@@ -18,7 +18,7 @@ import { answerText, publicAnswer } from "@/lib/learn/unit-test";
 import { buildWritings } from "@/lib/writing/writings";
 
 /** T155 국어 준비: 국어 노드 형식, 생각 테마 노드, 지문, 짧은 답·근거 고르기·긴 글, 글 모아 보기 */
-const math = JSON.parse(readFileSync(join(process.cwd(), "content/math/elementary/e5/fractions/m.e5.frac.simplify.json"), "utf8")) as ConceptNode;
+const math = JSON.parse(readFileSync(join(process.cwd(), "content/math/elementary/e5/w04-fractions/m.e5.frac.simplify.json"), "utf8")) as ConceptNode;
 const sample = JSON.parse(readFileSync(join(process.cwd(), "content/meta/korean-ui-sample.json"), "utf8")) as Record<string, unknown>;
 const text = sample.text as Problem;
 const highlight = { ...(sample.highlight as Problem), wrongAnswers: [{ value: 0, misconception: "mis-fact-opinion" }] };
