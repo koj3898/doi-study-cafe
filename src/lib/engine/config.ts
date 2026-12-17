@@ -8,9 +8,9 @@ export const MASTERY_CONFIG = {
   wrong: -6,
   min: 0,
   max: 100,
-  /** mastered 조건 */
+  /** mastered 조건: 숙달도 80 이상 + apply(응용·추리) 한 번 통과 (T252, 2026-12-17 보호자 결정으로 2회 → 1회) */
   masteredMin: 80,
-  applyPassesToMaster: 2,
+  applyPassesToMaster: 1,
   /** 복습 간격(일). mastered 된 날부터 */
   reviewIntervalsDays: [1, 3, 7, 21] as const,
   /** 복습에서 틀리면 되돌아가는 간격(일) */

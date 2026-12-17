@@ -10,7 +10,7 @@ import type { ConceptNode } from "@/lib/content/types";
 import { createClient } from "@/lib/db/client";
 import { isSupabaseConfigured } from "@/lib/db/env";
 import type { NodeProgress } from "@/lib/engine/mastery";
-import { TIER_LABEL, parseTier, tierAccess, tierData, type TierAccess } from "@/lib/learn/gifted";
+import { TIER_LABEL, nextTierAccess, parseTier, tierAccess, tierData, type NextTier, type TierAccess } from "@/lib/learn/gifted";
 import { progressFromRow, type NodeProgressRow } from "@/lib/progress/rows";
 import { localGiftedTier, localProgressStore, type ProgressStore } from "@/lib/progress/store";
 import { createSupabaseProgressStore } from "@/lib/progress/supabase-store";
@@ -18,7 +18,8 @@ import { GiftedSession } from "./GiftedSession";
 
 const configured = isSupabaseConfigured();
 
-type Loaded = { store: ProgressStore; access: TierAccess };
+/** tier: 이 확인이 어느 층 것인지. 층을 바꾸면(다음 층 바로 하기) 새로 확인할 때까지 기다린다 (T253) */
+type Loaded = { tier: number; store: ProgressStore; access: TierAccess; next: NextTier | null };
 
 /**
  * 영재 트랙 화면 진입: 로그인한 아이의 진도로 층이 열렸는지 확인한다.
@@ -38,7 +39,8 @@ export function GiftedWithStore({ node, titles }: { node: ConceptNode; titles: R
         lastStudiedAt: null, nextReviewAt: null, reviewStep: 0, deepenDone: false, giftedTier: done,
       };
       queueMicrotask(() => {
-        if (alive) setLoaded({ store: localProgressStore, access: tierAccess(node, tier, fake, [], new Map(Object.entries(titles))) });
+        const names = new Map(Object.entries(titles));
+        if (alive) setLoaded({ tier, store: localProgressStore, access: tierAccess(node, tier, fake, [], names), next: nextTierAccess(node, tier, fake, [], names) });
       });
       return () => {
         alive = false;
@@ -53,9 +55,12 @@ export function GiftedWithStore({ node, titles }: { node: ConceptNode; titles: R
       if (!alive) return;
       const all = ((rows ?? []) as NodeProgressRow[]).map(progressFromRow);
       const mine = all.find((p) => p.nodeId === node.id);
+      const names = new Map(Object.entries(titles));
       setLoaded({
+        tier,
         store: safeStore(createSupabaseProgressStore({ client, childId })),
-        access: tierAccess(node, tier, mine, all, new Map(Object.entries(titles))),
+        access: tierAccess(node, tier, mine, all, names),
+        next: nextTierAccess(node, tier, mine, all, names),
       });
     });
     return () => {
@@ -64,7 +69,7 @@ export function GiftedWithStore({ node, titles }: { node: ConceptNode; titles: R
   }, [router, node, tier, titles]);
 
   const data = tierData(node, tier);
-  if (!loaded) return <main className="flex flex-1 items-center justify-center text-2xl">불러오는 중…</main>;
+  if (!loaded || loaded.tier !== tier) return <main className="flex flex-1 items-center justify-center text-2xl">불러오는 중…</main>;
   if (!data || !loaded.access.open) {
     const { icon, label } = TIER_LABEL[tier];
     return (
@@ -82,5 +87,5 @@ export function GiftedWithStore({ node, titles }: { node: ConceptNode; titles: R
       </main>
     );
   }
-  return <GiftedSession key={tier} node={node} tier={tier} data={data} store={loaded.store} afterSave={configured ? syncMyRewards : undefined} />;
+  return <GiftedSession key={tier} node={node} tier={tier} data={data} store={loaded.store} afterSave={configured ? syncMyRewards : undefined} next={loaded.next} />;
 }

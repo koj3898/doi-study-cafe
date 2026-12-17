@@ -40,7 +40,8 @@ test("오늘 목표 60분·20문제 진행 막대, 다 채우면 달성 표시",
   await page.goto("/dev/home/learning");
   const goal = page.getByRole("region", { name: "오늘 목표" });
   await expect(goal.getByText("오늘 공부 35분 / 60분")).toBeVisible();
-  await expect(goal.getByRole("progressbar", { name: "푼 문제" })).toHaveAttribute("aria-valuenow", "12");
+  await expect(goal.getByText("오늘 목표 문제 12개 / 20개")).toBeVisible();
+  await expect(goal.getByRole("progressbar", { name: "오늘 목표 문제" })).toHaveAttribute("aria-valuenow", "12");
   await page.goto("/dev/home/review");
   await expect(page.getByText(/오늘 목표 달성!/)).toBeVisible();
 });

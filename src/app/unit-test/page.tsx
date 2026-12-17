@@ -10,7 +10,7 @@ import { loadAllNodes } from "@/lib/content/loader";
 import { loadUnitTests } from "@/lib/content/unit-tests";
 import { autoScope, inScope, resolveScope, SCOPE_COOKIE, scopeFromCookie, scopeFromQuery, scopeTabs } from "@/lib/content/scope";
 import { ScopeTabs } from "@/components/nav/ScopeTabs";
-import { curriculumOrder, unlockReady } from "@/lib/engine/mastery";
+import { curriculumOrder, promoteReady, unlockReady } from "@/lib/engine/mastery";
 import { loadProgress } from "@/lib/progress/supabase-store";
 import { isSupabaseConfigured } from "@/lib/db/env";
 import { loadUnitTestState } from "@/lib/learn/unit-test-server";
@@ -45,7 +45,7 @@ async function List({ searchParams }: Pick<PageProps<"/unit-test">, "searchParam
   const titles = new Map(nodes.map((n) => [n.id, n.title]));
   // 고른 과목·학교급의 단원 평가만 (T112): 주소 → 이 기기의 쿠키 → 지금 배우는 곳
   const requested = [scopeFromQuery(await searchParams), scopeFromCookie((await cookies()).get(SCOPE_COOKIE)?.value)];
-  const progress = unlockReady(await loadProgress({ client: me.client, childId: me.profile.id }), nodes);
+  const progress = unlockReady(promoteReady(await loadProgress({ client: me.client, childId: me.profile.id }), nodes, new Date()), nodes);
   const scope = resolveScope(nodes, requested, () => autoScope(progress, nodes, curriculumOrder(nodes)));
   const shown = tests.filter((t) => t.subject !== undefined && inScope({ subject: t.subject, grade: t.grade }, scope));
   const [items, together] = await Promise.all([Promise.all(shown.map((t) => loadUnitTestState(me.client, me.profile.id, t, titles))), hasTogether(me.client)]);
