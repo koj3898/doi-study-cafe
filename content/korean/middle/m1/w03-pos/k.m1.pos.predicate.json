@@ -1,0 +1,865 @@
+{
+  "id": "k.m1.pos.predicate",
+  "version": "0.2",
+  "subject": "korean",
+  "grade": "m1",
+  "domain": "grammar",
+  "title": "용언",
+  "summary": "용언은 서술어로 쓰이며 활용하는 말로, 움직임을 나타내는 동사와 성질·상태를 나타내는 형용사가 있어. '-는다'나 명령·청유를 붙여 보면 가릴 수 있고, 활용할 때 바뀌지 않는 어간과 바뀌는 어미로 나뉘어.",
+  "prerequisites": [
+    "k.m1.pos.substantive"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**용언**: 문장에서 주로 서술어로 쓰이며, 쓰임에 따라 끝 모양이 바뀌는(**활용**하는) 말이야.\n\n- **동사**: 사람이나 사물의 **움직임**을 나타내 (먹다, 달리다, 읽다)\n- **형용사**: 사람이나 사물의 **성질이나 상태**를 나타내 (예쁘다, 춥다, 조용하다)\n\n**활용**: 바뀌지 않는 **어간**에 바뀌는 **어미**가 붙어. 예) 먹- + -다 / -고 / -어서 / -는다\n기본형은 어간에 '-다'를 붙인 꼴이야(먹었다 → 먹다)."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "'아이들이 운동장에서 뛴다.'에서 동사는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "뛴다",
+              "아이들",
+              "운동장"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "움직임을 나타내는 말이야."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "'하늘이 파랗다.'에서 '파랗다'의 품사는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "형용사",
+              "동사",
+              "명사"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "k-pos-verb-adj"
+            }
+          ],
+          "hints": [
+            "하늘의 상태를 나타내."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "text",
+          "prompt": "'읽었다'의 기본형을 써 봐.",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "읽다"
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": "읽었",
+              "misconception": "k-pos-stem-ending"
+            }
+          ],
+          "hints": [
+            "어간 '읽-'에 '-다'를 붙여."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**동사와 형용사를 가리는 방법**\n\n1. 현재를 나타내는 '**-는다/-ㄴ다**'를 붙여 봐. 자연스러우면 동사, 어색하면 형용사. (먹는다 ○ / 예쁜다 ✕)\n2. 명령 '**-아라/-어라**', 함께하자는 '**-자**'를 붙여 봐. 자연스러우면 동사. (먹어라, 먹자 ○ / 예뻐라(명령), 예쁘자 ✕)\n3. '달리기', '웃음'처럼 '-기', '-음'이 붙어 이름처럼 쓰이면 **명사**야. 용언과 헷갈리지 마.\n\n어간과 어미를 나눌 때는 바뀌지 않는 부분이 어간이야. (먹고, 먹어서, 먹으니 → 어간 '먹-')"
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "match",
+          "prompt": "낱말과 품사를 짝지어 봐.",
+          "answer": {
+            "kind": "match",
+            "left": [
+              "조용하다",
+              "웃다",
+              "웃음"
+            ],
+            "right": [
+              "동사",
+              "명사",
+              "형용사"
+            ],
+            "correct": [
+              2,
+              0,
+              1
+            ]
+          },
+          "hints": [
+            "'-음'이 붙어 이름처럼 쓰이는 말은?"
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "'-는다'를 붙여 보았을 때 어색해서 형용사라고 판단할 수 있는 말은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "춥다",
+              "자다",
+              "놀다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "k-pos-verb-adj"
+            }
+          ],
+          "hints": [
+            "'춥는다'가 자연스러운지 말해 봐."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "'달리다'와 '달리기'의 품사가 왜 다른지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "'달리다'는 움직임을 나타내고 활용하는 동사라고 했나요?",
+              "'달리기'는 이름처럼 쓰여 조사가 붙는 명사라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "아침 산책 일기를 읽고 용언을 찾아보자."
+        },
+        {
+          "type": "passage",
+          "title": "아침 산책",
+          "paragraphs": [
+            "아침 공기가 무척 차갑다.",
+            "나는 서둘러 운동화 끈을 묶었다.",
+            "강아지가 꼬리를 흔들며 따라온다.",
+            "공원 호수는 거울처럼 잔잔하다."
+          ],
+          "made": true
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "highlight",
+          "prompt": "서술어가 형용사인 문장을 모두 골라 봐.",
+          "answer": {
+            "kind": "highlight",
+            "sentences": [
+              "아침 공기가 무척 차갑다.",
+              "나는 서둘러 운동화 끈을 묶었다.",
+              "강아지가 꼬리를 흔들며 따라온다.",
+              "공원 호수는 거울처럼 잔잔하다."
+            ],
+            "correct": [
+              0,
+              3
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "k-pos-verb-adj"
+            }
+          ],
+          "hints": [
+            "상태를 나타내는 서술어를 찾아."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "text",
+          "prompt": "2문장 서술어 '묶었다'의 어간을 써 봐.",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "묶",
+              "묶-"
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": "묶었",
+              "misconception": "k-pos-stem-ending"
+            }
+          ],
+          "hints": [
+            "바뀌지 않는 부분이야."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "3문장 '따라온다'의 품사는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "동사",
+              "형용사",
+              "명사"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "k-pos-verb-adj"
+            }
+          ],
+          "hints": [
+            "강아지의 움직임이야."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "여러 문장에서 용언을 가려 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "형용사는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "슬프다",
+              "울다",
+              "걷다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "k-pos-verb-adj"
+            }
+          ],
+          "hints": [
+            "마음의 상태를 나타내는 말이야."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "highlight",
+          "prompt": "동사를 모두 골라 봐.",
+          "answer": {
+            "kind": "highlight",
+            "sentences": [
+              "씻다",
+              "깨끗하다",
+              "던지다",
+              "무겁다"
+            ],
+            "correct": [
+              0,
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": [
+                0,
+                1,
+                2
+              ],
+              "misconception": "k-pos-verb-adj"
+            }
+          ],
+          "hints": [
+            "'-는다'를 붙여 봐."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "match",
+          "prompt": "'먹다'가 활용한 꼴과 그 어미를 짝지어 봐(어간은 모두 '먹-').",
+          "answer": {
+            "kind": "match",
+            "left": [
+              "먹으니",
+              "먹고",
+              "먹어서"
+            ],
+            "right": [
+              "-어서",
+              "-으니",
+              "-고"
+            ],
+            "correct": [
+              1,
+              2,
+              0
+            ]
+          },
+          "hints": [
+            "어간 '먹-'을 떼고 남는 뒷부분이 어미야."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "text",
+          "prompt": "'예뻐서'의 기본형을 써 봐.",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "예쁘다"
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": "예뻐다",
+              "misconception": "k-pos-stem-ending"
+            }
+          ],
+          "hints": [
+            "어간에 '-다'를 붙여."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "'웃음이 멈추지 않았다.'에서 '웃음'의 품사는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "명사",
+              "동사",
+              "형용사"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "k-pos-deriv"
+            }
+          ],
+          "hints": [
+            "조사 '이'가 붙었어."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "용언을 살려 직접 써 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "essay",
+          "prompt": "오늘 날씨와 내가 한 일을 세 문장으로 쓰고, 형용사와 동사를 하나씩 찾아 괄호로 표시해 봐.",
+          "answer": {
+            "kind": "essay",
+            "minChars": 50,
+            "rubric": [
+              "형용사와 동사를 하나씩 썼나요?",
+              "품사를 바르게 표시했나요?"
+            ],
+            "frame": "1) ___ 2) ___ 3) ___ / 형용사(___), 동사(___)"
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "essay",
+          "prompt": "동사 '걷다'를 여러 꼴(걷고, 걸어서, 걸으니 등)로 바꿔 써 보고, 바뀌지 않는 부분과 바뀌는 부분을 설명해 봐.",
+          "answer": {
+            "kind": "essay",
+            "minChars": 40,
+            "rubric": [
+              "활용한 꼴을 세 개 이상 썼나요?",
+              "어간과 어미의 차이를 설명했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "한 걸음 더! 어간과 어미가 만날 때 어간의 모양이 바뀌는 말도 있어. '걷다 → 걸어', '돕다 → 도와'처럼. 이런 말은 기본형을 찾을 때 더 조심해야 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "'걸어서'의 기본형은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "걷다",
+              "걸다",
+              "걸어다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "k-pos-stem-ending"
+            }
+          ],
+          "hints": [
+            "'걷고, 걸어서, 걸으니'를 견주어 봐."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "'도와주었다'에서 '도와'의 기본형은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "돕다",
+              "도오다",
+              "도와다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "'돕고, 도와서'를 떠올려 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "puzzle",
+      "title": "-는다 시험관",
+      "md": "가족과 번갈아 낱말을 하나씩 말하고, 듣는 사람이 '-는다'를 붙여 말해 봐. '잔다'는 되고 '착한다'는 어색하지? 어색하게 들리면 형용사일 가능성이 커.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "story",
+      "title": "오늘의 생각 질문",
+      "md": "'맛있다'는 형용사인데 '맛있게 먹자'처럼 동사와 함께 자주 쓰여. 형용사와 동사가 함께 쓰이면 문장이 어떻게 더 생생해질까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "k-pos-verb-adj",
+      "description": "움직임을 나타내는 동사와 상태를 나타내는 형용사를 헷갈림",
+      "hint": "'-는다', 명령 '-어라', 청유 '-자'를 붙여 자연스러운지 말해 보게 한다."
+    },
+    {
+      "id": "k-pos-stem-ending",
+      "description": "어간과 어미를 잘못 나누거나 기본형을 잘못 찾음",
+      "hint": "여러 활용형(-고, -어서, -으니)을 써 보고 바뀌지 않는 부분을 찾게 한다."
+    },
+    {
+      "id": "k-pos-deriv",
+      "description": "'-기', '-음'이 붙어 명사처럼 쓰인 말을 용언으로 봄",
+      "hint": "뒤에 조사가 붙어 주어·목적어 자리에 오는지 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **동사와 형용사**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "'바람이 세게 분다. 날씨가 몹시 춥다.'의 서술어를 바르게 분류한 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "분다 — 동사 / 춥다 — 형용사",
+                "분다 — 형용사 / 춥다 — 동사",
+                "둘 다 형용사"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "k-pos-verb-adj"
+              }
+            ],
+            "hints": [
+              "'분다'는 '-ㄴ다'가 붙은 꼴이야.",
+              "'춥는다'는 어색해.",
+              "움직임과 상태를 가려."
+            ],
+            "tags": [
+              "classify",
+              "grammar"
+            ],
+            "solution": "'분다'는 바람의 움직임을 나타내는 **동사**, '춥다'는 날씨의 상태를 나타내는 **형용사**야."
+          },
+          {
+            "id": "g1-2",
+            "type": "text",
+            "prompt": "'잡으니'를 어간과 어미로 나누어 '어간+어미' 꼴로 써 봐(예: 먹+고).",
+            "answer": {
+              "kind": "text",
+              "accept": [
+                "잡+으니",
+                "잡 + 으니",
+                "잡-+-으니"
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": "잡으+니",
+                "misconception": "k-pos-stem-ending"
+              }
+            ],
+            "hints": [
+              "바뀌지 않는 부분을 찾아.",
+              "'잡고, 잡아서'도 떠올려.",
+              "어간은 '잡'이야."
+            ],
+            "tags": [
+              "grammar"
+            ],
+            "solution": "**잡+으니**. '잡-'은 바뀌지 않는 어간, '-으니'는 바뀌는 어미야."
+          },
+          {
+            "id": "g1-3",
+            "type": "match",
+            "prompt": "낱말과 품사를 짝지어 봐.",
+            "answer": {
+              "kind": "match",
+              "left": [
+                "달리기",
+                "달린다",
+                "빠르다"
+              ],
+              "right": [
+                "형용사",
+                "명사",
+                "동사"
+              ],
+              "correct": [
+                1,
+                2,
+                0
+              ]
+            },
+            "hints": [
+              "'-기'가 붙어 이름처럼 쓰이면?",
+              "'-ㄴ다'가 붙은 움직임은?",
+              "상태는?"
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "'달리기'는 명사, '달린다'는 동사, '빠르다'는 형용사야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **활용과 명사로 쓰인 말**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "highlight",
+            "prompt": "명령('-아라/-어라')이나 함께하자('-자')는 꼴로 자연스럽게 바꿀 수 있는 낱말을 모두 골라 봐.",
+            "answer": {
+              "kind": "highlight",
+              "sentences": [
+                "읽다",
+                "길다",
+                "줍다",
+                "착하다"
+              ],
+              "correct": [
+                0,
+                2
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": [
+                  0,
+                  1,
+                  2
+                ],
+                "misconception": "k-pos-verb-adj"
+              }
+            ],
+            "hints": [
+              "'읽어라, 읽자'를 말해 봐.",
+              "'길어라(명령), 길자'는 어색해.",
+              "동사만 명령·청유가 자연스러워."
+            ],
+            "tags": [
+              "classify",
+              "grammar"
+            ],
+            "solution": "'읽어라, 줍자'처럼 자연스러운 **읽다, 줍다**는 동사야. 형용사 '길다, 착하다'는 명령·청유가 어색해."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "'그 아이는 노래를 잘 부른다.'와 '그 아이는 노래 부르기를 좋아한다.'에서 '부른다'와 '부르기'의 품사를 바르게 짝지은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "동사 / 명사",
+                "명사 / 동사",
+                "둘 다 동사"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": 2,
+                "misconception": "k-pos-deriv"
+              }
+            ],
+            "hints": [
+              "'부르기' 뒤에 조사 '를'이 붙었어.",
+              "'부른다'는 서술어야.",
+              "'-기'가 붙어 이름처럼 쓰였어."
+            ],
+            "tags": [
+              "grammar"
+            ],
+            "solution": "'부른다'는 **동사**, 조사가 붙어 이름처럼 쓰인 '부르기'는 **명사**야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "'빨갛다', '빨개서', '빨가니'에서 어간이 바뀌지 않는 공통 부분으로 가장 알맞게 짚은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "'빨갛-'인데, 어미와 만나며 모양이 바뀌기도 한다",
+                "'빨'만 어간이다",
+                "어간이 없다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "k-pos-stem-ending"
+              }
+            ],
+            "hints": [
+              "기본형에서 '-다'를 빼 봐.",
+              "'빨갛-'이 어간이야.",
+              "어미와 만나 모양이 바뀌는 말도 있어."
+            ],
+            "tags": [
+              "grammar",
+              "infer"
+            ],
+            "solution": "기본형 '빨갛다'의 어간은 **빨갛-**이야. 어떤 어미와 만나면 '빨개', '빨가니'처럼 모양이 바뀌기도 해."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **판단 기준의 까닭**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "'-는다' 시험으로 동사와 형용사를 가릴 수 있는 까닭으로 가장 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "움직임은 지금 진행되는 일로 말할 수 있지만, 상태는 그렇게 말하기 어려워서",
+                "형용사는 활용을 전혀 하지 않아서",
+                "동사는 조사가 붙어서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "'먹는다'는 지금 하는 일이야.",
+              "'예쁜다'는 어색해.",
+              "형용사도 활용은 해."
+            ],
+            "tags": [
+              "infer",
+              "grammar"
+            ],
+            "solution": "움직임(동사)은 '지금 ~하고 있다'는 뜻의 '-는다'와 어울리지만, 상태(형용사)는 어울리지 않아. 형용사도 '예쁘고, 예뻐서'처럼 **활용은 해**."
+          },
+          {
+            "id": "g3-2",
+            "type": "order",
+            "prompt": "'친구가 반갑게 웃었다.'의 낱말을 '명사 → 조사 → 형용사가 활용한 말 → 동사' 차례로 놓아 봐.",
+            "answer": {
+              "kind": "order",
+              "items": [
+                "웃었다",
+                "가",
+                "반갑게",
+                "친구"
+              ],
+              "correct": [
+                3,
+                1,
+                2,
+                0
+              ]
+            },
+            "hints": [
+              "이름은 명사야.",
+              "'반갑게'는 형용사 '반갑다'가 바뀐 꼴이야.",
+              "'웃었다'는 움직임이야."
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "친구(명사) → 가(조사) → 반갑게(형용사 '반갑다'의 활용형) → 웃었다(동사)."
+          },
+          {
+            "id": "g3-3",
+            "type": "text",
+            "prompt": "'도와서'의 기본형을 써 봐.",
+            "answer": {
+              "kind": "text",
+              "accept": [
+                "돕다"
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": "도와다",
+                "misconception": "k-pos-stem-ending"
+              }
+            ],
+            "hints": [
+              "'돕고, 도와서, 도우니'를 견주어 봐.",
+              "어간이 바뀌는 말이야.",
+              "'-고'를 붙인 꼴에서 어간을 찾아."
+            ],
+            "tags": [
+              "grammar"
+            ],
+            "solution": "'돕고'에서 어간 '돕-'을 찾을 수 있어. 기본형은 **돕다**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
