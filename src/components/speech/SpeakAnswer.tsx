@@ -24,10 +24,13 @@ export function SpeakAnswer({ text, disabled, onChange }: { text: string; disabl
   const [rating, setRating] = useState<"same" | "again" | null>(null);
   const recorder = useRef<MediaRecorder | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mounted = useRef(true);
 
   // 화면을 떠나면 녹음을 멈추고 녹음 조각을 지운다
   useEffect(() => {
+    mounted.current = true;
     return () => {
+      mounted.current = false;
       if (timer.current) clearTimeout(timer.current);
       recorder.current?.stream.getTracks().forEach((t) => t.stop());
       if (recorder.current?.state === "recording") recorder.current.stop();
@@ -47,11 +50,17 @@ export function SpeakAnswer({ text, disabled, onChange }: { text: string; disabl
   const start = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      // 마이크 허락을 기다리는 사이 화면을 떠났으면 바로 마이크를 끄고 녹음하지 않는다
+      if (!mounted.current) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
       const rec = new MediaRecorder(stream);
       const chunks: Blob[] = [];
       rec.ondataavailable = (e) => chunks.push(e.data);
       rec.onstop = () => {
         stream.getTracks().forEach((t) => t.stop());
+        if (!mounted.current) return;
         setClipUrl(URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || "audio/webm" })));
         setRecording(false);
         addTry();
@@ -61,7 +70,7 @@ export function SpeakAnswer({ text, disabled, onChange }: { text: string; disabl
       setRecording(true);
       timer.current = setTimeout(() => rec.state === "recording" && rec.stop(), MAX_RECORD_MS);
     } catch {
-      setMicBlocked(true);
+      if (mounted.current) setMicBlocked(true);
     }
   };
 
