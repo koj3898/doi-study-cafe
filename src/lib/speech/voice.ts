@@ -1,7 +1,9 @@
 /**
  * 기기에 깔린 음성 가운데 가장 자연스러운 한국어 목소리를 고른다.
  * 브라우저 음성 합성(SpeechSynthesis)은 기기마다 목소리 목록이 달라서,
- * 이름에 붙은 표시(Natural, Premium, Enhanced 등)로 품질을 추정해 점수를 매긴다.
+ * 이름과 내부 이름(voiceURI)에 붙은 표시(Natural, Premium, Enhanced 등)로 품질을 추정해 점수를 매긴다.
+ * 애플 기기는 이름에 "(고품질)" 표시 없이 내부 이름에만 품질을 적는다
+ * (예: com.apple.voice.enhanced.en-US.Aaron, com.apple.voice.compact.en-US.Aaron) (T255).
  */
 
 /** 목소리 고르기에 필요한 SpeechSynthesisVoice의 일부 */
@@ -32,10 +34,13 @@ export function isEnglish(voice: VoiceLike): boolean {
 /** 자연스러움 점수. 높을수록 사람 목소리에 가깝다고 본다. 음수면 쓰지 않는다. lang 은 고를 언어 (기본 한국어) */
 export function scoreVoice(voice: VoiceLike, lang: SpeechLang = "ko"): number {
   if (lang === "en" ? !isEnglish(voice) : !isKorean(voice)) return -1;
-  const name = voice.name;
+  // 이름과 내부 이름을 함께 본다 (T255). 크롬·엣지는 둘이 같고, 애플은 품질을 내부 이름에만 적는다
+  const name = `${voice.name} ${voice.voiceURI}`;
   if (NOVELTY.test(name)) return -1;
 
   let score = 10;
+  // 애플의 가장 작은 기본 음성(compact)은 같은 이름의 고품질 음성보다 뒤로
+  if (/\bcompact\b/i.test(name)) score -= 2;
   // Edge·Windows의 신경망 음성 (예: Microsoft SunHi Online (Natural))
   if (/natural|neural/i.test(name)) score += 100;
   // 애플 기기의 고품질 음성 (예: Yuna (Premium), Yuna (향상됨))
@@ -74,6 +79,39 @@ export function pickVoice<V extends VoiceLike>(voices: readonly V[], lang: Speec
     }
   }
   return best;
+}
+
+/** 기기에 저장한 목소리 선택 (T255). auto: 사이트가 고름(기본), system: 기기 설정 목소리에 맡김, 그 밖: 고른 목소리의 voiceURI */
+export type VoicePref = "auto" | "system" | (string & {});
+
+/**
+ * 저장한 선택에 맞는 목소리. system 이면 voice 를 정하지 않고 언어만 알려 기기가 고르게 한다.
+ * 고른 목소리가 이 기기 목록에 없으면(지워졌거나 다른 기기) 자동으로 고른다.
+ */
+export function resolveVoice<V extends VoiceLike>(voices: readonly V[], lang: SpeechLang, pref: VoicePref | null): { voice: V | null; system: boolean } {
+  if (pref === "system") return { voice: null, system: true };
+  if (pref && pref !== "auto") {
+    const found = voices.find((v) => v.voiceURI === pref && (lang === "en" ? isEnglish(v) : isKorean(v)));
+    if (found) return { voice: found, system: false };
+  }
+  return { voice: pickVoice(voices, lang), system: false };
+}
+
+/** 고르기 목록에 붙일 품질 표시 (T255). 표시가 없으면 null */
+export function voiceQuality(voice: VoiceLike): "고품질" | "기본" | null {
+  const text = `${voice.name} ${voice.voiceURI}`;
+  if (/premium|프리미엄|enhanced|향상|고품질|natural|neural/i.test(text)) return "고품질";
+  if (/\bcompact\b/i.test(text)) return "기본";
+  return null;
+}
+
+/** 고르기 목록: 언어에 맞는 목소리를 자연스러운 순으로 (장난감 목소리 제외, 같은 voiceURI 는 하나만) */
+export function voiceChoices<V extends VoiceLike>(voices: readonly V[], lang: SpeechLang): V[] {
+  const seen = new Set<string>();
+  return voices
+    .filter((v) => scoreVoice(v, lang) >= 0)
+    .sort((a, b) => scoreVoice(b, lang) - scoreVoice(a, lang) || a.name.localeCompare(b.name))
+    .filter((v) => (seen.has(v.voiceURI) ? false : (seen.add(v.voiceURI), true)));
 }
 
 /** 아이가 듣기 편한 기본 속도·높이. 고품질 음성은 원래 속도가 자연스러워 조금만 늦춘다. */

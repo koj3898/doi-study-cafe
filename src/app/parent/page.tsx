@@ -124,6 +124,12 @@ async function ParentContent() {
         </ul>
         <CreateRewardForm />
       </section>
+      <section className="flex flex-col gap-3">
+        <h2 className="text-2xl font-bold">이 기기 설정</h2>
+        <Link href="/settings/voice" className="flex min-h-12 w-fit items-center rounded-full border-2 border-line bg-white px-4 text-lg font-semibold">
+          🔊 듣기 목소리 고르기
+        </Link>
+      </section>
       <form action={signOut}>
         <button type="submit" className="min-h-12 rounded-full border-2 border-line px-6 text-xl">로그아웃</button>
       </form>

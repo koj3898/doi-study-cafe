@@ -93,6 +93,13 @@ function HomeScreenBody({ data, together = false }: { data: HomeData; together?:
             🔥 {data.streak}일 연속
           </span>
         )}
+        <Link
+          href="/settings/voice"
+          aria-label="듣기 목소리 고르기"
+          className={`flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-line bg-white text-xl ${data.streak > 0 ? "" : "ml-auto"}`}
+        >
+          <span aria-hidden="true">⚙️</span>
+        </Link>
       </header>
 
       {data.scope && <ScopeTabs tabs={data.scope} />}

@@ -2,7 +2,8 @@
  * 브라우저 음성 합성으로 글을 읽는다 (T200: 한국어·영어·섞인 글).
  * 화면 컴포넌트(ListenButton, 영어 듣기 문제, 따라 말하기)가 함께 쓴다. 브라우저에서만 부른다.
  */
-import { pickVoice, SLOW_FACTOR, splitByLanguage, splitSentences, voiceSettings, type SpeechLang } from "./voice";
+import { resolveVoice, SLOW_FACTOR, splitByLanguage, splitSentences, voiceSettings, type SpeechLang, type VoicePref } from "./voice";
+import { getVoicePref } from "./voice-pref";
 
 /** ko: 한국어로 읽기(지금까지 방식), en: 모두 영어로, mixed: 한글은 한국어·영어는 영어 목소리로 (영어 과목) */
 export type ReadMode = SpeechLang | "mixed";
@@ -22,12 +23,20 @@ export function stopSpeaking() {
   if (hasSpeech()) window.speechSynthesis.cancel();
 }
 
-/** 조각을 차례로 읽는다. slow 면 0.7배 속도 (영어 "천천히" 버튼). 끝나거나 오류가 나면 onEnd */
-export function speakParts(parts: { lang: SpeechLang; text: string }[], opts: { slow?: boolean; onEnd?: () => void } = {}) {
+/**
+ * 조각을 차례로 읽는다. slow 면 0.7배 속도 (영어 "천천히" 버튼). 끝나거나 오류가 나면 onEnd.
+ * prefs 를 주면 저장한 선택 대신 그 목소리로 읽는다 (목소리 고르기 화면의 미리 듣기, T255)
+ */
+export function speakParts(
+  parts: { lang: SpeechLang; text: string }[],
+  opts: { slow?: boolean; onEnd?: () => void; prefs?: Partial<Record<SpeechLang, VoicePref>> } = {},
+) {
   if (!hasSpeech() || parts.length === 0) return false;
   const synth = window.speechSynthesis;
   const voices = synth.getVoices();
-  const chosen = { ko: pickVoice(voices, "ko"), en: pickVoice(voices, "en") };
+  // 기기에 저장한 선택(T255)이 있으면 그 목소리, 없으면 자동으로 가장 자연스러운 목소리
+  const pref = (lang: SpeechLang) => opts.prefs?.[lang] ?? getVoicePref(lang);
+  const chosen = { ko: resolveVoice(voices, "ko", pref("ko")).voice, en: resolveVoice(voices, "en", pref("en")).voice };
   synth.cancel();
   parts.forEach((part, i) => {
     const voice = chosen[part.lang];
