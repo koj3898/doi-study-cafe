@@ -16,7 +16,7 @@ import { VisualRenderer } from "@/components/visual/VisualRenderer";
 import { giftedStage, type ConceptNode, type GiftedTier, type GiftedTierData, type PassageBlock } from "@/lib/content/types";
 import { grade, type GradeResult, type Response } from "@/lib/engine/grade";
 import { HINT_EMPHASIS_AFTER } from "@/lib/learn/session";
-import { TAG_LABEL, TIER_LABEL, canShowSolution, tierPassed } from "@/lib/learn/gifted";
+import { TAG_LABEL, TIER_LABEL, canShowSolution, tierPassed, type NextTier } from "@/lib/learn/gifted";
 import type { ProgressStore } from "@/lib/progress/store";
 import type { RewardSummary } from "@/lib/rewards/server";
 import { ScratchPad } from "./ScratchPad";
@@ -27,12 +27,14 @@ type Props = {
   data: GiftedTierData;
   store: ProgressStore;
   afterSave?: () => Promise<RewardSummary | null>;
+  /** 이 층을 통과하면 다음 층이 열리는지 (T253). 없으면 다음 층 문제가 없다 */
+  next?: NextTier | null;
 };
 
 type Phase = "intro" | "problem" | "done";
 
 /** 영재 심화 트랙 한 층 (T11 §5). 채점은 채점 엔진, 기록은 attempts(stage=giftedN). 숙달도와 무관. */
-function GiftedSessionInner({ node, tier, data, store, afterSave }: Props) {
+function GiftedSessionInner({ node, tier, data, store, afterSave, next: nextTier }: Props) {
   const router = useRouter();
   const [phase, setPhase] = useState<Phase>("intro");
   const [idx, setIdx] = useState(0);
@@ -46,6 +48,8 @@ function GiftedSessionInner({ node, tier, data, store, afterSave }: Props) {
   const [summary, setSummary] = useState<RewardSummary | null>(null);
   const [saving, setSaving] = useState(false);
   const startedAt = useRef(0);
+  // 층 통과 저장이 끝나야 다음 층 입장 확인에서 열린다 (T253)
+  const tierSaved = useRef<Promise<void>>(Promise.resolve());
   // 문제가 화면에 나온 때부터 잰다: 답을 적기 전에 생각한 시간도 공부 시간 (T63)
   useEffect(() => {
     // 소개 화면에 머문 시간은 세지 않는다: 문제 화면일 때만 시작
@@ -91,8 +95,9 @@ function GiftedSessionInner({ node, tier, data, store, afterSave }: Props) {
       setShowSolution(false);
       return;
     }
+    tierSaved.current = Promise.resolve(store.completeGiftedTier({ nodeId: node.id, tier, passed: tierPassed(data, solvedIds) }));
     setPhase("done");
-    await store.completeGiftedTier({ nodeId: node.id, tier, passed: tierPassed(data, solvedIds) });
+    await tierSaved.current;
   };
 
   if (summary) return <RewardSummaryView summary={summary} onDone={() => router.push("/progress")} />;
@@ -129,7 +134,8 @@ function GiftedSessionInner({ node, tier, data, store, afterSave }: Props) {
 
   if (phase === "done") {
     const passed = tierPassed(data, solvedIds);
-    const nextTier = tier < 4 && node.gifted?.tiers.some((t) => t.tier === tier + 1) ? ((tier + 1) as GiftedTier) : null;
+    const nextLabel = nextTier ? TIER_LABEL[nextTier.tier] : null;
+    const nextOpen = passed && nextTier?.access.open === true;
     return (
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-6 p-8 text-center">
         <p className="text-6xl" aria-hidden="true">{passed ? "🏅" : "🌱"}</p>
@@ -138,8 +144,10 @@ function GiftedSessionInner({ node, tier, data, store, afterSave }: Props) {
         </h1>
         <p className="text-xl">
           {passed
-            ? nextTier
-              ? `다음 층 ${TIER_LABEL[nextTier].icon} ${TIER_LABEL[nextTier].label}가 열렸어.`
+            ? nextTier && nextLabel
+              ? nextTier.access.open
+                ? `다음 층 ${nextLabel.icon} ${nextLabel.label}가 열렸어.`
+                : `다음 층 ${nextLabel.icon} ${nextLabel.label}는 ${nextTier.access.reason}`
               : "끝까지 생각한 힘이 정말 멋져!"
             : "어려운 문제를 끝까지 생각해 본 것만으로도 큰 힘이 돼. 다음에 다시 도전해 보자."}
         </p>
@@ -153,6 +161,7 @@ function GiftedSessionInner({ node, tier, data, store, afterSave }: Props) {
           disabled={saving}
           onClick={async () => {
             setSaving(true);
+            await tierSaved.current;
             const result = afterSave ? await afterSave().catch(() => null) : null;
             if (result && hasSummary(result)) setSummary(result);
             else router.push("/progress");
@@ -160,6 +169,21 @@ function GiftedSessionInner({ node, tier, data, store, afterSave }: Props) {
         >
           저장하고 나가기
         </BigButton>
+        {nextOpen && nextTier && nextLabel && (
+          <button
+            type="button"
+            disabled={saving}
+            onClick={async () => {
+              setSaving(true);
+              await tierSaved.current;
+              if (afterSave) await afterSave().catch(() => null);
+              router.push(`/learn/${node.id}/gifted?tier=${nextTier.tier}`);
+            }}
+            className="min-h-12 rounded-full px-5 text-xl font-semibold text-brand underline disabled:opacity-40"
+          >
+            {nextLabel.icon} 저장하고 {nextLabel.label} 바로 하기
+          </button>
+        )}
       </main>
     );
   }
