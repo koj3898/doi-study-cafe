@@ -2,6 +2,7 @@ import { ALL_STAGES, STAGE_ORDER, stagesOf, tierOfStage, type AttemptStage, type
 import { GRADE_LABEL, sectionOf } from "@/lib/content/catalog";
 import { findGiftedProblem, tierAccess } from "./gifted";
 import type { NodeProgress } from "@/lib/engine/mastery";
+import { hasStarted } from "./started";
 
 /**
  * 단계 표시줄에서 누를 수 있는 단계 (T10 §1).
@@ -157,6 +158,8 @@ export type MapNode = {
   title: string;
   summary: string;
   status: NodeProgress["status"];
+  /** 열린 뒤 한 문제라도 풀어 봤는지 (T259). 배우는 중인데 false 면 화면에 "시작 전" */
+  started: boolean;
   mastery: number;
   currentStage: StageName;
   /** 이 노드의 단계 순서 (T113: 수학 5단계, 과학 6단계) */
@@ -212,6 +215,7 @@ export function buildConceptMap(progress: NodeProgress[], nodes: ConceptNode[], 
       title: node.title,
       summary: node.summary,
       status,
+      started: status !== "locked" && hasStarted(p, node),
       mastery: p?.mastery ?? 0,
       currentStage,
       stages,

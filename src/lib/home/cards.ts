@@ -1,6 +1,7 @@
 import type { ConceptNode, NodeKind, StageName, Subject } from "@/lib/content/types";
 import type { AdaptivePlan } from "@/lib/assess/adjust";
 import type { NodeProgress, TodayPlan } from "@/lib/engine/mastery";
+import { hasStarted } from "@/lib/learn/started";
 
 export type CardKind = "resume" | "new" | "review" | "challenge" | "gifted";
 
@@ -21,7 +22,8 @@ export function withResume(cards: HomeCard[], resume: NodeProgress | undefined, 
   return [card, ...cards.filter((c) => c.nodeId !== node.id)];
 }
 
-export type NodeChoice = { nodeId: string; title: string; summary: string; status: "learning" | "mastered" | "review" };
+/** started: 한 문제라도 풀어 봤는지 (T259). 배우는 중인데 false 면 "시작 전" 으로 보인다 */
+export type NodeChoice = { nodeId: string; title: string; summary: string; status: "learning" | "mastered" | "review"; started: boolean };
 
 export type HomeReward = { level: import("@/lib/rewards/level").LevelInfo; available: number };
 
@@ -44,6 +46,8 @@ export type HomeData = {
   scopeLocked?: boolean;
   /** 영어 탭: 소리·철자 진단·보충 카드 안내 (T243). 다 끝나면 없다 */
   englishCheck?: EnglishCheckCard;
+  /** 영어 탭: 오늘의 영어 5분 (T242). 오늘 했거나 볼 단어가 없으면 없다 */
+  englishDaily?: EnglishCheckCard;
 };
 
 export type EnglishCheckCard = { href: string; icon: string; title: string; summary: string };
@@ -54,6 +58,13 @@ export function englishCheckCard(state: { checked: boolean; remaining: string[] 
   const next = state.remaining[0];
   if (!next) return undefined;
   return { href: `/english/check/${next}`, icon: "🧩", title: `보충 카드 ${state.remaining.length}장 남았어요`, summary: "약한 소리만 짧게 연습하고 영어 단원으로 가자." };
+}
+
+/** 오늘의 영어 5분 홈 카드 (T242) */
+export function englishDailyCard(info: { words: number; speak: number } | null): EnglishCheckCard | undefined {
+  if (!info || info.words < 1) return undefined;
+  const speak = info.speak > 0 ? ` · 문장 ${info.speak}개 따라 말하기` : "";
+  return { href: "/english/daily", icon: "📚", title: "오늘의 영어 5분", summary: `배운 단어 ${info.words}개 복습${speak}` };
 }
 
 /** 추천 결과를 카드로. 빈 칸과 콘텐츠에 없는 노드는 숨긴다. 순서: 새 개념 · 복습 · 도전 */
@@ -97,7 +108,7 @@ export function buildChoices(progress: NodeProgress[], nodes: ConceptNode[], ord
     .sort((a, b) => order.indexOf(a.nodeId) - order.indexOf(b.nodeId))
     .map((p) => {
       const node = byId.get(p.nodeId) as ConceptNode;
-      return { nodeId: p.nodeId, title: node.title, summary: node.summary, status: p.status };
+      return { nodeId: p.nodeId, title: node.title, summary: node.summary, status: p.status, started: hasStarted(p, node) };
     });
 }
 

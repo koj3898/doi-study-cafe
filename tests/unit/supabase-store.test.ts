@@ -90,6 +90,30 @@ describe("Supabase 진도 저장소", () => {
     expect(p?.currentStage).toBe("principle");
   });
 
+  it("익힌 개념에서 심화만 풀면 복습으로 치지 않는다 (T257)", async () => {
+    const { store, deps, fake } = setup();
+    const due = at(-1).toISOString();
+    fake.tables.node_progress.push({ child_id: CHILD, node_id: "a", mastery: 90, status: "mastered", current_stage: "apply", consecutive_passes: 1, last_studied_at: T0.toISOString(), next_review_at: due, review_step: 1, deepen_done: false, gifted_tier: 0 });
+    await store.recordAttempt(rec({ stage: "deepen", result: "wrong" }));
+    await store.recordAttempt(rec({ stage: "deepen" }));
+    await store.saveNodeResult({ nodeId: "a", passedStages: ["deepen"], confidence: null, finishedAt: T0.toISOString() });
+    const [p] = await loadProgress(deps);
+    // 복습 일정·단계는 그대로 (틀린 심화 문제로 1일 뒤로 되돌아가지도, 맞혀서 뒤로 밀리지도 않는다)
+    expect(p?.nextReviewAt).toBe(due);
+    expect(p?.reviewStep).toBe(1);
+  });
+
+  it("익힌 개념을 개념~응용부터 다시 풀면 지금처럼 복습으로 친다 (T257)", async () => {
+    const { store, deps, fake } = setup();
+    fake.tables.node_progress.push({ child_id: CHILD, node_id: "a", mastery: 90, status: "mastered", current_stage: "apply", consecutive_passes: 1, last_studied_at: T0.toISOString(), next_review_at: at(-1).toISOString(), review_step: 1, deepen_done: false, gifted_tier: 0 });
+    await store.recordAttempt(rec({ stage: "concept" }));
+    await store.recordAttempt(rec({ stage: "deepen", result: "wrong" }));
+    await store.saveNodeResult({ nodeId: "a", passedStages: ["concept"], confidence: null, finishedAt: T0.toISOString() });
+    const [p] = await loadProgress(deps);
+    expect(p?.reviewStep).toBe(2);
+    expect(p?.nextReviewAt).toBe(at(7).toISOString());
+  });
+
   it("운영 DB에 mastered_at 열이 없으면 그 열만 빼고 저장한다", async () => {
     const { store, deps, fake } = setup();
     fake.missingColumn = "mastered_at";

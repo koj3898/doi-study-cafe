@@ -123,19 +123,27 @@ function HomeScreenBody({ data, together = false }: { data: HomeData; together?:
 
       {data.today && <TodayGoal today={data.today} />}
 
-      {data.englishCheck && (
-        <Link
-          href={data.englishCheck.href}
-          data-testid="english-check-card"
-          className="flex min-h-24 items-center gap-5 rounded-[var(--radius-card)] border-4 border-brand bg-retry-soft p-5 shadow-sm active:scale-[0.99]"
-        >
-          <span className="text-5xl" aria-hidden="true">{data.englishCheck.icon}</span>
-          <span className="flex flex-1 flex-col gap-1">
-            <span className="text-2xl font-bold">{data.englishCheck.title}</span>
-            <span className="text-lg text-ink-soft">{data.englishCheck.summary}</span>
-          </span>
-          <span className="text-3xl" aria-hidden="true">▶</span>
-        </Link>
+      {(
+        [
+          [data.englishCheck, "english-check-card"],
+          [data.englishDaily, "english-daily-card"],
+        ] as const
+      ).map(([c, testId]) =>
+        c ? (
+          <Link
+            key={testId}
+            href={c.href}
+            data-testid={testId}
+            className="flex min-h-24 items-center gap-5 rounded-[var(--radius-card)] border-4 border-brand bg-retry-soft p-5 shadow-sm active:scale-[0.99]"
+          >
+            <span className="text-5xl" aria-hidden="true">{c.icon}</span>
+            <span className="flex flex-1 flex-col gap-1">
+              <span className="text-2xl font-bold">{c.title}</span>
+              <span className="text-lg text-ink-soft">{c.summary}</span>
+            </span>
+            <span className="text-3xl" aria-hidden="true">▶</span>
+          </Link>
+        ) : null,
       )}
 
       {cards.length > 0 ? (
@@ -224,9 +232,9 @@ function HomeScreenBody({ data, together = false }: { data: HomeData; together?:
                     }}
                     className="flex min-h-14 w-full items-center gap-3 rounded-xl border-2 border-line px-4 text-left text-xl"
                   >
-                    <span aria-hidden="true">{c.status === "learning" ? "🌱" : "⭐"}</span>
+                    <span aria-hidden="true">{c.status !== "learning" ? "⭐" : c.started ? "✏️" : "🌱"}</span>
                     {c.title}
-                    <span className="ml-auto text-base text-ink-soft">{c.status === "learning" ? "배우는 중" : "익힘"}</span>
+                    <span className="ml-auto text-base text-ink-soft">{c.status !== "learning" ? "익힘" : c.started ? "배우는 중" : "시작 전"}</span>
                   </button>
                 </li>
               ))}

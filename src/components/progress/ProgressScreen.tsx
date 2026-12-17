@@ -12,8 +12,10 @@ import { nodeAction, type MapNode } from "@/lib/learn/tools";
 import type { ProgressView } from "@/lib/learn/views";
 import { ScopeTabs } from "@/components/nav/ScopeTabs";
 
-const STATUS: Record<MapNode["status"] | "due", { label: string; icon: string; card: string; chip: string }> = {
+const STATUS: Record<MapNode["status"] | "due" | "ready", { label: string; icon: string; card: string; chip: string }> = {
   locked: { label: "잠김", icon: "🔒", card: "border-line bg-line/40 text-ink-soft", chip: "bg-line" },
+  // T259: 열렸지만 아직 한 문제도 안 푼 개념
+  ready: { label: "시작 전", icon: "🌱", card: "border-dashed border-data bg-white", chip: "bg-line/60" },
   learning: { label: "배우는 중", icon: "✏️", card: "border-data bg-white", chip: "bg-retry-soft" },
   mastered: { label: "익힘", icon: "⭐", card: "border-success bg-white", chip: "bg-success-soft" },
   review: { label: "익힘", icon: "⭐", card: "border-success bg-white", chip: "bg-success-soft" },
@@ -22,7 +24,7 @@ const STATUS: Record<MapNode["status"] | "due", { label: string; icon: string; c
 const DAYS = ["월", "화", "수", "목", "금", "토", "일"];
 
 function look(n: MapNode) {
-  return STATUS[n.due ? "due" : n.status];
+  return STATUS[n.due ? "due" : n.status === "learning" && !n.started ? "ready" : n.status];
 }
 
 /** 단계 점. 더 생각해 보기를 통과했으면 학습 중이어도 마지막 점을 채운다 (T254) */
@@ -228,7 +230,7 @@ export function ProgressScreen({ view, together = false }: { view: ProgressView;
         <h2 className="text-2xl font-bold">개념 지도</h2>
         <ScopeTabs tabs={view.scope} />
         <ul className="flex flex-wrap gap-4 text-lg text-ink-soft" aria-label="색 안내">
-          {(["learning", "mastered", "due", "locked"] as const).map((k) => (
+          {(["ready", "learning", "mastered", "due", "locked"] as const).map((k) => (
             <li key={k} className="flex items-center gap-2">
               <span aria-hidden="true">{STATUS[k].icon}</span>
               {STATUS[k].label}
