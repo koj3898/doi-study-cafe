@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type PointerEvent } from "react";
 import { BigButton } from "@/components/ui/BigButton";
@@ -114,6 +115,21 @@ function HomeScreenBody({ data, together = false }: { data: HomeData; together?:
       {data.reward && <LevelBadge level={data.reward.level} available={data.reward.available} />}
 
       {data.today && <TodayGoal today={data.today} />}
+
+      {data.englishCheck && (
+        <Link
+          href={data.englishCheck.href}
+          data-testid="english-check-card"
+          className="flex min-h-24 items-center gap-5 rounded-[var(--radius-card)] border-4 border-brand bg-retry-soft p-5 shadow-sm active:scale-[0.99]"
+        >
+          <span className="text-5xl" aria-hidden="true">{data.englishCheck.icon}</span>
+          <span className="flex flex-1 flex-col gap-1">
+            <span className="text-2xl font-bold">{data.englishCheck.title}</span>
+            <span className="text-lg text-ink-soft">{data.englishCheck.summary}</span>
+          </span>
+          <span className="text-3xl" aria-hidden="true">▶</span>
+        </Link>
+      )}
 
       {cards.length > 0 ? (
         <section aria-label="오늘의 추천" className="flex flex-col gap-3">
