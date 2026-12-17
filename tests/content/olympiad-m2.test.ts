@@ -101,7 +101,8 @@ describe("중2 올림피아드 4층", () => {
       const C: Pt = [-Math.sin(t / 2), -Math.cos(t / 2)];
       // D = A + s(C − A), |D − A| = |D − B| 에서 s = 1 / (2 cos x)
       const s = 1 / (2 * Math.cos(t));
-      if (s <= 0 || s >= 1) return false;
+      // D 는 꼭짓점 C 가 아닌 점이라 s < 1 (정삼각형이면 D = C)
+      if (s <= 0 || s >= 1 - 1e-9) return false;
       const D: Pt = [s * C[0], s * C[1]];
       return close(dist(A, D), dist(B, D)) && close(dist(B, D), dist(B, C));
     });

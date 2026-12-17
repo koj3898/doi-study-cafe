@@ -26,7 +26,8 @@ const nodes = Object.fromEntries(ids.map((id) => [id, loadNode(id)])) as Record<
 >;
 const all = (n: ConceptNode): Problem[] => [
   ...Object.values(n.stages).flatMap((s) => s.problems),
-  ...(n.gifted?.tiers.flatMap((t) => t.problems) ?? []),
+  // 올림피아드 4층(T257)은 tests/content/olympiad-m3.test.ts 에서 따로 검증한다
+  ...(n.gifted?.tiers.filter((t) => t.tier < 4).flatMap((t) => t.problems) ?? []),
 ];
 const range = (a: number, b: number) =>
   Array.from({ length: b - a + 1 }, (_, i) => a + i);
