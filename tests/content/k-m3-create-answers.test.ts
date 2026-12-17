@@ -218,7 +218,8 @@ const EXPECTED: Record<string, unknown> = {
   "k.m3.create.rewrite/g1-3": [
     "1인칭 주인공 시점",
     "1인칭주인공시점",
-    "1인칭 주인공"
+    "1인칭 주인공",
+    "주인공"
   ],
   "k.m3.create.rewrite/g2-1": [
     "제비가 볼 수 있는 행동으로 흥부의 가난과 정성을 함께 보여 주려고"
