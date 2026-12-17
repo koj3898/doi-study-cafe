@@ -179,6 +179,21 @@ describe("개념 지도", () => {
     expect(groups[0]?.nodes[1]).toMatchObject({ stagesDone: 4, due: false });
   });
 
+  it("학습 중이어도 더 생각해 보기를 통과했으면 deepenDone (T254)", () => {
+    const korean = { ...child("k", [], "생략된 내용 짐작하기"), subject: "korean" as const };
+    const groups = buildConceptMap(
+      [p({ nodeId: "k", currentStage: "creative", mastery: 60, deepenDone: true }), p({ nodeId: "a", status: "locked", deepenDone: true })],
+      [korean, child("a", ["k"], "약분")],
+      ["k", "a"],
+      now,
+    );
+    const [k, a] = groups.flatMap((g) => g.nodes);
+    // 국어 6단계: 내 생각 쓰기(creative)가 현재 단계, 더 생각해 보기는 통과
+    expect(k).toMatchObject({ status: "learning", stagesDone: 4, deepenDone: true });
+    expect(k?.stages.at(-1)).toBe("deepen");
+    expect(a).toMatchObject({ status: "locked", deepenDone: false });
+  });
+
   it("노드 시트의 큰 버튼", () => {
     expect(nodeAction({ nodeId: "a", status: "locked", currentStage: "concept", due: false })).toBeNull();
     expect(nodeAction({ nodeId: "a", status: "learning", currentStage: "apply", due: false })).toEqual({ label: "이어 하기", href: "/learn/a?stage=apply" });
