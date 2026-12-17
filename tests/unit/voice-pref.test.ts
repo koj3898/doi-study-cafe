@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { START_TIMEOUT_MS, speakParts } from "@/lib/speech/speak";
+import { START_TIMEOUT_MS, speakParts, stopSpeaking } from "@/lib/speech/speak";
 import type { VoiceLike } from "@/lib/speech/voice";
 import { getVoicePref, setVoicePref, subscribeVoicePref } from "@/lib/speech/voice-pref";
 
@@ -175,6 +175,22 @@ describe("정한 목소리가 재생되지 않으면 기기 기본 목소리로 
     // 끝난 뒤 늦게 온 알림은 다시 알리지 않는다
     spoken[0].utter.onend?.();
     expect(onEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it("읽기 시작 전에 멈추면 기다리던 다시 읽기를 하지 않는다", () => {
+    const spoken = fakeBrowser([voice("Tom")]);
+    speakParts([{ lang: "en", text: "Hi." }]);
+    stopSpeaking();
+    vi.advanceTimersByTime(START_TIMEOUT_MS);
+    expect(spoken).toHaveLength(1);
+  });
+
+  it("한 번 실패한 목소리도 미리 듣기로는 다시 들어 본다", () => {
+    const spoken = fakeBrowser([voice("Kate")]);
+    speakParts([{ lang: "en", text: "Hi." }]);
+    spoken[0].utter.onerror?.({ error: "synthesis-failed" });
+    speakParts([{ lang: "en", text: "Hi." }], { fallback: false, prefs: { en: "com.apple.voice.enhanced.en-US.Kate" } });
+    expect(spoken.at(-1)?.voice?.name).toBe("Kate");
   });
 
   it("다시 읽기도 한 번만: 기본 목소리도 실패하면 끝", () => {
