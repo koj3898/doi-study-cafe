@@ -17,7 +17,7 @@
 | en.e5.where.theme | 월드 테마: 어린이 보호 구역은 왜 필요할까? (시사) | writing | route | 없음 |
 
 - 개념 노드 6단계 3·3·3·5·2·2문항, 영재 3층 × 3문항, 오개념 9개(`en-where-*`, feedback.json).
-- 지도 두 장을 표로 그린다: 동네 지도(윗줄 bank·bakery·library, 길 건너 아랫줄 hospital·park·school)와 길 안내 지도(⭐ 출발, 북쪽을 보고 왼쪽 toy store → ice cream shop → hospital, 오른쪽 bookstore → bank → post office). 왼쪽·오른쪽은 걷는 사람 기준이고, 뒤돌아 남쪽을 보는 문제(영재·올림피아드)로 기준이 바뀌는 것을 다룬다.
+- 지도 두 장은 목록으로 그린다(화면의 마크다운이 표를 그리지 않아서, Codex 지적): 동네 지도(윗줄 bank·bakery·library, 길 건너 아랫줄 hospital·park·school)와 길 안내 지도(⭐ 출발, 북쪽을 보고 왼쪽 toy store → ice cream shop → hospital, 오른쪽 bookstore → bank → post office). 왼쪽·오른쪽은 걷는 사람 기준이고, 뒤돌아 남쪽을 보는 문제(영재·올림피아드)로 기준이 바뀌는 것을 다룬다.
 - 올림피아드 4층(route 노드): 두 블록 간 뒤 뒤돌아 오른쪽, 맞는 안내 모두 고르기, 단서로 장소 이름 쓰기.
 - 월드 테마 지문의 "보통 시속 30킬로미터 이하"는 일반적인 어린이 보호 구역 제한 속도이며, 밤에 제한 속도를 달리하는 곳도 있다는 점은 두 친구의 의견으로만 다룬다.
 - 단원 평가 `en.e5.ut.where`: 3회 × 25문항(기본 8·응용 7·복합 5·영재 3·올림피아드 2), 회마다 듣기 문제.
