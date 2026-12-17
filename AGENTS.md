@@ -82,7 +82,7 @@ Codex 등 리뷰어가 PR을 검토할 때 우선 확인할 규칙. 형식·린�
 | 선수 관계 (prerequisite) | A를 알아야 B를 배울 수 있는 관계 |
 | 5단계 | concept(개념) → principle(원리) → reallife(실생활) → apply(응용) → deepen(심화) |
 | 쉬어가기 카드 (break card) | 역사·인물·현장·퍼즐 참조학습 카드 |
-| 숙달도 (mastery) | 노드별 0~100 점수. 80 이상 + 연속 2회 통과 시 "익힘" |
+| 숙달도 (mastery) | 노드별 0~100 점수. 80 이상 + 응용(apply) 1회 통과 시 "익힘" (T252) |
 
 <!-- BEGIN:nextjs-agent-rules -->
 

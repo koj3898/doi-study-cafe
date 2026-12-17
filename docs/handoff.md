@@ -48,7 +48,8 @@ Claude 가 단원(작업 명세)을 하나 끝낼 때마다 갱신한다. 마지
 
 5. 보호자 요청(2026-12-17)으로 **영어 초5~중3**을 만든다. 계획은 Claude Doc "DOI STUDY CAFE 영어 학습 구성 계획 (초5~중3)"(학년마다 8단원, 모두 40단원. 단원마다 개념 노드 3개(단어와 소리 `vocab` → 문장 패턴 `form` → 적용 `listening`·`reading`·`speaking`·`writing`) + 월드 테마 1개). 보호자 결정(2026-12-17 "추천대로"): 단원은 국어와 번갈아, 시작 전 소리·철자 진단, 녹음은 기기 안에서만(저장·전송 없음), 목소리는 무료 기기 목소리 먼저, 추가 아이템은 T243 진단·T242 단어 복습+따라 말하기 → T244·T245, 그리고 T249~T251. T200 에서 영어 형식·화면을 준비했다(듣기 `audio`, 받아쓰기 `text` `lang: "en"`, 문장 만들기 `order` `sentence: true`, 따라 말하기 `speak`, 단어 상자 `glossary`, 한글/영어 섞어 읽기 `ReadModeProvider`). T201 에서 `docs/curriculum/en-sequence.md` 에 40단원·노드 160개·성취기준 41개(초 20, 중 21) 연결을 정했다(학습 어휘 수·권장 언어 형식은 확인 필요). T200·T201 은 PR 183 하나로 올렸고 운영 구조를 바꾸므로 보호자 확인 후 병합한다. PR 183 은 2026-12-17 보호자 승인으로 병합됐다. 보호자 결정(2026-12-17 "병합은 내 승인 없이 계속 진행")으로 영어 PR 은 Codex P0·P1 처리와 CI 통과를 확인하면 Claude 가 병합한다. T243 에서 소리·철자 진단(`/english/check`, 6영역 × 3문제, 영역마다 3개 다 맞히면 건너뜀)과 보충 카드(`/english/check/[area]`, 6문제 중 5개면 끝)를 넣었다. 콘텐츠는 `content/meta/english-phonics-check.json`(생성기 /mnt/project-files/gen/phonics_check.py), 결과는 DB 변경 없이 `unit_test_results`(`en.check.phonics`, `en.check.phonics:<영역>`)에 남긴다. 홈 영어 탭에 진단·보충 카드 안내가 뜬다(영어 탭은 T202 콘텐츠부터 보인다). T202 에서 첫 영어 단원 초5 1단원 Hello, I'm ___(`content/english/elementary/e5/w01-hello/`, 단원 평가 `en.e5.ut.hello`)를 넣어 영어 탭이 열렸다. 영어 공통 검사는 `tests/content/english-standards.test.ts`(듣기 5개·따라 말하기 2개 이상, 영어 답은 `lang: "en"`, 예상 오답 값은 소문자·문장 부호 없는 꼴로 적기), 생성기는 /mnt/project-files/gen/en_e5_hello_*.py(국어 kgen.py 를 그대로 씀). 다음은 T242 단어 복습+따라 말하기, 그다음 초5 2단원 T203 My Day(`w02-day`). 영어 형식은 `docs/content-schema.md` "영어 노드 (T200)".
 
-6. AI 튜터(2단계 남은 일)는 보호자 결정으로 보류 중이다. 손대지 않는다.
+6. 보호자 결정(2026-12-17 "한 번 통과로 바꿔 줘")으로 T252 에서 익힘 기준을 숙달도 80 + 응용 **1회** 통과로 바꿨다(`MASTERY_CONFIG.applyPassesToMaster`). 기존 기록은 홈을 열 때 `promoteReady` 로 다시 판정해 저장한다. 테스트에서 익힘 상태 행을 만들 때 "연속 2회"를 전제하지 않는다.
+7. AI 튜터(2단계 남은 일)는 보호자 결정으로 보류 중이다. 손대지 않는다.
 
 ## 3. 단원 하나를 만드는 방법 (콘텐츠 작업)
 
