@@ -25,7 +25,7 @@ const EXPECTED: Record<string, unknown> = {
       "대명사"
     ],
     [
-      "둘째",
+      "다섯",
       "수사"
     ],
     [
@@ -39,7 +39,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.m1.pos.substantive/r1": [
     "그중 셋이 오늘 결석했다.",
-    "첫째로 받은 사람은 지우였다."
+    "그 가운데 하나는 지우였다."
   ],
   "k.m1.pos.substantive/r2": [
     "그들"
@@ -51,7 +51,7 @@ const EXPECTED: Record<string, unknown> = {
     "한라산"
   ],
   "k.m1.pos.substantive/a2": [
-    "저기",
+    "이것",
     "우리"
   ],
   "k.m1.pos.substantive/a3": [
@@ -204,7 +204,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.m1.pos.predicate/g1-3": [
     [
-      "달리기",
+      "달리기 대회의 '달리기'",
       "명사"
     ],
     [
@@ -221,7 +221,7 @@ const EXPECTED: Record<string, unknown> = {
     "줍다"
   ],
   "k.m1.pos.predicate/g2-2": [
-    "동사 / 명사"
+    "동사"
   ],
   "k.m1.pos.predicate/g2-3": [
     "'빨갛-'인데, 어미와 만나며 모양이 바뀌기도 한다"
@@ -499,6 +499,8 @@ const EXPECTED: Record<string, unknown> = {
     "아",
     "그",
     "새",
+    "집",
+    "이",
     "정말"
   ],
   "k.m1.ut.pos/r1-24": [
