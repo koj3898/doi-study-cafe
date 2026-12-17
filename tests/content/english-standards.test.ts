@@ -177,4 +177,16 @@ describe("영어 콘텐츠 공통 기준", () => {
       expect(t.rounds.every((r) => r.problems.some((p) => p.audio)), `${t.id} 평가 회마다 듣기 문제`).toBe(true);
     }
   });
+  it("고르기 정답 자리가 한쪽으로 몰리지 않는다 (같은 자리 50% 이하, Codex 지적)", () => {
+    const groups = [
+      ...nodes.map((n) => ({ id: n.id, ps: problemsOf(n).map(({ p }) => p) })),
+      ...tests.map((t) => ({ id: t.id, ps: t.rounds.flatMap((r) => r.problems) })),
+    ];
+    for (const { id, ps } of groups) {
+      const firsts = ps.flatMap((p) => (p.answer.kind === "choice" && p.answer.correct.length === 1 ? [p.answer.correct[0]] : []));
+      if (firsts.length < 4) continue;
+      const most = Math.max(...[0, 1, 2, 3].map((k) => firsts.filter((x) => x === k).length));
+      expect(most / firsts.length, `${id} 정답 자리`).toBeLessThanOrEqual(0.5);
+    }
+  });
 });
