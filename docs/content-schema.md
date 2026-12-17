@@ -32,7 +32,7 @@ content/
 1. `src/lib/content/catalog.ts` 의 `SUBJECTS` 에서 그 과목을 `active: true` 로 바꾼다(목록에 없으면 `types.ts` 의 `Subject` 와 스키마 `subject` 에 먼저 추가).
 2. `content/<과목>/<학교급>/<학년>/<단원 폴더>/` 에 노드를 둔다. 불러오기 코드는 고치지 않아도 된다.
 3. 노드 ID 첫 칸은 과목 약자로 정한다(수학 `m`, 과학 `s`). 다른 과목은 명세에서 정한다.
-4. 영역(`domain`)과 단계 순서는 과목마다 명세로 먼저 정한다. 과학은 아래 "과학 노드 (T113)", 국어는 "국어 노드 (T155)".
+4. 영역(`domain`)과 단계 순서는 과목마다 명세로 먼저 정한다. 과학은 아래 "과학 노드 (T113)", 국어는 "국어 노드 (T155)", 영어는 "영어 노드 (T200)".
 
 ## 과학 노드 (T113)
 
@@ -52,13 +52,29 @@ content/
 
 - 폴더: `content/korean/<학교급>/<학년>/<단원 폴더>/`, ID 예: `k.e5.summary.main-sentence`.
 - 영역: `listen-speak` 듣기·말하기, `reading` 읽기, `writing` 쓰기, `grammar` 문법, `literature` 문학, `media` 매체.
-- 노드 종류 `kind`: 없거나 `"concept"` 이면 개념 노드, `"theme"` 이면 생각 테마(논술형) 노드. `theme` 은 국어 노드에만 쓸 수 있다(스키마가 검사).
+- 노드 종류 `kind`: 없거나 `"concept"` 이면 개념 노드, `"theme"` 이면 생각 테마(논술형) 노드. `theme` 은 국어·영어 노드에만 쓸 수 있다(스키마가 검사).
 - 개념 노드 단계(과학과 같은 6개 키, `creative` 필수): `concept` 기본 개념(3) → `principle` 원리(3, 설명 1개는 `self-check`) → `reallife` 실제 글 읽기(3) → `apply` 응용(5) → `creative` 내 생각 쓰기(2, `self-check` 또는 `essay`) → `deepen` 더 생각해 보기(2, 선택). 익힘은 다른 과목처럼 `apply` 통과로.
 - 생각 테마 노드 단계: `concept` 읽고 확인(2, 채점) → `principle` 쟁점 찾기(2, 채점) → `reallife` 근거 나누기(2, 채점) → `apply` 내 생각 쓰기(1, `essay`) → `creative` 반대편 생각(1, `essay`) → `deepen` 예시 글 견주기(1, `essay`, 선택). 첫 단계 안내에 지문(`passage`)이 꼭 있다. **`creative` 까지 끝내면 익힘**이 되고 간격 복습은 잡지 않는다. 생각 테마에는 영재 트랙을 두지 않는다.
 - 지문 블록(안내 `intro` 에 넣음): `{ "type": "passage", "title"?, "paragraphs": ["...", ...], "source"?, "made"? }`. 문단마다 번호와 듣기 버튼이 붙고, 문제 화면에서도 왼쪽 칸에 남는다. 직접 지어 쓴 글은 `"made": true`("공부를 위해 만든 이야기예요"), 실제 자료를 바탕으로 한 글은 `source` 에 출처를 적는다. 현대 문학 원문·시중 번역본·신문 기사 문장은 옮기지 않는다.
 - 쉬어가기 카드: `person` 작가 이야기(출처 https + `reviewed`), `history` 낱말의 역사, `field` 생활 속 국어, `puzzle` 낱말 퍼즐, `story` 오늘의 생각 질문. 개념 노드마다 1장 이상.
 - 사고력 태그: `infer` 추론, `evaluate` 평가와 비판, `structure` 글의 짜임, `vocab` 어휘, `grammar` 어법, `perspective` 관점, `argue` 논증, `create` 창의 표현. 올림피아드 4층은 `choice`·`text`·`highlight`·`order`·`match` 만 쓴다.
 - 아이가 쓴 긴 글은 문제 기록(`attempts.response`)에 남고, 보호자 화면 "글 모아 보기"(`/parent/writing`)에서 볼 수 있다.
+
+## 영어 노드 (T200)
+
+- 폴더: `content/english/<학교급>/<학년>/<단원 폴더>/`, ID 예: `en.e5.day.words`, 월드 테마 `en.e5.day.theme`.
+- 영역: `listening` 듣기, `speaking` 말하기, `reading` 읽기, `writing` 쓰기, `vocab` 단어, `form` 문장 규칙.
+- 개념 노드 단계(6개 키, `creative` 필수): `concept` 단어와 소리(3) → `principle` 문장 규칙(3, 설명 1개는 `self-check`) → `reallife` 듣고 읽기(3) → `apply` 응용(5) → `creative` 말하고 쓰기(2, `self-check`·`essay`·`speak`) → `deepen` 더 해 보기(2, 선택). 익힘은 `apply` 통과로.
+- 월드 테마 노드 단계: `concept` 읽고 확인(2, 채점) → `principle` 핵심 표현(2, 채점) → `reallife` 의견 표현(2, 채점) → `apply` 내 생각 쓰기(1, `essay`) → `creative` 반대편 생각(1, `essay`) → `deepen` 예시 글 듣기(1, `essay` 또는 `speak`, 선택). 첫 단계에 영어 지문이 꼭 있다. `creative` 까지 끝내면 익힘.
+- 듣기 문제: 문제에 `"audio": "영어 문장"` 을 주면 🔊 듣기·🐢 천천히 버튼이 생기고 글자는 숨긴다. 답 형식은 무엇이든 쓸 수 있다.
+- 받아쓰기: `{ "kind": "text", "accept": [...], "lang": "en" }`. 대소문자·문장 부호·굽은 따옴표는 따지지 않고, 낱말 사이 띄어쓰기는 한 칸으로 맞춰 비교한다(붙여 쓰면 다른 답).
+- 문장 만들기: `{ "kind": "order", "items": [...], "correct": [...], "sentence": true }`. 단어 카드 최대 8장.
+- 따라 말하기: 문제 종류 `speak`, `{ "kind": "speak", "text": "What time do you get up?" }`. 듣고 녹음해 비교한 뒤 스스로 고른다(점수 없음). 녹음은 저장·전송하지 않는다. 단원 평가에는 쓸 수 없다.
+- 단어 상자: 지문 블록에 `"glossary": [{ "word": "get up", "meaning": "일어나다" }]`.
+- 영어 과목 화면의 듣기 버튼은 한글은 한국어, 영어는 영어 목소리로 나눠 읽는다.
+- 쉬어가기 카드: `person` 영어권 인물(출처 https + `reviewed`), `history` 단어의 역사, `field` 세계의 생활, `puzzle` 단어 퍼즐, `story` 오늘의 영어 속담. 개념 노드마다 1장 이상.
+- 사고력 태그: `listen` 듣기 이해, `read` 읽기 이해, `express` 영어 표현, `culture` 문화 이해 + 국어와 함께 쓰는 `vocab`·`grammar`·`infer`.
+- 지문은 교과서·시중 교재 문장을 옮기지 않고 새로 쓴다. 고전은 저작권이 끝난 작품만 쉬운 영어로 다시 쓴다.
 
 ## 노드 ID 규칙
 
@@ -71,15 +87,15 @@ ID는 한 번 정하면 바꾸지 않는다(학습 기록이 ID에 묶인다).
 | --- | --- | --- |
 | id | O | 노드 ID |
 | version | O | 콘텐츠 형식 버전, 현재 `0.1` |
-| subject | O | `math`, `science`, `korean` (향후 `english`) |
+| subject | O | `math`, `science`, `korean`, `english` |
 | grade | O | `e4`~`e6`, `m1`~`m3` (향후 `h1`~`h3`) |
-| domain | O | 수학: `number-operation` 수와 연산, `change-relation` 변화와 관계, `geometry-measurement` 도형과 측정, `data-probability` 자료와 가능성. 과학: 위 "과학 노드 (T113)". 국어: 위 "국어 노드 (T155)" |
-| kind | - | `concept`(기본) 또는 `theme`(국어 생각 테마, T155) |
+| domain | O | 수학: `number-operation` 수와 연산, `change-relation` 변화와 관계, `geometry-measurement` 도형과 측정, `data-probability` 자료와 가능성. 과학: 위 "과학 노드 (T113)". 국어: 위 "국어 노드 (T155)". 영어: 위 "영어 노드 (T200)" |
+| kind | - | `concept`(기본) 또는 `theme`(국어 생각 테마 T155, 영어 월드 테마 T200) |
 | title | O | 아이에게 보이는 이름 |
 | summary | O | 한 문장 요약 |
 | prerequisites | O | 선수 노드 ID 배열 (없으면 빈 배열) |
 | estimatedMinutes | O | 5단계 전체 예상 시간(분) |
-| stages | O | 수학 `concept`, `principle`, `reallife`, `apply`, `deepen` 다섯 단계. 과학·국어는 `creative` 를 더한 여섯 단계 |
+| stages | O | 수학 `concept`, `principle`, `reallife`, `apply`, `deepen` 다섯 단계. 과학·국어·영어는 `creative` 를 더한 여섯 단계 |
 | breakCards | - | 쉬어가기 카드 배열 |
 | misconceptions | - | 이 개념의 대표 오개념 목록 (튜터·채점 피드백에 사용) |
 

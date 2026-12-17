@@ -64,7 +64,11 @@
         "writing",
         "grammar",
         "literature",
-        "media"
+        "media",
+        "listening",
+        "speaking",
+        "vocab",
+        "form"
       ]
     },
     "kind": {
@@ -243,6 +247,28 @@
         },
         "made": {
           "type": "boolean"
+        },
+        "glossary": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "word",
+              "meaning"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "word": {
+                "type": "string",
+                "minLength": 1
+              },
+              "meaning": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
         }
       }
     },
@@ -326,11 +352,16 @@
             "match",
             "text",
             "highlight",
-            "essay"
+            "essay",
+            "speak"
           ]
         },
         "prompt": {
           "type": "string"
+        },
+        "audio": {
+          "type": "string",
+          "minLength": 1
         },
         "visual": {
           "$ref": "#/$defs/visual"
@@ -385,7 +416,11 @@
               "grammar",
               "perspective",
               "argue",
-              "create"
+              "create",
+              "listen",
+              "read",
+              "express",
+              "culture"
             ]
           },
           "minItems": 1,
@@ -586,7 +621,7 @@
                 "type": "string"
               },
               "minItems": 3,
-              "maxItems": 6
+              "maxItems": 8
             },
             "correct": {
               "type": "array",
@@ -595,8 +630,11 @@
                 "minimum": 0
               },
               "minItems": 3,
-              "maxItems": 6,
+              "maxItems": 8,
               "uniqueItems": true
+            },
+            "sentence": {
+              "type": "boolean"
             }
           }
         },
@@ -658,6 +696,9 @@
                 "minLength": 1
               },
               "minItems": 1
+            },
+            "lang": {
+              "const": "en"
             }
           }
         },
@@ -722,6 +763,23 @@
               "minItems": 1
             },
             "frame": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "speak"
+            },
+            "text": {
               "type": "string",
               "minLength": 1
             }
@@ -902,7 +960,8 @@
           "subject": {
             "enum": [
               "science",
-              "korean"
+              "korean",
+              "english"
             ]
           }
         },
@@ -950,7 +1009,10 @@
       "then": {
         "properties": {
           "subject": {
-            "const": "korean"
+            "enum": [
+              "korean",
+              "english"
+            ]
           }
         }
       }

@@ -7,7 +7,7 @@ import { useReducer, useRef, useState } from "react";
 import { BigButton } from "@/components/ui/BigButton";
 import { Card } from "@/components/ui/Card";
 import { FeedbackBubble } from "@/components/ui/FeedbackBubble";
-import { ListenButton } from "@/components/ui/ListenButton";
+import { ListenButton, ReadModeProvider } from "@/components/ui/ListenButton";
 import { StudyTimer } from "./StudyTimer";
 import { MathText } from "@/components/ui/MathText";
 import { StageStepper } from "@/components/ui/StageStepper";
@@ -45,7 +45,7 @@ type Props = {
   onAdjust?: (kind: AdjustKind, detail?: string) => void;
 };
 
-export function LearnSession({ node, store = localProgressStore, afterSave, startStage, progress, feedbackText, autoAdjust = false, prereq, onAdjust }: Props) {
+function LearnSessionInner({ node, store = localProgressStore, afterSave, startStage, progress, feedbackText, autoAdjust = false, prereq, onAdjust }: Props) {
   const [state, dispatch] = useReducer(
     (s: ReturnType<typeof initSession>, a: Parameters<typeof reduce>[2]) => reduce(node, s, a),
     startStage,
@@ -357,5 +357,14 @@ export function LearnSession({ node, store = localProgressStore, afterSave, star
         </Card>
       )}
     </main>
+  );
+}
+
+/** 과목에 맞는 듣기 목소리(영어는 섞어 읽기, T200)로 감싼다 */
+export function LearnSession(props: Props) {
+  return (
+    <ReadModeProvider subject={props.node.subject}>
+      <LearnSessionInner {...props} />
+    </ReadModeProvider>
   );
 }

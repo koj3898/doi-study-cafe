@@ -36,7 +36,7 @@ describe("단원 평가 파일 형식 (T64)", () => {
 
     const ex = structuredClone(test);
     ex.rounds[2]!.problems[0] = { ...ex.rounds[2]!.problems[0]!, type: "explain", answer: { kind: "self-check", rubric: ["x"] } };
-    expect(unitTestIssues(ex).some((s) => s.includes("explain·create·essay 금지"))).toBe(true);
+    expect(unitTestIssues(ex).some((s) => s.includes("explain·create·essay·speak 금지"))).toBe(true);
 
     const dup = structuredClone(test);
     dup.rounds[1]!.problems[0]!.id = dup.rounds[0]!.problems[0]!.id;

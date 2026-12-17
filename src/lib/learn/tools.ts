@@ -121,6 +121,10 @@ export const DOMAIN_LABEL: Record<ConceptNode["domain"], string> = {
   grammar: "문법",
   literature: "문학",
   media: "매체",
+  listening: "듣기",
+  speaking: "말하기",
+  vocab: "단어",
+  form: "문장 규칙",
 };
 
 export { GRADE_LABEL };

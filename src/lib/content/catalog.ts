@@ -14,7 +14,7 @@ export const SUBJECTS: readonly {
 }[] = [
   { id: "math", label: "수학", active: true },
   { id: "science", label: "과학", active: true },
-  { id: "english", label: "영어", active: false },
+  { id: "english", label: "영어", active: true },
   { id: "korean", label: "국어", active: true },
 ];
 
@@ -61,4 +61,10 @@ export function sectionOf(
     key: `${subject}:${school}`,
     label: `${schoolLabel(school)} ${subjectLabel(subject)}`,
   };
+}
+
+/** 노드·단원 평가·단원 도전 id 의 첫 칸으로 과목을 안다 (m. 수학, s. 과학, k. 국어, en. 영어). 모르면 undefined (T200 듣기 목소리용) */
+export function subjectOfId(id: string): Subject | undefined {
+  const head = id.split(".")[0];
+  return head === "m" ? "math" : head === "s" ? "science" : head === "k" ? "korean" : head === "en" ? "english" : undefined;
 }

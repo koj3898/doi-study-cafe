@@ -71,12 +71,12 @@ export function publicAnswer(a: Answer): Answer {
       return { kind: "fraction-set", values: [] };
     // 순서·짝 맞추기 (T113): 보기는 보내고 정답 순서는 뺀다
     case "order":
-      return { kind: "order", items: a.items, correct: [] };
+      return { kind: "order", items: a.items, correct: [], ...(a.sentence ? { sentence: true } : {}) };
     case "match":
       return { kind: "match", left: a.left, right: a.right, correct: [] };
     // 짧은 답·근거 고르기 (T155): 정답 낱말과 정답 문장 번호는 빼고, 문장 카드만 보낸다
     case "text":
-      return { kind: "text", accept: [] };
+      return { kind: "text", accept: [], ...(a.lang ? { lang: a.lang } : {}) };
     case "highlight":
       return { kind: "highlight", sentences: a.sentences, correct: [] };
     default:
@@ -119,7 +119,7 @@ export function answerText(p: UnitTestProblem): string {
     case "fraction-set":
       return `$${a.values.map((v) => frac(v)).join(", ")}$`;
     case "order":
-      return a.correct.map((i) => a.items[i]).join(" → ");
+      return a.correct.map((i) => a.items[i]).join(a.sentence ? " " : " → ");
     case "match":
       return a.left.map((l, i) => `${l} - ${a.right[a.correct[i]]}`).join(", ");
     case "text":

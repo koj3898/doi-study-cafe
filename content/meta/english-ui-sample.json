@@ -1,0 +1,44 @@
+{
+  "note": "UI 견본(/dev/ui)에서만 쓰는 영어 입력 견본 (T200). 실제 학습 콘텐츠가 아니다.",
+  "passage": {
+    "type": "passage",
+    "title": "Mina's Day",
+    "paragraphs": [
+      "Mina gets up at seven. She eats breakfast with her family.",
+      "She goes to school at eight thirty. She likes art class.",
+      "After school, she plays soccer with her friends."
+    ],
+    "made": true,
+    "glossary": [
+      { "word": "get up", "meaning": "일어나다" },
+      { "word": "breakfast", "meaning": "아침밥" },
+      { "word": "after school", "meaning": "방과 후에" }
+    ]
+  },
+  "listen": {
+    "id": "ui-listen",
+    "type": "choice",
+    "prompt": "잘 듣고, 미나가 일어나는 시각을 골라 봐.",
+    "audio": "Mina gets up at seven.",
+    "answer": { "kind": "choice", "options": ["6시", "7시", "8시"], "correct": [1] }
+  },
+  "dictation": {
+    "id": "ui-dictation",
+    "type": "text",
+    "prompt": "잘 듣고 들리는 문장을 영어로 써 봐.",
+    "audio": "I like art class.",
+    "answer": { "kind": "text", "lang": "en", "accept": ["I like art class."] }
+  },
+  "sentence": {
+    "id": "ui-sentence",
+    "type": "order",
+    "prompt": "단어 카드로 \"나는 8시에 학교에 가.\"를 영어 문장으로 만들어 봐.",
+    "answer": { "kind": "order", "sentence": true, "items": ["school", "I", "at eight.", "go to"], "correct": [1, 3, 0, 2] }
+  },
+  "speak": {
+    "id": "ui-speak",
+    "type": "speak",
+    "prompt": "원어민 목소리를 듣고 따라 말해 봐.",
+    "answer": { "kind": "speak", "text": "What time do you get up?" }
+  }
+}

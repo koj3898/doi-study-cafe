@@ -21,7 +21,9 @@ export type Response =
   /** 근거 고르기: 고른 문장 번호 (T155) */
   | { kind: "highlight"; selected: number[] }
   /** 긴 글: 쓴 글과 체크한 점검 항목 (T155). 글은 attempts.response 에 남아 보호자가 본다 */
-  | { kind: "essay"; text: string; checked: boolean[] };
+  | { kind: "essay"; text: string; checked: boolean[] }
+  /** 따라 말하기 (T200): 녹음한 횟수와 아이가 고른 느낌. 목소리 파일은 담지 않는다 */
+  | { kind: "speak"; tries: number; rating: "same" | "again" | null };
 
 /** correct/wrong 은 시도로 센다. invalid 는 입력 안내만, self 는 자기 점검(자동 채점 없음). */
 export type GradeStatus = "correct" | "wrong" | "invalid" | "self";
@@ -72,6 +74,20 @@ export function normalizeText(text: string): string {
     .normalize("NFC")
     .replace(/\s+/g, "")
     .replace(/[.,!?。·…~'"‘’“”]+$/u, "")
+    .toLowerCase();
+}
+
+/**
+ * 영어 받아쓰기·짧은 답 비교용 (T200): 대소문자·문장 부호(. , ! ? " 등)는 따지지 않고,
+ * 굽은 따옴표는 곧은 따옴표로, 낱말 사이 띄어쓰기는 한 칸으로 맞춘다. 낱말을 붙여 쓰면 다른 답이다.
+ */
+export function normalizeEnglish(text: string): string {
+  return text
+    .normalize("NFC")
+    .replace(/[‘’`´]/g, "'")
+    .replace(/[.,!?;:"“”()…~]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
     .toLowerCase();
 }
 
@@ -129,6 +145,8 @@ function gradeCore(answer: Answer, response: Response): GradeResult {
       // 모두 늘어놓기 전에는 입력 안내 (시도로 세지 않음)
       if (response.kind !== "order" || response.sequence.length !== answer.items.length) return invalid;
       if (new Set(response.sequence).size !== answer.items.length || response.sequence.some((i) => !Number.isInteger(i) || i < 0 || i >= answer.items.length)) return invalid;
+      // 문장 만들기는 같은 단어 카드가 둘 이상일 수 있어, 카드 번호가 아니라 놓인 단어로 비교한다
+      if (answer.sentence) return response.sequence.every((v, i) => answer.items[v] === answer.items[answer.correct[i]]) ? ok : wrong();
       return response.sequence.every((v, i) => v === answer.correct[i]) ? ok : wrong();
     }
     case "match": {
@@ -138,9 +156,15 @@ function gradeCore(answer: Answer, response: Response): GradeResult {
     }
     case "text": {
       if (response.kind !== "text") return invalid;
-      const given = normalizeText(response.value);
+      const norm = answer.lang === "en" ? normalizeEnglish : normalizeText;
+      const given = norm(response.value);
       if (given === "") return invalid;
-      return answer.accept.some((a) => normalizeText(a) === given) ? ok : wrong();
+      return answer.accept.some((a) => norm(a) === given) ? ok : wrong();
+    }
+    case "speak": {
+      // 한 번도 녹음(또는 따라 말하기)하지 않았거나 느낌을 고르지 않았으면 입력 안내
+      if (response.kind !== "speak" || response.tries < 1 || response.rating === null) return invalid;
+      return { status: "self", feedbackKey: "self-check" };
     }
     case "highlight": {
       if (response.kind !== "highlight" || response.selected.length === 0) return invalid;
@@ -182,6 +206,8 @@ function responseValue(response: Response): unknown {
       return normalizeText(response.value);
     case "essay":
       return response.checked;
+    case "speak":
+      return response.rating;
     default:
       return response.value;
   }
@@ -191,7 +217,8 @@ function responseValue(response: Response): unknown {
 export function grade(problem: Problem, response: Response): GradeResult {
   const result = gradeCore(problem.answer, response);
   if (result.status !== "wrong") return result;
-  const value = responseValue(response);
+  // 영어 짧은 답(T200)의 예상 오답은 영어 규칙으로 맞춘 값과 비교한다
+  const value = problem.answer.kind === "text" && problem.answer.lang === "en" && response.kind === "text" ? normalizeEnglish(response.value) : responseValue(response);
   const match = problem.wrongAnswers?.find((w) => deepEqual(w.value, value));
   return match ? { ...result, misconception: match.misconception } : result;
 }

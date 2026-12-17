@@ -10,7 +10,7 @@ import { RewardSummaryView } from "@/components/rewards/RewardSummaryView";
 import { BigButton } from "@/components/ui/BigButton";
 import { Card } from "@/components/ui/Card";
 import { FeedbackBubble } from "@/components/ui/FeedbackBubble";
-import { ListenButton } from "@/components/ui/ListenButton";
+import { ListenButton, ReadModeProvider } from "@/components/ui/ListenButton";
 import { MathText } from "@/components/ui/MathText";
 import { VisualRenderer } from "@/components/visual/VisualRenderer";
 import { giftedStage, type ConceptNode, type GiftedTier, type GiftedTierData, type PassageBlock } from "@/lib/content/types";
@@ -32,7 +32,7 @@ type Props = {
 type Phase = "intro" | "problem" | "done";
 
 /** 영재 심화 트랙 한 층 (T11 §5). 채점은 채점 엔진, 기록은 attempts(stage=giftedN). 숙달도와 무관. */
-export function GiftedSession({ node, tier, data, store, afterSave }: Props) {
+function GiftedSessionInner({ node, tier, data, store, afterSave }: Props) {
   const router = useRouter();
   const [phase, setPhase] = useState<Phase>("intro");
   const [idx, setIdx] = useState(0);
@@ -257,5 +257,14 @@ export function GiftedSession({ node, tier, data, store, afterSave }: Props) {
         </Card>
       </div>
     </main>
+  );
+}
+
+/** 과목에 맞는 듣기 목소리(영어는 섞어 읽기, T200)로 감싼다 */
+export function GiftedSession(props: Props) {
+  return (
+    <ReadModeProvider subject={props.node.subject}>
+      <GiftedSessionInner {...props} />
+    </ReadModeProvider>
   );
 }
