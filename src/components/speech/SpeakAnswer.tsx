@@ -25,6 +25,9 @@ export function SpeakAnswer({ text, disabled, onChange }: { text: string; disabl
   const recorder = useRef<MediaRecorder | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mounted = useRef(true);
+  // 마이크 허락을 기다리는 중이면 다시 눌러도 녹음기를 하나 더 만들지 않는다
+  const acquiring = useRef(false);
+  const [waitingMic, setWaitingMic] = useState(false);
 
   // 화면을 떠나면 녹음을 멈추고 녹음 조각을 지운다
   useEffect(() => {
@@ -48,6 +51,9 @@ export function SpeakAnswer({ text, disabled, onChange }: { text: string; disabl
   };
 
   const start = async () => {
+    if (acquiring.current || recorder.current?.state === "recording") return;
+    acquiring.current = true;
+    setWaitingMic(true);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       // 마이크 허락을 기다리는 사이 화면을 떠났으면 바로 마이크를 끄고 녹음하지 않는다
@@ -71,6 +77,9 @@ export function SpeakAnswer({ text, disabled, onChange }: { text: string; disabl
       timer.current = setTimeout(() => rec.state === "recording" && rec.stop(), MAX_RECORD_MS);
     } catch {
       if (mounted.current) setMicBlocked(true);
+    } finally {
+      acquiring.current = false;
+      if (mounted.current) setWaitingMic(false);
     }
   };
 
@@ -95,7 +104,7 @@ export function SpeakAnswer({ text, disabled, onChange }: { text: string; disabl
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
-              disabled={disabled}
+              disabled={disabled || waitingMic}
               onClick={recording ? stop : start}
               aria-label={recording ? "녹음 멈추기" : "녹음하기"}
               className="flex h-16 min-w-40 items-center justify-center gap-2 rounded-2xl bg-brand px-6 text-2xl font-bold text-white active:scale-95"
