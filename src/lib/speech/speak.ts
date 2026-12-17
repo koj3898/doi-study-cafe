@@ -33,9 +33,11 @@ const normalCase = (word: string, capital: boolean) => {
 
 /** 영어 문장에서 마크다운 기호를 빼고, 강세 표시 단어를 합치고, 따로 떨어진 줄표는 쉼으로 읽는다 (수식 읽기 바꾸기는 한국어에만) */
 export const toEnglishSpeech = (text: string) =>
-  joinStressSyllables(text.replace(/[*_`#$]/g, ""))
+  joinStressSyllables(text.replace(/[*_`#$]/g, "").replace(SHAPES, " "))
     .replace(/\s+[-–—]+\s+/g, ", ")
     .replace(/(^|\s)[-–—]+(?=\s|$)/g, "$1")
+    // 영어 글자 앞에 떨어져 붙은 하이픈 (손뼉 표시를 뺀 Ko- -a 의 -a). 영어 조각에는 수식이 없다
+    .replace(/(^|\s)-+(?=[A-Za-z])/g, "$1")
     .replace(/\s+/g, " ")
     .trim();
 
@@ -43,8 +45,10 @@ export const toEnglishSpeech = (text: string) =>
 const EMOJI = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\uFE0E\uFE0F\u200D\u20E3]/gu;
 /** 따옴표·괄호 따옴표 (영어의 I'm 같은 줄임표는 아래에서 따로 지킨다) */
 const QUOTES = /[“”„‟"«»「」『』〈〉《》‘’‚‛]/g;
-/** 화살표와 꾸밈 기호 (□ 는 수식의 네모, ○ 는 빈칸 표시라 읽는다) */
-const MARKS = /[\u2190-\u21FF\u27F0-\u27FF\u2900-\u297F\u2B00-\u2BFF※★☆♡♥♤♠♧♣♪♫♬✓✔✗✘•◆◇■●◎▶▷◀◁▲△▼▽►◄]/gu;
+/** 화살표와 꾸밈 기호. 수식의 빈칸 모양(□ ○ △ ◇ ● ☆ ♡ 등)은 여기 넣지 않는다: 한국어는 이름으로 읽고(toSpeech), 영어는 뺀다 */
+const MARKS = /[\u2190-\u21FF\u27F0-\u27FF\u2900-\u297F\u2B00-\u2BFF※♪♫♬✓✔✗✘•■◆▶▷◀◁►◄]/gu;
+/** 수식의 빈칸 모양 (영어 읽기에서는 뺀다) */
+export const SHAPES = /[□○△▲▽▼◇●◎☆★♡♥♤♠♧♣]/gu;
 
 /**
  * 읽지 않을 기호를 뺀다 (T262): 이모지, 따옴표, 화살표, 별표 같은 꾸밈 기호.
@@ -60,13 +64,18 @@ export function stripSymbols(text: string): string {
     .replace(/(?<![A-Za-z])'|'(?![A-Za-z])/g, " ")
     .replace(MARKS, " ")
     .replace(/·/g, " ")
-    // 영어 앞뒤에 붙은 하이픈 (접미사 -teen, 접두사 fif-, 손뼉 표시를 뺀 Ko- -a) 은 읽지 않는다
-    .replace(/(^|[\s(,])-+(?=[A-Za-z])/gm, "$1")
-    .replace(/(?<=[A-Za-z])-+(?=$|[\s,.!?)\uAC00-\uD7A3])/gm, "")
+    .replace(/[^$]+|\$[^$]*\$?/g, (chunk) => (chunk.startsWith("$") ? chunk : dropAffixHyphens(chunk)))
     .replace(/[ \t]+/g, " ")
     .replace(/ *\n */g, "\n")
     .trim();
 }
+
+/**
+ * 영어 앞뒤에 붙은 하이픈 (접미사 -teen, 접두사 fif-, 손뼉 표시를 뺀 Ko- -a) 은 읽지 않는다.
+ * 두 글자 이상 영어에 붙은 것만 뺀다: 수식의 -x, a-b 는 빼기·음수 기호로 남긴다 ($ 수식 안은 부르지 않는다)
+ */
+const dropAffixHyphens = (text: string) =>
+  text.replace(/(^|[\s(,])-+(?=[A-Za-z]{2})/gm, "$1").replace(/(?<=[A-Za-z]{2})-+(?=$|[\s,.!?)\uAC00-\uD7A3])/gm, "");
 
 /** 읽을 조각: 기호를 빼고, 언어별로 나눈 뒤 문장 단위로 자른다 */
 export function speechParts(text: string, mode: ReadMode, koSpeech: (t: string) => string): { lang: SpeechLang; text: string }[] {

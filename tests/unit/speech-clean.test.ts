@@ -45,7 +45,7 @@ describe("영어 강세 표시 단어 합치기 (T262)", () => {
     ]);
     expect(stripSymbols("-teen·-ty 숫자")).toBe("teen ty 숫자");
     expect(stripSymbols("five가 아니라 fif-로 바뀌어.")).toBe("five가 아니라 fif로 바뀌어.");
-    expect(stripSymbols("Ko-👏-a, 👏-na-da, Ja-👏!")).toBe("Ko a, na-da, Ja !");
+    expect(speechParts("Ko-👏-a, 👏-na-da, Ja-👏!", "mixed", toSpeech)).toEqual([{ lang: "en", text: "Ko a, na-da, Ja !" }]);
     // 수식의 빼기와 음수는 그대로
     expect(stripSymbols("25 - 8, (-3)")).toBe("25 - 8, (-3)");
   });
@@ -76,13 +76,28 @@ describe("읽지 않을 기호 빼기 (T262)", () => {
 
   it("화살표와 꾸밈 기호를 읽지 않는다", () => {
     expect(stripSymbols("물 → 수증기 ⇒ 구름")).toBe("물 수증기 구름");
-    expect(stripSymbols("※ 주의 ★ 중요 • 하나 ✔ 끝 ▶ 다음 ⬜ 아직")).toBe("주의 중요 하나 끝 다음 아직");
+    expect(stripSymbols("※ 주의 • 하나 ✔ 끝 ▶ 다음 ⬜ 아직")).toBe("주의 하나 끝 다음 아직");
     expect(stripSymbols("초5·초6")).toBe("초5 초6");
   });
 
-  it("수식의 네모(□)와 빈칸 표시(○)는 남긴다", () => {
+  it("수식의 빈칸 모양(□ ○ △ ◇ ● ☆ ♡)은 남기고, 한국어는 이름으로 읽는다 (Codex 지적)", () => {
     expect(stripSymbols("54 ÷ □ = 9")).toBe("54 ÷ □ = 9");
     expect(stripSymbols("○○ 에 알맞은 말")).toBe("○○ 에 알맞은 말");
+    expect(stripSymbols("왼쪽에서 △번째 세로줄, □ + △만큼")).toBe("왼쪽에서 △번째 세로줄, □ + △만큼");
+    const ko = (t: string) => speechParts(t, "ko", toSpeech).map((p) => p.text).join(" ");
+    expect(ko("왼쪽에서 △번째 세로줄, □ + △만큼")).toBe("왼쪽에서 세모 번째 세로줄, 네모 더하기 세모 만큼");
+    expect(ko("▲ + ▲ − 15 = 27")).toBe("세모 더하기 세모 빼기 15 은 27");
+    expect(ko("♡ = ☆ × 8 에서 ◇ 와 ●")).toBe("하트 은 별 곱하기 8 에서 마름모 와 까만 동그라미");
+    expect(ko("△ABC ∽ △DEF")).toBe("삼각형 ABC ∽ 삼각형 DEF");
+    // 영어 읽기에서는 모양을 뺀다
+    expect(toEnglishSpeech("★ Great job! ★")).toBe("Great job!");
+  });
+
+  it("수식의 빼기·음수 기호는 영어 하이픈 정리에서 지킨다 (Codex 지적)", () => {
+    const ko = (t: string) => speechParts(t, "ko", toSpeech).map((p) => p.text).join(" ");
+    expect(stripSymbols("$y = -x^2 + 6x - 5$의 가장 큰 값은?")).toBe("$y = -x^2 + 6x - 5$의 가장 큰 값은?");
+    expect(stripSymbols("y = -x 의 그래프, a-b 의 값")).toBe("y = -x 의 그래프, a-b 의 값");
+    expect(ko("$(-3) + (+5)$")).toBe("(마이너스 3) 더하기 (플러스 5)");
   });
 
   it("한국어 듣기 버튼으로 읽을 때 기호가 빠진다", () => {
