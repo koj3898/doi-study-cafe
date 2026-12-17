@@ -426,9 +426,7 @@ const EXPECTED: Record<string, unknown> = {
   "k.m3.ut.ethics/r1-07": [
     "다른 사람의 권리를 해치지 않는 범위에서 지켜진다"
   ],
-  "k.m3.ut.ethics/r1-08": [
-    "딥페이크"
-  ],
+  "k.m3.ut.ethics/r1-08": ["합성이나 AI로 만들었다고 표시한다"],
   "k.m3.ut.ethics/r1-09": [
     "영상 처음부터 '유료 광고 포함'을 분명히 알린다"
   ],
@@ -584,9 +582,7 @@ const EXPECTED: Record<string, unknown> = {
   "k.m3.ut.ethics/r2-14": [
     "다음 호에 고친 숫자와 정정 글을 싣는다"
   ],
-  "k.m3.ut.ethics/r2-15": [
-    "목소리를 잃은 환자가 예전 목소리로 말하게 돕는다"
-  ],
+  "k.m3.ut.ethics/r2-15": ["사진 설명에 밝기만 조절했다고 밝힌다"],
   "k.m3.ut.ethics/r2-16": [
     "어린이 장난감에서 유해 물질이 나왔다는 검사 결과",
     "동네 다리에 금이 가 통행을 막는다는 구청 발표"
@@ -619,10 +615,7 @@ const EXPECTED: Record<string, unknown> = {
   "k.m3.ut.ethics/r2-21": [
     "인터넷에서는 클릭 수가 광고 수익과 이어지는 같은 구조 때문에"
   ],
-  "k.m3.ut.ethics/r2-22": [
-    "출처와 다른 보도를 찾아 진짜인지 확인한다",
-    "피해자를 놀리는 영상이면 신고한다"
-  ],
+  "k.m3.ut.ethics/r2-22": ["출처와 다른 보도를 찾아 진짜인지 확인한다", "누군가를 놀리는 영상이면 신고한다"],
   "k.m3.ut.ethics/r2-23": [
     "조작"
   ],
@@ -668,9 +661,7 @@ const EXPECTED: Record<string, unknown> = {
   "k.m3.ut.ethics/r3-07": [
     "사실을 둘 이상의 출처로 확인한다"
   ],
-  "k.m3.ut.ethics/r3-08": [
-    "가족 목소리를 흉내 낸 사기 전화"
-  ],
+  "k.m3.ut.ethics/r3-08": ["AI로 만든 사진을 실제로 찍은 사진처럼 올리기"],
   "k.m3.ut.ethics/r3-09": [
     "영상 처음, 잘 보이는 곳"
   ],
@@ -692,9 +683,7 @@ const EXPECTED: Record<string, unknown> = {
       "학생 얼굴 대신 뒷모습을 씀"
     ]
   ],
-  "k.m3.ut.ethics/r3-12": [
-    "딥페이크"
-  ],
+  "k.m3.ut.ethics/r3-12": ["교차 확인", "교차확인"],
   "k.m3.ut.ethics/r3-13": [
     "조회 수가 곧 수익이다",
     "클릭을 더 끌고 싶어진다",
@@ -730,11 +719,7 @@ const EXPECTED: Record<string, unknown> = {
   "k.m3.ut.ethics/r3-19": [
     "보는 사람을 속이는 것이라 정보 생산자의 윤리를 어긴다"
   ],
-  "k.m3.ut.ethics/r3-20": [
-    "공유를 멈춘다",
-    "출처와 다른 보도로 확인한다",
-    "피해가 있으면 신고한다"
-  ],
+  "k.m3.ut.ethics/r3-20": ["공유를 멈춘다", "공식 출처와 다른 보도로 확인한다", "피해가 있으면 신고한다"],
   "k.m3.ut.ethics/r3-21": [
     "공적인 일을 다룬 공익 비판이기 때문에"
   ],
