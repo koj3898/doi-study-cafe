@@ -8,13 +8,86 @@ import { getVoicePref } from "./voice-pref";
 /** ko: 한국어로 읽기(지금까지 방식), en: 모두 영어로, mixed: 한글은 한국어·영어는 영어 목소리로 (영어 과목) */
 export type ReadMode = SpeechLang | "mixed";
 
-/** 영어 문장에서 마크다운 기호만 뺀다 (수식 읽기 바꾸기는 한국어에만) */
-export const toEnglishSpeech = (text: string) => text.replace(/[*_`#$]/g, "").replace(/\s+/g, " ").trim();
+/**
+ * 강세 표시를 한 단어를 보통 단어로 (T262). 화면에는 음절을 하이픈으로 나누고 센 음절을 대문자로 쓰지만
+ * (Ko-RE-a, CA-na-da, A-MER-i-ca, fif-TEEN), 그대로 읽히면 영어 목소리가 글자나 조각을 따로 읽는다.
+ * 대문자 두 글자 이상인 조각과 소문자가 든 조각이 함께 있을 때만 강세 표시로 본다.
+ * T-shirt, forty-five, self-check, CD-ROM 같은 낱말은 그대로 둔다.
+ */
+export function joinStressSyllables(text: string): string {
+  const joined = text.replace(/(?<![A-Za-z'-])[A-Za-z]+(?:-[A-Za-z]+)+(?![A-Za-z'])/g, (word) => {
+    const parts = word.split("-");
+    const stressed = parts.some((p) => p.length >= 2 && p === p.toUpperCase()) && parts.some((p) => /[a-z]/.test(p));
+    return stressed ? normalCase(parts.join(""), /^[A-Z]/.test(word)) : word;
+  });
+  // 하이픈 없이 강세만 대문자로 쓴 단어 (baNAna, CAnada). 모두 대문자인 TV·USA 와 TVs 같은 복수는 그대로
+  return joined.replace(/(?<![A-Za-z])[A-Za-z]*[A-Z]{2,}[A-Za-z]*(?![A-Za-z])/g, (word) =>
+    /[a-z]/.test(word) && !/^[A-Z]{2,}s$/.test(word) ? normalCase(word, /^[A-Z]/.test(word)) : word,
+  );
+}
 
-/** 읽을 조각: 언어별로 나눈 뒤 문장 단위로 자른다 */
+const normalCase = (word: string, capital: boolean) => {
+  const lower = word.toLowerCase();
+  return capital ? lower.charAt(0).toUpperCase() + lower.slice(1) : lower;
+};
+
+/** 영어 문장에서 마크다운 기호를 빼고, 강세 표시 단어를 합치고, 따로 떨어진 줄표는 쉼으로 읽는다 (수식 읽기 바꾸기는 한국어에만) */
+export const toEnglishSpeech = (text: string) =>
+  joinStressSyllables(text.replace(/[*_`#$]/g, ""))
+    .replace(/\s+[-–—]+\s+/g, ", ")
+    .replace(/(^|\s)[-–—]+(?=\s|$)/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** 그림 문자(이모지)와 그 꾸밈 글자, 국기 */
+const EMOJI = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\uFE0E\uFE0F\u200D\u20E3]/gu;
+/** 따옴표·괄호 따옴표 (영어의 I'm 같은 줄임표는 아래에서 따로 지킨다) */
+const QUOTES = /[“”„‟"«»「」『』〈〉《》‘’‚‛]/g;
+/** 화살표와 꾸밈 기호 (□ 는 수식의 네모, ○ 는 빈칸 표시라 읽는다) */
+const MARKS = /[\u2190-\u21FF\u27F0-\u27FF\u2900-\u297F\u2B00-\u2BFF※★☆♡♥♤♠♧♣♪♫♬✓✔✗✘•◆◇■●◎▶▷◀◁▲△▼▽►◄]/gu;
+
+/**
+ * 읽지 않을 기호를 뺀다 (T262): 이모지, 따옴표, 화살표, 별표 같은 꾸밈 기호.
+ * 목록 앞의 "- " 표시와 영어 앞뒤에 붙은 하이픈(-teen, fif-)도 뺀다. 가운뎃점(·)은 쉬어 읽게 띄어 쓴다.
+ * 단어 사이의 줄임표(I'm, don't)는 남긴다.
+ */
+export function stripSymbols(text: string): string {
+  return text
+    .replace(/(?<=[A-Za-z])[’‘](?=[A-Za-z])/g, "'")
+    .replace(/^[ \t]*[-*•][ \t]+/gm, "")
+    .replace(EMOJI, " ")
+    .replace(QUOTES, " ")
+    .replace(/(?<![A-Za-z])'|'(?![A-Za-z])/g, " ")
+    .replace(MARKS, " ")
+    .replace(/·/g, " ")
+    // 영어 앞뒤에 붙은 하이픈 (접미사 -teen, 접두사 fif-, 손뼉 표시를 뺀 Ko- -a) 은 읽지 않는다
+    .replace(/(^|[\s(,])-+(?=[A-Za-z])/gm, "$1")
+    .replace(/(?<=[A-Za-z])-+(?=$|[\s,.!?)\uAC00-\uD7A3])/gm, "")
+    .replace(/[ \t]+/g, " ")
+    .replace(/ *\n */g, "\n")
+    .trim();
+}
+
+/** 읽을 조각: 기호를 빼고, 언어별로 나눈 뒤 문장 단위로 자른다 */
 export function speechParts(text: string, mode: ReadMode, koSpeech: (t: string) => string): { lang: SpeechLang; text: string }[] {
-  const segments = mode === "mixed" ? splitByLanguage(text) : [{ lang: mode, text }];
+  const clean = stripSymbols(text);
+  const segments = mode === "mixed" ? splitByLanguage(clean) : [{ lang: mode, text: clean }];
   return segments.flatMap((seg) => splitSentences(seg.lang === "en" ? toEnglishSpeech(seg.text) : koSpeech(seg.text)).map((t) => ({ lang: seg.lang, text: t })));
+}
+
+/**
+ * 영어 보기를 골랐을 때 읽어 줄 말 (T262). 한글이 든 보기, 영어가 없는 보기는 읽지 않는다(null).
+ * 보기가 한 단어를 나눈 음절 조각(Ca·na·da)이고 이어 붙이면 듣기 문장의 단어가 되면, 조각 대신 그 단어를 읽는다
+ * (조각만 따로 읽으면 이상한 소리가 나고 강세도 달라진다).
+ */
+export function choiceSpeech(option: string, options: readonly string[], audio?: string): string | null {
+  if (/[\uAC00-\uD7A3\u3131-\u318E]/.test(option) || !/[A-Za-z]/.test(option)) return null;
+  if (audio && options.length >= 2 && options.every((o) => /^[A-Za-z]{1,4}$/.test(o.trim()))) {
+    const whole = options.map((o) => o.trim()).join("").toLowerCase();
+    const word = audio.match(/[A-Za-z]+/g)?.find((w) => w.toLowerCase() === whole);
+    if (word) return word;
+  }
+  return option;
 }
 
 export const hasSpeech = () => typeof window !== "undefined" && "speechSynthesis" in window;
