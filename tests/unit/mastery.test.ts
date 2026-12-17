@@ -9,6 +9,7 @@ import {
   effectiveMastery,
   masteryDelta,
   newProgress,
+  promoteReady,
   recommendToday,
   refresh,
   unlockReady,
@@ -84,19 +85,35 @@ describe("completeStage", () => {
     p = completeStage(p, "apply", false, T0);
     expect(p.consecutivePasses).toBe(0);
   });
-  it("숙달도 80 이상 + apply 연속 2회 통과면 mastered, 1일 뒤 복습", () => {
+  it("숙달도 80 이상 + apply 한 번 통과면 mastered, 1일 뒤 복습 (T252)", () => {
     let p = { ...newProgress("n", true), mastery: 85 };
-    p = completeStage(p, "apply", true, T0);
-    expect(p.status).toBe("learning");
     p = completeStage(p, "apply", true, at(1));
+    expect(MASTERY_CONFIG.applyPassesToMaster).toBe(1);
     expect(p.status).toBe("mastered");
+    expect(p.reviewStep).toBe(0);
     expect(p.nextReviewAt).toBe(at(2).toISOString());
     expect(p.masteredAt).toBe(at(1).toISOString()); // 익힘 시각 (T13 복습 유지율 기준)
     expect(completeStage(p, "apply", true, at(5)).masteredAt).toBe(at(1).toISOString());
   });
-  it("apply 를 2회 통과해도 숙달도 80 미만이면 learning", () => {
+  it("apply 를 통과하지 않으면 숙달도가 높아도 learning", () => {
+    let p = { ...newProgress("n", true), mastery: 100 };
+    p = completeStage(completeStage(p, "concept", true, T0), "apply", false, T0);
+    expect(p.status).toBe("learning");
+  });
+  it("apply 를 먼저 통과하고 숙달도가 나중에 80 에 닿아도 다음 단계를 마칠 때 mastered", () => {
+    let p = completeStage({ ...newProgress("n", true), mastery: 70 }, "apply", true, T0);
+    expect(p.status).toBe("learning");
+    p = { ...p, mastery: 84 };
+    p = completeStage(p, "creative", true, at(1), ["concept", "principle", "reallife", "apply", "creative", "deepen"]);
+    expect(p.status).toBe("mastered");
+  });
+  it("apply 를 통과해도 숙달도 80 미만이면 learning", () => {
     let p = { ...newProgress("n", true), mastery: 79 };
     p = completeStage(completeStage(p, "apply", true, T0), "apply", true, T0);
+    expect(p.status).toBe("learning");
+  });
+  it("생각 테마는 apply 통과와 관계없이 creative 까지 끝내야 익힘", () => {
+    const p = completeStage({ ...newProgress("t", true), mastery: 100 }, "apply", true, T0, undefined, "theme");
     expect(p.status).toBe("learning");
   });
   it("deepen 통과는 deepenDone 으로 기록", () => {
@@ -214,5 +231,40 @@ describe("recommendToday", () => {
   });
   it("할 것이 없으면 빈 계획", () => {
     expect(recommendToday([], order, T0)).toEqual({});
+  });
+});
+
+describe("promoteReady (바뀐 익힘 기준으로 기존 기록 다시 판정, T252)", () => {
+  const nodes = [node("a"), node("b"), node("c"), node("d"), { id: "t", prerequisites: [], kind: "theme" } as unknown as ConceptNode];
+  const learning = (id: string, over: Partial<NodeProgress> = {}): NodeProgress => ({ ...newProgress(id, true), currentStage: "creative", ...over });
+  it("숙달도 80 이상 + apply 1회 통과인 학습 중 노드만 익힘으로 올린다", () => {
+    const out = promoteReady(
+      [
+        learning("a", { mastery: 100, consecutivePasses: 1 }),
+        learning("b", { mastery: 100, consecutivePasses: 0 }),
+        learning("c", { mastery: 79, consecutivePasses: 1 }),
+        learning("t", { mastery: 100, consecutivePasses: 1 }),
+        learning("x", { mastery: 100, consecutivePasses: 1 }), // 콘텐츠에 없는 노드
+      ],
+      nodes,
+      T0,
+    );
+    expect(out.map((p) => [p.nodeId, p.status])).toEqual([
+      ["a", "mastered"],
+      ["b", "learning"],
+      ["c", "learning"],
+      ["t", "learning"],
+      ["x", "learning"],
+    ]);
+    expect(out[0]).toMatchObject({ reviewStep: 0, nextReviewAt: at(1).toISOString(), masteredAt: T0.toISOString(), currentStage: "creative" });
+  });
+  it("이미 익힘·복습·잠김 상태는 그대로 둔다", () => {
+    const before = [mastered({ nodeId: "a", consecutivePasses: 1 }), mastered({ nodeId: "b", status: "review", mastery: 65 }), { ...newProgress("c", false), mastery: 90, consecutivePasses: 1 }];
+    expect(promoteReady(before, nodes, at(3))).toEqual(before);
+  });
+  it("올린 노드를 선수로 둔 노드는 unlockReady 로 열린다", () => {
+    const deps = [node("a"), node("d", ["a"])];
+    const out = unlockReady(promoteReady([learning("a", { mastery: 90, consecutivePasses: 1 }), newProgress("d", false)], deps, T0), deps);
+    expect(out.find((p) => p.nodeId === "d")?.status).toBe("learning");
   });
 });
