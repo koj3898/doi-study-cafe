@@ -1,0 +1,971 @@
+{
+  "id": "en.e6.wrong.should",
+  "version": "0.1",
+  "subject": "english",
+  "grade": "e6",
+  "domain": "form",
+  "title": "What's wrong? You should ___.",
+  "summary": "What's wrong?으로 어디가 아픈지 묻고, You should ___. / You shouldn't ___.로 아픈 곳에 맞는 조언을 해. should 뒤에는 can처럼 동작 낱말을 그대로 써.",
+  "prerequisites": [
+    "en.e6.wrong.health",
+    "en.e5.can.can"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🌱 **아픈 친구에게 묻고 조언하기**\n\n- **What's wrong?** (어디 아프니? 무슨 일이야?) → I have a cold.\n- **You should** + 동작 낱말 그대로: You should **take** some medicine. (약을 먹는 게 좋겠어.)\n- **You shouldn't** + 동작 낱말 그대로: You shouldn't **eat** ice cream. (아이스크림을 먹지 않는 게 좋겠어.)\n\n**should**는 can처럼 뒤에 동작 낱말을 그대로 써."
+        },
+        {
+          "type": "passage",
+          "title": "At the Nurse's Office",
+          "paragraphs": [
+            "Ms. Kim: What's wrong, Daniel?",
+            "Daniel: I have a headache.",
+            "Ms. Kim: Did you sleep well last night?",
+            "Daniel: No. I played games until midnight.",
+            "Ms. Kim: You should go to bed early. And you shouldn't play games too late.",
+            "Daniel: Okay. Thank you."
+          ],
+          "made": true,
+          "glossary": [
+            {
+              "word": "What's wrong?",
+              "meaning": "어디 아프니?"
+            },
+            {
+              "word": "until midnight",
+              "meaning": "밤 12시까지"
+            },
+            {
+              "word": "go to bed",
+              "meaning": "자러 가다"
+            },
+            {
+              "word": "too late",
+              "meaning": "너무 늦게"
+            },
+            {
+              "word": "medicine",
+              "meaning": "약"
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "'What's wrong?'에 알맞은 대답은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "I have a fever.",
+              "I'm fine, thank you. You should rest.",
+              "You should rest."
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "en-wrong-advice"
+            }
+          ],
+          "hints": [
+            "어디가 아픈지 말해."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "잘 듣고, 알맞은 조언을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "You shouldn't brush your teeth.",
+              "You should see a dentist.",
+              "You should drink cold water."
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "en-wrong-shouldnt"
+            }
+          ],
+          "hints": [
+            "어디가 아프다고 했니?"
+          ],
+          "audio": "I have a toothache."
+        },
+        {
+          "id": "c3",
+          "type": "text",
+          "prompt": "빈칸에 알맞은 낱말을 써 봐. (너는 좀 쉬는 게 좋겠어.)\n\nYou should ___ some rest.",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "get",
+              "take"
+            ],
+            "lang": "en"
+          },
+          "wrongAnswers": [
+            {
+              "value": "gets",
+              "misconception": "en-wrong-should"
+            },
+            {
+              "value": "getting",
+              "misconception": "en-wrong-should"
+            }
+          ],
+          "hints": [
+            "쉬다 = get some rest"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "⚙️ **should의 규칙**\n\n1. should + **동작 낱말 그대로**: You should **drink** water. ✔ / You should drinks ✘ / You should to drink ✘\n2. **shouldn't** = should not: 하지 않는 게 좋겠다는 말.\n3. 조언은 아픈 곳에 맞게: 치통 → see a dentist, 감기 → drink warm water\n\n💡 can 배울 때와 같아: can swim, should swim. 뒤의 낱말은 그대로!"
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "바른 문장은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "You should takes some medicine.",
+              "You should to take some medicine.",
+              "You should take some medicine."
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "en-wrong-should"
+            }
+          ],
+          "hints": [
+            "should + 동작 낱말 그대로"
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "match",
+          "prompt": "아픈 곳과 알맞은 조언을 짝지어 봐.",
+          "answer": {
+            "kind": "match",
+            "left": [
+              "I have a toothache.",
+              "I have a cold."
+            ],
+            "right": [
+              "You should drink warm water.",
+              "You should see a dentist."
+            ],
+            "correct": [
+              1,
+              0
+            ]
+          },
+          "hints": [
+            "이는 치과"
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "'You should goes home.'이 왜 틀렸는지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "should 뒤에는 동작 낱말을 그대로 쓴다고 했나요?",
+              "goes를 go로 고쳤나요?",
+              "can과 같은 규칙이라고 말했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📖 다니엘이 보건실에 갔어. 읽고 들어 보자."
+        },
+        {
+          "type": "passage",
+          "title": "At the Nurse's Office",
+          "paragraphs": [
+            "Ms. Kim: What's wrong, Daniel?",
+            "Daniel: I have a headache.",
+            "Ms. Kim: Did you sleep well last night?",
+            "Daniel: No. I played games until midnight.",
+            "Ms. Kim: You should go to bed early. And you shouldn't play games too late.",
+            "Daniel: Okay. Thank you."
+          ],
+          "made": true
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "다니엘은 어디가 아팠을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "머리",
+              "배",
+              "목"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "2번 문단을 봐."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "김 선생님이 하지 않는 게 좋겠다고 한 일은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "약 먹기",
+              "너무 늦게까지 게임하기",
+              "일찍 자기"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "en-wrong-shouldnt"
+            }
+          ],
+          "hints": [
+            "shouldn't 뒤를 봐."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "highlight",
+          "prompt": "다니엘이 머리가 아픈 까닭을 알 수 있는 문단을 골라 봐.",
+          "answer": {
+            "kind": "highlight",
+            "sentences": [
+              "Ms. Kim: What's wrong, Daniel?",
+              "Daniel: I have a headache.",
+              "Ms. Kim: Did you sleep well last night?",
+              "Daniel: No. I played games until midnight.",
+              "Ms. Kim: You should go to bed early. And you shouldn't play games too late.",
+              "Daniel: Okay. Thank you."
+            ],
+            "correct": [
+              3
+            ]
+          },
+          "hints": [
+            "until midnight"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧩 아픈 친구에게 조언해 보자.\n\n🏥 **School Nurse's Notes** (보건실 기록)\n\n- Mina: 🤒 fever → go home and rest\n- Jun: 🦷 toothache → see a dentist\n- Sora: 🤧 cold → drink warm water\n- Leo: 🤕 headache → lie down for a while"
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "잘 듣고, 의사 선생님의 조언을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "밖에서 놀아라.",
+              "아이스크림을 먹어라.",
+              "약을 먹고 푹 쉬어라."
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "en-wrong-shouldnt"
+            }
+          ],
+          "hints": [
+            "You should ~ 뒤를 들어 봐."
+          ],
+          "audio": "You have a cold. You should take this medicine and get some rest. You shouldn't eat ice cream."
+        },
+        {
+          "id": "a2",
+          "type": "text",
+          "prompt": "빈칸에 알맞은 낱말을 써 봐. (어디 아프니?)\n\nWhat's ___?",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "wrong"
+            ],
+            "lang": "en"
+          },
+          "hints": [
+            "무슨 일이야?"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "보건실 기록을 보고, 레오(Leo)에게 해 줄 조언은?\n\n🏥 **School Nurse's Notes** (보건실 기록)\n\n- Mina: 🤒 fever → go home and rest\n- Jun: 🦷 toothache → see a dentist\n- Sora: 🤧 cold → drink warm water\n- Leo: 🤕 headache → lie down for a while",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "You should lie down for a while.",
+              "You should see a dentist.",
+              "You should go home and rest."
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "en-wrong-advice"
+            }
+          ],
+          "hints": [
+            "Leo 줄을 봐."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "order",
+          "prompt": "단어 카드로 문장을 만들어 봐: '너는 따뜻한 물을 마시는 게 좋겠어.'",
+          "answer": {
+            "kind": "order",
+            "items": [
+              "warm water.",
+              "You",
+              "drink",
+              "should"
+            ],
+            "correct": [
+              1,
+              3,
+              2,
+              0
+            ],
+            "sentence": true
+          },
+          "hints": [
+            "You should drink ~"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "잘 듣고, 남자아이에게 알맞은 조언을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "You should play outside.",
+              "You shouldn't eat too much.",
+              "You should eat more snacks."
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "en-wrong-advice"
+            }
+          ],
+          "hints": [
+            "어디가 아프니?"
+          ],
+          "audio": "I ate three hamburgers. Now I have a stomachache."
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "✍️ 묻고 조언하는 말을 소리 내어 해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "speak",
+          "prompt": "듣고 따라 말해 봐.",
+          "answer": {
+            "kind": "speak",
+            "text": "What's wrong? I have a cold. You should drink warm water."
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "speak",
+          "prompt": "듣고 따라 말해 봐.",
+          "answer": {
+            "kind": "speak",
+            "text": "You shouldn't play games too late."
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 한 걸음 더! 걱정해 주는 말과 조언을 함께 하면 더 따뜻해.\n\n- **That's too bad.** (저런, 안됐다.)\n- **I hope you feel better.** (얼른 나았으면 좋겠어.)\n- **Take care.** (몸 조심해.)"
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "'I hope you feel better.'의 뜻은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "너는 더 아플 거야.",
+              "나는 기분이 좋아.",
+              "얼른 나았으면 좋겠어."
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "hope는 바라다."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "친구가 'I have a fever.'라고 할 때 가장 먼저 할 말로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "That's too bad.",
+              "Sounds great!",
+              "Good job!"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "걱정하는 말"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "puzzle",
+      "title": "조언 카드 짝짓기",
+      "md": "아픈 곳 카드와 조언 카드를 섞어 뒤집어 놓고, 한 장씩 뒤집으며 'I have a cold.' - 'You should drink warm water.'처럼 짝을 맞혀 봐.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "할머니의 민간요법",
+      "md": "옛날 사람들은 감기에 걸리면 생강차나 꿀물을 마셨어. 영어권에서는 감기에 닭고기 수프를 먹으라고 조언하기도 해. 나라마다 'You should ___'가 조금씩 달라.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "en-wrong-should",
+      "description": "should 뒤에 동작 낱말을 그대로 쓰지 않음(should takes, should to take)",
+      "hint": "can 문장과 should 문장을 나란히 놓고 뒤의 낱말이 그대로인 것을 견주게 한다."
+    },
+    {
+      "id": "en-wrong-advice",
+      "description": "아픈 곳에 맞지 않는 조언을 고르거나 묻는 말에 조언으로 대답함",
+      "hint": "아픈 곳과 조언을 화살표로 이어 보며 까닭을 말하게 한다."
+    },
+    {
+      "id": "en-wrong-shouldnt",
+      "description": "should와 shouldn't의 뜻을 바꾸어 이해함",
+      "hint": "should는 👍, shouldn't는 ✋ 카드로 보여 주며 문장을 읽게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **묻고 조언하기**"
+          },
+          {
+            "type": "passage",
+            "title": "At the Nurse's Office",
+            "paragraphs": [
+              "Ms. Kim: What's wrong, Daniel?",
+              "Daniel: I have a headache.",
+              "Ms. Kim: Did you sleep well last night?",
+              "Daniel: No. I played games until midnight.",
+              "Ms. Kim: You should go to bed early. And you shouldn't play games too late.",
+              "Daniel: Okay. Thank you."
+            ],
+            "made": true,
+            "glossary": [
+              {
+                "word": "What's wrong?",
+                "meaning": "어디 아프니?"
+              },
+              {
+                "word": "until midnight",
+                "meaning": "밤 12시까지"
+              },
+              {
+                "word": "go to bed",
+                "meaning": "자러 가다"
+              },
+              {
+                "word": "too late",
+                "meaning": "너무 늦게"
+              },
+              {
+                "word": "medicine",
+                "meaning": "약"
+              }
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "'I have a sore throat.'에 가장 알맞은 조언은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "You should shout loudly.",
+                "You should drink warm tea.",
+                "You should eat spicy food."
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": 2,
+                "misconception": "en-wrong-advice"
+              }
+            ],
+            "hints": [
+              "목이 아플 때",
+              "따뜻한 것",
+              "두 번째"
+            ],
+            "tags": [
+              "express"
+            ],
+            "solution": "목이 아프면 따뜻한 차를 마시는 게 좋아."
+          },
+          {
+            "id": "g1-2",
+            "type": "text",
+            "prompt": "빈칸에 알맞은 낱말을 써 봐. (너는 단것을 너무 많이 먹지 않는 게 좋겠어.)\n\nYou ___ eat too many sweets.",
+            "answer": {
+              "kind": "text",
+              "accept": [
+                "shouldn't",
+                "should not"
+              ],
+              "lang": "en"
+            },
+            "wrongAnswers": [
+              {
+                "value": "should",
+                "misconception": "en-wrong-shouldnt"
+              }
+            ],
+            "hints": [
+              "하지 않는 게 좋겠어",
+              "should + not",
+              "shouldn't"
+            ],
+            "tags": [
+              "grammar"
+            ],
+            "solution": "**You shouldn't eat too many sweets.**"
+          },
+          {
+            "id": "g1-3",
+            "type": "match",
+            "prompt": "아픈 곳과 조언을 짝지어 봐.",
+            "answer": {
+              "kind": "match",
+              "left": [
+                "I have a fever.",
+                "I have a toothache.",
+                "My eyes hurt."
+              ],
+              "right": [
+                "You shouldn't eat candy.",
+                "You shouldn't watch TV too long.",
+                "You should go home and rest."
+              ],
+              "correct": [
+                2,
+                0,
+                1
+              ]
+            },
+            "hints": [
+              "열은 쉬기",
+              "이는 사탕 조심",
+              "눈은 TV 조심"
+            ],
+            "tags": [
+              "express"
+            ],
+            "solution": "열-쉬기, 치통-사탕 조심, 눈-TV 조심."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **바른 문장 가려내기**"
+          },
+          {
+            "type": "passage",
+            "title": "At the Nurse's Office",
+            "paragraphs": [
+              "Ms. Kim: What's wrong, Daniel?",
+              "Daniel: I have a headache.",
+              "Ms. Kim: Did you sleep well last night?",
+              "Daniel: No. I played games until midnight.",
+              "Ms. Kim: You should go to bed early. And you shouldn't play games too late.",
+              "Daniel: Okay. Thank you."
+            ],
+            "made": true,
+            "glossary": [
+              {
+                "word": "What's wrong?",
+                "meaning": "어디 아프니?"
+              },
+              {
+                "word": "until midnight",
+                "meaning": "밤 12시까지"
+              },
+              {
+                "word": "go to bed",
+                "meaning": "자러 가다"
+              },
+              {
+                "word": "too late",
+                "meaning": "너무 늦게"
+              },
+              {
+                "word": "medicine",
+                "meaning": "약"
+              }
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "잘 듣고, 대화와 맞는 것을 골라 봐.",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "여자아이는 감기에 걸렸고, 운동하라는 조언을 들었다.",
+                "남자아이가 감기에 걸렸다.",
+                "여자아이는 감기에 걸렸고, 일찍 자라는 조언을 들었다."
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "hints": [
+              "누가 아픈가",
+              "cold",
+              "go to bed early"
+            ],
+            "tags": [
+              "listen"
+            ],
+            "solution": "여자아이가 'I have a cold.', 남자아이가 'You should go to bed early.'",
+            "audio": "Boy: What's wrong? Girl: I have a cold. Boy: That's too bad. You should go to bed early."
+          },
+          {
+            "id": "g2-2",
+            "type": "highlight",
+            "prompt": "바른 문장을 모두 골라 봐.",
+            "answer": {
+              "kind": "highlight",
+              "sentences": [
+                "You should see a doctor.",
+                "You should drinks water.",
+                "You shouldn't run.",
+                "You should to rest."
+              ],
+              "correct": [
+                0,
+                2
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": [
+                  0,
+                  1,
+                  2
+                ],
+                "misconception": "en-wrong-should"
+              }
+            ],
+            "hints": [
+              "should + 동작 낱말 그대로",
+              "drinks, to rest는?",
+              "두 개야."
+            ],
+            "tags": [
+              "grammar"
+            ],
+            "solution": "You should drink water, You should rest로 써야 해."
+          },
+          {
+            "id": "g2-3",
+            "type": "order",
+            "prompt": "대화가 자연스럽게 이어지도록 차례대로 놓아 봐.",
+            "answer": {
+              "kind": "order",
+              "items": [
+                "B: You should see a dentist.",
+                "A: I have a toothache.",
+                "B: What's wrong?",
+                "A: Okay. Thanks."
+              ],
+              "correct": [
+                2,
+                1,
+                0,
+                3
+              ]
+            },
+            "hints": [
+              "묻기",
+              "치통",
+              "조언 → 고마워"
+            ],
+            "tags": [
+              "express"
+            ],
+            "solution": "무슨 일이야 → 치통 → 치과 가 봐 → 고마워."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **상황에 맞게 조언하기**"
+          },
+          {
+            "type": "passage",
+            "title": "At the Nurse's Office",
+            "paragraphs": [
+              "Ms. Kim: What's wrong, Daniel?",
+              "Daniel: I have a headache.",
+              "Ms. Kim: Did you sleep well last night?",
+              "Daniel: No. I played games until midnight.",
+              "Ms. Kim: You should go to bed early. And you shouldn't play games too late.",
+              "Daniel: Okay. Thank you."
+            ],
+            "made": true,
+            "glossary": [
+              {
+                "word": "What's wrong?",
+                "meaning": "어디 아프니?"
+              },
+              {
+                "word": "until midnight",
+                "meaning": "밤 12시까지"
+              },
+              {
+                "word": "go to bed",
+                "meaning": "자러 가다"
+              },
+              {
+                "word": "too late",
+                "meaning": "너무 늦게"
+              },
+              {
+                "word": "medicine",
+                "meaning": "약"
+              }
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "축구를 하다가 다리를 다쳤어. 하지 **않는** 게 좋은 일은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "You shouldn't run today.",
+                "You should put ice on it.",
+                "You should sit down."
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "다친 다리",
+              "뛰면?",
+              "첫 번째"
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "다친 다리로 뛰면 더 아파. **You shouldn't run today.**"
+          },
+          {
+            "id": "g3-2",
+            "type": "text",
+            "prompt": "대답이 'I have a stomachache.'일 때 질문의 빈칸을 써 봐.\n\nWhat's ___?",
+            "answer": {
+              "kind": "text",
+              "accept": [
+                "wrong"
+              ],
+              "lang": "en"
+            },
+            "hints": [
+              "어디 아프니?",
+              "w로 시작",
+              "wrong"
+            ],
+            "tags": [
+              "express"
+            ],
+            "solution": "**What's wrong?**"
+          },
+          {
+            "id": "g3-3",
+            "type": "order",
+            "prompt": "단어 카드로 문장을 만들어 봐: '너는 게임을 너무 오래 하지 않는 게 좋겠어.'",
+            "answer": {
+              "kind": "order",
+              "items": [
+                "too long.",
+                "You",
+                "play games",
+                "shouldn't"
+              ],
+              "correct": [
+                1,
+                3,
+                2,
+                0
+              ],
+              "sentence": true
+            },
+            "hints": [
+              "You shouldn't",
+              "play games",
+              "too long."
+            ],
+            "tags": [
+              "express"
+            ],
+            "solution": "**You shouldn't play games too long.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
