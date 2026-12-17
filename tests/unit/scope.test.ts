@@ -54,7 +54,7 @@ describe("과목·학교급 선택", () => {
     expect(resolveScope(nodes, [undefined, { subject: "math", school: "middle" }], auto).school).toBe("middle");
     expect(resolveScope(nodes, [{ subject: "math", school: "high" }, undefined], auto).school).toBe("elementary");
     expect(resolveScope(nodes, [{ subject: "english", school: "elementary" }], auto)).toEqual({ subject: "english", school: "elementary" });
-    expect(resolveScope(nodes, [{ subject: "english", school: "middle" }], auto).subject).toBe("math");
+    expect(resolveScope(nodes, [{ subject: "english", school: "middle" }], auto)).toEqual({ subject: "english", school: "middle" });
     expect(resolveScope(nodes, [{ subject: "science", school: "elementary" }], auto)).toEqual({ subject: "science", school: "elementary" });
   });
 
