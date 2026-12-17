@@ -23,7 +23,10 @@ describe("과목 · 학교급 구조", () => {
     ]);
     // T113: 과학 폴더는 수학 다음에 읽는다
     const firstScience = dirs.findIndex((d) => d.subject === "science");
-    if (firstScience >= 0) expect(dirs.slice(firstScience).every((d) => d.subject === "science" || d.subject === "korean")).toBe(true);
+    if (firstScience >= 0) expect(dirs.slice(firstScience).every((d) => d.subject === "science" || d.subject === "english" || d.subject === "korean")).toBe(true);
+    // T202: 영어 폴더는 과학 다음, 국어 앞에 읽는다 (과목 목록 순서)
+    const firstEnglish = dirs.findIndex((d) => d.subject === "english");
+    if (firstEnglish >= 0) expect(dirs.slice(firstEnglish).every((d) => d.subject === "english" || d.subject === "korean")).toBe(true);
     // T158: 국어 폴더는 과학 다음에 읽는다 (과목 목록 순서)
     const firstKorean = dirs.findIndex((d) => d.subject === "korean");
     if (firstKorean >= 0) expect(dirs.slice(firstKorean).every((d) => d.subject === "korean")).toBe(true);
@@ -33,7 +36,7 @@ describe("과목 · 학교급 구조", () => {
     expect(loadAllNodes().filter((n) => n.subject === "math")).toHaveLength(182);
     const tests = loadUnitTests();
     expect(tests.filter((t) => t.subject === "math")).toHaveLength(49);
-    expect(tests.every((t) => t.subject === "math" || t.subject === "science" || t.subject === "korean")).toBe(true);
+    expect(tests.every((t) => t.subject === "math" || t.subject === "science" || t.subject === "english" || t.subject === "korean")).toBe(true);
     expect(loadChallenges().length).toBeGreaterThan(0);
   });
 

@@ -22,9 +22,11 @@ describe("과목·학교급 선택", () => {
     expect(scopeFromCookie(undefined)).toBeUndefined();
   });
 
-  it("탭: 수학·과학·국어를 누를 수 있고, 수학 학교급은 초등·중등만 (고등은 준비 중)", () => {
+  it("탭: 수학·과학·영어·국어를 누를 수 있고, 수학 학교급은 초등·중등만 (고등은 준비 중)", () => {
     const t = scopeTabs(nodes, { subject: "math", school: "middle" });
-    expect(t.subjects.filter((s) => s.enabled).map((s) => s.id)).toEqual(["math", "science", "korean"]);
+    expect(t.subjects.filter((s) => s.enabled).map((s) => s.id)).toEqual(["math", "science", "english", "korean"]);
+    // 영어 탭은 첫 영어 단원(T202 초5 1단원)이 들어오면 눌린다
+    expect(t.subjects.find((s) => s.id === "english")?.school).toBe("elementary");
     // 국어 탭도 국어 콘텐츠가 있는 첫 학교급으로 간다 (T158 첫 국어 단원)
     expect(t.subjects.find((s) => s.id === "korean")?.school).toBe("elementary");
     // 과학 탭을 누르면 과학 콘텐츠가 있는 첫 학교급으로 간다 (T114)
@@ -51,7 +53,8 @@ describe("과목·학교급 선택", () => {
     const auto = () => ({ subject: "math" as const, school: "elementary" as const });
     expect(resolveScope(nodes, [undefined, { subject: "math", school: "middle" }], auto).school).toBe("middle");
     expect(resolveScope(nodes, [{ subject: "math", school: "high" }, undefined], auto).school).toBe("elementary");
-    expect(resolveScope(nodes, [{ subject: "english", school: "elementary" }], auto).subject).toBe("math");
+    expect(resolveScope(nodes, [{ subject: "english", school: "elementary" }], auto)).toEqual({ subject: "english", school: "elementary" });
+    expect(resolveScope(nodes, [{ subject: "english", school: "middle" }], auto).subject).toBe("math");
     expect(resolveScope(nodes, [{ subject: "science", school: "elementary" }], auto)).toEqual({ subject: "science", school: "elementary" });
   });
 
