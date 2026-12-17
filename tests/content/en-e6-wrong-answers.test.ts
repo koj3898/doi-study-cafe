@@ -485,7 +485,8 @@ const EXPECTED: Record<string, unknown> = {
     "cold"
   ],
   "en.e6.ut.wrong/r2-04": [
-    "stomachache"
+    "stomachache",
+    "stomach ache"
   ],
   "en.e6.ut.wrong/r2-05": [
     "I have a runny nose."
