@@ -42,7 +42,19 @@ export type HomeData = {
   scope?: import("@/lib/content/scope").ScopeTabs;
   /** 고른 학교급에 아직 열린 개념이 하나도 없으면 true (앞 학교급을 익히면 열린다) */
   scopeLocked?: boolean;
+  /** 영어 탭: 소리·철자 진단·보충 카드 안내 (T243). 다 끝나면 없다 */
+  englishCheck?: EnglishCheckCard;
 };
+
+export type EnglishCheckCard = { href: string; icon: string; title: string; summary: string };
+
+/** 소리·철자 진단 상태로 홈 카드를 만든다 (T243). 진단 전 → 진단 카드, 보충이 남으면 보충 카드, 다 끝나면 없음 */
+export function englishCheckCard(state: { checked: boolean; remaining: string[] }): EnglishCheckCard | undefined {
+  if (!state.checked) return { href: "/english/check", icon: "🔤", title: "소리·철자 확인하기", summary: "영어 단원을 시작하기 전에 10분만 살펴보자. 아는 부분은 건너뛸게." };
+  const next = state.remaining[0];
+  if (!next) return undefined;
+  return { href: `/english/check/${next}`, icon: "🧩", title: `보충 카드 ${state.remaining.length}장 남았어요`, summary: "약한 소리만 짧게 연습하고 영어 단원으로 가자." };
+}
 
 /** 추천 결과를 카드로. 빈 칸과 콘텐츠에 없는 노드는 숨긴다. 순서: 새 개념 · 복습 · 도전 */
 export function buildCards(plan: TodayPlan, nodes: ConceptNode[]): HomeCard[] {
