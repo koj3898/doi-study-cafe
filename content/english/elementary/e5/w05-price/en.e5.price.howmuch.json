@@ -1,0 +1,853 @@
+{
+  "id": "en.e5.price.howmuch",
+  "version": "0.1",
+  "subject": "english",
+  "grade": "e5",
+  "domain": "form",
+  "title": "How much is / are ___?",
+  "summary": "How much is ___?(하나)·How much are ___?(여럿·짝)으로 값을 묻고 It's / They're + 값 + won으로 대답해. 개수를 묻는 How many와 구별해.",
+  "prerequisites": [
+    "en.e5.price.numbers"
+  ],
+  "estimatedMinutes": 30,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🌱 **값 묻고 답하기**\n\n- **How much is** this cap? — **It's** ten thousand won. (하나일 때)\n- **How much are** these socks? — **They're** three thousand won. (둘 이상, 짝으로 된 물건일 때)\n\nsocks(양말), shoes(신발), crayons(크레용)처럼 여러 개거나 짝으로 된 물건은 **are**와 **They're**를 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "빈칸에 알맞은 것은?\n\nHow much ___ this pencil?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "is",
+              "are",
+              "am"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "en-price-isare"
+            }
+          ],
+          "hints": [
+            "연필은 하나."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "'How much are these shoes?'에 알맞은 대답은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "Yes, they are.",
+              "They're twenty thousand won.",
+              "It's twenty thousand won."
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "en-price-isare"
+            }
+          ],
+          "hints": [
+            "shoes는 짝으로 된 물건."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "text",
+          "prompt": "빈칸에 알맞은 낱말을 써 봐. (얼마예요?)\n\nHow ___ is it?",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "much"
+            ],
+            "lang": "en"
+          },
+          "wrongAnswers": [
+            {
+              "value": "many",
+              "misconception": "en-price-much"
+            }
+          ],
+          "hints": [
+            "값을 묻는 말."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "⚙️ **값 묻기 규칙**\n\n1. 값은 **How much**로 물어. (How many는 '몇 개'를 물을 때 써.)\n2. 하나면 How much **is** ___? → **It's** ___ won.\n3. 여럿·짝이면 How much **are** ___? → **They're** ___ won.\n\n가게에서는 'Can I help you?'(도와드릴까요?), 'I'll take it.'(그걸로 살게요.)도 자주 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "match",
+          "prompt": "묻는 말과 알맞은 대답을 짝지어 봐.",
+          "answer": {
+            "kind": "match",
+            "left": [
+              "How much is this bag?",
+              "How much are these socks?",
+              "How many pencils do you have?"
+            ],
+            "right": [
+              "They're two thousand won.",
+              "I have three.",
+              "It's fifteen thousand won."
+            ],
+            "correct": [
+              2,
+              0,
+              1
+            ]
+          },
+          "hints": [
+            "How many는 개수."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "값을 물을 때 알맞은 말은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "How many is the ruler?",
+              "What is the ruler?",
+              "How much is the ruler?"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "en-price-much"
+            }
+          ],
+          "hints": [
+            "값은 How much."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "How much is와 How much are를 언제 쓰는지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "하나일 때 is, It's를 쓴다고 했나요?",
+              "여럿이거나 짝일 때 are, They're를 쓴다고 했나요?",
+              "개수는 How many로 묻는다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📖 남자아이가 옷 가게에서 값을 물어. 읽고 들어 보자."
+        },
+        {
+          "type": "passage",
+          "title": "At the Store",
+          "paragraphs": [
+            "Clerk: Hello. Can I help you?",
+            "Boy: Yes. How much is this T-shirt?",
+            "Clerk: It's eight thousand won.",
+            "Boy: How much are these socks?",
+            "Clerk: They're two thousand won.",
+            "Boy: I'll take the T-shirt and the socks."
+          ],
+          "made": true,
+          "glossary": [
+            {
+              "word": "clerk",
+              "meaning": "점원"
+            },
+            {
+              "word": "Can I help you?",
+              "meaning": "도와드릴까요?"
+            },
+            {
+              "word": "I'll take it.",
+              "meaning": "그걸로 살게요."
+            },
+            {
+              "word": "socks",
+              "meaning": "양말"
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "티셔츠는 얼마일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "8,000원",
+              "2,000원",
+              "10,000원"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "en-price-isare"
+            }
+          ],
+          "hints": [
+            "3번 문단을 봐."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "highlight",
+          "prompt": "양말 값을 알려 준 문단을 골라 봐.",
+          "answer": {
+            "kind": "highlight",
+            "sentences": [
+              "Clerk: Hello. Can I help you?",
+              "Boy: Yes. How much is this T-shirt?",
+              "Clerk: It's eight thousand won.",
+              "Boy: How much are these socks?",
+              "Clerk: They're two thousand won.",
+              "Boy: I'll take the T-shirt and the socks."
+            ],
+            "correct": [
+              4
+            ]
+          },
+          "hints": [
+            "They're를 찾아."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "text",
+          "prompt": "남자아이가 낼 돈은 모두 얼마일까? 숫자로 써 봐. (원은 빼고)",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "10000",
+              "10,000"
+            ],
+            "lang": "en"
+          },
+          "wrongAnswers": [
+            {
+              "value": "8000",
+              "misconception": "en-price-number2"
+            }
+          ],
+          "hints": [
+            "8,000 + 2,000"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧩 값을 묻고 답하는 문장을 만들어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "order",
+          "prompt": "단어 카드로 문장을 만들어 봐: '이 공책은 얼마예요?'",
+          "answer": {
+            "kind": "order",
+            "items": [
+              "is",
+              "How much",
+              "notebook?",
+              "this"
+            ],
+            "correct": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "sentence": true
+          },
+          "hints": [
+            "How much로 시작해."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "잘 듣고, 알맞은 대답을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "I have five.",
+              "They're five thousand won.",
+              "It's five thousand won."
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "en-price-isare"
+            }
+          ],
+          "hints": [
+            "are를 들었니?"
+          ],
+          "audio": "How much are these crayons?"
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "바른 문장은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "How much is the gloves?",
+              "How many are the gloves?",
+              "How much are the gloves?"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "en-price-isare"
+            }
+          ],
+          "hints": [
+            "gloves는 짝."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "text",
+          "prompt": "빈칸에 알맞은 낱말을 써 봐. (그것은 3천 원이에요.)\n\nIt's three ___ won.",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "thousand"
+            ],
+            "lang": "en"
+          },
+          "hints": [
+            "천"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "잘 듣고, 남자아이가 산 물건을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "공책",
+              "자",
+              "가방"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "en-price-number2"
+            }
+          ],
+          "hints": [
+            "I'll take를 들어."
+          ],
+          "audio": "How much is this ruler? It's two thousand won. Hmm, how much is this notebook? It's one thousand won. I'll take the notebook."
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "✍️ 가게 놀이 대화를 써 보고 따라 말해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "essay",
+          "prompt": "내가 사고 싶은 물건 하나의 값을 묻고 답하는 대화를 영어로 써 봐.",
+          "answer": {
+            "kind": "essay",
+            "minChars": 25,
+            "rubric": [
+              "How much is/are로 물었나요?",
+              "It's/They're + 값 + won으로 대답했나요?"
+            ],
+            "frame": "A: How much is this ___? B: It's ___ won."
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "speak",
+          "prompt": "듣고 따라 말해 봐.",
+          "answer": {
+            "kind": "speak",
+            "text": "How much are these socks? They're two thousand won. I'll take them."
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 한 걸음 더! 값을 깎거나 비교할 때는 **cheap**(싼), **expensive**(비싼)를 써.\n\n- It's too expensive. 너무 비싸요.\n- This one is cheap. 이건 싸요."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "'It's too expensive.'의 뜻은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "너무 커요.",
+              "너무 비싸요.",
+              "너무 싸요."
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "expensive는 비싼."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "'싼'을 뜻하는 낱말은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "expensive",
+              "much",
+              "cheap"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "ch로 시작."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "puzzle",
+      "title": "가게 놀이",
+      "md": "장난감에 값을 붙여 가게를 열어 봐. 가족이 손님이 되어 'How much is it?' 하고 물으면 'It's two thousand won.'처럼 대답해. 'I'll take it!'을 들으면 팔기 성공!",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "story",
+      "title": "A penny saved is a penny earned.",
+      "md": "'아낀 1페니는 번 1페니와 같다'는 영어 속담이야. 돈을 아끼는 것도 돈을 버는 것만큼 소중하다는 뜻이지. 너는 용돈을 어떻게 쓰고 있니?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "en-price-isare",
+      "description": "하나에는 is·It's, 여럿·짝에는 are·They're를 쓰는 것을 헷갈림",
+      "hint": "물건 그림을 하나·여럿으로 나누고 is·are 카드를 짝지어 보게 한다."
+    },
+    {
+      "id": "en-price-much",
+      "description": "값을 물을 때 How many를 씀",
+      "hint": "How much는 '얼마', How many는 '몇 개'라는 것을 가격표와 개수 그림으로 견주게 한다."
+    },
+    {
+      "id": "en-price-number2",
+      "description": "대화 속 값을 다르게 듣거나 더하기를 놓침",
+      "hint": "들은 값을 숫자로 적어 두고 차례로 더해 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **묻고 답하기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "빈칸에 알맞은 묻는 말은?\n\nA: ___\nB: They're four thousand won.",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "How much are these socks?",
+                "How much is this cap?",
+                "How many socks do you have?"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "대답이 They're.",
+              "여럿이나 짝.",
+              "How much are"
+            ],
+            "tags": [
+              "express"
+            ],
+            "solution": "대답이 **They're**이니 짝으로 된 물건 **How much are these socks?**"
+          },
+          {
+            "id": "g1-2",
+            "type": "text",
+            "prompt": "빈칸에 알맞은 낱말을 써 봐.\n\nHow much ___ these shoes?",
+            "answer": {
+              "kind": "text",
+              "accept": [
+                "are"
+              ],
+              "lang": "en"
+            },
+            "wrongAnswers": [
+              {
+                "value": "is",
+                "misconception": "en-price-isare"
+              }
+            ],
+            "hints": [
+              "shoes는 짝.",
+              "is는 하나.",
+              "are"
+            ],
+            "tags": [
+              "grammar"
+            ],
+            "solution": "How much **are** these shoes?"
+          },
+          {
+            "id": "g1-3",
+            "type": "match",
+            "prompt": "상황과 알맞은 말을 짝지어 봐.",
+            "answer": {
+              "kind": "match",
+              "left": [
+                "점원이 손님을 맞을 때",
+                "물건을 사기로 할 때",
+                "값을 물을 때"
+              ],
+              "right": [
+                "I'll take it.",
+                "How much is it?",
+                "Can I help you?"
+              ],
+              "correct": [
+                2,
+                0,
+                1
+              ]
+            },
+            "hints": [
+              "Can I help you?는 점원이.",
+              "take는 사기로 할 때.",
+              "How much는 값."
+            ],
+            "tags": [
+              "express"
+            ],
+            "solution": "맞이할 때 Can I help you?, 살 때 I'll take it., 값은 How much is it?"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **바른 문장 가려내기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "highlight",
+            "prompt": "바른 문장을 모두 골라 봐.",
+            "answer": {
+              "kind": "highlight",
+              "sentences": [
+                "How much is this eraser?",
+                "How much are this cap?",
+                "How many is the bag?",
+                "How much are these gloves?"
+              ],
+              "correct": [
+                0,
+                3
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "en-price-isare"
+              }
+            ],
+            "hints": [
+              "this는 하나.",
+              "값은 How much.",
+              "두 개."
+            ],
+            "tags": [
+              "grammar"
+            ],
+            "solution": "'are this cap'은 is여야 하고, 값은 How many가 아니라 How much로 물어."
+          },
+          {
+            "id": "g2-2",
+            "type": "order",
+            "prompt": "단어 카드로 문장을 만들어 봐: '그것들은 6천 원이에요.'",
+            "answer": {
+              "kind": "order",
+              "items": [
+                "thousand",
+                "They're",
+                "won.",
+                "six"
+              ],
+              "correct": [
+                1,
+                3,
+                0,
+                2
+              ],
+              "sentence": true
+            },
+            "hints": [
+              "They're",
+              "six thousand",
+              "won."
+            ],
+            "tags": [
+              "grammar",
+              "express"
+            ],
+            "solution": "**They're six thousand won.**"
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "잘 듣고, 여자아이가 낼 돈을 골라 봐.",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "1,500원",
+                "4,500원",
+                "3,000원"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": 2,
+                "misconception": "en-price-number2"
+              }
+            ],
+            "hints": [
+              "두 가지 값을 더해.",
+              "3,000 + 1,500",
+              "4,500"
+            ],
+            "tags": [
+              "listen"
+            ],
+            "solution": "크레용 3,000원 + 공책 1,500원 = **4,500원**.",
+            "audio": "How much are these crayons? They're three thousand won. And this notebook? It's one thousand five hundred won. I'll take both."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **값 셈하기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "모자는 9,000원이고 너는 10,000원을 냈어. 거스름돈은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "nine thousand won",
+                "ten thousand won",
+                "one thousand won"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "hints": [
+              "10,000 − 9,000",
+              "1,000",
+              "one thousand"
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "10,000 − 9,000 = 1,000원 = **one thousand won**."
+          },
+          {
+            "id": "g3-2",
+            "type": "text",
+            "prompt": "'How much is the bag?'에 '그것은 만 오천 원이에요.'라고 대답하는 문장을 써 봐.",
+            "answer": {
+              "kind": "text",
+              "accept": [
+                "It's fifteen thousand won.",
+                "It is fifteen thousand won."
+              ],
+              "lang": "en"
+            },
+            "wrongAnswers": [
+              {
+                "value": "they're fifteen thousand won",
+                "misconception": "en-price-isare"
+              }
+            ],
+            "hints": [
+              "It's",
+              "fifteen thousand",
+              "won."
+            ],
+            "tags": [
+              "express"
+            ],
+            "solution": "**It's fifteen thousand won.**"
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "양말 한 켤레는 2,000원이야. 두 켤레는 얼마일까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "They're four thousand won.",
+                "It's two thousand won.",
+                "They're two thousand won."
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "2,000 × 2",
+              "두 켤레는 They're.",
+              "four thousand"
+            ],
+            "tags": [
+              "infer",
+              "grammar"
+            ],
+            "solution": "2,000 × 2 = 4,000원. 여럿이니 **They're four thousand won.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
