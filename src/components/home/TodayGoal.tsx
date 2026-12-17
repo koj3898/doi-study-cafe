@@ -24,7 +24,7 @@ export function TodayGoal({ today }: { today: DailyProgress }) {
   return (
     <section aria-label="오늘 목표" className="flex flex-wrap items-center gap-6 rounded-[var(--radius-card)] border border-line bg-white px-5 py-4">
       <Bar label="오늘 공부" value={today.minutes} goal={today.goalMinutes} unit="분" icon="⏰" />
-      <Bar label="푼 문제" value={today.problems} goal={today.goalProblems} unit="개" icon="✏️" />
+      <Bar label="오늘 목표 문제" value={today.problems} goal={today.goalProblems} unit="개" icon="✏️" />
       {today.reached ? (
         <p className="rounded-full bg-success-soft px-4 py-2 text-xl font-bold">🎯 오늘 목표 달성! +{POINTS.goalReached}점</p>
       ) : (
