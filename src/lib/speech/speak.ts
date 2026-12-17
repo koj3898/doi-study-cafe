@@ -51,13 +51,48 @@ const MARKS = /[\u2190-\u21FF\u27F0-\u27FF\u2900-\u297F\u2B00-\u2BFF※♪♫♬
 export const SHAPES = /[□○△▲▽▼◇●◎☆★♡♥♤♠♧♣]/gu;
 
 /**
+ * 작은따옴표 가운데 도형 점 이름의 프라임 (B', CB') 만 ′ 로 바꾼다 (Codex 지적). 대문자 1~3자 바로 뒤에 붙고
+ * 뒤에 영어가 오지 않으며, 앞에서 연 작은따옴표가 닫히지 않은 채가 아니어야 한다 ('A는 B' 의 끝은 닫는 따옴표).
+ * 줄임표(I'm)와 따옴표는 그대로 두고, 따옴표는 뒤에서 뺀다.
+ */
+function markPrimes(text: string): string {
+  let open = false;
+  let out = "";
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch !== "'" && ch !== "‘" && ch !== "’") {
+      out += ch;
+      continue;
+    }
+    if (ch === "’") {
+      // 굽은 닫는 따옴표 (단어 사이의 줄임표는 앞에서 ' 로 바꿨다)
+      open = false;
+      out += ch;
+      continue;
+    }
+    const before = text[i - 1] ?? " ";
+    const after = text[i + 1] ?? " ";
+    const letter = /[A-Za-z]/;
+    if (letter.test(before) && letter.test(after)) out += ch; // 줄임표
+    else if (ch === "'" && !open && !letter.test(after) && /(?<![A-Za-z])[A-Z]{1,3}$/.test(text.slice(Math.max(0, i - 4), i))) out += "′";
+    else {
+      if (!open && !/\s/.test(after)) open = true; // 여는 따옴표
+      else if (open) open = false; // 닫는 따옴표
+      out += ch;
+    }
+  }
+  return out;
+}
+
+/**
  * 읽지 않을 기호를 뺀다 (T262): 이모지, 따옴표, 화살표, 별표 같은 꾸밈 기호.
  * 목록 앞의 "- " 표시와 영어 앞뒤에 붙은 하이픈(-teen, fif-)도 뺀다. 가운뎃점(·)은 쉬어 읽게 띄어 쓴다.
- * 단어 사이의 줄임표(I'm, don't)는 남긴다.
+ * 단어 사이의 줄임표(I'm, don't)와 도형 점 이름의 프라임(B')은 남긴다.
  */
 export function stripSymbols(text: string): string {
   return text
     .replace(/(?<=[A-Za-z])[’‘](?=[A-Za-z])/g, "'")
+    .replace(/[^\n]+/g, markPrimes)
     .replace(/^[ \t]*[-*•][ \t]+/gm, "")
     .replace(EMOJI, " ")
     .replace(QUOTES, " ")

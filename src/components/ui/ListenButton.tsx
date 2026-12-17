@@ -51,6 +51,8 @@ export function toSpeech(text: string): string {
     .replace(/(^|[\s(])\+(?=\d)/g, "$1플러스 ")
     .replace(/\s=\s/g, " 은 ")
     .replace(/□/g, " 네모 ")
+    // 도형 점 이름의 프라임 (B′, CB′) (T262)
+    .replace(/′/g, " 프라임 ")
     // 수식의 빈칸 모양 (T262): 기호 그대로 두면 기기마다 읽기가 달라 이름으로 읽는다. △ABC 는 삼각형
     .replace(/[△▲](?=[A-Z]{3})/g, " 삼각형 ")
     .replace(/[△▲▽▼]/g, " 세모 ")

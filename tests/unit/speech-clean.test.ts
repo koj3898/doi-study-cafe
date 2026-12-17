@@ -93,6 +93,17 @@ describe("읽지 않을 기호 빼기 (T262)", () => {
     expect(toEnglishSpeech("★ Great job! ★")).toBe("Great job!");
   });
 
+  it("도형 점 이름의 프라임(B')은 따옴표로 보지 않고 '프라임'으로 읽는다 (Codex 지적)", () => {
+    const ko = (t: string) => speechParts(t, "ko", toSpeech).map((p) => p.text).join(" ");
+    expect(ko("꼭짓점 B가 점 B'으로 옮겨졌어. 선분 CB'의 교점")).toBe("꼭짓점 B가 점 B 프라임 으로 옮겨졌어. 선분 CB 프라임 의 교점");
+    expect(ko("F 가 F′ 로 가.")).toBe("F 가 F 프라임 로 가.");
+    expect(stripSymbols("'OK' 라고 해.")).toBe("OK 라고 해.");
+    expect(stripSymbols("'A는 B' 꼴로 바로 빗댄 구절")).toBe("A는 B 꼴로 바로 빗댄 구절");
+    expect(stripSymbols("‘A는 B’ 꼴이면 점 B'으로")).toBe("A는 B 꼴이면 점 B′으로");
+    expect(stripSymbols("점 B'(9, −4)를 잡으면 PB = PB'이라")).toBe("점 B′(9, −4)를 잡으면 PB = PB′이라");
+    expect(stripSymbols("I'm Amy.")).toBe("I'm Amy.");
+  });
+
   it("수식의 빼기·음수 기호는 영어 하이픈 정리에서 지킨다 (Codex 지적)", () => {
     const ko = (t: string) => speechParts(t, "ko", toSpeech).map((p) => p.text).join(" ");
     expect(stripSymbols("$y = -x^2 + 6x - 5$의 가장 큰 값은?")).toBe("$y = -x^2 + 6x - 5$의 가장 큰 값은?");
