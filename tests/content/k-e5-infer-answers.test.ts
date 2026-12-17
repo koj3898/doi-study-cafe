@@ -46,7 +46,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.e5.infer.omitted/r3": [
     "갯벌이 사라지면 바다가 더 더러워질 수 있다.",
-    "갯벌을 메우면 홍수 피해가 커질 수 있다."
+    "갯벌이 사라지면 게나 조개를 잡아 살아가는 사람들의 일거리가 줄어들 수 있다."
   ],
   "k.e5.infer.omitted/a1": [
     "약속이나 수업 시간에 늦을까 봐 서둘렀다"
