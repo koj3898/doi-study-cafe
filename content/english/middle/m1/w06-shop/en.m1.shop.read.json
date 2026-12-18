@@ -1,0 +1,953 @@
+{
+  "id": "en.m1.shop.read",
+  "version": "0.1",
+  "subject": "english",
+  "grade": "m1",
+  "domain": "reading",
+  "title": "상품 비교 글 읽고 정보 판단하기",
+  "summary": "광고와 상품 비교 글에서 사실(값·무게·크기)과 의견(best, amazing)을 가리고, 할인 값과 단위 값을 계산해 무엇이 나에게 알맞은지 판단해.",
+  "prerequisites": [
+    "en.m1.shop.est"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🌱 광고나 상품 비교 글을 읽을 때는 **사실**과 **의견**을 나눠 봐.\n\n- **사실(fact)**: 확인할 수 있는 것 → It costs 20 dollars. / It weighs 300 g.\n- **의견(opinion)**: 사람마다 다를 수 있는 생각 → It's the coolest bag! / You will love it.\n\n광고 속 **best, amazing, perfect** 같은 말은 의견일 때가 많아. 숫자와 정보를 먼저 찾아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "사실(fact)인 문장은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "This bottle holds 500 ml of water.",
+              "This bottle is the prettiest!",
+              "Everyone will love this bottle."
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "en-mshop-fact"
+            }
+          ],
+          "hints": [
+            "확인할 수 있는 것."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "'opinion'의 뜻은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "가격",
+              "의견",
+              "사실"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "en-mshop-fact"
+            }
+          ],
+          "hints": [
+            "사람마다 다른 생각."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "text",
+          "prompt": "'사실'을 뜻하는 영어 낱말을 써 봐.",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "fact"
+            ],
+            "lang": "en"
+          },
+          "hints": [
+            "f로 시작해."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "⚙️ **할인 값 계산하기**\n\n- 50% off → 절반 값: $40 → $20\n- 10% off → 10%만큼 뺀다: $30 → $3 빼기 → $27\n- Buy 2, get 1 free → 2개 값으로 3개\n\n광고의 '최대 70% 할인(up to 70% off)'은 **몇몇 물건만** 70% 할인이라는 뜻이야. 모든 물건이 70% 할인은 아니야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "match",
+          "prompt": "할인과 값을 짝지어 봐. (원래 값 $20)",
+          "answer": {
+            "kind": "match",
+            "left": [
+              "50% off",
+              "10% off",
+              "25% off"
+            ],
+            "right": [
+              "$18",
+              "$15",
+              "$10"
+            ],
+            "correct": [
+              2,
+              0,
+              1
+            ]
+          },
+          "hints": [
+            "20의 절반, 20의 10%, 20의 25%를 빼."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "'Up to 50% off'의 뜻으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "모든 물건이 50% 할인된다.",
+              "50개까지만 판다.",
+              "몇몇 물건은 50%까지 할인된다."
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "en-mshop-calc"
+            }
+          ],
+          "hints": [
+            "up to = 최대 ~까지"
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "광고를 읽을 때 사실과 의견을 어떻게 가리는지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "사실은 숫자처럼 확인할 수 있는 것이라고 했나요?",
+              "best, amazing 같은 말은 의견일 때가 많다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📖 두 물병을 견준 글이야. 읽고 들어 보자."
+        },
+        {
+          "type": "passage",
+          "title": "Two Water Bottles",
+          "paragraphs": [
+            "Two Water Bottles",
+            "Bottle A: $12. It holds 500 ml. It keeps water cold for 6 hours.",
+            "Bottle B: $18. It holds 750 ml. It keeps water cold for 12 hours.",
+            "The ad for Bottle A says, \"The best bottle in the world!\"",
+            "Bottle B is more expensive, but it holds more water and keeps it cold longer.",
+            "Think about what you need before you buy."
+          ],
+          "made": true,
+          "glossary": [
+            {
+              "word": "hold",
+              "meaning": "담다"
+            },
+            {
+              "word": "ml",
+              "meaning": "밀리리터"
+            },
+            {
+              "word": "keep ~ cold",
+              "meaning": "~을 차갑게 유지하다"
+            },
+            {
+              "word": "ad",
+              "meaning": "광고"
+            },
+            {
+              "word": "longer",
+              "meaning": "더 오래"
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "물을 더 오래 차갑게 하는 물병은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "Bottle B",
+              "Bottle A",
+              "둘 다 같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "hours를 견줘 봐."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "highlight",
+          "prompt": "사실이 아니라 의견이 담긴 줄을 골라 봐.",
+          "answer": {
+            "kind": "highlight",
+            "sentences": [
+              "Bottle A: $12. It holds 500 ml. It keeps water cold for 6 hours.",
+              "Bottle B: $18. It holds 750 ml. It keeps water cold for 12 hours.",
+              "The ad for Bottle A says, \"The best bottle in the world!\"",
+              "Bottle B is more expensive, but it holds more water and keeps it cold longer.",
+              "Think about what you need before you buy."
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "en-mshop-fact"
+            }
+          ],
+          "hints": [
+            "the best를 찾아."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "text",
+          "prompt": "두 물병의 값 차이는 몇 달러일까? 숫자로 써 봐.",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "6"
+            ],
+            "lang": "en"
+          },
+          "wrongAnswers": [
+            {
+              "value": "30",
+              "misconception": "en-mshop-calc"
+            }
+          ],
+          "hints": [
+            "18 − 12"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧩 여러 상품 정보를 읽고 판단해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "광고 'Our shoes are the most comfortable shoes ever!'에 대한 판단으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "값을 알려 준다.",
+              "광고하는 사람의 의견이다.",
+              "확인된 사실이다."
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "en-mshop-fact"
+            }
+          ],
+          "hints": [
+            "most comfortable ever는 확인할 수 있을까?"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "잘 듣고, 할인된 값을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$60",
+              "$50",
+              "$30"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "en-mshop-calc"
+            }
+          ],
+          "hints": [
+            "50% off는 절반."
+          ],
+          "audio": "This coat is sixty dollars, but today it's fifty percent off."
+        },
+        {
+          "id": "a3",
+          "type": "order",
+          "prompt": "물건을 사기 전 생각할 차례로 놓아 봐.",
+          "answer": {
+            "kind": "order",
+            "items": [
+              "Compare prices and information.",
+              "Think about what I need.",
+              "Decide and buy."
+            ],
+            "correct": [
+              1,
+              0,
+              2
+            ]
+          },
+          "hints": [
+            "무엇이 필요한지 먼저."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "text",
+          "prompt": "'Buy 2, get 1 free.' 한 개에 4달러인 공책 3권을 살 때 낼 돈을 숫자로 써 봐. (달러 기호 없이)",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "8"
+            ],
+            "lang": "en"
+          },
+          "wrongAnswers": [
+            {
+              "value": "12",
+              "misconception": "en-mshop-calc"
+            }
+          ],
+          "hints": [
+            "2개 값만 내."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "두 과자 봉지: A는 $2에 100 g, B는 $3에 200 g. 같은 무게로 견주면 더 싼 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "B",
+              "A",
+              "둘 다 같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "en-mshop-calc"
+            }
+          ],
+          "hints": [
+            "100 g에 얼마일까?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "✍️ 내가 사고 싶은 물건을 견주는 글을 써 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "essay",
+          "prompt": "사고 싶은 물건 두 가지를 정해 값과 정보를 견주는 짧은 글을 영어로 써 봐. 마지막에 무엇을 살지와 그 까닭을 써 봐.",
+          "answer": {
+            "kind": "essay",
+            "minChars": 60,
+            "rubric": [
+              "두 물건의 값을 썼나요?",
+              "비교급으로 다른 점을 썼나요?",
+              "무엇을 살지와 까닭(because / so)을 썼나요?"
+            ],
+            "frame": "A is ___ dollars. B is ___ dollars. A is ___er than B, but B is ___. I will buy ___ because ___."
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "speak",
+          "prompt": "따라 말해 봐.",
+          "answer": {
+            "kind": "speak",
+            "text": "Bottle B is more expensive, but it holds more water. Think before you buy."
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 한 걸음 더! 광고에 자주 나오는 **limited time**(기간 한정), **while supplies last**(재고가 있을 때까지)는 서둘러 사게 하려는 말이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "'Limited time offer!'의 뜻은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "평생 무료!",
+              "기간 한정 할인!",
+              "무제한 할인!"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "limited = 한정된"
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "광고가 'while supplies last'라고 쓰는 까닭으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "값을 올리려고",
+              "환불을 막으려고",
+              "사람들이 서둘러 사게 하려고"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "재고가 있을 때까지만."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "puzzle",
+      "title": "광고 탐정 놀이",
+      "md": "전단지나 광고를 하나 골라 사실 문장에는 동그라미, 의견 문장에는 세모를 쳐 봐. 어느 쪽이 더 많은지 세어 보자.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "장바구니 목록",
+      "md": "마트에 가기 전 살 것을 목록으로 적어 가면 할인 광고에 끌려 필요 없는 물건을 사는 일이 줄어.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "en-mshop-fact",
+      "description": "광고 속 의견(best, amazing)을 사실로 받아들이거나 숫자 정보를 의견으로 봄",
+      "hint": "확인할 수 있는지(숫자·무게·만든 곳) 먼저 묻게 한다."
+    },
+    {
+      "id": "en-mshop-calc",
+      "description": "할인 값·묶음 값을 잘못 계산하거나 'up to'를 '모두'로 읽음",
+      "hint": "원래 값 − 할인한 돈을 차례로 적고, up to = 최대라는 것을 짚어 준다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **사실과 의견**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "'This backpack weighs only 400 g. It's the lightest backpack you'll ever see!'에서 **사실**인 부분은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "무게가 400 g이다.",
+                "본 것 가운데 가장 가볍다.",
+                "누구나 좋아할 것이다."
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "en-mshop-fact"
+              }
+            ],
+            "hints": [
+              "숫자는 확인할 수 있어.",
+              "you'll ever see는 과장.",
+              "400 g"
+            ],
+            "tags": [
+              "read"
+            ],
+            "solution": "**400 g**은 확인할 수 있는 사실이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "text",
+            "prompt": "'20% off' 원래 값 $50인 셔츠의 할인된 값을 숫자로 써 봐. (달러 기호 없이)",
+            "answer": {
+              "kind": "text",
+              "accept": [
+                "40"
+              ],
+              "lang": "en"
+            },
+            "wrongAnswers": [
+              {
+                "value": "30",
+                "misconception": "en-mshop-calc"
+              }
+            ],
+            "hints": [
+              "50의 20%는?",
+              "10",
+              "50 − 10"
+            ],
+            "tags": [
+              "read"
+            ],
+            "solution": "50의 20% = 10 → 50 − 10 = **40**."
+          },
+          {
+            "id": "g1-3",
+            "type": "highlight",
+            "prompt": "의견인 문장을 모두 골라 봐.",
+            "answer": {
+              "kind": "highlight",
+              "sentences": [
+                "It's the cutest toy ever!",
+                "It costs 9 dollars.",
+                "Kids will love it!",
+                "It has 3 batteries."
+              ],
+              "correct": [
+                0,
+                2
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "en-mshop-fact"
+              }
+            ],
+            "hints": [
+              "확인할 수 없는 생각.",
+              "숫자는 사실.",
+              "두 개야."
+            ],
+            "tags": [
+              "read"
+            ],
+            "solution": "**cutest ever**와 **will love it**은 의견이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **듣고 고르기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "잘 듣고, 두 사람이 고른 우산을 골라 봐.",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "the yellow one",
+                "the blue one",
+                "the green one"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "hints": [
+              "가장 튼튼한 것.",
+              "the strongest",
+              "blue"
+            ],
+            "tags": [
+              "listen"
+            ],
+            "solution": "'The blue one is a little more expensive, but it's the strongest.' → **파란 우산**.",
+            "audio": "A: The green one is cheap, but it's weak. B: The yellow one is pretty. A: The blue one is a little more expensive, but it's the strongest. B: Okay, let's buy the blue one."
+          },
+          {
+            "id": "g2-2",
+            "type": "highlight",
+            "prompt": "사실(fact)인 광고 문구를 모두 골라 봐.",
+            "answer": {
+              "kind": "highlight",
+              "sentences": [
+                "Only $5!",
+                "You'll love it!",
+                "Made in Korea",
+                "The best gift ever!"
+              ],
+              "correct": [
+                0,
+                2
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": 3,
+                "misconception": "en-mshop-fact"
+              }
+            ],
+            "hints": [
+              "숫자·만든 곳은 확인 가능.",
+              "love, best는 사람마다 달라.",
+              "두 개야."
+            ],
+            "tags": [
+              "read"
+            ],
+            "solution": "값과 만든 곳은 **사실**, '좋아할 거야'·'최고의 선물'은 의견."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "'Sale! Up to 70% off.' 이 말을 듣고 할 수 있는 바른 생각은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "모든 물건을 70% 싸게 살 수 있어.",
+                "70개만 할인해.",
+                "모든 물건이 70% 할인은 아닐 수 있어."
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": 0,
+                "misconception": "en-mshop-calc"
+              }
+            ],
+            "hints": [
+              "up to = 최대",
+              "몇몇 물건만.",
+              "모두가 아니야."
+            ],
+            "tags": [
+              "read",
+              "infer"
+            ],
+            "solution": "up to는 '최대' → **일부 물건만** 70% 할인일 수 있어."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **값 견주기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "가게 A: 공 1개 $6. 가게 B: 공 3개 $15. 공 3개를 살 때 더 싼 가게와 아끼는 돈은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "가게 B, $3",
+                "가게 A, $3",
+                "가게 B, $9"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "가게 A에서 3개는?",
+              "6 × 3 = 18",
+              "18 − 15"
+            ],
+            "tags": [
+              "read",
+              "infer"
+            ],
+            "solution": "A: 18달러, B: 15달러 → **가게 B**에서 **3달러** 아껴."
+          },
+          {
+            "id": "g3-2",
+            "type": "text",
+            "prompt": "'It costs 9 dollars.'는 사실일까, 의견일까? 영어 낱말 하나로 써 봐. (fact / opinion)",
+            "answer": {
+              "kind": "text",
+              "accept": [
+                "fact",
+                "a fact"
+              ],
+              "lang": "en"
+            },
+            "wrongAnswers": [
+              {
+                "value": "opinion",
+                "misconception": "en-mshop-fact"
+              }
+            ],
+            "hints": [
+              "값은 확인할 수 있어.",
+              "확인 가능 = 사실",
+              "fact"
+            ],
+            "tags": [
+              "read"
+            ],
+            "solution": "값은 확인할 수 있으니 **fact**."
+          },
+          {
+            "id": "g3-3",
+            "type": "order",
+            "prompt": "단어 카드로 문장을 만들어 봐: '사기 전에 값을 견줘 봐.'",
+            "answer": {
+              "kind": "order",
+              "items": [
+                "prices",
+                "Compare",
+                "before you buy."
+              ],
+              "correct": [
+                1,
+                0,
+                2
+              ],
+              "sentence": true
+            },
+            "hints": [
+              "Compare로 시작.",
+              "prices",
+              "before you buy."
+            ],
+            "tags": [
+              "grammar",
+              "express"
+            ],
+            "solution": "**Compare prices before you buy.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 4층 **올림피아드: 쇼핑 탐정**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "choice",
+            "prompt": "Three stores sell the same game.\n- Store A: $40, 25% off\n- Store B: $35, no sale\n- Store C: $50, 50% off\n\n가장 싸게 살 수 있는 가게는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "Store B",
+                "Store C",
+                "Store A"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "hints": [
+              "A: 40의 25%를 빼.",
+              "A는 30, C는 25.",
+              "B는 35."
+            ],
+            "tags": [
+              "read",
+              "infer"
+            ],
+            "solution": "A 30달러, B 35달러, C 25달러 → **Store C**."
+          },
+          {
+            "id": "g4-2",
+            "type": "highlight",
+            "prompt": "글을 읽고 맞는 문장을 모두 골라 봐.\n\nPen X costs $2 and lasts 2 months. Pen Y costs $5 and lasts 6 months. The ad says Pen Y is \"the smartest pen.\"",
+            "answer": {
+              "kind": "highlight",
+              "sentences": [
+                "Pen Y is more expensive than Pen X.",
+                "Pen X lasts longer than Pen Y.",
+                "\"The smartest pen\" is an opinion.",
+                "Pen X is the most expensive."
+              ],
+              "correct": [
+                0,
+                2
+              ]
+            },
+            "hints": [
+              "값 견주기.",
+              "오래가는 것은 Y.",
+              "smartest는 확인할 수 없어."
+            ],
+            "tags": [
+              "read",
+              "infer"
+            ],
+            "solution": "Y가 더 비싸고(5 > 2), '가장 똑똑한 펜'은 의견이야. 오래가는 것은 Y."
+          },
+          {
+            "id": "g4-3",
+            "type": "match",
+            "prompt": "단서를 보고 세 친구가 산 물건을 짝지어 봐.\n\n- Ari didn't buy the cap or the bag.\n- Bea didn't buy the cap.\n- 세 사람은 cap·bag·watch 가운데 하나씩 샀어.\n- Cole도 셋 중 한 명.",
+            "answer": {
+              "kind": "match",
+              "left": [
+                "Ari",
+                "Bea",
+                "Cole"
+              ],
+              "right": [
+                "cap",
+                "watch",
+                "bag"
+              ],
+              "correct": [
+                1,
+                2,
+                0
+              ]
+            },
+            "hints": [
+              "Ari부터.",
+              "Ari = watch",
+              "Bea는 cap이 아니야."
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "Ari = watch. 남은 cap·bag 가운데 Bea는 cap이 아니니 bag, Cole은 cap."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
