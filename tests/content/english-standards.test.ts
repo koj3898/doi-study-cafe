@@ -190,3 +190,11 @@ describe("영어 콘텐츠 공통 기준", () => {
     }
   });
 });
+
+describe("영어 콘텐츠 표 쓰지 않기", () => {
+  // 화면 마크다운(react-markdown, remark-gfm 없음)은 표를 그리지 못해 | 기호가 그대로 보인다. 표 대신 목록을 쓴다.
+  const table = /\|\s*:?-{3,}:?\s*\|/;
+  it.each([...nodes.map((n) => [n.id, n] as const), ...tests.map((t) => [t.id, t] as const)])("%s 에 마크다운 표가 없다", (_id, item) => {
+    expect(table.test(JSON.stringify(item))).toBe(false);
+  });
+});
