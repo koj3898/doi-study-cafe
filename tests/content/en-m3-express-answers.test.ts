@@ -428,7 +428,8 @@ const EXPECTED: Record<string, unknown> = {
   "en.m3.ut.express/r1-14": [
     "This is the bag that I lost.",
     "This is the bag which I lost.",
-    "This is what I lost."
+    "This is what I lost.",
+    "This is the bag I lost."
   ],
   "en.m3.ut.express/r1-15": [
     "I can do it!",
@@ -533,7 +534,8 @@ const EXPECTED: Record<string, unknown> = {
   "en.m3.ut.express/r2-14": [
     "What I want is peace.",
     "The thing that I want is peace.",
-    "The thing which I want is peace."
+    "The thing which I want is peace.",
+    "The thing I want is peace."
   ],
   "en.m3.ut.express/r2-15": [
     "I definitely think so.",
@@ -638,7 +640,8 @@ const EXPECTED: Record<string, unknown> = {
   "en.m3.ut.express/r3-14": [
     "I like the cake that Mom made.",
     "I like the cake which Mom made.",
-    "I like what Mom made."
+    "I like what Mom made.",
+    "I like the cake Mom made."
   ],
   "en.m3.ut.express/r3-15": [
     "It will never work.",
