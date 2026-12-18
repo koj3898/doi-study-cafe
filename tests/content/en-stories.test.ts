@@ -17,7 +17,7 @@ describe("매일 3분 영어 이야기 콘텐츠 (T249)", () => {
       if (a.kind !== "choice") throw new Error(s.id);
       a.options.forEach((_, i) => {
         const status = grade(s.question, { kind: "choice", selected: [i] }).status;
-        expect(status, `${s.id} 보기 ${i}`).toBe(a.correct.includes(i) ? "correct" : "incorrect");
+        expect(status, `${s.id} 보기 ${i}`).toBe(a.correct.includes(i) ? "correct" : "wrong");
       });
     }
   });

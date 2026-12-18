@@ -27,7 +27,7 @@ describe("매일 3분 영어 이야기 (T249)", () => {
   });
 
   it("낱말 수를 센다", () => {
-    expect(storyWords("I'm Mina. I like cats!")).toBe(4);
+    expect(storyWords("I'm Mina. I like cats!")).toBe(5);
   });
 
   it("이야기 학년은 익힌 영어 노드 가운데 가장 높은 학년 (없으면 초5, 고등은 중3)", () => {
