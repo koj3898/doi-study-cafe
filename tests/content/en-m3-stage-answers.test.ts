@@ -632,7 +632,7 @@ const EXPECTED: Record<string, unknown> = {
     "The director told us to speak louder."
   ],
   "en.m3.ut.stage/r3-12": [
-    "She said that she was sick."
+    "Sora said that she was sick."
   ],
   "en.m3.ut.stage/r3-13": [
     "audience"
