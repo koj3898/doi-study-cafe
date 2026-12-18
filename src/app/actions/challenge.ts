@@ -2,7 +2,7 @@
 
 import { getCurrentProfile } from "@/lib/auth/session";
 import { loadChallenge } from "@/lib/content/challenges";
-import { loadAllNodes, loadLibraryNodes } from "@/lib/content/loader";
+import { loadAllNodes, loadExtraNodes } from "@/lib/content/loader";
 import { createServiceClient } from "@/lib/db/server";
 import { grade, type FeedbackKey, type Response } from "@/lib/engine/grade";
 import { awardTogetherBadge, loadChallengeState } from "@/lib/learn/challenge-server";
@@ -50,7 +50,7 @@ export async function submitChallengeAnswer(challengeId: string, problemId: stri
   if (error) return { status: "invalid" };
   if (status === "wrong") return { status, feedbackKey, misconception: result.misconception };
 
-  const summary = await syncRewards(admin, me.profile.id, [...nodes, ...loadLibraryNodes()]); // 고전 서재(T197) 포함
+  const summary = await syncRewards(admin, me.profile.id, [...nodes, ...loadExtraNodes()]); // 고전 서재(T197)·생각거리(T198) 포함
   const after = await loadChallengeState(me.client, me.profile.id, ch, new Map());
   await awardTogetherBadge(admin, me.profile.id, after.rawTeam);
   return { status, feedbackKey, solution: problem.solution, summary };

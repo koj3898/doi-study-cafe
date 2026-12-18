@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loadAllNodes, loadLibraryNodes } from "@/lib/content/loader";
+import { loadAllNodes, loadExtraNodes } from "@/lib/content/loader";
 import { loadUnitTests } from "@/lib/content/unit-tests";
 import { stageOf, stagesOf, type ConceptNode, type Problem } from "@/lib/content/types";
 import { grade, normalizeText, type Response } from "@/lib/engine/grade";
@@ -13,8 +13,8 @@ const nodes = loadAllNodes().filter((n) => n.subject === "korean");
 const concepts = nodes.filter((n) => n.kind !== "theme");
 const themes = nodes.filter((n) => n.kind === "theme");
 const tests = loadUnitTests().filter((t) => t.subject === "korean");
-/** 고전 서재 작품 (T197): 단원 밖이지만 문제 형식·채점 기준은 같다 */
-const library = loadLibraryNodes().filter((n) => n.subject === "korean");
+/** 고전 서재(T197)·이달의 생각거리(T198): 단원 밖이지만 문제 형식·채점 기준은 같다 */
+const library = loadExtraNodes().filter((n) => n.subject === "korean");
 
 function correctOf(p: Problem): Response | null {
   const a = p.answer;

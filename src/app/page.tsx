@@ -7,7 +7,7 @@ import { levelUpText } from "@/lib/assess/feedback";
 import { adaptiveFor, snapshotLevels } from "@/lib/assess/server";
 import { getCurrentProfile } from "@/lib/auth/session";
 import { loadFeedbackText } from "@/lib/content/feedback";
-import { loadAllNodes, loadLibraryNodes } from "@/lib/content/loader";
+import { loadAllNodes, loadExtraNodes, loadIssueNodes, loadLibraryNodes } from "@/lib/content/loader";
 import { SCOPE_COOKIE, scopeFromCookie, scopeFromQuery } from "@/lib/content/scope";
 import { isSupabaseConfigured } from "@/lib/db/env";
 import { createServiceClient } from "@/lib/db/server";
@@ -15,7 +15,8 @@ import { loadProgress } from "@/lib/progress/supabase-store";
 import { loadPhonicsCheck } from "@/lib/english/phonics-content";
 import { loadPhonicsState } from "@/lib/english/phonics-server";
 import { dailyCardInfo, loadDailyState } from "@/lib/english/daily-server";
-import { englishCheckCard, englishDailyCard, libraryCard } from "@/lib/home/cards";
+import { englishCheckCard, englishDailyCard, issueCard, libraryCard } from "@/lib/home/cards";
+import { issueBundles } from "@/lib/issues/monthly";
 import { guestHomeData, loadHomeData } from "@/lib/home/data";
 import { loadRewardStatus, syncRewards } from "@/lib/rewards/server";
 import { awardTeamBadge, hasTogether, loadTogether } from "@/lib/together/server";
@@ -47,7 +48,7 @@ async function HomeLoader({ searchParams }: Pick<PageProps<"/">, "searchParams">
   });
   const adaptive = snap ?? (await adaptiveFor(me.client, me.profile.id, nodes).catch(() => null));
   const data = await loadHomeData(me.client, me.profile, nodes, new Date(), adaptive ? { level: adaptive.level, auto: adaptive.settings.autoAdjust, newCount: adaptive.newCount } : undefined, requested);
-  await syncRewards(admin, me.profile.id, [...nodes, ...loadLibraryNodes()]); // 놓친 포인트(익힘 등)를 채운다 (고전 서재 T197 포함)
+  await syncRewards(admin, me.profile.id, [...nodes, ...loadExtraNodes()]); // 놓친 포인트(익힘 등)를 채운다 (고전 서재 T197·생각거리 T198 포함)
   const together = await hasTogether(me.client);
   // 같이 도전 화면을 안 열어도 이번 주·지난주 팀 목표 배지를 놓치지 않게 한다
   if (together) await awardTeamBadge(admin, me.profile.id, await loadTogether(me.client));
@@ -58,13 +59,16 @@ async function HomeLoader({ searchParams }: Pick<PageProps<"/">, "searchParams">
   // 영어 탭이면 오늘의 영어 5분 (T242)
   const englishDaily = onEnglish ? englishDailyCard(dailyCardInfo(await loadDailyState(me.client, me.profile.id, nodes), nodes, new Date())) : undefined;
   // 국어 탭이면 고전 서재 카드 (T197)
-  const koreanLibrary = data.scope?.current.subject === "korean" ? await koreanLibraryCard(me.client, me.profile.id) : undefined;
+  const onKorean = data.scope?.current.subject === "korean";
+  const koreanLibrary = onKorean ? await koreanLibraryCard(me.client, me.profile.id) : undefined;
+  // 국어 탭이면 이달의 생각거리 카드 (T198)
+  const koreanIssue = onKorean ? issueCard(issueBundles(loadIssueNodes(), new Date())[0]?.label) : undefined;
   const text = loadFeedbackText();
   const levelUp = snap?.change === "up" ? levelUpText(text, snap.level) : undefined;
   const suggestion = snap?.change === "down" ? text.levelDownSuggest : undefined;
   return (
     <HomeScreen
-      data={{ ...data, reward: { level: status.level, available: status.available }, ...(englishCheck ? { englishCheck } : {}), ...(englishDaily ? { englishDaily } : {}), ...(koreanLibrary ? { koreanLibrary } : {}), ...(levelUp ? { levelUp } : {}), ...(suggestion ? { suggestion } : {}) }}
+      data={{ ...data, reward: { level: status.level, available: status.available }, ...(englishCheck ? { englishCheck } : {}), ...(englishDaily ? { englishDaily } : {}), ...(koreanLibrary ? { koreanLibrary } : {}), ...(koreanIssue ? { koreanIssue } : {}), ...(levelUp ? { levelUp } : {}), ...(suggestion ? { suggestion } : {}) }}
       together={together}
     />
   );

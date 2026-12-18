@@ -10,7 +10,7 @@ import { curriculumOrder } from "@/lib/engine/mastery";
  * 번호가 없으면 가나다·알파벳 순으로 읽혀서 홈 추천·나의 진도 순서가 교과서 단원 순서와 달라진다.
  */
 const dirs = gradeDirs(join(process.cwd(), "content"));
-const SKIP = new Set(["challenges", "unit-tests", "library"]); // library: 고전 서재 (T197), 단원 폴더 아님
+const SKIP = new Set(["challenges", "unit-tests", "library", "issues"]); // library: 고전 서재(T197), issues: 이달의 생각거리(T198), 단원 폴더 아님
 
 /** 노드 id → 단원 번호 (학년 폴더 안의 w<번호>- 폴더) */
 function unitNumbers(): Map<string, { grade: string; unit: number }> {

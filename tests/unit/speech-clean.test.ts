@@ -141,6 +141,17 @@ describe("영어 보기 읽기 (T262)", () => {
     expect(choiceSpeech("Ja", ["Ja", "PAN"], "I'm from Japan.")).toBe("Japan");
   });
 
+  it("강세 자리만 다르게 쓴 보기들은 모두 같은 단어로 읽는다 (DOC-TOR 포함)", () => {
+    const options = ["DOC-tor", "doc-TOR", "DOC-TOR"];
+    expect(choiceSpeech("DOC-TOR", options, "doctor")).toBe("doctor");
+    expect(choiceSpeech("doc-TOR", options)).toBe("doctor");
+    expect(choiceSpeech("DOC-tor", options, "I want to be a doctor.")).toBe("doctor");
+    expect(choiceSpeech("Ko-RE-a", ["KO-re-a", "Ko-RE-a", "Ko-re-A"], "Korea")).toBe("Korea");
+    // 다른 단어가 섞이거나 하이픈이 없는 보기는 그대로
+    expect(choiceSpeech("T-shirt", ["T-shirt", "sweater"])).toBe("T-shirt");
+    expect(choiceSpeech("stomach-ake", ["stomachache", "stomacheache", "stomach-ake"])).toBe("stomach-ake");
+  });
+
   it("조각을 이어도 듣기 단어가 아니면 보기 그대로 읽는다", () => {
     expect(choiceSpeech("cat", ["cut", "cat", "cot"], "cat")).toBe("cat");
     expect(choiceSpeech("b", ["b", "d", "p"], "bed")).toBe("b");
