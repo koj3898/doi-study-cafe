@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loadAllNodes } from "@/lib/content/loader";
+import { loadAllNodes, loadLibraryNodes } from "@/lib/content/loader";
 import { loadUnitTests } from "@/lib/content/unit-tests";
 import { stageOf, stagesOf, type ConceptNode, type Problem } from "@/lib/content/types";
 import { grade, normalizeText, type Response } from "@/lib/engine/grade";
@@ -13,6 +13,8 @@ const nodes = loadAllNodes().filter((n) => n.subject === "korean");
 const concepts = nodes.filter((n) => n.kind !== "theme");
 const themes = nodes.filter((n) => n.kind === "theme");
 const tests = loadUnitTests().filter((t) => t.subject === "korean");
+/** 고전 서재 작품 (T197): 단원 밖이지만 문제 형식·채점 기준은 같다 */
+const library = loadLibraryNodes().filter((n) => n.subject === "korean");
 
 function correctOf(p: Problem): Response | null {
   const a = p.answer;
@@ -94,6 +96,7 @@ function problemsOf(n: ConceptNode): { where: string; p: Problem }[] {
 
 const all = [
   ...nodes.flatMap(problemsOf),
+  ...library.flatMap(problemsOf),
   ...tests.flatMap((t) => t.rounds.flatMap((r) => r.problems.map((p) => ({ where: `${t.id} ${r.round}회`, p })))),
 ];
 

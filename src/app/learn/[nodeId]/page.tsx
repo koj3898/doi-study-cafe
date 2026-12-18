@@ -2,10 +2,11 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { LearnWithStore } from "@/components/learn/LearnWithStore";
 import { loadFeedbackText } from "@/lib/content/feedback";
-import { loadAllNodes, loadNode } from "@/lib/content/loader";
+import { loadLearnableNodes, loadNode } from "@/lib/content/loader";
 
 export function generateStaticParams() {
-  return loadAllNodes().map((n) => ({ nodeId: n.id }));
+  // 고전 서재 작품(T197)도 같은 학습 화면에서 연다
+  return loadLearnableNodes().map((n) => ({ nodeId: n.id }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/learn/[nodeId]">) {
@@ -27,7 +28,7 @@ export default async function LearnPage({ params }: PageProps<"/learn/[nodeId]">
   }
   return (
     <Suspense fallback={<main className="flex flex-1 items-center justify-center text-2xl">불러오는 중…</main>}>
-      <LearnWithStore node={node} feedbackText={loadFeedbackText()} catalog={loadAllNodes().map((n) => ({ id: n.id, title: n.title }))} />
+      <LearnWithStore node={node} feedbackText={loadFeedbackText()} catalog={loadLearnableNodes().map((n) => ({ id: n.id, title: n.title }))} />
     </Suspense>
   );
 }

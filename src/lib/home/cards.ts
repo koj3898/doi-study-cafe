@@ -48,9 +48,17 @@ export type HomeData = {
   englishCheck?: EnglishCheckCard;
   /** 영어 탭: 오늘의 영어 5분 (T242). 오늘 했거나 볼 단어가 없으면 없다 */
   englishDaily?: EnglishCheckCard;
+  /** 국어 탭: 고전 서재로 가는 카드 (T197). 서재에 책이 없으면 없다 */
+  koreanLibrary?: EnglishCheckCard;
 };
 
 export type EnglishCheckCard = { href: string; icon: string; title: string; summary: string };
+
+/** 국어 탭의 고전 서재 카드 (T197). 다 읽은 책 수를 함께 보여 준다 */
+export function libraryCard(total: number, done: number): EnglishCheckCard | undefined {
+  if (total === 0) return undefined;
+  return { href: "/library", icon: "📚", title: "고전 서재", summary: done > 0 ? `세계와 우리 고전 ${total}편 가운데 ${done}편을 읽었어요. 다음 책을 골라 볼까?` : `세계와 우리 고전 ${total}편이 기다려요. 읽고 싶은 책을 골라 보자.` };
+}
 
 /** 소리·철자 진단 상태로 홈 카드를 만든다 (T243). 진단 전 → 진단 카드, 보충이 남으면 보충 카드, 다 끝나면 없음 */
 export function englishCheckCard(state: { checked: boolean; remaining: string[] }): EnglishCheckCard | undefined {
