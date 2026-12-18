@@ -599,15 +599,15 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.e6.ut.describe/r3-09": [
     [
-      "He ___ tall.",
+      "He ___ tall. (그는 키가 커.)",
       "is"
     ],
     [
-      "He ___ a big nose.",
+      "He ___ a big nose. (그는 코가 커.)",
       "has"
     ],
     [
-      "He ___ angry.",
+      "He ___ angry. (그는 화나 보여.)",
       "looks"
     ]
   ],
