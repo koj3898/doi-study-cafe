@@ -72,3 +72,18 @@ test("고전 서재: 학년 책장 5개·20편, 책을 누르면 줄거리부터
   await expect(page.getByRole("heading", { name: /줄거리 다시 들려주기/ })).toBeVisible();
   await expect(page.getByText(/줄거리를 공부용으로 새로 풀어 썼어요/)).toBeVisible();
 });
+
+test("이달의 생각거리: 이번 달 초등·중등 두 편, 누르면 기사부터 (T198)", async ({ page }) => {
+  await page.goto("/issues");
+  await expect(page.getByRole("heading", { name: /이달의 생각거리/ }).first()).toBeVisible();
+  const first = page.getByTestId("issue-bundle-2027-01");
+  await expect(first.getByTestId("issue-card")).toHaveCount(2);
+  const card = first.getByTestId("issue-card").filter({ hasText: "초등" });
+  await expect(card).toBeVisible();
+  expect((await card.boundingBox())!.height).toBeGreaterThanOrEqual(48);
+  await page.screenshot({ path: "test-results/korean-issues.png", fullPage: true });
+  await card.click();
+  await expect(page).toHaveURL(/\/learn\/k\.e5\.issue\.2027-01/);
+  await page.getByRole("button", { name: "처음부터 할래" }).click();
+  await expect(page.getByText(/작성일 \d{4}-\d{2}-\d{2}/)).toBeVisible();
+});
