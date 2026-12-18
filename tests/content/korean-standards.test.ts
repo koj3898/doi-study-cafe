@@ -155,6 +155,12 @@ describe("국어 콘텐츠 공통 기준", () => {
     }
   });
 
+  it("마크다운 표(| --- |)를 쓰지 않는다 (화면이 표를 그리지 못해 | 기호가 그대로 보임 → 목록으로)", () => {
+    const table = /\|\s*:?-{3,}:?\s*\|/;
+    for (const n of [...nodes, ...library]) expect(table.test(JSON.stringify(n)), n.id).toBe(false);
+    for (const t of tests) expect(table.test(JSON.stringify(t)), t.id).toBe(false);
+  });
+
   it("단원 안에 흥미 카드가 두 종류 이상 있다", () => {
     const byId = new Map(nodes.map((n) => [n.id, n]));
     for (const t of tests) {
