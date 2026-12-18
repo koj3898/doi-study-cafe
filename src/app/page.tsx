@@ -18,7 +18,8 @@ import { dailyCardInfo, loadDailyState } from "@/lib/english/daily-server";
 import { storyCardInfo } from "@/lib/english/story";
 import { loadStoryBook } from "@/lib/english/story-content";
 import { loadStoryState } from "@/lib/english/story-server";
-import { englishCheckCard, englishDailyCard, englishStoryCard, englishLibraryCard, englishNewsCard, issueCard, libraryCard } from "@/lib/home/cards";
+import { loadMileage } from "@/lib/english/mileage-server";
+import { englishCheckCard, englishDailyCard, englishMileageCard, englishStoryCard, englishLibraryCard, englishNewsCard, issueCard, libraryCard } from "@/lib/home/cards";
 import { issueBundles } from "@/lib/issues/monthly";
 import { guestHomeData, loadHomeData } from "@/lib/home/data";
 import { loadRewardStatus, syncRewards } from "@/lib/rewards/server";
@@ -64,6 +65,8 @@ async function HomeLoader({ searchParams }: Pick<PageProps<"/">, "searchParams">
   // 영어 탭이면 매일 3분 영어 이야기 (T249)
   const storyState = onEnglish ? await loadStoryState(me.client, me.profile.id, nodes) : undefined;
   const englishStory = storyState ? englishStoryCard(storyCardInfo(loadStoryBook(), storyState.level, storyState.rows, new Date())) : undefined;
+  // 영어 탭이면 읽은 단어 마일리지 (T250)
+  const englishMileage = storyState ? englishMileageCard(await loadMileage(me.client, me.profile.id, [...nodes, ...loadExtraNodes()], storyState.rows, loadStoryBook())) : undefined;
   // 영어 탭이면 영어 서재 카드 (T244)
   const englishLibrary = onEnglish ? await libraryCardFor("english", me.client, me.profile.id) : undefined;
   // 영어 탭이면 이달의 영어 뉴스 카드 (T245)
@@ -78,7 +81,7 @@ async function HomeLoader({ searchParams }: Pick<PageProps<"/">, "searchParams">
   const suggestion = snap?.change === "down" ? text.levelDownSuggest : undefined;
   return (
     <HomeScreen
-      data={{ ...data, reward: { level: status.level, available: status.available }, ...(englishCheck ? { englishCheck } : {}), ...(englishDaily ? { englishDaily } : {}), ...(englishStory ? { englishStory } : {}), ...(englishLibrary ? { englishLibrary } : {}), ...(englishNews ? { englishNews } : {}), ...(koreanLibrary ? { koreanLibrary } : {}), ...(koreanIssue ? { koreanIssue } : {}), ...(levelUp ? { levelUp } : {}), ...(suggestion ? { suggestion } : {}) }}
+      data={{ ...data, reward: { level: status.level, available: status.available }, ...(englishCheck ? { englishCheck } : {}), ...(englishDaily ? { englishDaily } : {}), ...(englishStory ? { englishStory } : {}), ...(englishMileage ? { englishMileage } : {}), ...(englishLibrary ? { englishLibrary } : {}), ...(englishNews ? { englishNews } : {}), ...(koreanLibrary ? { koreanLibrary } : {}), ...(koreanIssue ? { koreanIssue } : {}), ...(levelUp ? { levelUp } : {}), ...(suggestion ? { suggestion } : {}) }}
       together={together}
     />
   );

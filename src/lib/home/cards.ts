@@ -1,3 +1,4 @@
+import { MILEAGE_BADGES } from "@/lib/english/mileage";
 import type { ConceptNode, NodeKind, StageName, Subject } from "@/lib/content/types";
 import type { AdaptivePlan } from "@/lib/assess/adjust";
 import type { NodeProgress, TodayPlan } from "@/lib/engine/mastery";
@@ -50,6 +51,8 @@ export type HomeData = {
   englishDaily?: EnglishCheckCard;
   /** 영어 탭: 매일 3분 영어 이야기 (T249). 오늘 들었으면 없다 */
   englishStory?: EnglishCheckCard;
+  /** 영어 탭: 읽은 단어 마일리지 (T250). 내 기록만 */
+  englishMileage?: EnglishCheckCard;
   /** 국어 탭: 고전 서재로 가는 카드 (T197). 서재에 책이 없으면 없다 */
   koreanLibrary?: EnglishCheckCard;
   englishLibrary?: EnglishCheckCard;
@@ -103,6 +106,14 @@ export function englishDailyCard(info: { words: number; speak: number } | null):
 export function englishStoryCard(info: { title: string } | null): EnglishCheckCard | undefined {
   if (!info) return undefined;
   return { href: "/english/story", icon: "🎧", title: "매일 3분 영어 이야기", summary: `오늘의 이야기: ${info.title}` };
+}
+
+/** 읽은 단어 마일리지 홈 카드 (T250): 지금까지 읽은 영어 낱말 수와 다음 배지까지 남은 수 */
+export function englishMileageCard(total: number): EnglishCheckCard {
+  const n = (v: number) => v.toLocaleString("ko-KR");
+  const next = MILEAGE_BADGES.find((b) => total < b.at);
+  const summary = total === 0 ? "영어 글을 읽고 문제를 풀면 읽은 단어가 쌓여요." : next ? `다음 배지(${n(next.at)}단어)까지 ${n(next.at - total)}단어` : "단어 배지를 모두 모았어요!";
+  return { href: "/rewards", icon: "📖", title: `읽은 영어 ${n(total)}단어`, summary };
 }
 
 /** 추천 결과를 카드로. 빈 칸과 콘텐츠에 없는 노드는 숨긴다. 순서: 새 개념 · 복습 · 도전 */

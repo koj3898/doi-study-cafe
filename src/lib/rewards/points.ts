@@ -291,6 +291,9 @@ export type BadgeId =
   | "olympiad"
   | "team-week"
   | "together-conquer"
+  | "words-1k"
+  | "words-10k"
+  | "words-50k"
   | `ch-${string}`;
 
 /** 단원 배지 판정에 필요한 단원 도전 정보 */
