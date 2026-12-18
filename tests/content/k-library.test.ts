@@ -6,7 +6,7 @@ import type { Grade } from "@/lib/content/types";
  * 고전 서재 (T197): 학년마다 고전 4편, 모두 20편. 계획 문서의 작품 목록 그대로.
  * 작품은 생각 테마 형식이고, 줄거리·장면은 원작을 바탕으로 새로 쓴 글이라 출처를 밝힌다.
  */
-const books = loadLibraryNodes();
+const books = loadLibraryNodes().filter((b) => b.subject === "korean"); // 영어 서재(T244)는 en-library.test.ts
 
 const PLAN: Record<string, string[]> = {
   e5: ["k.e5.lib.pinocchio", "k.e5.lib.oz", "k.e5.lib.secret-garden", "k.e5.lib.heungbu"],

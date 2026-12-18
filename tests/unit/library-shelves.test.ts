@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ConceptNode } from "@/lib/content/types";
 import { newProgress, type NodeProgress } from "@/lib/engine/mastery";
-import { libraryShelves } from "@/lib/library/shelves";
+import { librarySubject, libraryShelves } from "@/lib/library/shelves";
 
 const book = (id: string, grade: ConceptNode["grade"]): ConceptNode =>
   ({ id, version: "0.1", subject: "korean", grade, domain: "literature", kind: "theme", title: id, summary: `${id} 요약`, prerequisites: [], estimatedMinutes: 30, stages: {} }) as unknown as ConceptNode;
@@ -37,5 +37,21 @@ describe("홈 국어 탭의 고전 서재 카드 (T197)", () => {
     expect(libraryCard(0, 0)).toBeUndefined();
     expect(libraryCard(20, 0)).toMatchObject({ href: "/library", title: "고전 서재" });
     expect(libraryCard(20, 3)?.summary).toContain("20편 가운데 3편");
+  });
+});
+
+describe("영어 서재 (T244)", () => {
+  it("주소 ?subject=english 면 영어 서재, 그 밖에는 국어 고전 서재", () => {
+    expect(librarySubject("english")).toBe("english");
+    expect(librarySubject(["english", "korean"])).toBe("english");
+    expect(librarySubject(undefined)).toBe("korean");
+    expect(librarySubject("math")).toBe("korean");
+  });
+
+  it("홈 영어 탭 카드는 영어 서재로 가고, 다 읽은 수를 보여 준다", async () => {
+    const { englishLibraryCard } = await import("@/lib/home/cards");
+    expect(englishLibraryCard(0, 0)).toBeUndefined();
+    expect(englishLibraryCard(30, 0)).toMatchObject({ href: "/library?subject=english", title: "영어 서재" });
+    expect(englishLibraryCard(30, 2)?.summary).toContain("30편 가운데 2편");
   });
 });

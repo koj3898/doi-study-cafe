@@ -45,3 +45,20 @@ test("UI 견본: 영어 단계 표시줄·단어 상자·듣기·받아쓰기·�
   await expect(speak.getByText("어디에도 저장하지 않아요")).toBeVisible();
   await expect(speak.getByText("채점: (비어 있음)")).toBeVisible();
 });
+
+test("영어 서재: 학년 책장 5개·30편, 국어 서재와 나뉘고 책을 누르면 이야기부터 (T244)", async ({ page }) => {
+  await page.goto("/library?subject=english");
+  await expect(page.getByRole("heading", { name: /영어 서재/ })).toBeVisible();
+  for (const g of ["e5", "e6", "m1", "m2", "m3"]) await expect(page.getByTestId(`shelf-${g}`).getByTestId("library-book")).toHaveCount(6);
+  const again = page.getByTestId("shelf-e5").getByTestId("library-book").filter({ hasText: "Pinocchio" });
+  await expect(again).toContainText("영어로 다시 만나기");
+  const book = page.getByTestId("shelf-e5").getByTestId("library-book").filter({ hasText: "Ugly Duckling" });
+  const box = await book.boundingBox();
+  expect(box!.height).toBeGreaterThanOrEqual(48);
+  await page.screenshot({ path: "test-results/english-library.png", fullPage: true });
+  await book.click();
+  await expect(page).toHaveURL(/\/learn\/en\.e5\.lib\.ugly-duckling/);
+  await page.getByRole("button", { name: "처음부터 할래" }).click();
+  await expect(page.getByRole("heading", { name: /The Ugly Duckling \(Story\)/ })).toBeVisible();
+  await expect(page.getByText(/쉬운 영어로 새로 풀어 썼어요/)).toBeVisible();
+});

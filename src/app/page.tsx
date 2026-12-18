@@ -15,7 +15,7 @@ import { loadProgress } from "@/lib/progress/supabase-store";
 import { loadPhonicsCheck } from "@/lib/english/phonics-content";
 import { loadPhonicsState } from "@/lib/english/phonics-server";
 import { dailyCardInfo, loadDailyState } from "@/lib/english/daily-server";
-import { englishCheckCard, englishDailyCard, issueCard, libraryCard } from "@/lib/home/cards";
+import { englishCheckCard, englishDailyCard, englishLibraryCard, issueCard, libraryCard } from "@/lib/home/cards";
 import { issueBundles } from "@/lib/issues/monthly";
 import { guestHomeData, loadHomeData } from "@/lib/home/data";
 import { loadRewardStatus, syncRewards } from "@/lib/rewards/server";
@@ -58,9 +58,11 @@ async function HomeLoader({ searchParams }: Pick<PageProps<"/">, "searchParams">
   const englishCheck = onEnglish ? englishCheckCard(await loadPhonicsState(me.client, me.profile.id, loadPhonicsCheck())) : undefined;
   // 영어 탭이면 오늘의 영어 5분 (T242)
   const englishDaily = onEnglish ? englishDailyCard(dailyCardInfo(await loadDailyState(me.client, me.profile.id, nodes), nodes, new Date())) : undefined;
+  // 영어 탭이면 영어 서재 카드 (T244)
+  const englishLibrary = onEnglish ? await libraryCardFor("english", me.client, me.profile.id) : undefined;
   // 국어 탭이면 고전 서재 카드 (T197)
   const onKorean = data.scope?.current.subject === "korean";
-  const koreanLibrary = onKorean ? await koreanLibraryCard(me.client, me.profile.id) : undefined;
+  const koreanLibrary = onKorean ? await libraryCardFor("korean", me.client, me.profile.id) : undefined;
   // 국어 탭이면 이달의 생각거리 카드 (T198)
   const koreanIssue = onKorean ? issueCard(issueBundles(loadIssueNodes(), new Date())[0]?.label) : undefined;
   const text = loadFeedbackText();
@@ -68,16 +70,17 @@ async function HomeLoader({ searchParams }: Pick<PageProps<"/">, "searchParams">
   const suggestion = snap?.change === "down" ? text.levelDownSuggest : undefined;
   return (
     <HomeScreen
-      data={{ ...data, reward: { level: status.level, available: status.available }, ...(englishCheck ? { englishCheck } : {}), ...(englishDaily ? { englishDaily } : {}), ...(koreanLibrary ? { koreanLibrary } : {}), ...(koreanIssue ? { koreanIssue } : {}), ...(levelUp ? { levelUp } : {}), ...(suggestion ? { suggestion } : {}) }}
+      data={{ ...data, reward: { level: status.level, available: status.available }, ...(englishCheck ? { englishCheck } : {}), ...(englishDaily ? { englishDaily } : {}), ...(englishLibrary ? { englishLibrary } : {}), ...(koreanLibrary ? { koreanLibrary } : {}), ...(koreanIssue ? { koreanIssue } : {}), ...(levelUp ? { levelUp } : {}), ...(suggestion ? { suggestion } : {}) }}
       together={together}
     />
   );
 }
 
-async function koreanLibraryCard(client: Parameters<typeof loadProgress>[0]["client"], childId: string) {
-  const books = loadLibraryNodes();
+/** 과목별 서재 카드: 국어 고전 서재(T197)·영어 서재(T244). 다 읽은 책 수를 함께 보여 준다 */
+async function libraryCardFor(subject: "korean" | "english", client: Parameters<typeof loadProgress>[0]["client"], childId: string) {
+  const books = loadLibraryNodes().filter((b) => b.subject === subject);
   const ids = new Set(books.map((b) => b.id));
   const progress = await loadProgress({ client, childId }).catch(() => []);
   const done = progress.filter((p) => ids.has(p.nodeId) && (p.status === "mastered" || p.status === "review")).length;
-  return libraryCard(books.length, done);
+  return subject === "english" ? englishLibraryCard(books.length, done) : libraryCard(books.length, done);
 }
