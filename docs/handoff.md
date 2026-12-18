@@ -37,7 +37,7 @@ Claude 가 단원(작업 명세)을 하나 끝낼 때마다 갱신한다. 마지
 - **생성기**: 이 채널의 /mnt/project-files/gen 에 `engen.py`·`kgen.py`·`en_answers_test.py`·`en_feedback.py`와 `en_e5_where.py`·`en_e5_can.py`, 오개념 문장 `en_e5_*_feedback.json` 이 있다. DOI STUDY CAFE 채널 폴더에는 `en_e5_hello_*.py`·`en_e5_day.py` 와 3단원 초안이 있다(3단원은 1회 25번 단서를 고친 이 채널 쪽이 최신). 파일이 없으면 커밋된 JSON 을 본보기로 새로 쓴다. 초5 6단원~초6 8단원 생성기는 `en_e5_past.py`·`en_e5_weather.py`·`en_e5_plan.py`·`en_e6_*.py` 와 `en_*_feedback.json` 이고, PR 만들기 도우미 `mkpr.py`(생성 → 피드백 → 정답 표 → 명세 → 인계 줄)·`openpr.sh`·`waitpr.sh`·`mergenext.sh`·`mergemain.sh`, 점검 `encheck.py`·`schemacheck.py`·`ordcheck.py`(자리 힌트)·`refcheck.py`(지문 없이 지문을 묻는 문제)·`solcheck.py`(평가 풀이 빠짐)가 같은 폴더에 있다.
 - **남은 결정 / 할 일**
   - 콘텐츠의 표(`| --- |`)가 화면에서 표로 보이지 않는다(`src/components/ui/MathText.tsx` 가 remark-math 만 쓰고 GFM 표를 켜지 않음). 보호자가 2026-12-17 23:08 **1번(표 지원 추가: remark-gfm 패키지를 MathText 에 더하기)**을 골랐다. 아직 하지 않았다. 새 패키지 설치이므로 별도 명세(T 번호 새로)·PR 로 하고, 표가 든 파일이 표로 보이는지 화면으로 확인한다. 표가 든 파일: `content/english/elementary/e5/w01-hello/en.e5.hello.be.json`, `content/english/elementary/e5/w01-hello/en.e5.hello.intro.json`, `content/english/elementary/e5/w01-hello/en.e5.hello.words.json`, `content/english/elementary/e5/w02-day/en.e5.day.listen.json`, `content/english/elementary/e5/w02-day/en.e5.day.present.json`, `content/korean/elementary/e5/w05-discuss/k.e5.discuss.compare.json`, `content/korean/elementary/e6/w04-critical/k.e6.critical.valid.json`, `content/korean/elementary/e6/w07-media/k.e6.media.create.json`, `content/korean/middle/m2/w01-sentence/k.m2.sentence.complex.json`, `content/korean/middle/m2/w01-sentence/k.m2.sentence.voice.json`.
-  - 그때까지 새 단원의 지도·그림표는 목록으로 쓴다(T204·T205 방식).
+  - 그때까지 새 단원의 지도·그림표는 목록으로 쓴다(T204·T205 방식). **2026-12-18 T264 로 표 지원(remark-gfm)을 넣었다. 이제 콘텐츠에 마크다운 표를 써도 되고, `~~틀린 꼴~~` 은 취소선으로 보인다(물결표 하나는 글자 그대로).**
 - **이번에 배운 것**
   - Codex 재리뷰는 PR 댓글에 `@codex review` 만 쓴다. 설명을 덧붙이면 반응하지 않았다.
   - 지도·그림표에 기대는 문제는 그 단계 소개나 문제 글에 지도를 다시 넣는다. 영재·올림피아드·"더 해 보기"도 마찬가지(T204·T205 Codex 지적).
@@ -303,6 +303,7 @@ npm run build && npx playwright test --trace off   # 화면 코드를 바꿨을 
 | 2026-12-18 | T239 영어 중3 6단원 Stage and Screen | 병합 (PR 275) |
 | 2026-12-18 | T240 영어 중3 7단원 Persuade Me | 병합 (PR 276) |
 | 2026-12-18 | T241 영어 중3 8단원 Design the Future (영어 40단원 끝) | 병합 (PR 277) |
-| 2026-12-18 | T244 영어 서재 (30편, `/library?subject=english`) | PR 올림 |
+| 2026-12-18 | T244 영어 서재 (30편, `/library?subject=english`) | 병합 (PR 278) |
+| 2026-12-18 | T264 콘텐츠 표 그리기 (remark-gfm) | PR 올림 |
 
 > 2026-12-15부터 GitHub Actions 사용량이 다 되어 1월 1일까지 CI 가 돌지 않는다. 보호자 결정("직접 돌려서 병합해")으로 그동안은 Claude 가 lint·typecheck·test:coverage·validate:content·build 를 직접 돌려 통과하면 병합한다(E2E 는 작업 환경에서 브라우저를 받을 수 없어 생략).
