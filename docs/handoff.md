@@ -32,6 +32,7 @@ Claude 가 단원(작업 명세)을 하나 끝낼 때마다 갱신한다. 마지
 - **열린 PR**: T217 초6 8단원 Why Is That?(`w08-why`, 브랜치 `claude/project-thread-e0ef2p`). 영어 초5·초6 단원은 메인 채널 세션이 한 단원씩 PR 로 올리고, Codex 지적이 없고 CI 가 통과하면 병합한다.
 - **쓴 명세 번호**: T200~T205, T242, T243. 남은 단원 번호는 en-sequence.md "작업 번호" 그대로: 초5 T206 `w05-price` → T207 `w06-past` → T208 `w07-weather` → T209 `w08-plan`, 초6 T210~T217, 중1 T218~T225, 중2 T226~T233, 중3 T234~T241. 추가 아이템 T244 영어 서재·T245 이달의 영어 뉴스(보호자 우선순위 다음), T246~T248, T249 매일 3분 영어 이야기·T250 읽은 단어 마일리지·T251 가상 펜팔.
 - **다음 할 일**: 초5·초6 영어는 T217 PR 이 병합되면 16단원이 모두 끝난다(메인 채널 세션은 여기서 멈춘다). 원래 세션은 중1(T218 `w01-school`)부터, T217 병합을 확인하고 시작한다. 영어 PR 병합 규칙: 보호자 결정(2026-12-17 "네, 바로 병합", "Codex 리뷰 기다리기")으로 Codex 리뷰에서 지적이 없고 검사가 통과하면 Claude 가 병합한다(Codex 사용 한도에 걸리면 CI 만으로 병합하지 않고 기다린다). 운영 DB·비밀값을 건드리면 먼저 묻는다.
+- **2026-12-18 영어 중학 과정 끝**: 보호자 요청(2026-12-18 "Claude가 진행하던 영어 과정 확인 후 이어서 진행해줘.")으로 메인 채널 세션(브랜치 `claude/project-thread-e0ef2p`)이 원래 세션의 T236(PR 270)을 병합하고 중3 4~8단원을 만들었다: T237 Around the World(`w04-world`, PR 273), T238 Smart Money(`w05-money`, PR 274), T239 Stage and Screen(`w06-stage`, PR 275), T240 Persuade Me(`w07-persuade`, PR 276), T241 Design the Future(`w08-future`, 이 PR). 이로써 **영어 초5~중3 40단원이 모두 있다.** 중3 생성기는 /mnt/project-files/gen/en_m3_*.py(오개념 접두 en-mwld·en-mmny·en-mstg·en-mprs·en-mdsn, 중1 en-mfut 와 겹치지 않게 함)이고 PR 파일은 `mkpr.py T2xx m3 <단원> -` 로 만든다. 남은 영어는 추가 아이템(T244 영어 서재·T245 이달의 영어 뉴스 등)과 표 지원(remark-gfm, 패키지 설치라 보호자 확인 필요)이며 보호자와 정한 뒤 시작한다.
 - **생성기**: 이 채널의 /mnt/project-files/gen 에 `engen.py`·`kgen.py`·`en_answers_test.py`·`en_feedback.py`와 `en_e5_where.py`·`en_e5_can.py`, 오개념 문장 `en_e5_*_feedback.json` 이 있다. DOI STUDY CAFE 채널 폴더에는 `en_e5_hello_*.py`·`en_e5_day.py` 와 3단원 초안이 있다(3단원은 1회 25번 단서를 고친 이 채널 쪽이 최신). 파일이 없으면 커밋된 JSON 을 본보기로 새로 쓴다. 초5 6단원~초6 8단원 생성기는 `en_e5_past.py`·`en_e5_weather.py`·`en_e5_plan.py`·`en_e6_*.py` 와 `en_*_feedback.json` 이고, PR 만들기 도우미 `mkpr.py`(생성 → 피드백 → 정답 표 → 명세 → 인계 줄)·`openpr.sh`·`waitpr.sh`·`mergenext.sh`·`mergemain.sh`, 점검 `encheck.py`·`schemacheck.py`·`ordcheck.py`(자리 힌트)·`refcheck.py`(지문 없이 지문을 묻는 문제)·`solcheck.py`(평가 풀이 빠짐)가 같은 폴더에 있다.
 - **남은 결정 / 할 일**
   - 콘텐츠의 표(`| --- |`)가 화면에서 표로 보이지 않는다(`src/components/ui/MathText.tsx` 가 remark-math 만 쓰고 GFM 표를 켜지 않음). 보호자가 2026-12-17 23:08 **1번(표 지원 추가: remark-gfm 패키지를 MathText 에 더하기)**을 골랐다. 아직 하지 않았다. 새 패키지 설치이므로 별도 명세(T 번호 새로)·PR 로 하고, 표가 든 파일이 표로 보이는지 화면으로 확인한다. 표가 든 파일: `content/english/elementary/e5/w01-hello/en.e5.hello.be.json`, `content/english/elementary/e5/w01-hello/en.e5.hello.intro.json`, `content/english/elementary/e5/w01-hello/en.e5.hello.words.json`, `content/english/elementary/e5/w02-day/en.e5.day.listen.json`, `content/english/elementary/e5/w02-day/en.e5.day.present.json`, `content/korean/elementary/e5/w05-discuss/k.e5.discuss.compare.json`, `content/korean/elementary/e6/w04-critical/k.e6.critical.valid.json`, `content/korean/elementary/e6/w07-media/k.e6.media.create.json`, `content/korean/middle/m2/w01-sentence/k.m2.sentence.complex.json`, `content/korean/middle/m2/w01-sentence/k.m2.sentence.voice.json`.
@@ -48,6 +49,7 @@ Claude 가 단원(작업 명세)을 하나 끝낼 때마다 갱신한다. 마지
   - Codex 가 가장 자주 짚은 것은 "맞는 답이 둘"이다: 오답 보기도 맞는 영어(Yes, I will go / stomach ache / What do you want to do?), 짝짓기 대답이 어느 쪽에도 맞음(Sure! / Okay. See you then.), 근거 고르기에 같은 정보가 두 곳, 짧은 답에 같은 뜻 낱말(chef·cook, Then·Next, Finally·Lastly). 보기는 확실히 틀린 것으로, 짝은 대답 속에 단서 낱말을 넣고, 짧은 답은 받을 낱말을 모두 넣는다.
   - 단원 평가의 복합·영재·올림피아드 문제는 풀이(`solution`)가 꼭 있어야 한다(CI 형식 검사, T212).
   - 역사·인물 쉬어가기 카드(`history`·`person`)는 출처(`sources`)가 있어야 CI 를 통과한다. 출처를 확인하지 못하면 현장·퍼즐·이야기 카드로 쓴다(T217).
+  - 단원 평가 보기에 "맞을 수도 있는" 꼴을 두지 않는다: have·let + 사람 + -ing, 간접화법에서 시제를 그대로 둔 can·will, 의견처럼 읽히는 사실 문장. 차례 맞추기 문제에는 그 지문을 함께 넣고, 단서 추리는 감정·장소처럼 짐작에 기대지 말고 단서를 직접 준다(T239 Codex 지적).
   - e2e 가 `webServer` 준비 시간(7분) 초과로 실패하면 코드 문제가 아니다. 실패한 작업을 한 번 다시 돌린다(T215).
   - 확인 문제(자동 조정의 건너뛰기, `testOutProblems`)는 개념·원리 단계의 첫 채점 문제를 단계 소개 글과 지문 없이 보여 준다. 그 두 문제는 지문·안내문 없이 풀 수 있게 하거나 문제 글에 다시 넣는다. 생성기의 `theme()` 는 테마 첫 문제에 지문을 자동으로 붙인다(T206 Codex 지적).
   - 짧은 답 채점은 대소문자와 문장부호를 무시한다. 대문자·문장부호 고쳐 쓰기는 고르기·근거 고르기로 묻는다(T207).
@@ -295,5 +297,10 @@ npm run build && npx playwright test --trace off   # 화면 코드를 바꿨을 
 | 2026-12-18 | T197 국어 고전 서재 (20편, `/library`) | PR 244 병합 |
 | 2026-12-18 | T198 국어 이달의 생각거리 2027년 1월호 (`/issues`) | 병합 (PR 247) |
 | 2026-12-18 | T198 국어 이달의 생각거리 2027년 2월호 (대신 진행 세션) | PR 올림 (병합은 보호자 승인, 1월 말 권장) |
+| 2026-12-18 | T237 영어 중3 4단원 Around the World | 병합 (PR 273) |
+| 2026-12-18 | T238 영어 중3 5단원 Smart Money | 병합 (PR 274) |
+| 2026-12-18 | T239 영어 중3 6단원 Stage and Screen | 병합 (PR 275) |
+| 2026-12-18 | T240 영어 중3 7단원 Persuade Me | 병합 (PR 276) |
+| 2026-12-18 | T241 영어 중3 8단원 Design the Future (영어 40단원 끝) | PR 올림 |
 
 > 2026-12-15부터 GitHub Actions 사용량이 다 되어 1월 1일까지 CI 가 돌지 않는다. 보호자 결정("직접 돌려서 병합해")으로 그동안은 Claude 가 lint·typecheck·test:coverage·validate:content·build 를 직접 돌려 통과하면 병합한다(E2E 는 작업 환경에서 브라우저를 받을 수 없어 생략).
