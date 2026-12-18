@@ -260,7 +260,7 @@ const EXPECTED: Record<string, unknown> = {
     ]
   ],
   "en.e6.story.read/a5": [
-    "비둘기를 물어서 사냥꾼을 막았다."
+    "사냥꾼의 발을 물었다."
   ],
   "en.e6.story.read/d1": [
     "작은 친구도 큰 도움이 될 수 있다."
