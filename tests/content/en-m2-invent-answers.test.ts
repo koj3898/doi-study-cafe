@@ -135,7 +135,8 @@ const EXPECTED: Record<string, unknown> = {
     "Finally, sugar and milk are added, and the chocolate is shaped into bars."
   ],
   "en.m2.invent.passive/r3": [
-    "beans"
+    "beans",
+    "cacao beans"
   ],
   "en.m2.invent.passive/a1": [
     "This book",
@@ -216,12 +217,12 @@ const EXPECTED: Record<string, unknown> = {
       "so the phone didn't work."
     ],
     [
-      "The phone didn't work",
-      "because the battery was dead."
+      "My phone didn't work because",
+      "the battery was dead."
     ],
     [
-      "The phone didn't work",
-      "because of the dead battery."
+      "I couldn't call you because of",
+      "the dead battery."
     ]
   ],
   "en.m2.invent.read/p2": [
