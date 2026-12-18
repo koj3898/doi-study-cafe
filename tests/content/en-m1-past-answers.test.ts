@@ -543,7 +543,9 @@ const EXPECTED: Record<string, unknown> = {
     "were playing – started"
   ],
   "en.m1.ut.past/r2-14": [
-    "Then"
+    "Then",
+    "Next",
+    "After that"
   ],
   "en.m1.ut.past/r2-15": [
     "I was singing.",
