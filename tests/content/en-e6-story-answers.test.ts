@@ -147,7 +147,8 @@ const EXPECTED: Record<string, unknown> = {
     "이 닦기"
   ],
   "en.e6.story.first/a2": [
-    "Finally"
+    "Finally",
+    "Lastly"
   ],
   "en.e6.story.first/a3": [
     "반으로 자르기"
@@ -170,7 +171,8 @@ const EXPECTED: Record<string, unknown> = {
     "First, I opened the box. Then I found a toy."
   ],
   "en.e6.story.first/g1-2": [
-    "Then"
+    "Then",
+    "Next"
   ],
   "en.e6.story.first/g1-3": [
     [
@@ -202,7 +204,8 @@ const EXPECTED: Record<string, unknown> = {
     "Finally, a flower came out."
   ],
   "en.e6.story.first/g3-2": [
-    "Next"
+    "Next",
+    "Then"
   ],
   "en.e6.story.first/g3-3": [
     "Finally,",
@@ -383,7 +386,8 @@ const EXPECTED: Record<string, unknown> = {
     "saw"
   ],
   "en.e6.ut.story/r1-08": [
-    "Then"
+    "Then",
+    "Next"
   ],
   "en.e6.ut.story/r1-09": [
     [
@@ -486,7 +490,8 @@ const EXPECTED: Record<string, unknown> = {
     "ate"
   ],
   "en.e6.ut.story/r2-08": [
-    "Finally"
+    "Finally",
+    "Lastly"
   ],
   "en.e6.ut.story/r2-09": [
     [
