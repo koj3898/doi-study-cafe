@@ -50,6 +50,7 @@ export type HomeData = {
   englishDaily?: EnglishCheckCard;
   /** 국어 탭: 고전 서재로 가는 카드 (T197). 서재에 책이 없으면 없다 */
   koreanLibrary?: EnglishCheckCard;
+  englishLibrary?: EnglishCheckCard;
   /** 국어 탭: 이달의 생각거리 카드 (T198). 생각거리가 없으면 없다 */
   koreanIssue?: EnglishCheckCard;
 };
@@ -60,6 +61,12 @@ export type EnglishCheckCard = { href: string; icon: string; title: string; summ
 export function libraryCard(total: number, done: number): EnglishCheckCard | undefined {
   if (total === 0) return undefined;
   return { href: "/library", icon: "📚", title: "고전 서재", summary: done > 0 ? `세계와 우리 고전 ${total}편 가운데 ${done}편을 읽었어요. 다음 책을 골라 볼까?` : `세계와 우리 고전 ${total}편이 기다려요. 읽고 싶은 책을 골라 보자.` };
+}
+
+/** 영어 탭의 영어 서재 카드 (T244). 쉬운 영어로 다시 쓴 고전·동화 */
+export function englishLibraryCard(total: number, done: number): EnglishCheckCard | undefined {
+  if (total === 0) return undefined;
+  return { href: "/library?subject=english", icon: "📗", title: "영어 서재", summary: done > 0 ? `쉬운 영어로 다시 쓴 이야기 ${total}편 가운데 ${done}편을 읽었어요. 다음 이야기를 골라 볼까?` : `쉬운 영어로 다시 쓴 이야기 ${total}편이 기다려요. 읽고 싶은 이야기를 골라 보자.` };
 }
 
 /** 국어 탭의 이달의 생각거리 카드 (T198). label: "2027년 1월" 같은 최신 묶음 달 */

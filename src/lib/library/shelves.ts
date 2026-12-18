@@ -10,6 +10,13 @@ export type Book = { nodeId: string; title: string; summary: string; state: Book
 
 export type Shelf = { grade: Grade; label: string; books: Book[] };
 
+/** 서재 과목 (T244): 국어 고전 서재가 기본, 주소 ?subject=english 면 영어 서재 */
+export type LibrarySubject = "korean" | "english";
+
+export function librarySubject(q: string | string[] | undefined): LibrarySubject {
+  return (Array.isArray(q) ? q[0] : q) === "english" ? "english" : "korean";
+}
+
 const GRADE_ORDER: Grade[] = ["e4", "e5", "e6", "m1", "m2", "m3", "h1", "h2", "h3"];
 
 function hrefOf(nodeId: string, stage: StageName | undefined): string {
