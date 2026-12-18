@@ -48,6 +48,8 @@ export type HomeData = {
   englishCheck?: EnglishCheckCard;
   /** 영어 탭: 오늘의 영어 5분 (T242). 오늘 했거나 볼 단어가 없으면 없다 */
   englishDaily?: EnglishCheckCard;
+  /** 영어 탭: 매일 3분 영어 이야기 (T249). 오늘 들었으면 없다 */
+  englishStory?: EnglishCheckCard;
   /** 국어 탭: 고전 서재로 가는 카드 (T197). 서재에 책이 없으면 없다 */
   koreanLibrary?: EnglishCheckCard;
   englishLibrary?: EnglishCheckCard;
@@ -95,6 +97,12 @@ export function englishDailyCard(info: { words: number; speak: number } | null):
   if (!info || info.words < 1) return undefined;
   const speak = info.speak > 0 ? ` · 문장 ${info.speak}개 따라 말하기` : "";
   return { href: "/english/daily", icon: "📚", title: "오늘의 영어 5분", summary: `배운 단어 ${info.words}개 복습${speak}` };
+}
+
+/** 매일 3분 영어 이야기 홈 카드 (T249) */
+export function englishStoryCard(info: { title: string } | null): EnglishCheckCard | undefined {
+  if (!info) return undefined;
+  return { href: "/english/story", icon: "🎧", title: "매일 3분 영어 이야기", summary: `오늘의 이야기: ${info.title}` };
 }
 
 /** 추천 결과를 카드로. 빈 칸과 콘텐츠에 없는 노드는 숨긴다. 순서: 새 개념 · 복습 · 도전 */
