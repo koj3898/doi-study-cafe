@@ -107,7 +107,7 @@ function PhonicsCheckInner({ check, submit, practiceHref = (a) => `/english/chec
           <ListenButton text={p.prompt} lang="ko" />
         </div>
         {/* 문제가 바뀌면 입력칸을 새로 그린다 */}
-        <AnswerInput key={p.id} problem={p} disabled={busy} onChange={(r) => setResponses((m) => ({ ...m, [p.id]: blank(r) ? undefined : r }))} />
+        <AnswerInput key={p.id} problem={p} readAloud={false} disabled={busy} onChange={(r) => setResponses((m) => ({ ...m, [p.id]: blank(r) ? undefined : r }))} />
         {failed && <p className="text-lg">지금은 저장할 수 없어. 잠시 뒤에 다시 해 볼까?</p>}
         <div className="mt-auto flex justify-end">
           {last ? (
