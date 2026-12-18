@@ -133,11 +133,11 @@ const EXPECTED: Record<string, unknown> = {
   "en.e6.together.lets/p2": [
     [
       "Let's go swimming.",
-      "Sounds good!"
+      "Sounds good! I love swimming."
     ],
     [
       "How about Monday?",
-      "Sorry, I can't. I have a lesson."
+      "Sorry, I can't. I have a lesson on Monday."
     ]
   ],
   "en.e6.together.lets/r1": [
