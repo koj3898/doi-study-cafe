@@ -504,8 +504,8 @@ const EXPECTED: Record<string, unknown> = {
       "~ 때문에"
     ],
     [
-      "unless",
-      "~하지 않으면"
+      "although",
+      "비록 ~이지만"
     ]
   ],
   "en.m2.ut.ifwhen/r2-10": [
@@ -646,7 +646,7 @@ const EXPECTED: Record<string, unknown> = {
     "Because I was hungry, so I ate early."
   ],
   "en.m2.ut.ifwhen/r3-19": [
-    "unless"
+    "if"
   ],
   "en.m2.ut.ifwhen/r3-20": [
     "잠을 충분히 자지 않으면"
