@@ -186,7 +186,7 @@ const EXPECTED: Record<string, unknown> = {
     ],
     [
       "How about three o'clock?",
-      "Okay. See you then."
+      "Okay. See you at three."
     ],
     [
       "Let's meet on Monday.",
@@ -604,11 +604,11 @@ const EXPECTED: Record<string, unknown> = {
   "en.e6.ut.together/r3-09": [
     [
       "Let's play chess.",
-      "Sure!"
+      "Sure! I like chess."
     ],
     [
       "How about 5 o'clock?",
-      "Okay. See you then."
+      "Okay. See you at five."
     ],
     [
       "Let's go out.",
