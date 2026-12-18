@@ -126,6 +126,13 @@ export function speechParts(text: string, mode: ReadMode, koSpeech: (t: string) 
  */
 export function choiceSpeech(option: string, options: readonly string[], audio?: string): string | null {
   if (/[\uAC00-\uD7A3\u3131-\u318E]/.test(option) || !/[A-Za-z]/.test(option)) return null;
+  // 강세 자리만 다르게 쓴 보기들 (DOC-tor, doc-TOR, DOC-TOR): 모두 같은 단어이므로 그 단어로 읽는다.
+  // 모두 대문자인 DOC-TOR 는 강세 표시로 알아보지 못해 글자로 읽힐 수 있어서 (T262 후속)
+  const letters = (o: string) => o.replace(/-/g, "").toLowerCase();
+  if (option.includes("-") && /^[A-Za-z-]+$/.test(option) && options.length >= 2 && options.every((o) => /^[A-Za-z-]+$/.test(o) && letters(o) === letters(option))) {
+    const word = audio?.match(/[A-Za-z]+/g)?.find((w) => w.toLowerCase() === letters(option));
+    return word ?? letters(option);
+  }
   if (audio && options.length >= 2 && options.every((o) => /^[A-Za-z]{1,4}$/.test(o.trim()))) {
     const whole = options.map((o) => o.trim()).join("").toLowerCase();
     const word = audio.match(/[A-Za-z]+/g)?.find((w) => w.toLowerCase() === whole);
