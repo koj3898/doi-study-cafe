@@ -1,15 +1,37 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FractionInput } from "@/components/ui/FractionInput";
 import { SignButton } from "@/components/ui/SignButton";
 import { MathText } from "@/components/ui/MathText";
 import { SpeakAnswer } from "@/components/speech/SpeakAnswer";
 import { ProblemAudio } from "@/components/speech/ProblemAudio";
+import { useReadMode } from "@/components/ui/ListenButton";
+import { choiceSpeech, hasSpeech, speakParts, speechParts } from "@/lib/speech/speak";
 import type { Fraction, Problem } from "@/lib/content/types";
 import { ESSAY_MAX_CHARS, essayLength, type Response } from "@/lib/engine/grade";
 
-type Props = { problem: Problem; disabled: boolean; onChange: (response: Response) => void };
+type Props = {
+  problem: Problem;
+  disabled: boolean;
+  onChange: (response: Response) => void;
+  /** 영어 화면에서 고른 영어 보기·단어 카드를 소리로 읽어 줄지 (T262). 소리·철자 진단처럼 읽으면 답이 드러나는 곳은 false */
+  readAloud?: boolean;
+};
+
+const keepText = (t: string) => t;
+
+/** 영어 과목 화면(섞어 읽기)에서만, 고른 영어를 영어 목소리로 읽는다 (T262) */
+function useSpeakEnglish(enabled: boolean) {
+  const on = useReadMode() === "mixed" && enabled;
+  // 목소리 목록을 미리 불러 둔다 (크롬 등은 늦게 채운다). 화면의 듣기 버튼이 멈추기를 맡으므로 여기서는 멈추지 않는다
+  useEffect(() => {
+    if (on && hasSpeech()) void window.speechSynthesis.getVoices();
+  }, [on]);
+  return (text: string | null) => {
+    if (on && text) speakParts(speechParts(text, "en", keepText));
+  };
+}
 
 /** 문제 종류에 맞는 입력 도구. 문제 문장은 콘텐츠에서만 가져온다. 영어 듣기 문제(T200)는 위에 듣기 버튼을 둔다 */
 export function AnswerInput(props: Props) {
@@ -22,7 +44,7 @@ export function AnswerInput(props: Props) {
   );
 }
 
-function AnswerField({ problem, disabled, onChange }: Props) {
+function AnswerField({ problem, disabled, onChange, readAloud = true }: Props) {
   const { answer } = problem;
   switch (answer.kind) {
     case "fraction":
@@ -36,7 +58,7 @@ function AnswerField({ problem, disabled, onChange }: Props) {
     case "number":
       return answer.signed ? <SignedNumberAnswer disabled={disabled} onChange={onChange} /> : <NumberAnswer disabled={disabled} onChange={onChange} />;
     case "choice":
-      return <ChoiceAnswer options={answer.options} multiple={answer.correct.length > 1} disabled={disabled} onChange={onChange} />;
+      return <ChoiceAnswer options={answer.options} multiple={answer.correct.length > 1} audio={problem.audio} readAloud={readAloud} disabled={disabled} onChange={onChange} />;
     case "fraction-set":
       return <FractionSetAnswer disabled={disabled} onChange={onChange} />;
     case "number-set":
@@ -45,9 +67,9 @@ function AnswerField({ problem, disabled, onChange }: Props) {
       return <SelfCheckAnswer rubric={answer.rubric} disabled={disabled} onChange={onChange} />;
     case "order":
       return answer.sentence ? (
-        <SentenceAnswer words={answer.items} disabled={disabled} onChange={onChange} />
+        <SentenceAnswer words={answer.items} readAloud={readAloud} disabled={disabled} onChange={onChange} />
       ) : (
-        <OrderAnswer items={answer.items} disabled={disabled} onChange={onChange} />
+        <OrderAnswer items={answer.items} readAloud={readAloud} disabled={disabled} onChange={onChange} />
       );
     case "match":
       return <MatchAnswer left={answer.left} right={answer.right} disabled={disabled} onChange={onChange} />;
@@ -82,9 +104,10 @@ function TextAnswer({ english = false, disabled, onChange }: { english?: boolean
   );
 }
 
-/** 영어 문장 만들기 (T200): 단어 카드를 차례로 누르면 한 줄로 이어져 문장이 된다. 놓인 카드를 누르면 빠진다 */
-function SentenceAnswer({ words, disabled, onChange }: { words: string[]; disabled: boolean; onChange: (r: Response) => void }) {
+/** 영어 문장 만들기 (T200): 단어 카드를 차례로 누르면 한 줄로 이어져 문장이 된다. 놓인 카드를 누르면 빠진다. 놓은 단어는 소리로 읽는다 (T262) */
+function SentenceAnswer({ words, readAloud, disabled, onChange }: { words: string[]; readAloud: boolean; disabled: boolean; onChange: (r: Response) => void }) {
   const [sequence, setSequence] = useState<number[]>([]);
+  const say = useSpeakEnglish(readAloud);
   const update = (next: number[]) => {
     setSequence(next);
     onChange({ kind: "order", sequence: next });
@@ -116,7 +139,10 @@ function SentenceAnswer({ words, disabled, onChange }: { words: string[]; disabl
               type="button"
               disabled={disabled}
               aria-label={`${words[i]} 놓기`}
-              onClick={() => update([...sequence, i])}
+              onClick={() => {
+                update([...sequence, i]);
+                say(choiceSpeech(words[i], []));
+              }}
               className="flex min-h-12 min-w-12 items-center justify-center rounded-xl border-2 border-line bg-white px-4 text-2xl"
             >
               {words[i]}
@@ -229,7 +255,8 @@ function EssayAnswer({
 }
 
 /** 순서 맞추기 (T113): 카드를 차례대로 누르면 위 줄에 번호와 함께 놓인다. 놓인 카드를 누르면 빠진다 */
-function OrderAnswer({ items, disabled, onChange }: { items: string[]; disabled: boolean; onChange: (r: Response) => void }) {
+function OrderAnswer({ items, readAloud, disabled, onChange }: { items: string[]; readAloud: boolean; disabled: boolean; onChange: (r: Response) => void }) {
+  const say = useSpeakEnglish(readAloud);
   const [sequence, setSequence] = useState<number[]>([]);
   const update = (next: number[]) => {
     setSequence(next);
@@ -263,7 +290,10 @@ function OrderAnswer({ items, disabled, onChange }: { items: string[]; disabled:
               type="button"
               disabled={disabled}
               aria-label={`${items[i]} 놓기`}
-              onClick={() => update([...sequence, i])}
+              onClick={() => {
+                update([...sequence, i]);
+                say(choiceSpeech(items[i], []));
+              }}
               className="flex min-h-12 items-center rounded-2xl border-2 border-line bg-white px-4 text-left text-xl"
             >
               <MathText md={items[i]} />
@@ -400,12 +430,30 @@ function NumberSetAnswer({ disabled, onChange }: { disabled: boolean; onChange: 
   );
 }
 
-function ChoiceAnswer({ options, multiple, disabled, onChange }: { options: string[]; multiple: boolean; disabled: boolean; onChange: (r: Response) => void }) {
+/** 보기 고르기. 영어 화면에서 영어 보기를 고르면 그 영어를 읽어 준다 (T262) */
+function ChoiceAnswer({
+  options,
+  multiple,
+  audio,
+  readAloud,
+  disabled,
+  onChange,
+}: {
+  options: string[];
+  multiple: boolean;
+  audio?: string;
+  readAloud: boolean;
+  disabled: boolean;
+  onChange: (r: Response) => void;
+}) {
   const [selected, setSelected] = useState<number[]>([]);
+  const say = useSpeakEnglish(readAloud);
   const pick = (i: number) => {
     const next = multiple ? (selected.includes(i) ? selected.filter((x) => x !== i) : [...selected, i]) : [i];
     setSelected(next);
     onChange({ kind: "choice", selected: next });
+    // 고를 때만 읽는다 (여러 개 고르기에서 지울 때는 읽지 않는다)
+    if (next.includes(i)) say(choiceSpeech(options[i], options, audio));
   };
   return (
     <div className="grid grid-cols-2 gap-3" role={multiple ? "group" : "radiogroup"} aria-label="보기">

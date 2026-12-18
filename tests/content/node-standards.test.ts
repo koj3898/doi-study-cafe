@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildGraph, loadAllNodes } from "@/lib/content/loader";
+import { buildGraph, loadAllNodes, loadLibraryNodes } from "@/lib/content/loader";
 import { stageOf, stagesOf, type ConceptNode, type StageName } from "@/lib/content/types";
 
 /** T14 §2 노드 작성 기준: 모든 교과 노드가 같은 분량·형식을 지킨다 */
@@ -12,8 +12,8 @@ const COUNTS: Record<StageName, number> = { concept: 3, principle: 3, reallife: 
 const THEME_COUNTS: Record<StageName, number> = { concept: 2, principle: 2, reallife: 2, apply: 1, creative: 1, deepen: 1 };
 const GRADED_KINDS = new Set(["number", "fraction", "number-set", "fraction-set", "choice", "order", "match", "text", "highlight", "rule"]);
 
-describe("국어 생각 테마·영어 월드 테마 노드 기준 (T155, T200)", () => {
-  const themes = nodes.filter((n) => n.kind === "theme");
+describe("국어 생각 테마·영어 월드 테마·고전 서재 노드 기준 (T155, T200, T197)", () => {
+  const themes = [...nodes, ...loadLibraryNodes()].filter((n) => n.kind === "theme");
   const rows: [string, ConceptNode | null][] = themes.length ? themes.map((n) => [n.id, n]) : [["(아직 없음)", null]];
   it.each(rows)("%s", (_id, n) => {
     if (!n) return;

@@ -222,3 +222,40 @@ describe("정한 목소리가 재생되지 않으면 기기 기본 목소리로 
     expect(onEnd).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("다른 버튼이 읽기를 끊으면 앞 버튼에 끝났다고 알린다 (T262 Codex)", () => {
+  it("영어 보기를 읽으면 듣던 문제 소리 버튼이 멈추기 모양으로 남지 않는다", () => {
+    const spoken = fakeBrowser([]);
+    const questionEnd = vi.fn();
+    const choiceEnd = vi.fn();
+    speakParts([{ lang: "en", text: "Canada" }], { onEnd: questionEnd });
+    speakParts([{ lang: "en", text: "Canada" }], { onEnd: choiceEnd });
+    expect(questionEnd).toHaveBeenCalledTimes(1);
+    expect(choiceEnd).not.toHaveBeenCalled();
+    // 끊긴 쪽의 늦은 알림은 다시 알리지 않고, 새로 읽은 쪽은 끝날 때 한 번
+    spoken[0].utter.onerror?.({ error: "interrupted" });
+    expect(questionEnd).toHaveBeenCalledTimes(1);
+    spoken[1].utter.onend?.();
+    expect(choiceEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it("멈추기도 읽던 쪽에 한 번만 알린다", () => {
+    const spoken = fakeBrowser([]);
+    const onEnd = vi.fn();
+    speakParts([{ lang: "ko", text: "안녕." }], { onEnd });
+    stopSpeaking();
+    spoken[0].utter.onerror?.({ error: "canceled" });
+    expect(onEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it("다시 읽기(T258)로 바뀌어도 끝 알림은 한 번", () => {
+    const voice: VoiceLike = { name: "Lee", lang: "en-US", voiceURI: "com.apple.voice.enhanced.en-US.Lee", localService: true, default: true };
+    const spoken = fakeBrowser([voice]);
+    const onEnd = vi.fn();
+    speakParts([{ lang: "en", text: "Hi." }], { onEnd });
+    spoken[0].utter.onerror?.({ error: "synthesis-failed" });
+    expect(onEnd).not.toHaveBeenCalled();
+    spoken[1].utter.onend?.();
+    expect(onEnd).toHaveBeenCalledTimes(1);
+  });
+});

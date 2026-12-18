@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { getCurrentProfile } from "@/lib/auth/session";
-import { loadAllNodes } from "@/lib/content/loader";
+import { loadLearnableNodes } from "@/lib/content/loader";
 import { createServiceClient } from "@/lib/db/server";
 import { balance } from "@/lib/rewards/points";
 import { syncRewards, type RewardSummary } from "@/lib/rewards/server";
@@ -14,7 +14,7 @@ export type ActionState = { error?: string; message?: string };
 export async function syncMyRewards(): Promise<RewardSummary | null> {
   const me = await getCurrentProfile();
   if (!me || me.profile.role !== "child") return null;
-  return syncRewards(createServiceClient(), me.profile.id, loadAllNodes());
+  return syncRewards(createServiceClient(), me.profile.id, loadLearnableNodes()) // 고전 서재(T197) 단계 통과도 포인트;
 }
 
 /** 아이가 보상 신청: 잔액 확인 후 서버가 기록한다 */
