@@ -6,7 +6,7 @@ import { issueMonth } from "@/lib/issues/monthly";
  * 이달의 생각거리 (T198): 달마다 초등 한 편(초등 학년 폴더) + 중등 한 편(중등 학년 폴더).
  * 기사 지문은 공개 자료를 바탕으로 새로 쓰고, 출처와 작성일을 밝힌다.
  */
-const issues = loadIssueNodes();
+const issues = loadIssueNodes().filter((n) => n.subject === "korean"); // 이달의 영어 뉴스(T245)는 en-news.test.ts
 
 describe("이달의 생각거리 (T198)", () => {
   it("첫 묶음은 2027년 1월호이고, 달마다 초등 한 편과 중등 한 편이 있다", () => {
