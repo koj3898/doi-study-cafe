@@ -1,0 +1,923 @@
+{
+  "id": "en.m1.art.review",
+  "version": "0.1",
+  "subject": "english",
+  "grade": "m1",
+  "domain": "writing",
+  "title": "작품 감상문 쓰기",
+  "summary": "소개 → 묘사 → 느낌과 까닭 → 추천 차례로 감상문을 쓰고, 느낌의 까닭을 작품에서 보이는 색·모양·인물로 들어 설명해.",
+  "prerequisites": [
+    "en.m1.art.looks",
+    "en.m1.past.diary"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🌱 작품 감상문은 이 차례로 써.\n\n1. **작품 소개**: 제목, 만든 사람, 어디서 봤는지\n2. **묘사**: 무엇이 보이는지(색, 모양, 인물)\n3. **느낌과 까닭**: I felt ~ because ~. / It looks ~.\n4. **추천**: I want to recommend it to ~. / You should see it.\n\n느낌만 쓰지 말고 **까닭**(because)을 함께 써야 읽는 사람이 이해해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "감상문에서 가장 먼저 쓰면 좋은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "작품 소개",
+              "추천",
+              "느낌"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "en-mart-order"
+            }
+          ],
+          "hints": [
+            "무슨 작품인지부터."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "'recommend'의 뜻은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "만들다",
+              "추천하다",
+              "묘사하다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "다른 사람에게 권하다."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "text",
+          "prompt": "느낌의 까닭을 말할 때 쓰는 낱말을 써 봐. (I felt happy ___ the colors were bright.)",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "because"
+            ],
+            "lang": "en"
+          },
+          "wrongAnswers": [
+            {
+              "value": "so",
+              "misconception": "en-mart-reason"
+            }
+          ],
+          "hints": [
+            "~ 때문에"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "⚙️ **느낌 + 까닭 쓰기**\n\n- I felt **calm because** the painting was full of soft blue colors.\n- The sculpture looked **powerful because** the man's arms were big and strong.\n\n까닭은 작품에서 **보이는 것**(색, 모양, 크기)을 근거로 써. '그냥 좋아서'는 까닭이 아니야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "match",
+          "prompt": "감상문 부분과 예문을 짝지어 봐.",
+          "answer": {
+            "kind": "match",
+            "left": [
+              "작품 소개",
+              "느낌과 까닭",
+              "추천"
+            ],
+            "right": [
+              "I felt calm because of the blue colors.",
+              "You should see it, too!",
+              "I saw 'The Blue House' at the city museum."
+            ],
+            "correct": [
+              2,
+              0,
+              1
+            ]
+          },
+          "hints": [
+            "차례를 떠올려."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "느낌의 까닭으로 가장 알맞은 것은?\n\nI felt happy when I saw the painting because ___.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "I just liked it",
+              "it was Saturday",
+              "the colors were bright and warm"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "en-mart-reason"
+            }
+          ],
+          "hints": [
+            "작품에서 보이는 것."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "좋은 감상문을 쓰는 차례와 까닭을 쓰는 방법을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "소개 → 묘사 → 느낌과 까닭 → 추천 차례를 말했나요?",
+              "까닭은 작품에서 보이는 것을 근거로 쓴다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📖 학생이 쓴 그림 감상문이야. 읽고 들어 보자."
+        },
+        {
+          "type": "passage",
+          "title": "My Favorite Painting",
+          "paragraphs": [
+            "My Favorite Painting",
+            "Last month, I saw a painting called 'Children Playing' at the city art center.",
+            "In the painting, five children are flying kites on a green hill.",
+            "The sky is bright blue, and the kites are red, yellow, and purple.",
+            "I felt happy and lively because the colors were so bright.",
+            "I recommend it to my friends who like happy pictures."
+          ],
+          "made": true,
+          "glossary": [
+            {
+              "word": "called",
+              "meaning": "~라는 이름의"
+            },
+            {
+              "word": "art center",
+              "meaning": "예술 회관"
+            },
+            {
+              "word": "fly a kite",
+              "meaning": "연을 날리다"
+            },
+            {
+              "word": "hill",
+              "meaning": "언덕"
+            },
+            {
+              "word": "purple",
+              "meaning": "보라색"
+            },
+            {
+              "word": "recommend",
+              "meaning": "추천하다"
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "그림 속 아이들은 무엇을 하고 있을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "연을 날리고 있다",
+              "그림을 그리고 있다",
+              "언덕을 오르고 있다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "3번 줄을 봐."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "highlight",
+          "prompt": "글쓴이가 느낌과 그 까닭을 함께 쓴 문장을 골라 봐.",
+          "answer": {
+            "kind": "highlight",
+            "sentences": [
+              "Last month, I saw a painting called 'Children Playing' at the city art center.",
+              "In the painting, five children are flying kites on a green hill.",
+              "The sky is bright blue, and the kites are red, yellow, and purple.",
+              "I felt happy and lively because the colors were so bright.",
+              "I recommend it to my friends who like happy pictures."
+            ],
+            "correct": [
+              3
+            ]
+          },
+          "hints": [
+            "because를 찾아."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "text",
+          "prompt": "이 그림을 본 곳을 영어로 써 봐. (the city ___)",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "art center"
+            ],
+            "lang": "en"
+          },
+          "hints": [
+            "2번 줄을 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧩 감상문을 차례에 맞게 다듬어 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "order",
+          "prompt": "감상문 문장을 '소개 → 묘사 → 느낌 → 추천' 차례로 놓아 봐.",
+          "answer": {
+            "kind": "order",
+            "items": [
+              "It shows a big tiger in the snow.",
+              "I saw 'Snow Tiger' at the museum.",
+              "You should see it!",
+              "I felt excited because the tiger looked strong."
+            ],
+            "correct": [
+              1,
+              0,
+              3,
+              2
+            ]
+          },
+          "hints": [
+            "소개가 맨 앞."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "잘 듣고, 말하는 사람이 그림을 좋아하는 까닭을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "because it is very big",
+              "because it shows her hometown",
+              "because it is expensive"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "en-mart-reason"
+            }
+          ],
+          "hints": [
+            "because 뒤를 들어."
+          ],
+          "audio": "I love this painting because it shows my hometown by the sea."
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "감상문의 **추천** 부분으로 알맞은 문장은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "It was painted in 1990.",
+              "There are three birds in it.",
+              "I think everyone who loves animals will enjoy it."
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "en-mart-order"
+            }
+          ],
+          "hints": [
+            "다른 사람에게 권하는 말."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "text",
+          "prompt": "빈칸에 알맞은 말을 써 봐.\n\nThe statue looked ___ because it was very big and tall. (힘센, power)",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "powerful"
+            ],
+            "lang": "en"
+          },
+          "hints": [
+            "power + ful"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "다음 감상문에서 **빠진** 부분은?\n\nI saw 'Red Boat' at the museum. It shows a small red boat on the sea. You should see it!",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "느낌과 까닭",
+              "작품 소개",
+              "추천"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "en-mart-order"
+            }
+          ],
+          "hints": [
+            "소개·묘사·추천은 있어."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "✍️ 내가 좋아하는 작품의 감상문을 써 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "essay",
+          "prompt": "좋아하는 그림, 사진, 조각 가운데 하나를 골라 영어 감상문을 써 봐. 소개 → 묘사 → 느낌과 까닭 → 추천 차례를 지켜 봐.",
+          "answer": {
+            "kind": "essay",
+            "minChars": 60,
+            "rubric": [
+              "작품 이름과 본 곳을 썼나요?",
+              "보이는 것(색, 모양)을 묘사했나요?",
+              "느낌과 까닭(because)을 썼나요?",
+              "추천하는 문장으로 끝냈나요?"
+            ],
+            "frame": "I saw ___ at ___.\nIn the picture, ___.\nI felt ___ because ___.\nI recommend it to ___."
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "speak",
+          "prompt": "감상문을 따라 읽어 봐.",
+          "answer": {
+            "kind": "speak",
+            "text": "I felt happy and lively because the colors were so bright. I recommend it to my friends."
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 한 걸음 더! 감상문을 더 생생하게 하려면 **첫 느낌**과 **다시 볼 때의 느낌**을 견주어 써 봐. At first, it looked strange. But later, I found it interesting."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "'At first, the painting looked strange. But later, I found it interesting.'에서 느낌은 어떻게 바뀌었을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "바뀌지 않음",
+              "이상함 → 흥미로움",
+              "흥미로움 → 이상함"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "At first → later"
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "'I found it interesting.'의 뜻은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "나는 그것을 찾았다.",
+              "나는 흥미를 잃었다.",
+              "나는 그것이 흥미롭다고 느꼈다."
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "find + 것 + 형용사 = ~라고 느끼다"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "puzzle",
+      "title": "한 줄 감상 릴레이",
+      "md": "가족이 같은 그림을 보고 한 사람씩 'I feel ~ because ~.'를 이어 말해 봐. 같은 그림에서도 까닭이 다 다를 수 있어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "미술관 오디오 가이드",
+      "md": "미술관의 오디오 가이드는 작품 소개 → 보이는 것 → 이야기 → 감상 포인트 차례로 설명해 줘. 감상문의 차례와 닮았지?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "en-mart-order",
+      "description": "감상문의 차례를 섞거나 빠진 부분을 찾지 못함",
+      "hint": "소개 → 묘사 → 느낌과 까닭 → 추천 네 칸 틀을 놓고 문장을 넣어 보게 한다."
+    },
+    {
+      "id": "en-mart-reason",
+      "description": "느낌의 까닭을 작품과 상관없는 것(값, 날짜, '그냥')으로 씀",
+      "hint": "작품에서 보이는 색·모양·인물 가운데서 까닭을 찾게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **까닭 더하기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "감상문 'I saw a photo of an old man. I felt sad.'를 더 좋게 고치려면 무엇을 더해야 할까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "슬펐던 까닭",
+                "사진의 값",
+                "사진기 이름"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "en-mart-reason"
+              }
+            ],
+            "hints": [
+              "느낌만 있어.",
+              "because",
+              "까닭"
+            ],
+            "tags": [
+              "express"
+            ],
+            "solution": "느낌만 있으니 **까닭**(because ~)을 더해야 해."
+          },
+          {
+            "id": "g1-2",
+            "type": "text",
+            "prompt": "빈칸에 알맞은 말을 써 봐.\n\nI ___ this book to everyone. It's great! (추천하다)",
+            "answer": {
+              "kind": "text",
+              "accept": [
+                "recommend"
+              ],
+              "lang": "en"
+            },
+            "hints": [
+              "re로 시작.",
+              "추천하다",
+              "recommend"
+            ],
+            "tags": [
+              "vocab"
+            ],
+            "solution": "**recommend**"
+          },
+          {
+            "id": "g1-3",
+            "type": "highlight",
+            "prompt": "느낌의 까닭으로 알맞은 문장을 모두 골라 봐. (느낌: I felt calm.)",
+            "answer": {
+              "kind": "highlight",
+              "sentences": [
+                "The lake was quiet and blue.",
+                "I went there by bus.",
+                "Soft light was on the water.",
+                "The ticket was cheap."
+              ],
+              "correct": [
+                0,
+                2
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "en-mart-reason"
+              }
+            ],
+            "hints": [
+              "작품에서 보이는 것.",
+              "차분한 느낌과 이어져야 해.",
+              "두 개야."
+            ],
+            "tags": [
+              "read",
+              "infer"
+            ],
+            "solution": "**조용하고 파란 호수**, **물 위의 부드러운 빛**이 차분한 느낌의 까닭이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **감상 듣기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "잘 듣고, 말하는 사람이 작품을 누구에게 추천했는지 골라 봐.",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "her teacher",
+                "people who like music",
+                "little kids"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "hints": [
+              "recommend 뒤를 들어.",
+              "who like music",
+              "음악 좋아하는 사람"
+            ],
+            "tags": [
+              "listen"
+            ],
+            "solution": "'I recommend it to people who like music.' → **음악을 좋아하는 사람**.",
+            "audio": "The painting shows a girl playing the violin. I felt peaceful. I recommend it to people who like music."
+          },
+          {
+            "id": "g2-2",
+            "type": "match",
+            "prompt": "느낌과 어울리는 까닭을 짝지어 봐.",
+            "answer": {
+              "kind": "match",
+              "left": [
+                "I felt scared",
+                "I felt happy",
+                "I felt calm"
+              ],
+              "right": [
+                "because everyone was smiling",
+                "because the sea was quiet",
+                "because the colors were dark"
+              ],
+              "correct": [
+                2,
+                0,
+                1
+              ]
+            },
+            "hints": [
+              "무서움-어두움",
+              "행복-웃음",
+              "차분함-조용함"
+            ],
+            "tags": [
+              "read",
+              "infer"
+            ],
+            "solution": "무서움-어두운 색, 행복-웃는 사람들, 차분함-조용한 바다."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "다음 감상문의 중심 생각은?\n\nThe sculpture is made of old cans. At first, it looked like trash. But it shows a beautiful bird. It teaches us that old things can become art.",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "캔은 쓰레기다.",
+                "새는 아름답다.",
+                "버려진 물건도 예술이 될 수 있다."
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "hints": [
+              "마지막 문장을 봐.",
+              "teaches us that",
+              "버린 물건 → 예술"
+            ],
+            "tags": [
+              "read"
+            ],
+            "solution": "마지막 문장: **오래된 물건도 예술이 될 수 있다**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **메모로 쓰기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "감상문 메모: 'Title: Night Bus / Where: school gallery / Felt: lonely / Why: one person on an empty bus'. 알맞은 느낌 문장은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "I felt lonely because there was only one person on the empty bus.",
+                "I felt lonely because the gallery was at school.",
+                "I felt happy because the bus was empty."
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "Felt와 Why를 이어.",
+              "lonely",
+              "one person"
+            ],
+            "tags": [
+              "read",
+              "express"
+            ],
+            "solution": "느낌(lonely) + 까닭(버스에 한 사람) → 첫 문장."
+          },
+          {
+            "id": "g3-2",
+            "type": "text",
+            "prompt": "빈칸에 알맞은 말을 써 봐.\n\nAt first, the painting looked strange. But later, I ___ it interesting. (found)",
+            "answer": {
+              "kind": "text",
+              "accept": [
+                "found"
+              ],
+              "lang": "en"
+            },
+            "hints": [
+              "find의 과거.",
+              "found",
+              "I found it ~"
+            ],
+            "tags": [
+              "grammar"
+            ],
+            "solution": "I **found** it interesting."
+          },
+          {
+            "id": "g3-3",
+            "type": "order",
+            "prompt": "단어 카드로 문장을 만들어 봐: '나는 이 그림을 너에게 추천해.'",
+            "answer": {
+              "kind": "order",
+              "items": [
+                "recommend",
+                "I",
+                "this painting to you."
+              ],
+              "correct": [
+                1,
+                0,
+                2
+              ],
+              "sentence": true
+            },
+            "hints": [
+              "I",
+              "recommend",
+              "this painting to you."
+            ],
+            "tags": [
+              "grammar",
+              "express"
+            ],
+            "solution": "**I recommend this painting to you.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 4층 **올림피아드: 감상 탐정**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "choice",
+            "prompt": "Three students wrote about the same painting.\n- Ana: \"I felt calm because of the blue water.\"\n- Ben: \"It's good.\"\n- Cai: \"I liked the small boat because it looked brave in the big waves.\"\n\n느낌과 작품 속 까닭을 **모두** 쓴 학생을 고른 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "Ben and Cai",
+                "Ana and Cai",
+                "Ana and Ben"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "hints": [
+              "because를 찾아.",
+              "Ben은 까닭이 없어.",
+              "Ana, Cai"
+            ],
+            "tags": [
+              "read",
+              "infer"
+            ],
+            "solution": "Ana(파란 물), Cai(큰 파도 속 작은 배)가 까닭을 썼어. Ben은 까닭이 없어."
+          },
+          {
+            "id": "g4-2",
+            "type": "highlight",
+            "prompt": "감상문에서 **작품을 묘사한** 문장을 모두 골라 봐.\n\nI saw 'Market Day' at the art center. Many people are buying fruit. There is a yellow umbrella in the middle. I felt lively. You should see it!",
+            "answer": {
+              "kind": "highlight",
+              "sentences": [
+                "I saw 'Market Day' at the art center.",
+                "Many people are buying fruit.",
+                "There is a yellow umbrella in the middle.",
+                "You should see it!"
+              ],
+              "correct": [
+                1,
+                2
+              ]
+            },
+            "hints": [
+              "그림 속에 보이는 것.",
+              "소개·추천은 빼.",
+              "두 개야."
+            ],
+            "tags": [
+              "read"
+            ],
+            "solution": "그림 속 모습을 말한 **과일 사는 사람들**, **노란 우산**이 묘사야."
+          },
+          {
+            "id": "g4-3",
+            "type": "match",
+            "prompt": "단서를 보고 세 친구가 만든 작품을 짝지어 봐.\n\n- Dia didn't make the vase or the poster.\n- Eun didn't make the vase.\n- 세 사람은 vase·poster·mask 가운데 하나씩 만들었어.\n- Fay도 셋 중 한 명.",
+            "answer": {
+              "kind": "match",
+              "left": [
+                "Dia",
+                "Eun",
+                "Fay"
+              ],
+              "right": [
+                "vase",
+                "mask",
+                "poster"
+              ],
+              "correct": [
+                1,
+                2,
+                0
+              ]
+            },
+            "hints": [
+              "Dia부터.",
+              "Dia = mask",
+              "Eun은 vase가 아니야."
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "Dia = mask. 남은 vase·poster 가운데 Eun은 vase가 아니니 poster, Fay는 vase."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
