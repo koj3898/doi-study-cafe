@@ -100,8 +100,15 @@ export function scoreStory(s: Story, response: Response | undefined): StoryResul
   return { correct, correctAnswer: answerText(s.question), solution: s.question.solution ?? "" };
 }
 
-/** 오늘 이미 이야기를 들었는지 */
-export const storyDoneOn = (rows: DailyRow[], day: string, timeZone = TIME_ZONE) => doneOn(rows, day, timeZone);
+/** 기록에 남긴 이야기 날짜 (자정을 넘겨 낸 어제 이야기는 어제로 센다). 없으면 null */
+const rowDay = (r: DailyRow): string | null => {
+  const first = Array.isArray(r.items) ? (r.items[0] as { day?: unknown } | undefined) : undefined;
+  return typeof first?.day === "string" ? first.day : null;
+};
+
+/** 그날 이미 이야기를 들었는지: 기록의 이야기 날짜로 보고, 날짜가 없는 기록은 저장 시각(한국 시각)으로 본다 */
+export const storyDoneOn = (rows: DailyRow[], day: string, timeZone = TIME_ZONE) =>
+  rows.some((r) => rowDay(r) === day) || doneOn(rows.filter((r) => rowDay(r) === null), day, timeZone);
 
 /** 홈 카드 요약: 오늘 했으면 null */
 export function storyCardInfo(book: StoryBook, level: StoryLevel, rows: DailyRow[], now: Date): { title: string; level: StoryLevel } | null {

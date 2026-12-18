@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ConceptNode } from "@/lib/content/types";
 import { englishStoryCard } from "@/lib/home/cards";
-import { publicStory, scoreStory, storyCardInfo, storyFor, storyIssues, storyLevelFor, storyWords, type Story, type StoryBook } from "@/lib/english/story";
+import { publicStory, scoreStory, storyCardInfo, storyDoneOn, storyFor, storyIssues, storyLevelFor, storyWords, type Story, type StoryBook } from "@/lib/english/story";
 
 const mk = (level: Story["level"], slug: string, correct = 0): Story => ({
   id: `en.story.${level}.${slug}`,
@@ -65,5 +65,10 @@ describe("매일 3분 영어 이야기 (T249)", () => {
     expect(storyCardInfo(book, "m1", [{ items: [], created_at: "2026-12-18T01:00:00Z" }], now)).toBeNull();
     expect(storyCardInfo(book, "m1", [{ items: [], created_at: "2026-12-17T01:00:00Z" }], now)).not.toBeNull();
     expect(englishStoryCard(null)).toBeUndefined();
+    // 어제 시작해 자정 넘어 낸 답은 어제 이야기로 센다 (오늘 카드는 그대로 보인다)
+    const lateRow = { items: [{ day: "2026-12-17" }], created_at: "2026-12-17T15:10:00Z" };
+    expect(storyCardInfo(book, "m1", [lateRow], now)).not.toBeNull();
+    expect(storyDoneOn([lateRow], "2026-12-17")).toBe(true);
+    expect(storyDoneOn([{ items: [{ day: "2026-12-18" }], created_at: "2026-12-17T10:00:00Z" }], "2026-12-18")).toBe(true);
   });
 });

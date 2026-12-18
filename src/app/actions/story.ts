@@ -31,7 +31,7 @@ export async function submitStory(day: string, storyId: string, response: Respon
         round: 1,
         score: result.correct ? 100 : 0,
         correct: result.correct ? 1 : 0,
-        items: [{ id: story.question.id, story: story.id, level: "basic", correct: result.correct, answered: response !== undefined, response: response ?? null }],
+        items: [{ id: story.question.id, story: story.id, day, level: "basic", correct: result.correct, answered: response !== undefined, response: response ?? null }],
       });
     if (error) return { status: "locked" };
   }

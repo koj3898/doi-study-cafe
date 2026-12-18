@@ -193,7 +193,14 @@ function StoryInner({ day, story, level, levelHrefBase, submit, exitHref }: Prop
           {failed && <p className="text-lg">지금은 답을 보내지 못했어. 잠시 뒤에 다시 눌러 볼까?</p>}
         </Card>
         <div className="flex flex-wrap justify-center gap-3">
-          <button type="button" onClick={() => setPhase("read")} className="min-h-16 rounded-full border-2 border-line bg-white px-8 text-xl">
+          <button
+            type="button"
+            onClick={() => {
+              // 다시 돌아오면 보기를 새로 고르게 한다 (보기 칸이 처음 모습으로 돌아오므로 고른 답도 비운다)
+              setResponse(undefined);
+              setPhase("read");
+            }}
+            className="min-h-16 rounded-full border-2 border-line bg-white px-8 text-xl">
             <span aria-hidden="true">📖</span> 이야기 다시 보기
           </button>
           <BigButton icon="✅" disabled={busy || response === undefined || (response.kind === "choice" && response.selected.length === 0)} onClick={send}>
