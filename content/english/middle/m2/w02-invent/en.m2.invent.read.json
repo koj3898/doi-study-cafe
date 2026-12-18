@@ -1,0 +1,945 @@
+{
+  "id": "en.m2.invent.read",
+  "version": "0.1",
+  "subject": "english",
+  "grade": "m2",
+  "domain": "reading",
+  "title": "발명 과정 글 읽고 순서·원인 찾기",
+  "summary": "발명·과정 글에서 순서 말(First, Then, Finally)로 단계를 잡고, so·as a result(결과)와 because·because of(원인)로 원인과 결과를 가려 읽어.",
+  "prerequisites": [
+    "en.m2.invent.passive"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🌱 과정·발명 글을 읽을 때는 두 가지를 찾아.\n\n1. **순서**: First, Next, Then, After that, Finally / 날짜·시간 표현\n2. **원인과 결과**: 원인 → **so / as a result** → 결과, 결과 ← **because / because of** ← 원인\n\n예: The road was icy, **so** many cars slipped. (원인: 길이 얼었다 → 결과: 차가 미끄러졌다)"
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "'It rained a lot, so the game was canceled.'에서 **원인**은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "비가 많이 왔다",
+              "경기가 취소되었다",
+              "알 수 없다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "en-minv-cause"
+            }
+          ],
+          "hints": [
+            "so 앞이 원인"
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "결과를 알려 주는 말은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "First",
+              "As a result",
+              "Because"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "en-minv-cause"
+            }
+          ],
+          "hints": [
+            "그 결과"
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "text",
+          "prompt": "빈칸에 알맞은 말을 써 봐.\n\nI was late ___ I missed the bus. (~ 때문에)",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "because"
+            ],
+            "lang": "en"
+          },
+          "wrongAnswers": [
+            {
+              "value": "so",
+              "misconception": "en-minv-cause"
+            }
+          ],
+          "hints": [
+            "뒤에 원인"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "⚙️ **원인·결과 연결어 정리**\n\n- [원인], **so** [결과]. / [원인]. **As a result,** [결과].\n- [결과] **because** [원인 문장]. / [결과] **because of** [원인 명사].\n\nbecause 뒤에는 문장(주어 + 동사), because of 뒤에는 명사가 와. because of **the rain** / because **it rained**"
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "match",
+          "prompt": "문장의 앞부분과 뒷부분을 짝지어 봐.",
+          "answer": {
+            "kind": "match",
+            "left": [
+              "The battery was dead,",
+              "The phone didn't work",
+              "The phone didn't work"
+            ],
+            "right": [
+              "because the battery was dead.",
+              "because of the dead battery.",
+              "so the phone didn't work."
+            ],
+            "correct": [
+              2,
+              0,
+              1
+            ]
+          },
+          "hints": [
+            "so 뒤 결과, because 뒤 문장, because of 뒤 명사"
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "빈칸에 알맞은 말은?\n\nThe flight was delayed ___ the storm.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "because",
+              "so",
+              "because of"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "en-minv-cause"
+            }
+          ],
+          "hints": [
+            "뒤에 명사"
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "글에서 순서와 원인·결과를 찾는 방법을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "순서 말(First, Then, Finally)을 찾는다고 했나요?",
+              "so·as a result 뒤는 결과, because 뒤는 원인이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📖 간단한 발명 이야기야. 읽고 들어 보자."
+        },
+        {
+          "type": "passage",
+          "title": "The Bottle Light",
+          "paragraphs": [
+            "The Bottle Light",
+            "In some villages, houses had no windows, so they were dark during the day.",
+            "A man had a simple idea.",
+            "First, a plastic bottle was filled with water and a little bleach.",
+            "Then, it was put into a hole in the roof.",
+            "As a result, sunlight was spread through the water, and the room became bright without electricity."
+          ],
+          "made": true,
+          "glossary": [
+            {
+              "word": "village",
+              "meaning": "마을"
+            },
+            {
+              "word": "simple",
+              "meaning": "간단한"
+            },
+            {
+              "word": "fill",
+              "meaning": "채우다"
+            },
+            {
+              "word": "bleach",
+              "meaning": "표백제 (물이 썩지 않게 함)"
+            },
+            {
+              "word": "roof",
+              "meaning": "지붕"
+            },
+            {
+              "word": "spread",
+              "meaning": "퍼뜨리다 (과거분사도 spread)"
+            },
+            {
+              "word": "electricity",
+              "meaning": "전기"
+            }
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "마을 집들이 낮에도 어두웠던 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "창문이 없어서",
+              "전기가 비싸서",
+              "지붕이 높아서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "en-minv-cause"
+            }
+          ],
+          "hints": [
+            "2번 줄의 so 앞을 봐."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "highlight",
+          "prompt": "병을 지붕 구멍에 넣는 단계를 골라 봐.",
+          "answer": {
+            "kind": "highlight",
+            "sentences": [
+              "In some villages, houses had no windows, so they were dark during the day.",
+              "A man had a simple idea.",
+              "First, a plastic bottle was filled with water and a little bleach.",
+              "Then, it was put into a hole in the roof.",
+              "As a result, sunlight was spread through the water, and the room became bright without electricity."
+            ],
+            "correct": [
+              3
+            ]
+          },
+          "hints": [
+            "roof를 찾아."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "text",
+          "prompt": "병 속에 물과 함께 넣은 것은? 영어 낱말 하나로 써 봐.",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "bleach"
+            ],
+            "lang": "en"
+          },
+          "hints": [
+            "4번 줄을 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧩 과정 글에서 순서와 원인·결과를 찾아보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "order",
+          "prompt": "병 전등을 만드는 과정을 차례대로 놓아 봐.",
+          "answer": {
+            "kind": "order",
+            "items": [
+              "The room becomes bright.",
+              "Fill a bottle with water.",
+              "Put the bottle into the roof."
+            ],
+            "correct": [
+              1,
+              2,
+              0
+            ]
+          },
+          "hints": [
+            "채우기 → 넣기 → 결과"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "잘 듣고, 소녀가 새 가방을 만든 까닭을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "Her friend asked her.",
+              "Her old bag was too small.",
+              "She wanted to sell it."
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "en-minv-cause"
+            }
+          ],
+          "hints": [
+            "because 뒤를 들어."
+          ],
+          "audio": "I made a new bag because my old bag was too small for my books."
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "'The bridge was very old. As a result, it was closed.'에서 **결과**는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "다리가 오래되었다",
+              "다리가 새로 지어졌다",
+              "다리가 폐쇄되었다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "en-minv-cause"
+            }
+          ],
+          "hints": [
+            "As a result 뒤"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "text",
+          "prompt": "'Next' 다음, 'Finally' 앞에 오기 알맞은 순서 말을 써 봐. (T로 시작)",
+          "answer": {
+            "kind": "text",
+            "accept": [
+              "Then"
+            ],
+            "lang": "en"
+          },
+          "wrongAnswers": [
+            {
+              "value": "first",
+              "misconception": "en-minv-order"
+            }
+          ],
+          "hints": [
+            "그다음에"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "과정 글에서 단계가 바르게 이어진 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "First → Then → Finally",
+              "Finally → First → Then",
+              "Then → Finally → First"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "en-minv-order"
+            }
+          ],
+          "hints": [
+            "First가 맨 앞"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "✍️ 내가 아는 과정을 글로 설명해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "essay",
+          "prompt": "라면 끓이기, 화분 심기처럼 내가 아는 과정을 영어로 설명해 봐. 순서 말과 원인·결과 말(so, because)을 넣어 봐.",
+          "answer": {
+            "kind": "essay",
+            "minChars": 50,
+            "rubric": [
+              "First, Next, Then, Finally 같은 순서 말을 썼나요?",
+              "so나 because로 까닭이나 결과를 썼나요?",
+              "수동태를 한 번 써 봤나요? (예: The water is boiled.)"
+            ],
+            "frame": "How to ___\nFirst, ___.\nNext, ___.\nThen, ___ because ___.\nFinally, ___."
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "speak",
+          "prompt": "따라 읽어 봐.",
+          "answer": {
+            "kind": "speak",
+            "text": "Houses had no windows, so they were dark. As a result of the bottle light, the room became bright."
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🧭 한 걸음 더! 발명 글에는 '문제 → 해결 → 결과' 짜임이 많아. **problem**(문제), **solution**(해결책), **result**(결과)를 찾으며 읽어 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "'Houses were dark. A bottle light was invented. Rooms became bright.'에서 **해결책**은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "밝아진 방",
+              "병 전등",
+              "어두운 집"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "문제 → 해결 → 결과"
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "'solution'의 뜻은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "문제",
+              "결과",
+              "해결책"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "solve의 명사"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "puzzle",
+      "title": "원인·결과 사슬 잇기",
+      "md": "'늦잠을 잤다 → so → 버스를 놓쳤다 → so → …'처럼 가족과 번갈아 결과를 이어 말해 봐. 사슬이 얼마나 길어지나 보자.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "적정 기술",
+      "md": "전기나 큰 돈이 없어도 쓸 수 있게 만든 간단한 발명을 '적정 기술'이라고 해. 병 전등도 그런 생각에서 나왔어.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "en-minv-order",
+      "description": "과정 글의 단계 차례를 섞음",
+      "hint": "순서 말에 번호를 붙이고 단계마다 밑줄을 그어 보게 한다."
+    },
+    {
+      "id": "en-minv-cause",
+      "description": "원인과 결과를 바꿔 읽거나 so·because를 바꿔 씀",
+      "hint": "so 앞·because 뒤는 원인임을 화살표로 그려 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **원인과 결과**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "'Because the glue was too weak, the model fell apart.'에서 원인과 결과를 바르게 고른 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "원인: 풀이 약했다 / 결과: 모형이 부서졌다",
+                "원인: 모형이 부서졌다 / 결과: 풀이 약했다",
+                "원인: 모형이 컸다 / 결과: 풀이 약했다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "en-minv-cause"
+              }
+            ],
+            "hints": [
+              "Because 뒤가 원인",
+              "glue was weak",
+              "부서짐은 결과"
+            ],
+            "tags": [
+              "read"
+            ],
+            "solution": "Because 뒤 **풀이 약함** → 결과 **부서짐**."
+          },
+          {
+            "id": "g1-2",
+            "type": "text",
+            "prompt": "빈칸에 알맞은 말을 써 봐.\n\nThe store was closed ___ of the holiday.",
+            "answer": {
+              "kind": "text",
+              "accept": [
+                "because"
+              ],
+              "lang": "en"
+            },
+            "hints": [
+              "뒤에 of",
+              "because of",
+              "because"
+            ],
+            "tags": [
+              "grammar"
+            ],
+            "solution": "**because** of the holiday"
+          },
+          {
+            "id": "g1-3",
+            "type": "order",
+            "prompt": "문장을 '문제 → 해결 → 결과' 차례로 놓아 봐.",
+            "answer": {
+              "kind": "order",
+              "items": [
+                "As a result, nobody forgot their umbrella again.",
+                "People often forgot their umbrellas.",
+                "So an umbrella that beeps was invented."
+              ],
+              "correct": [
+                1,
+                2,
+                0
+              ]
+            },
+            "hints": [
+              "문제",
+              "해결 (So)",
+              "결과 (As a result)"
+            ],
+            "tags": [
+              "read"
+            ],
+            "solution": "문제 → 해결 → 결과."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **발명 듣기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "잘 듣고, 소년이 발명한 것을 골라 봐.",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "a lamp for reading",
+                "a cup that keeps drinks warm",
+                "a fan for hot days"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "hints": [
+              "coffee",
+              "cold",
+              "warm"
+            ],
+            "tags": [
+              "listen"
+            ],
+            "solution": "'My dad's coffee always got cold, so I invented a cup that keeps drinks warm.' → **따뜻하게 지켜 주는 컵**.",
+            "audio": "My dad's coffee always got cold, so I invented a cup that keeps drinks warm."
+          },
+          {
+            "id": "g2-2",
+            "type": "highlight",
+            "prompt": "**원인**을 말한 부분을 모두 골라 봐.\n\nThe road was icy. So many cars slipped. The town put sand on the road because people were in danger.",
+            "answer": {
+              "kind": "highlight",
+              "sentences": [
+                "The road was icy.",
+                "So many cars slipped.",
+                "The town put sand on the road",
+                "because people were in danger."
+              ],
+              "correct": [
+                0,
+                3
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "en-minv-cause"
+              }
+            ],
+            "hints": [
+              "So 앞",
+              "because 뒤",
+              "두 개야."
+            ],
+            "tags": [
+              "read",
+              "infer"
+            ],
+            "solution": "**길이 얼었다**(→ 미끄러짐), **사람들이 위험했다**(→ 모래를 뿌림)가 원인이야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "'The first phone was big and heavy. Later, phones were made smaller. Now they fit in our pockets.' 글의 짜임은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "두 물건의 비교",
+                "문제와 해결",
+                "시간 순서에 따른 변화"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "hints": [
+              "first → later → now",
+              "시간",
+              "변화"
+            ],
+            "tags": [
+              "read"
+            ],
+            "solution": "first → later → now → **시간에 따른 변화**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **과정 읽기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "Steps: '① Wash the strawberries. ② Cut them. ③ Put them in a blender with milk. ④ Pour the juice into a cup.' 딸기를 자르기 **바로 전** 단계는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "딸기를 씻는다",
+                "믹서에 넣는다",
+                "컵에 붓는다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "en-minv-order"
+              }
+            ],
+            "hints": [
+              "② 앞",
+              "①",
+              "씻기"
+            ],
+            "tags": [
+              "read"
+            ],
+            "solution": "② 자르기 바로 전은 ① **씻기**."
+          },
+          {
+            "id": "g3-2",
+            "type": "text",
+            "prompt": "빈칸에 알맞은 말을 써 봐.\n\nHe practiced every day. As a ___, he won the contest.",
+            "answer": {
+              "kind": "text",
+              "accept": [
+                "result"
+              ],
+              "lang": "en"
+            },
+            "hints": [
+              "그 결과",
+              "As a result",
+              "result"
+            ],
+            "tags": [
+              "vocab"
+            ],
+            "solution": "As a **result**"
+          },
+          {
+            "id": "g3-3",
+            "type": "order",
+            "prompt": "단어 카드로 문장을 만들어 봐: '비가 와서 소풍이 취소되었다.'",
+            "answer": {
+              "kind": "order",
+              "items": [
+                "so the picnic",
+                "It rained,",
+                "was canceled."
+              ],
+              "correct": [
+                1,
+                0,
+                2
+              ],
+              "sentence": true
+            },
+            "hints": [
+              "It rained,",
+              "so the picnic",
+              "was canceled."
+            ],
+            "tags": [
+              "grammar",
+              "express"
+            ],
+            "solution": "**It rained, so the picnic was canceled.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 4층 **올림피아드: 과정 탐정**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "choice",
+            "prompt": "A machine is made in 4 steps. Step 1 takes 10 minutes. Each next step takes twice as long as the step before it.\n\n기계 하나를 만드는 데 모두 몇 분이 걸릴까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "40 minutes",
+                "150 minutes",
+                "80 minutes"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "hints": [
+              "10, 20, 40, ?",
+              "80",
+              "10+20+40+80"
+            ],
+            "tags": [
+              "read",
+              "infer"
+            ],
+            "solution": "10 + 20 + 40 + 80 = **150분**."
+          },
+          {
+            "id": "g4-2",
+            "type": "order",
+            "prompt": "단서를 보고 발명 과정을 차례대로 놓아 봐.\n\n- The model was tested after it was made.\n- The design was drawn before the model was made.\n- The idea came first.\n- It was sold last.",
+            "answer": {
+              "kind": "order",
+              "items": [
+                "The model was tested.",
+                "It was sold.",
+                "The idea came.",
+                "The design was drawn.",
+                "The model was made."
+              ],
+              "correct": [
+                2,
+                3,
+                4,
+                0,
+                1
+              ]
+            },
+            "hints": [
+              "idea가 처음",
+              "design → model",
+              "tested → sold"
+            ],
+            "tags": [
+              "read",
+              "infer"
+            ],
+            "solution": "생각 → 설계 → 모형 → 시험 → 판매."
+          },
+          {
+            "id": "g4-3",
+            "type": "match",
+            "prompt": "단서를 보고 세 발명품의 재료를 짝지어 봐.\n\n- The chair isn't made of glass or metal.\n- The lamp isn't made of glass.\n- 재료는 glass·metal·wood 가운데 하나씩이야.\n- 세 발명품은 chair·lamp·vase야.",
+            "answer": {
+              "kind": "match",
+              "left": [
+                "chair",
+                "lamp",
+                "vase"
+              ],
+              "right": [
+                "glass",
+                "wood",
+                "metal"
+              ],
+              "correct": [
+                1,
+                2,
+                0
+              ]
+            },
+            "hints": [
+              "chair부터.",
+              "chair = wood",
+              "lamp는 glass가 아니야."
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "chair = wood. 남은 glass·metal 가운데 lamp는 glass가 아니니 metal, vase는 glass."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
