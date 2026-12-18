@@ -9,8 +9,11 @@ const DEFAULT_ROOT = join(process.cwd(), "content");
 /** 고전 서재 폴더 이름 (T197). 단원 지도·추천에는 들어가지 않고 /library 에서 고른다 */
 export const LIBRARY_DIR = "library";
 
-/** 단원 학습 노드가 아닌 학년 안 폴더: 단원 도전(T12), 단원 평가(T64), 고전 서재(T197) */
-const NOT_UNIT_DIRS = new Set(["challenges", "unit-tests", LIBRARY_DIR]);
+/** 이달의 생각거리 폴더 이름 (T198). 단원 밖이며 /issues 에서 고른다 */
+export const ISSUES_DIR = "issues";
+
+/** 단원 학습 노드가 아닌 학년 안 폴더: 단원 도전(T12), 단원 평가(T64), 고전 서재(T197), 이달의 생각거리(T198) */
+const NOT_UNIT_DIRS = new Set(["challenges", "unit-tests", LIBRARY_DIR, ISSUES_DIR]);
 
 /** 학년 폴더 안의 노드 파일 (단원 평가·단원 도전·고전 서재 폴더는 빼고), 이름 순 */
 function walkJson(dir: string): string[] {
@@ -28,10 +31,10 @@ function nodeFiles(root: string): { file: string; at: GradeDir }[] {
   return gradeDirs(root).flatMap((at) => walkJson(at.dir).map((file) => ({ file, at })));
 }
 
-/** 고전 서재 작품 파일 (T197): <학년>/library/*.json, 이름 순 */
-function libraryFiles(root: string): { file: string; at: GradeDir }[] {
+/** 학년 안 특별 폴더의 노드 파일: 고전 서재(T197) <학년>/library/, 이달의 생각거리(T198) <학년>/issues/. 이름 순 */
+function extraFiles(root: string, folder: string): { file: string; at: GradeDir }[] {
   return gradeDirs(root).flatMap((at) => {
-    const dir = join(at.dir, LIBRARY_DIR);
+    const dir = join(at.dir, folder);
     if (!existsSync(dir)) return [];
     return readdirSync(dir)
       .sort()
@@ -63,12 +66,22 @@ export function loadAllNodes(root: string = DEFAULT_ROOT): ConceptNode[] {
  * 단원 지도·추천·숙달 승급·단원 평가에는 넣지 않으려고 loadAllNodes 와 따로 읽는다.
  */
 export function loadLibraryNodes(root: string = DEFAULT_ROOT): ConceptNode[] {
-  return checkedNodes(libraryFiles(root));
+  return checkedNodes(extraFiles(root, LIBRARY_DIR));
 }
 
-/** 학습 화면에서 열 수 있는 모든 노드: 단원 노드 + 고전 서재 (T197). 학습 주소·포인트·글 모아 보기에 쓴다 */
+/** 이달의 생각거리 (T198). 생각 테마 형식, id 끝이 발행 달(예: k.e5.issue.2027-01). 단원 지도·추천에는 넣지 않는다 */
+export function loadIssueNodes(root: string = DEFAULT_ROOT): ConceptNode[] {
+  return checkedNodes(extraFiles(root, ISSUES_DIR));
+}
+
+/** 학습 화면에서 열 수 있는 모든 노드: 단원 노드 + 고전 서재(T197) + 이달의 생각거리(T198). 학습 주소·포인트·글 모아 보기에 쓴다 */
 export function loadLearnableNodes(root: string = DEFAULT_ROOT): ConceptNode[] {
-  return [...loadAllNodes(root), ...loadLibraryNodes(root)];
+  return [...loadAllNodes(root), ...loadLibraryNodes(root), ...loadIssueNodes(root)];
+}
+
+/** 단원 밖에서 고르는 노드: 고전 서재 + 이달의 생각거리. 포인트 계산에 단원 노드와 함께 넘긴다 */
+export function loadExtraNodes(root: string = DEFAULT_ROOT): ConceptNode[] {
+  return [...loadLibraryNodes(root), ...loadIssueNodes(root)];
 }
 
 function checkedNodes(files: { file: string; at: GradeDir }[]): ConceptNode[] {
@@ -83,7 +96,7 @@ function checkedNodes(files: { file: string; at: GradeDir }[]): ConceptNode[] {
 }
 
 export function loadNode(id: string, root: string = DEFAULT_ROOT): ConceptNode {
-  const found = [...nodeFiles(root), ...libraryFiles(root)].find(({ file }) => basename(file, ".json") === id);
+  const found = [...nodeFiles(root), ...extraFiles(root, LIBRARY_DIR), ...extraFiles(root, ISSUES_DIR)].find(({ file }) => basename(file, ".json") === id);
   if (!found) throw new Error(`노드를 찾을 수 없습니다: ${id}`);
   return readNode(found.file);
 }

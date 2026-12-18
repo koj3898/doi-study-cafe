@@ -127,6 +127,7 @@ function HomeScreenBody({ data, together = false }: { data: HomeData; together?:
         [
           [data.englishCheck, "english-check-card"],
           [data.englishDaily, "english-daily-card"],
+          [data.koreanIssue, "korean-issue-card"],
           [data.koreanLibrary, "korean-library-card"],
         ] as const
       ).map(([c, testId]) =>
