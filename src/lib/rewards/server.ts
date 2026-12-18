@@ -3,6 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { giftedStage, type AttemptStage, type ConceptNode } from "@/lib/content/types";
 import { loadChallenges } from "@/lib/content/challenges";
 import { mileageBadges, readingMileage, stageWordMap, storyIdsOf } from "@/lib/english/mileage";
+import { englishAttempts } from "@/lib/english/mileage-server";
 import { STORY_TEST_ID } from "@/lib/english/story";
 import { loadStoryBook } from "@/lib/english/story-content";
 import { loadBadges, type BadgeDef } from "./badges";
@@ -61,7 +62,8 @@ export async function syncRewards(admin: SupabaseClient, childId: string, nodes:
   const have = new Set(badgesHave.map((b) => b.badge_id));
   const rules = challenges.map((c) => ({ id: c.id, badgeId: c.badge.id, problemIds: c.problems.map((p) => p.id) }));
   // 읽은 단어 마일리지 배지 (T250): 푼 영어 단계의 지문 + 들은 매일 3분 영어 이야기
-  const mileage = readingMileage(stageWordMap(nodes), attempts, storyIdsOf(await storyRows(admin, childId)), loadStoryBook());
+  // 풀이 기록이 많아도 끝까지 읽도록 쪽마다 나눠 읽는다
+  const mileage = readingMileage(stageWordMap(nodes), await englishAttempts(admin, childId), storyIdsOf(await storyRows(admin, childId)), loadStoryBook());
   const badgeIds = [...earnedBadges([...existing, ...candidates], rules), ...mileageBadges(mileage)].filter((id) => !have.has(id));
   if (badgeIds.length > 0) {
     await must(admin.from("badges_earned").upsert(badgeIds.map((badge_id) => ({ child_id: childId, badge_id })), { onConflict: "child_id,badge_id", ignoreDuplicates: true }));

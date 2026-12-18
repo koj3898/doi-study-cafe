@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { loadAllNodes, loadExtraNodes } from "@/lib/content/loader";
 import type { ConceptNode } from "@/lib/content/types";
 import { mileageBadges, nextMileage, readingMileage, stageWordMap, storyIdsOf } from "@/lib/english/mileage";
@@ -6,6 +6,8 @@ import { loadStoryBook } from "@/lib/english/story-content";
 import { storyWords } from "@/lib/english/story";
 import { englishMileageCard } from "@/lib/home/cards";
 import { loadBadges } from "@/lib/rewards/badges";
+
+vi.mock("server-only", () => ({}));
 
 const passage = (paragraphs: string[]) => ({ intro: [{ type: "passage" as const, paragraphs }], problems: [], pass: { minCorrect: 1, of: 1 } });
 const node = {
@@ -19,7 +21,7 @@ describe("읽은 단어 마일리지 (T250)", () => {
   it("영어 노드 단계마다 지문의 영어 낱말만 센다 (한글·수학 노드는 빼고)", () => {
     const map = stageWordMap([node, mathNode]);
     expect(map.get("en.e5.test.x:concept")).toBe(3);
-    expect(map.get("en.e5.test.x:reallife")).toBe(6);
+    expect(map.get("en.e5.test.x:reallife")).toBe(7);
     expect(map.has("en.e5.test.x:principle")).toBe(false);
     expect(map.has("m.e5.x:concept")).toBe(false);
   });
@@ -34,8 +36,8 @@ describe("읽은 단어 마일리지 (T250)", () => {
       { node_id: "en.e5.test.x", stage: "reallife" },
       { node_id: "en.e5.other", stage: "concept" },
     ];
-    expect(readingMileage(map, attempts, [], book)).toBe(9);
-    expect(readingMileage(map, attempts, [story.id, story.id, "en.story.none"], book)).toBe(9 + storyWords(story.text));
+    expect(readingMileage(map, attempts, [], book)).toBe(10);
+    expect(readingMileage(map, attempts, [story.id, story.id, "en.story.none"], book)).toBe(10 + storyWords(story.text));
   });
 
   it("이야기 기록에서 이야기 id 를 꺼낸다", () => {
@@ -63,5 +65,18 @@ describe("읽은 단어 마일리지 (T250)", () => {
     expect([...map.keys()].some((k) => k.startsWith("en.e5.lib."))).toBe(true);
     expect([...map.keys()].some((k) => k.includes(".news."))).toBe(true);
     expect([...map.values()].reduce((a, b) => a + b, 0)).toBeGreaterThan(10_000);
+  });
+});
+
+describe("풀이 기록 읽기 (T250, Codex 지적)", () => {
+  it("한 번에 읽는 줄 수를 넘어도 쪽마다 끝까지 읽는다", async () => {
+    const { englishAttempts } = await import("@/lib/english/mileage-server");
+    const { FakeSupabase } = await import("./fake-supabase");
+    const fake = new FakeSupabase();
+    for (let i = 0; i < 2300; i++) fake.insertRow("attempts", { child_id: "kid", node_id: `en.e5.n${i % 7}`, stage: "concept", created_at: new Date(1_800_000_000_000 + i * 1000).toISOString() });
+    fake.insertRow("attempts", { child_id: "kid", node_id: "m.e5.x", stage: "concept", created_at: new Date(1_800_000_000_000).toISOString() });
+    fake.insertRow("attempts", { child_id: "other", node_id: "en.e5.n1", stage: "concept", created_at: new Date(1_800_000_000_000).toISOString() });
+    const rows = await englishAttempts(fake as unknown as import("@supabase/supabase-js").SupabaseClient, "kid");
+    expect(rows).toHaveLength(2300);
   });
 });
