@@ -56,3 +56,19 @@ test("보호자 글 모아 보기 견본 (T155)", async ({ page }) => {
   await expect(items.first()).toContainText("스스로 점검 2 / 3");
   await page.screenshot({ path: "test-results/parent-writing.png", fullPage: true });
 });
+
+test("고전 서재: 학년 책장 5개·20편, 책을 누르면 줄거리부터 (T197)", async ({ page }) => {
+  await page.goto("/library");
+  await expect(page.getByRole("heading", { name: /고전 서재/ })).toBeVisible();
+  for (const g of ["e5", "e6", "m1", "m2", "m3"]) await expect(page.getByTestId(`shelf-${g}`).getByTestId("library-book")).toHaveCount(4);
+  const book = page.getByTestId("shelf-e5").getByTestId("library-book").filter({ hasText: "피노키오" });
+  await expect(book).toBeVisible();
+  const box = await book.boundingBox();
+  expect(box!.height).toBeGreaterThanOrEqual(48);
+  await page.screenshot({ path: "test-results/korean-library.png", fullPage: true });
+  await book.click();
+  await expect(page).toHaveURL(/\/learn\/k\.e5\.lib\.pinocchio/);
+  await page.getByRole("button", { name: "처음부터 할래" }).click();
+  await expect(page.getByRole("heading", { name: /줄거리 다시 들려주기/ })).toBeVisible();
+  await expect(page.getByText(/줄거리를 공부용으로 새로 풀어 썼어요/)).toBeVisible();
+});
