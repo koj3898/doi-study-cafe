@@ -51,6 +51,7 @@ export type HomeData = {
   /** 국어 탭: 고전 서재로 가는 카드 (T197). 서재에 책이 없으면 없다 */
   koreanLibrary?: EnglishCheckCard;
   englishLibrary?: EnglishCheckCard;
+  englishNews?: EnglishCheckCard;
   /** 국어 탭: 이달의 생각거리 카드 (T198). 생각거리가 없으면 없다 */
   koreanIssue?: EnglishCheckCard;
 };
@@ -73,6 +74,12 @@ export function englishLibraryCard(total: number, done: number): EnglishCheckCar
 export function issueCard(label: string | undefined): EnglishCheckCard | undefined {
   if (!label) return undefined;
   return { href: "/issues", icon: "🗞️", title: `이달의 생각거리 (${label})`, summary: "요즘 세상 이야기를 읽고 내 생각을 써 보자." };
+}
+
+/** 영어 탭의 이달의 영어 뉴스 카드 (T245). label: "2027년 1월" 같은 최신 묶음 달 */
+export function englishNewsCard(label: string | undefined): EnglishCheckCard | undefined {
+  if (!label) return undefined;
+  return { href: "/issues?subject=english", icon: "🗞️", title: `이달의 영어 뉴스 (${label})`, summary: "국어 생각거리와 같은 이야기를 쉬운 영어 기사로 읽어 보자." };
 }
 
 /** 소리·철자 진단 상태로 홈 카드를 만든다 (T243). 진단 전 → 진단 카드, 보충이 남으면 보충 카드, 다 끝나면 없음 */

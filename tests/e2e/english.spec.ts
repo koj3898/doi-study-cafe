@@ -62,3 +62,18 @@ test("영어 서재: 학년 책장 5개·30편, 국어 서재와 나뉘고 책�
   await expect(page.getByRole("heading", { name: /The Ugly Duckling \(Story\)/ })).toBeVisible();
   await expect(page.getByText(/쉬운 영어로 새로 풀어 썼어요/)).toBeVisible();
 });
+
+test("이달의 영어 뉴스: 국어 생각거리와 나뉘고, 달마다 초등·중등 두 편, 누르면 기사부터 (T245)", async ({ page }) => {
+  await page.goto("/issues?subject=english");
+  await expect(page.getByRole("heading", { name: /이달의 영어 뉴스/ })).toBeVisible();
+  const jan = page.getByTestId("issue-bundle-2027-01");
+  await expect(jan.getByTestId("issue-card")).toHaveCount(2);
+  const card = jan.getByTestId("issue-card").filter({ hasText: "Phones in Class" });
+  await expect(card).toBeVisible();
+  expect((await card.boundingBox())!.height).toBeGreaterThanOrEqual(48);
+  await page.screenshot({ path: "test-results/english-news.png", fullPage: true });
+  await card.click();
+  await expect(page).toHaveURL(/\/learn\/en\.e5\.news\.2027-01/);
+  await page.getByRole("button", { name: "처음부터 할래" }).click();
+  await expect(page.getByText(/작성일 \d{4}-\d{2}-\d{2}/)).toBeVisible();
+});
