@@ -101,8 +101,8 @@ const EXPECTED: Record<string, unknown> = {
     "He has ridden a horse."
   ],
   "en.m2.ever.pp/g2-2": [
-    "I have broken my arm.",
-    "We have done our homework."
+    "I have flown a kite.",
+    "We have seen that movie twice."
   ],
   "en.m2.ever.pp/g2-3": [
     "I have read",
@@ -113,7 +113,7 @@ const EXPECTED: Record<string, unknown> = {
     "독수리"
   ],
   "en.m2.ever.pp/g3-2": [
-    "lost"
+    "known"
   ],
   "en.m2.ever.pp/g3-3": [
     "She",
@@ -173,10 +173,10 @@ const EXPECTED: Record<string, unknown> = {
     "since"
   ],
   "en.m2.ever.perfect/d1": [
-    "엄마는 시장에 가서 지금 여기 없다."
+    "지금까지 한 번이라도"
   ],
   "en.m2.ever.perfect/d2": [
-    "I have been to London."
+    "I have never flown in a plane."
   ],
   "en.m2.ever.perfect/g1-1": [
     "for – since"
@@ -235,7 +235,7 @@ const EXPECTED: Record<string, unknown> = {
     "Last year, in Ulsan. It was amazing!"
   ],
   "en.m2.ever.talk/p2": [
-    "When did you go there?"
+    "When did you visit it?"
   ],
   "en.m2.ever.talk/r1": [
     "뉴질랜드"
@@ -292,7 +292,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.m2.ever.talk/g2-2": [
     "B: Yes, I did.",
-    "A: When have you gone there?"
+    "A: When have you visited it?"
   ],
   "en.m2.ever.talk/g2-3": [
     "설악산은 세 번 올랐다."
@@ -410,7 +410,7 @@ const EXPECTED: Record<string, unknown> = {
     "Where did you see it?"
   ],
   "en.m2.ut.ever/r1-14": [
-    "They have finished their work."
+    "They have visited Jeju twice."
   ],
   "en.m2.ut.ever/r1-15": [
     "I have known him for years.",
@@ -431,13 +431,13 @@ const EXPECTED: Record<string, unknown> = {
     "hasn't"
   ],
   "en.m2.ut.ever/r1-20": [
-    "미나는 지금 도서관에 가 있다."
+    "미나는 도서관에 여러 번 가 본 적이 있다."
   ],
   "en.m2.ut.ever/r1-21": [
     "She has lived in Canada for three years."
   ],
   "en.m2.ut.ever/r1-22": [
-    "I lost my umbrella, and I still don't have it."
+    "I was born in Busan, and I still live there."
   ],
   "en.m2.ut.ever/r1-23": [
     "A: Have you ever ridden a camel?",
@@ -617,8 +617,7 @@ const EXPECTED: Record<string, unknown> = {
     "How many times have you played them?"
   ],
   "en.m2.ut.ever/r3-14": [
-    "I have gone to the museum.",
-    "I have been to the museum."
+    "I have seen the movie twice."
   ],
   "en.m2.ut.ever/r3-15": [
     "I've lived here ___ 2018.",

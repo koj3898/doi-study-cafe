@@ -16,7 +16,7 @@
 
 - 개념 노드 6단계 3·3·3·5·2·2문항, 영재 3층 × 3문항, 오개념 7개(`en-mevr-*`, feedback.json).
 - 과거분사는 과거형과 가려 쓰기, -ed 세 소리(/t/·/d/·/ɪd/)를 함께 다룬다.
-- 현재완료는 경험(ever, never, ~ times)과 계속(for/since)만 다룬다. 완료·결과 용법은 중3 이후로 미뤘다.
+- 현재완료는 경험(ever, never, ~ times)과 계속(for/since)만 다룬다. 완료·결과 용법(have lost, have gone to 등)은 중3 이후로 미뤄 이 단원 문제에 넣지 않았다(PR 260 Codex P1 반영).
 - 현재완료와 과거형 고르기는 yesterday·ago·for·since 같은 때 말로 답이 하나가 되게 했다.
 - 대화 노드는 Yes, I have. 짧은 대답과, 자세한 때는 과거형(When did you ~?)으로 묻기를 다룬다.
 - 단원 평가 `en.m2.ut.ever`: 3회 × 25문항, 회마다 듣기. 올림피아드는 기간 계산과 단서 짝짓기.
