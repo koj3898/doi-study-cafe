@@ -24,6 +24,20 @@ export function monthLabel(month: string): string {
   return `${y}년 ${Number(m)}월`;
 }
 
+/** 이 규칙(그달 1일부터 보이기)을 만들기 전에 이미 올라간 마지막 달. 이 달까지는 날짜와 관계없이 보인다 */
+export const PUBLISHED_BEFORE_RULE = "2027-02";
+
+/** 한국 시간 기준 지금 달 "YYYY-MM" */
+export function currentMonthKst(now: Date): string {
+  const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+  return `${kst.getUTCFullYear()}-${String(kst.getUTCMonth() + 1).padStart(2, "0")}`;
+}
+
+/** 미리 만든 묶음은 그달 1일(한국 시간)부터 보인다 (보호자 결정 2026-12-18) */
+export function isPublished(month: string, now: Date): boolean {
+  return month <= PUBLISHED_BEFORE_RULE || month <= currentMonthKst(now);
+}
+
 /** 발행 달에서 12개월이 넘게 지났는지 (예: 2027-01 묶음은 2028-02 부터 안내를 붙인다) */
 export function isStale(month: string, now: Date): boolean {
   const [y, m] = month.split("-").map(Number);
@@ -41,7 +55,7 @@ export function issueBundles(nodes: ConceptNode[], now: Date, progress: NodeProg
   const months = new Map<string, Issue[]>();
   for (const n of nodes) {
     const month = issueMonth(n.id);
-    if (!month) continue;
+    if (!month || !isPublished(month, now)) continue;
     const p = byId.get(n.id);
     const state: IssueState = p?.status === "mastered" || p?.status === "review" ? "done" : hasStarted(p, n) ? "reading" : "new";
     const href = state === "reading" && p && p.currentStage !== "concept" ? `/learn/${n.id}?stage=${p.currentStage}` : `/learn/${n.id}`;
