@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ConceptNode } from "@/lib/content/types";
 import { newProgress } from "@/lib/engine/mastery";
 import { issueCard } from "@/lib/home/cards";
-import { isStale, issueBundles, issueMonth, monthLabel } from "@/lib/issues/monthly";
+import { currentMonthKst, isPublished, isStale, issueBundles, issueMonth, monthLabel } from "@/lib/issues/monthly";
 
 const node = (id: string, grade: ConceptNode["grade"]): ConceptNode =>
   ({ id, version: "0.1", subject: "korean", grade, domain: "reading", kind: "theme", title: id, summary: "요약", prerequisites: [], estimatedMinutes: 30, stages: {} }) as unknown as ConceptNode;
@@ -31,6 +31,19 @@ describe("이달의 생각거리 (T198)", () => {
       ["elementary", "reading", "/learn/k.e5.issue.2027-01?stage=apply"],
       ["middle", "new", "/learn/k.m1.issue.2027-01"],
     ]);
+  });
+
+  it("미리 만든 묶음은 그달 1일(한국 시간)부터 보이고, 이미 올라간 2027년 1·2월호는 늘 보인다", () => {
+    expect(currentMonthKst(new Date("2027-02-28T14:59:00Z"))).toBe("2027-02");
+    expect(currentMonthKst(new Date("2027-02-28T15:00:00Z"))).toBe("2027-03");
+    const dec = new Date("2026-12-18T12:00:00Z");
+    expect(isPublished("2027-01", dec)).toBe(true);
+    expect(isPublished("2027-02", dec)).toBe(true);
+    expect(isPublished("2027-03", dec)).toBe(false);
+    const nodes = ["2027-01", "2027-02", "2027-03", "2027-12"].flatMap((m) => [node(`k.e5.issue.${m}`, "e5"), node(`k.m1.issue.${m}`, "m1")]);
+    expect(issueBundles(nodes, dec).map((b) => b.month)).toEqual(["2027-02", "2027-01"]);
+    expect(issueBundles(nodes, new Date("2027-02-28T15:00:00Z")).map((b) => b.month)).toEqual(["2027-03", "2027-02", "2027-01"]);
+    expect(issueBundles(nodes, new Date("2027-12-01T00:00:00Z"))[0].month).toBe("2027-12");
   });
 
   it("홈 국어 탭 카드는 최신 묶음이 있을 때만", () => {
