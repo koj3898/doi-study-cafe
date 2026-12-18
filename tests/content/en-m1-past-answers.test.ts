@@ -115,7 +115,8 @@ const EXPECTED: Record<string, unknown> = {
     "Mia went to the park, met a friend, and bought ice cream."
   ],
   "en.m1.past.verbs/g3-2": [
-    "Tom wrote a letter."
+    "Tom wrote a letter.",
+    "Tom wrote a letter yesterday."
   ],
   "en.m1.past.verbs/g3-3": [
     "I",
