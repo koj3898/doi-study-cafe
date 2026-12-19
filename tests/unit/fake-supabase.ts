@@ -25,6 +25,8 @@ class Query implements PromiseLike<Result> {
   private payload: Row | Row[] | null = null;
   private orderBy: { col: string; asc: boolean } | null = null;
   private lim: number | null = null;
+  private prefixes: [string, string][] = [];
+  private window: [number, number] | null = null;
   private single = false;
   private defaultToNull = true;
 
@@ -66,6 +68,15 @@ class Query implements PromiseLike<Result> {
     this.orderBy = { col, asc: opts.ascending };
     return this;
   }
+  /** "en.%" 처럼 끝이 % 인 앞부분 맞추기만 흉내 낸다 */
+  like(col: string, pattern: string) {
+    this.prefixes.push([col, pattern.replace(/%$/, "")]);
+    return this;
+  }
+  range(from: number, to: number) {
+    this.window = [from, to];
+    return this;
+  }
   limit(n: number) {
     this.lim = n;
     return this;
@@ -79,7 +90,7 @@ class Query implements PromiseLike<Result> {
     if (this.db.failOn === `${this.op}:${this.table}`) return { data: null, error: new Error("fail") };
     const rows = (this.db.tables[this.table] ??= []);
     const match = (r: Row) =>
-      this.filters.every(([c, v]) => r[c] === v) && this.ranges.every(([c, v]) => String(r[c]) >= String(v));
+      this.filters.every(([c, v]) => r[c] === v) && this.ranges.every(([c, v]) => String(r[c]) >= String(v)) && this.prefixes.every(([c, v]) => String(r[c]).startsWith(v));
     if (this.op === "insert") {
       this.db.insertRow(this.table, this.payload as Row);
       return { data: null, error: null };
@@ -112,6 +123,7 @@ class Query implements PromiseLike<Result> {
       out = [...out].sort((a, b) => (String(a[col]) < String(b[col]) ? -1 : 1) * (asc ? 1 : -1));
     }
     if (this.lim !== null) out = out.slice(0, this.lim);
+    if (this.window) out = out.slice(this.window[0], this.window[1] + 1);
     return { data: this.single ? (out[0] ?? null) : out, error: null };
   }
 

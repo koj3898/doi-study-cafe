@@ -2,6 +2,10 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { giftedStage, type AttemptStage, type ConceptNode } from "@/lib/content/types";
 import { loadChallenges } from "@/lib/content/challenges";
+import { mileageBadges, readingMileage, stageWordMap, storyIdsOf } from "@/lib/english/mileage";
+import { englishAttempts } from "@/lib/english/mileage-server";
+import { STORY_TEST_ID } from "@/lib/english/story";
+import { loadStoryBook } from "@/lib/english/story-content";
 import { loadBadges, type BadgeDef } from "./badges";
 import { levelFromXp, type LevelInfo } from "./level";
 import { balance, deservedEvents, earnedBadges, selectNewEvents, type AttemptLite, type PassRule, type PointEvent, type ProgressLite } from "./points";
@@ -57,7 +61,10 @@ export async function syncRewards(admin: SupabaseClient, childId: string, nodes:
 
   const have = new Set(badgesHave.map((b) => b.badge_id));
   const rules = challenges.map((c) => ({ id: c.id, badgeId: c.badge.id, problemIds: c.problems.map((p) => p.id) }));
-  const badgeIds = earnedBadges([...existing, ...candidates], rules).filter((id) => !have.has(id));
+  // 읽은 단어 마일리지 배지 (T250): 푼 영어 단계의 지문 + 들은 매일 3분 영어 이야기
+  // 풀이 기록이 많아도 끝까지 읽도록 쪽마다 나눠 읽는다
+  const mileage = readingMileage(stageWordMap(nodes), await englishAttempts(admin, childId), storyIdsOf(await storyRows(admin, childId)), loadStoryBook());
+  const badgeIds = [...earnedBadges([...existing, ...candidates], rules), ...mileageBadges(mileage)].filter((id) => !have.has(id));
   if (badgeIds.length > 0) {
     await must(admin.from("badges_earned").upsert(badgeIds.map((badge_id) => ({ child_id: childId, badge_id })), { onConflict: "child_id,badge_id", ignoreDuplicates: true }));
   }
@@ -73,6 +80,12 @@ export async function syncRewards(admin: SupabaseClient, childId: string, nodes:
     levelAfter: levelFromXp(before + plus(fresh)),
     newBadges: defs.filter((d) => badgeIds.includes(d.id)),
   };
+}
+
+/** 매일 3분 영어 이야기 기록 (T249). 못 읽으면 없는 것으로 본다 (마일리지 배지만 늦어진다) */
+async function storyRows(client: SupabaseClient, childId: string): Promise<{ items: unknown }[]> {
+  const { data, error } = await client.from("unit_test_results").select("items").eq("child_id", childId).eq("test_id", STORY_TEST_ID);
+  return error ? [] : ((data ?? []) as { items: unknown }[]);
 }
 
 /** 레벨·잔액 (읽기 권한만 있으면 됨) */
