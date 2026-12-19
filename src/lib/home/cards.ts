@@ -53,6 +53,8 @@ export type HomeData = {
   englishStory?: EnglishCheckCard;
   /** 영어 탭: 읽은 단어 마일리지 (T250). 내 기록만 */
   englishMileage?: EnglishCheckCard;
+  /** 영어 탭: 실제 사람과 연결하지 않는 가상 펜팔 (T251) */
+  englishPenpal?: EnglishCheckCard;
   /** 국어 탭: 고전 서재로 가는 카드 (T197). 서재에 책이 없으면 없다 */
   koreanLibrary?: EnglishCheckCard;
   englishLibrary?: EnglishCheckCard;
@@ -115,6 +117,13 @@ export function englishMileageCard(total: number): EnglishCheckCard {
   const summary = total === 0 ? "영어 글을 읽고 문제를 풀면 읽은 단어가 쌓여요." : next ? `다음 배지(${n(next.at)}단어)까지 ${n(next.at - total)}단어` : "단어 배지를 모두 모았어요!";
   return { href: "/rewards", icon: "📖", title: `읽은 영어 ${n(total)}단어`, summary };
 }
+
+export const englishPenpalCard = (sent: number): EnglishCheckCard => ({
+  href: "/english/penpal",
+  icon: "💌",
+  title: "가상 펜팔 친구",
+  summary: sent > 0 ? `영어 편지 ${sent}편을 보냈어요. 다음 답장이 왔어!` : "이야기 속 친구에게 안전한 영어 편지를 써 보자.",
+});
 
 /** 추천 결과를 카드로. 빈 칸과 콘텐츠에 없는 노드는 숨긴다. 순서: 새 개념 · 복습 · 도전 */
 export function buildCards(plan: TodayPlan, nodes: ConceptNode[]): HomeCard[] {
