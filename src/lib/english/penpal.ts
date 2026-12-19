@@ -13,41 +13,7 @@ export type PenpalLetter = {
 };
 
 export type Penpal = { id: string; name: string; place: string; emoji: string; level: "e5" | "e6" | "m1" | "m2" | "m3"; letters: PenpalLetter[] };
-
-const letters = (name: string, place: string): PenpalLetter[] => [
-  {
-    title: "Hello from my town!",
-    from: `Hi! I'm ${name}. I live in ${place}. I like drawing, music, and finding small surprises on my way home. What do you enjoy?`,
-    text: "Write a short hello. Tell me two things you like. Use only a nickname—never share your full name, school, address, photo, or contact information.",
-    prompt: "Say hello and write two things you like.",
-    starters: ["Hi! You can call me ...", "I like ...", "I also enjoy ..."],
-    reply: "That sounds fun! I wrote your favorite things in my friendship notebook. We already have something interesting to talk about.",
-  },
-  {
-    title: "A small adventure",
-    from: `Yesterday I found a tiny painted stone near a tree. It looked like a smiling moon. I left it there so another person could find it. What small thing made you smile recently?`,
-    text: "Tell a small story in two or more sentences. Do not write a real person's full name or a place that identifies you.",
-    prompt: "Tell me about a small thing that made you smile.",
-    starters: ["Recently, I ...", "It made me smile because ...", "After that, ..."],
-    reply: "I could picture that moment while reading your letter. Small happy moments can become wonderful stories.",
-  },
-  {
-    title: "Let's plan a day",
-    from: "Imagine that we can visit a museum, a park, or a market in a storybook town. We have one afternoon. Where should we go, and what should we do there?",
-    text: "Choose one place and explain your plan. This is an imaginary trip, so do not share a real meeting place or contact information.",
-    prompt: "Choose a place and explain your imaginary afternoon plan.",
-    starters: ["Let's go to ...", "First, we can ...", "Then, we will ..."],
-    reply: "Great plan! I packed a storybook map and a pencil. Your reasons helped me understand why that place would be fun.",
-  },
-];
-
-export const PENPALS: Penpal[] = [
-  { id: "milo", name: "Milo", place: "Wellington, New Zealand", emoji: "🐦", level: "e5", letters: letters("Milo", "Wellington, New Zealand") },
-  { id: "lucy", name: "Lucy", place: "Edinburgh, Scotland", emoji: "🦊", level: "e6", letters: letters("Lucy", "Edinburgh, Scotland") },
-  { id: "sam", name: "Sam", place: "Toronto, Canada", emoji: "🦫", level: "m1", letters: letters("Sam", "Toronto, Canada") },
-  { id: "maya", name: "Maya", place: "Nairobi, Kenya", emoji: "🦒", level: "m2", letters: letters("Maya", "Nairobi, Kenya") },
-  { id: "leo", name: "Leo", place: "Valparaíso, Chile", emoji: "🐧", level: "m3", letters: letters("Leo", "Valparaíso, Chile") },
-];
+export type PenpalBook = { id: string; pals: Penpal[] };
 
 const gradeOrder: Grade[] = ["e4", "e5", "e6", "m1", "m2", "m3", "h1", "h2", "h3"];
 
@@ -56,7 +22,19 @@ export function penpalLevel(grades: Grade[]): Penpal["level"] {
   return (gradeOrder[Math.min(best, gradeOrder.indexOf("m3"))] as Penpal["level"]) || "e5";
 }
 
-export const penpalFor = (id: string | undefined, level: Penpal["level"]) => PENPALS.find((p) => p.id === id) ?? PENPALS.find((p) => p.level === level) ?? PENPALS[0]!;
+export const penpalFor = (pals: Penpal[], id: string | undefined, level: Penpal["level"]) => pals.find((p) => p.id === id) ?? pals.find((p) => p.level === level) ?? pals[0]!;
+
+export function penpalIssues(book: PenpalBook): string[] {
+  const issues: string[] = [];
+  if (book.pals.length !== 5) issues.push("학년별 친구 5명이 필요해요");
+  for (const pal of book.pals) {
+    if (pal.letters.length !== 3) issues.push(`${pal.id}: 편지 3편이 필요해요`);
+    for (const [i, letter] of pal.letters.entries()) {
+      if (!letter.title || !letter.from || !letter.text || !letter.prompt || !letter.reply || letter.starters.length < 2) issues.push(`${pal.id}:${i}: 편지 내용이 비었어요`);
+    }
+  }
+  return issues;
+}
 
 export type PenpalSaved = { pal: string; letter: number; text: string; day: string };
 

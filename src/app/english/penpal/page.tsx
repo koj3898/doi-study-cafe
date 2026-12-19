@@ -7,6 +7,7 @@ import { getCurrentProfile } from "@/lib/auth/session";
 import { loadAllNodes } from "@/lib/content/loader";
 import { isSupabaseConfigured } from "@/lib/db/env";
 import { nextLetter, penpalFor, penpalLevel } from "@/lib/english/penpal";
+import { loadPenpalBook } from "@/lib/english/penpal-content";
 import { loadPenpalRows } from "@/lib/english/penpal-server";
 import { loadProgress } from "@/lib/progress/supabase-store";
 
@@ -28,6 +29,7 @@ async function Loader({ searchParams }: Pick<PageProps<"/english/penpal">, "sear
   const learnedIds = new Set(progress.filter((p) => p.status === "mastered" || p.status === "review").map((p) => p.nodeId));
   const learned = nodes.filter((n) => learnedIds.has(n.id));
   const requested = (await searchParams).pal;
-  const pal = penpalFor(typeof requested === "string" ? requested : undefined, penpalLevel(learned.map((n) => n.grade)));
-  return <PenpalSession pal={pal} letterIndex={nextLetter(pal, rows)} saved={rows} submit={submitPenpalLetter} />;
+  const pal = penpalFor(loadPenpalBook().pals, typeof requested === "string" ? requested : undefined, penpalLevel(learned.map((n) => n.grade)));
+  const letterIndex = nextLetter(pal, rows);
+  return <PenpalSession key={`${pal.id}:${letterIndex}`} pal={pal} letterIndex={letterIndex} saved={rows} submit={submitPenpalLetter} />;
 }

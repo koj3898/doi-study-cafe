@@ -3,7 +3,8 @@
 import { getCurrentProfile } from "@/lib/auth/session";
 import { createServiceClient } from "@/lib/db/server";
 import { dayKey } from "@/lib/english/daily";
-import { PENPAL_TEST_ID, PENPALS, validLetter } from "@/lib/english/penpal";
+import { PENPAL_TEST_ID, validLetter } from "@/lib/english/penpal";
+import { loadPenpalBook } from "@/lib/english/penpal-content";
 import { loadPenpalRows } from "@/lib/english/penpal-server";
 
 export type PenpalSubmit = { status: "locked" | "invalid" } | { status: "done"; reply: string };
@@ -11,7 +12,7 @@ export type PenpalSubmit = { status: "locked" | "invalid" } | { status: "done"; 
 export async function submitPenpalLetter(palId: string, letter: number, text: string): Promise<PenpalSubmit> {
   const me = await getCurrentProfile();
   if (!me || me.profile.role !== "child" || typeof text !== "string") return { status: "locked" };
-  const pal = PENPALS.find((p) => p.id === palId);
+  const pal = loadPenpalBook().pals.find((p) => p.id === palId);
   if (!pal) return { status: "locked" };
   const saved = await loadPenpalRows(me.client, me.profile.id);
   if (!validLetter(pal, letter, text, saved)) return { status: "invalid" };

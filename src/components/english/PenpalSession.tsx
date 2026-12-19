@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { PenpalSubmit } from "@/app/actions/penpal";
 import { BigButton } from "@/components/ui/BigButton";
@@ -13,6 +14,7 @@ export function PenpalSession({ pal, letterIndex, saved, submit }: { pal: Penpal
   const [reply, setReply] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
+  const router = useRouter();
   const letter = pal.letters[letterIndex];
   const done = saved.filter((s) => s.pal === pal.id).length;
 
@@ -60,18 +62,18 @@ export function PenpalSession({ pal, letterIndex, saved, submit }: { pal: Penpal
         {reply ? (
           <Card className="flex flex-col gap-3 border-2 border-success bg-success-soft" data-testid="penpal-reply">
             <h2 className="text-2xl font-bold">💌 {pal.name}의 답장</h2>
-            <p className="text-2xl leading-relaxed" lang="en">{reply}</p>
-            <Link href={`/english/penpal?pal=${pal.id}`} className="mt-2 flex min-h-14 items-center justify-center rounded-full bg-brand px-7 text-xl font-bold text-white">다음 편지 보기</Link>
+            <div className="flex items-start gap-3"><p className="flex-1 text-2xl leading-relaxed" lang="en">{reply}</p><ListenButton text={reply} lang="en" /></div>
+            <button type="button" onClick={() => router.refresh()} className="mt-2 flex min-h-14 items-center justify-center rounded-full bg-brand px-7 text-xl font-bold text-white">다음 편지 보기</button>
           </Card>
         ) : (
           <Card className="flex flex-col gap-4">
             <h2 className="text-2xl font-bold">✍️ My letter</h2>
-            <p className="text-xl font-semibold" lang="en">{letter.prompt}</p>
+            <div className="flex items-start gap-3"><p className="flex-1 text-xl font-semibold" lang="en">{letter.prompt}</p><ListenButton text={letter.prompt} lang="en" /></div>
             <ul className="flex flex-wrap gap-2" aria-label="문장 시작 도움">
               {letter.starters.map((s) => <li key={s}><button type="button" onClick={() => setText((v) => `${v}${v ? "\n" : ""}${s}`)} className="min-h-12 rounded-full border-2 border-line bg-white px-4 text-lg" lang="en">{s}</button></li>)}
             </ul>
             <textarea value={text} onChange={(e) => setText(e.target.value)} maxLength={800} rows={7} lang="en" aria-label="영어 편지" className="w-full rounded-2xl border-2 border-line p-4 text-xl leading-relaxed" placeholder="Write 2 or more sentences." />
-            <div className="flex flex-wrap justify-between gap-2 text-base text-ink-soft">
+            <div className="flex flex-wrap justify-between gap-2 text-lg text-ink-soft">
               <span>20~800자 · 점수를 매기지 않아요.</span><span>{[...text].length} / 800</span>
             </div>
             <aside className="rounded-xl bg-retry-soft p-4 text-lg">🔒 전체 이름, 학교, 주소, 사진, 연락처는 쓰지 마세요. 별명과 상상 속 장소를 써도 좋아요.</aside>
