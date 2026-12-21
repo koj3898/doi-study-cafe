@@ -55,6 +55,8 @@ export type HomeData = {
   englishMileage?: EnglishCheckCard;
   /** 영어 탭: 실제 사람과 연결하지 않는 가상 펜팔 (T251) */
   englishPenpal?: EnglishCheckCard;
+  /** 영어 탭: 준비된 일상 상황 듣고 말하기 (T246) */
+  englishDialogue?: EnglishCheckCard;
   /** 국어 탭: 고전 서재로 가는 카드 (T197). 서재에 책이 없으면 없다 */
   koreanLibrary?: EnglishCheckCard;
   englishLibrary?: EnglishCheckCard;
@@ -123,6 +125,13 @@ export const englishPenpalCard = (sent: number): EnglishCheckCard => ({
   icon: "💌",
   title: "가상 펜팔 친구",
   summary: sent > 0 ? `영어 편지 ${sent}편을 보냈어요. 다음 답장이 왔어!` : "이야기 속 친구에게 안전한 영어 편지를 써 보자.",
+});
+
+export const englishDialogueCard = (): EnglishCheckCard => ({
+  href: "/english/dialogue",
+  icon: "🗣️",
+  title: "상황 영어 대화",
+  summary: "카페·길 찾기·모둠 활동 같은 상황에서 듣고 자연스럽게 대답해 보자.",
 });
 
 /** 추천 결과를 카드로. 빈 칸과 콘텐츠에 없는 노드는 숨긴다. 순서: 새 개념 · 복습 · 도전 */

@@ -127,6 +127,7 @@ function HomeScreenBody({ data, together = false }: { data: HomeData; together?:
         [
           [data.englishCheck, "english-check-card"],
           [data.englishDaily, "english-daily-card"],
+          [data.englishDialogue, "english-dialogue-card"],
           [data.englishStory, "english-story-card"],
           [data.englishNews, "english-news-card"],
           [data.englishLibrary, "english-library-card"],
