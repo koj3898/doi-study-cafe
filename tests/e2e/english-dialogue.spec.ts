@@ -1,5 +1,13 @@
 import { expect, test } from "@playwright/test";
 
+test("개발 경로에서 고른 상황을 연다 (T246)", async ({ page }) => {
+  await page.goto("/dev/english-dialogue");
+  await page.getByRole("link", { name: /도서관 찾기/ }).click();
+
+  await expect(page).toHaveURL(/id=en\.dialogue\.e5\.directions/);
+  await expect(page.getByRole("heading", { name: "도서관 찾기" })).toBeVisible();
+});
+
 test("상황 영어 대화: 세 차례 자연스러운 답을 고르고 따라 말한다 (T246)", async ({ page }) => {
   await page.goto("/dev/english-dialogue");
   await expect(page.getByRole("heading", { name: /상황 영어 대화/ })).toBeVisible();

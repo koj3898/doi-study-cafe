@@ -17,13 +17,13 @@ export default function DialoguePage({ searchParams }: PageProps<"/english/dialo
 
 async function Loader({ searchParams }: Pick<PageProps<"/english/dialogue">, "searchParams">) {
   await connection();
-  if (!isSupabaseConfigured()) redirect("/dev/english-dialogue");
+  const requested = (await searchParams).id;
+  const id = typeof requested === "string" ? requested : undefined;
+  if (!isSupabaseConfigured()) redirect(`/dev/english-dialogue${id ? `?id=${encodeURIComponent(id)}` : ""}`);
   const me = await getCurrentProfile();
   if (!me) redirect("/login");
   if (me.profile.role !== "child") redirect("/parent");
   const state = await loadStoryState(me.client, me.profile.id, loadAllNodes());
-  const requested = (await searchParams).id;
-  const id = typeof requested === "string" ? requested : undefined;
   const book = loadDialogueBook();
   const dialogue = dialogueFor(book, state.level, id);
   return <DialogueSession key={dialogue.id} dialogue={dialogue} choices={dialoguesFor(book, state.level)} />;
