@@ -22,7 +22,8 @@ export async function submitPenpalLetter(palId: string, letter: number, text: st
     round: letter + 1,
     score: 100,
     correct: 1,
-    items: [{ pal: pal.id, letter, text: text.trim(), day: dayKey(new Date()), level: "basic", correct: true, answered: true }],
+    // 아이가 쓴 자유 글에는 개인 정보가 섞일 수 있으므로 본문은 저장하지 않고 완료 사실만 남긴다.
+    items: [{ pal: pal.id, letter, chars: [...text.trim()].length, day: dayKey(new Date()), level: "basic", correct: true, answered: true }],
   });
   return error ? { status: "locked" } : { status: "done", reply: pal.letters[letter]!.reply };
 }

@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/Card";
 import { ListenButton, ReadModeProvider } from "@/components/ui/ListenButton";
 import type { Penpal, PenpalSaved } from "@/lib/english/penpal";
 
-export function PenpalSession({ pal, letterIndex, saved, submit }: { pal: Penpal; letterIndex: number; saved: PenpalSaved[]; submit: (pal: string, letter: number, text: string) => Promise<PenpalSubmit> }) {
+export function PenpalSession({ pal, pals, letterIndex, saved, submit }: { pal: Penpal; pals: Penpal[]; letterIndex: number; saved: PenpalSaved[]; submit: (pal: string, letter: number, text: string) => Promise<PenpalSubmit> }) {
   const [text, setText] = useState("");
   const [reply, setReply] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -33,7 +33,14 @@ export function PenpalSession({ pal, letterIndex, saved, submit }: { pal: Penpal
         <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-6 p-8 text-center" data-testid="penpal-complete">
           <div className="text-7xl" aria-hidden="true">💌</div>
           <h1 className="text-3xl font-bold">{pal.name}와 편지 세 편을 주고받았어!</h1>
-          <p className="text-xl">배운 영어로 생각을 전했어. 다른 학년 친구의 편지도 읽어 볼 수 있어.</p>
+          <p className="text-xl">배운 영어로 생각을 전했어. 다른 이야기 속 친구도 만나 볼까?</p>
+          <nav aria-label="다른 가상 펜팔" className="flex flex-wrap justify-center gap-3">
+            {pals.filter((p) => p.id !== pal.id).map((p) => (
+              <Link key={p.id} href={`/english/penpal?pal=${p.id}`} className="flex min-h-14 items-center gap-2 rounded-full border-2 border-line bg-white px-5 text-xl font-semibold">
+                <span aria-hidden="true">{p.emoji}</span> {p.name} · {p.level.toUpperCase()}
+              </Link>
+            ))}
+          </nav>
           <Link href="/?subject=english" className="flex min-h-14 items-center rounded-full bg-brand px-8 text-xl font-bold text-white">영어 홈으로</Link>
         </main>
       </ReadModeProvider>

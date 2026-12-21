@@ -29,7 +29,8 @@ async function Loader({ searchParams }: Pick<PageProps<"/english/penpal">, "sear
   const learnedIds = new Set(progress.filter((p) => p.status === "mastered" || p.status === "review").map((p) => p.nodeId));
   const learned = nodes.filter((n) => learnedIds.has(n.id));
   const requested = (await searchParams).pal;
-  const pal = penpalFor(loadPenpalBook().pals, typeof requested === "string" ? requested : undefined, penpalLevel(learned.map((n) => n.grade)));
+  const pals = loadPenpalBook().pals;
+  const pal = penpalFor(pals, typeof requested === "string" ? requested : undefined, penpalLevel(learned.map((n) => n.grade)));
   const letterIndex = nextLetter(pal, rows);
-  return <PenpalSession key={`${pal.id}:${letterIndex}`} pal={pal} letterIndex={letterIndex} saved={rows} submit={submitPenpalLetter} />;
+  return <PenpalSession key={`${pal.id}:${letterIndex}`} pal={pal} pals={pals} letterIndex={letterIndex} saved={rows} submit={submitPenpalLetter} />;
 }

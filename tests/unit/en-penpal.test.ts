@@ -20,7 +20,7 @@ describe("T251 가상 펜팔", () => {
   });
 
   it("저장 기록을 정리하고 같은 편지를 두 번 세지 않는다", () => {
-    const rows = [{ items: [{ pal: "milo", letter: 0, text: "Hello, I like music and books.", day: "2026-12-18" }] }, { items: [{ pal: "milo", letter: 0, text: "duplicate", day: "2026-12-18" }] }];
+    const rows = [{ items: [{ pal: "milo", letter: 0, day: "2026-12-18" }] }, { items: [{ pal: "milo", letter: 0, day: "2026-12-18" }] }];
     const saved = savedLetters(rows);
     expect(saved).toHaveLength(1);
     expect(nextLetter(pals[0]!, saved)).toBe(1);
@@ -32,7 +32,7 @@ describe("T251 가상 펜팔", () => {
     const text = "Hello! I like music and drawing.";
     expect(validLetter(p, 0, text, [])).toBe(true);
     expect(validLetter(p, 1, text, [])).toBe(false);
-    const saved = [{ pal: p.id, letter: 0, text, day: "2026-12-18" }];
+    const saved = [{ pal: p.id, letter: 0, day: "2026-12-18" }];
     expect(validLetter(p, 0, text, saved)).toBe(false);
     expect(validLetter(p, 1, text, saved)).toBe(true);
     expect(validLetter(p, 1, "too short", saved)).toBe(false);

@@ -36,7 +36,8 @@ export function penpalIssues(book: PenpalBook): string[] {
   return issues;
 }
 
-export type PenpalSaved = { pal: string; letter: number; text: string; day: string };
+/** 진행 기록만 남긴다. 아이가 쓴 편지 본문은 저장하지 않는다. */
+export type PenpalSaved = { pal: string; letter: number; day: string };
 
 export function savedLetters(rows: { items: unknown }[]): PenpalSaved[] {
   const out = new Map<string, PenpalSaved>();
@@ -44,7 +45,7 @@ export function savedLetters(rows: { items: unknown }[]): PenpalSaved[] {
     if (!Array.isArray(row.items)) continue;
     for (const raw of row.items) {
       const item = raw as Partial<PenpalSaved>;
-      if (typeof item.pal !== "string" || !Number.isInteger(item.letter) || typeof item.text !== "string" || typeof item.day !== "string") continue;
+      if (typeof item.pal !== "string" || !Number.isInteger(item.letter) || typeof item.day !== "string") continue;
       const saved = item as PenpalSaved;
       out.set(`${saved.pal}:${saved.letter}`, saved);
     }
