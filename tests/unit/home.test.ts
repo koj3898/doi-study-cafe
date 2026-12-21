@@ -3,7 +3,7 @@ import { loadAllNodes } from "@/lib/content/loader";
 import type { ConceptNode } from "@/lib/content/types";
 import { childAuthEmail, childAuthPassword, isAllowedParentEmail, isValidPin, nicknameError, normalizeNickname } from "@/lib/auth/accounts";
 import { newProgress } from "@/lib/engine/mastery";
-import { buildCards, buildChoices, cardHref, chooseNode, moveCard } from "@/lib/home/cards";
+import { buildCards, buildChoices, cardHref, chooseNode, englishStemCard, moveCard } from "@/lib/home/cards";
 import { fixtureHomeData } from "@/lib/home/fixtures";
 import { vocative } from "@/lib/home/greeting";
 import { localDay, streakDays } from "@/lib/home/streak";
@@ -59,6 +59,10 @@ describe("홈 카드", () => {
       ["challenge", "a"],
     ]);
     expect(buildCards({ review: "zz" }, nodes)).toEqual([]);
+  });
+  it("수학·과학 영어 카드는 점수 없는 미니 수업으로 연결한다 (T248)", () => {
+    expect(englishStemCard.href).toBe("/english/stem");
+    expect(englishStemCard.summary).toContain("이미 아는 개념");
   });
   it("도전 카드는 익힌 개념의 심화 단계로 바로 간다 (T254)", () => {
     const [fresh, challenge] = buildCards({ newConcept: "c", challenge: "a" }, nodes);

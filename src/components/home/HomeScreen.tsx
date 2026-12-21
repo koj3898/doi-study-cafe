@@ -132,6 +132,7 @@ function HomeScreenBody({ data, together = false }: { data: HomeData; together?:
           [data.englishLibrary, "english-library-card"],
           [data.englishMileage, "english-mileage-card"],
           [data.englishPenpal, "english-penpal-card"],
+          [data.englishStem, "english-stem-card"],
           [data.koreanIssue, "korean-issue-card"],
           [data.koreanLibrary, "korean-library-card"],
         ] as const
