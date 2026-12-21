@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BigButton } from "@/components/ui/BigButton";
 import { Card } from "@/components/ui/Card";
 import { ListenButton, ReadModeProvider } from "@/components/ui/ListenButton";
-import { diaryReady, diaryWords, type DiaryPrompt } from "@/lib/english/diary";
+import { appendDiaryWord, diaryReady, diaryWords, type DiaryPrompt } from "@/lib/english/diary";
 import { STORY_LEVEL_LABEL, STORY_LEVELS, type StoryLevel } from "@/lib/english/story";
+import { hasLocalVoice, speakLocalParts, stopSpeaking } from "@/lib/speech/speak";
 
 type Props = { prompt: DiaryPrompt; level: StoryLevel; levelHrefBase?: string; exitHref?: string };
 
@@ -34,7 +35,7 @@ export function DiarySession({ prompt, level, levelHrefBase = "/english/diary?le
           <div className="flex items-start gap-3"><div className="flex-1"><h2 className="text-3xl font-bold leading-relaxed" lang="en">{prompt.question}</h2><p className="mt-2 text-xl">{prompt.questionKo}</p></div><ListenButton text={prompt.question} lang="en" /></div>
           <div className="flex items-start gap-3 rounded-xl bg-paper p-4"><p className="flex-1 text-xl" lang="en">문장 틀: <strong>{prompt.frame}</strong></p><ListenButton text={prompt.frame.replaceAll("___", "something")} lang="en" /></div>
           <ul className="flex flex-wrap gap-2" aria-label="낱말 도움">
-            {prompt.words.map((word) => <li key={word} className="flex items-center gap-1"><button type="button" onClick={() => setText((value) => `${value}${value && !value.endsWith(" ") ? " " : ""}${word}`)} className="flex min-h-12 items-center gap-2 rounded-full border-2 border-line bg-white px-4 text-lg" lang="en"><span>{word}</span><span aria-hidden="true">＋</span></button><ListenButton text={word} lang="en" /></li>)}
+            {prompt.words.map((word) => <li key={word} className="flex items-center gap-1"><button type="button" disabled={appendDiaryWord(text, word) === text} onClick={() => setText((value) => appendDiaryWord(value, word))} className="flex min-h-12 items-center gap-2 rounded-full border-2 border-line bg-white px-4 text-lg disabled:opacity-50" lang="en"><span>{word}</span><span aria-hidden="true">＋</span></button><ListenButton text={word} lang="en" /></li>)}
           </ul>
         </Card>
         {!done ? (
@@ -47,13 +48,41 @@ export function DiarySession({ prompt, level, levelHrefBase = "/english/diary?le
         ) : (
           <Card className="flex flex-col gap-5 border-2 border-success bg-success-soft" data-testid="diary-review">
             <h2 className="text-2xl font-bold">내가 쓴 오늘의 영어</h2>
-            <div className="flex items-start gap-3"><p className="flex-1 whitespace-pre-wrap text-3xl leading-relaxed" lang="en">{text}</p><ListenButton text={text} lang="en" /></div>
+            <div className="flex items-start gap-3"><p className="flex-1 whitespace-pre-wrap text-3xl leading-relaxed" lang="en">{text}</p><LocalDiaryListen text={text} /></div>
             <ul className="space-y-2 text-xl"><li>{capital ? "✓" : "○"} 첫 글자를 큰 글자로 살펴봤어요.</li><li>{punctuation ? "✓" : "○"} 문장 끝 표시를 살펴봤어요.</li></ul>
-            <p className="text-lg">점수 대신 내 문장을 직접 듣고 천천히 고쳐 봐도 좋아요.</p>
+            <p className="text-lg">점수 대신 기기 내장 영어 음성이 있으면 내 문장을 듣고 천천히 고쳐 봐도 좋아요.</p>
             <div className="flex flex-wrap justify-center gap-3"><button type="button" onClick={() => setDone(false)} className="min-h-14 rounded-full border-2 border-brand bg-white px-7 text-xl font-bold">다시 다듬기</button><button type="button" onClick={() => { setText(""); setDone(false); }} className="min-h-14 rounded-full bg-brand px-7 text-xl font-bold text-white">새로 쓰기</button></div>
           </Card>
         )}
       </main>
     </ReadModeProvider>
   );
+}
+
+function LocalDiaryListen({ text }: { text: string }) {
+  const [available, setAvailable] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
+
+  useEffect(() => {
+    if (!("speechSynthesis" in window)) return;
+    const synth = window.speechSynthesis;
+    const refresh = () => setAvailable(hasLocalVoice("en"));
+    refresh();
+    synth.addEventListener?.("voiceschanged", refresh);
+    return () => {
+      synth.removeEventListener?.("voiceschanged", refresh);
+      stopSpeaking();
+    };
+  }, []);
+
+  const toggle = () => {
+    if (speaking) {
+      stopSpeaking();
+      setSpeaking(false);
+      return;
+    }
+    if (speakLocalParts([{ lang: "en", text }], { onEnd: () => setSpeaking(false) })) setSpeaking(true);
+  };
+
+  return <button type="button" disabled={!available} onClick={toggle} aria-label={available ? (speaking ? "내 문장 읽기 멈추기" : "기기 음성으로 내 문장 듣기") : "기기 내장 영어 음성 없음"} className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-line bg-white text-2xl disabled:opacity-50"><span aria-hidden="true">{speaking ? "⏹" : "🔊"}</span></button>;
 }

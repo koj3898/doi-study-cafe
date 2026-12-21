@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { START_TIMEOUT_MS, speakParts, stopSpeaking } from "@/lib/speech/speak";
+import { START_TIMEOUT_MS, speakLocalParts, speakParts, stopSpeaking } from "@/lib/speech/speak";
 import type { VoiceLike } from "@/lib/speech/voice";
 import { getVoicePref, setVoicePref, subscribeVoicePref } from "@/lib/speech/voice-pref";
 
@@ -121,6 +121,23 @@ describe("speakParts 가 저장한 선택을 따른다 (T255)", () => {
   it("읽을 조각이 없으면 아무것도 하지 않는다", () => {
     fakeBrowser(voices);
     expect(speakParts([])).toBe(false);
+  });
+});
+
+describe("자유 글은 기기 내장 목소리로만 읽는다 (T247)", () => {
+  const remote: VoiceLike = { ...aaron("enhanced"), voiceURI: "remote", localService: false };
+  it("원격 목소리만 있으면 읽지 않는다", () => {
+    const spoken = fakeBrowser([remote]);
+    expect(speakLocalParts([{ lang: "en", text: "My private diary." }])).toBe(false);
+    expect(spoken).toEqual([]);
+  });
+  it("기기 내장 목소리를 고르고 실패해도 기본 음성으로 재시도하지 않는다", () => {
+    const local = aaron("compact");
+    const spoken = fakeBrowser([remote, local]);
+    expect(speakLocalParts([{ lang: "en", text: "My private diary." }])).toBe(true);
+    expect(spoken[0]?.voice).toBe(local);
+    spoken[0]?.utter.onerror?.({ error: "synthesis-failed" });
+    expect(spoken).toHaveLength(1);
   });
 });
 

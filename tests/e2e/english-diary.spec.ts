@@ -20,3 +20,12 @@ test("한 줄 영어 일기: 학년을 바꾸면 도움과 입력을 새로 시�
   await expect(page.getByLabel("오늘의 한 줄")).toHaveValue("");
   await expect(page.getByText("7낱말부터 · 점수를 매기지 않아요.")).toBeVisible();
 });
+
+test("한 줄 영어 일기: 도움 낱말도 200자 한도를 넘기지 않는다 (T247)", async ({ page }) => {
+  await page.goto("/dev/english-diary");
+  const diary = page.getByLabel("오늘의 한 줄");
+  const full = "a".repeat(199);
+  await diary.fill(full);
+  await expect(page.getByLabel("낱말 도움").getByRole("button").first()).toBeDisabled();
+  await expect(diary).toHaveValue(full);
+});

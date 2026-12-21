@@ -6,6 +6,11 @@ export type DiaryBook = { id: string; title: string; prompts: DiaryPrompt[] };
 export const diaryWords = (text: string) => text.match(/[A-Za-z]+(?:['’][A-Za-z]+)*/g) ?? [];
 export const diaryReady = (text: string, prompt: DiaryPrompt) => [...text.trim()].length <= 200 && diaryWords(text).length >= prompt.minWords;
 
+export function appendDiaryWord(text: string, word: string): string {
+  const next = `${text}${text && !text.endsWith(" ") ? " " : ""}${word}`;
+  return [...next].length <= 200 ? next : text;
+}
+
 export function diaryPromptFor(book: DiaryBook, level: StoryLevel, key: string): DiaryPrompt {
   const prompts = book.prompts.filter((p) => p.level === level);
   if (prompts.length === 0) throw new Error(`${level}: 일기 질문이 없어요`);

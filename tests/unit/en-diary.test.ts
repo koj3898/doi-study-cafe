@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diaryIssues, diaryPromptFor, diaryReady, diaryWords } from "@/lib/english/diary";
+import { appendDiaryWord, diaryIssues, diaryPromptFor, diaryReady, diaryWords } from "@/lib/english/diary";
 import { loadDiaryBook } from "@/lib/english/diary-content";
 import { STORY_LEVELS } from "@/lib/english/story";
 
@@ -18,5 +18,10 @@ describe("T247 한 줄 영어 일기", () => {
     expect(diaryReady("Today I'm very happy.", prompt)).toBe(true);
     expect(diaryReady("I feel good.", prompt)).toBe(false);
     expect(diaryReady("a ".repeat(101), prompt)).toBe(false);
+  });
+  it("도움 낱말도 200자를 넘겨 넣지 않는다", () => {
+    expect(appendDiaryWord("Today", "happy")).toBe("Today happy");
+    const full = "a".repeat(199);
+    expect(appendDiaryWord(full, "happy")).toBe(full);
   });
 });
