@@ -542,7 +542,7 @@ const EXPECTED: Record<string, unknown> = {
   "en.m3.ut.world/r2-17": [
     "Today I'll talk about India.",
     "India is a country where many languages are spoken.",
-    "Unlike Korea, people there eat with their hands."
+    "Also, unlike in Korea, people there often eat with their hands."
   ],
   "en.m3.ut.world/r2-18": [
     "The soup was too salty that I added water."
