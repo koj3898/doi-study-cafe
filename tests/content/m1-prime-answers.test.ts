@@ -192,8 +192,8 @@ describe("T40 최대공약수와 최소공배수", () => {
     expect(wrong(N, "a2")).toEqual([gcd(gcd(12, 18), 30)]);
     const other = num(N, "a3");
     expect([gcd(18, other), lcm(18, other)]).toEqual([6, 72]);
-    expect(num(N, "a4")).toBe(Math.max(...range(3, 74).filter((d) => 50 % d === 2 && 74 % d === 2)));
-    expect(num(N, "a5")).toBe(range(100, 999).find((n) => n % 4 === 1 && n % 6 === 1 && n % 9 === 1));
+    expect(num(N, "a4")).toBe(gcd(48, 72));
+    expect(num(N, "a5")).toBe(gcd(24, 36) + lcm(24, 36));
     expect(num(N, "d1")).toBe(lcm(24, 36) / 24);
     const s = lcm(15, 12);
     expect(num(N, "d2")).toBe((s / 15) * (s / 12));
