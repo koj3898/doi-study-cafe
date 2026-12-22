@@ -33,3 +33,20 @@ describe("상자그림 다섯 수 (T268)", () => {
     expect(html).toContain("<svg");
   });
 });
+
+describe("상자그림 눈금 (T268, Codex 지적)", () => {
+  it("자료가 눈금 안이면 그대로, 밖이면 넓힌다", async () => {
+    const { axisFor } = await import("@/components/visual/BoxPlot");
+    expect(axisFor(0, 20, 2, [3, 17])).toEqual({ lo: 0, hi: 20, step: 2 });
+    const a = axisFor(0, 20, 2, [30, 40, 50, 60]);
+    expect(a.lo).toBeLessThanOrEqual(0);
+    expect(a.hi).toBeGreaterThanOrEqual(60);
+    expect(a.step).toBe(10);
+  });
+  it("그림 글자는 폭 440 기준 20 이라 470px 칸에서도 18px 이상이다", () => {
+    const html = renderToStaticMarkup(createElement(BoxPlot, { config: { min: 0, max: 20, step: 5, sets: [{ label: "가", values: [1, 2, 3, 4] }] } }));
+    expect(html).toContain('viewBox="0 0 440');
+    expect(html).toContain('font-size="20"');
+    expect((470 / 440) * 20).toBeGreaterThanOrEqual(18);
+  });
+});
