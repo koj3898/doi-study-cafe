@@ -98,9 +98,9 @@ export const THINKING_TAGS: readonly ThinkingTag[] = [
   "culture",
 ];
 
-/** data-table: 실험 결과표 (T113 과학). 꺾은선 그래프는 coord-plane 의 xLabel·yLabel·polylines 로 그린다.
+/** box-plot: 상자그림 (T268 중3, 자료를 주면 다섯 수를 구해 그린다). data-table: 실험 결과표 (T113 과학). 꺾은선 그래프는 coord-plane 의 xLabel·yLabel·polylines 로 그린다.
  * science-scene: 과학 장면 그림 (T116, `src/lib/content/scene.ts`) */
-export type VisualTool = "fraction-bar" | "number-line" | "area-model" | "grid-figure" | "percent-graph" | "coord-plane" | "data-table" | "science-scene";
+export type VisualTool = "fraction-bar" | "number-line" | "area-model" | "grid-figure" | "percent-graph" | "coord-plane" | "data-table" | "science-scene" | "box-plot";
 export type VisualBlock = { type: "visual"; tool: VisualTool; config?: Record<string, unknown> };
 export type TextBlock = { type: "text"; md: string };
 /** 지문 (T155 국어): 문단마다 번호와 듣기 버튼. made 면 "공부를 위해 만든 이야기예요" */
