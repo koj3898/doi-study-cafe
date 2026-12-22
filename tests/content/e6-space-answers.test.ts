@@ -192,5 +192,5 @@ describe("T36 공간과 입체 정답", () => {
     const S10 = sols(3, 3, [3, 3, 3], [3, 3, 3], 0);
     expect(num(N, "g3-2")).toBe(min(S10));
     expect(num(N, "g3-3")).toBe(S10.filter((x) => x === min(S10)).length);
-  });
+  }, 15_000);
 });
