@@ -13,7 +13,10 @@ test("보상 가게: 포인트가 모자라면 신청 대신 남은 점수를 �
   await expect(shop.getByRole("button", { name: "신청하기" })).toHaveCount(2);
   await expect(shop.getByRole("button", { name: "2580점 더 모으자" })).toBeDisabled();
   await expect(page.getByText("보호자 확인 기다리는 중")).toBeVisible();
-  await expect(page.getByRole("region", { name: "배지" }).getByRole("listitem")).toHaveCount(13);
+  const badges = page.getByRole("region", { name: "배지" });
+  for (const title of ["첫 완주", "영어 1,000단어", "영어 10,000단어", "영어 50,000단어"]) {
+    await expect(badges.getByRole("listitem").filter({ hasText: title })).toHaveCount(1);
+  }
 });
 
 test("노드 완료 뒤 받은 포인트와 레벨 업, 새 배지를 보여 준다", async ({ page }) => {
