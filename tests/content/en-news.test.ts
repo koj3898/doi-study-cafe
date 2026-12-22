@@ -13,6 +13,8 @@ describe("이달의 영어 뉴스 (T245)", () => {
   it("2027년 1월호부터 있고, 달마다 초등 한 편과 중등 한 편이 있다", () => {
     const months = [...new Set(news.map((n) => issueMonth(n.id)))];
     expect(months).toContain("2027-01");
+    // 2027년 12월호까지 달마다 있다 (3~12월호는 2026-12-22 추가, 그달 1일부터 보인다)
+    for (let i = 1; i <= 12; i++) expect(months, `2027-${String(i).padStart(2, "0")}`).toContain(`2027-${String(i).padStart(2, "0")}`);
     for (const m of months) {
       const of = news.filter((n) => issueMonth(n.id) === m);
       expect(of.filter((n) => n.grade === "e5"), `${m} 초등`).toHaveLength(1);
