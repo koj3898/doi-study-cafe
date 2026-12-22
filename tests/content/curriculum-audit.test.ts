@@ -1,0 +1,30 @@
+import { describe, expect, it } from "vitest";
+import { loadAllNodes } from "@/lib/content/loader";
+import { loadUnitTests } from "@/lib/content/unit-tests";
+
+const grades = ["e5", "e6", "m1", "m2", "m3"] as const;
+const expected = {
+  korean: { nodes: [32, 32, 32, 32, 32], units: [8, 8, 8, 8, 8] },
+  english: { nodes: [32, 32, 32, 32, 32], units: [8, 8, 8, 8, 8] },
+  math: { nodes: [50, 33, 40, 31, 28], units: [12, 12, 10, 9, 8] },
+  science: { nodes: [24, 26, 28, 32, 32], units: [8, 8, 7, 8, 8] },
+} as const;
+
+describe("T266 초5~중3 교육과정 구현 수량", () => {
+  const nodes = loadAllNodes();
+  const unitTests = loadUnitTests();
+
+  for (const [subject, counts] of Object.entries(expected)) {
+    it(`${subject}의 학년별 노드와 단원 평가 수를 고정한다`, () => {
+      expect(grades.map((grade) => nodes.filter((node) => node.subject === subject && node.grade === grade).length)).toEqual(counts.nodes);
+      expect(grades.map((grade) => unitTests.filter((test) => test.subject === subject && test.grade === grade).length)).toEqual(counts.units);
+    });
+  }
+
+  it("전체 170단원, 644노드, 170단원 평가다", () => {
+    expect(nodes).toHaveLength(644);
+    expect(unitTests).toHaveLength(170);
+    expect(Object.values(expected).reduce((sum, item) => sum + item.units.reduce((a, b) => a + b, 0), 0)).toBe(170);
+  });
+});
+
