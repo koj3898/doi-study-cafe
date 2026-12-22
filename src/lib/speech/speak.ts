@@ -2,7 +2,7 @@
  * 브라우저 음성 합성으로 글을 읽는다 (T200: 한국어·영어·섞인 글).
  * 화면 컴포넌트(ListenButton, 영어 듣기 문제, 따라 말하기)가 함께 쓴다. 브라우저에서만 부른다.
  */
-import { resolveVoice, SLOW_FACTOR, splitByLanguage, splitSentences, voiceSettings, type SpeechLang, type VoicePref } from "./voice";
+import { pickVoice, resolveVoice, SLOW_FACTOR, splitByLanguage, splitSentences, voiceSettings, type SpeechLang, type VoicePref } from "./voice";
 import { getVoicePref } from "./voice-pref";
 
 /** ko: 한국어로 읽기(지금까지 방식), en: 모두 영어로, mixed: 한글은 한국어·영어는 영어 목소리로 (영어 과목) */
@@ -202,6 +202,43 @@ export function speakParts(
   synth.cancel();
   run(synth, parts, chosen, { ...opts, onEnd: notify }, opts.fallback !== false);
   return true;
+}
+
+/**
+ * 아이가 직접 쓴 글처럼 외부 전송을 금지한 문장을 기기 내장 음성으로만 읽는다 (T247).
+ * localService=true인 목소리가 모든 언어에 있을 때만 시작하며, 오류·무응답 때 시스템 기본 음성으로 재시도하지 않는다.
+ */
+export function speakLocalParts(parts: { lang: SpeechLang; text: string }[], opts: { onEnd?: () => void } = {}) {
+  if (!hasSpeech() || parts.length === 0) return false;
+  const synth = window.speechSynthesis;
+  const local = synth.getVoices().filter((voice) => voice.localService);
+  const choose = (lang: SpeechLang) => {
+    const pref = getVoicePref(lang);
+    if (pref !== "auto" && pref !== "system") {
+      const selected = local.find((voice) => voice.voiceURI === pref && pickVoice([voice], lang) === voice);
+      if (selected) return selected;
+    }
+    return pickVoice(local, lang);
+  };
+  const chosen = { ko: choose("ko"), en: choose("en") };
+  if (parts.some((part) => chosen[part.lang] === null)) return false;
+
+  interruptActive();
+  let notified = false;
+  const notify = () => {
+    if (notified) return;
+    notified = true;
+    if (activeEnd === notify) activeEnd = null;
+    opts.onEnd?.();
+  };
+  activeEnd = notify;
+  synth.cancel();
+  run(synth, parts, chosen, { onEnd: notify }, false);
+  return true;
+}
+
+export function hasLocalVoice(lang: SpeechLang): boolean {
+  return hasSpeech() && pickVoice(window.speechSynthesis.getVoices().filter((voice) => voice.localService), lang) !== null;
 }
 
 function run(

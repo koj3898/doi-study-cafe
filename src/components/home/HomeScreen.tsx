@@ -127,11 +127,13 @@ function HomeScreenBody({ data, together = false }: { data: HomeData; together?:
         [
           [data.englishCheck, "english-check-card"],
           [data.englishDaily, "english-daily-card"],
+          [data.englishDialogue, "english-dialogue-card"],
           [data.englishStory, "english-story-card"],
           [data.englishNews, "english-news-card"],
           [data.englishLibrary, "english-library-card"],
           [data.englishMileage, "english-mileage-card"],
           [data.englishPenpal, "english-penpal-card"],
+          [data.englishDiary, "english-diary-card"],
           [data.englishStem, "english-stem-card"],
           [data.koreanIssue, "korean-issue-card"],
           [data.koreanLibrary, "korean-library-card"],
