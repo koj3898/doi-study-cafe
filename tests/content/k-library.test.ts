@@ -47,4 +47,21 @@ describe("고전 서재 작품 (T197)", () => {
     const learnable = new Set(loadLearnableNodes().map((n) => n.id));
     for (const b of books) expect(learnable.has(b.id), b.id).toBe(true);
   });
+
+  it("초6 네 작품은 6국02-06 읽기 습관 점검과 다음 읽기 계획 활동을 제공한다", () => {
+    const e6 = books.filter((book) => book.grade === "e6");
+    expect(e6).toHaveLength(4);
+    for (const book of e6) {
+      const activity = book.stages.deepen.problems.find((problem) => problem.id === "d1");
+      expect(activity?.prompt, book.id).toContain("읽기 습관");
+      expect(activity?.prompt, book.id).toContain("스스로 찾아 읽을 글");
+      expect(activity?.answer.kind, book.id).toBe("essay");
+      if (activity?.answer.kind !== "essay") continue;
+      expect(activity.answer.rubric, book.id).toEqual(expect.arrayContaining([
+        expect.stringContaining("고치고 싶은 읽기 습관"),
+        expect.stringContaining("스스로 고르고"),
+        expect.stringContaining("구체적으로 계획"),
+      ]));
+    }
+  });
 });
