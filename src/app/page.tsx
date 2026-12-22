@@ -20,7 +20,7 @@ import { loadStoryBook } from "@/lib/english/story-content";
 import { loadStoryState } from "@/lib/english/story-server";
 import { loadMileage } from "@/lib/english/mileage-server";
 import { loadPenpalRows } from "@/lib/english/penpal-server";
-import { englishCheckCard, englishDailyCard, englishMileageCard, englishPenpalCard, englishStoryCard, englishLibraryCard, englishNewsCard, issueCard, libraryCard } from "@/lib/home/cards";
+import { englishCheckCard, englishDailyCard, englishDialogueCard, englishMileageCard, englishPenpalCard, englishStoryCard, englishLibraryCard, englishNewsCard, issueCard, libraryCard } from "@/lib/home/cards";
 import { issueBundles } from "@/lib/issues/monthly";
 import { guestHomeData, loadHomeData } from "@/lib/home/data";
 import { loadRewardStatus, syncRewards } from "@/lib/rewards/server";
@@ -63,6 +63,8 @@ async function HomeLoader({ searchParams }: Pick<PageProps<"/">, "searchParams">
   const englishCheck = onEnglish ? englishCheckCard(await loadPhonicsState(me.client, me.profile.id, loadPhonicsCheck())) : undefined;
   // 영어 탭이면 오늘의 영어 5분 (T242)
   const englishDaily = onEnglish ? englishDailyCard(dailyCardInfo(await loadDailyState(me.client, me.profile.id, nodes), nodes, new Date())) : undefined;
+  // 영어 탭이면 상황 대화 (T246)
+  const englishDialogue = onEnglish ? englishDialogueCard() : undefined;
   // 영어 탭이면 매일 3분 영어 이야기 (T249)
   const storyState = onEnglish ? await loadStoryState(me.client, me.profile.id, nodes) : undefined;
   const englishStory = storyState ? englishStoryCard(storyCardInfo(loadStoryBook(), storyState.level, storyState.rows, new Date())) : undefined;
@@ -84,7 +86,7 @@ async function HomeLoader({ searchParams }: Pick<PageProps<"/">, "searchParams">
   const suggestion = snap?.change === "down" ? text.levelDownSuggest : undefined;
   return (
     <HomeScreen
-      data={{ ...data, reward: { level: status.level, available: status.available }, ...(englishCheck ? { englishCheck } : {}), ...(englishDaily ? { englishDaily } : {}), ...(englishStory ? { englishStory } : {}), ...(englishMileage ? { englishMileage } : {}), ...(englishPenpal ? { englishPenpal } : {}), ...(englishLibrary ? { englishLibrary } : {}), ...(englishNews ? { englishNews } : {}), ...(koreanLibrary ? { koreanLibrary } : {}), ...(koreanIssue ? { koreanIssue } : {}), ...(levelUp ? { levelUp } : {}), ...(suggestion ? { suggestion } : {}) }}
+      data={{ ...data, reward: { level: status.level, available: status.available }, ...(englishCheck ? { englishCheck } : {}), ...(englishDaily ? { englishDaily } : {}), ...(englishDialogue ? { englishDialogue } : {}), ...(englishStory ? { englishStory } : {}), ...(englishMileage ? { englishMileage } : {}), ...(englishPenpal ? { englishPenpal } : {}), ...(englishLibrary ? { englishLibrary } : {}), ...(englishNews ? { englishNews } : {}), ...(koreanLibrary ? { koreanLibrary } : {}), ...(koreanIssue ? { koreanIssue } : {}), ...(levelUp ? { levelUp } : {}), ...(suggestion ? { suggestion } : {}) }}
       together={together}
     />
   );
