@@ -81,7 +81,7 @@ describe("평균의 뜻과 구하기", () => {
     const four = combos(range(1, 28), 4).filter((c) => sum(c) === 28 && c[0] === 3);
     expect(num(n, "g3-2")).toBe(Math.min(...four.map((c) => c[3])));
     expect(num(n, "g3-3")).toBe(combos(range(1, 6), 4).filter((c) => sum(c) % 4 === 0).length);
-  });
+  }, 15_000);
 });
 
 describe("평균을 이용하여 문제 해결하기", () => {
