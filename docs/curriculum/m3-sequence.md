@@ -77,6 +77,7 @@
 | 2 | m.m3.stat.deviation | 편차와 분산 | 1, m.m3.root.meaning |
 | 3 | m.m3.stat.standard | 표준편차 | 2, m.m3.root.calc |
 | 4 | m.m3.stat.compare | 자료의 분포 비교 | 1, 3 |
+| 5 | m.m3.stat.boxplot | 사분위수와 상자그림 | 1, 4 |
 
 ## 8단원 상관관계
 

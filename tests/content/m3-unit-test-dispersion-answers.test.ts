@@ -71,6 +71,14 @@ const pattern: Check[] = [
     return r6(sd(sample(0, v)));
   },
   (p) => {
+    const summary = p.prompt.match(/다섯 수 요약이 ([\d, ]+)인/);
+    if (summary) {
+      const [min, q1, , q3, max] = summary[1].split(", ").map(Number);
+      const iqr = q3 - q1;
+      return p.prompt.includes("전체 범위와") ? max - min - iqr : iqr;
+    }
+    const quartiles = p.prompt.match(/사분위 범위가 A는 ([\d.]+), B는 ([\d.]+)/);
+    if (quartiles) return Number(quartiles[1]) < Number(quartiles[2]) ? 0 : 1;
     const [a, b] = n(p.prompt, /A반 ([\d.]+) ?\S+, B반 ([\d.]+)/);
     // 평균이 같으면 표준편차가 작은 쪽이 고르다
     return sd(sample(0, a * a)) < sd(sample(0, b * b)) ? 0 : 1;
