@@ -643,9 +643,9 @@ const EXPECTED: Record<string, unknown> = {
     "when the school year starts"
   ],
   "en.m3.ut.world/r3-17": [
-    "In Korea, people celebrate Chuseok in autumn.",
-    "In the US, people celebrate Thanksgiving in November.",
-    "Both countries love their holidays."
+    "In Korea, people celebrate Chuseok, a harvest holiday, in autumn.",
+    "People in the US also celebrate a harvest holiday, Thanksgiving, in November.",
+    "So both countries give thanks for the harvest in the fall."
   ],
   "en.m3.ut.world/r3-18": [
     "This is the stadium which we watched the game."
