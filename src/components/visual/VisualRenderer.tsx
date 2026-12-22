@@ -2,6 +2,7 @@
 
 import type { VisualBlock } from "@/lib/content/types";
 import { AreaModel, type AreaModelConfig } from "./AreaModel";
+import { BoxPlot, type BoxPlotConfig } from "./BoxPlot";
 import { CoordPlane, type CoordPlaneConfig } from "./CoordPlane";
 import { DataTable, type DataTableConfig } from "./DataTable";
 import { GridFigure, type GridFigureConfig } from "./GridFigure";
@@ -29,6 +30,8 @@ export function VisualRenderer({ block, onChange }: { block: VisualBlock; onChan
       return <CoordPlane config={config as CoordPlaneConfig} />;
     case "data-table":
       return <DataTable config={config as unknown as DataTableConfig} />;
+    case "box-plot":
+      return <BoxPlot config={config as unknown as BoxPlotConfig} />;
     case "science-scene":
       return <ScienceScene config={config as unknown as SceneConfig} />;
   }
