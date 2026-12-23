@@ -38,16 +38,19 @@ export async function loadHomeData(
   requested: (Scope | undefined)[] = [],
 ): Promise<HomeData> {
   const deps = { client, childId: child.id, now: () => now };
-  await recommendTodayFor(deps, nodes); // 잠금 해제 결과는 전체 개념 기준으로 여기서 저장된다
-  const all = await loadProgress(deps);
-  const { scope, scopeNodes, progress, order, locked } = scoped(all, nodes, requested);
   const since = new Date(now.getTime() - 60 * 24 * 60 * 60 * 1000).toISOString();
-  const { data, error } = await client
-    .from("attempts")
-    .select("node_id, stage, problem_id, result, created_at, duration_ms")
-    .eq("child_id", child.id)
-    .gte("created_at", since);
+  // 진도 정리와 풀이 기록 묻기는 서로 기다릴 필요가 없어 한꺼번에 보낸다 (T274)
+  const [all, { data, error }] = await Promise.all([
+    // 잠금 해제 결과는 전체 개념 기준으로 여기서 저장된 뒤 다시 읽는다
+    recommendTodayFor(deps, nodes).then(() => loadProgress(deps)),
+    client
+      .from("attempts")
+      .select("node_id, stage, problem_id, result, created_at, duration_ms")
+      .eq("child_id", child.id)
+      .gte("created_at", since),
+  ]);
   if (error) throw error;
+  const { scope, scopeNodes, progress, order, locked } = scoped(all, nodes, requested);
   const rows = data as AttemptTime[];
   return {
     nickname: child.nickname,
