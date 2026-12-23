@@ -6,6 +6,26 @@ import { validateConceptNode } from "./validate";
 
 const DEFAULT_ROOT = join(process.cwd(), "content");
 
+/**
+ * 읽은 노드 기억 (T274). 운영 서버에서는 콘텐츠 파일이 배포 사이에 바뀌지 않으므로,
+ * 폴더 전체(JSON 900여 개)를 요청마다 다시 읽고 검증하지 않고 서버가 켜져 있는 동안 한 번만 읽는다.
+ * 개발·테스트에서는 파일을 고치면 바로 보이도록 매번 읽는다.
+ */
+const cache = new Map<string, ConceptNode[]>();
+const cacheOn = () => process.env.NODE_ENV === "production";
+
+function remembered(kind: string, root: string, read: () => ConceptNode[]): ConceptNode[] {
+  if (!cacheOn()) return read();
+  const key = `${kind}:${root}`;
+  let nodes = cache.get(key);
+  if (!nodes) {
+    nodes = read();
+    cache.set(key, nodes);
+  }
+  // 부르는 쪽이 배열을 바꿔도 기억한 목록은 그대로 남게 얕은 복사본을 준다
+  return [...nodes];
+}
+
 /** 고전 서재 폴더 이름 (T197). 단원 지도·추천에는 들어가지 않고 /library 에서 고른다 */
 export const LIBRARY_DIR = "library";
 
@@ -58,7 +78,7 @@ function readNode(file: string): ConceptNode {
  * 노드의 subject·grade 가 들어 있는 폴더와 다르면 오류 (T111).
  */
 export function loadAllNodes(root: string = DEFAULT_ROOT): ConceptNode[] {
-  return checkedNodes(nodeFiles(root));
+  return remembered("unit", root, () => checkedNodes(nodeFiles(root)));
 }
 
 /**
@@ -66,12 +86,12 @@ export function loadAllNodes(root: string = DEFAULT_ROOT): ConceptNode[] {
  * 단원 지도·추천·숙달 승급·단원 평가에는 넣지 않으려고 loadAllNodes 와 따로 읽는다.
  */
 export function loadLibraryNodes(root: string = DEFAULT_ROOT): ConceptNode[] {
-  return checkedNodes(extraFiles(root, LIBRARY_DIR));
+  return remembered(LIBRARY_DIR, root, () => checkedNodes(extraFiles(root, LIBRARY_DIR)));
 }
 
 /** 이달의 생각거리 (T198). 생각 테마 형식, id 끝이 발행 달(예: k.e5.issue.2027-01). 단원 지도·추천에는 넣지 않는다 */
 export function loadIssueNodes(root: string = DEFAULT_ROOT): ConceptNode[] {
-  return checkedNodes(extraFiles(root, ISSUES_DIR));
+  return remembered(ISSUES_DIR, root, () => checkedNodes(extraFiles(root, ISSUES_DIR)));
 }
 
 /** 학습 화면에서 열 수 있는 모든 노드: 단원 노드 + 고전 서재(T197) + 이달의 생각거리(T198). 학습 주소·포인트·글 모아 보기에 쓴다 */
@@ -96,6 +116,11 @@ function checkedNodes(files: { file: string; at: GradeDir }[]): ConceptNode[] {
 }
 
 export function loadNode(id: string, root: string = DEFAULT_ROOT): ConceptNode {
+  if (cacheOn()) {
+    const node = loadLearnableNodes(root).find((n) => n.id === id);
+    if (!node) throw new Error(`노드를 찾을 수 없습니다: ${id}`);
+    return node;
+  }
   const found = [...nodeFiles(root), ...extraFiles(root, LIBRARY_DIR), ...extraFiles(root, ISSUES_DIR)].find(({ file }) => basename(file, ".json") === id);
   if (!found) throw new Error(`노드를 찾을 수 없습니다: ${id}`);
   return readNode(found.file);

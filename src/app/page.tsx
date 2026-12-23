@@ -53,51 +53,67 @@ async function HomeLoader({ searchParams }: Pick<PageProps<"/">, "searchParams">
   });
   const adaptive = snap ?? (await adaptiveFor(me.client, me.profile.id, nodes).catch(() => null));
   const data = await loadHomeData(me.client, me.profile, nodes, new Date(), adaptive ? { level: adaptive.level, auto: adaptive.settings.autoAdjust, newCount: adaptive.newCount } : undefined, requested);
-  await syncRewards(admin, me.profile.id, [...nodes, ...loadExtraNodes()]); // 놓친 포인트(익힘 등)를 채운다 (고전 서재 T197·생각거리 T198 포함)
-  const together = await hasTogether(me.client);
-  // 같이 도전 화면을 안 열어도 이번 주·지난주 팀 목표 배지를 놓치지 않게 한다
-  if (together) await awardTeamBadge(admin, me.profile.id, await loadTogether(me.client));
-  const status = await loadRewardStatus(me.client, me.profile.id);
-  // 영어 탭이면 소리·철자 진단·보충 카드 안내 (T243)
+  // 아래 세 묶음은 서로 기다릴 필요가 없어 한꺼번에 묻는다 (T274: 서버와 DB 사이 왕복을 줄여 과목 탭 전환을 빠르게)
   const onEnglish = data.scope?.current.subject === "english";
-  const englishCheck = onEnglish ? englishCheckCard(await loadPhonicsState(me.client, me.profile.id, loadPhonicsCheck())) : undefined;
-  // 영어 탭이면 오늘의 영어 5분 (T242)
-  const englishDaily = onEnglish ? englishDailyCard(dailyCardInfo(await loadDailyState(me.client, me.profile.id, nodes), nodes, new Date())) : undefined;
-  // 영어 탭이면 상황 대화 (T246)
-  const englishDialogue = onEnglish ? englishDialogueCard() : undefined;
-  // 영어 탭이면 매일 3분 영어 이야기 (T249)
-  const storyState = onEnglish ? await loadStoryState(me.client, me.profile.id, nodes) : undefined;
-  const englishStory = storyState ? englishStoryCard(storyCardInfo(loadStoryBook(), storyState.level, storyState.rows, new Date())) : undefined;
-  // 영어 탭이면 읽은 단어 마일리지 (T250)
-  const englishMileage = storyState ? englishMileageCard(await loadMileage(me.client, me.profile.id, [...nodes, ...loadExtraNodes()], storyState.rows, loadStoryBook())) : undefined;
-  // 영어 탭이면 가상 펜팔 (T251)
-  const englishPenpal = onEnglish ? englishPenpalCard((await loadPenpalRows(me.client, me.profile.id)).length) : undefined;
-  // 영어 탭이면 저장하지 않는 한 줄 영어 일기 (T247)
-  const englishDiary = onEnglish ? englishDiaryCard : undefined;
-  // 영어 탭이면 이미 배운 수학·과학을 영어로 다시 만나기 (T248)
-  const englishStem = onEnglish ? englishStemCard : undefined;
-  // 영어 탭이면 영어 서재 카드 (T244)
-  const englishLibrary = onEnglish ? await libraryCardFor("english", me.client, me.profile.id) : undefined;
-  // 영어 탭이면 이달의 영어 뉴스 카드 (T245)
-  const englishNews = onEnglish ? englishNewsCard(issueBundles(loadIssueNodes().filter((n) => n.subject === "english"), new Date())[0]?.label) : undefined;
-  // 국어 탭이면 고전 서재 카드 (T197)
   const onKorean = data.scope?.current.subject === "korean";
-  const koreanLibrary = onKorean ? await libraryCardFor("korean", me.client, me.profile.id) : undefined;
-  // 국어 탭이면 이달의 생각거리 카드 (T198)
-  const koreanIssue = onKorean ? issueCard(issueBundles(loadIssueNodes().filter((n) => n.subject === "korean"), new Date())[0]?.label) : undefined;
+  const [status, together, english, korean] = await Promise.all([
+    // 놓친 포인트(익힘 등)를 채운 뒤 포인트를 센다 (고전 서재 T197·생각거리 T198 포함)
+    syncRewards(admin, me.profile.id, [...nodes, ...loadExtraNodes()]).then(() => loadRewardStatus(me.client, me.profile.id)),
+    // 같이 도전 화면을 안 열어도 이번 주·지난주 팀 목표 배지를 놓치지 않게 한다
+    hasTogether(me.client).then(async (has) => {
+      if (has) await awardTeamBadge(admin, me.profile.id, await loadTogether(me.client));
+      return has;
+    }),
+    onEnglish ? englishCardsFor(me.client, me.profile.id, nodes) : undefined,
+    onKorean ? koreanCardsFor(me.client, me.profile.id) : undefined,
+  ]);
   const text = loadFeedbackText();
   const levelUp = snap?.change === "up" ? levelUpText(text, snap.level) : undefined;
   const suggestion = snap?.change === "down" ? text.levelDownSuggest : undefined;
   return (
     <HomeScreen
-      data={{ ...data, reward: { level: status.level, available: status.available }, ...(englishCheck ? { englishCheck } : {}), ...(englishDaily ? { englishDaily } : {}), ...(englishDialogue ? { englishDialogue } : {}), ...(englishStory ? { englishStory } : {}), ...(englishMileage ? { englishMileage } : {}), ...(englishPenpal ? { englishPenpal } : {}), ...(englishDiary ? { englishDiary } : {}), ...(englishStem ? { englishStem } : {}), ...(englishLibrary ? { englishLibrary } : {}), ...(englishNews ? { englishNews } : {}), ...(koreanLibrary ? { koreanLibrary } : {}), ...(koreanIssue ? { koreanIssue } : {}), ...(levelUp ? { levelUp } : {}), ...(suggestion ? { suggestion } : {}) }}
+      data={{ ...data, reward: { level: status.level, available: status.available }, ...english, ...korean, ...(levelUp ? { levelUp } : {}), ...(suggestion ? { suggestion } : {}) }}
       together={together}
     />
   );
 }
 
+type Client = Parameters<typeof loadProgress>[0]["client"];
+
+/** 영어 탭 카드: 소리·철자 진단(T243), 오늘의 영어 5분(T242), 상황 대화(T246), 매일 3분 이야기(T249), 읽은 단어 마일리지(T250), 가상 펜팔(T251), 한 줄 일기(T247), 수학·과학을 영어로(T248), 영어 서재(T244), 이달의 영어 뉴스(T245) */
+async function englishCardsFor(client: Client, childId: string, nodes: ReturnType<typeof loadAllNodes>) {
+  const [phonics, daily, storyState, penpalRows, englishLibrary] = await Promise.all([
+    loadPhonicsState(client, childId, loadPhonicsCheck()),
+    loadDailyState(client, childId, nodes),
+    loadStoryState(client, childId, nodes),
+    loadPenpalRows(client, childId),
+    libraryCardFor("english", client, childId),
+  ]);
+  const mileage = await loadMileage(client, childId, [...nodes, ...loadExtraNodes()], storyState.rows, loadStoryBook());
+  return {
+    englishCheck: englishCheckCard(phonics),
+    englishDaily: englishDailyCard(dailyCardInfo(daily, nodes, new Date())),
+    englishDialogue: englishDialogueCard(),
+    englishStory: englishStoryCard(storyCardInfo(loadStoryBook(), storyState.level, storyState.rows, new Date())),
+    englishMileage: englishMileageCard(mileage),
+    englishPenpal: englishPenpalCard(penpalRows.length),
+    englishDiary: englishDiaryCard,
+    englishStem: englishStemCard,
+    englishLibrary,
+    englishNews: englishNewsCard(issueBundles(loadIssueNodes().filter((n) => n.subject === "english"), new Date())[0]?.label),
+  };
+}
+
+/** 국어 탭 카드: 고전 서재(T197), 이달의 생각거리(T198) */
+async function koreanCardsFor(client: Client, childId: string) {
+  return {
+    koreanLibrary: await libraryCardFor("korean", client, childId),
+    koreanIssue: issueCard(issueBundles(loadIssueNodes().filter((n) => n.subject === "korean"), new Date())[0]?.label),
+  };
+}
+
 /** 과목별 서재 카드: 국어 고전 서재(T197)·영어 서재(T244). 다 읽은 책 수를 함께 보여 준다 */
-async function libraryCardFor(subject: "korean" | "english", client: Parameters<typeof loadProgress>[0]["client"], childId: string) {
+async function libraryCardFor(subject: "korean" | "english", client: Client, childId: string) {
   const books = loadLibraryNodes().filter((b) => b.subject === subject);
   const ids = new Set(books.map((b) => b.id));
   const progress = await loadProgress({ client, childId }).catch(() => []);
