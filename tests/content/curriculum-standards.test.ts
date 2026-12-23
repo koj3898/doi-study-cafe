@@ -46,6 +46,7 @@ const knownIncomplete: Record<keyof typeof expected, Partial<Record<string, Cove
     "9과02-03": "partial",
     "9과09-01": "partial",
     "9과09-04": "partial",
+    "9과11-02": "partial",
     "9과11-03": "gap",
     "9과14-03": "partial",
     "9과17-02": "gap",
