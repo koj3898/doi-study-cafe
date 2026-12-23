@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { signOut } from "@/app/actions/auth";
 import { decideRequest, setRewardActive } from "@/app/actions/rewards";
@@ -24,6 +25,9 @@ export default function ParentPage() {
 }
 
 async function ParentContent() {
+  // 로그인 쿠키로 아이·보호자 정보를 읽으므로 요청 시점에 그린다. 이것이 없으면 미리 그리기(prefetch) 중에
+  // Supabase 가 Date.now() 를 불러 "unstable value" 오류가 난다 (T275)
+  await connection();
   if (!isSupabaseConfigured()) {
     return <p className="text-xl">Supabase가 아직 연결되지 않았습니다. docs/supabase.md 를 따라 설정해 주세요.</p>;
   }
