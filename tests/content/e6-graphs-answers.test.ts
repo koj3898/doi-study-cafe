@@ -132,7 +132,9 @@ describe("여러 가지 그래프", () => {
     expect(num("choose", "a1")).toBe((10 * 15) / 50);
     expect(num("choose", "a3")).toBe(30 * 0.4 + 20 * 0.5);
     expect(choice("choose", "a4")).toEqual([30 * 0.4 > 20 * 0.5 ? 0 : 1]);
-    expect(num("choose", "a5")).toBe(100 / 4);
+    const a2 = find("choose", "a2").answer;
+    expect(a2.kind === "order" ? a2.correct.map((i) => a2.items[i]) : []).toEqual(["탐구 문제 정하기", "자료를 모아 표로 정리하기", "알맞은 그래프로 나타내기", "그래프를 보고 알게 된 것 말하기"]);
+    expect(choice("choose", "a5")).toEqual([1]);
     expect(num("choose", "d1")).toBe(600 * 0.35 - 500 * 0.4);
   });
   it("영재 트랙", () => {

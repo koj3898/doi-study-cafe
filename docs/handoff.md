@@ -91,7 +91,7 @@ Claude 가 단원(작업 명세)을 하나 끝낼 때마다 갱신한다. 마지
 6. 보호자 결정(2026-12-17 "한 번 통과로 바꿔 줘")으로 T252 에서 익힘 기준을 숙달도 80 + 응용 **1회** 통과로 바꿨다(`MASTERY_CONFIG.applyPassesToMaster`). 기존 기록은 홈을 열 때 `promoteReady` 로 다시 판정해 저장한다. 테스트에서 익힘 상태 행을 만들 때 "연속 2회"를 전제하지 않는다.
 6-1. T254(2026-12-17)에서 단계 이동·저장을 점검해 고쳤다: 진도 저장은 한 저장소 안에서 부른 순서대로 하나씩(덮어쓰기 방지), `completeStage` 는 지금 단계를 통과할 때만 나아감(못 넘긴 단계를 건너뛰지 않음), `?stage=` 없는 링크는 학습 중 노드를 멈춘 단계부터(`defaultStartStage`), 도전 카드는 `?stage=deepen`. 테스트에서 뒤 단계 통과로 `currentStage` 가 건너뛴다고 전제하지 않는다.
 6-2. T257(2026-12-17 보호자 결정 "1A 2B"): 단계를 두 번 다 못 넘기면 문구만 "다음에 이 단계부터 다시 해 보자"(진행은 그대로), 익힌 개념의 심화(deepen) 문제는 복습으로 치지 않는다(`supabase-store.ts` recordAttempt).
-8. 2026-12-23 T270에서 네 과목 성취기준을 노드에 연결한 `content/meta/curriculum-standards.json` 과 검사 `tests/content/curriculum-standards.test.ts` 를 넣었다(생성기: 채널 폴더 `/mnt/project-files/gen/standards_map.py`). 노드를 더하거나 성취기준 보완을 하면 연결표를 다시 만들고 검사의 `knownIncomplete` 를 고친다. T271에서 빠진 성취기준 5개를 새 노드로 보완했다(생성기 `/mnt/project-files/gen/t271/`). 새 과학 노드는 단원 평가 `nodes` 에도 넣는다(과학 공통 검사가 요구). 수학 새 노드는 T268처럼 단원 평가를 그대로 둔다.
+8. 2026-12-23 T270에서 네 과목 성취기준을 노드에 연결한 `content/meta/curriculum-standards.json` 과 검사 `tests/content/curriculum-standards.test.ts` 를 넣었다(생성기: 채널 폴더 `/mnt/project-files/gen/standards_map.py`). 노드를 더하거나 성취기준 보완을 하면 연결표를 다시 만들고 검사의 `knownIncomplete` 를 고친다. T271에서 빠진 성취기준 5개를 새 노드로 보완했다(생성기 `/mnt/project-files/gen/t271/`). T272에서 일부만 다룬 성취기준 13개를 기존 노드 문제 교체로 보완해 모든 성취기준이 full 이 됐다(교체 스크립트 `/mnt/project-files/gen/t272/patch.py`). 새 과학 노드는 단원 평가 `nodes` 에도 넣는다(과학 공통 검사가 요구). 수학 새 노드는 T268처럼 단원 평가를 그대로 둔다.
 7. AI 튜터(2단계 남은 일)는 보호자 결정으로 보류 중이다. 손대지 않는다.
 
 ## 3. 단원 하나를 만드는 방법 (콘텐츠 작업)
