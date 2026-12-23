@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("매일 3분 영어 이야기: 글자 없이 듣기 → 글자 보며 듣기 → 한 문제 → 결과 (T249)", async ({ page }) => {
-  await page.goto("/dev/english-story?day=2026-12-18&level=e5");
+  await page.goto("/dev/english-story?day=2026-12-14&level=e5");
   const intro = page.getByTestId("story-intro");
   await expect(intro.getByText("A Rainy Saturday", { exact: false })).toBeVisible();
   const start = page.getByRole("button", { name: "시작" });
@@ -29,7 +29,7 @@ test("매일 3분 영어 이야기: 글자 없이 듣기 → 글자 보며 듣�
 });
 
 test("매일 3분 영어 이야기: 다른 학년 이야기로 바꾸고 맞히면 축하한다 (T249)", async ({ page }) => {
-  await page.goto("/dev/english-story?day=2026-12-18&level=e5");
+  await page.goto("/dev/english-story?day=2026-12-14&level=e5");
   await page.getByRole("navigation", { name: "이야기 학년" }).getByRole("link", { name: "중1" }).click();
   await expect(page.getByTestId("story-intro").getByText("The Beach Clean-up", { exact: false })).toBeVisible();
   await page.getByRole("button", { name: "시작" }).click();

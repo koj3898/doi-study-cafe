@@ -11,6 +11,8 @@ import { answerText, scoreRound } from "@/lib/learn/unit-test";
 export const DAILY_TEST_ID = "en.daily.words";
 /** 하루 단어 수 */
 export const DAILY_WORDS = 5;
+/** 안 본 단어가 남아 있으면 날마다 적어도 이만큼은 새 단어로 채운다 (T276) */
+export const DAILY_NEW = 2;
 /** 하루 따라 말하기 문장 수 */
 export const DAILY_SPEAK = 3;
 /** 상자 1~5 의 다시 볼 간격(일) */
@@ -45,6 +47,8 @@ export function dayKey(d: Date, timeZone = TIME_ZONE): string {
 
 const DAY_MS = 86_400_000;
 const daysBetween = (from: string, to: string) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY_MS);
+/** 날짜의 일 번호 (1970-01-01 = 0). 날짜 차례로 돌릴 때 쓴다 */
+export const dayNumber = (day: string) => Math.round(Date.parse(`${day}T00:00:00Z`) / DAY_MS);
 export const addDays = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
 
 /** 익힌 영어 노드 (콘텐츠 순서) */
@@ -99,20 +103,26 @@ export function wordStates(rows: DailyRow[], timeZone = TIME_ZONE): Map<string, 
 /** 다시 볼 날 */
 export const dueDay = (s: WordState) => addDays(s.last, BOX_DAYS[Math.max(1, Math.min(BOX_DAYS.length, s.box)) - 1] ?? 1);
 
-/** 오늘의 단어: 다시 볼 날이 된 단어(낮은 상자·오래된 것부터) → 아직 안 본 단어(콘텐츠 순서) */
-export function pickToday(pool: DailyWord[], states: Map<string, WordState>, today: string, limit = DAILY_WORDS): DailyWord[] {
-  const due = pool
-    .filter((w) => {
+/**
+ * 오늘의 단어: 다시 볼 날이 된 단어(낮은 상자·오래된 것부터, 같으면 날짜로 섞은 차례) + 아직 안 본 단어(콘텐츠 순서).
+ * 안 본 단어가 남아 있으면 newMin 자리는 늘 새 단어에 남겨 둔다 (T276: 복습할 단어가 5자리를 다 채워 같은 단어만 되풀이되지 않게).
+ * 자리를 못 얻은 복습 단어는 다음 날로 넘어간다.
+ */
+export function pickToday(pool: DailyWord[], states: Map<string, WordState>, today: string, limit = DAILY_WORDS, newMin = DAILY_NEW): DailyWord[] {
+  const due = shuffle(
+    pool.filter((w) => {
       const s = states.get(w.key);
       return s !== undefined && daysBetween(dueDay(s), today) >= 0;
-    })
-    .sort((a, b) => {
-      const sa = states.get(a.key) as WordState;
-      const sb = states.get(b.key) as WordState;
-      return sa.box - sb.box || sa.last.localeCompare(sb.last);
-    });
+    }),
+    `${today}:due`,
+  ).sort((a, b) => {
+    const sa = states.get(a.key) as WordState;
+    const sb = states.get(b.key) as WordState;
+    return sa.box - sb.box || sa.last.localeCompare(sb.last);
+  });
   const fresh = pool.filter((w) => !states.has(w.key));
-  return [...due, ...fresh].slice(0, limit);
+  const reviews = due.slice(0, limit - Math.min(fresh.length, newMin, limit));
+  return [...reviews, ...fresh.slice(0, limit - reviews.length)];
 }
 
 /** 오늘 이미 했는지 */
@@ -188,14 +198,18 @@ export function rebuildSubmitted(ids: string[], learned: DailyWord[], distractor
 
 export type SpeakItem = { id: string; text: string };
 
-/** 익힌 노드의 따라 말하기 문장 중 n 개 (날짜로 정한 차례) */
+/**
+ * 익힌 노드의 따라 말하기 문장 중 n 개. 문장을 한 번 섞어 둔 차례에서 날마다 n 개씩 다음 묶음으로 넘어간다
+ * (T276: 날마다 따로 섞으면 어제 문장이 또 나오기 쉬웠다. 문장이 2n 개 이상이면 이어진 이틀은 겹치지 않는다).
+ */
 export function speakPicks(nodes: ConceptNode[], day: string, n = DAILY_SPEAK): SpeakItem[] {
   const texts = new Set<string>();
   for (const node of nodes)
     for (const stage of Object.values(node.stages)) for (const p of stage?.problems ?? []) if (p.answer.kind === "speak") texts.add(p.answer.text.trim());
-  return shuffle([...texts].sort(), `${day}:speak`)
-    .slice(0, n)
-    .map((text, i) => ({ id: `sp-${i + 1}`, text }));
+  const order = shuffle([...texts].sort(), "speak");
+  const count = Math.min(n, order.length);
+  const start = order.length === 0 ? 0 : (((dayNumber(day) * count) % order.length) + order.length) % order.length;
+  return Array.from({ length: count }, (_, i) => ({ id: `sp-${i + 1}`, text: order[(start + i) % order.length] as string }));
 }
 
 /** 제출 날짜는 오늘이나 어제(한국 시각)만 받는다 */
