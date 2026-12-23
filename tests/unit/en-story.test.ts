@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ConceptNode } from "@/lib/content/types";
 import { englishStoryCard } from "@/lib/home/cards";
-import { publicStory, scoreStory, storyCardInfo, storyDoneOn, storyFor, storyIssues, storyLevelFor, storyWords, type Story, type StoryBook } from "@/lib/english/story";
+import { heardDays, publicStory, scoreStory, storyCardInfo, storyDoneOn, storyFor, storyIssues, storyLevelFor, storyWords, type Story, type StoryBook } from "@/lib/english/story";
 
 const mk = (level: Story["level"], slug: string, correct = 0): Story => ({
   id: `en.story.${level}.${slug}`,
@@ -36,12 +36,44 @@ describe("매일 3분 영어 이야기 (T249)", () => {
     expect(storyLevelFor([node("h1")])).toBe("m3");
   });
 
-  it("같은 날은 같은 이야기, 다음 날은 학년 안에서 다음 이야기", () => {
+  it("기록이 없으면 같은 날은 같은 이야기, 다음 날은 학년 안에서 다음 이야기", () => {
     const a = storyFor(book, "e5", "2026-12-18")!;
     expect(storyFor(book, "e5", "2026-12-18")!.id).toBe(a.id);
     expect(storyFor(book, "e5", "2026-12-19")!.id).not.toBe(a.id);
     expect(storyFor(book, "e5", "2026-12-20")!.id).toBe(a.id);
     expect(storyFor({ ...book, stories: [] }, "e5", "2026-12-18")).toBeNull();
+  });
+
+  it("기록이 있으면 안 들은 이야기를 먼저, 다 들었으면 가장 오래전에 들은 이야기 (T276)", () => {
+    const four: StoryBook = { ...book, stories: [mk("e5", "a"), mk("e5", "b"), mk("e5", "c"), mk("e5", "d"), ...book.stories.filter((s) => s.level !== "e5")] };
+    const heard = (story: string, day: string) => ({ items: [{ story, day }], created_at: `${day}T10:00:00Z` });
+    // 날짜 차례만으로는 12-19 와 12-23 이 같은 이야기 (4일마다 돈다)
+    const d19 = storyFor(four, "e5", "2026-12-19")!.id;
+    expect(storyFor(four, "e5", "2026-12-23")!.id).toBe(d19);
+    // 12-19·12-20 에 들은 기록이 있으면 12-23 에는 안 들은 이야기가 나온다
+    const d20 = storyFor(four, "e5", "2026-12-20", [heard(d19, "2026-12-19")])!.id;
+    expect(d20).not.toBe(d19);
+    const rows = [heard(d19, "2026-12-19"), heard(d20, "2026-12-20")];
+    const d23 = storyFor(four, "e5", "2026-12-23", rows)!.id;
+    expect([d19, d20]).not.toContain(d23);
+    // 그날 들은 뒤에 다시 열어도 같은 이야기
+    expect(storyFor(four, "e5", "2026-12-23", [...rows, heard(d23, "2026-12-23")])!.id).toBe(d23);
+    // 네 편을 다 들었으면 가장 오래전에 들은 이야기
+    const all = ["a", "b", "c", "d"].map((x, i) => heard(`en.story.e5.${x}`, `2026-12-1${i + 1}`));
+    expect(storyFor(four, "e5", "2026-12-20", all)!.id).toBe("en.story.e5.a");
+    // 다른 학년에서 들은 기록은 이 학년 고르기에 영향이 없다
+    expect(storyFor(four, "m1", "2026-12-20", all)!.id).toBe("en.story.m1.a");
+  });
+
+  it("들은 날: 기록의 이야기 날짜가 있으면 그것, 없으면 저장 시각의 한국 날짜, 여러 번이면 마지막 날", () => {
+    const days = heardDays([
+      { items: [{ story: "x", day: "2026-12-17" }], created_at: "2026-12-17T15:10:00Z" },
+      { items: [{ story: "y" }], created_at: "2026-12-17T15:10:00Z" },
+      { items: [{ story: "x", day: "2026-12-20" }], created_at: "2026-12-20T01:00:00Z" },
+      { items: "bad", created_at: "2026-12-20T01:00:00Z" },
+    ]);
+    expect(days.get("x")).toBe("2026-12-20");
+    expect(days.get("y")).toBe("2026-12-18");
   });
 
   it("브라우저로 보낼 이야기에는 정답과 풀이가 없다", () => {

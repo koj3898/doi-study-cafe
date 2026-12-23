@@ -5,6 +5,7 @@ import type { NodeProgress } from "@/lib/engine/mastery";
 import { grade, type Response } from "@/lib/engine/grade";
 import {
   BOX_DAYS,
+  DAILY_NEW,
   DAILY_WORDS,
   acceptableDay,
   addDays,
@@ -106,6 +107,44 @@ describe("간격 복습 상자 (T242)", () => {
     expect(picked).toHaveLength(DAILY_WORDS);
   });
 
+  it("복습할 단어가 많아도 안 본 단어가 남아 있으면 새 단어 2개 자리를 남긴다 (T276)", () => {
+    const words = ["a", "b", "c", "d", "e", "f", "g", "h"].map((x) => w(`word${x}`));
+    // 다섯 단어가 모두 오늘 볼 날 (상자 1, 어제 봄)
+    const states = new Map(["a", "b", "c", "d", "e"].map((x) => [`word${x}`, { box: 1, last: "2026-12-16" }]));
+    const picked = pickToday(words, states, DAY).map((x) => x.key);
+    expect(picked).toHaveLength(DAILY_WORDS);
+    expect(picked.slice(DAILY_WORDS - DAILY_NEW)).toEqual(["wordf", "wordg"]);
+    expect(picked.slice(0, DAILY_WORDS - DAILY_NEW).every((k) => states.has(k))).toBe(true);
+    // 안 본 단어가 없으면 복습 단어로 5자리를 채운다
+    const only = words.slice(0, 5);
+    expect(pickToday(only, states, DAY).map((x) => x.key).sort()).toEqual(["worda", "wordb", "wordc", "wordd", "worde"]);
+  });
+
+  it("상자·마지막 날이 같은 복습 단어는 날마다 다른 차례로 고른다 (T276)", () => {
+    const words = Array.from({ length: 12 }, (_, i) => w(`word${String.fromCharCode(97 + i)}`));
+    const states = new Map(words.map((x) => [x.key, { box: 1, last: "2026-12-10" }]));
+    const days = ["2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20"].map((d) => pickToday(words, states, d).map((x) => x.key).join(","));
+    expect(pickToday(words, states, "2026-12-17")).toEqual(pickToday(words, states, "2026-12-17"));
+    expect(new Set(days).size).toBeGreaterThan(1);
+  });
+
+  it("실제 기록처럼 익힌 단원 단어를 날마다 풀면 새 단어가 날마다 나온다 (T276)", () => {
+    const learned = english.filter((n) => ["en.e5.hello.words", "en.e5.hello.be", "en.e5.day.time"].includes(n.id));
+    const rows: DailyRow[] = [];
+    const seen = new Set<string>();
+    let prev: string[] = [];
+    for (const day of ["2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22"]) {
+      const words = buildDailySet(learned, english, rows, new Date(`${day}T03:00:00Z`)).words.map((x) => x.key);
+      expect(words).toHaveLength(DAILY_WORDS);
+      expect(words, day).not.toEqual(prev);
+      const fresh = words.filter((k) => !seen.has(k));
+      if (day !== "2026-12-18") expect(fresh.length, day).toBeGreaterThanOrEqual(DAILY_NEW);
+      for (const k of words) seen.add(k);
+      rows.push(row(day, words.map((word) => ({ word, correct: true }))));
+      prev = words;
+    }
+  });
+
   it("오늘 했는지는 한국 날짜로 본다", () => {
     expect(dayKey(new Date("2026-12-17T15:30:00Z"))).toBe("2026-12-18");
     expect(doneOn([{ created_at: "2026-12-17T15:30:00Z", items: [] }], "2026-12-18")).toBe(true);
@@ -182,6 +221,14 @@ describe("따라 말하기·홈 카드 (T242)", () => {
     expect(new Set(a.map((x) => x.text)).size).toBe(3);
     expect(speakPicks(english, DAY)).toEqual(a);
     expect(speakPicks([], DAY)).toEqual([]);
+  });
+
+  it("따라 말하기 문장은 이어진 이틀 동안 겹치지 않는다 (T276)", () => {
+    const learned = english.filter((n) => ["en.e5.hello.words", "en.e5.hello.be", "en.e5.day.time", "en.e5.where.places", "en.e5.can.actions"].includes(n.id));
+    const days = ["2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"];
+    const picks = days.map((d) => speakPicks(learned, d).map((x) => x.text));
+    for (const p of picks) expect(new Set(p).size).toBe(3);
+    for (let i = 1; i < picks.length; i++) expect(picks[i]!.filter((t) => picks[i - 1]!.includes(t)), days[i]).toEqual([]);
   });
 
   it("익힌 노드가 없으면 단어도 문장도 없다", () => {

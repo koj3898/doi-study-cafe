@@ -32,7 +32,7 @@ async function Loader({ searchParams }: Pick<PageProps<"/english/story">, "searc
   const state = await loadStoryState(me.client, me.profile.id, loadAllNodes());
   const level = isStoryLevel(sp.level) ? sp.level : state.level;
   const day = dayKey(new Date());
-  const story = storyFor(loadStoryBook(), level, day);
+  const story = storyFor(loadStoryBook(), level, day, state.rows);
   if (!story) redirect("/?subject=english");
   return (
     <StorySession
