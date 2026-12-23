@@ -63,7 +63,8 @@ export async function syncRewards(admin: SupabaseClient, childId: string, nodes:
   const rules = challenges.map((c) => ({ id: c.id, badgeId: c.badge.id, problemIds: c.problems.map((p) => p.id) }));
   // 읽은 단어 마일리지 배지 (T250): 푼 영어 단계의 지문 + 들은 매일 3분 영어 이야기
   // 풀이 기록이 많아도 끝까지 읽도록 쪽마다 나눠 읽는다
-  const mileage = readingMileage(stageWordMap(nodes), await englishAttempts(admin, childId), storyIdsOf(await storyRows(admin, childId)), loadStoryBook());
+  const [english, stories] = await Promise.all([englishAttempts(admin, childId), storyRows(admin, childId)]);
+  const mileage = readingMileage(stageWordMap(nodes), english, storyIdsOf(stories), loadStoryBook());
   const badgeIds = [...earnedBadges([...existing, ...candidates], rules), ...mileageBadges(mileage)].filter((id) => !have.has(id));
   if (badgeIds.length > 0) {
     await must(admin.from("badges_earned").upsert(badgeIds.map((badge_id) => ({ child_id: childId, badge_id })), { onConflict: "child_id,badge_id", ignoreDuplicates: true }));

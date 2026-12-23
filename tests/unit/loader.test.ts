@@ -1,7 +1,7 @@
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { buildGraph, listNodes, loadAllNodes, loadNode } from "@/lib/content/loader";
 
 const sample = JSON.parse(readFileSync(join(process.cwd(), "content/math/elementary/e5/w04-fractions/m.e5.frac.simplify.json"), "utf8"));
@@ -67,5 +67,28 @@ describe("content loader", () => {
       { node: "m.e5.frac.simplify", missing: "m.e5.divisor.gcd" },
       { node: "m.e5.frac.simplify", missing: "m.e5.frac.equivalent" },
     ]);
+  });
+
+  it("T274: 운영 서버에서는 한 번 읽은 노드를 기억해 다시 읽지 않고, 개발·테스트에서는 매번 읽는다", () => {
+    const root = tempContent({ "m.e5.frac.simplify.json": sample });
+    const file = join(root, "math/elementary/e5/m.e5.frac.simplify.json");
+    // 테스트(NODE_ENV=test)에서는 파일을 지우면 바로 반영된다
+    expect(loadAllNodes(root)).toHaveLength(1);
+    rmSync(file);
+    expect(loadAllNodes(root)).toHaveLength(0);
+    writeFileSync(file, JSON.stringify(sample));
+    vi.stubEnv("NODE_ENV", "production");
+    try {
+      const first = loadAllNodes(root);
+      expect(first.map((n) => n.id)).toEqual(["m.e5.frac.simplify"]);
+      rmSync(file);
+      // 기억한 목록을 쓰므로 파일이 없어도 그대로, 돌려받은 배열을 바꿔도 다음 결과는 그대로
+      first.pop();
+      expect(loadAllNodes(root).map((n) => n.id)).toEqual(["m.e5.frac.simplify"]);
+      expect(loadNode("m.e5.frac.simplify", root).title).toBe("약분");
+      expect(() => loadNode("m.e5.none", root)).toThrow(/찾을 수 없습니다/);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });
