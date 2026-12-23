@@ -32,26 +32,8 @@ const expected = {
 const knownIncomplete: Record<keyof typeof expected, Partial<Record<string, Coverage>>> = {
   korean: {},
   english: {},
-  math: { "6수01-12": "partial", "6수04-03": "partial", "6수04-06": "partial", "9수04-04": "gap" },
-  science: {
-    "6과03-03": "partial",
-    "6과04-03": "gap",
-    "6과05-03": "partial",
-    "6과06-01": "partial",
-    "6과08-01": "partial",
-    "6과09-04": "partial",
-    "6과11-03": "partial",
-    "6과14-01": "partial",
-    "6과14-04": "gap",
-    "9과02-03": "partial",
-    "9과09-01": "partial",
-    "9과09-04": "partial",
-    "9과11-02": "partial",
-    "9과11-03": "gap",
-    "9과14-03": "partial",
-    "9과17-02": "gap",
-    "9과18-03": "partial",
-  },
+  math: {},
+  science: {},
 };
 
 describe("T270 초5~중3 성취기준 연결표", () => {

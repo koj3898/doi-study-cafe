@@ -1,0 +1,671 @@
+{
+  "id": "m.m1.stat.inquiry",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "m1",
+  "domain": "data-probability",
+  "title": "통계적 탐구와 공학 도구",
+  "summary": "통계적 탐구는 탐구 문제 정하기 → 계획 세우기 → 자료 모으기 → 정리하고 분석하기 → 해석하고 결론 내리기의 순서로 한다. 많은 자료는 스프레드시트 같은 공학 도구로 표·그래프·대푯값을 빠르게 구하고, 결론은 모은 자료가 보여 주는 범위 안에서 내린다.",
+  "prerequisites": [
+    "m.m1.stat.average",
+    "m.m1.stat.relative"
+  ],
+  "estimatedMinutes": 40,
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "자료로 답을 찾는 데이터 분석가",
+      "md": "데이터 분석가는 궁금한 문제를 정하고, 필요한 자료를 모아 스프레드시트나 통계 프로그램으로 표와 그래프를 만들어. 그다음 자료가 말해 주는 것과 말해 주지 않는 것을 나누어 보고서를 써.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "평균을 맞히는 자료 만들기",
+      "md": "평균이 7이고 중앙값이 5인 자료 5개를 만들어 봐. 정답은 여러 가지야. 가장 큰 값이 다른 값보다 훨씬 크면 평균과 중앙값이 어떻게 달라지는지 살펴봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "not-statistical",
+      "description": "답이 하나로 정해지는 질문을 통계적 탐구 문제로 생각함",
+      "hint": "여러 사람에게서 자료를 모아야 답할 수 있고, 답이 여러 값으로 퍼져 있는 질문인지 확인하게 한다."
+    },
+    {
+      "id": "biased-sample",
+      "description": "한쪽으로 치우친 일부 대상의 자료로 전체를 판단함",
+      "hint": "알고 싶은 전체에서 고르게 대상을 뽑았는지 확인하게 한다."
+    },
+    {
+      "id": "stat-overgeneralize",
+      "description": "조사한 대상의 범위를 넘어선 결론을 내림",
+      "hint": "자료를 모은 대상이 누구였는지 다시 보고, 그 범위 안에서만 말하게 한다."
+    },
+    {
+      "id": "count-not-ratio",
+      "description": "전체 수가 다른 두 집단을 도수만으로 비교함",
+      "hint": "전체 수가 다르면 상대도수(비율)로 비교하게 한다."
+    },
+    {
+      "id": "tool-replaces",
+      "description": "공학 도구가 탐구 문제·자료 수집·해석까지 대신해 준다고 생각함",
+      "hint": "공학 도구는 정리와 계산을 돕고, 문제를 정하고 해석하는 일은 사람이 한다는 것을 떠올리게 한다."
+    }
+  ],
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**통계적 탐구**는 자료를 모아 궁금한 문제의 답을 찾는 과정이야. 순서는 ① 탐구 문제 정하기 → ② 계획 세우기(누구에게, 어떻게 모을지) → ③ 자료 모으기 → ④ 정리하고 분석하기 → ⑤ 해석하고 결론 내리기야.\n\n탐구 문제는 여러 사람에게서 자료를 모아야 답할 수 있는 질문이어야 해. 자료가 많으면 **스프레드시트** 같은 **공학 도구**로 도수분포표, 그래프, 평균을 빠르고 정확하게 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "order",
+          "prompt": "통계적 탐구의 순서대로 놓아 봐.",
+          "answer": {
+            "kind": "order",
+            "items": [
+              "자료 모으기",
+              "해석하고 결론 내리기",
+              "탐구 문제 정하기",
+              "정리하고 분석하기",
+              "계획 세우기"
+            ],
+            "correct": [
+              2,
+              4,
+              0,
+              3,
+              1
+            ]
+          },
+          "hints": [
+            "가장 먼저 궁금한 것을 정해.",
+            "결론은 맨 마지막이야."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "통계적 탐구 문제로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "우리 반 학생들은 하루에 스마트폰을 몇 분쯤 쓸까?",
+              "스마트폰을 처음 만든 회사는 어디일까?",
+              "내 스마트폰은 무슨 색일까?"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "여러 사람에게서 자료를 모아야 답할 수 있는 질문은?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "not-statistical"
+            },
+            {
+              "value": 2,
+              "misconception": "not-statistical"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "스프레드시트 같은 공학 도구를 쓰면 좋은 점은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "많은 자료의 표·그래프·평균을 빠르고 정확하게 만든다",
+              "자료를 모으지 않아도 결론이 나온다",
+              "탐구 문제를 알아서 정해 준다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "도구가 하는 일은 정리와 계산이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "tool-replaces"
+            },
+            {
+              "value": 2,
+              "misconception": "tool-replaces"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**계획과 분석**: 자료를 모을 대상은 알고 싶은 전체에서 **고르게** 골라야 해. 한쪽으로 치우친 대상의 자료로는 전체를 알 수 없어. 모은 자료는 공학 도구에 입력해 대푯값과 그래프를 구해 분석해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "학생 10명의 하루 스마트폰 사용 시간을 조사했어.\n\n$$\n\\begin{array}{c|cccccccccc}\\text{학생} & \\text{1} & \\text{2} & \\text{3} & \\text{4} & \\text{5} & \\text{6} & \\text{7} & \\text{8} & \\text{9} & \\text{10} \\\\ \\hline \\text{시간(분)} & 30 & 45 & 60 & 20 & 90 & 60 & 50 & 40 & 60 & 45\\end{array}\n$$\n\n공학 도구로 평균을 구하면 몇 분일까?",
+          "answer": {
+            "kind": "number",
+            "value": 50
+          },
+          "hints": [
+            "모두 더하면 500분이야.",
+            "500 ÷ 10"
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "우리 학교 학생 전체의 하루 운동 시간을 알아보려고 해. 자료를 모을 대상으로 가장 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "모든 학년에서 고르게 뽑은 학생",
+              "운동부 학생만",
+              "우리 반에서 가까이 앉은 친구 3명"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "알고 싶은 것은 학교 전체야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "biased-sample"
+            },
+            {
+              "value": 2,
+              "misconception": "biased-sample"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "통계적 탐구에서 결론을 내릴 때 조심해야 할 점을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "자료를 모은 대상의 범위 안에서만 결론을 말한다고 썼나요?",
+              "자료의 수나 대상에 따라 결론이 달라질 수 있다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**우리 반 조사**: 우리 반 학생 25명이 가장 좋아하는 운동을 하나씩 골랐어. 공학 도구로 도수와 상대도수를 구하고, 알맞은 그래프로 나타내 해석해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "우리 반 학생 25명이 가장 좋아하는 운동을 조사했어.\n\n$$\n\\begin{array}{c|c}\\text{운동} & \\text{학생 수(명)} \\\\ \\hline \\text{축구} & 9 \\\\ \\text{줄넘기} & 6 \\\\ \\text{농구} & 5 \\\\ \\text{배드민턴} & 4 \\\\ \\text{수영} & 1\\end{array}\n$$\n\n가장 많은 학생이 고른 운동의 상대도수를 소수로 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.36
+          },
+          "hints": [
+            "가장 많이 고른 운동은 축구 9명이야.",
+            "9 ÷ 25"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "우리 반 학생 25명이 가장 좋아하는 운동을 조사했어.\n\n$$\n\\begin{array}{c|c}\\text{운동} & \\text{학생 수(명)} \\\\ \\hline \\text{축구} & 9 \\\\ \\text{줄넘기} & 6 \\\\ \\text{농구} & 5 \\\\ \\text{배드민턴} & 4 \\\\ \\text{수영} & 1\\end{array}\n$$\n\n이 자료로 내릴 수 있는 결론으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "우리 반에서는 축구를 좋아하는 학생이 가장 많다",
+              "우리나라 학생은 모두 축구를 가장 좋아한다",
+              "수영은 좋지 않은 운동이다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "조사한 대상은 우리 반이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "stat-overgeneralize"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "운동별 좋아하는 학생 수를 비교하기에 알맞은 그래프는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "막대그래프",
+              "꺾은선그래프"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "시간에 따른 변화가 아니라 항목끼리의 비교야."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**두 집단 비교**: 전체 수가 다른 두 반을 비교할 때는 도수 대신 **상대도수**로 비교해. 아주 크거나 작은 값이 있으면 평균보다 **중앙값**이 자료를 더 잘 나타낼 때가 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "두 반의 지난주 독서 시간을 조사했어.\n\n$$\n\\begin{array}{c|cc}\\text{반} & \\text{전체 학생 수(명)} & \\text{1시간 이상 읽은 학생 수(명)} \\\\ \\hline \\text{A반} & 25 & 10 \\\\ \\text{B반} & 20 & 9\\end{array}\n$$\n\nA반에서 1시간 이상 읽은 학생의 상대도수를 소수로 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.4
+          },
+          "hints": [
+            "10 ÷ 25"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "두 반의 지난주 독서 시간을 조사했어.\n\n$$\n\\begin{array}{c|cc}\\text{반} & \\text{전체 학생 수(명)} & \\text{1시간 이상 읽은 학생 수(명)} \\\\ \\hline \\text{A반} & 25 & 10 \\\\ \\text{B반} & 20 & 9\\end{array}\n$$\n\nB반에서 1시간 이상 읽은 학생의 상대도수를 소수로 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 0.45
+          },
+          "hints": [
+            "9 ÷ 20"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "두 반의 지난주 독서 시간을 조사했어.\n\n$$\n\\begin{array}{c|cc}\\text{반} & \\text{전체 학생 수(명)} & \\text{1시간 이상 읽은 학생 수(명)} \\\\ \\hline \\text{A반} & 25 & 10 \\\\ \\text{B반} & 20 & 9\\end{array}\n$$\n\n1시간 이상 읽은 학생의 비율이 더 높은 반은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "B반",
+              "A반"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "학생 수는 A반이 많지만 전체 수도 달라.",
+            "상대도수를 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "count-not-ratio"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "학생 10명의 하루 스마트폰 사용 시간(분)이 30, 45, 60, 20, 90, 60, 50, 40, 60, 45야. 중앙값은 몇 분일까?",
+          "answer": {
+            "kind": "number",
+            "value": 47.5
+          },
+          "hints": [
+            "작은 것부터 늘어놓아 봐.",
+            "가운데 두 값은 45와 50이야."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "학생 10명의 하루 스마트폰 사용 시간(분) 30, 45, 60, 20, 90, 60, 50, 40, 60, 45 가운데 90을 900으로 잘못 입력했어. 고치기 전까지 자료를 더 잘 나타내는 대푯값은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "중앙값",
+              "평균"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "아주 큰 값 하나가 평균을 크게 바꿔."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**도구로 다시 계산하기**: 스프레드시트에서 값 하나를 고치면 평균은 바로 다시 계산돼. 고친 양이 평균에 어떻게 나타나는지 생각해 봐. 설문 질문이 한쪽 답을 이끌면 자료가 치우치니 질문도 공정하게 만들어야 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "스프레드시트에 자료 10개가 입력되어 있어. 그중 한 학생의 기록 40을 70으로 고쳐 입력하면 평균은 얼마만큼 커질까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "합이 30 커져.",
+            "30 ÷ 10"
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "설문 질문 '스마트폰을 너무 많이 쓰고 있지요?'의 문제점으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "답을 한쪽으로 이끈다",
+              "질문이 너무 짧다",
+              "숫자가 들어 있지 않다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "'너무 많이'라는 말이 어떤 답을 바라는 것 같아?"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **평균과 중앙값의 성질**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "자료 5개의 평균이 12야. 자료 하나를 더 넣었더니 평균이 13이 되었어. 더 넣은 값은?",
+            "answer": {
+              "kind": "number",
+              "value": 18
+            },
+            "hints": [
+              "처음 합은 5 × 12 = 60.",
+              "나중 합은 6 × 13 = 78.",
+              "78 − 60"
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "78 − 60 = **18**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "학생 10명의 평균 독서 시간이 50분이야. 한 명이 더 들어와 11명의 평균이 52분이 되었어. 들어온 학생의 독서 시간은 몇 분일까?",
+            "answer": {
+              "kind": "number",
+              "value": 72
+            },
+            "hints": [
+              "처음 합 10 × 50 = 500.",
+              "나중 합 11 × 52 = 572.",
+              "572 − 500"
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "572 − 500 = **72**분."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "어떤 자료의 중앙값은 20인데 평균은 45야. 이 자료에 대해 짐작할 수 있는 것으로 가장 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "다른 값보다 아주 큰 값이 있을 가능성이 크다",
+                "다른 값보다 아주 작은 값이 있을 가능성이 크다",
+                "모든 값이 같다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "평균은 극단적인 값에 끌려가.",
+              "평균이 중앙값보다 훨씬 커.",
+              "큰 쪽으로 끌려갔어."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "평균이 중앙값보다 훨씬 크면 **아주 큰 값**이 평균을 끌어올렸을 가능성이 커."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **상대도수로 비교하기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "A반 30명 가운데 12명이 안경을 써. B반 20명 가운데 안경 쓴 학생의 상대도수가 A반과 같다면 B반에서 안경 쓴 학생은 몇 명일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "A반 상대도수 12 ÷ 30 = 0.4.",
+              "B반도 0.4.",
+              "20 × 0.4"
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "20 × 0.4 = **8**명."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "도수의 총합이 40인 도수분포표에서 상대도수가 0.15인 계급의 도수는?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "도수 = 총합 × 상대도수",
+              "40 × 0.15",
+              "6"
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "40 × 0.15 = **6**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "A반 25명 가운데 5명, B반 25명 가운데 10명이 봉사 활동을 했어. 두 반을 합친 50명에서 봉사 활동을 한 학생의 상대도수를 소수로 구해 봐.",
+            "answer": {
+              "kind": "number",
+              "value": 0.3
+            },
+            "hints": [
+              "합친 학생은 5 + 10 = 15명.",
+              "전체는 50명.",
+              "15 ÷ 50"
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "15 ÷ 50 = **0.3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **표본으로 전체 짐작하기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "전교생 600명의 의견을 알려고 60명을 뽑아 물어보려고 해. 가장 알맞은 방법은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "학년과 반마다 고르게 무작위로 뽑는다",
+                "도서관에 온 학생 60명에게 묻는다",
+                "친한 친구 60명에게 묻는다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "전체를 잘 닮아야 해.",
+              "한쪽으로 치우치면 안 돼.",
+              "고르게, 무작위로."
+            ],
+            "wrongAnswers": [
+              {
+                "value": 1,
+                "misconception": "biased-sample"
+              },
+              {
+                "value": 2,
+                "misconception": "biased-sample"
+              }
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "**학년과 반마다 고르게 무작위로** 뽑아야 전체를 잘 나타내."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "고르게 뽑은 학생 60명 가운데 24명이 찬성했어. 전교생 600명도 같은 비율이라고 하면 찬성하는 학생은 약 몇 명일까?",
+            "answer": {
+              "kind": "number",
+              "value": 240
+            },
+            "hints": [
+              "찬성 비율은 24 ÷ 60 = 0.4.",
+              "600 × 0.4",
+              "240"
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "600 × 0.4 = **240**명쯤이야."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "자료 3, 5, □, 9, 11, 13의 평균이 8이야. □에 알맞은 수는?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "합은 6 × 8 = 48.",
+              "나머지 합은 41.",
+              "48 − 41"
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "48 − 41 = **7**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

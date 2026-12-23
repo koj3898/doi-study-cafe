@@ -103,6 +103,7 @@ const setOf = (f: (k: string) => boolean) => (s: string) =>
 
 const NODES = [
   "s.m3.weather.atmos",
+  "s.m3.weather.circulation",
   "s.m3.weather.humid",
   "s.m3.weather.cloud",
   "s.m3.weather.front",
@@ -111,7 +112,19 @@ const problems = unitProblems(NODES, "s.m3.ut.weather");
 const At = "s.m3.weather.atmos/",
   Hm = "s.m3.weather.humid/",
   Cl = "s.m3.weather.cloud/",
-  Fr = "s.m3.weather.front/";
+  Fr = "s.m3.weather.front/",
+  Ci = "s.m3.weather.circulation/";
+
+/** 북반구 바람대 (2022 개정 중학교 과학 3 「날씨와 기후변화」 대기 대순환): 위도대 → 바람, 바람 → 부는 방향 */
+const BELT: Record<string, [number, number, string]> = {
+  "0°~30°": [0, 30, "무역풍"],
+  "30°~60°": [30, 60, "편서풍"],
+  "60°~90°": [60, 90, "극동풍"],
+};
+const beltAt = (lat: number) => (Object.values(BELT).find(([lo, hi]) => lo <= lat && lat < hi) ?? bad(String(lat)))[2];
+const DIR: Record<string, string> = { 무역풍: "동쪽에서 서쪽으로", 편서풍: "서쪽에서 동쪽으로", 극동풍: "동쪽에서 서쪽으로" };
+/** 우리나라 위도: 북위 약 33°~38° */
+const KOREA_LAT = 35.5;
 const get = (id: string) => problems.get(id) ?? bad(id);
 {
   const t = cfg(get(Hm + "r1"));
@@ -148,6 +161,11 @@ describe("날씨와 기후 변화 정답 (개념 노드와 단원 평가)", () =
   it("기록표 다시 읽기, 지문의 수로 다시 계산, 사실 표, 정답 글", () => {
     checkUnit(problems, {
       numbers: {
+        // 대기 대순환: 빠르기 × 시간, 남는 에너지 = 받는 에너지 − 내보내는 에너지
+        [Ci + "a3"]: (s) => n(s)[0] * n(s)[1],
+        [Ci + "g2-1"]: (s) => n(s)[0],
+        [Ci + "g2-2"]: (s) => n(s)[0] - n(s)[1],
+        [Ci + "g3-2"]: (s) => n(s)[0] * n(s)[1],
         [At + "r1"]: () => reflect(),
         [At + "r2"]: () => absorb(),
         [At + "r3"]: () => 100 - reflect(),
@@ -215,6 +233,16 @@ describe("날씨와 기후 변화 정답 (개념 노드와 단원 평가)", () =
         },
       },
       facts: {
+        // 바람대 사실 표
+        [Ci + "c1"]: (s) => [beltAt((n(s)[0] + n(s)[1]) / 2)],
+        [Ci + "c3"]: () => [Object.keys(BELT).find((k) => BELT[k][2] === "무역풍") ?? bad("무역풍")],
+        [Ci + "p2"]: (_s, p) => (p.answer.kind === "order" ? [...p.answer.items].sort((a, b) => Object.values(BELT).findIndex((v) => v[2] === a) - Object.values(BELT).findIndex((v) => v[2] === b)) : []),
+        [Ci + "r1"]: () => [`${beltAt(KOREA_LAT)}대에 있어서`],
+        [Ci + "r2"]: () => [Object.keys(DIR).find((k) => DIR[k] === "서쪽에서 동쪽으로") ?? bad("서→동")],
+        [Ci + "a1"]: () => [DIR["편서풍"]],
+        [Ci + "a2"]: () => [DIR["무역풍"]],
+        [Ci + "g1-1"]: (_s, p) => (p.answer.kind === "match" ? p.answer.left.map((k) => [k, BELT[k][2]]) : []),
+        [Ci + "g1-3"]: (s) => [beltAt(n(s)[0])],
         "r1-08": matchOf(look(LAYER)),
         "r2-08": matchOf(look(SEASON)),
         "r3-08": matchOf(look(TERM)),
@@ -223,6 +251,17 @@ describe("날씨와 기후 변화 정답 (개념 노드와 단원 평가)", () =
         "r3-21": setOf(fact(OCEAN)),
       },
       key: {
+        [Ci + "c2"]: ["위도에 따라 받는 태양 에너지의 양이 달라서"],
+        [Ci + "p1"]: ["저위도에서 고위도로"],
+        [Ci + "r3"]: ["갈 때 편서풍을 등 뒤로 받아서"],
+        [Ci + "a4"]: ["저위도의 남는 에너지를 고위도로 옮긴다"],
+        [Ci + "a5"]: ["겨울을 덜 춥게 한다"],
+        [Ci + "d1"]: ["북동쪽"],
+        [Ci + "d2"]: ["북쪽에서 남쪽으로 곧게 분다"],
+        [Ci + "g1-2"]: ["적도를 경계로 북반구와 같은 위도대에 비슷한 바람대가 있다"],
+        [Ci + "g2-3"]: ["대기 대순환과 해류"],
+        [Ci + "g3-1"]: ["곧 비가 올 가능성이 크다"],
+        [Ci + "g3-3"]: ["비행 시간이 줄어든다"],
         [At + "c1"]: ["대류권"],
         [At + "c2"]: ["성층권"],
         [At + "c3"]: ["열권"],

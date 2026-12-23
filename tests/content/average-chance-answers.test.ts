@@ -177,7 +177,9 @@ describe("가능성을 수로", () => {
     expect(choice(n, "r3")).toEqual([1 / 4 > 1 / 2 ? 0 : 1 / 4 === 1 / 2 ? 1 : 2]);
     expect(choice(n, "a1")).toEqual([asNumber(DIE.filter((d) => d % 2 === 0).length, 6)]);
     expect(choice(n, "a2")).toEqual([asNumber(DIE.filter((d) => d < 7).length, 6)]);
-    expect(choice(n, "a4")).toEqual([asNumber(range(1, 4).filter((x) => x % 2 === 1).length, 4)]);
+    expect(choice(n, "a3")).toEqual([words(18, 20)]);
+    const sold = { "바나나 맛": 15, "딸기 맛": 30, "초코 맛": 5 };
+    expect(choice(n, "a4")).toEqual([Object.values(sold).indexOf(Math.max(...Object.values(sold)))]);
     expect(num(n, "a5")).toBe(range(0, 10).find((b) => 3 / (3 + b) === 1 / 2));
     const d1 = [range(1, 10).filter((x) => x % 3 === 0).length, range(1, 10).filter((x) => x <= 5).length, 0];
     expect(choice(n, "d1")).toEqual([d1.indexOf(5)]);
