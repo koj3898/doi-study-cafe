@@ -38,6 +38,17 @@ export async function GET(req: Request) {
       rtt.push(ms(t));
     }
     out.supabaseHostRttMs = rtt;
+    // 실제 DB 까지 가는 묻기 (공개 anon 키, RLS 로 빈 결과). 첫 번째는 연결 맺기 포함
+    const key = new URL(req.url).searchParams.get("key");
+    if (key) {
+      const q: number[] = [];
+      for (let i = 0; i < 6; i++) {
+        const t = performance.now();
+        await fetch(`https://${host}/rest/v1/profiles?select=id&limit=1`, { cache: "no-store", headers: { apikey: key, authorization: `Bearer ${key}` } }).then((r) => r.arrayBuffer());
+        q.push(ms(t));
+      }
+      out.supabaseDbQueryMs = q;
+    }
   }
   return Response.json(out, { headers: { "cache-control": "no-store" } });
 }
