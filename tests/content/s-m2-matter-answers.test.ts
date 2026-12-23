@@ -190,6 +190,7 @@ const formulaOf = (p: Problem) => cellS(p, 0);
 const NODES = [
   "s.m2.matter.element",
   "s.m2.matter.atom",
+  "s.m2.matter.periodic",
   "s.m2.matter.molecule",
   "s.m2.matter.ion",
 ];
@@ -197,7 +198,32 @@ const problems = unitProblems(NODES, "s.m2.ut.matter");
 const El = "s.m2.matter.element/",
   At = "s.m2.matter.atom/",
   Mo = "s.m2.matter.molecule/",
-  Io = "s.m2.matter.ion/";
+  Io = "s.m2.matter.ion/",
+  Pe = "s.m2.matter.periodic/";
+
+/** 원자 번호 1~20: 원소 기호 → [원자 번호, 주기, 족] (2022 개정 중학교 과학 2 「물질의 구성」 주기율표) */
+const PT: Record<string, [number, number, number]> = {
+  H: [1, 1, 1], He: [2, 1, 18], Li: [3, 2, 1], Be: [4, 2, 2], B: [5, 2, 13], C: [6, 2, 14], N: [7, 2, 15], O: [8, 2, 16], F: [9, 2, 17], Ne: [10, 2, 18],
+  Na: [11, 3, 1], Mg: [12, 3, 2], Al: [13, 3, 13], Si: [14, 3, 14], P: [15, 3, 15], S: [16, 3, 16], Cl: [17, 3, 17], Ar: [18, 3, 18], K: [19, 4, 1], Ca: [20, 4, 2],
+};
+const KO: Record<string, string> = {
+  수소: "H", 헬륨: "He", 리튬: "Li", 베릴륨: "Be", 탄소: "C", 산소: "O", 플루오린: "F", 네온: "Ne", 나트륨: "Na", 마그네슘: "Mg", 황: "S", 염소: "Cl", 아르곤: "Ar", 칼륨: "K",
+};
+/** "나트륨", "염소(Cl)", "탄소 C" → 원소 기호 */
+const symOf = (x: string) => {
+  const m = x.match(/[A-Z][a-z]?/);
+  if (m && m[0] in PT) return m[0];
+  const k = Object.keys(KO).find((name) => x.startsWith(name));
+  return k ? KO[k] : bad(x);
+};
+const zOf = (x: string) => PT[symOf(x)][0];
+const perOf = (x: string) => PT[symOf(x)][1];
+const grpOf = (x: string) => PT[symOf(x)][2];
+const choose = (p: Problem, ok: (o: string) => boolean) => {
+  const hit = optsOf(p).filter(ok);
+  if (hit.length !== 1) throw new Error(`${p.id} 고를 보기가 ${hit.length}개`);
+  return hit;
+};
 const get = (id: string) => problems.get(id) ?? bad(id);
 
 describe("물질의 구성 정답 (개념 노드와 단원 평가)", () => {
@@ -222,6 +248,15 @@ describe("물질의 구성 정답 (개념 노드와 단원 평가)", () => {
   it("분자식과 이온식 풀기, 기록표 다시 읽기, 사실 표, 정답 글", () => {
     checkUnit(problems, {
       numbers: {
+        // 원자 번호와 주기율표: 원자 번호 = 양성자 수 = 원자의 전자 수, 원자핵 입자 = 양성자 + 중성자
+        [Pe + "c2"]: (s) => n(s)[0],
+        [Pe + "a1"]: (s) => n(s)[0],
+        [Pe + "a2"]: (s) => n(s)[0],
+        [Pe + "a5"]: () => Object.values(PT).filter(([, per]) => per === 2).length,
+        [Pe + "g1-2"]: () => zOf("아르곤"),
+        [Pe + "g2-1"]: (s) => n(s)[0] + n(s)[1],
+        [Pe + "g2-2"]: (s) => n(s)[0] - n(s)[1],
+        [Pe + "g3-2"]: () => (Object.values(PT).find(([, per, g]) => per === perOf("산소") + 1 && g === grpOf("산소")) ?? bad("산소 아래"))[0],
         // 원자: 전자 수 = 원자핵 전하
         [At + "p2"]: (s) => n(s)[0],
         [At + "a1"]: (s) => n(s)[0],
@@ -266,6 +301,16 @@ describe("물질의 구성 정답 (개념 노드와 단원 평가)", () => {
         "r3-22": (s) => (n(s)[0] * n(s)[2]) / n(s)[1],
       },
       facts: {
+        // 주기율표 자리(주기·족)
+        [Pe + "p2"]: (_s, p) => sortBy(itemsOf(p), zOf),
+        [Pe + "r1"]: (_s, p) => choose(p, (o) => grpOf(o) === grpOf("헬륨")),
+        [Pe + "r2"]: () => [`${grpOf("네온")}족`],
+        [Pe + "r3"]: (_s, p) => choose(p, (o) => grpOf(o) === grpOf("염소")),
+        [Pe + "a3"]: (_s, p) => choose(p, (o) => perOf(o) === perOf("나트륨")),
+        [Pe + "d2"]: () => [`${grpOf("리튬")}족`],
+        [Pe + "g1-1"]: (_s, p) => choose(p, (o) => perOf(o) === 2 && grpOf(o) === 1),
+        [Pe + "g1-3"]: (_s, p) => pairs(leftOf(p), (x) => `${grpOf(x)}족`),
+        [Pe + "g3-3"]: (s, p) => choose(p, (o) => Number(o) !== n(s)[0] && byZ(Number(o))[2] === byZ(n(s)[0])[2]),
         // 불꽃 색 기록표
         [El + "r1"]: (_s, p) => only(optsOf(p), flameOf(p)("칼륨")),
         [El + "r2"]: (_s, p) =>
@@ -429,6 +474,13 @@ describe("물질의 구성 정답 (개념 노드와 단원 평가)", () => {
           only(optsOf(p), `${cellS(p, 0)("염화 칼슘 + 탄산 나트륨")}이 생긴다`),
       },
       key: {
+        [Pe + "c1"]: ["양성자와 중성자"],
+        [Pe + "c3"]: ["같은 세로줄(족)"],
+        [Pe + "p1"]: ["양성자 수"],
+        [Pe + "a4"]: ["왼쪽과 가운데"],
+        [Pe + "d1"]: ["아직 발견되지 않은 원소가 들어갈 자리라고 보았다"],
+        [Pe + "g2-3"]: ["같은 원소이다"],
+        [Pe + "g3-1"]: ["칼륨보다 더 세게 반응할 것이다"],
         [At + "c1"]: ["원자핵"],
         [At + "c2"]: ["(-)전하"],
         [At + "c3"]: ["(+)전하"],

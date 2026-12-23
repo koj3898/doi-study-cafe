@@ -120,5 +120,6 @@
 | 2 | m.m1.stat.stem-leaf | 줄기와 잎 그림과 도수분포표 | 1 |
 | 3 | m.m1.stat.histogram | 히스토그램과 도수분포다각형 | 2 |
 | 4 | m.m1.stat.relative | 상대도수와 그 그래프 | 3, m.e6.ratio.percent |
+| 5 | m.m1.stat.inquiry | 통계적 탐구와 공학 도구 ([9수04-04], T271) | 1, 4 |
 
 대푯값은 2022 개정에서 중1 로 옮겨졌다. 표는 문장 속 KaTeX `array`, 히스토그램은 `coord-plane` 막대로 그린다.

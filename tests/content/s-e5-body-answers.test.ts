@@ -60,14 +60,41 @@ const pairsBy = (f: (l: string, right: string[]) => string) => (_s: string, p: P
 const byTable = pairsBy((l) => TABLE[l]);
 const bySystem = pairsBy((l, right) => right.find((r) => r === SYSTEM[l] || r === `${SYSTEM[l]} 기관`)!);
 
-const problems = unitProblems(["s.e5.body.move", "s.e5.body.organs", "s.e5.body.sense"], "s.e5.ut.body");
-const M = "s.e5.body.move/", O = "s.e5.body.organs/", S = "s.e5.body.sense/";
+const problems = unitProblems(["s.e5.body.move", "s.e5.body.organs", "s.e5.body.health", "s.e5.body.sense"], "s.e5.ut.body");
+const M = "s.e5.body.move/", O = "s.e5.body.organs/", S = "s.e5.body.sense/", H = "s.e5.body.health/";
+/** 기관과 관련된 질병 (2022 개정 5~6학년군 [6과04-03]) */
+const DISEASE: Record<string, string> = {
+  장염: "소화 기관",
+  변비: "소화 기관",
+  위염: "소화 기관",
+  고혈압: "순환 기관",
+  천식: "호흡 기관",
+  감기: "호흡 기관",
+  "콩팥 질환": "배설 기관",
+  골절: "뼈",
+};
+const PART: Record<string, string> = { 뼈: "뼈", 위: "소화 기관", 폐: "호흡 기관" };
+const diseaseOf = (organ: string, among: string[]) => {
+  const hit = among.filter((d) => (d in DISEASE ? DISEASE[d] : "") === organ);
+  if (hit.length !== 1) throw new Error(`${organ} 질병이 ${hit.length}개`);
+  return hit;
+};
+const optsH = (p: Problem) => (p.answer.kind === "choice" ? p.answer.options : []);
+const matchH = (toOrgan: (l: string) => string) => (_s: string, p: Problem): Value =>
+  p.answer.kind === "match" ? p.answer.left.map((l) => [l, diseaseOf(toOrgan(l), (p.answer as { right: string[] }).right)[0]]) : [];
 const n = nums;
 
 describe("우리 몸의 구조와 기능 정답 (개념 노드와 단원 평가)", () => {
   it("수 다시 계산, 사실 표, 정답 글", () => {
     checkUnit(problems, {
       numbers: {
+        // 건강한 생활: 횟수 × 시간, 일주일 = 7일, 차이
+        [H + "r1"]: (s) => n(s)[0] * n(s)[1],
+        [H + "a2"]: (s) => n(s)[0] * n(s)[1],
+        [H + "g2-1"]: (s) => n(s)[0] * n(s)[1],
+        [H + "g2-2"]: (s) => n(s)[0] * 7,
+        [H + "g2-3"]: (s) => n(s)[0] - n(s)[1],
+        [H + "g3-3"]: (s) => n(s)[2] - n(s)[1],
         [M + "a3"]: (s) => n(s)[1] * 2,
         [M + "d2"]: (s) => n(s)[0] - n(s)[1],
         [M + "g1-2"]: (s) => n(s)[0] * 2, // 한 번 구부렸다 펴면 두 근육이 한 번씩
@@ -108,6 +135,11 @@ describe("우리 몸의 구조와 기능 정답 (개념 노드와 단원 평가)
         // 기록표 (그림 속 표)
       },
       facts: {
+        [H + "c1"]: (_s, p) => diseaseOf("소화 기관", optsH(p)),
+        [H + "c2"]: (_s, p) => diseaseOf("호흡 기관", optsH(p)),
+        [H + "p1"]: (_s, p) => diseaseOf("순환 기관", optsH(p)),
+        [H + "p2"]: matchH((l) => l),
+        [H + "g1-1"]: matchH((l) => PART[l]),
         [S + "r1"]: (_s, p) => {
           const rows = (p.visual?.config as { rows: string[][] }).rows;
           return Number(rows[1][1]) - Number(rows[0][1]);
@@ -133,6 +165,19 @@ describe("우리 몸의 구조와 기능 정답 (개념 노드와 단원 평가)
         "r3-18": byTable,
       },
       key: {
+        [H + "c3"]: ["골고루 먹고 규칙적으로 운동한다"],
+        [H + "r2"]: ["바깥 활동을 줄이고 마스크를 쓴다"],
+        [H + "r3"]: ["채소와 과일을 골고루 먹고 물을 마신다"],
+        [H + "a1"]: ["호흡 기관과 순환 기관"],
+        [H + "a3"]: ["옷소매로 입과 코를 가린다"],
+        [H + "a4"]: ["알맞지 않다. 짠 음식, 운동 부족 같은 습관도 병을 부른다"],
+        [H + "a5"]: ["몸에 이상이 있는지 일찍 알아보려고"],
+        [H + "d1"]: ["병원체를 막는 힘을 미리 기르려고"],
+        [H + "d2"]: ["여러 반을 더 오래 조사해서 비교한다"],
+        [H + "g1-2"]: ["물을 알맞게 마시고 짠 음식을 줄인다"],
+        [H + "g1-3"]: ["뼈와 근육"],
+        [H + "g3-1"]: ["맥박을 재는 시간(1분)과 재는 방법"],
+        [H + "g3-2"]: ["학생마다 단 음식을 먹는 횟수와 충치 수"],
         [M + "c1"]: ["운동 기관"],
         [M + "c3"]: ["근육의 길이가 줄어들거나 늘어난다"],
         [M + "p1"]: ["길이가 줄어든다"],
