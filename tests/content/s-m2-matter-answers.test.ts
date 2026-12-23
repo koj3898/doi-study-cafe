@@ -219,6 +219,7 @@ const symOf = (x: string) => {
 const zOf = (x: string) => PT[symOf(x)][0];
 const perOf = (x: string) => PT[symOf(x)][1];
 const grpOf = (x: string) => PT[symOf(x)][2];
+const byZ = (z: number) => Object.values(PT).find((v) => v[0] === z) ?? bad(String(z));
 const choose = (p: Problem, ok: (o: string) => boolean) => {
   const hit = optsOf(p).filter(ok);
   if (hit.length !== 1) throw new Error(`${p.id} 고를 보기가 ${hit.length}개`);
