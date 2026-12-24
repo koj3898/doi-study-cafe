@@ -43,7 +43,9 @@ const EXPECTED: Record<string, unknown> = {
     "After the visit, I decided to buy fewer but better-quality clothes."
   ],
   "en.h3.cause.words/r3": [
-    "landfills"
+    "landfills",
+    "landfill",
+    "a landfill"
   ],
   "en.h3.cause.words/a1": [
     "quality"
@@ -166,7 +168,8 @@ const EXPECTED: Record<string, unknown> = {
     "careless driving"
   ],
   "en.h3.cause.result/a4": [
-    "lead"
+    "lead",
+    "contribute"
   ],
   "en.h3.cause.result/a5": [
     "The clothes are",
@@ -233,7 +236,10 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h3.cause.write/c3": [
     "effects",
-    "results"
+    "results",
+    "consequences",
+    "outcomes",
+    "impacts"
   ],
   "en.h3.cause.write/p1": [
     [
@@ -555,9 +561,9 @@ const EXPECTED: Record<string, unknown> = {
     "용돈을 더 많이 모았다"
   ],
   "en.h3.ut.cause/r2-18": [
-    "Fast fashion brands sell new styles every few weeks.",
-    "The clothes are so cheap that many people buy more than they need.",
-    "This overbuying results in huge amounts of textile waste."
+    "Toy prices dropped a lot.",
+    "Families bought more toys than they needed.",
+    "As a result, the pile of old toys got bigger."
   ],
   "en.h3.ut.cause/r2-19": [
     "resulted in을 resulted from으로 고친다."
@@ -646,7 +652,11 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h3.ut.cause/r3-14": [
     "resulted",
-    "came"
+    "came",
+    "results",
+    "comes",
+    "stems",
+    "stemmed"
   ],
   "en.h3.ut.cause/r3-15": [
     "They are such kind people.",

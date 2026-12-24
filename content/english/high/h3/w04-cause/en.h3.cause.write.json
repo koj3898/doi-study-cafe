@@ -121,7 +121,10 @@
             "kind": "text",
             "accept": [
               "effects",
-              "results"
+              "results",
+              "consequences",
+              "outcomes",
+              "impacts"
             ],
             "lang": "en"
           },
@@ -132,7 +135,7 @@
             }
           ],
           "hints": [
-            "e로 시작"
+            "결과, 효과"
           ]
         }
       ],
@@ -204,14 +207,14 @@
               "In conclusion,"
             ],
             "right": [
+              "앞 일의 결과를 말한다",
               "글을 정리한다",
-              "첫 번째 결과를 꺼낸다",
-              "앞 일의 결과를 말한다"
+              "첫 번째 결과를 꺼낸다"
             ],
             "correct": [
-              1,
               2,
-              0
+              0,
+              1
             ]
           },
           "hints": [
@@ -975,7 +978,7 @@
           {
             "id": "g2-2",
             "type": "highlight",
-            "prompt": "글에서 **결과**를 말한 문장을 모두 골라 봐. (규칙 때문에 생긴 일)\n\n- [1] Last year, our school started a \"no phone in class\" rule.\n- [2] At first, many students were upset, but the rule had several effects.\n- [3] First, because we could not check our phones, we paid more attention in class.\n- [4] As a result, our test scores rose by about 10% in one semester.\n- [5] In addition, students talked to each other more during breaks, which led to new friendships.\n- [6] In conclusion, the rule caused some stress at first, but its effects were mostly positive.",
+            "prompt": "글의 **가운데 부분**에서 First, As a result, In addition으로 이어 말한 **결과 문장**을 모두 골라 봐.\n\n- [1] Last year, our school started a \"no phone in class\" rule.\n- [2] At first, many students were upset, but the rule had several effects.\n- [3] First, because we could not check our phones, we paid more attention in class.\n- [4] As a result, our test scores rose by about 10% in one semester.\n- [5] In addition, students talked to each other more during breaks, which led to new friendships.\n- [6] In conclusion, the rule caused some stress at first, but its effects were mostly positive.",
             "answer": {
               "kind": "highlight",
               "sentences": [
@@ -1003,14 +1006,14 @@
               }
             ],
             "hints": [
-              "paid more attention",
-              "scores rose",
-              "new friendships"
+              "First,",
+              "As a result,",
+              "In addition,"
             ],
             "tags": [
               "structure"
             ],
-            "solution": "[3] 집중, [4] 점수 상승, [5] 새 우정이 규칙의 결과야."
+            "solution": "가운데 부분의 [3] 집중(First), [4] 점수 상승(As a result), [5] 새 우정(In addition)이야. [2]의 속상함과 [6]의 스트레스는 처음과 끝에서 말했어."
           },
           {
             "id": "g2-3",
@@ -1240,7 +1243,7 @@
           {
             "id": "g4-1",
             "type": "choice",
-            "prompt": "시험 평균 점수가 70점이었는데 10% 올랐어. 오른 뒤 평균은 몇 점일까?",
+            "prompt": "시험 평균 점수가 70점이었는데, 70점의 10%만큼 올랐어. 오른 뒤 평균은 몇 점일까?",
             "answer": {
               "kind": "choice",
               "options": [
