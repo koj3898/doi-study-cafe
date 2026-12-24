@@ -19,8 +19,7 @@ const EXPECTED: Record<string, unknown> = {
   "en.h2.present.words/c3": [
     "leftovers",
     "leftover food",
-    "leftover",
-    "food waste"
+    "leftover"
   ],
   "en.h2.present.words/p1": [
     "presentation"
