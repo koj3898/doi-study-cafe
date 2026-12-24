@@ -16,7 +16,7 @@
       "intro": [
         {
           "type": "text",
-          "md": "🌱 **인터뷰를 들으며 심정과 관점 찾기**\n\n1. **누가** 말하는지 확인해. (기자, 주민, 관광객)\n2. **심정 말**을 찾아: proud(자랑스러운), worried(걱정하는), upset(속상한), relieved(안심한)\n3. **But·However 뒤**에 진짜 하고 싶은 말이 오는 경우가 많아.\n4. **관점**: 말하는 사람이 무엇을 바라고, 왜 그렇게 생각하는지 정리해.\n\n💡 말하는 사람의 마음은 직접 말하지 않을 때도 있어. 'This is not a museum.'은 '우리 집을 구경거리로 보지 말아 달라'는 마음을 담고 있어."
+          "md": "🌱 **인터뷰를 들으며 심정과 관점 찾기**\n\n1. **누가** 말하는지 확인해. (기자, 주민, 관광객)\n2. **심정 말**을 찾아: proud(자랑스러운), worried(걱정하는), upset(속상한), relieved(안심한)\n3. **But·However 뒤**에 진짜 하고 싶은 말이 오는 경우가 많아. because(까닭), so(결과) 같은 연결 말로 일의 **논리적 관계**도 짚어.\n4. **관점**: 말하는 사람이 무엇을 바라고, 왜 그렇게 생각하는지 정리해.\n\n💡 말하는 사람의 마음은 직접 말하지 않을 때도 있어. 'This is not a museum.'은 '우리 집을 구경거리로 보지 말아 달라'는 마음을 담고 있어."
         },
         {
           "type": "passage",
@@ -324,6 +324,10 @@
             {
               "value": 1,
               "misconception": "en-hvoi-view"
+            },
+            {
+              "value": 2,
+              "misconception": "en-hvoi-detail"
             }
           ],
           "hints": [
@@ -333,7 +337,7 @@
         {
           "id": "r2",
           "type": "highlight",
-          "prompt": "이 씨가 **속상한 까닭**을 구체적으로 말한 문장을 골라 봐.",
+          "prompt": "이 씨가 **방문객의 어떤 행동** 때문에 속상한지 말한 문장을 골라 봐.",
           "answer": {
             "kind": "highlight",
             "sentences": [
@@ -365,12 +369,6 @@
             ],
             "lang": "en"
           },
-          "wrongAnswers": [
-            {
-              "value": "quiet",
-              "misconception": "en-hvoi-detail"
-            }
-          ],
           "hints": [
             "q로 시작"
           ]
@@ -444,25 +442,27 @@
         },
         {
           "id": "a3",
-          "type": "order",
-          "prompt": "배려하며 의견을 말하는 차례대로 놓아 봐.",
+          "type": "choice",
+          "prompt": "인터뷰에서 'Some visitors walk into our yards and take pictures of our kitchens.'와 'This is not a museum.'은 어떤 관계일까?\n\n- Reporter: How do you feel about the many tourists in your village?\n- Mrs. Lee: I'm proud that so many people love our old houses.\n- Mrs. Lee: But never have I seen so many people in our narrow streets.\n- Mrs. Lee: Some visitors walk into our yards and take pictures of our kitchens.\n- Mrs. Lee: We live here. This is not a museum.\n- Reporter: What do you hope visitors will do?\n- Mrs. Lee: Just remember that real people live here, and please speak quietly.",
           "answer": {
-            "kind": "order",
-            "items": [
-              "Maybe we could make clear rules for visitors.",
-              "That must be hard for you.",
-              "I see your point."
+            "kind": "choice",
+            "options": [
+              "앞 문장이 까닭이고, 뒤 문장이 그래서 하고 싶은 말이다",
+              "두 문장은 서로 반대되는 말이다",
+              "뒤 문장이 앞 문장의 까닭이다"
             ],
             "correct": [
-              1,
-              2,
               0
             ]
           },
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "en-hvoi-view"
+            }
+          ],
           "hints": [
-            "마음",
-            "관점",
-            "제안"
+            "무엇 때문에 → 그래서"
           ]
         },
         {
@@ -476,12 +476,6 @@
             ],
             "lang": "en"
           },
-          "wrongAnswers": [
-            {
-              "value": "feeling",
-              "misconception": "en-hvoi-polite"
-            }
-          ],
           "hints": [
             "f로 시작"
           ]
@@ -493,17 +487,17 @@
           "answer": {
             "kind": "choice",
             "options": [
+              "마을의 역사를 소개한다",
               "자랑스러움 뒤에 걱정을 꺼내며 진짜 하고 싶은 말로 넘어간다",
-              "관광객 수를 정확히 알려 준다",
-              "마을의 역사를 소개한다"
+              "관광객 수를 정확히 알려 준다"
             ],
             "correct": [
-              0
+              1
             ]
           },
           "wrongAnswers": [
             {
-              "value": 1,
+              "value": 2,
               "misconception": "en-hvoi-view"
             }
           ],
@@ -608,12 +602,12 @@
           "answer": {
             "kind": "choice",
             "options": [
+              "내 나라 방식이 맞다고 말한다",
               "그 풍습을 비웃는다",
-              "그곳 사람들이 왜 그렇게 하는지 먼저 알아본다",
-              "내 나라 방식이 맞다고 말한다"
+              "그곳 사람들이 왜 그렇게 하는지 먼저 알아본다"
             ],
             "correct": [
-              1
+              2
             ]
           },
           "hints": [
@@ -627,12 +621,12 @@
           "answer": {
             "kind": "choice",
             "options": [
+              "어떤 문화에서는 실내에서 신발을 벗는 것이 예의다.",
               "모든 문화에서 신발을 벗어야 한다.",
-              "실내에서 신발을 신는 것이 예의다.",
-              "어떤 문화에서는 실내에서 신발을 벗는 것이 예의다."
+              "실내에서 신발을 신는 것이 예의다."
             ],
             "correct": [
-              2
+              0
             ]
           },
           "hints": [
@@ -743,17 +737,17 @@
             "answer": {
               "kind": "choice",
               "options": [
+                "지루함 → 놀람",
                 "자랑스러움 → 속상함",
-                "속상함 → 기쁨",
-                "지루함 → 놀람"
+                "속상함 → 기쁨"
               ],
               "correct": [
-                0
+                1
               ]
             },
             "wrongAnswers": [
               {
-                "value": 1,
+                "value": 2,
                 "misconception": "en-hvoi-mood"
               }
             ],
@@ -884,24 +878,24 @@
             "answer": {
               "kind": "choice",
               "options": [
+                "길을 막아서",
                 "기념품을 사지 않아서",
-                "주민의 집 안을 허락 없이 찍어서",
-                "길을 막아서"
+                "주민의 집을 허락 없이 찍어서"
               ],
               "correct": [
-                1
+                2
               ]
             },
             "wrongAnswers": [
               {
-                "value": 2,
+                "value": 0,
                 "misconception": "en-hvoi-detail"
               }
             ],
             "hints": [
               "I'm sorry",
               "without asking",
-              "photo of your home"
+              "took a photo"
             ],
             "tags": [
               "listen"
@@ -1037,17 +1031,17 @@
             "answer": {
               "kind": "choice",
               "options": [
+                "주민들이 그곳에서 실제로 살고 있어서",
                 "박물관 규칙이라서",
-                "관광객이 너무 적어서",
-                "주민들이 그곳에서 실제로 살고 있어서"
+                "관광객이 너무 적어서"
               ],
               "correct": [
-                2
+                0
               ]
             },
             "wrongAnswers": [
               {
-                "value": 0,
+                "value": 1,
                 "misconception": "en-hvoi-view"
               }
             ],
@@ -1172,12 +1166,12 @@
             "answer": {
               "kind": "choice",
               "options": [
+                "30팀",
                 "15팀",
-                "60팀",
-                "30팀"
+                "60팀"
               ],
               "correct": [
-                0
+                1
               ]
             },
             "hints": [
@@ -1193,16 +1187,16 @@
           {
             "id": "g4-2",
             "type": "choice",
-            "prompt": "주민이 400명인 마을에 주말마다 관광객이 주민의 5배 와. 주말 하루에 마을에 있는 사람은 모두 몇 명일까? (주민은 모두 마을에 있어.)",
+            "prompt": "주민이 400명인 마을에 주말 하루에 관광객이 주민의 5배 와. 그날 마을에 있는 사람은 모두 몇 명일까? (주민은 모두 마을에 있어.)",
             "answer": {
               "kind": "choice",
               "options": [
+                "2,000명",
                 "2,005명",
-                "2,400명",
-                "2,000명"
+                "2,400명"
               ],
               "correct": [
-                1
+                2
               ]
             },
             "hints": [

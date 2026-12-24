@@ -275,9 +275,7 @@ const EXPECTED: Record<string, unknown> = {
     "관광객을 막자는 게 아니라, 주민의 삶을 존중해 달라는 것이다"
   ],
   "en.h2.voices.listen/a3": [
-    "That must be hard for you.",
-    "I see your point.",
-    "Maybe we could make clear rules for visitors."
+    "앞 문장이 까닭이고, 뒤 문장이 그래서 하고 싶은 말이다"
   ],
   "en.h2.voices.listen/a4": [
     "feel"
@@ -314,7 +312,7 @@ const EXPECTED: Record<string, unknown> = {
     ]
   ],
   "en.h2.voices.listen/g2-1": [
-    "주민의 집 안을 허락 없이 찍어서"
+    "주민의 집을 허락 없이 찍어서"
   ],
   "en.h2.voices.listen/g2-2": [
     "Reporter: How do you feel about the many tourists in your village?",
@@ -560,9 +558,9 @@ const EXPECTED: Record<string, unknown> = {
     "관광은 좋지만 주민의 잠을 지켜 줘야 한다"
   ],
   "en.h2.ut.voices/r2-18": [
-    "Last summer, my family visited a small island.",
-    "Never had I seen such clear water.",
-    "Little did we know that only about 200 people lived there."
+    "Last summer, my family visited a small island village.",
+    "Never had I seen such clear blue water.",
+    "Little did we know that only about 200 people lived on the island."
   ],
   "en.h2.ut.voices/r2-19": [
     "So do I를 Neither do I로 고친다."
