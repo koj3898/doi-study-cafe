@@ -406,8 +406,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h3.ut.data/r1-08": [
     "per",
-    "a",
-    "each"
+    "a"
   ],
   "en.h3.ut.data/r1-09": [
     [
