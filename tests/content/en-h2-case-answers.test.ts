@@ -404,7 +404,10 @@ const EXPECTED: Record<string, unknown> = {
     "persuasive"
   ],
   "en.h2.ut.case/r1-08": [
-    "point"
+    "point",
+    "argument",
+    "claim",
+    "case"
   ],
   "en.h2.ut.case/r1-09": [
     [
@@ -656,9 +659,9 @@ const EXPECTED: Record<string, unknown> = {
     "듣는 사람의 감정에 호소하기"
   ],
   "en.h2.ut.case/r3-18": [
-    "Yuna says school should start later.",
-    "Leo worries about after-school activities.",
-    "Yuna suggests shortening the breaks."
+    "Mina: I think our school should have a garden.",
+    "Jun: That's a nice idea, but who will water the plants?",
+    "Mina: Each class can take turns, as long as we make a schedule."
   ],
   "en.h2.ut.case/r3-19": [
     "will return을 return으로 고친다."
