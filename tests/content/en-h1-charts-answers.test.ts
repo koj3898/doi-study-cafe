@@ -67,7 +67,8 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h1.charts.words/a4": [
     "fell",
-    "dropped"
+    "dropped",
+    "decreased"
   ],
   "en.h1.charts.words/a5": [
     "자전거로 오는 학생이 두 배가 되었다."
@@ -155,7 +156,8 @@ const EXPECTED: Record<string, unknown> = {
     "Reading got the same number of votes as meeting friends."
   ],
   "en.h1.charts.compare/r3": [
-    "as"
+    "as",
+    "so"
   ],
   "en.h1.charts.compare/a1": [
     "Seoul is one of the largest cities in the world."
@@ -194,7 +196,8 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h1.charts.compare/g1-2": [
     "players",
-    "runners"
+    "runners",
+    "athletes"
   ],
   "en.h1.charts.compare/g1-3": [
     [
@@ -227,7 +230,8 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h1.charts.compare/g3-2": [
     "much",
-    "far"
+    "far",
+    "even"
   ],
   "en.h1.charts.compare/g3-3": [
     "Watching videos",
@@ -241,7 +245,9 @@ const EXPECTED: Record<string, unknown> = {
     "In my opinion, students should spend more time on active hobbies."
   ],
   "en.h1.charts.write/c3": [
-    "shows"
+    "shows",
+    "displays",
+    "illustrates"
   ],
   "en.h1.charts.write/p1": [
     "Forty percent of students chose watching videos."
@@ -298,7 +304,8 @@ const EXPECTED: Record<string, unknown> = {
     "I believe schools should offer more clubs."
   ],
   "en.h1.charts.write/g1-2": [
-    "quarter"
+    "quarter",
+    "fourth"
   ],
   "en.h1.charts.write/g1-3": [
     [
@@ -363,7 +370,8 @@ const EXPECTED: Record<string, unknown> = {
     "62%"
   ],
   "en.h1.charts.theme/c2": [
-    "tourists"
+    "tourists",
+    "visitors"
   ],
   "en.h1.charts.theme/p1": [
     [
@@ -517,7 +525,8 @@ const EXPECTED: Record<string, unknown> = {
     "fell"
   ],
   "en.h1.ut.charts/r2-08": [
-    "quarters"
+    "quarters",
+    "fourths"
   ],
   "en.h1.ut.charts/r2-09": [
     [
@@ -549,7 +558,8 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h1.ut.charts/r2-14": [
     "much",
-    "far"
+    "far",
+    "even"
   ],
   "en.h1.ut.charts/r2-15": [
     "I think the city needs more parks.",
@@ -621,7 +631,9 @@ const EXPECTED: Record<string, unknown> = {
     "dropped"
   ],
   "en.h1.ut.charts/r3-08": [
-    "shows"
+    "shows",
+    "displays",
+    "illustrates"
   ],
   "en.h1.ut.charts/r3-09": [
     [
@@ -652,7 +664,8 @@ const EXPECTED: Record<string, unknown> = {
     "gradually"
   ],
   "en.h1.ut.charts/r3-14": [
-    "peak"
+    "peak",
+    "high"
   ],
   "en.h1.ut.charts/r3-15": [
     "The survey asked 500 people.",
