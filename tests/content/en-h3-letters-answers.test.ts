@@ -118,7 +118,11 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h3.letters.words/g3-2": [
     "inquiries",
-    "questions"
+    "questions",
+    "inquiry",
+    "question",
+    "enquiry",
+    "enquiries"
   ],
   "en.h3.letters.words/g3-3": [
     "The Summer Science Camp",
@@ -219,7 +223,8 @@ const EXPECTED: Record<string, unknown> = {
     "혹시 필요할 경우에 대비해서"
   ],
   "en.h3.letters.writingto/g3-2": [
-    "writing"
+    "attached",
+    "enclosed"
   ],
   "en.h3.letters.writingto/g3-3": [
     "I would appreciate it",
@@ -357,12 +362,12 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h3.letters.theme/p1": [
     [
-      "abroad",
-      "외국에서"
+      "skill",
+      "기술"
     ],
     [
-      "benefit",
-      "좋은 점"
+      "accepted",
+      "합격한"
     ],
     [
       "common",
@@ -370,7 +375,7 @@ const EXPECTED: Record<string, unknown> = {
     ]
   ],
   "en.h3.letters.theme/p2": [
-    "어떤 학생들은 오래 쉰 뒤에 다시 공부하기를 어려워한다."
+    "지지하는 사람들은 갭이어가 학생들의 성장을 돕는다고 말한다."
   ],
   "en.h3.letters.theme/r1": [
     "갭이어가 공부할 것을 찾는 데 도움이 된다는 근거로"
@@ -434,7 +439,9 @@ const EXPECTED: Record<string, unknown> = {
   "en.h3.ut.letters/r1-14": [
     "requires",
     "needs",
-    "asks for"
+    "asks for",
+    "requests",
+    "demands"
   ],
   "en.h3.ut.letters/r1-15": [
     "I look forward to working with you.",
@@ -514,7 +521,10 @@ const EXPECTED: Record<string, unknown> = {
     "change",
     "reschedule",
     "push",
-    "shift"
+    "shift",
+    "postpone",
+    "push back",
+    "put off"
   ],
   "en.h3.ut.letters/r2-09": [
     [
