@@ -161,7 +161,8 @@ const EXPECTED: Record<string, unknown> = {
     "According to a 2023 article in a science magazine, many teenagers do not get enough sleep."
   ],
   "en.h3.cite.according/r3": [
-    "had"
+    "had",
+    "has"
   ],
   "en.h3.cite.according/a1": [
     "코치가 경기에 늦을 거라고 말했다"
