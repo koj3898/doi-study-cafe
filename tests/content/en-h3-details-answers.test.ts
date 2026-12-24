@@ -180,7 +180,8 @@ const EXPECTED: Record<string, unknown> = {
     "has"
   ],
   "en.h3.details.agree/d2": [
-    "has"
+    "The family is having dinner together.",
+    "The family are arguing about where to go."
   ],
   "en.h3.details.agree/g1-1": [
     "The number of libraries in our city is small."
@@ -191,7 +192,7 @@ const EXPECTED: Record<string, unknown> = {
   "en.h3.details.agree/g1-3": [
     [
       "The list of new books",
-      "is posted on the wall."
+      "has twenty titles."
     ],
     [
       "Many of the new books",
@@ -199,7 +200,7 @@ const EXPECTED: Record<string, unknown> = {
     ],
     [
       "The news about the library",
-      "is good."
+      "is on TV tonight."
     ]
   ],
   "en.h3.details.agree/g2-1": [
@@ -538,7 +539,8 @@ const EXPECTED: Record<string, unknown> = {
   "en.h3.ut.details/r2-14": [
     "scanned",
     "checked",
-    "searched"
+    "searched",
+    "read"
   ],
   "en.h3.ut.details/r2-15": [
     "The news",
@@ -612,8 +614,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h3.ut.details/r3-08": [
     "research",
-    "study",
-    "survey"
+    "study"
   ],
   "en.h3.ut.details/r3-09": [
     [
