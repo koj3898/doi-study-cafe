@@ -524,7 +524,9 @@ const EXPECTED: Record<string, unknown> = {
     "shift",
     "postpone",
     "push back",
-    "put off"
+    "put off",
+    "move up",
+    "bring forward"
   ],
   "en.h3.ut.letters/r2-09": [
     [
