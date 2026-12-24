@@ -553,8 +553,8 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h3.ut.opinion/r2-10": [
     "It might be worth",
-    "asking the city",
-    "for help first."
+    "checking",
+    "the bus schedule first."
   ],
   "en.h3.ut.opinion/r2-11": [
     "While I respect your choice, I have a different idea."
