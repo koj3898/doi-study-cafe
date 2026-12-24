@@ -45,7 +45,10 @@ const EXPECTED: Record<string, unknown> = {
   "en.h3.opinion.words/r3": [
     "perspectives",
     "views",
-    "opinions"
+    "opinions",
+    "viewpoints",
+    "ideas",
+    "thoughts"
   ],
   "en.h3.opinion.words/a1": [
     "heritage"
@@ -120,7 +123,11 @@ const EXPECTED: Record<string, unknown> = {
   "en.h3.opinion.words/g3-2": [
     "redevelop",
     "rebuild",
-    "turn"
+    "develop",
+    "turn",
+    "convert",
+    "transform",
+    "change"
   ],
   "en.h3.opinion.words/g3-3": [
     "Our neighborhood has",
@@ -149,7 +156,7 @@ const EXPECTED: Record<string, unknown> = {
       "It might be worth doing it soon."
     ],
     [
-      "That's a bad idea.",
+      "Do it my way.",
       "I would suggest another way."
     ]
   ],
@@ -341,7 +348,7 @@ const EXPECTED: Record<string, unknown> = {
     "enjoyable"
   ],
   "en.h3.opinion.write/g4-1": [
-    "60%"
+    "70%"
   ],
   "en.h3.opinion.write/g4-2": [
     "50명"
@@ -412,9 +419,9 @@ const EXPECTED: Record<string, unknown> = {
     "inclusion"
   ],
   "en.h3.ut.opinion/r1-08": [
-    "sure",
-    "certain",
-    "convinced"
+    "that",
+    "if",
+    "whether"
   ],
   "en.h3.ut.opinion/r1-09": [
     [
@@ -432,8 +439,8 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h3.ut.opinion/r1-10": [
     "While I understand",
-    "your idea,",
-    "I see it differently."
+    "the rule,",
+    "I hope we can change it."
   ],
   "en.h3.ut.opinion/r1-11": [
     "I would suggest that we leave early."
@@ -445,7 +452,8 @@ const EXPECTED: Record<string, unknown> = {
     "compromise"
   ],
   "en.h3.ut.opinion/r1-14": [
-    "visiting"
+    "visiting",
+    "seeing"
   ],
   "en.h3.ut.opinion/r1-15": [
     "I would suggest bringing an umbrella.",
@@ -508,7 +516,11 @@ const EXPECTED: Record<string, unknown> = {
   "en.h3.ut.opinion/r2-04": [
     "perspective",
     "viewpoint",
-    "view"
+    "view",
+    "point of view",
+    "viewpoints",
+    "views",
+    "perspectives"
   ],
   "en.h3.ut.opinion/r2-05": [
     "While"
@@ -521,7 +533,9 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h3.ut.opinion/r2-08": [
     "changing",
-    "moving"
+    "moving",
+    "rescheduling",
+    "adjusting"
   ],
   "en.h3.ut.opinion/r2-09": [
     [
@@ -538,9 +552,9 @@ const EXPECTED: Record<string, unknown> = {
     ]
   ],
   "en.h3.ut.opinion/r2-10": [
-    "It might be",
-    "worth",
-    "asking the city for help first."
+    "It might be worth",
+    "asking the city",
+    "for help first."
   ],
   "en.h3.ut.opinion/r2-11": [
     "While I respect your choice, I have a different idea."
@@ -665,7 +679,11 @@ const EXPECTED: Record<string, unknown> = {
     "write",
     "submit",
     "suggest",
-    "send"
+    "send",
+    "propose",
+    "offer",
+    "present",
+    "contribute"
   ],
   "en.h3.ut.opinion/r3-15": [
     "It might be worth asking an adult.",
@@ -699,7 +717,7 @@ const EXPECTED: Record<string, unknown> = {
     "[4] Also, a survey in our class showed that 18 out of 30 students use their phones for less than ten minutes at lunch."
   ],
   "en.h3.ut.opinion/r3-24": [
-    "21명"
+    "22명"
   ],
   "en.h3.ut.opinion/r3-25": [
     [
