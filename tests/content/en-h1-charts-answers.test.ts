@@ -476,7 +476,7 @@ const EXPECTED: Record<string, unknown> = {
     "Watching videos is one of the most popular activities, chosen by 40 percent.",
     "Playing sports is the second most popular, but it is not as popular as watching videos.",
     "Reading got the same number of votes as meeting friends.",
-    "Overall, students spend much more time on screens than on books."
+    "Overall, watching videos is much more popular than reading."
   ],
   "en.h1.ut.charts/r1-24": [
     "약 173명"
