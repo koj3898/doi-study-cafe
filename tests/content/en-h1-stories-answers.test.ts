@@ -102,8 +102,8 @@ const EXPECTED: Record<string, unknown> = {
     "밝고 평화로운"
   ],
   "en.h1.stories.words/g2-2": [
-    "She looked cheerful.",
-    "He felt hopeless."
+    "She seemed cheerful.",
+    "He became hopeless."
   ],
   "en.h1.stories.words/g2-3": [
     "The mood of the story",
