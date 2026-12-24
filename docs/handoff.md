@@ -332,6 +332,7 @@ npm run build && npx playwright test --trace off   # 화면 코드를 바꿨을 
 | 2026-12-24 | T290 고2 영어(영어Ⅱ) 5단원 The Road Not Taken (`h2/w05-poems`, 생성기 en_h2_poems.py) | 병합 (PR 313) |
 | 2026-12-24 | T291 고2 영어(영어Ⅱ) 6단원 Make Your Case (`h2/w06-case`, 생성기 en_h2_case.py) | 병합 (PR 314) |
 | 2026-12-24 | T292 고2 영어(영어Ⅱ) 7단원 My Story on Paper (`h2/w07-paper`, 생성기 en_h2_paper.py) | 병합 (PR 315) |
-| 2026-12-24 | T293 고2 영어(영어Ⅱ) 8단원 Big Questions (`h2/w08-lecture`, 생성기 en_h2_lecture.py) | PR 올림 |
+| 2026-12-24 | T293 고2 영어(영어Ⅱ) 8단원 Big Questions (`h2/w08-lecture`, 생성기 en_h2_lecture.py) | 병합 (PR 316) |
+| 2026-12-24 | T294 고3 영어(영어 독해와 작문) 1단원 Read for Details (`h3/w01-details`, 생성기 en_h3_details.py) | PR 올림 |
 
 > 2026-12-15부터 GitHub Actions 사용량이 다 되어 1월 1일까지 CI 가 돌지 않는다. 보호자 결정("직접 돌려서 병합해")으로 그동안은 Claude 가 lint·typecheck·test:coverage·validate:content·build 를 직접 돌려 통과하면 병합한다(E2E 는 작업 환경에서 브라우저를 받을 수 없어 생략).

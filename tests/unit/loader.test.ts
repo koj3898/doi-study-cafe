@@ -24,7 +24,8 @@ describe("content loader", () => {
     const node = loadNode("m.e5.frac.simplify");
     expect(node.title).toBe("약분");
     expect(listNodes({ subject: "math", grade: "e5" }).map((n) => n.id)).toContain("m.e5.frac.simplify");
-    expect(listNodes({ grade: "h3" })).toEqual([]);
+    expect(listNodes({ grade: "e4" })).toEqual([]);
+    expect(listNodes({ subject: "english", grade: "h3" }).map((n) => n.id)).toContain("en.h3.details.read");
   });
 
   it("없는 노드는 예외", () => {
