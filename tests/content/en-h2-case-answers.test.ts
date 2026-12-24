@@ -355,7 +355,8 @@ const EXPECTED: Record<string, unknown> = {
     "조금 더 길어진다"
   ],
   "en.h2.case.theme/c2": [
-    "families"
+    "families",
+    "family"
   ],
   "en.h2.case.theme/p1": [
     [
@@ -420,9 +421,9 @@ const EXPECTED: Record<string, unknown> = {
     ]
   ],
   "en.h2.ut.case/r1-10": [
-    "You can use my pen",
+    "You can watch TV",
     "as long as",
-    "you give it back."
+    "you finish dinner."
   ],
   "en.h2.ut.case/r1-11": [
     "Unless you wear a helmet, you can't ride."
@@ -537,8 +538,7 @@ const EXPECTED: Record<string, unknown> = {
     "persuasive"
   ],
   "en.h2.ut.case/r2-14": [
-    "respectful",
-    "kind"
+    "respectful"
   ],
   "en.h2.ut.case/r2-15": [
     "Unless you practice, you won't improve.",
@@ -628,12 +628,12 @@ const EXPECTED: Record<string, unknown> = {
     ]
   ],
   "en.h2.ut.case/r3-10": [
-    "Take a map",
+    "Bring a flashlight",
     "in case",
-    "you get lost."
+    "it gets dark."
   ],
   "en.h2.ut.case/r3-11": [
-    "I see your point, but I have different evidence."
+    "I see your point, but the data is too old."
   ],
   "en.h2.ut.case/r3-12": [
     "I will go if you don't come with me."
