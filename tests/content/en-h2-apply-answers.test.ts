@@ -159,7 +159,8 @@ const EXPECTED: Record<string, unknown> = {
   "en.h2.apply.inwhich/r3": [
     "whatever",
     "anything",
-    "everything"
+    "everything",
+    "what"
   ],
   "en.h2.apply.inwhich/a1": [
     "먼저 신청하는 사람은 누구든 무료 티셔츠를 받는다"
@@ -168,7 +169,7 @@ const EXPECTED: Record<string, unknown> = {
     "why"
   ],
   "en.h2.apply.inwhich/a3": [
-    "그가 상을 받은 일"
+    "그가 1등을 한 일"
   ],
   "en.h2.apply.inwhich/a4": [
     "whom"
@@ -235,7 +236,8 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h2.apply.write/c3": [
     "volunteered",
-    "worked"
+    "worked",
+    "helped"
   ],
   "en.h2.apply.write/p1": [
     [
@@ -281,10 +283,10 @@ const EXPECTED: Record<string, unknown> = {
     "책 읽기를 좋아한다는 것이 지원하는 까닭임을 잇는다"
   ],
   "en.h2.apply.write/d1": [
-    "I want to work with children because teaching makes me happy."
+    "예시 글을 참고하되 내 경험을 내 말로 쓴다"
   ],
   "en.h2.apply.write/d2": [
-    "배운 점과 다짐"
+    "Sincerely, Minji Park"
   ],
   "en.h2.apply.write/g1-1": [
     "Availability: Saturdays, 9 a.m. to 12 p.m."
@@ -314,8 +316,8 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h2.apply.write/g2-3": [
     "칸마다 맞는 내용인지 본다.",
-    "날짜·시간이 공고와 맞는지 본다.",
-    "맞춤법과 격식을 확인한다."
+    "지난 경험을 과거 시제로 썼는지 본다.",
+    "날짜·시간이 공고와 맞는지 본다."
   ],
   "en.h2.apply.write/g3-1": [
     "어떤 아이든 기꺼이 돕겠다는 마음을 보여 주려고"
