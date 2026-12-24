@@ -58,7 +58,7 @@ Claude 가 단원(작업 명세)을 하나 끝낼 때마다 갱신한다. 마지
 ### 고등 영어 (2026-12-24~, T277~T301)
 
 - 보호자 요청(2026-12-24 "고등 영어 1~3학년 과정을 doi-study-cafe에 구성해 보자", 범위 "24단원 모두")으로 고등 영어를 만든다. 순서·노드·성취기준은 `docs/curriculum/en-high-sequence.md`(T277). 고1 공통영어1·2, 고2 영어Ⅰ·Ⅱ, 고3 영어 독해와 작문, 학년마다 8단원.
-- 폴더 `content/english/high/<h1|h2|h3>/<wNN-주제>/`, 노드 ID `en.<학년>.<주제>.<이름>`. 단원 PR 은 T278(고1 1단원)부터 차례로 하나씩. 생성기·점검 도구는 초5~중3과 같이 `/mnt/project-files/gen/`(engen.py, encheck.py, schemacheck.py, refcheck.py, mkpr.py).
+- 폴더 `content/english/high/<h1|h2|h3>/<wNN-주제>/`, 노드 ID `en.<학년>.<주제>.<이름>`. 단원 PR 은 T278(고1 1단원)부터 차례로 하나씩. 생성기·점검 도구는 초5~중3과 같이 `/mnt/project-files/gen/`(engen.py, encheck.py, schemacheck.py, refcheck.py, mkpr.py). 단원마다 `globaloverlap.py` 로 새 학습 문제가 다른 단원 평가 문제와 겹치지 않는지도 본다(T279 CI 지적).
 - 단원을 넣으면 `python3 /mnt/project-files/gen/standards_map.py <repo> <원문 폴더>`(원문 폴더에 `en_high_std.txt` 도 둠)로 연결표를 다시 만들고, `tests/content/curriculum-audit.test.ts` 의 영어 고등 칸 수량을 늘린다. 연결표 검사가 폴더가 있는 단원의 코드는 `full` 인지 본다.
 - 병합은 PR 마다 자동 검사와 Codex 리뷰를 거친 뒤 보호자 확인을 받는다(2026-12-24).
 
@@ -318,6 +318,7 @@ npm run build && npx playwright test --trace off   # 화면 코드를 바꿨을 
 | 2026-12-18 | T249 매일 3분 영어 이야기 (`/english/story`, 이야기 20편) | 병합 (PR 282) |
 | 2026-12-18 | T250 읽은 단어 마일리지 (배지 3개, 홈 영어 탭 카드) | PR 올림 |
 | 2026-12-24 | T277·T278 고등 영어 순서·검사 준비, 고1 1단원 A Fresh Start (`h1/w01-start`, 생성기 en_h1_start.py) | 병합 (PR 301, 보호자 승인) |
-| 2026-12-24 | T279 고1 영어(공통영어1) 2단원 Main Ideas (`h1/w02-main`, 생성기 en_h1_main.py) | PR 올림 |
+| 2026-12-24 | T279 고1 영어(공통영어1) 2단원 Main Ideas (`h1/w02-main`, 생성기 en_h1_main.py) | 병합 (PR 302, 보호자 승인) |
+| 2026-12-24 | T280 고1 영어(공통영어1) 3단원 Different Tables (`h1/w03-tables`, 생성기 en_h1_tables.py) | PR 올림 |
 
 > 2026-12-15부터 GitHub Actions 사용량이 다 되어 1월 1일까지 CI 가 돌지 않는다. 보호자 결정("직접 돌려서 병합해")으로 그동안은 Claude 가 lint·typecheck·test:coverage·validate:content·build 를 직접 돌려 통과하면 병합한다(E2E 는 작업 환경에서 브라우저를 받을 수 없어 생략).
