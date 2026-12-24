@@ -68,7 +68,9 @@ const EXPECTED: Record<string, unknown> = {
   "en.h2.lecture.words/a4": [
     "emits",
     "produces",
-    "releases"
+    "releases",
+    "makes",
+    "creates"
   ],
   "en.h2.lecture.words/a5": [
     "오염이 건강에 드는 비용"
@@ -266,7 +268,7 @@ const EXPECTED: Record<string, unknown> = {
     "summary"
   ],
   "en.h2.lecture.listen/a1": [
-    "해결책"
+    "세금을 매긴 뒤 배출량이 4분의 1 줄었다"
   ],
   "en.h2.lecture.listen/a2": [
     "A factory does not pay for its smoke.",
@@ -404,8 +406,7 @@ const EXPECTED: Record<string, unknown> = {
     "emission"
   ],
   "en.h2.ut.lecture/r1-08": [
-    "price",
-    "cost"
+    "price"
   ],
   "en.h2.ut.lecture/r1-09": [
     [
@@ -554,9 +555,9 @@ const EXPECTED: Record<string, unknown> = {
     "주제 소개"
   ],
   "en.h2.ut.lecture/r2-18": [
-    "Imagine a world without electricity.",
-    "If scientists had not studied electricity, we would still be using candles today.",
-    "But for their work, modern cities would not exist."
+    "Imagine life without phones.",
+    "Alexander Graham Bell worked hard to send voices through wires.",
+    "But for his work, we might not have phones today."
   ],
   "en.h2.ut.lecture/r2-19": [
     "would fail을 would have failed로 고친다."
@@ -644,9 +645,10 @@ const EXPECTED: Record<string, unknown> = {
     "economy"
   ],
   "en.h2.ut.lecture/r3-14": [
-    "emits",
-    "produces",
-    "releases"
+    "emit",
+    "release",
+    "produce",
+    "send"
   ],
   "en.h2.ut.lecture/r3-15": [
     "Without the guide, we would have gotten lost yesterday.",
@@ -659,9 +661,9 @@ const EXPECTED: Record<string, unknown> = {
     "바다거북이 비닐봉지를 먹는 것"
   ],
   "en.h2.ut.lecture/r3-18": [
-    "Factories do not pay for their smoke.",
-    "This hurts the health of people nearby.",
-    "A pollution tax can be one solution."
+    "Restaurants throw away a lot of food every day.",
+    "This wastes money and creates more greenhouse gas.",
+    "Sharing extra food with food banks can be one solution."
   ],
   "en.h2.ut.lecture/r3-19": [
     "was를 were로 고친다."
@@ -673,7 +675,7 @@ const EXPECTED: Record<string, unknown> = {
     "30분"
   ],
   "en.h2.ut.lecture/r3-22": [
-    "물건 가격은 환경 비용까지 보여 주어야 한다"
+    "우리 모두 집에서부터 에너지를 아껴야 한다"
   ],
   "en.h2.ut.lecture/r3-23": [
     "But for their work, modern cities would not exist."
