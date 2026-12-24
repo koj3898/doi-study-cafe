@@ -239,7 +239,8 @@ const EXPECTED: Record<string, unknown> = {
     "short",
     "summary",
     "conclusion",
-    "brief"
+    "brief",
+    "sum"
   ],
   "en.h2.art.read/p1": [
     [
@@ -319,7 +320,6 @@ const EXPECTED: Record<string, unknown> = {
     "깨진 돌로 희망을 보여 주어서"
   ],
   "en.h2.art.read/g2-2": [
-    "At first glance, Seo Yuna's painting The Empty Chair looks simple: a wooden chair stands in a sunny kitchen.",
     "A cup of tea sits on the table, still steaming, and a pair of glasses lies beside it."
   ],
   "en.h2.art.read/g2-3": [
@@ -446,7 +446,9 @@ const EXPECTED: Record<string, unknown> = {
   "en.h2.ut.art/r1-14": [
     "criticism",
     "reviews",
-    "critiques"
+    "critiques",
+    "criticisms",
+    "critique"
   ],
   "en.h2.ut.art/r1-15": [
     "It was Jiho who found the key.",

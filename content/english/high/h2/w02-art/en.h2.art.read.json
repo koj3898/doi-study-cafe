@@ -16,7 +16,7 @@
       "intro": [
         {
           "type": "text",
-          "md": "🌱 **비평문의 짜임**\n\n1. **첫인상** (At first glance ~)\n2. **반전·자세히 보기** (However, the longer you look ~)\n3. **근거** (그림 속 사실: 찻잔, 안경)\n4. **요지** (What makes it powerful is ~)\n5. **정리** (In short ~)\n\n📌 **요지**는 글쓴이가 가장 하고 싶은 말이야. However 뒤나 What makes ~ is, In short 문장에서 찾아.\n💡 **함축 의미**는 글자 그대로가 아닌 숨은 뜻이야. 'The chair speaks'는 의자가 정말 말한다는 뜻이 아니야."
+          "md": "🌱 **비평문의 짜임**\n\n1. **첫인상** (At first glance ~)\n2. **반전·자세히 보기** (However, the longer you look ~)\n3. **근거** (그림 속 사실: 찻잔, 안경)\n4. **요지** (What makes it powerful is ~)\n5. **정리** (In short ~)\n\n📌 **요지**는 글쓴이가 가장 하고 싶은 말이야. However 뒤로 이어지는 글쓴이의 생각, What makes ~ is, In short 문장에서 찾아.\n💡 **함축 의미**는 글자 그대로가 아닌 숨은 뜻이야. 'The chair speaks'는 의자가 정말 말한다는 뜻이 아니야."
         },
         {
           "type": "passage",
@@ -123,7 +123,8 @@
               "short",
               "summary",
               "conclusion",
-              "brief"
+              "brief",
+              "sum"
             ],
             "lang": "en"
           },
@@ -590,15 +591,17 @@
         },
         {
           "id": "cr2",
-          "type": "create",
-          "prompt": "내가 아는 그림이나 사진 하나를 골라 첫인상 → 자세히 보니 보이는 것 → 요지(What makes it ~ is ~) 차례로 영어로 말해 봐.",
+          "type": "essay",
+          "prompt": "비평문 'The Empty Chair'를 요지와 근거 하나를 넣어 영어 한 문장으로 요약해 써 봐. because나 without을 써도 좋아.",
           "answer": {
-            "kind": "self-check",
+            "kind": "essay",
+            "minChars": 40,
             "rubric": [
-              "At first glance로 첫인상을 말했나요?",
-              "그림 속 사실을 근거로 들었나요?",
-              "What makes it ~ is ~로 요지를 말했나요?"
-            ]
+              "작품 이름과 요지(보여 주지 않는 것 때문에 힘이 있다)를 썼나요?",
+              "그림 속 사실 하나를 근거로 넣었나요?",
+              "글에 없는 내 생각을 넣지 않았나요?"
+            ],
+            "frame": "The Empty Chair is powerful because ___."
           }
         }
       ],
@@ -928,7 +931,7 @@
           {
             "id": "g2-2",
             "type": "highlight",
-            "prompt": "비평문에서 **그림 속 사실(근거)**을 말한 문장을 모두 골라 봐.\n\n- At first glance, Seo Yuna's painting The Empty Chair looks simple: a wooden chair stands in a sunny kitchen.\n- However, the longer you look, the more you notice.\n- A cup of tea sits on the table, still steaming, and a pair of glasses lies beside it.\n- Someone was just here, but we never see who.\n- What makes this painting powerful is what it leaves out.\n- In short, the empty chair speaks louder than any face could.",
+            "prompt": "비평문에서 **식탁 위 물건(찻잔·안경)**을 근거로 든 문장을 골라 봐.\n\n- At first glance, Seo Yuna's painting The Empty Chair looks simple: a wooden chair stands in a sunny kitchen.\n- However, the longer you look, the more you notice.\n- A cup of tea sits on the table, still steaming, and a pair of glasses lies beside it.\n- Someone was just here, but we never see who.\n- What makes this painting powerful is what it leaves out.\n- In short, the empty chair speaks louder than any face could.",
             "answer": {
               "kind": "highlight",
               "sentences": [
@@ -940,28 +943,24 @@
                 "In short, the empty chair speaks louder than any face could."
               ],
               "correct": [
-                0,
                 2
               ]
             },
             "wrongAnswers": [
               {
-                "value": [
-                  4,
-                  5
-                ],
+                "value": 4,
                 "misconception": "en-hart-main"
               }
             ],
             "hints": [
-              "의자와 부엌",
-              "찻잔과 안경",
-              "두 문장"
+              "A cup of tea",
+              "a pair of glasses",
+              "한 문장"
             ],
             "tags": [
               "structure"
             ],
-            "solution": "의자가 햇살 드는 부엌에 있다는 것, 김이 나는 찻잔과 안경이 있다는 것이 그림 속 사실이야."
+            "solution": "'A cup of tea sits on the table, still steaming, and a pair of glasses lies beside it.'이 그림 속 물건을 근거로 들었어."
           },
           {
             "id": "g2-3",
