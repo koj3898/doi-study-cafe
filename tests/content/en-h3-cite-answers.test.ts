@@ -45,7 +45,9 @@ const EXPECTED: Record<string, unknown> = {
   "en.h3.cite.words/r3": [
     "paraphrased",
     "rewrote",
-    "restated"
+    "restated",
+    "rephrased",
+    "reworded"
   ],
   "en.h3.cite.words/a1": [
     "citation"
@@ -338,7 +340,8 @@ const EXPECTED: Record<string, unknown> = {
   "en.h3.cite.read/g3-3": [
     "conclusion",
     "short",
-    "summary"
+    "summary",
+    "sum"
   ],
   "en.h3.cite.read/g4-1": [
     "50낱말"
@@ -560,13 +563,13 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h3.ut.cite/r2-15": [
     "Last year, Tom said that he was ten.",
-    "Yesterday, Ann said that she would help."
+    "Yesterday, Ann said that she would help the next day."
   ],
   "en.h3.ut.cite/r2-16": [
     "학생들이 변화 뒤에 더 행복해졌다"
   ],
   "en.h3.ut.cite/r2-17": [
-    "연구가 작았다는 약점을 인정한다"
+    "자료가 바뀌었다는 것을 부인한다"
   ],
   "en.h3.ut.cite/r2-18": [
     "Read the article and find the main points.",
@@ -693,6 +696,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h3.ut.cite/r3-23": [
     "[3] However, Ortiz (2022) found no difference when she repeated the test with more plants.",
+    "[4] Ortiz argues that the first study used too few plants.",
     "[5] In short, scientists do not agree yet, and more research is needed."
   ],
   "en.h3.ut.cite/r3-24": [
