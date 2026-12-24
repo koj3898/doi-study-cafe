@@ -1,0 +1,614 @@
+{
+  "id": "m.h1.poly.arrange",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "change-relation",
+  "title": "다항식의 정리와 덧셈·뺄셈",
+  "summary": "다항식은 한 문자에 대해 차수가 높은 항부터(내림차순) 또는 낮은 항부터(오름차순) 정리한다. 덧셈은 동류항끼리 계수를 더하고, 뺄셈 A − B 는 B 의 모든 항의 부호를 바꿔 더한다.",
+  "prerequisites": [
+    "m.m3.poly.identities"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "다항식을 정리할 때는 한 문자를 정해 **차수가 높은 항부터** 쓰면 **내림차순**, **낮은 항부터** 쓰면 **오름차순**이야. 문자와 차수가 같은 항(동류항)끼리만 계수를 더하고 뺄 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "$3x^2 - 5 + x^3 - 2x$를 x에 대해 내림차순으로 정리한 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$x^3 + 3x^2 - 2x - 5$",
+              "$-5 - 2x + 3x^2 + x^3$",
+              "$3x^2 + x^3 - 2x - 5$"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "차수가 가장 높은 항은 $x^3$이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-poly-asc-desc"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "A = $2x^2 + 3x - 1$, B = $x^2 - 4x + 5$일 때 A + B 를 정리한 식에서 x의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "x가 있는 항끼리 모아: 3x 와 −4x."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "A = $2x^2 + 3x - 1$, B = $x^2 - 4x + 5$일 때 A − B 를 정리한 식의 상수항은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -6,
+            "signed": true
+          },
+          "hints": [
+            "B 의 모든 항의 부호를 바꿔 더해.",
+            "상수항: −1 과 −5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "hm-poly-sub-sign"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "A − B 는 B 의 **모든 항**의 부호를 바꿔 A 에 더하는 것과 같아. 2A − B 처럼 수가 곱해져 있으면 먼저 분배법칙으로 괄호를 풀어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "A = $x^2 - 2xy + 3y^2$, B = $2x^2 + xy - y^2$일 때 2A − B 를 정리한 식에서 xy의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -5,
+            "signed": true
+          },
+          "hints": [
+            "2A 의 xy 항은 −4xy.",
+            "B 의 xy 항 xy 를 빼."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -3,
+              "misconception": "hm-poly-sub-sign"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "$x^2y + 3xy^2 - 2x^3 + y^3$을 x에 대해 내림차순으로 정리한 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$y^3 + 3xy^2 + x^2y - 2x^3$",
+              "$-2x^3 + x^2y + 3xy^2 + y^3$",
+              "$x^2y - 2x^3 + 3xy^2 + y^3$"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "x의 차수만 봐: $x^3$, $x^2$, $x$, 없음 순서."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-poly-asc-desc"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "다항식의 뺄셈 A − B 에서 B 의 첫 항뿐 아니라 모든 항의 부호를 바꿔야 하는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "A − B = A + (−1)·B 처럼 −1 을 B 전체에 곱한다고 했나요?",
+              "분배법칙으로 −1 이 B 의 모든 항에 곱해진다고 했나요?",
+              "예를 들어 계산해 확인했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "길이·넓이·값이 문자로 주어지면 그 합과 차도 다항식이 돼. 같은 종류(동류항)끼리 모아 정리해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "가로가 $2x + 3$ cm, 세로가 $x + 1$ cm인 직사각형의 둘레를 x에 대한 식으로 나타낼 때 상수항은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "둘레 = 2 × (가로 + 세로).",
+            "2 × (3 + 1)."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "A 가게 물건값은 $3x^2 + 2x + 500$원, B 가게는 $x^2 + 5x + 300$원이야. (A 가게 값) − (B 가게 값)을 정리한 식에서 x의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          },
+          "hints": [
+            "2x − 5x."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 7,
+              "misconception": "hm-poly-sub-sign"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "밑면의 가로가 x, 세로가 x + 1, 높이가 2인 직육면체의 겉넓이를 x에 대한 식으로 나타낼 때 x의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "겉넓이 = 2 × (밑면 넓이 + 앞면 넓이 + 옆면 넓이).",
+            "밑면 x(x + 1), 앞면 2x, 옆면 2(x + 1)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "문제에서 구하는 식을 먼저 문자로 세운 다음 정리해. 잘못 계산한 결과에서 원래 식을 거꾸로 찾을 수도 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "어떤 다항식에 $x^2 - 3x + 2$를 더해야 할 것을 잘못하여 뺐더니 $2x^2 + x - 4$가 되었어. 바르게 계산한 식에서 x의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -5,
+            "signed": true
+          },
+          "hints": [
+            "어떤 다항식 = (잘못한 결과) + (x² − 3x + 2).",
+            "그 식에 x² − 3x + 2 를 더해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -2,
+              "misconception": "hm-poly-wrong-op"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "A = $x^3 - 2x + 1$, B = $2x^2 + x - 3$, C = $x^3 + x^2 - 4$일 때 A − (B − C)를 정리한 식에서 $x^2$의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "A − (B − C) = A − B + C.",
+            "x² 계수: 0 − 2 + 1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -3,
+              "misconception": "hm-poly-sub-sign"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "A = $x^2 + x$, B = $x^2 - 3x + 4$일 때 2(X − A) = X + B 를 만족하는 다항식 X 에서 x의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "2X − 2A = X + B 에서 X = 2A + B.",
+            "x 계수: 2 × 1 + (−3)."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "$(3x^2 - ax + 2) + (bx^2 + 4x - 5)$ = $5x^2 + x - 3$일 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "x² 의 계수: 3 + b = 5.",
+            "x 의 계수: −a + 4 = 1."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "$(x^2 + xy) - (2y^2 - xy) + (x^2 - y^2)$을 정리한 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$2x^2 - 3y^2$",
+              "$2x^2 + 2xy - y^2$",
+              "$2x^2 + 2xy - 3y^2$"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "−(2y² − xy) = −2y² + xy.",
+            "xy 항이 두 개야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-poly-sub-sign"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 식의 합과 차를 알면 연립방정식처럼 더하고 빼서 각 식을 찾을 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "A + B = $3x^2 - x + 2$, A − B = $x^2 + 5x - 4$일 때 다항식 A 에서 x의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "두 식을 더하면 2A.",
+            "x 계수: (−1 + 5) ÷ 2."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "세 다항식 A, B, C 에 대하여 A + B = $x^2 + 2$, B + C = $2x - 4$, C + A = $x^2 + 2x$일 때 A + B + C 의 상수항은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "세 식을 모두 더하면 2(A + B + C).",
+            "상수항: (2 − 4 + 0) ÷ 2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **부호 정리**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "A = $2x^2 - 3x + 1$일 때 A − 3(A − $x^2$)를 정리한 식에서 $x^2$의 계수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "A − 3A + 3x² = −2A + 3x².",
+              "−4x² + 3x².",
+              "x² 의 계수만 보면 −2 × 2 + 3."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "A − 3(A − x²) = −2A + 3x² = −x² + 6x − 2 이므로 **−1**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "다항식 P 에서 $x^2 + 2x$를 세 번 빼고 $x^2$을 더했더니 0이 되었어. P 의 x의 계수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "P − 3(x² + 2x) + x² = 0.",
+              "P = 3(x² + 2x) − x².",
+              "3(x² + 2x) 의 x 항은 6x."
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "P = 2x² + 6x 이므로 x의 계수는 **6**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$(x^2 + x + 1) + (x^2 + 2x + 2) + (x^2 + 3x + 3) + \\cdots + (x^2 + 10x + 10)$을 정리한 식에서 x의 계수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 55
+            },
+            "hints": [
+              "x의 계수는 1 + 2 + ⋯ + 10.",
+              "1부터 10까지의 합.",
+              "1 + 10, 2 + 9, … 처럼 짝을 지으면 11이 5쌍."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "1 + 2 + ⋯ + 10 = **55**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **계수 맞추기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "A = x + 2y, B = 2x − y 일 때 3A − 2(A − B)를 정리한 식에서 x의 계수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "3A − 2A + 2B = A + 2B.",
+              "x 계수: 1 + 4.",
+              "2B 의 x 항은 4x."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "A + 2B = 5x 이므로 **5**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$2(x^2 - 3x + 1) - 3(x^2 - 2x + a)$의 상수항이 8일 때 a 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -2,
+              "signed": true
+            },
+            "hints": [
+              "상수항은 2 − 3a.",
+              "2 − 3a = 8.",
+              "−3 × a 의 부호를 조심해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2 − 3a = 8 에서 a = **−2**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "A = $x^3 + ax^2 + 2$, B = $bx^3 - x^2 + 3x$에 대하여 A − B 가 이차식이고 $x^2$의 계수가 4일 때 a + b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "이차식이 되려면 x³ 의 계수 1 − b 가 0.",
+              "x² 의 계수: a − (−1) = 4.",
+              "b 를 먼저 구하고 a 를 구해."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "b = 1, a = 3 이므로 a + b = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **지워지는 항**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$(x - 1) - (x - 2) + (x - 3) - (x - 4) + \\cdots + (x - 19) - (x - 20)$을 간단히 한 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "두 괄호씩 묶어 봐: (x − 1) − (x − 2) = 1.",
+              "이런 묶음이 10개.",
+              "x 항끼리는 더하고 빼면 모두 지워져."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "x 항은 모두 지워지고 1이 10번 남아 **10**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "세 다항식 A, B, C 에 대하여 A − B = x + 1, B − C = 2x − 3 일 때 A − 2B + C 의 상수항은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "A − 2B + C = (A − B) − (B − C).",
+              "(x + 1) − (2x − 3).",
+              "2x − 3 의 부호를 모두 바꿔 빼."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "A − 2B + C = −x + 4 이므로 **4**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "$(x^2 + ax + 1) - (2x^2 - 3x + b)$를 정리했을 때 $x^2$의 계수, x의 계수, 상수항의 합이 0이야. a − b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -3,
+              "signed": true
+            },
+            "hints": [
+              "계수는 −1, a + 3, 1 − b.",
+              "더하면 a − b + 3.",
+              "−1 + (a + 3) + (1 − b) = 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a − b + 3 = 0 에서 a − b = **−3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "택배 요금표 속 다항식",
+      "md": "택배 요금은 기본 요금에 무게마다 붙는 요금을 더해 정해. 무게를 x kg이라 하면 요금은 x에 대한 일차식이 돼. 두 회사 요금표를 식으로 쓰고 빼 보면 어느 무게부터 어느 회사가 싼지 알 수 있어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "계수 맞추기 퍼즐",
+      "md": "A + B = 3x² + x, A − B = x² − 3x 가 되는 두 다항식 A, B 를 찾아봐. 두 식을 더하고 빼는 것만으로 찾을 수 있어. 이번엔 A + 2B 를 정해 놓고 다시 도전!",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-poly-sub-sign",
+      "description": "뺄셈에서 빼는 식의 첫 항만 부호를 바꾸고 나머지 항은 그대로 둠",
+      "hint": "−(B) 를 −1 × B 로 다시 쓰고 분배법칙으로 모든 항에 곱하게 한다."
+    },
+    {
+      "id": "hm-poly-asc-desc",
+      "description": "내림차순과 오름차순을 거꾸로 앎",
+      "hint": "‘내림’은 차수가 내려간다는 뜻이라는 것을 계단 그림으로 보여 준다."
+    },
+    {
+      "id": "hm-poly-wrong-op",
+      "description": "잘못 계산한 결과를 원래 다항식으로 착각함",
+      "hint": "‘어떤 다항식’을 먼저 구하고, 그다음 바르게 계산하는 두 단계를 나눠 쓰게 한다."
+    }
+  ]
+}

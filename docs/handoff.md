@@ -1,7 +1,7 @@
 # 이어 받기 메모 (handoff)
 
 Claude 의 사용량 한도 등으로 작업이 멈췄을 때 **Codex 가 이 문서만 보고 이어서 작업**할 수 있게 적은 메모다.
-Claude 가 단원(작업 명세)을 하나 끝낼 때마다 갱신한다. 마지막 갱신: 2026-12-24, T277 고등 영어 학습 순서(이전: 2026-12-18 T198 국어 이달의 생각거리(T158~T160·T162, T164~T172 는 다른 세션이 대신 진행)).
+Claude 가 단원(작업 명세)을 하나 끝낼 때마다 갱신한다. 마지막 갱신: 2026-12-24, T302 고등 수학 학습 순서(그 전: T277 고등 영어 학습 순서, 이전: 2026-12-18 T198 국어 이달의 생각거리(T158~T160·T162, T164~T172 는 다른 세션이 대신 진행)).
 
 ## 1. 지금 어디까지 했나
 
@@ -61,6 +61,13 @@ Claude 가 단원(작업 명세)을 하나 끝낼 때마다 갱신한다. 마지
 - 폴더 `content/english/high/<h1|h2|h3>/<wNN-주제>/`, 노드 ID `en.<학년>.<주제>.<이름>`. 단원 PR 은 T278(고1 1단원)부터 차례로 하나씩. 생성기·점검 도구는 초5~중3과 같이 `/mnt/project-files/gen/`(engen.py, encheck.py, schemacheck.py, refcheck.py, mkpr.py). 단원마다 `globaloverlap.py` 로 새 학습 문제가 다른 단원 평가 문제와 겹치지 않는지도 본다(T279 CI 지적).
 - 단원을 넣으면 `python3 /mnt/project-files/gen/standards_map.py <repo> <원문 폴더>`(원문 폴더에 `en_high_std.txt` 도 둠)로 연결표를 다시 만들고, `tests/content/curriculum-audit.test.ts` 의 영어 고등 칸 수량을 늘린다. 연결표 검사가 폴더가 있는 단원의 코드는 `full` 인지 본다.
 - 병합은 PR 마다 자동 검사와 Codex 리뷰를 거친다. 보호자 지시(2026-12-24 "단원 마다 병합 승인 요청하지 말고 병합은 자동 승인 후 계속 진행해줘.")로 T281 부터는 CI 통과·Codex 지적 없음이면 Claude 가 병합하고 다음 단원으로 간다.
+
+### 고등 수학 (2026-12-25~, T302~T336)
+
+- 보호자 요청(2026-12-24 "고증 수학 과정 작업 시작하자.", 범위 "34단원, 영어처럼 진행")으로 고등 수학을 만든다. 순서·노드·성취기준은 `docs/curriculum/h-math-sequence.md`(T302). 고1 공통수학1(9단원)·공통수학2(6단원), 고2 대수(7단원)·미적분Ⅰ(6단원), 고3 확률과 통계(6단원).
+- 병합: 자동 검사(CI)와 리뷰에서 지적이 없으면 Claude 가 단원마다 병합한다(보호자 2026-12-24 "34단원, 영어처럼 진행"). Codex 한도가 차 있으면 별도 Claude 리뷰어로 대신하고, 한도가 풀리면 Codex 리뷰를 다시 받는다.
+- 단원 생성기는 `/mnt/project-files/gen/hm/`(도우미 `mlib.py`: 정답을 sympy 로 계산, 노드 기준·오개념 연결·풀이 검사, 고르기 정답 자리 돌리기, 수식 뒤 조사 맞추기). 단원을 넣으면 `python3 /mnt/project-files/gen/hm/answers_test.py` 로 정답 표 테스트를 만들고, `standards_map.py` 로 연결표를 다시 만들고, `curriculum-audit.test.ts` 수학 고등 칸, `node-standards.test.ts` 올림피아드 표 수(T60 표에 한 줄), 순서 문서에 단원 노드 표를 더한다.
+- 수식은 `tests/unit/math-text-high.test.ts` 가 고등 수학 콘텐츠의 모든 `$...$` 를 KaTeX 로 미리 그려 본다.
 
 ### 국어 대신 진행 메모 (2026-12-17, T158~T160·T162)
 
@@ -340,6 +347,7 @@ npm run build && npx playwright test --trace off   # 화면 코드를 바꿨을 
 | 2026-12-24 | T298 고3 영어(영어 독해와 작문) 5단원 Data Stories (`h3/w05-data`, 생성기 en_h3_data.py) | 병합 (PR 321) |
 | 2026-12-24 | T299 고3 영어(영어 독해와 작문) 6단원 Agree to Disagree (`h3/w06-opinion`, 생성기 en_h3_opinion.py) | 병합 (PR 322) |
 | 2026-12-24 | T300 고3 영어(영어 독해와 작문) 7단원 Dear Admissions (`h3/w07-letters`, 생성기 en_h3_letters.py) | 병합 (PR 323) |
-| 2026-12-24 | T301 고3 영어(영어 독해와 작문) 8단원 Read and Cite (`h3/w08-cite`, 생성기 en_h3_cite.py) | PR 올림 |
+| 2026-12-24 | T301 고3 영어(영어 독해와 작문) 8단원 Read and Cite (`h3/w08-cite`, 생성기 en_h3_cite.py) | 병합 (PR 324) |
+| 2026-12-25 | T302·T303 고등 수학 순서·검사·수식 표시 준비, 고1 수학(공통수학1) 1단원 다항식의 연산 (`h1/w01-polynomial-ops`, 생성기 hm/h1_polyops.py) | PR 올림 |
 
 > 2026-12-15부터 GitHub Actions 사용량이 다 되어 1월 1일까지 CI 가 돌지 않는다. 보호자 결정("직접 돌려서 병합해")으로 그동안은 Claude 가 lint·typecheck·test:coverage·validate:content·build 를 직접 돌려 통과하면 병합한다(E2E 는 작업 환경에서 브라우저를 받을 수 없어 생략).

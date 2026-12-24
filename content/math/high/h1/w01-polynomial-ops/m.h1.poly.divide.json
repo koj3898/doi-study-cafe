@@ -1,0 +1,636 @@
+{
+  "id": "m.h1.poly.divide",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "change-relation",
+  "title": "다항식의 나눗셈",
+  "summary": "다항식 A 를 다항식 B(B ≠ 0)로 나누면 A = BQ + R (R 의 차수 < B 의 차수)인 몫 Q 와 나머지 R 이 하나씩 정해진다. 일차식 x − a 로 나눌 때는 계수만 써서 계산하는 조립제법을 쓴다.",
+  "prerequisites": [
+    "m.h1.poly.multiply"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "다항식 A 를 B 로 나누면 **A = BQ + R** 이고, 나머지 R 의 차수는 B 의 차수보다 **낮아**. 자연수 나눗셈처럼 몫의 첫 항을 정해 곱하고 빼는 것을 되풀이해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$x^3 + 2x^2 - 3x + 5$를 $x - 1$로 나눈 나머지는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "x³ ÷ x = x² 부터 차례로 몫을 정해.",
+            "몫은 x² + 3x."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$2x^2 + 5x - 1$을 $x + 3$으로 나눈 몫의 상수항은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "몫의 첫 항은 2x.",
+            "2x² + 5x − 1 − 2x(x + 3) = −x − 1."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "다항식을 이차식으로 나눌 때 나머지가 될 수 있는 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "이차식",
+              "삼차식",
+              "일차 이하의 식"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "나머지의 차수는 나누는 식의 차수보다 낮아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-poly-rem-degree"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**조립제법**: x − a 로 나눌 때 a 를 왼쪽에 쓰고, 계수를 내려 a 를 곱해 다음 계수에 더하는 것을 되풀이해. 마지막 수가 나머지, 앞의 수들이 몫의 계수야. x + 3 으로 나눌 때는 a = −3 이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "조립제법으로 $x^3 - 4x^2 + x + 6$을 $x - 2$로 나눌 때 몫의 x의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "계수 1, −4, 1, 6 을 쓰고 왼쪽에 2.",
+            "1 → −4 + 2 = −2 → ⋯"
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "A = $(x^2 + 1)(x - 2) + 3x$를 $x^2 + 1$로 나눈 나머지를 R(x)라 할 때 R(1)의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "A = (x² + 1)(x − 2) + 3x 에서 3x 의 차수가 x² + 1 보다 낮아.",
+            "그래서 나머지는 3x."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -1,
+              "misconception": "hm-poly-rem-degree"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "조립제법에서 x − a 로 나눌 때 a 를 곱해 더하는 까닭을 직접 나눗셈과 비교해 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "직접 나눗셈에서 빼는 수가 −a × (몫의 계수) 라고 했나요?",
+              "빼는 대신 a 를 곱해 더하면 같다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이나 부피를 한 변으로 나누면 다른 변이 나와. 나눗셈이 똑 떨어지지 않으면 나머지가 남은 양이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "넓이가 $x^2 + 5x + 6$인 직사각형의 가로가 $x + 2$일 때 세로를 x에 대한 식으로 나타내면 상수항은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "(x² + 5x + 6) ÷ (x + 2)."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "사탕 $x^3 + 2x^2 + x + 5$개를 $x + 1$명에게 똑같이 나누어 주고 남는 사탕은 몇 개일까? (x는 충분히 큰 자연수)",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "(x³ + 2x² + x + 5) ÷ (x + 1) 의 나머지.",
+            "조립제법에서 왼쪽에 −1 을 써."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9,
+              "misconception": "hm-poly-synthetic-sign"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "넓이가 $2x^2 + 7x + 3$인 직사각형의 세로가 $2x + 1$이야. x = 4 일 때 가로의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "가로 = (2x² + 7x + 3) ÷ (2x + 1).",
+            "가로는 x + 3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "A = BQ + R 을 거꾸로 쓰면 나누어지는 식을 찾을 수 있어. 나머지는 나누는 식보다 차수가 낮다는 점을 늘 확인해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "다항식 A 를 $x^2 - x + 1$로 나누면 몫이 $x + 2$, 나머지가 $3x - 1$이야. A 를 정리한 식에서 x의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "A = (x² − x + 1)(x + 2) + 3x − 1."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$x^3 + ax + 4$를 $x - 2$로 나눈 나머지가 2일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -5,
+            "signed": true
+          },
+          "hints": [
+            "조립제법의 마지막 수: 8 + 2a + 4.",
+            "8 + 2a + 4 = 2."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$x^4 - 1$을 $x - 1$로 나눈 몫을 Q(x)라 할 때 Q(2)의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "몫은 x³ + x² + x + 1."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "$2x^3 + 3x^2 - x + 1$을 $2x + 1$로 나눈 나머지는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "몫의 첫 항은 x².",
+            "몫은 x² + x − 1."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "다항식 A 를 $x - 3$으로 나눈 나머지가 5야. xA 를 $x - 3$으로 나눈 나머지는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "A = (x − 3)Q + 5 의 양변에 x 를 곱해.",
+            "5x 는 아직 x − 3 으로 더 나눌 수 있어: 5x = 5(x − 3) + 15."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "hm-poly-rem-carry"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "나누는 식이 이차식이면 나머지를 ax + b 로 두고 계수를 비교하거나 직접 나눠."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$x^{10}$을 $x - 1$로 나눈 몫의 계수를 모두 더한 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "몫은 x⁹ + x⁸ + ⋯ + 1.",
+            "계수의 합은 몫에 x = 1 을 넣은 값."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$x^3 - 3x^2 + 5$를 $(x - 1)^2$으로 나눈 나머지를 ax + b 라 할 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "(x − 1)² = x² − 2x + 1 로 직접 나눠.",
+            "나머지 ax + b 에서 a + b 는 x = 1 을 넣은 값."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **몫과 나머지**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$x^3 + 1$을 $x + 1$로 나눈 몫을 Q(x)라 할 때 Q(2)의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "몫은 x² − x + 1.",
+              "조립제법: 계수 1, 0, 0, 1 과 왼쪽 −1.",
+              "Q(2) = 4 − 2 + 1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "Q(x) = x² − x + 1 이므로 Q(2) = **3**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$3x^3 - 2x + 1$을 $x - 1$로 나눈 나머지는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "빠진 x² 자리에 0을 써서 조립제법.",
+              "계수 3, 0, −2, 1 과 왼쪽 1.",
+              "3 → 3 → 1 → 2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "계수 3, 0, −2, 1 → 3, 3, 1, 나머지 **2**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$4x^3 - 2x^2 + 7$을 $x + 1$로 나눈 몫의 상수항은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "계수 4, −2, 0, 7 과 왼쪽 −1.",
+              "4 → −6 → 6 → 1.",
+              "마지막 수 1이 나머지, 앞의 수 4, −6, 6 이 몫의 계수."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "몫은 4x² − 6x + 6, 나머지 1 이므로 상수항은 **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **거꾸로 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "$x^3 + ax^2 + bx + 2$가 $x^2 + x + 1$로 나누어떨어질 때 a + b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "몫은 x + c 꼴: 상수항을 비교하면 c = 2.",
+              "(x² + x + 1)(x + 2) 를 전개해.",
+              "x² 의 계수: c + 1, x 의 계수: c + 1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(x² + x + 1)(x + 2) = x³ + 3x² + 3x + 2 이므로 a + b = **6**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "다항식 A 를 $x^2 + 1$로 나누면 몫이 x − 1, 나머지가 2x + 3 이야. A 를 x − 1 로 나눈 나머지는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "A = (x² + 1)(x − 1) + 2x + 3.",
+              "x − 1 로 나눈 나머지는 x = 1 을 넣은 값.",
+              "x = 1 이면 x² + 1 = 2, x − 1 = 0."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "A(1) = 2 × 0 + 5 = **5**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "다항식 A 를 $x^2 - 1$로 나눈 나머지가 3x − 1 이야. A 를 x − 1 로 나눈 나머지는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "A = (x² − 1)Q + 3x − 1.",
+              "x = 1 이면 x² − 1 = 0.",
+              "Q 가 무엇이든 (x² − 1)Q 는 x = 1 에서 0."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "x = 1 을 넣으면 3 − 1 = **2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **큰 지수의 나눗셈**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$x^5$을 $x^2 - 1$로 나눈 나머지를 ax + b 라 할 때 a + b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "$x^5 = (x^2 - 1)(x^3 + x) + x$.",
+              "x⁵ − x = x(x² − 1)(x² + 1) 로 확인해 봐.",
+              "나머지는 x 하나뿐이야: a = 1, b = 0."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "나머지는 x 이므로 a + b = **1**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$x^{20}$을 x + 1 로 나눈 나머지는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "조립제법을 다 하지 않아도 돼: x = −1 을 넣은 값과 같아.",
+              "x + 1 로 나눈 나머지는 x = −1 을 넣은 값.",
+              "−1 을 짝수 번 곱하면 1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "(−1)²⁰ = **1**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "$x^{100}$을 $x^2 + x + 1$로 나눈 나머지를 R(x)라 할 때 R(5)의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "x³ − 1 = (x − 1)(x² + x + 1) 이라서 x³ 을 1로 바꿔도 나머지는 같아.",
+              "x¹⁰⁰ = (x³)³³ · x.",
+              "(x³)³³ 을 1로 바꾸면 x 가 남아."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "x¹⁰⁰ 을 x² + x + 1 로 나눈 나머지는 x 이므로 R(5) = **5**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "$x^{2026}$을 $x^2 - x$로 나눈 나머지를 R(x)라 할 때 R(7)의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "x² − x = x(x − 1) 이고 나머지는 ax + b 꼴.",
+              "x = 0, x = 1 을 넣어 봐.",
+              "xⁿ 은 x = 0 이면 0, x = 1 이면 1."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "x = 0 이면 b = 0, x = 1 이면 a + b = 1 이므로 R(x) = x, R(7) = **7**."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "$(x + 1)^{10}$을 $x^2$으로 나눈 나머지를 R(x)라 할 때 R(1)의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 11
+            },
+            "hints": [
+              "(x + 1)¹⁰ 을 전개하면 x² 이상의 항은 모두 x² 으로 나누어떨어져.",
+              "남는 것은 상수항과 x 항.",
+              "상수항 1, x 의 계수 10."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "나머지는 1 + 10x 이므로 R(1) = **11**."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "다항식 P(x)를 x − 1 로 나누면 나머지가 3, x + 2 로 나누면 나머지가 −3 이야. P(x)를 (x − 1)(x + 2)로 나눈 나머지를 R(x)라 할 때 R(5)의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 11
+            },
+            "hints": [
+              "R(x) = ax + b 로 두고 x = 1, x = −2 를 넣어 봐.",
+              "a + b = 3, −2a + b = −3.",
+              "두 식을 빼면 3a = 6."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "a = 2, b = 1 이므로 R(5) = **11**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "조립제법을 만든 계산 습관",
+      "md": "조립제법은 계수만 늘어놓고 곱하고 더하는 것만 되풀이해. 계산기가 다항식 값을 빨리 구할 때도 같은 순서(호너의 방법)로 곱셈 횟수를 줄여.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "나머지 맞히기 게임",
+      "md": "친구가 다항식을 하나 정하고 x − 1, x − 2, x − 3 으로 나눈 나머지를 알려 주면, 그 다항식의 값 세 개를 알 수 있어. 일차식이라면 몇 개의 나머지로 식을 맞힐 수 있을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-poly-rem-degree",
+      "description": "나머지의 차수가 나누는 식의 차수보다 낮아야 한다는 것을 모름",
+      "hint": "자연수 나눗셈에서 나머지가 나누는 수보다 작은 것과 비교하게 한다."
+    },
+    {
+      "id": "hm-poly-rem-carry",
+      "description": "나머지에 문자를 곱한 뒤 다시 나누지 않음",
+      "hint": "5x 를 x − 3 으로 한 번 더 나눠 보게 한다."
+    },
+    {
+      "id": "hm-poly-synthetic-sign",
+      "description": "x + a 로 나눌 때 조립제법 왼쪽에 a 를 씀",
+      "hint": "x + 1 = x − (−1) 로 고쳐 쓰게 한다."
+    }
+  ]
+}
