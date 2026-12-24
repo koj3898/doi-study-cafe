@@ -231,7 +231,9 @@ const EXPECTED: Record<string, unknown> = {
     "As shown in the diagram, one collision can create thousands of new pieces."
   ],
   "en.h1.explain.write/c3": [
-    "shown"
+    "shown",
+    "seen",
+    "illustrated"
   ],
   "en.h1.explain.write/p1": [
     [
@@ -259,7 +261,9 @@ const EXPECTED: Record<string, unknown> = {
   "en.h1.explain.write/r3": [
     "reduce",
     "decrease",
-    "cut"
+    "cut",
+    "lessen",
+    "lower"
   ],
   "en.h1.explain.write/a1": [
     "④ 부딪혀 파편으로 부서지는 단계"
@@ -313,9 +317,9 @@ const EXPECTED: Record<string, unknown> = {
     "Then, if it collides with another object, it breaks into many small pieces."
   ],
   "en.h1.explain.write/g2-3": [
-    "과정의 차례를 그림과 견준다.",
-    "사실만 썼는지 확인한다.",
-    "수동태를 확인한다."
+    "Two satellites collide.",
+    "Thousands of pieces spread in orbit.",
+    "More pieces hit other satellites."
   ],
   "en.h1.explain.write/g3-1": [
     "As shown in the diagram, one collision can create thousands of new pieces."
