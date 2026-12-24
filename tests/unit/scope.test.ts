@@ -39,6 +39,24 @@ describe("과목·학교급 선택", () => {
     ]);
   });
 
+  it("T278: 영어는 고등 영어 단원이 들어오면 고등 탭이 열리고, 다른 과목의 고등 탭은 그대로 준비 중", () => {
+    const t = scopeTabs(nodes, { subject: "english", school: "high" });
+    expect(t.schools.map((s) => [s.label, s.enabled])).toEqual([
+      ["초등", true],
+      ["중등", true],
+      ["고등", true],
+    ]);
+    const auto = () => ({ subject: "math" as const, school: "elementary" as const });
+    expect(resolveScope(nodes, [{ subject: "english", school: "high" }], auto)).toEqual({ subject: "english", school: "high" });
+    for (const subject of ["math", "science", "korean"] as const) {
+      expect(scopeTabs(nodes, { subject, school: "elementary" }).schools.find((s) => s.id === "high")?.enabled, subject).toBe(false);
+    }
+    // 고등 영어는 중3 영어 마지막 단원 테마를 선수로 두어, 처음 시작한 아이에게는 모두 잠겨 있다 (en-high-sequence.md)
+    const start = unlockReady([], nodes).filter((p) => p.status === "learning").map((p) => p.nodeId);
+    expect(start.length).toBeGreaterThan(0);
+    expect(start.some((id) => id.startsWith("en.h"))).toBe(false);
+  });
+
   it("고른 적이 없으면: 새로 시작한 아이는 초등, 초등을 다 익히면 중등", () => {
     expect(autoScope(unlockReady([], nodes), nodes, order)).toEqual({ subject: "math", school: "elementary" });
     const elementary = nodes.filter((n) => n.grade.startsWith("e")).map((n) => n.id);

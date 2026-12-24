@@ -318,5 +318,6 @@ npm run build && npx playwright test --trace off   # 화면 코드를 바꿨을 
 | 2026-12-18 | T249 매일 3분 영어 이야기 (`/english/story`, 이야기 20편) | 병합 (PR 282) |
 | 2026-12-18 | T250 읽은 단어 마일리지 (배지 3개, 홈 영어 탭 카드) | PR 올림 |
 | 2026-12-24 | T277 고등 영어 학습 순서와 검사 준비 | PR 올림 |
+| 2026-12-24 | T278 고1 영어(공통영어1) 1단원 A Fresh Start (`h1/w01-start`, 생성기 en_h1_start.py) | PR 올림 (PR 301 에 함께) |
 
 > 2026-12-15부터 GitHub Actions 사용량이 다 되어 1월 1일까지 CI 가 돌지 않는다. 보호자 결정("직접 돌려서 병합해")으로 그동안은 Claude 가 lint·typecheck·test:coverage·validate:content·build 를 직접 돌려 통과하면 병합한다(E2E 는 작업 환경에서 브라우저를 받을 수 없어 생략).

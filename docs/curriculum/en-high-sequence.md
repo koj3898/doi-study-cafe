@@ -7,7 +7,7 @@
 - 학년마다 8단원, 단원마다 **개념 노드 3개 + 월드 테마 노드 1개**(`kind: "theme"`, 단원 끝). 단원마다 단원 평가 3회분.
 - 개념 노드 3개의 역할은 초5~중3과 같다. ① 단어(`vocab`) ② 문장 형식(`form`) ③ 실제 상황 적용(`listening`·`reading` 또는 `speaking`·`writing`). 학년마다 이해 4단원, 표현 4단원이다.
 - 노드 ID는 `en.<학년>.<주제>.<이름>`, 월드 테마는 `en.<학년>.<주제>.theme`. 폴더는 `content/english/high/<h1|h2|h3>/<wNN-주제>/`.
-- 선수 노드: 단원 안에서는 ①→②→③→테마 차례. 각 학년 첫 단원과 문법이 이어지는 단원은 중학교·앞 학년 노드를 선수로 둔다. 그래서 고등 노드는 중3(또는 앞 학년) 노드를 익힌 뒤에 열린다.
+- 선수 노드: 단원 안에서는 ①→②→③→테마 차례. 단원의 ① 단어 노드는 바로 앞 단원의 월드 테마를 선수로 둔다(고1 1단원은 중3 8단원 테마 `en.m3.future.theme`). 그래서 고등 영어는 중3 영어 마지막 단원을 마친 뒤 한 단원씩 차례로 열린다. 문법이 이어지는 ②·③ 노드는 중학교·앞 학년 노드도 선수로 둔다.
 
 ## 과목과 학년
 
@@ -73,7 +73,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h1.start.words | 새 학교·목표 단어 | vocab | 없음 |
+| 1 | en.h1.start.words | 새 학교·목표 단어 | vocab | en.m3.future.theme |
 | 2 | en.h1.start.willhave | 미래완료와 진행형 확장 | form | 1, en.m2.ever.perfect |
 | 3 | en.h1.start.talk | 목표와 계획을 예의 있게 말하기 | speaking | 2, en.m3.express.talk |
 | 테마 | en.h1.start.theme | 고교학점제, 과목은 무엇을 기준으로 고를까? (사회) | writing | 3 |
@@ -85,7 +85,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h1.main.words | 설명문·연구 단어 | vocab | 없음 |
+| 1 | en.h1.main.words | 설명문·연구 단어 | vocab | en.h1.start.theme |
 | 2 | en.h1.main.thefact | 동격의 that, 명사절 주어 | form | 1, en.m2.digital.that |
 | 3 | en.h1.main.read | 설명문 읽고 요지·구조 찾아 요약하기 | reading | 2, en.m3.science.read |
 | 테마 | en.h1.main.theme | 청소년 SNS 사용 시간, 제한해야 할까? (시사) | writing | 3 |
@@ -97,7 +97,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h1.tables.words | 음식·예절 문화 단어 | vocab | 없음 |
+| 1 | en.h1.tables.words | 음식·예절 문화 단어 | vocab | en.h1.main.theme |
 | 2 | en.h1.tables.musthave | 조동사 + have + 과거분사 | form | 1, en.m2.ever.perfect |
 | 3 | en.h1.tables.listen | 대화 듣고 관점·함축 의미 비교하기 | listening | 2, en.m3.world.listen |
 | 테마 | en.h1.tables.theme | 세계의 식사 예절, 어디까지 존중할까? (세계 문화) | writing | 3 |
@@ -109,7 +109,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h1.charts.words | 도표·증감 단어 | vocab | 없음 |
+| 1 | en.h1.charts.words | 도표·증감 단어 | vocab | en.h1.tables.theme |
 | 2 | en.h1.charts.compare | 비교 표현 확장 | form | 1, en.m2.music.asas |
 | 3 | en.h1.charts.write | 도표를 설명하고 의견 붙여 쓰기 | writing | 2, en.m3.persuade.essay |
 | 테마 | en.h1.charts.theme | 공공 미술, 세금으로 만들어도 될까? (예술) | writing | 3 |
@@ -121,7 +121,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h1.stories.words | 인물·분위기 단어 | vocab | 없음 |
+| 1 | en.h1.stories.words | 인물·분위기 단어 | vocab | en.h1.charts.theme |
 | 2 | en.h1.stories.hadpp | 가정법 과거완료, as if | form | 1, en.m3.wish.ifwere, en.m3.money.hadpp |
 | 3 | en.h1.stories.read | 단편 소설 읽고 심정·함축 의미 추론하기 | reading | 2, en.m2.story.read |
 | 테마 | en.h1.stories.theme | 『마지막 잎새』 희망은 어디서 올까? (세계 문학) | writing | 3 |
@@ -133,7 +133,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h1.together.words | 회의·제안 단어 | vocab | 없음 |
+| 1 | en.h1.together.words | 회의·제안 단어 | vocab | en.h1.stories.theme |
 | 2 | en.h1.together.suggest | 제안의 that절, 간접화법 확장 | form | 1, en.m3.stage.said |
 | 3 | en.h1.together.talk | 의견을 조율하며 해결책 정하기 | speaking | 2, en.h1.start.talk |
 | 테마 | en.h1.together.theme | 학교 축제 예산, 어디에 쓸까? (경제) | writing | 3 |
@@ -145,7 +145,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h1.source.words | 뉴스·매체 판단 단어 | vocab | 없음 |
+| 1 | en.h1.source.words | 뉴스·매체 판단 단어 | vocab | en.h1.together.theme |
 | 2 | en.h1.source.having | 분사구문 확장 | form | 1, en.m3.money.hadpp |
 | 3 | en.h1.source.listen | 뉴스·광고 듣고 주장과 근거 따져 보기 | listening | 2, en.h1.tables.listen |
 | 테마 | en.h1.source.theme | 딥페이크 영상, 어떻게 가려낼까? (시사) | writing | 3 |
@@ -157,7 +157,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h1.explain.words | 우주·과학 과정 단어 | vocab | 없음 |
+| 1 | en.h1.explain.words | 우주·과학 과정 단어 | vocab | en.h1.source.theme |
 | 2 | en.h1.explain.passive | 수동태 확장 | form | 1, en.m3.science.participle |
 | 3 | en.h1.explain.write | 그림·자료로 과학 현상 설명하는 글 쓰기 | writing | 2, en.h1.charts.write |
 | 테마 | en.h1.explain.theme | 우주 쓰레기, 누가 치워야 할까? (과학) | writing | 3 |
@@ -171,7 +171,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h2.apply.words | 봉사·지원 단어 | vocab | 없음 |
+| 1 | en.h2.apply.words | 봉사·지원 단어 | vocab | en.h1.explain.theme |
 | 2 | en.h2.apply.inwhich | 관계사 확장 | form | 1, en.m3.world.where |
 | 3 | en.h2.apply.write | 서식에 맞춰 신청서·지원서 쓰고 고치기 | writing | 2, en.h1.explain.write |
 | 테마 | en.h2.apply.theme | 청소년 봉사 시간, 의무여야 할까? (사회) | writing | 3 |
@@ -183,7 +183,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h2.art.words | 미술·비평 단어 | vocab | 없음 |
+| 1 | en.h2.art.words | 미술·비평 단어 | vocab | en.h2.apply.theme |
 | 2 | en.h2.art.itwas | 강조 구문과 what 명사절 | form | 1, en.m3.express.what |
 | 3 | en.h2.art.read | 비평문 읽고 요지·함축 의미 찾아 요약하기 | reading | 2, en.h1.main.read |
 | 테마 | en.h2.art.theme | 미술관 사진 촬영, 허용해야 할까? (예술) | writing | 3 |
@@ -195,7 +195,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h2.voices.words | 관광·지역 문화 단어 | vocab | 없음 |
+| 1 | en.h2.voices.words | 관광·지역 문화 단어 | vocab | en.h2.art.theme |
 | 2 | en.h2.voices.inversion | 도치 | form | 1, en.h2.art.itwas |
 | 3 | en.h2.voices.listen | 인터뷰 듣고 심정·관점 파악하고 배려하며 의견 말하기 | listening | 2, en.h1.source.listen |
 | 테마 | en.h2.voices.theme | 관광객이 몰리는 마을, 입장료를 받아야 할까? (세계 문화) | writing | 3 |
@@ -207,7 +207,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h2.present.words | 환경·발표 단어 | vocab | 없음 |
+| 1 | en.h2.present.words | 환경·발표 단어 | vocab | en.h2.voices.theme |
 | 2 | en.h2.present.tohave | to부정사 심화 | form | 1, en.m2.health.to |
 | 3 | en.h2.present.talk | 자료를 띄워 함께 발표하기 | speaking | 2, en.h1.together.talk |
 | 테마 | en.h2.present.theme | 급식 남은 음식, 퇴비로 바꿀 수 있을까? (과학) | writing | 3 |
@@ -219,7 +219,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h2.poems.words | 시·감상 단어 | vocab | 없음 |
+| 1 | en.h2.poems.words | 시·감상 단어 | vocab | en.h2.present.theme |
 | 2 | en.h2.poems.gerund | 동명사 심화 | form | 1, en.m2.story.gerund |
 | 3 | en.h2.poems.read | 시와 산문 읽고 화자의 심정·숨은 뜻 감상하기 | reading | 2, en.h1.stories.read |
 | 테마 | en.h2.poems.theme | 「가지 않은 길」 선택에 정답이 있을까? (세계 문학) | writing | 3 |
@@ -231,7 +231,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h2.case.words | 토론·논증 단어 | vocab | 없음 |
+| 1 | en.h2.case.words | 토론·논증 단어 | vocab | en.h2.poems.theme |
 | 2 | en.h2.case.unless | 조건 접속 표현 확장 | form | 1, en.m2.ifwhen.if |
 | 3 | en.h2.case.talk | 근거를 세워 상대를 존중하며 설득하기 | speaking | 2, en.h2.present.talk |
 | 테마 | en.h2.case.theme | 주 4일 등교, 도입할 만할까? (사회) | writing | 3 |
@@ -243,7 +243,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h2.paper.words | 진로·서식 단어 | vocab | 없음 |
+| 1 | en.h2.paper.words | 진로·서식 단어 | vocab | en.h2.case.theme |
 | 2 | en.h2.paper.cannot | 조동사 관용 표현 | form | 1, en.h1.tables.musthave |
 | 3 | en.h2.paper.write | 자기소개서·보고서 쓰고 쓰기 윤리로 고치기 | writing | 2, en.h2.apply.write |
 | 테마 | en.h2.paper.theme | AI가 도와 쓴 자기소개서, 괜찮을까? (시사) | writing | 3 |
@@ -255,7 +255,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h2.lecture.words | 경제·환경 강연 단어 | vocab | 없음 |
+| 1 | en.h2.lecture.words | 경제·환경 강연 단어 | vocab | en.h2.paper.theme |
 | 2 | en.h2.lecture.without | 가정법 심화 | form | 1, en.h1.stories.hadpp |
 | 3 | en.h2.lecture.listen | 강연 듣고 구조를 따라 재구성해 요약하기 | listening | 2, en.h2.voices.listen |
 | 테마 | en.h2.lecture.theme | 탄소세, 누가 부담해야 할까? (경제) | writing | 3 |
@@ -269,7 +269,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h3.details.words | 독서·조사 단어 | vocab | 없음 |
+| 1 | en.h3.details.words | 독서·조사 단어 | vocab | en.h2.lecture.theme |
 | 2 | en.h3.details.agree | 긴 주어와 수 일치 | form | 1, en.h1.main.thefact |
 | 3 | en.h3.details.read | 긴 글 읽고 세부 정보 찾기와 읽기 전략 | reading | 2, en.h2.art.read |
 | 테마 | en.h3.details.theme | 짧은 글만 읽는 시대, 독서는 줄었을까? (시사) | writing | 3 |
@@ -281,7 +281,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h3.summary.words | 도시·환경 연구 단어 | vocab | 없음 |
+| 1 | en.h3.summary.words | 도시·환경 연구 단어 | vocab | en.h3.details.theme |
 | 2 | en.h3.summary.notbut | 상관접속사와 병렬 구조 | form | 1, en.m3.persuade.however |
 | 3 | en.h3.summary.write | 글의 주제를 찾아 한 문단으로 요약하기 | writing | 2, en.h2.paper.write |
 | 테마 | en.h3.summary.theme | 도시 숲, 더 늘려야 할까? (과학) | writing | 3 |
@@ -293,7 +293,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h3.lines.words | 인물 성격·태도 단어 | vocab | 없음 |
+| 1 | en.h3.lines.words | 인물 성격·태도 단어 | vocab | en.h3.summary.theme |
 | 2 | en.h3.lines.seem | 추측·전달의 표현 | form | 1, en.h2.present.tohave |
 | 3 | en.h3.lines.read | 소설·수필 읽고 필자의 심정과 함축 의미 추론하기 | reading | 2, en.h2.poems.read |
 | 테마 | en.h3.lines.theme | 『오만과 편견』 첫인상은 믿을 만할까? (세계 문학) | writing | 3 |
@@ -305,7 +305,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h3.cause.words | 생산·소비 단어 | vocab | 없음 |
+| 1 | en.h3.cause.words | 생산·소비 단어 | vocab | en.h3.lines.theme |
 | 2 | en.h3.cause.result | 원인·결과 구문 | form | 1, en.m3.world.where |
 | 3 | en.h3.cause.write | 원인과 결과의 흐름이 보이게 글 쓰기 | writing | 2, en.h3.summary.write |
 | 테마 | en.h3.cause.theme | 패스트 패션, 비용은 누가 치르나? (경제) | writing | 3 |
@@ -317,7 +317,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h3.data.words | 자원·통계 단어 | vocab | 없음 |
+| 1 | en.h3.data.words | 자원·통계 단어 | vocab | en.h3.cause.theme |
 | 2 | en.h3.data.times | 배수 비교와 비례 비교 | form | 1, en.h1.charts.compare |
 | 3 | en.h3.data.read | 도표·인포그래픽 읽고 정보 옮겨 쓰기 | reading | 2, en.h3.details.read |
 | 테마 | en.h3.data.theme | 물 부족, 나라마다 다른 해법 (세계 문화) | writing | 3 |
@@ -329,7 +329,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h3.opinion.words | 지역·공동체 단어 | vocab | 없음 |
+| 1 | en.h3.opinion.words | 지역·공동체 단어 | vocab | en.h3.data.theme |
 | 2 | en.h3.opinion.would | 완곡하고 정중한 의견 표현 | form | 1, en.h2.case.unless |
 | 3 | en.h3.opinion.write | 다른 의견을 인정하며 내 의견 쓰기 | writing | 2, en.h3.cause.write |
 | 테마 | en.h3.opinion.theme | 오래된 동네 재개발, 무엇을 지켜야 할까? (사회) | writing | 3 |
@@ -341,7 +341,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h3.letters.words | 진학·서식 단어 | vocab | 없음 |
+| 1 | en.h3.letters.words | 진학·서식 단어 | vocab | en.h3.opinion.theme |
 | 2 | en.h3.letters.writingto | 서식 글의 요청·안내 표현 | form | 1, en.h2.voices.inversion |
 | 3 | en.h3.letters.write | 목적에 맞는 이메일·자기소개서 쓰기 | writing | 2, en.h3.opinion.write |
 | 테마 | en.h3.letters.theme | 대학 전 갭이어, 해 볼 만할까? (사회) | writing | 3 |
@@ -353,7 +353,7 @@
 
 | # | 노드 ID | 이름 | 영역 | 선수 노드 |
 | --- | --- | --- | --- | --- |
-| 1 | en.h3.cite.words | 학술·저작권 단어 | vocab | 없음 |
+| 1 | en.h3.cite.words | 학술·저작권 단어 | vocab | en.h3.letters.theme |
 | 2 | en.h3.cite.according | 인용·전달 표현 | form | 1, en.h1.together.suggest |
 | 3 | en.h3.cite.read | 학술 글 읽고 출처를 밝혀 인용하기 | reading | 2, en.h3.data.read |
 | 테마 | en.h3.cite.theme | AI 그림의 저작권은 누구에게? (예술) | writing | 3 |
