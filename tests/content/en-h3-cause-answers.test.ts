@@ -45,7 +45,8 @@ const EXPECTED: Record<string, unknown> = {
   "en.h3.cause.words/r3": [
     "landfills",
     "landfill",
-    "a landfill"
+    "a landfill",
+    "the landfill"
   ],
   "en.h3.cause.words/a1": [
     "quality"
