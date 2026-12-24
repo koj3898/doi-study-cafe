@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadAllNodes, loadExtraNodes } from "@/lib/content/loader";
@@ -8,6 +8,7 @@ import { loadAllNodes, loadExtraNodes } from "@/lib/content/loader";
  * 네 과목의 공식 성취기준 코드가 빠짐없이 있고, 연결한 노드가 실제로 있으며,
  * 초5~중3 정규 단원 노드가 모두 어떤 성취기준(또는 확장 노드 사유)에 연결되는지 본다.
  * 일부만 다루거나(partial) 다루는 노드가 없는(gap) 성취기준은 사유를 적고, 목록이 뜻하지 않게 바뀌면 알려 준다.
+ * T277: 고등 영어(공통영어1·2, 영어Ⅰ·Ⅱ, 영어 독해와 작문) 83개 코드도 같은 표에 두고, 아직 만들지 않은 단원의 코드만 gap 으로 둔다.
  */
 type Coverage = "full" | "partial" | "gap";
 type Standard = { code: string; text?: string; nodes: string[]; coverage: Coverage; note?: string };
@@ -16,7 +17,7 @@ const map = JSON.parse(readFileSync(join(process.cwd(), "content/meta/curriculum
   subjects: Record<"korean" | "english" | "math" | "science", SubjectMap>;
 };
 
-const grades = new Set(["e5", "e6", "m1", "m2", "m3"]);
+const grades = new Set(["e5", "e6", "m1", "m2", "m3", "h1", "h2", "h3"]);
 const unitNodes = loadAllNodes().filter((n) => grades.has(n.grade));
 const allIds = new Map([...unitNodes, ...loadExtraNodes()].map((n) => [n.id, n]));
 
@@ -27,6 +28,20 @@ const expected = {
   math: { e: 45, m: 60, prefix: ["6수", "9수"] },
   science: { e: 51, m: 87, prefix: ["6과", "9과"] },
 } as const;
+
+/** T277 고등 영어 과목별 공식 성취기준 수 (국가교육위원회 고시 제2024-3호 [별책 14]) */
+const englishHigh = { "10공영1": 16, "10공영2": 17, "12영Ⅰ": 16, "12영Ⅱ": 17, "12영독": 17 } as const;
+const highCode = /^(10공영[12]-0[12]-\d\d|12영[ⅠⅡ]-0[12]-\d\d|12영독0[12]-\d\d)$/;
+const isHigh = (code: string) => highCode.test(code);
+const courseOf = (code: string) => (code.startsWith("12영독") ? "12영독" : code.split("-")[0]);
+
+/** en-high-sequence.md 전체 흐름 표: (학년, 폴더) → 코드 */
+const highPlan = readFileSync(join(process.cwd(), "docs/curriculum/en-high-sequence.md"), "utf8")
+  .split("\n")
+  .map((line) => line.split("|").map((c) => c.trim()))
+  .filter((c) => /^고[123]$/.test(c[1] ?? "") && /^`w\d\d-[a-z0-9-]+`$/.test(c[6] ?? ""))
+  .map((c) => ({ grade: `h${c[1].slice(1)}`, folder: c[6].replace(/`/g, ""), codes: c[5].split(",").map((x) => x.trim()) }));
+const highUnitDir = (u: { grade: string; folder: string }) => join(process.cwd(), "content/english/high", u.grade, u.folder);
 
 /** 감사 결과 일부만 다루거나 빠진 성취기준. 보완하면 여기서 빼고 연결표를 full 로 고친다 */
 const knownIncomplete: Record<keyof typeof expected, Partial<Record<string, Coverage>>> = {
@@ -41,8 +56,9 @@ describe("T270 초5~중3 성취기준 연결표", () => {
     const s = map.subjects[subject];
 
     it(`${subject}: 공식 성취기준 코드가 모두 한 번씩 있다`, () => {
-      const codes = s.standards.map((x) => x.code);
-      expect(new Set(codes).size).toBe(codes.length);
+      const all = s.standards.map((x) => x.code);
+      expect(new Set(all).size).toBe(all.length);
+      const codes = all.filter((c) => !(subject === "english" && isHigh(c)));
       expect(codes.filter((c) => c.startsWith(want.prefix[0])).length).toBe(want.e);
       expect(codes.filter((c) => c.startsWith(want.prefix[1])).length).toBe(want.m);
       for (const c of codes) expect(c).toMatch(/^[69](국|영|수|과)\d\d-\d\d$/);
@@ -71,6 +87,7 @@ describe("T270 초5~중3 성취기준 연결표", () => {
     it(`${subject}: 일부만 다루거나 빠진 성취기준은 사유가 있고 목록이 고정돼 있다`, () => {
       const incomplete: Record<string, Coverage> = {};
       for (const st of s.standards) {
+        if (subject === "english" && isHigh(st.code)) continue;
         if (st.coverage === "full") {
           expect(st.nodes.length, st.code).toBeGreaterThan(0);
           continue;
@@ -83,6 +100,48 @@ describe("T270 초5~중3 성취기준 연결표", () => {
       expect(incomplete).toEqual(knownIncomplete[subject]);
     });
   }
+
+  describe("T277 고등 영어", () => {
+    const high = map.subjects.english.standards.filter((st) => isHigh(st.code));
+
+    it("과목별 공식 성취기준 코드가 모두 있고 문장이 있다", () => {
+      const count: Record<string, number> = {};
+      for (const st of high) {
+        count[courseOf(st.code)] = (count[courseOf(st.code)] ?? 0) + 1;
+        expect(st.text?.length ?? 0, st.code).toBeGreaterThan(10);
+      }
+      expect(count).toEqual(englishHigh);
+    });
+
+    it("순서 문서의 24단원이 코드를 빠짐없이 나눠 맡는다", () => {
+      expect(highPlan).toHaveLength(24);
+      expect(highPlan.map((u) => u.grade).filter((g, i, a) => a.indexOf(g) === i)).toEqual(["h1", "h2", "h3"]);
+      const planned = new Set(highPlan.flatMap((u) => u.codes));
+      expect([...planned].sort()).toEqual(high.map((st) => st.code).sort());
+    });
+
+    it("만든 단원의 코드는 full 이고 그 단원 노드가 모두 연결되며, 아직 없는 단원만의 코드는 gap 이다", () => {
+      for (const st of high) {
+        const code = st.code;
+        const units = highPlan.filter((u) => u.codes.includes(code));
+        const built = units.filter((u) => existsSync(highUnitDir(u)));
+        if (built.length === 0) {
+          expect(st.coverage, code).toBe("gap");
+          expect(st.nodes, code).toEqual([]);
+          expect(st.note?.length ?? 0, code).toBeGreaterThan(10);
+          continue;
+        }
+        expect(st.coverage, code).toBe("full");
+        for (const u of built) {
+          // 노드 ID 는 en.<학년>.<폴더의 주제>.<이름> (예: w01-start → en.h1.start.words)
+          const ids = unitNodes.filter((n) => n.subject === "english" && n.id.startsWith(`en.${u.grade}.${u.folder.slice(4)}.`)).map((n) => n.id);
+          expect(ids.length, `${u.grade}/${u.folder}`).toBe(4);
+          for (const id of ids) expect(st.nodes, `${code} → ${id}`).toContain(id);
+        }
+        for (const id of st.nodes) expect(allIds.get(id)?.grade, `${code} → ${id}`).toMatch(/^h[123]$/);
+      }
+    });
+  });
 
   it("수학·과학은 노드 단위로 연결하고 성취기준 문장을 함께 둔다", () => {
     for (const subject of ["math", "science"] as const) {

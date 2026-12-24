@@ -2,12 +2,13 @@ import { describe, expect, it } from "vitest";
 import { loadAllNodes } from "@/lib/content/loader";
 import { loadUnitTests } from "@/lib/content/unit-tests";
 
-const grades = ["e5", "e6", "m1", "m2", "m3"] as const;
+/** T277: 고등(h1~h3) 칸을 더했다. 고등 영어 단원 PR 마다 영어 고등 칸을 늘린다(en-high-sequence.md) */
+const grades = ["e5", "e6", "m1", "m2", "m3", "h1", "h2", "h3"] as const;
 const expected = {
-  korean: { nodes: [32, 32, 32, 32, 32], units: [8, 8, 8, 8, 8] },
-  english: { nodes: [32, 32, 32, 32, 32], units: [8, 8, 8, 8, 8] },
-  math: { nodes: [50, 33, 41, 31, 29], units: [12, 12, 10, 9, 8] },
-  science: { nodes: [25, 27, 28, 33, 33], units: [8, 8, 7, 8, 8] },
+  korean: { nodes: [32, 32, 32, 32, 32, 0, 0, 0], units: [8, 8, 8, 8, 8, 0, 0, 0] },
+  english: { nodes: [32, 32, 32, 32, 32, 0, 0, 0], units: [8, 8, 8, 8, 8, 0, 0, 0] },
+  math: { nodes: [50, 33, 41, 31, 29, 0, 0, 0], units: [12, 12, 10, 9, 8, 0, 0, 0] },
+  science: { nodes: [25, 27, 28, 33, 33, 0, 0, 0], units: [8, 8, 7, 8, 8, 0, 0, 0] },
 } as const;
 
 describe("T266 초5~중3 교육과정 구현 수량", () => {
