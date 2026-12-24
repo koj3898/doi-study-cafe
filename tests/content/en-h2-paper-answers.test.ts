@@ -114,8 +114,7 @@ const EXPECTED: Record<string, unknown> = {
     "활동과 이룬 일"
   ],
   "en.h2.paper.words/g3-2": [
-    "summary",
-    "conclusion"
+    "summary"
   ],
   "en.h2.paper.words/g3-3": [
     "If you quote",
@@ -224,10 +223,10 @@ const EXPECTED: Record<string, unknown> = {
     "my parents enough."
   ],
   "en.h2.paper.write/c1": [
-    "Method: We counted plastic cups and spoons for five school days."
+    "We counted plastic cups and spoons for five school days."
   ],
   "en.h2.paper.write/c2": [
-    "Comparison: Our town's environment office says that, in its 2025 survey, schools recycled about 30% of their plastic."
+    "Our town's environment office says that, in its 2025 survey, schools recycled about 30% of their plastic."
   ],
   "en.h2.paper.write/c3": [
     "suggest",
@@ -290,7 +289,8 @@ const EXPECTED: Record<string, unknown> = {
   "en.h2.paper.write/g1-2": [
     "purpose",
     "goal",
-    "aim"
+    "aim",
+    "objective"
   ],
   "en.h2.paper.write/g1-3": [
     [
@@ -314,9 +314,9 @@ const EXPECTED: Record<string, unknown> = {
     "According to a 2025 town survey, schools recycled about 30% of their plastic."
   ],
   "en.h2.paper.write/g2-3": [
-    "칸마다 맞는 내용인지 본다.",
-    "숫자에 출처가 있는지 본다.",
-    "내 말과 남의 말이 구별되는지 본다."
+    "무엇을 알아볼지 정한다.",
+    "직접 세거나 재서 자료를 모은다.",
+    "알아낸 숫자를 바탕으로 제안을 쓴다."
   ],
   "en.h2.paper.write/g3-1": [
     "실제로 이룬 일을 숫자로 보여 주어서"
@@ -401,7 +401,8 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h2.ut.paper/r1-08": [
     "results",
-    "findings"
+    "findings",
+    "outcomes"
   ],
   "en.h2.ut.paper/r1-09": [
     [
@@ -445,9 +446,9 @@ const EXPECTED: Record<string, unknown> = {
     "캠프 지도자들에게 정말 고맙다"
   ],
   "en.h2.ut.paper/r1-18": [
-    "We want to find out how much paper we use.",
-    "We weighed the paper bin every day.",
-    "We suggest using less paper."
+    "We want to find out how much water our class uses.",
+    "We checked the water meter every morning.",
+    "We suggest turning off the tap while brushing our teeth."
   ],
   "en.h2.ut.paper/r1-19": [
     "to take를 take로 고친다."
@@ -521,9 +522,9 @@ const EXPECTED: Record<string, unknown> = {
     ]
   ],
   "en.h2.ut.paper/r2-10": [
-    "You",
-    "cannot",
-    "drink enough water."
+    "You cannot",
+    "stretch enough",
+    "before running."
   ],
   "en.h2.ut.paper/r2-11": [
     "I would rather stay home than go out tonight."
@@ -640,7 +641,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h2.ut.paper/r3-14": [
     "applicants",
-    "participants"
+    "candidates"
   ],
   "en.h2.ut.paper/r3-15": [
     "\"Practice makes perfect,\" my coach often says.",

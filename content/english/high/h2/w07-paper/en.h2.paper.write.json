@@ -70,9 +70,9 @@
           "answer": {
             "kind": "choice",
             "options": [
-              "Method: We counted plastic cups and spoons for five school days.",
-              "Result: We used about 1,200 plastic items in one week.",
-              "Conclusion: We suggest using washable cups and spoons."
+              "We counted plastic cups and spoons for five school days.",
+              "We used about 1,200 plastic items in one week.",
+              "We suggest using washable cups and spoons."
             ],
             "correct": [
               0
@@ -91,13 +91,13 @@
         {
           "id": "c2",
           "type": "choice",
-          "prompt": "보고서에서 **다른 곳의 자료**를 가져온 줄은?\n\n📖 Student Report (예시)\n\n- Title: Plastic Use in Our School Cafeteria\n- Purpose: To find out how many plastic items our cafeteria uses each week.\n- Method: We counted plastic cups and spoons for five school days.\n- Result: We used about 1,200 plastic items in one week.\n- Comparison: Our town's environment office says that, in its 2025 survey, schools recycled about 30% of their plastic.\n- Conclusion: We suggest using washable cups and spoons.",
+          "prompt": "보고서에서 **다른 곳의 자료**를 가져온 내용은?\n\n📖 Student Report (예시)\n\n- Title: Plastic Use in Our School Cafeteria\n- Purpose: To find out how many plastic items our cafeteria uses each week.\n- Method: We counted plastic cups and spoons for five school days.\n- Result: We used about 1,200 plastic items in one week.\n- Comparison: Our town's environment office says that, in its 2025 survey, schools recycled about 30% of their plastic.\n- Conclusion: We suggest using washable cups and spoons.",
           "answer": {
             "kind": "choice",
             "options": [
-              "Method: We counted plastic cups and spoons for five school days.",
-              "Comparison: Our town's environment office says that, in its 2025 survey, schools recycled about 30% of their plastic.",
-              "Result: We used about 1,200 plastic items in one week."
+              "We counted plastic cups and spoons for five school days.",
+              "Our town's environment office says that, in its 2025 survey, schools recycled about 30% of their plastic.",
+              "We used about 1,200 plastic items in one week."
             ],
             "correct": [
               1
@@ -578,11 +578,17 @@
       "problems": [
         {
           "id": "cr1",
-          "type": "speak",
-          "prompt": "듣고 따라 말해 봐.",
+          "type": "essay",
+          "prompt": "우리 반에서 하루에 버리는 종이컵 수를 5일 동안 셌다고 하고, 보고서의 Method와 Result 칸을 영어로 써 봐. 센 방법과 알아낸 숫자를 사실대로 설명해 봐. 숫자는 직접 정해도 돼.",
           "answer": {
-            "kind": "speak",
-            "text": "According to the report, schools recycled about 30% of their plastic."
+            "kind": "essay",
+            "minChars": 40,
+            "rubric": [
+              "Method 칸에 조사 방법을 썼나요?",
+              "Result 칸에 숫자로 결과를 썼나요?",
+              "의견이 아니라 사실로 설명했나요?"
+            ],
+            "frame": "Method: We counted ___ for ___ days. Result: We threw away about ___ paper cups a day."
           }
         },
         {
@@ -610,7 +616,7 @@
       "intro": [
         {
           "type": "text",
-          "md": "🧭 한 걸음 더! **바꿔 쓰기(paraphrase) 연습**\n\n원문: \"Schools recycled about 30% of their plastic.\"\n\n- ✅ About one third of the plastic used in schools was recycled, according to the town's survey.\n- ✏️ Schools recycled about 30% of their plastic. (출처 없이 그대로 베낌)\n\n💡 낱말과 짜임을 바꾸고, 출처를 꼭 붙여."
+          "md": "🧭 한 걸음 더! **바꿔 쓰기(paraphrase) 연습**\n\n원문: \"Schools recycled about 30% of their plastic.\"\n\n- ✅ According to the town's survey, about 30 percent of school plastic was recycled.\n- ✏️ Schools recycled about 30% of their plastic. (출처 없이 그대로 베낌)\n\n💡 낱말과 짜임을 바꾸고, 출처를 꼭 붙여."
         }
       ],
       "problems": [
@@ -787,7 +793,8 @@
               "accept": [
                 "purpose",
                 "goal",
-                "aim"
+                "aim",
+                "objective"
               ],
               "lang": "en"
             },
@@ -799,7 +806,7 @@
             "tags": [
               "vocab"
             ],
-            "solution": "**purpose** (goal, aim도 맞아)."
+            "solution": "**purpose** (goal, aim, objective도 맞아)."
           },
           {
             "id": "g1-3",
@@ -962,13 +969,13 @@
           {
             "id": "g2-3",
             "type": "order",
-            "prompt": "앞에서 배운 '다 쓰고 점검하기' 차례대로 놓아 봐.",
+            "prompt": "보고서를 만드는 일을 해야 하는 차례대로 놓아 봐.",
             "answer": {
               "kind": "order",
               "items": [
-                "내 말과 남의 말이 구별되는지 본다.",
-                "칸마다 맞는 내용인지 본다.",
-                "숫자에 출처가 있는지 본다."
+                "알아낸 숫자를 바탕으로 제안을 쓴다.",
+                "무엇을 알아볼지 정한다.",
+                "직접 세거나 재서 자료를 모은다."
               ],
               "correct": [
                 1,
@@ -977,14 +984,14 @@
               ]
             },
             "hints": [
-              "칸",
-              "숫자",
-              "내 말·남의 말"
+              "목적이 먼저",
+              "자료 모으기",
+              "결과가 있어야 제안"
             ],
             "tags": [
               "structure"
             ],
-            "solution": "배운 차례: 칸 → 숫자의 출처 → 내 말과 남의 말."
+            "solution": "알아볼 것을 정해야 자료를 모으고, 자료(결과)가 있어야 제안(결론)을 쓸 수 있어."
           }
         ],
         "pass": {
