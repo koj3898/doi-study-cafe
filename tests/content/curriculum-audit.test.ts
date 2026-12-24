@@ -25,7 +25,7 @@ describe("T266 초5~중3 교육과정 구현 수량", () => {
   it("전체 171단원, 654노드, 171단원 평가다 (T268 중3 상자그림, T271 성취기준 보완 노드 5개, T278~ 고등 영어 포함)", () => {
     expect(nodes).toHaveLength(654);
     expect(unitTests).toHaveLength(171);
-    expect(Object.values(expected).reduce((sum, item) => sum + item.units.reduce((a, b) => a + b, 0), 0)).toBe(171);
+    expect(Object.values(expected).reduce((sum, item) => sum + item.units.reduce<number>((a, b) => a + b, 0), 0)).toBe(171);
   });
 });
 
