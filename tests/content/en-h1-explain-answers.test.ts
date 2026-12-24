@@ -95,8 +95,8 @@ const EXPECTED: Record<string, unknown> = {
       "It falls back into the atmosphere."
     ],
     [
-      "A rocket reaches the right speed.",
-      "The satellite enters orbit."
+      "It moves forward very fast.",
+      "It keeps missing the ground."
     ]
   ],
   "en.h1.explain.words/g2-1": [
@@ -319,7 +319,7 @@ const EXPECTED: Record<string, unknown> = {
   "en.h1.explain.write/g2-3": [
     "Two satellites collide.",
     "Thousands of pieces spread in orbit.",
-    "More pieces hit other satellites."
+    "The pieces hit other satellites."
   ],
   "en.h1.explain.write/g3-1": [
     "As shown in the diagram, one collision can create thousands of new pieces."
