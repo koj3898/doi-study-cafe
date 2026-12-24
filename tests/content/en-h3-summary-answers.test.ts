@@ -19,7 +19,7 @@ const EXPECTED: Record<string, unknown> = {
   "en.h3.summary.words/c3": [
     "resident",
     "residents",
-    "citizen"
+    "inhabitant"
   ],
   "en.h3.summary.words/p1": [
     "beneficial"
@@ -45,8 +45,7 @@ const EXPECTED: Record<string, unknown> = {
     "Their key point was simple: urban trees benefit both health and comfort."
   ],
   "en.h3.summary.words/r3": [
-    "summary",
-    "report"
+    "summary"
   ],
   "en.h3.summary.words/a1": [
     "absorb"
@@ -198,8 +197,8 @@ const EXPECTED: Record<string, unknown> = {
       "has to clean the room."
     ],
     [
-      "Not only my friends but also my teacher",
-      "was at the concert."
+      "Not only my teacher but also my friends",
+      "were at the concert."
     ]
   ],
   "en.h3.summary.notbut/g2-1": [
@@ -287,11 +286,12 @@ const EXPECTED: Record<string, unknown> = {
     "내가 이해했는지 보이고, 남의 글을 내 글처럼 쓰지 않으려고"
   ],
   "en.h3.summary.write/g1-1": [
-    "요지 → 까닭 두 가지 → 예 → 반대쪽 걱정 → 결론"
+    "요지 → 까닭 두 가지 → 예 → 주의할 점 → 결론"
   ],
   "en.h3.summary.write/g1-2": [
     "release",
     "send",
+    "send out",
     "give off"
   ],
   "en.h3.summary.write/g1-3": [
@@ -435,7 +435,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h3.ut.summary/r1-14": [
     "rural",
-    "small"
+    "country"
   ],
   "en.h3.ut.summary/r1-15": [
     "Either my sister or my brothers are coming.",
@@ -524,9 +524,9 @@ const EXPECTED: Record<string, unknown> = {
     ]
   ],
   "en.h3.ut.summary/r2-10": [
-    "What matters is",
-    "not speed",
-    "but accuracy."
+    "I did not borrow",
+    "the book",
+    "but bought it."
   ],
   "en.h3.ut.summary/r2-11": [
     "Not only the kids but also their mother was happy."
@@ -628,9 +628,9 @@ const EXPECTED: Record<string, unknown> = {
     ]
   ],
   "en.h3.ut.summary/r3-10": [
-    "Both my sister",
-    "and my brother",
-    "are tall."
+    "Both my uncle",
+    "and my aunt",
+    "like hiking."
   ],
   "en.h3.ut.summary/r3-11": [
     "The answer is not A but C."
