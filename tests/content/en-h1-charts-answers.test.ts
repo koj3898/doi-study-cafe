@@ -318,6 +318,7 @@ const EXPECTED: Record<string, unknown> = {
     "독서가 운동보다 인기 있다는 말"
   ],
   "en.h1.charts.write/g2-2": [
+    "The chart shows how 300 students spend their weekends.",
     "The most popular activity is watching videos, which 40 percent of students chose.",
     "Playing sports comes second with 25 percent.",
     "Reading and meeting friends each got 15 percent."
@@ -472,6 +473,7 @@ const EXPECTED: Record<string, unknown> = {
     "지난주에는 이번 주만큼 비가 많이 오지 않았다."
   ],
   "en.h1.ut.charts/r1-23": [
+    "Watching videos is one of the most popular activities, chosen by 40 percent.",
     "Playing sports is the second most popular, but it is not as popular as watching videos.",
     "Reading got the same number of votes as meeting friends.",
     "Overall, students spend much more time on screens than on books."
@@ -680,6 +682,7 @@ const EXPECTED: Record<string, unknown> = {
     "축구는 우리 학교에서 가장 인기 있는 운동 중 하나다."
   ],
   "en.h1.ut.charts/r3-23": [
+    "The chart shows how 300 students spend their weekends.",
     "The most popular activity is watching videos, which 40 percent of students chose.",
     "Playing sports comes second with 25 percent.",
     "Reading and meeting friends each got 15 percent."
