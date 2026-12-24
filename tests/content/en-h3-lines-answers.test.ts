@@ -399,7 +399,8 @@ const EXPECTED: Record<string, unknown> = {
     "disappointing"
   ],
   "en.h3.ut.lines/r1-08": [
-    "polite"
+    "polite",
+    "courteous"
   ],
   "en.h3.ut.lines/r1-09": [
     [
