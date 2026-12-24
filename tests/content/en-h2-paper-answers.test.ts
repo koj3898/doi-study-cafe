@@ -433,7 +433,8 @@ const EXPECTED: Record<string, unknown> = {
     "personal statement"
   ],
   "en.h2.ut.paper/r1-14": [
-    "strength"
+    "strength",
+    "asset"
   ],
   "en.h2.ut.paper/r1-15": [
     "We can't praise her enough.",
@@ -523,8 +524,8 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h2.ut.paper/r2-10": [
     "You cannot",
-    "stretch enough",
-    "before running."
+    "check your work enough",
+    "before handing it in."
   ],
   "en.h2.ut.paper/r2-11": [
     "I would rather stay home than go out tonight."
