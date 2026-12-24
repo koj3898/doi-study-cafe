@@ -193,12 +193,12 @@ const EXPECTED: Record<string, unknown> = {
       "are near my house."
     ],
     [
-      "Either you or your sister",
-      "has to clean the room."
+      "Either my brother or I",
+      "am going to help you."
     ],
     [
-      "Not only my teacher but also my friends",
-      "were at the concert."
+      "Not only my friends but also my teacher",
+      "is coming to the party."
     ]
   ],
   "en.h3.summary.notbut/g2-1": [
