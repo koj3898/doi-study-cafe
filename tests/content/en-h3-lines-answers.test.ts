@@ -44,8 +44,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h3.lines.words/r3": [
     "sincere",
-    "kind",
-    "warm"
+    "genuine"
   ],
   "en.h3.lines.words/a1": [
     "attitude"
@@ -239,10 +238,10 @@ const EXPECTED: Record<string, unknown> = {
   "en.h3.lines.read/p1": [
     [
       "열 살 때 스웨터를 받았을 때",
-      "실망, 무관심"
+      "싫음, 무관심"
     ],
     [
-      "이사하다 스웨터를 다시 찾았을 때",
+      "이사하다가 스웨터를 다시 찾았을 때",
       "그리움"
     ],
     [
@@ -266,7 +265,7 @@ const EXPECTED: Record<string, unknown> = {
     "후회스럽다"
   ],
   "en.h3.lines.read/a2": [
-    "실망과 무관심",
+    "싫음과 무관심",
     "그리움",
     "깨달음"
   ],
@@ -326,7 +325,8 @@ const EXPECTED: Record<string, unknown> = {
     "that she loved me."
   ],
   "en.h3.lines.read/g3-3": [
-    "herself"
+    "herself",
+    "by herself"
   ],
   "en.h3.lines.read/g4-1": [
     "28살"
@@ -399,9 +399,7 @@ const EXPECTED: Record<string, unknown> = {
     "disappointing"
   ],
   "en.h3.ut.lines/r1-08": [
-    "polite",
-    "kind",
-    "nice"
+    "polite"
   ],
   "en.h3.ut.lines/r1-09": [
     [
@@ -418,9 +416,9 @@ const EXPECTED: Record<string, unknown> = {
     ]
   ],
   "en.h3.ut.lines/r1-10": [
-    "The bridge is said",
-    "to have been built",
-    "200 years ago."
+    "The song is said",
+    "to have been written",
+    "by a teenager."
   ],
   "en.h3.ut.lines/r1-11": [
     "She appears to have missed the bus."
@@ -538,9 +536,7 @@ const EXPECTED: Record<string, unknown> = {
     "sincere"
   ],
   "en.h3.ut.lines/r2-14": [
-    "disappointing",
-    "sad",
-    "bad"
+    "disappointing"
   ],
   "en.h3.ut.lines/r2-15": [
     "She seems to have left already.",
@@ -599,9 +595,7 @@ const EXPECTED: Record<string, unknown> = {
     "sincere"
   ],
   "en.h3.ut.lines/r3-04": [
-    "disappointed",
-    "upset",
-    "sad"
+    "disappointed"
   ],
   "en.h3.ut.lines/r3-05": [
     "to know"
@@ -656,7 +650,7 @@ const EXPECTED: Record<string, unknown> = {
     "빨리 고맙다고 하고 옷장 뒤로 밀어 넣었다"
   ],
   "en.h3.ut.lines/r3-17": [
-    "비가 와서 싫다"
+    "과자를 다 먹어서 속상하다"
   ],
   "en.h3.ut.lines/r3-18": [
     "My grandmother gave me a sweater.",
