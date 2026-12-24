@@ -16,7 +16,7 @@
 | en.h2.poems.read | 시와 산문 읽고 화자의 심정·숨은 뜻 감상하기 | reading | gerund, en.h1.stories.read | 3층 + 🌟 4층 |
 | en.h2.poems.theme | 월드 테마: 「가지 않은 길」 선택에 정답이 있을까? | writing | read | 없음 |
 
-- 개념 노드 6단계 3·3·3·5·2·2문항, 영재 3층 × 3문항, 오개념 9개(feedback.json).
+- 개념 노드 6단계 3·3·3·5·2·2문항, 영재 3층 × 3문항, 오개념 7개(feedback.json).
 - 시·감상 단어: poem·poet·poetry·stanza·line·rhyme·speaker·metaphor·imagery·tone·regret 같은 시 감상 낱말을 익히고, poem(시 한 편)·poet(시인)·poetry(시 문학)·poetic(시적인)을 가려 써서 시에 대한 글을 읽고 감상을 말해.
 - 동명사 심화: 동명사의 행동을 하는 사람이 주어와 다르면 my·his·John's(말할 때는 me·him도) 같은 의미상 주어를 붙이고, It is no use -ing, There is no use (in) -ing, It goes without saying that, cannot help -ing, be worth -ing 같은 관용 표현을 써.
 - 시와 산문 읽고 화자의 심정·숨은 뜻 감상하기: 로버트 프로스트의 「가지 않은 길」을 장면 그리기 → 심정 찾기(sorry, with a sigh) → 숨은 뜻 찾기(두 길 = 삶의 선택) → 내 생각 말하기 차례로 감상하고, 여러 연을 견주어 하나로 정해지지 않는 해석을 근거와 함께 말해.

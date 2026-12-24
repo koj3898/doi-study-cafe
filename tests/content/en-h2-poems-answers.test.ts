@@ -115,8 +115,7 @@ const EXPECTED: Record<string, unknown> = {
     "노란 숲에서 두 길 가운데 하나를 골라야 한다"
   ],
   "en.h2.poems.words/g3-2": [
-    "tone",
-    "mood"
+    "tone"
   ],
   "en.h2.poems.words/g3-3": [
     "The two roads",
@@ -169,8 +168,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "en.h2.poems.gerund/a4": [
     "brother's",
-    "brother",
-    "brothers"
+    "brother"
   ],
   "en.h2.poems.gerund/a5": [
     "It is",
@@ -193,7 +191,7 @@ const EXPECTED: Record<string, unknown> = {
   "en.h2.poems.gerund/g1-3": [
     [
       "It is no use",
-      "crying over it."
+      "crying over it now."
     ],
     [
       "It goes without saying",
@@ -201,7 +199,7 @@ const EXPECTED: Record<string, unknown> = {
     ],
     [
       "I couldn't help",
-      "smiling at the poem."
+      "smiling when I read it last night."
     ]
   ],
   "en.h2.poems.gerund/g2-1": [
@@ -657,9 +655,9 @@ const EXPECTED: Record<string, unknown> = {
     "마지막 행"
   ],
   "en.h2.ut.poems/r3-18": [
-    "I shall be telling this with a sigh",
-    "I took the one less traveled by,",
-    "And that has made all the difference."
+    "두 길 앞에서 오래 망설인다.",
+    "한 길을 고른다.",
+    "먼 훗날 그 선택을 한숨 쉬며 이야기한다."
   ],
   "en.h2.ut.poems/r3-19": [
     "to laugh를 laughing으로 고친다."
