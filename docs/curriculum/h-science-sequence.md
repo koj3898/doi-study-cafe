@@ -211,3 +211,12 @@
 | 2 | s.h2.energy.mechanical | 위치 에너지와 역학적 에너지 보존 | 1, s.m3.motion.energy | 12물리01-04 |
 | 3 | s.h2.energy.heat | 역학적 에너지와 열 | 2, s.m1.heat.specific | 12물리01-05 |
 | 4 | s.h2.energy.engine | 열기관과 열효율 (올림피아드 4층) | 3, s.h1.power.efficiency | 12물리01-06 |
+
+### 고2 3단원 전기장과 전기 회로 (T355)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h2.elec.field | 전기력과 전기장 | s.h2.energy.engine, s.m2.elec.static | 12물리02-01 |
+| 2 | s.h2.elec.potential | 전위차와 전기 에너지 | 1, s.m2.elec.current | 12물리02-01 |
+| 3 | s.h2.elec.power | 저항의 연결과 소비 전력 (올림피아드 4층) | 2, s.m2.elec.ohm | 12물리02-02 |
+| 4 | s.h2.elec.capacitor | 축전기와 센서 | 3, s.h1.bonding.electric | 12물리02-03 |
