@@ -1,0 +1,594 @@
+{
+  "id": "m.h1.cplx.negroot",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "number-operation",
+  "title": "음수의 제곱근",
+  "summary": "a > 0 일 때 √(−a) = √a i 이고, −a 의 제곱근은 ±√a i 다. a, b 가 모두 음수일 때는 √a √b = √(ab) 가 성립하지 않는다(√a √b = −√(ab)). 계산할 때는 먼저 √(−a) 를 √a i 로 바꾼다.",
+  "prerequisites": [
+    "m.h1.cplx.calc",
+    "m.m3.root.calc"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "a > 0 일 때 $\\sqrt{-a} = \\sqrt{a}\\,i$ 로 정해. 그러면 $(\\sqrt{a}\\,i)^2 = -a$ 이고, −a 의 제곱근은 $\\pm\\sqrt{a}\\,i$ 두 개야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "−9 의 제곱근을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$\\pm 3i$",
+              "$\\pm 3$",
+              "$3i$ 하나뿐"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "제곱해서 −9 가 되는 수.",
+            "(3i)² = −9, (−3i)² = −9."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "hm-root-only-positive"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$\\sqrt{-16} = ki$일 때 실수 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "√(−16) = √16 i."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$\\sqrt{-2} \\times \\sqrt{-8}$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -4,
+            "signed": true
+          },
+          "hints": [
+            "√(−2) = √2 i, √(−8) = √8 i.",
+            "√2 × √8 × i² = 4 × (−1)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "hm-root-neg-product"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "a < 0, b < 0 이면 $\\sqrt{a}\\sqrt{b} = -\\sqrt{ab}$, a > 0, b < 0 이면 $\\frac{\\sqrt{a}}{\\sqrt{b}} = -\\sqrt{\\frac{a}{b}}$ 야. 그 밖의 경우에는 실수일 때와 같은 성질이 성립해. 헷갈리면 먼저 i 를 밖으로 꺼내."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$\\sqrt{-3}\\sqrt{-12} + \\sqrt{-5}\\sqrt{5}$를 a + bi 꼴로 나타낼 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -6,
+            "signed": true
+          },
+          "hints": [
+            "√(−3)√(−12) = √3 i × √12 i = −6.",
+            "√(−5)√5 = 5i 는 허수부분."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "hm-root-neg-product"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "$\\frac{\\sqrt{18}}{\\sqrt{-2}} = ki$일 때 실수 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          },
+          "hints": [
+            "√(−2) = √2 i.",
+            "√18 ÷ (√2 i) = 3 ÷ i = −3i."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "hm-root-neg-product"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "√(−4) × √(−9) = √36 = 6 이라는 계산이 왜 맞지 않는지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "√(−4) = 2i, √(−9) = 3i 로 바꿨나요?",
+              "2i × 3i = 6i² = −6 이라고 했나요?",
+              "√a √b = √(ab) 는 a, b 가 모두 음수일 때는 쓸 수 없다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "공학 계산기는 음수의 제곱근을 i 로 바꿔 계산해. 기계가 하는 순서대로 i 를 먼저 꺼내면 실수가 줄어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "계산기에 $\\sqrt{-25}$를 넣었더니 ki 꼴로 답이 나왔어. 실수 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "√25 = 5."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "넓이가 −16 인 정사각형은 없지만, 한 변을 x 라 하면 $x^2 = -16$을 만족하는 복소수 x 는 두 개야. 두 수의 곱은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 16
+          },
+          "hints": [
+            "x = 4i, −4i.",
+            "4i × (−4i) = −16i²."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "어떤 프로그램이 $\\sqrt{-3}\\times\\sqrt{-27}$을 √81 = 9 라고 계산했어. 바르게 계산한 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -9,
+            "signed": true
+          },
+          "hints": [
+            "√3 i × √27 i.",
+            "9 × i² = −9."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9,
+              "misconception": "hm-root-neg-product"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "음수의 제곱근이 섞인 식은 모두 √a i 꼴로 바꾼 뒤 복소수 계산을 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$(\\sqrt{-2} + 1)(\\sqrt{-2} - 1)$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          },
+          "hints": [
+            "(√2 i)² − 1²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-root-neg-product"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$\\sqrt{-4} + \\sqrt{-9} - \\sqrt{-25}$를 ki 꼴로 나타낼 때 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0
+          },
+          "hints": [
+            "2i + 3i − 5i."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$\\sqrt{-6} \\times \\sqrt{-6} \\times \\sqrt{-6} \\times \\sqrt{-6}$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 36
+          },
+          "hints": [
+            "(√6 i)⁴ = 36 i⁴."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "x 에 대한 방정식 $x^2 = -12$의 두 근을 $\\pm k\\sqrt{3}\\,i$ 로 나타낼 때 k 의 값은 얼마일까? (k > 0)",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "√12 = 2√3."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "0 이 아닌 실수 a, b 에 대하여 $\\sqrt{a}\\sqrt{b} = -\\sqrt{ab}$일 때 항상 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "a > 0, b > 0",
+              "a < 0, b < 0",
+              "a > 0, b < 0"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "이런 부호 바뀜은 둘 다 음수일 때만 생겨.",
+            "예: √(−1)√(−1) = i² = −1 = −√1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "hm-root-neg-product"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$\\frac{\\sqrt{a}}{\\sqrt{b}} = -\\sqrt{\\frac{a}{b}}$ 이면 a > 0, b < 0 이야. 이런 조건으로 식을 간단히 할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "0 이 아닌 실수 a, b 에 대하여 $\\frac{\\sqrt{a}}{\\sqrt{b}} = -\\sqrt{\\frac{a}{b}}$이고 a − b = 5 일 때 |a| + |b| 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "조건에서 a > 0, b < 0.",
+            "|a| = a, |b| = −b."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$\\sqrt{-1} + \\sqrt{-4} + \\sqrt{-9} + \\cdots + \\sqrt{-100}$을 ki 꼴로 나타낼 때 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 55
+          },
+          "hints": [
+            "√(−n²) = ni.",
+            "1 + 2 + ⋯ + 10."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **i 꺼내기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$\\sqrt{-8} \\times \\sqrt{2}$를 ki 꼴로 나타낼 때 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "√8 i × √2.",
+              "√8 × √2 = √16.",
+              "i 는 그대로 남아."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "√16 i = 4i 이므로 **4**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$\\frac{\\sqrt{-12}}{\\sqrt{-3}}$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "√12 i ÷ √3 i.",
+              "둘 다 i 를 꺼내면 i 끼리 지워져.",
+              "√12 ÷ √3 = √4."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "i 끼리 약분되어 √4 = **2**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$\\frac{\\sqrt{12}}{\\sqrt{-3}} = ki$일 때 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -2,
+              "signed": true
+            },
+            "hints": [
+              "√12 ÷ (√3 i) = 2 ÷ i.",
+              "1/i = −i.",
+              "2 × (−i)."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "2 ÷ i = −2i 이므로 k = **−2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **부호 판단**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "0 이 아닌 실수 a, b 에 대하여 $\\sqrt{a}\\sqrt{b} = -\\sqrt{ab}$이고 a + b = −7, ab = 12 일 때 a 와 b 중 작은 수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -4,
+              "signed": true
+            },
+            "hints": [
+              "조건에서 a, b 모두 음수.",
+              "합 −7, 곱 12 인 두 음수.",
+              "두 수는 이차방정식 t² + 7t + 12 = 0 의 근.",
+              "(t + 3)(t + 4) = 0."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "−3 과 −4 이므로 작은 수는 **−4**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$\\sqrt{-2}\\sqrt{-3}\\sqrt{-6}$을 ki 꼴로 나타낼 때 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -6,
+              "signed": true
+            },
+            "hints": [
+              "√2 √3 √6 × i³.",
+              "i³ = −i.",
+              "√2 × √3 × √6 = 6."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "6 × (−i) = −6i 이므로 **−6**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "$(\\sqrt{-3})^4 + (\\sqrt{-3})^2$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "(√3 i)² = −3.",
+              "(−3)² + (−3).",
+              "(√3 i)⁴ = 9i⁴ = 9."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "9 − 3 = **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **방정식으로**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$x^2 + 4 = 0$의 두 근의 합과 곱을 더한 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "x = ±2i.",
+              "합 0, 곱 (2i)(−2i) = 4.",
+              "x² = −4."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "0 + 4 = **4**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$x^2 = -a$ (a > 0) 의 두 근의 곱이 9 일 때 a 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "두 근 ±√a i.",
+              "곱 −a i² = a.",
+              "−a i² = a."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "√a i × (−√a i) = a = **9**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "$(\\sqrt{-1})^{1} + (\\sqrt{-1})^{2} + \\cdots + (\\sqrt{-1})^{8}$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0
+            },
+            "hints": [
+              "√(−1) = i.",
+              "네 개씩 더하면 0.",
+              "i + i² + i³ + i⁴ = 0.",
+              "8 = 4 × 2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "i + i² + ⋯ + i⁸ = 0 + 0 = **0**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "계산기의 오류 메시지",
+      "md": "어떤 계산기는 √(−4) 를 넣으면 오류를 내고, 공학 계산기는 2i 라고 답해. 수의 범위를 실수로 정했는지 복소수로 넓혔는지에 따라 답이 달라져.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "틀린 증명 찾기",
+      "md": "−1 = i × i = √(−1) × √(−1) = √((−1)(−1)) = √1 = 1. 이 계산은 어디에서 잘못되었을까? 잘못된 등호를 찾아 친구에게 설명해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-root-only-positive",
+      "description": "음수의 제곱근을 √a i 하나만 생각함",
+      "hint": "(−3i)² 도 −9 가 되는지 계산하게 한다."
+    },
+    {
+      "id": "hm-root-neg-product",
+      "description": "음수끼리의 제곱근 곱에도 √a √b = √(ab) 를 그대로 씀",
+      "hint": "√(−4) = 2i 처럼 먼저 i 를 꺼내 계산하게 한다."
+    }
+  ]
+}

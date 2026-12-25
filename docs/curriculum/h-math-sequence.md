@@ -68,3 +68,11 @@
 | 1 | m.h1.poly.identity | 항등식과 미정계수법 | m.h1.poly.divide | 10공수1-01-02 |
 | 2 | m.h1.poly.remainder | 나머지정리와 인수정리 | 1 | 10공수1-01-02 |
 | 3 | m.h1.poly.factor | 인수분해 (올림피아드 4층) | 2, m.m3.poly.factor | 10공수1-01-03 |
+
+### 고1 3단원 복소수 (T305)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | m.h1.cplx.meaning | 복소수의 뜻과 서로 같을 조건 | m.h1.poly.factor, m.m3.root.real | 10공수1-02-01 |
+| 2 | m.h1.cplx.calc | 복소수의 사칙연산 (올림피아드 4층) | 1, m.h1.poly.multiply | 10공수1-02-01 |
+| 3 | m.h1.cplx.negroot | 음수의 제곱근 | 2, m.m3.root.calc | 10공수1-02-01 |
