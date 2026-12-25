@@ -98,7 +98,7 @@ describe("노드 작성 기준 (T14 §2, 과학 T113)", () => {
     const listed = [...doc.matchAll(/^\| (?:초|중|고)\d \| [^|]+ \| (m\.[a-z0-9.-]+) \|$/gm)].map((m) => m[1]).sort();
     const withT4 = nodes.filter((n) => n.subject === "math" && n.gifted?.tiers.some((t) => t.tier === 4)).map((n) => n.id).sort();
     // 초5~중3 51단원 + 고등 수학(T303~, h-math-sequence.md) 만든 단원 수
-    expect(listed.length).toBe(63);
+    expect(listed.length).toBe(64);
     expect(withT4).toEqual(listed);
   });
 
