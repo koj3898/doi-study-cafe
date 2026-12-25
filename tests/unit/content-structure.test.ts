@@ -14,7 +14,9 @@ import { buildConceptMap } from "@/lib/learn/tools";
 describe("과목 · 학교급 구조", () => {
   it("수학이 초등(e5, e6)·중등(m1~m3)으로 나뉘어 있다", () => {
     const dirs = gradeDirs(join(process.cwd(), "content"));
-    expect(dirs.filter((d) => d.subject === "math").map((d) => `${d.subject}/${d.school}/${d.grade}`)).toEqual([
+    // 고등 수학(T303~)은 h1~h3 폴더에 단원 PR 마다 들어온다 (h-math-sequence.md)
+    expect(dirs.filter((d) => d.subject === "math" && d.school === "high").every((d) => ["h1", "h2", "h3"].includes(d.grade))).toBe(true);
+    expect(dirs.filter((d) => d.subject === "math" && d.school !== "high").map((d) => `${d.subject}/${d.school}/${d.grade}`)).toEqual([
       "math/elementary/e5",
       "math/elementary/e6",
       "math/middle/m1",
@@ -33,9 +35,10 @@ describe("과목 · 학교급 구조", () => {
   });
 
   it("옮긴 뒤에도 노드·단원 평가·단원 도전이 모두 읽힌다", () => {
-    expect(loadAllNodes().filter((n) => n.subject === "math")).toHaveLength(184);
+    // 초5~중3 수량 (고등 수학 수량은 curriculum-audit.test.ts 가 고정한다)
+    expect(loadAllNodes().filter((n) => n.subject === "math" && !n.grade.startsWith("h"))).toHaveLength(184);
     const tests = loadUnitTests();
-    expect(tests.filter((t) => t.subject === "math")).toHaveLength(51);
+    expect(tests.filter((t) => t.subject === "math" && !t.grade.startsWith("h"))).toHaveLength(51);
     expect(tests.every((t) => t.subject === "math" || t.subject === "science" || t.subject === "english" || t.subject === "korean")).toBe(true);
     expect(loadChallenges().length).toBeGreaterThan(0);
   });
