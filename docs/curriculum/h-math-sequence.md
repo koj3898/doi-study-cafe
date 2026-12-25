@@ -166,3 +166,11 @@
 | 1 | m.h1.func.meaning | 함수의 뜻과 그래프 | m.h1.set.ops, m.m2.func.meaning | 10공수2-03-01 |
 | 2 | m.h1.func.compose | 합성함수 | 1 | 10공수2-03-02 |
 | 3 | m.h1.func.inverse | 역함수 (올림피아드 4층) | 2 | 10공수2-03-03 |
+
+### 고1 15단원 유리함수와 무리함수 (T317)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | m.h1.ri.ratexpr | 유리식과 유리함수 | m.h1.func.meaning, m.h1.poly.factor | 10공수2-03-04 |
+| 2 | m.h1.ri.irrational | 무리식과 무리함수 | 1, m.h1.cir.transform, m.h1.func.inverse | 10공수2-03-05 |
+| 3 | m.h1.ri.ratgraph | 유리함수의 그래프 (올림피아드 4층) | 1, m.h1.cir.transform, m.h1.func.inverse | 10공수2-03-04 |
