@@ -9,6 +9,7 @@ import { loadAllNodes, loadExtraNodes } from "@/lib/content/loader";
  * 초5~중3 정규 단원 노드가 모두 어떤 성취기준(또는 확장 노드 사유)에 연결되는지 본다.
  * 일부만 다루거나(partial) 다루는 노드가 없는(gap) 성취기준은 사유를 적고, 목록이 뜻하지 않게 바뀌면 알려 준다.
  * T277: 고등 영어(공통영어1·2, 영어Ⅰ·Ⅱ, 영어 독해와 작문) 83개 코드도 같은 표에 두고, 아직 만들지 않은 단원의 코드만 gap 으로 둔다.
+ * T340: 고등 과학(통합과학1·2, 일반 선택 4과목, 진로 선택 8과목) 225개 코드도 과학 표에 노드 단위로 두고, 아직 만들지 않은 단원의 코드만 gap 으로 둔다.
  * T302: 고등 수학(공통수학1·2, 대수, 미적분Ⅰ, 확률과 통계) 93개 코드도 수학 표에 노드 단위로 두고, 아직 만들지 않은 단원의 코드만 gap 으로 둔다.
  */
 type Coverage = "full" | "partial" | "gap";
@@ -36,7 +37,14 @@ const highCode = /^(10공영[12]-0[12]-\d\d|12영[ⅠⅡ]-0[12]-\d\d|12영독0[1
 /** T302 고등 수학 과목별 성취기준 수 (한국교육과정평가원 최소 성취수준 보장지도 자료의 성취기준별 표로 대조) */
 const mathHigh = { "10공수1": 19, "10공수2": 20, "12대수": 18, "12미적Ⅰ": 20, "12확통": 16 } as const;
 const mathHighCode = /^(10공수[12]-0[1-4]-\d\d|12대수0[1-3]-\d\d|12미적Ⅰ-0[1-3]-\d\d|12확통0[1-3]-\d\d)$/;
-const isHigh = (code: string) => highCode.test(code) || mathHighCode.test(code);
+/** T340 고등 과학 과목별 성취기준 수 (통합과학은 한국교육과정평가원 최소 성취수준 보장 지도 자료로 대조, 나머지는 공개 정리본) */
+const scienceHigh = {
+  "10통과1": 16, "10통과2": 15, "12물리": 18, "12화학": 15, "12생과": 19, "12지구": 16,
+  "12역학": 16, "12전자": 17, "12물에": 14, "12반응": 14, "12세포": 18, "12유전": 17, "12지시": 15, "12행우": 15,
+} as const;
+const sciHighCode = /^(10통과[12]-0[1-3]-\d\d|12(물리|화학|생과|지구|역학|전자|물에|반응|세포|유전|지시|행우)0[1-4]-\d\d)$/;
+const sciCourseOf = (code: string) => (code.startsWith("10통과") ? code.slice(0, 5) : code.slice(0, 4));
+const isHigh = (code: string) => highCode.test(code) || mathHighCode.test(code) || sciHighCode.test(code);
 const mathCourseOf = (code: string) => (code.startsWith("10공수") ? code.slice(0, 5) : code.startsWith("12미적Ⅰ") ? "12미적Ⅰ" : code.slice(0, 4));
 const courseOf = (code: string) => (code.startsWith("12영독") ? "12영독" : code.split("-")[0]);
 
@@ -176,6 +184,53 @@ describe("T270 초5~중3 성취기준 연결표", () => {
 
     it("만든 고등 수학 노드는 모두 노드 표에 있고, 표의 코드에 연결된다. 노드가 없는 코드만 gap 이다", () => {
       const built = unitNodes.filter((n) => n.subject === "math" && /^h[123]$/.test(n.grade));
+      for (const n of built) {
+        const row = nodeRows.find((r) => r.id === n.id);
+        expect(row, `${n.id} 노드 표`).toBeDefined();
+        for (const code of row!.codes) expect(high.find((st) => st.code === code)?.nodes, `${code} → ${n.id}`).toContain(n.id);
+      }
+      for (const st of high) {
+        if (st.nodes.length === 0) {
+          expect(st.coverage, st.code).toBe("gap");
+          expect(st.note?.length ?? 0, st.code).toBeGreaterThan(10);
+        } else {
+          expect(st.coverage, st.code).toBe("full");
+          for (const id of st.nodes) expect(allIds.get(id)?.grade, `${st.code} → ${id}`).toMatch(/^h[123]$/);
+        }
+      }
+    });
+  });
+
+  describe("T340 고등 과학", () => {
+    const high = map.subjects.science.standards.filter((st) => sciHighCode.test(st.code));
+    /** h-science-sequence.md 전체 흐름 표: (학년, 폴더) → 코드, 단원별 노드 표: 노드 → 코드 */
+    const doc = readFileSync(join(process.cwd(), "docs/curriculum/h-science-sequence.md"), "utf8").split("\n").map((line) => line.split("|").map((c) => c.trim()));
+    const plan = doc
+      .filter((c) => /^고[123]$/.test(c[1] ?? "") && /^`w\d\d-[a-z0-9-]+`$/.test(c[6] ?? ""))
+      .map((c) => ({ grade: `h${c[1].slice(1)}`, folder: c[6].replace(/`/g, ""), codes: c[5].split(",").map((x) => x.trim()) }));
+    const nodeRows = doc.filter((c) => /^s\.h[123]\.[a-z0-9.-]+$/.test(c[2] ?? "")).map((c) => ({ id: c[2], codes: c[5].split(",").map((x) => x.trim()) }));
+
+    it("과목별 성취기준 코드가 모두 있고 문장이 있다", () => {
+      const count: Record<string, number> = {};
+      for (const st of high) {
+        count[sciCourseOf(st.code)] = (count[sciCourseOf(st.code)] ?? 0) + 1;
+        expect(st.text?.length ?? 0, st.code).toBeGreaterThan(10);
+      }
+      expect(count).toEqual(scienceHigh);
+    });
+
+    it("순서 문서의 66단원이 코드를 빠짐없이 한 번씩 나눠 맡는다", () => {
+      expect(plan).toHaveLength(66);
+      expect(plan.filter((u) => u.grade === "h1")).toHaveLength(12);
+      expect(plan.filter((u) => u.grade === "h2")).toHaveLength(24);
+      expect(plan.filter((u) => u.grade === "h3")).toHaveLength(30);
+      const codes = plan.flatMap((u) => u.codes);
+      expect(new Set(codes).size).toBe(codes.length);
+      expect([...codes].sort()).toEqual(high.map((st) => st.code).sort());
+    });
+
+    it("만든 고등 과학 노드는 모두 노드 표에 있고, 표의 코드에 연결된다. 노드가 없는 코드만 gap 이다", () => {
+      const built = unitNodes.filter((n) => n.subject === "science" && /^h[123]$/.test(n.grade));
       for (const n of built) {
         const row = nodeRows.find((r) => r.id === n.id);
         expect(row, `${n.id} 노드 표`).toBeDefined();

@@ -86,7 +86,9 @@ describe("학교급 안에서만 잠금 풀기 (실제 콘텐츠, 4과목)", () 
     }
   });
 
-  it("고등 영어·고등 수학 첫 개념은 중3을 마치지 않아도 열리고, 둘째 개념부터는 차례로 열린다", () => {
+  it("고등 영어·고등 수학·고등 과학 첫 개념은 중3을 마치지 않아도 열리고, 둘째 개념부터는 차례로 열린다", () => {
+    expect(status(start, "s.h1.basics.scale")).toBe("learning");
+    expect(status(start, "s.h1.basics.units")).toBe("locked");
     expect(status(start, "en.h1.start.words")).toBe("learning");
     expect(status(start, "en.h1.start.willhave")).toBe("locked");
     expect(status(start, "m.h1.poly.arrange")).toBe("learning");
