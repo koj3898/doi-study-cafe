@@ -112,3 +112,12 @@
 | 2 | s.h1.bonding.bond | 이온 결합과 공유 결합 (올림피아드 4층) | 1, s.m2.matter.ion | 10통과1-02-03, 10통과1-02-04 |
 | 3 | s.h1.bonding.unit | 기본 단위체로 만든 물질 | 2, s.m2.crust.mineral | 10통과1-02-05 |
 | 4 | s.h1.bonding.electric | 물질의 전기적 성질과 소재 | 2, s.m2.elec.ohm | 10통과1-02-06 |
+
+### 고1 4단원 지구시스템과 지권의 변화 (T344)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h1.earth.system | 지구시스템과 권역 | s.h1.bonding.electric, s.m3.weather.atmos | 10통과1-03-01 |
+| 2 | s.h1.earth.cycle | 물질 순환과 에너지 흐름 (올림피아드 4층) | 1, s.m3.ocean.hydro | 10통과1-03-01 |
+| 3 | s.h1.earth.plate | 판구조론과 판의 경계 | 2, s.m2.crust.plate | 10통과1-03-02 |
+| 4 | s.h1.earth.impact | 지권의 변화와 지구시스템 | 3 | 10통과1-03-02 |
