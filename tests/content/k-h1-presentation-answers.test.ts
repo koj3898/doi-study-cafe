@@ -48,7 +48,7 @@ const EXPECTED: Record<string, unknown> = {
     "양을 줄이자는 게 아니라고 핵심부터 답했다"
   ],
   "k.h1.presentation.audience/r3": [
-    "\"맛 때문에 남기는 경우도 많지요. 그래서 맛 조사 결과를 영양 선생님께 함께 전하려고 해요.\""
+    "\"맛 때문에 남기는 경우도 많지요. 그래서 맛에 대한 의견도 모아 영양 선생님께 전해 볼게요.\""
   ],
   "k.h1.presentation.audience/a1": [
     "잎을 작은 공장에 빗대고 그림 한 장으로 설명한다"
@@ -67,7 +67,10 @@ const EXPECTED: Record<string, unknown> = {
   "k.h1.presentation.audience/a5": [
     "핵심",
     "핵심 메시지",
-    "핵심메시지"
+    "핵심메시지",
+    "중심",
+    "중심 메시지",
+    "중심메시지"
   ],
   "k.h1.presentation.audience/d1": [
     "화상 발표에서는 반응이 잘 보이지 않으니 중간중간 채팅이나 질문으로 반응을 살핀다"
@@ -182,7 +185,8 @@ const EXPECTED: Record<string, unknown> = {
     "합의 내용을 되짚어 서로 다르게 이해한 부분이 없는지 확인한다"
   ],
   "k.h1.presentation.negotiate/a5": [
-    "중재자"
+    "중재자",
+    "조정자"
   ],
   "k.h1.presentation.negotiate/d1": [
     "손해 본 쪽이 합의를 지킬 마음이 약해져 갈등이 다시 생기기 쉽기 때문이다"
@@ -211,7 +215,7 @@ const EXPECTED: Record<string, unknown> = {
     "맞교환"
   ],
   "k.h1.presentation.negotiate/g2-1": [
-    "시험 기간에만 자원봉사 학생이 도우며 9시까지 연다"
+    "시험 기간에만 선생님과 보호자 자원봉사자가 지키며 9시까지 연다"
   ],
   "k.h1.presentation.negotiate/g2-2": [
     "\"둘 다 원하는 걸 얻을 방법이 있을지 같이 찾아봐요.\"",
@@ -299,7 +303,15 @@ const EXPECTED: Record<string, unknown> = {
     "가짜 뉴스",
     "가짜뉴스",
     "허위 정보",
-    "허위정보"
+    "허위정보",
+    "거짓 정보",
+    "거짓정보",
+    "가짜 정보",
+    "가짜정보",
+    "거짓 뉴스",
+    "거짓뉴스",
+    "허위 사실",
+    "허위사실"
   ],
   "k.h1.presentation.responsibility/d1": [
     "많은 사람이 믿고 따라 할 수 있어 말의 영향력이 훨씬 크기 때문이다"
@@ -366,7 +378,9 @@ const EXPECTED: Record<string, unknown> = {
     "아동권리",
     "아동 권리",
     "아동권리협약",
-    "유엔 아동권리협약"
+    "유엔 아동권리협약",
+    "아동의권리",
+    "아동의 권리"
   ],
   "k.h1.presentation.theme/p1": [
     "바깥 아이가 놀이터에 들어오는 조건을 어떻게 정할까?"
@@ -422,7 +436,7 @@ const EXPECTED: Record<string, unknown> = {
     ],
     [
       "반대하는 동생",
-      "주말에 축구 대회가 있어 쉬어야 한다"
+      "다음 주에 축구 대회가 있어 다음 주 당번은 맡기 어렵다"
     ],
     [
       "중재하는 엄마",
@@ -490,7 +504,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h1.ut.presentation/r1-25": [
     [
-      "\"걔는 원래 거짓말쟁이야.\"",
+      "\"걔가 시험지를 훔쳤대.\"",
       "\"그 말이 사실인지 먼저 확인해 보자.\""
     ],
     [
@@ -515,7 +529,8 @@ const EXPECTED: Record<string, unknown> = {
     "\"답이 되었을까요?\""
   ],
   "k.h1.ut.presentation/r2-05": [
-    "합의문"
+    "합의문",
+    "합의서"
   ],
   "k.h1.ut.presentation/r2-06": [
     "의견"
@@ -549,7 +564,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h1.ut.presentation/r2-12": [
     "청중을 떠올리며 원고를 소리 내어 읽는다",
-    "어려운 말과 긴 문장을 찾아 고친다",
+    "소리 내어 읽다가 걸린 어려운 말과 긴 문장을 고친다",
     "고친 원고로 시간을 재며 연습한다"
   ],
   "k.h1.ut.presentation/r2-13": [
@@ -588,7 +603,7 @@ const EXPECTED: Record<string, unknown> = {
     "앞뒤 맥락이 빠져 말한 사람의 뜻과 다르게 전해질 수 있다"
   ],
   "k.h1.ut.presentation/r2-20": [
-    "청중에게 꼭 필요한 핵심만 남기고 나머지는 질의응답이나 자료로 돌린다"
+    "꼭 필요한 핵심만 남기고 나머지는 질의응답이나 자료로 돌린다"
   ],
   "k.h1.ut.presentation/r2-21": [
     "수업 시간에는 보관함에 두고 쉬는 시간에는 쓸 수 있게 한다"
@@ -717,12 +732,12 @@ const EXPECTED: Record<string, unknown> = {
     "\"이 부분은 다들 아실 테니 짧게 넘어갈게요\"라고 말하고 새 내용으로 넘어간다"
   ],
   "k.h1.ut.presentation/r3-24": [
-    "토론은 어느 주장이 더 타당한지 판정하고, 협상은 함께 실행할 합의안을 만들기 때문이다"
+    "토론은 어느 주장이 타당한지 판정하고, 협상은 함께 실행할 합의안을 만들어서"
   ],
   "k.h1.ut.presentation/r3-25": [
     [
       "학교 방송 진행자",
-      "사실을 확인한 정보만 정확히 전한다"
+      "많은 사람에게 행사 날짜와 장소를 정확히 알린다"
     ],
     [
       "학급 대화방 참여자",
