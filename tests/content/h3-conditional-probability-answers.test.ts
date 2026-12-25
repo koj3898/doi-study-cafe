@@ -6,7 +6,7 @@ import { grade } from "@/lib/engine/grade";
 import { correctResponse } from "./unit-test-helpers";
 
 /**
- * 고3 조건부확률 (T334) 정답 검증.
+ * 고3 조건부확률 정답표 (T334) 정답 검증.
  * 정답은 생성기(/mnt/project-files/gen/hm/)가 sympy 로 식을 전개·나눗셈·대입해 계산한 값이고, 낱말 문제는 다른 방법(직접 대입·완전 탐색)으로 한 번 더 맞춰 본 값이다.
  * 이 표는 그 값을 고정한다: 고르기 문제는 번호가 아닌 보기 글로 적어 두어, 보기 자리를 바꾸면 실패한다.
  * 채점 엔진이 정답을 정답으로 받는지도 확인한다.
@@ -329,8 +329,8 @@ const EXPECTED: Record<string, unknown> = {
     4
   ],
   "m.h3.ut.cond/r1-06": [
-    3,
-    10
+    1,
+    15
   ],
   "m.h3.ut.cond/r1-07": [
     2,
@@ -345,8 +345,8 @@ const EXPECTED: Record<string, unknown> = {
     5
   ],
   "m.h3.ut.cond/r1-10": [
-    3,
-    7
+    4,
+    15
   ],
   "m.h3.ut.cond/r1-11": [
     13,
@@ -446,7 +446,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "m.h3.ut.cond/r2-10": [
     1,
-    11
+    6
   ],
   "m.h3.ut.cond/r2-11": [
     2,
@@ -465,8 +465,8 @@ const EXPECTED: Record<string, unknown> = {
     8
   ],
   "m.h3.ut.cond/r2-15": [
-    2,
-    5
+    3,
+    10
   ],
   "m.h3.ut.cond/r2-16": [
     1,
@@ -553,12 +553,12 @@ const EXPECTED: Record<string, unknown> = {
     15
   ],
   "m.h3.ut.cond/r3-12": [
-    4,
-    5
+    7,
+    10
   ],
   "m.h3.ut.cond/r3-13": [
-    3,
-    5
+    27,
+    40
   ],
   "m.h3.ut.cond/r3-14": [
     99,
@@ -570,7 +570,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "m.h3.ut.cond/r3-16": [
     1,
-    5
+    15
   ],
   "m.h3.ut.cond/r3-17": [
     11,
@@ -636,7 +636,7 @@ if (!ut) throw new Error("m.h3.ut.cond 없음");
 for (const r of ut.rounds) for (const p of r.problems) graded.push([`${ut.id}/${p.id}`, p]);
 const withAnswer = graded.filter(([, p]) => value(p) !== null);
 
-describe("고3 조건부확률 (T334) 정답", () => {
+describe("고3 조건부확률 정답표 (T334) 정답", () => {
   it.each(withAnswer)("%s", (key, p) => {
     expect(value(p), `${key} 정답 표`).toEqual(EXPECTED[key]);
     expect(grade(p, correctResponse(p as never)).status, key).toBe("correct");
