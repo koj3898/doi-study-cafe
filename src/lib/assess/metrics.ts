@@ -1,4 +1,4 @@
-import { ALL_STAGES, type ConceptNode, type MathDomain, type StageName } from "@/lib/content/types";
+import { ALL_STAGES, type ConceptNode, type Domain, type EnglishDomain, type KoreanDomain, type MathDomain, type ScienceDomain, type StageName, type Subject } from "@/lib/content/types";
 import { DAY_MS } from "@/lib/engine/config";
 import { grade, type Response } from "@/lib/engine/grade";
 import type { NodeProgress } from "@/lib/engine/mastery";
@@ -15,10 +15,16 @@ export type AssessAttempt = {
   response?: unknown;
 };
 
-/** 영역 4개 + 전체 */
-/** 학습 레벨 영역: 지금은 수학 4영역만 (T113: 과학 노드는 "all" 에만 들어간다) */
-export type DomainKey = MathDomain | "all";
-export const DOMAIN_KEYS: readonly DomainKey[] = ["all", "number-operation", "change-relation", "geometry-measurement", "data-probability"];
+/** 학습 레벨 영역 + 전체 */
+export type DomainKey = Domain | "all";
+/** 과목마다 영역 순서 (T411: 나의 진도는 고른 과목의 영역을 보여 준다) */
+const MATH: readonly MathDomain[] = ["number-operation", "change-relation", "geometry-measurement", "data-probability"];
+const SCIENCE: readonly ScienceDomain[] = ["motion-energy", "matter", "life", "earth-space", "science-society"];
+const KOREAN: readonly KoreanDomain[] = ["listen-speak", "reading", "writing", "grammar", "literature", "media"];
+const ENGLISH: readonly EnglishDomain[] = ["listening", "speaking", "reading", "writing", "vocab", "form"];
+export const SUBJECT_DOMAINS: Record<Subject, readonly Domain[]> = { math: MATH, science: SCIENCE, korean: KOREAN, english: ENGLISH };
+/** 기본(하루 기록·주간 리포트): 전체 + 수학 4영역 */
+export const DOMAIN_KEYS: readonly DomainKey[] = ["all", ...SUBJECT_DOMAINS.math];
 
 export type MisconceptionCount = { nodeId: string; id: string; count: number };
 
@@ -169,7 +175,8 @@ export function computeMetrics({ attempts, progress, nodes, challenges = [], now
   const misconceptions = [...misCount.values()].sort((a, b) => b.count - a.count || a.id.localeCompare(b.id));
 
   const learnedList = progressIn.filter((p) => p.lastStudiedAt !== null || mastered(p));
-  const challengeIds = new Set(challenges.filter((c) => domain === "all" || c.nodes.some((n) => byId.has(n))).map((c) => c.id));
+  // 단원 도전은 그 범위의 개념이 들어 있을 때만 센다 (T411: 과목·학교급으로 좁힌 "전체"도)
+  const challengeIds = new Set(challenges.filter((c) => c.nodes.some((n) => byId.has(n))).map((c) => c.id));
   const solvedChallenge = new Set(attempts.filter((a) => a.stage === "challenge" && challengeIds.has(a.node_id) && isRight(a.result)).map((a) => `${a.node_id}|${a.problem_id}`));
 
   const rate = (list: AssessAttempt[]) => (list.length === 0 ? null : list.filter((a) => isRight(a.result)).length / list.length);

@@ -4,7 +4,8 @@ import type { Goal } from "./level";
 
 /** content/meta/feedback.json 모양. 아이에게 보이는 문장은 모두 여기서 온다 (코드에 하드코딩하지 않음) */
 export type FeedbackText = {
-  levels: Record<LevelOrUnknown, { emoji: string; name: string }>;
+  /** step: "1단계"~"5단계" (알아보는 중은 빈 칸), meaning: 단계 뜻 한 줄 (T411) */
+  levels: Record<LevelOrUnknown, { emoji: string; name: string; step: string; meaning: string }>;
   levelUp: string;
   /** 레벨이 내려갔을 때 아이에게는 추천만 (레벨 얘기는 하지 않음) */
   levelDownSuggest: string;
