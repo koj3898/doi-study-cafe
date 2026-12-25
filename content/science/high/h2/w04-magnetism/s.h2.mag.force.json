@@ -1,0 +1,1389 @@
+{
+  "id": "s.h2.mag.force",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "motion-energy",
+  "title": "자기력과 전동기·스피커",
+  "summary": "자기장 속에서 전류가 흐르는 도선은 힘을 받아. 도선이 자기장과 수직일 때 힘의 크기는 자기장 × 전류 × 길이이고, 방향은 전류와 자기장에 모두 수직이며 전류나 자기장의 방향을 바꾸면 반대가 돼. 나란한 두 도선은 같은 방향 전류일 때 당기고 반대 방향일 때 밀어. 전동기는 이 힘으로 코일을 돌리고, 스피커는 신호 전류로 코일과 진동판을 떨게 해 전기 에너지를 소리로 바꿔.",
+  "prerequisites": [
+    "s.h2.mag.field",
+    "s.h2.mech.newton"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**자기장 속 도선이 받는 힘**: 자석 사이에 놓인 도선에 전류를 흘리면 도선이 힘을 받아 움직여. 도선이 자기장과 수직일 때\n\n힘 (N) = 자기장 (T) × 전류 (A) × 도선 길이 (m)\n\n이야. 힘의 방향은 전류와 자기장에 모두 **수직**이고, 전류나 자기장 가운데 하나의 방향을 바꾸면 힘도 **반대**가 돼. 도선이 자기장과 나란하면 힘을 받지 않아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "두 자석 사이의 도선. 자기장 속 도선에 전류가 흐르면 위쪽으로 힘을 받고, 전류 방향을 바꾸면 아래쪽으로 힘을 받는다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 30,
+                "y": 70,
+                "w": 90,
+                "h": 160,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 75,
+                "y": 150,
+                "text": "N",
+                "size": 26,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 360,
+                "y": 70,
+                "w": 90,
+                "h": 160,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 405,
+                "y": 150,
+                "text": "S",
+                "size": 26,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 130,
+                "y1": 110,
+                "x2": 350,
+                "y2": 110,
+                "stroke": "blue",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 130,
+                "y1": 190,
+                "x2": 350,
+                "y2": 190,
+                "stroke": "blue",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 150,
+                "r": 16,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 130,
+                "x2": 240,
+                "y2": 40,
+                "stroke": "ink",
+                "width": 4,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 170,
+                "x2": 240,
+                "y2": 260,
+                "stroke": "ink",
+                "width": 4,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 290,
+                "y": 50,
+                "text": "힘",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 290,
+                "y": 250,
+                "text": "힘",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "전류를 바꾸면 힘도 반대",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "전류 처음",
+              "전류 반대"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "자기장 0.5 T 속에 자기장과 수직으로 놓인 길이 0.2 m 도선에 3 A가 흐르면 도선이 받는 힘은 몇 N일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.3
+          },
+          "hints": [
+            "자기장 × 전류 × 길이",
+            "0.5 × 3 × 0.2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 7.5,
+              "misconception": "lf-formula"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "자기장 속 도선에 흐르는 전류의 방향만 반대로 바꾸면 도선이 받는 힘은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "크기만 2배가 된다",
+              "힘을 받지 않는다",
+              "크기는 같고 방향이 반대가 된다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "방향과 크기를 나눠 생각해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "lf-dir"
+            },
+            {
+              "value": 1,
+              "misconception": "lf-dir"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "자기장 속 도선이 받는 힘이 0.6 N일 때 전류만 절반으로 줄이면 힘은 몇 N일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.3
+          },
+          "hints": [
+            "힘은 전류에 비례"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1.2,
+              "misconception": "lf-formula"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**나란한 두 도선과 전동기**: 한 도선이 만든 자기장 속에 다른 도선이 있으니 나란한 두 도선은 서로 힘을 주고받아. **같은 방향** 전류면 서로 **당기고**, **반대 방향** 전류면 서로 **밀어**. 전하와는 거꾸로라서 헷갈리기 쉬워.\n\n**전동기**는 자석 사이의 코일에 전류를 흘려, 코일의 양쪽 변이 반대 방향 힘을 받아 돌게 해. 반 바퀴마다 **정류자**가 코일의 전류 방향을 바꿔 주어 한 방향으로 계속 돌아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "직류 전동기. 자석 사이의 사각형 코일 양쪽 변이 서로 반대 방향 힘을 받고, 아래에 정류자가 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 30,
+                "y": 70,
+                "w": 80,
+                "h": 140,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 140,
+                "text": "N",
+                "size": 26,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 370,
+                "y": 70,
+                "w": 80,
+                "h": 140,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 140,
+                "text": "S",
+                "size": 26,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 100,
+                "w": 140,
+                "h": 80,
+                "fill": "none",
+                "stroke": "orange",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 100,
+                "x2": 170,
+                "y2": 60,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 310,
+                "y1": 180,
+                "x2": 310,
+                "y2": 220,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 215,
+                "y": 220,
+                "w": 22,
+                "h": 30,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 243,
+                "y": 220,
+                "w": 22,
+                "h": 30,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "정류자가 반 바퀴마다 전류 방향을 바꾼다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "같은 방향으로 전류가 흐르는 나란한 두 도선 사이에 작용하는 힘은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "서로 당기는 힘",
+              "서로 미는 힘",
+              "힘이 작용하지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "전하의 경우와 거꾸로야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "lf-parallel"
+            },
+            {
+              "value": 2,
+              "misconception": "lf-parallel"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "직류 전동기에서 코일이 반 바퀴 돌 때마다 전류 방향을 바꿔 주지 않으면 어떻게 될까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "코일이 처음보다 점점 더 빨리 한 방향으로 계속 돈다",
+              "코일 면이 자기장과 수직인 위치 근처에서 앞뒤로 흔들리다 멈춘다",
+              "코일이 반대 방향으로 바뀌어 쉬지 않고 계속 돈다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "반 바퀴가 지나면 힘의 방향이 어떻게 될까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "lf-motor"
+            },
+            {
+              "value": 2,
+              "misconception": "lf-motor"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "스피커에서 전기 신호가 소리로 바뀌는 과정을 자기력으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "자석 사이 코일에 신호 전류가 흐른다고 썼나요?",
+              "전류 방향이 바뀌며 코일과 진동판이 앞뒤로 떤다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 전류와 힘**: 자기장 0.2 T 속에 길이 0.1 m 도선을 수직으로 놓고 전류를 바꾸며 도선이 받는 힘을 쟀어(가상 자료)."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "전류와 힘",
+            "headers": [
+              "전류 (A)",
+              "힘 (N)"
+            ],
+            "rows": [
+              [
+                "1",
+                "0.02"
+              ],
+              [
+                "2",
+                "0.04"
+              ],
+              [
+                "3",
+                "0.06"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "스피커 단면. 자석 앞에 코일이 있고, 코일에 붙은 진동판이 앞뒤로 떨려 소리를 낸다.",
+            "shapes": [
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    200,
+                    80
+                  ],
+                  [
+                    340,
+                    30
+                  ],
+                  [
+                    340,
+                    270
+                  ],
+                  [
+                    200,
+                    220
+                  ]
+                ],
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 120,
+                "y": 110,
+                "w": 80,
+                "h": 80,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 125,
+                "w": 30,
+                "h": 50,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 160,
+                "y": 90,
+                "text": "자석",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 110,
+                "text": "진동판",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 160,
+                "y": 215,
+                "text": "코일",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 350,
+                "y1": 150,
+                "x2": 450,
+                "y2": 150,
+                "stroke": "line",
+                "width": 2,
+                "dashed": true,
+                "arrow": "end"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 도선이 받는 힘과 전류의 관계는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "반비례한다",
+              "관계없다",
+              "비례한다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "전류가 2배일 때 힘은?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "lf-formula"
+            },
+            {
+              "value": 1,
+              "misconception": "lf-formula"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표의 규칙대로라면 전류 5 A일 때 힘은 몇 N일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.1
+          },
+          "hints": [
+            "1 A마다 0.02 N",
+            "0.02 × 5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.25,
+              "misconception": "lf-formula"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "스피커 소리를 더 크게 하려면 코일에 흐르는 신호 전류를 어떻게 해야 할까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전류의 세기 변화(진폭)를 크게 한다",
+              "전류가 한쪽 방향으로만 일정하게 흐르게 한다",
+              "코일을 자석에서 멀리 떼어 놓는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "코일이 받는 힘이 커지려면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "lf-speaker"
+            },
+            {
+              "value": 2,
+              "misconception": "lf-formula"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 힘 계산과 설계**: 코일을 여러 번 감으면 한 변에 감은 수만큼 도선이 모여 힘도 그만큼 커져. 그래서 전동기와 스피커의 코일은 여러 번 감고, 센 자석을 써. 자기력이 도선을 움직이면 전기 에너지가 운동 에너지로 바뀐 거야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "나란한 두 도선. 같은 방향 전류일 때는 서로 당기고, 한쪽 전류를 반대로 하면 서로 민다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 40,
+                "x2": 170,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 310,
+                "y1": 40,
+                "x2": 310,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 230,
+                "x2": 150,
+                "y2": 70,
+                "stroke": "orange",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 230,
+                "x2": 330,
+                "y2": 70,
+                "stroke": "orange",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 70,
+                "x2": 330,
+                "y2": 230,
+                "stroke": "orange",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 150,
+                "x2": 225,
+                "y2": 150,
+                "stroke": "heat",
+                "width": 4,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 150,
+                "x2": 255,
+                "y2": 150,
+                "stroke": "heat",
+                "width": 4,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 160,
+                "y1": 150,
+                "x2": 110,
+                "y2": 150,
+                "stroke": "heat",
+                "width": 4,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 320,
+                "y1": 150,
+                "x2": 370,
+                "y2": 150,
+                "stroke": "heat",
+                "width": 4,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "같은 방향 전류: 서로 당긴다",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "반대 방향 전류: 서로 민다",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "같은 방향",
+              "반대 방향"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "자기장 0.4 T 속에서 자기장과 수직인 도선 0.5 m가 0.6 N의 힘을 받았다면 도선의 전류는 몇 A일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "전류 = 힘 ÷ (자기장 × 길이)",
+            "0.6 ÷ 0.2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.12,
+              "misconception": "lf-formula"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "서로 당기고 있던 나란한 두 도선 가운데 한 도선의 전류 방향만 바꾸면 두 도선 사이 힘은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "더 세게 당기는 힘이 된다",
+              "서로 미는 힘으로 바뀐다",
+              "힘이 완전히 사라진다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "같은 방향일 때 당겼어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "lf-parallel"
+            },
+            {
+              "value": 2,
+              "misconception": "lf-parallel"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "자기장 0.25 T 속에 감은 수 50번인 코일의 한 변(길이 0.4 m)이 자기장과 수직으로 놓여 있어. 코일에 2 A가 흐르면 이 변 전체가 받는 힘은 몇 N일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "한 변에 도선 50가닥",
+            "0.25 × 2 × 0.4 × 50"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.2,
+              "misconception": "lf-coil"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "스피커와 전동기에서 공통으로 일어나는 에너지 전환은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "운동 에너지 → 전기 에너지",
+              "빛 에너지 → 전기 에너지",
+              "전기 에너지 → 운동 에너지"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "전류를 흘려 무엇을 움직여?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "lf-energy"
+            },
+            {
+              "value": 1,
+              "misconception": "lf-energy"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "길이 0.1 m, 질량 0.002 kg인 도선이 자기장 0.5 T 속에 자기장과 수직으로, 수평으로 놓여 있어. 위쪽으로 작용하는 자기력이 도선의 무게와 같아지려면 전류는 몇 A여야 할까? (중력 가속도 10 m/s²)",
+          "answer": {
+            "kind": "number",
+            "value": 0.4
+          },
+          "hints": [
+            "무게 0.002 × 10 = 0.02 N",
+            "0.02 ÷ (0.5 × 0.1)"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "lf-formula"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "종이컵, 자석, 에나멜선으로 간이 스피커를 만드는 방법을 설계하고, 소리를 크게 하는 방법도 제안해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "코일을 종이컵 바닥에 붙이고 자석을 가까이 두었나요?",
+              "감은 수, 자석 세기 같은 조건을 바꾸었나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "전기 자동차 전동기가 더 큰 힘을 내게 하는 방법을 자기력 식(자기장 × 전류 × 길이)을 바탕으로 세 가지 제안해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "세 요소를 각각 키우는 방법을 썼나요?",
+              "열이나 무게 같은 한계도 생각했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 도선이 받는 자기력은 도선 속을 움직이는 전하 하나하나가 받는 힘이 모인 거야. 그래서 자기장 속을 지나는 전하를 띤 입자도 힘을 받아 진행 방향이 휘어져. 태양에서 날아온 전하를 띤 입자들이 지구 자기장을 따라 극지방으로 모여 공기와 부딪치며 빛을 내는 것이 오로라야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "지구와 자기력선. 태양에서 온 입자들이 지구 자기장을 따라 극지방 쪽으로 모인다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 160,
+                "r": 60,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M 240 100 C 120 0 120 320 240 220",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M 240 100 C 360 0 360 320 240 220",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 20,
+                "y1": 70,
+                "x2": 120,
+                "y2": 80,
+                "stroke": "orange",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 20,
+                "y1": 130,
+                "x2": 120,
+                "y2": 130,
+                "stroke": "orange",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "icon",
+                "x": 240,
+                "y": 85,
+                "char": "✨",
+                "size": 26
+              },
+              {
+                "kind": "text",
+                "x": 10,
+                "y": 40,
+                "text": "태양에서 온 입자",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "입자가 극지방으로 모인다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "고른 자기장에 수직으로 들어온 전하를 띤 입자의 운동은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "진행 방향이 휘어진다",
+              "속력이 점점 빨라진다",
+              "아무 힘도 받지 않고 똑바로 지나간다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "힘의 방향은 운동 방향에 수직"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "lf-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "lf-charge"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "오로라가 주로 극지방 하늘에서 보이는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "극지방이 지구에서 태양과 가장 가까운 곳이라서",
+              "전하를 띤 입자가 지구 자기장을 따라 극지방으로 모여들어서",
+              "극지방의 얼음과 눈이 햇빛을 강하게 반사해서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "입자는 자기장의 영향을 받아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "lf-charge"
+            },
+            {
+              "value": 2,
+              "misconception": "lf-charge"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "작은 이어폰 속 자석과 코일",
+      "md": "이어폰과 스피커 속에는 작은 영구 자석과 아주 가는 코일이 들어 있어. 음악 신호가 전류로 들어오면 전류의 세기와 방향이 1초에 수십에서 수만 번 바뀌고, 그때마다 코일이 자석 앞에서 앞뒤로 움직여 진동판을 떨게 해. 진동판이 공기를 밀고 당기며 우리가 듣는 소리가 만들어져.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "전기차 구동 모터 엔지니어",
+      "md": "구동 모터 엔지니어는 전기 자동차의 바퀴를 돌리는 전동기를 설계해. 센 영구 자석과 코일 배치를 바꿔 가며 같은 전류로 더 큰 힘을 내고, 열이 덜 나며, 가볍고 작게 만드는 방법을 찾아. 자기장 × 전류 × 길이라는 자기력의 원리가 설계의 출발점이야.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "lf-formula",
+      "description": "자기장 속 도선이 받는 힘의 식을 잘못 세움",
+      "hint": "힘 = 자기장 × 전류 × 길이를 단위(N = T × A × m)로 확인하게 한다."
+    },
+    {
+      "id": "lf-dir",
+      "description": "자기력의 방향이 전류나 자기장 방향과 같다고 생각함",
+      "hint": "힘이 전류와 자기장에 모두 수직이라는 것을 그림으로 확인하게 한다."
+    },
+    {
+      "id": "lf-parallel",
+      "description": "나란한 두 도선 사이 힘을 전하 사이 힘처럼 생각함",
+      "hint": "같은 방향 전류는 당기고 반대 방향은 민다는 것을 자기장 그림으로 확인하게 한다."
+    },
+    {
+      "id": "lf-motor",
+      "description": "전동기에서 정류자의 역할을 모름",
+      "hint": "반 바퀴 뒤 코일 양쪽 변의 힘 방향을 그려 보게 한다."
+    },
+    {
+      "id": "lf-speaker",
+      "description": "스피커 소리 크기와 전류의 관계를 잘못 이해함",
+      "hint": "신호 전류의 진폭이 클수록 코일이 받는 힘과 떨림이 커진다는 것을 확인하게 한다."
+    },
+    {
+      "id": "lf-coil",
+      "description": "코일의 감은 수를 힘 계산에 넣지 않음",
+      "hint": "한 변에 도선이 감은 수만큼 모여 있다는 것을 그림으로 확인하게 한다."
+    },
+    {
+      "id": "lf-energy",
+      "description": "전동기와 발전기의 에너지 전환을 혼동함",
+      "hint": "전동기는 전기 → 운동, 발전기는 운동 → 전기임을 표로 비교하게 한다."
+    },
+    {
+      "id": "lf-charge",
+      "description": "자기장 속에서 움직이는 전하도 힘을 받는다는 것을 모름",
+      "hint": "도선의 자기력이 움직이는 전하가 받는 힘의 합이라는 것을 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **자기력 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "자기장 속 도선이 받는 힘이 0.2 N일 때 도선 길이만 3배로 늘리면 힘은 몇 N일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.6
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "힘은 길이에 비례",
+              "길이 3배면 힘도 3배",
+              "0.2 × 3"
+            ],
+            "solution": "0.2 × 3 = **0.6** N이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "반대 방향으로 전류가 흐르는 나란한 두 도선 사이의 힘은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "서로 당기는 힘",
+                "힘이 없다",
+                "서로 미는 힘"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "같은 방향은 당긴다",
+              "반대 방향은?",
+              "민다"
+            ],
+            "solution": "**서로 미는 힘**이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "자기장의 방향만 반대로 바꾸면 도선이 받는 힘은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "방향이 반대가 된다",
+                "크기가 0이 된다",
+                "그대로다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "전류나 자기장 중 하나를 바꾸면",
+              "힘이 반대",
+              "크기는 그대로"
+            ],
+            "solution": "**방향이 반대가 돼.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **전동기와 스피커**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "자기장 속 도선이 받는 힘이 0.5 N일 때 자기장을 2배, 도선 길이를 3배로 하면 힘은 몇 N일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "자기장 2배, 길이 3배",
+              "2 × 3 = 6배",
+              "0.5 × 6"
+            ],
+            "solution": "0.5 × 6 = **3** N이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "전동기 코일을 돌리는 힘을 키우는 방법이 아닌 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "더 센 자석을 쓴다",
+                "정류자를 떼어 낸다",
+                "코일 감은 수를 늘린다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "코일을 돌리는 힘 = 자기력",
+              "자석·감은 수·전류를 키운다",
+              "정류자를 빼면 계속 돌지 못한다"
+            ],
+            "solution": "**정류자를 떼어 내는 것**은 방법이 아니야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "스피커 코일에 세기와 방향이 일정한 직류를 계속 흘리면?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "진동판이 아주 빠르게 앞뒤로 떨려 큰 소리가 난다",
+                "코일이 녹아 진동판이 떨어져 나간다",
+                "진동판이 한쪽으로 밀린 채 소리가 계속 나지 않는다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "직류는 방향이 일정",
+              "코일이 한쪽으로만 힘을 받는다",
+              "떨리지 않는다"
+            ],
+            "solution": "**진동판이 한쪽으로 밀린 채 소리가 나지 않아.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **운동과 자기력**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "자기장 0.5 T 속에 자기장과 수직으로 놓인 길이 0.2 m, 질량 0.05 kg인 도선에 2 A가 흐를 때 자기력만으로 생기는 가속도는 몇 m/s²일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "힘 0.5 × 2 × 0.2 = 0.2 N",
+              "가속도 = 힘 ÷ 질량",
+              "0.2 ÷ 0.05"
+            ],
+            "solution": "0.2 ÷ 0.05 = **4** m/s²이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "전자를 쏘아 화면에 그림을 그리던 옛날 텔레비전에 강한 자석을 가까이 대면 그림이 일그러지는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "움직이는 전자가 자기장에서 힘을 받아 휘어서",
+                "자석의 열이 화면 유리를 녹여 버려서",
+                "자석이 날아가는 전자를 모두 빨아들여서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "전자 빔은 움직이는 전하",
+              "자기장에서 힘을 받는다",
+              "휘어진다"
+            ],
+            "solution": "**움직이는 전자가 자기장에서 힘을 받아 휘어서**야."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "자기장 0.4 T 속에 감은 수 100번, 한 변 길이 0.05 m인 코일이 있어. 자기장과 수직인 한 변에 작용하는 힘이 1 N이 되려면 코일 전류는 몇 A여야 할까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.5
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "힘 = 자기장 × 전류 × 길이 × 감은 수",
+              "1 = 0.4 × 전류 × 0.05 × 100",
+              "1 ÷ 2"
+            ],
+            "solution": "전류 = 1 ÷ 2 = **0.5** A야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

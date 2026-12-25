@@ -220,3 +220,12 @@
 | 2 | s.h2.elec.potential | 전위차와 전기 에너지 | 1, s.m2.elec.current | 12물리02-01 |
 | 3 | s.h2.elec.power | 저항의 연결과 소비 전력 (올림피아드 4층) | 2, s.m2.elec.ohm | 12물리02-02 |
 | 4 | s.h2.elec.capacitor | 축전기와 센서 | 3, s.h1.bonding.electric | 12물리02-03 |
+
+### 고2 4단원 자성체와 전자기 유도 (T356)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h2.mag.material | 자성체의 종류와 활용 | s.h2.elec.capacitor, s.e6.elec.magnet | 12물리02-04 |
+| 2 | s.h2.mag.field | 전류가 만드는 자기장 | 1, s.m2.elec.magnet | 12물리02-05 |
+| 3 | s.h2.mag.force | 자기력과 전동기·스피커 | 2, s.h2.mech.newton | 12물리02-05 |
+| 4 | s.h2.mag.induction | 전자기 유도와 무선 충전 (올림피아드 4층) | 3, s.h1.power.induction | 12물리02-06 |
