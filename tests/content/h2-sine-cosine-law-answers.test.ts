@@ -142,12 +142,12 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.law.area/g4-2": 84,
   "m.h2.law.area/g4-3": 75,
   "m.h2.ut.law/r1-01": 2,
-  "m.h2.ut.law/r1-02": 13,
+  "m.h2.ut.law/r1-02": 18,
   "m.h2.ut.law/r1-03": [
     -1,
     4
   ],
-  "m.h2.ut.law/r1-04": 15,
+  "m.h2.ut.law/r1-04": 6,
   "m.h2.ut.law/r1-05": [
     "4, 5, 7"
   ],
@@ -158,7 +158,7 @@ const EXPECTED: Record<string, unknown> = {
     3,
     4
   ],
-  "m.h2.ut.law/r1-10": 68,
+  "m.h2.ut.law/r1-10": 130,
   "m.h2.ut.law/r1-11": 60,
   "m.h2.ut.law/r1-12": 192,
   "m.h2.ut.law/r1-13": 12,
@@ -169,7 +169,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.law/r1-18": 6,
   "m.h2.ut.law/r1-19": 3,
   "m.h2.ut.law/r1-20": [
-    1575,
+    175,
     16
   ],
   "m.h2.ut.law/r1-21": 300,
@@ -187,12 +187,12 @@ const EXPECTED: Record<string, unknown> = {
     4,
     3
   ],
-  "m.h2.ut.law/r2-02": 19,
+  "m.h2.ut.law/r2-02": 45,
   "m.h2.ut.law/r2-03": [
     11,
     16
   ],
-  "m.h2.ut.law/r2-04": 18,
+  "m.h2.ut.law/r2-04": 9,
   "m.h2.ut.law/r2-05": [
     "5, 7, 9"
   ],
@@ -203,7 +203,7 @@ const EXPECTED: Record<string, unknown> = {
     11,
     14
   ],
-  "m.h2.ut.law/r2-10": 28,
+  "m.h2.ut.law/r2-10": 48,
   "m.h2.ut.law/r2-11": 30,
   "m.h2.ut.law/r2-12": 3,
   "m.h2.ut.law/r2-13": 36,
@@ -213,7 +213,10 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.law/r2-17": 19,
   "m.h2.ut.law/r2-18": 12,
   "m.h2.ut.law/r2-19": 6,
-  "m.h2.ut.law/r2-20": 216,
+  "m.h2.ut.law/r2-20": [
+    864,
+    49
+  ],
   "m.h2.ut.law/r2-21": 588,
   "m.h2.ut.law/r2-22": [
     -1,
@@ -226,7 +229,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.law/r2-24": 72,
   "m.h2.ut.law/r2-25": 4563,
   "m.h2.ut.law/r3-01": 3,
-  "m.h2.ut.law/r3-02": 31,
+  "m.h2.ut.law/r3-02": 66,
   "m.h2.ut.law/r3-03": [
     23,
     32
@@ -255,7 +258,10 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.law/r3-17": 21,
   "m.h2.ut.law/r3-18": 4,
   "m.h2.ut.law/r3-19": 4,
-  "m.h2.ut.law/r3-20": 135,
+  "m.h2.ut.law/r3-20": [
+    56,
+    9
+  ],
   "m.h2.ut.law/r3-21": 108,
   "m.h2.ut.law/r3-22": [
     "b = c 인 이등변삼각형"
