@@ -52,12 +52,11 @@ describe("과목·학교급 선택", () => {
       expect(scopeTabs(nodes, { subject, school: "elementary" }).schools.find((s) => s.id === "high")?.enabled, subject).toBe(false);
     }
     expect(scopeTabs(nodes, { subject: "math", school: "elementary" }).schools.find((s) => s.id === "high")?.enabled).toBe(true);
-    // 고등 영어는 중3 영어 마지막 단원 테마를 선수로 두어, 처음 시작한 아이에게는 모두 잠겨 있다 (en-high-sequence.md)
+    // T337: 잠금은 학교급 안에서만 푼다. 고등 영어·수학 첫 개념은 중3을 마치지 않아도 열리고, 그다음은 차례로 열린다
     const start = unlockReady([], nodes).filter((p) => p.status === "learning").map((p) => p.nodeId);
     expect(start.length).toBeGreaterThan(0);
-    expect(start.some((id) => id.startsWith("en.h"))).toBe(false);
-    // 고등 수학도 중3 노드를 선수로 두어 처음에는 잠겨 있다 (h-math-sequence.md)
-    expect(start.some((id) => id.startsWith("m.h"))).toBe(false);
+    expect(start.filter((id) => id.startsWith("en.h"))).toEqual(["en.h1.start.words"]);
+    expect(start.filter((id) => id.startsWith("m.h"))).toEqual(["m.h1.poly.arrange"]);
   });
 
   it("고른 적이 없으면: 새로 시작한 아이는 초등, 초등을 다 익히면 중등", () => {

@@ -40,14 +40,16 @@ describe("홈 데이터", () => {
     expect(mid.cards.map((c) => c.nodeId)).toEqual(["m"]);
     expect(mid.choices.map((c) => c.nodeId)).toEqual(["m"]);
     expect(mid.scopeLocked).toBe(false);
-    // 선수 개념(초등)을 아직 못 익혀 중등이 모두 잠겨 있으면 안내한다
-    const locked = guestHomeData([node("e", [], "e6"), node("m", ["e"], "m1")], NOW, [{ subject: "math", school: "middle" }]);
-    expect(locked).toMatchObject({ cards: [], choices: [], scopeLocked: true });
+    // T337: 잠금은 학교급 안에서만 푼다. 초등 선수를 아직 못 익혀도 중등 첫 개념은 열린다
+    const open = guestHomeData([node("e", [], "e6"), node("m", ["e"], "m1"), node("m2", ["m"], "m1")], NOW, [{ subject: "math", school: "middle" }]);
+    expect(open).toMatchObject({ scopeLocked: false });
+    expect(open.cards.map((c) => c.nodeId)).toEqual(["m"]);
+    expect(open.choices.map((c) => c.nodeId)).toEqual(["m"]);
     // 콘텐츠 없는 학교급을 고르면 지금 배우는 곳(초등)으로
     expect(guestHomeData(nodes, NOW, [{ subject: "math", school: "high" }]).scope?.current.school).toBe("elementary");
   });
 
-  it("T112: 고른 적이 없으면 지금 배우는 곳으로 연다 (초등을 다 익혔으면 중등). 잠금 풀기는 전체 기준", async () => {
+  it("T112: 고른 적이 없으면 지금 배우는 곳으로 연다 (초등을 다 익혔으면 중등)", async () => {
     const fake = new FakeSupabase();
     fake.insertRow("node_progress", { child_id: "k", node_id: "e", status: "mastered", mastery: 90, current_stage: "deepen", consecutive_passes: 2, last_studied_at: "2027-03-01T00:00:00Z", next_review_at: "2027-04-01T00:00:00Z", review_step: 0, deepen_done: true, gifted_tier: 0, mastered_at: "2027-03-01T00:00:00Z" });
     const nodes = [node("e", [], "e6"), node("m", ["e"], "m1")];

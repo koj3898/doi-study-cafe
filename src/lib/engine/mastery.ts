@@ -1,3 +1,4 @@
+import { schoolOf } from "@/lib/content/catalog";
 import { STAGE_ORDER, type ConceptNode, type NodeKind, type StageName } from "@/lib/content/types";
 import { MASTERY_CONFIG as C, DAY_MS } from "./config";
 import type { GradeStatus } from "./grade";
@@ -166,14 +167,29 @@ export function completeReview(p: NodeProgress, hadWrong: boolean, now: Date, mu
   return next;
 }
 
-/** 선수 노드가 모두 익힘(mastered·review)이면 locked → learning. 콘텐츠에 없는 선수 id 는 충족으로 본다. */
+/**
+ * 잠금을 푸는 데 쓰는 선수 노드 (T337): 같은 학교급(초등·중등·고등) 안의 선수만 센다.
+ * 다른 학교급의 선수(예: 중1 노드의 초6 선수, 고1 노드의 중3 선수)는 학습 순서와 "먼저 볼 개념" 안내에만 쓰고,
+ * 잠금에는 쓰지 않는다. 그래서 각 과정은 그 과정의 첫 개념부터 따로 열린다.
+ * 학년을 모르는 노드(테스트용 등)는 예전처럼 모든 선수를 센다. 콘텐츠에 없는 선수 id 는 그대로 남긴다(충족으로 본다).
+ */
+export function unlockPrerequisites(node: Pick<ConceptNode, "prerequisites" | "grade">, byId: Map<string, Pick<ConceptNode, "grade">>): string[] {
+  if (!node.grade) return node.prerequisites;
+  const school = schoolOf(node.grade);
+  return node.prerequisites.filter((id) => {
+    const grade = byId.get(id)?.grade;
+    return !grade || schoolOf(grade) === school;
+  });
+}
+
+/** 같은 학교급 안의 선수 노드(unlockPrerequisites)가 모두 익힘(mastered·review)이면 locked → learning. 콘텐츠에 없는 선수 id 는 충족으로 본다. 한 번 열린 노드는 다시 잠그지 않는다. */
 export function unlockReady(progress: NodeProgress[], nodes: ConceptNode[]): NodeProgress[] {
   const byId = new Map(progress.map((p) => [p.nodeId, p]));
-  const known = new Set(nodes.map((n) => n.id));
-  const satisfied = (id: string) => !known.has(id) || wasMastered(byId.get(id)?.status ?? "locked");
+  const nodeById = new Map(nodes.map((n) => [n.id, n]));
+  const satisfied = (id: string) => !nodeById.has(id) || wasMastered(byId.get(id)?.status ?? "locked");
   return nodes.map((node) => {
     const current = byId.get(node.id);
-    const ready = node.prerequisites.every(satisfied);
+    const ready = unlockPrerequisites(node, nodeById).every(satisfied);
     if (!current) return newProgress(node.id, ready);
     return current.status === "locked" && ready ? { ...current, status: "learning" } : current;
   });

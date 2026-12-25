@@ -69,6 +69,10 @@ Claude 가 단원(작업 명세)을 하나 끝낼 때마다 갱신한다. 마지
 - 단원 생성기는 `/mnt/project-files/gen/hm/`(도우미 `mlib.py`: 정답을 sympy 로 계산, 노드 기준·오개념 연결·풀이 검사, 고르기 정답 자리 돌리기, 수식 뒤 조사 맞추기). 단원을 넣으면 `python3 /mnt/project-files/gen/hm/answers_test.py` 로 정답 표 테스트를 만들고, `standards_map.py` 로 연결표를 다시 만들고, `curriculum-audit.test.ts` 수학 고등 칸, `node-standards.test.ts` 올림피아드 표 수(T60 표에 한 줄), 순서 문서에 단원 노드 표를 더한다.
 - 수식은 `tests/unit/math-text-high.test.ts` 가 고등 수학 콘텐츠의 모든 `$...$` 를 KaTeX 로 미리 그려 본다.
 
+### 학교급 안 잠금 풀기 (2026-12-25, T337)
+
+- 보호자 요청(2026-12-24)으로 국어·수학·영어·과학 모두 단원이 초등·중등·고등 각 과정 안에서만 차례로 열린다. 다른 학교급의 선수 노드는 잠금에 쓰지 않는다(`src/lib/engine/mastery.ts` 의 `unlockPrerequisites`). 콘텐츠의 `prerequisites` 는 그대로 두고, 학습 순서와 막혔을 때 "먼저 볼 개념" 안내에는 계속 쓴다. 새 단원의 첫 노드가 앞 학교급 노드를 선수로 둬도 그 과정 안에서는 열린다. 명세 `docs/tasks/T337-school-scoped-unlock.md`.
+
 ### 국어 대신 진행 메모 (2026-12-17, T158~T160·T162)
 
 - 원래 세션의 T157 초5 1단원(`w01-guess`)은 그 뒤 원래 세션이 올렸다(이 네 단원도 국어 공통 검사를 통과한다). T158~T160·T162 는 1단원 노드를 선수로 두지 않으므로(k-sequence 표 그대로) T157 과 따로 병합해도 된다.
