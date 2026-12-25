@@ -147,7 +147,7 @@ describe("학습 레벨 판정", () => {
     expect(judgeLevel(m({ problems: 0, mastered: 2, learned: 2 })).level).toBe("unknown");
   });
   it("보호자 지정이 이긴다", () => {
-    expect(effectiveLevel({ level: "L2", reason: "x" }, "L4")).toMatchObject({ level: "L4", overridden: true, reason: "보호자 지정 (판정: L2)" });
+    expect(effectiveLevel({ level: "L2", reason: "x" }, "L4")).toMatchObject({ level: "L4", overridden: true, reason: "보호자 지정 (판정: 2단계)" });
     expect(effectiveLevel({ level: "unknown", reason: "x" }, "L3").reason).toContain("알아보는 중");
     expect(effectiveLevel({ level: "L2", reason: "x" }, undefined)).toEqual({ level: "L2", reason: "x", overridden: false });
   });

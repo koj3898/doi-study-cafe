@@ -53,6 +53,9 @@ export const LEARNING_LEVELS: readonly LearningLevel[] = ["L1", "L2", "L3", "L4"
 /** 레벨 비교용 숫자. 알아보는 중 = 0 */
 export const levelRank = (l: LevelOrUnknown) => (l === "unknown" ? 0 : LEARNING_LEVELS.indexOf(l) + 1);
 
+/** 보호자 화면에 쓰는 단계 이름: "3단계", 알아보는 중 (T411: L1~L5 대신) */
+export const stepLabel = (l: LevelOrUnknown) => (l === "unknown" ? "알아보는 중" : `${levelRank(l)}단계`);
+
 export function parseLevel(raw: unknown): LearningLevel | undefined {
   return typeof raw === "string" && (LEARNING_LEVELS as readonly string[]).includes(raw) ? (raw as LearningLevel) : undefined;
 }

@@ -160,7 +160,8 @@ function NodeSheet({ node, readOnly, onClose }: { node: MapNode; readOnly: boole
 /** 5칸 막대: 지금 몇 단계인지 (T411) */
 function LevelDots({ rank }: { rank: number }) {
   return (
-    <span className="flex gap-1" role="img" aria-label={rank === 0 ? "아직 단계 없음" : `5단계 중 ${rank}단계`}>
+    // 바로 옆에 "n단계 이름"이 글로 있으니 화면 읽기에서는 건너뛴다
+    <span className="flex gap-1" aria-hidden="true">
       {[1, 2, 3, 4, 5].map((i) => (
         <span key={i} className={`h-3 w-5 rounded-full ${i <= rank ? "bg-brand" : "bg-line"}`} />
       ))}

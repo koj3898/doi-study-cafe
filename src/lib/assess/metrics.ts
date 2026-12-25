@@ -1,4 +1,4 @@
-import { ALL_STAGES, type ConceptNode, type Domain, type StageName, type Subject } from "@/lib/content/types";
+import { ALL_STAGES, type ConceptNode, type Domain, type EnglishDomain, type KoreanDomain, type MathDomain, type ScienceDomain, type StageName, type Subject } from "@/lib/content/types";
 import { DAY_MS } from "@/lib/engine/config";
 import { grade, type Response } from "@/lib/engine/grade";
 import type { NodeProgress } from "@/lib/engine/mastery";
@@ -18,12 +18,11 @@ export type AssessAttempt = {
 /** 학습 레벨 영역 + 전체 */
 export type DomainKey = Domain | "all";
 /** 과목마다 영역 순서 (T411: 나의 진도는 고른 과목의 영역을 보여 준다) */
-export const SUBJECT_DOMAINS: Record<Subject, readonly Domain[]> = {
-  math: ["number-operation", "change-relation", "geometry-measurement", "data-probability"],
-  science: ["motion-energy", "matter", "life", "earth-space", "science-society"],
-  korean: ["listen-speak", "reading", "writing", "grammar", "literature", "media"],
-  english: ["listening", "speaking", "reading", "writing", "vocab", "form"],
-};
+const MATH: readonly MathDomain[] = ["number-operation", "change-relation", "geometry-measurement", "data-probability"];
+const SCIENCE: readonly ScienceDomain[] = ["motion-energy", "matter", "life", "earth-space", "science-society"];
+const KOREAN: readonly KoreanDomain[] = ["listen-speak", "reading", "writing", "grammar", "literature", "media"];
+const ENGLISH: readonly EnglishDomain[] = ["listening", "speaking", "reading", "writing", "vocab", "form"];
+export const SUBJECT_DOMAINS: Record<Subject, readonly Domain[]> = { math: MATH, science: SCIENCE, korean: KOREAN, english: ENGLISH };
 /** 기본(하루 기록·주간 리포트): 전체 + 수학 4영역 */
 export const DOMAIN_KEYS: readonly DomainKey[] = ["all", ...SUBJECT_DOMAINS.math];
 

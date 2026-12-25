@@ -1,4 +1,4 @@
-import { ASSESS_CONFIG as C, levelRank, type LearningLevel, type LevelOrUnknown } from "./config";
+import { ASSESS_CONFIG as C, levelRank, stepLabel, type LearningLevel, type LevelOrUnknown } from "./config";
 import type { Metrics } from "./metrics";
 
 export type LevelJudgement = {
@@ -39,7 +39,7 @@ export function judgeLevel(m: Metrics): LevelJudgement {
 
 /** 보호자가 지정한 레벨이 있으면 그것을 쓴다 */
 export function effectiveLevel(judged: LevelJudgement, override: LearningLevel | undefined): LevelJudgement & { overridden: boolean } {
-  return override ? { level: override, reason: `보호자 지정 (판정: ${judged.level === "unknown" ? "알아보는 중" : judged.level})`, overridden: true } : { ...judged, overridden: false };
+  return override ? { level: override, reason: `보호자 지정 (판정: ${stepLabel(judged.level)})`, overridden: true } : { ...judged, overridden: false };
 }
 
 export type GoalKey =
