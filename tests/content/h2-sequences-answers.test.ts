@@ -1,0 +1,217 @@
+import { describe, expect, it } from "vitest";
+import { loadNode } from "@/lib/content/loader";
+import { loadUnitTest } from "@/lib/content/unit-tests";
+import { stageOf, stagesOf, type Problem } from "@/lib/content/types";
+import { grade } from "@/lib/engine/grade";
+import { correctResponse } from "./unit-test-helpers";
+
+/**
+ * 고2 등차수열과 등비수열 (T323) 정답 검증.
+ * 정답은 생성기(/mnt/project-files/gen/hm/)가 sympy 로 식을 전개·나눗셈·대입해 계산한 값이고, 낱말 문제는 다른 방법(직접 대입·완전 탐색)으로 한 번 더 맞춰 본 값이다.
+ * 이 표는 그 값을 고정한다: 고르기 문제는 번호가 아닌 보기 글로 적어 두어, 보기 자리를 바꾸면 실패한다.
+ * 채점 엔진이 정답을 정답으로 받는지도 확인한다.
+ */
+const EXPECTED: Record<string, unknown> = {
+  "m.h2.seq.arith/c1": 28,
+  "m.h2.seq.arith/c2": 8,
+  "m.h2.seq.arith/c3": 7,
+  "m.h2.seq.arith/p1": 3,
+  "m.h2.seq.arith/p2": 5,
+  "m.h2.seq.arith/r1": 54,
+  "m.h2.seq.arith/r2": 12,
+  "m.h2.seq.arith/r3": 9,
+  "m.h2.seq.arith/a1": 35,
+  "m.h2.seq.arith/a2": 4,
+  "m.h2.seq.arith/a3": 15,
+  "m.h2.seq.arith/a4": 4,
+  "m.h2.seq.arith/a5": 14,
+  "m.h2.seq.arith/d1": 90,
+  "m.h2.seq.arith/d2": -2,
+  "m.h2.seq.arith/g1-1": 61,
+  "m.h2.seq.arith/g1-2": 24,
+  "m.h2.seq.arith/g1-3": 8,
+  "m.h2.seq.arith/g2-1": 8,
+  "m.h2.seq.arith/g2-2": 35,
+  "m.h2.seq.arith/g2-3": 6,
+  "m.h2.seq.arith/g3-1": 0,
+  "m.h2.seq.arith/g3-2": 7,
+  "m.h2.seq.arith/g3-3": 3,
+  "m.h2.seq.geo/c1": 486,
+  "m.h2.seq.geo/c2": 4,
+  "m.h2.seq.geo/c3": -24,
+  "m.h2.seq.geo/p1": 2,
+  "m.h2.seq.geo/p2": 6,
+  "m.h2.seq.geo/r1": 6400,
+  "m.h2.seq.geo/r2": 16,
+  "m.h2.seq.geo/r3": 1210,
+  "m.h2.seq.geo/a1": 10,
+  "m.h2.seq.geo/a2": 4,
+  "m.h2.seq.geo/a3": 6,
+  "m.h2.seq.geo/a4": 2,
+  "m.h2.seq.geo/a5": 8,
+  "m.h2.seq.geo/d1": 4,
+  "m.h2.seq.geo/d2": 10,
+  "m.h2.seq.geo/g1-1": 324,
+  "m.h2.seq.geo/g1-2": 81,
+  "m.h2.seq.geo/g1-3": 12,
+  "m.h2.seq.geo/g2-1": -1,
+  "m.h2.seq.geo/g2-2": 9,
+  "m.h2.seq.geo/g2-3": [
+    49,
+    4
+  ],
+  "m.h2.seq.geo/g3-1": [
+    5,
+    2
+  ],
+  "m.h2.seq.geo/g3-2": 16,
+  "m.h2.seq.geo/g3-3": 4,
+  "m.h2.seq.sum/c1": 100,
+  "m.h2.seq.sum/c2": 80,
+  "m.h2.seq.sum/c3": 230,
+  "m.h2.seq.sum/p1": 11,
+  "m.h2.seq.sum/p2": 3,
+  "m.h2.seq.sum/r1": 210,
+  "m.h2.seq.sum/r2": 3641,
+  "m.h2.seq.sum/r3": 1023,
+  "m.h2.seq.sum/a1": 128,
+  "m.h2.seq.sum/a2": 735,
+  "m.h2.seq.sum/a3": 9,
+  "m.h2.seq.sum/a4": 32,
+  "m.h2.seq.sum/a5": 900,
+  "m.h2.seq.sum/d1": -1,
+  "m.h2.seq.sum/d2": 2,
+  "m.h2.seq.sum/g1-1": 1210,
+  "m.h2.seq.sum/g1-2": 110,
+  "m.h2.seq.sum/g1-3": 3,
+  "m.h2.seq.sum/g2-1": 344,
+  "m.h2.seq.sum/g2-2": -25,
+  "m.h2.seq.sum/g2-3": 2,
+  "m.h2.seq.sum/g3-1": 41,
+  "m.h2.seq.sum/g3-2": 130,
+  "m.h2.seq.sum/g3-3": 220,
+  "m.h2.seq.sum/g4-1": [
+    28,
+    23
+  ],
+  "m.h2.seq.sum/g4-2": 1633,
+  "m.h2.seq.sum/g4-3": 0,
+  "m.h2.ut.seq/r1-01": 14,
+  "m.h2.ut.seq/r1-02": 8,
+  "m.h2.ut.seq/r1-03": 16,
+  "m.h2.ut.seq/r1-04": -8,
+  "m.h2.ut.seq/r1-05": 442,
+  "m.h2.ut.seq/r1-06": 1093,
+  "m.h2.ut.seq/r1-07": 37,
+  "m.h2.ut.seq/r1-08": 580,
+  "m.h2.ut.seq/r1-09": 61,
+  "m.h2.ut.seq/r1-10": 486,
+  "m.h2.ut.seq/r1-11": 4,
+  "m.h2.ut.seq/r1-12": 6,
+  "m.h2.ut.seq/r1-13": 1875,
+  "m.h2.ut.seq/r1-14": 1260,
+  "m.h2.ut.seq/r1-15": 16,
+  "m.h2.ut.seq/r1-16": 81,
+  "m.h2.ut.seq/r1-17": 440,
+  "m.h2.ut.seq/r1-18": 364,
+  "m.h2.ut.seq/r1-19": 27,
+  "m.h2.ut.seq/r1-20": 330,
+  "m.h2.ut.seq/r1-21": -60,
+  "m.h2.ut.seq/r1-22": 10,
+  "m.h2.ut.seq/r1-23": 45,
+  "m.h2.ut.seq/r1-24": 2418,
+  "m.h2.ut.seq/r1-25": 2,
+  "m.h2.ut.seq/r2-01": 22,
+  "m.h2.ut.seq/r2-02": 7,
+  "m.h2.ut.seq/r2-03": 18,
+  "m.h2.ut.seq/r2-04": 4,
+  "m.h2.ut.seq/r2-05": 78,
+  "m.h2.ut.seq/r2-06": [
+    31,
+    4
+  ],
+  "m.h2.ut.seq/r2-07": 24,
+  "m.h2.ut.seq/r2-08": 1024,
+  "m.h2.ut.seq/r2-09": -21,
+  "m.h2.ut.seq/r2-10": 155,
+  "m.h2.ut.seq/r2-11": 8,
+  "m.h2.ut.seq/r2-12": 7,
+  "m.h2.ut.seq/r2-13": 55350,
+  "m.h2.ut.seq/r2-14": 2500,
+  "m.h2.ut.seq/r2-15": 4,
+  "m.h2.ut.seq/r2-16": 24,
+  "m.h2.ut.seq/r2-17": 924,
+  "m.h2.ut.seq/r2-18": 192,
+  "m.h2.ut.seq/r2-19": 48,
+  "m.h2.ut.seq/r2-20": 120,
+  "m.h2.ut.seq/r2-21": 56,
+  "m.h2.ut.seq/r2-22": 5,
+  "m.h2.ut.seq/r2-23": 36,
+  "m.h2.ut.seq/r2-24": 3468,
+  "m.h2.ut.seq/r2-25": 22,
+  "m.h2.ut.seq/r3-01": 20,
+  "m.h2.ut.seq/r3-02": 10,
+  "m.h2.ut.seq/r3-03": 6,
+  "m.h2.ut.seq/r3-04": 3,
+  "m.h2.ut.seq/r3-05": 420,
+  "m.h2.ut.seq/r3-06": -21,
+  "m.h2.ut.seq/r3-07": 19,
+  "m.h2.ut.seq/r3-08": 413,
+  "m.h2.ut.seq/r3-09": -33,
+  "m.h2.ut.seq/r3-10": 12,
+  "m.h2.ut.seq/r3-11": 3,
+  "m.h2.ut.seq/r3-12": 15,
+  "m.h2.ut.seq/r3-13": 1275,
+  "m.h2.ut.seq/r3-14": 103,
+  "m.h2.ut.seq/r3-15": 4,
+  "m.h2.ut.seq/r3-16": [
+    11,
+    2
+  ],
+  "m.h2.ut.seq/r3-17": 16000,
+  "m.h2.ut.seq/r3-18": 3,
+  "m.h2.ut.seq/r3-19": 36,
+  "m.h2.ut.seq/r3-20": 126,
+  "m.h2.ut.seq/r3-21": 455,
+  "m.h2.ut.seq/r3-22": 15,
+  "m.h2.ut.seq/r3-23": 9,
+  "m.h2.ut.seq/r3-24": 3000,
+  "m.h2.ut.seq/r3-25": 10
+};
+
+function value(p: Problem): unknown {
+  const a = p.answer;
+  switch (a.kind) {
+    case "choice":
+      return a.correct.map((i) => a.options[i]);
+    case "number":
+    case "fraction":
+      return a.value;
+    case "number-set":
+      return a.values;
+    default:
+      return null;
+  }
+}
+
+const graded: [string, Problem][] = [];
+for (const id of ["m.h2.seq.arith", "m.h2.seq.geo", "m.h2.seq.sum"]) {
+  const n = loadNode(id);
+  for (const s of stagesOf(n)) for (const p of stageOf(n, s).problems) graded.push([`${id}/${p.id}`, p]);
+  for (const t of n.gifted?.tiers ?? []) for (const p of t.problems) graded.push([`${id}/${p.id}`, p]);
+}
+const ut = loadUnitTest("m.h2.ut.seq");
+if (!ut) throw new Error("m.h2.ut.seq 없음");
+for (const r of ut.rounds) for (const p of r.problems) graded.push([`${ut.id}/${p.id}`, p]);
+const withAnswer = graded.filter(([, p]) => value(p) !== null);
+
+describe("고2 등차수열과 등비수열 (T323) 정답", () => {
+  it.each(withAnswer)("%s", (key, p) => {
+    expect(value(p), `${key} 정답 표`).toEqual(EXPECTED[key]);
+    expect(grade(p, correctResponse(p as never)).status, key).toBe("correct");
+  });
+
+  it("정답 표의 문제가 모두 콘텐츠에 있고, 채점 문제가 빠짐없이 표에 있다", () => {
+    expect(new Set(Object.keys(EXPECTED))).toEqual(new Set(withAnswer.map(([k]) => k)));
+  });
+});
