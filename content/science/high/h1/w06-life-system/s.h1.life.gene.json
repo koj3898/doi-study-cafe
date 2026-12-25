@@ -1,0 +1,1860 @@
+{
+  "id": "s.h1.life.gene",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h1",
+  "domain": "life",
+  "title": "유전자와 단백질 합성",
+  "summary": "세포의 핵에 있는 DNA에는 단백질을 만드는 정보가 담긴 유전자가 있어. 유전 정보는 DNA → RNA → 단백질 순서로 흘러. 전사 과정에서 DNA의 정보가 RNA로 복사되고, 번역 과정에서 리보솜이 RNA의 염기 3개(코돈)마다 아미노산 하나를 연결해 단백질을 만들어. 만들어진 단백질이 효소나 몸의 구성 물질로 일하며 형질이 나타나.",
+  "prerequisites": [
+    "s.h1.life.enzyme",
+    "s.h1.bonding.unit"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**유전자와 유전 정보의 흐름**: 핵 속 **DNA**의 일부로, 특정 단백질을 만드는 정보를 담은 부분이 **유전자**야. 유전 정보는 이렇게 흘러.\n\n1. **전사**(핵): DNA의 유전 정보가 **RNA**로 복사됨\n2. **번역**(리보솜): RNA의 정보에 따라 아미노산이 연결되어 **단백질**이 됨\n3. 단백질이 효소나 몸의 구성 물질로 일해 **형질**(눈 색, 혈액형 등)이 나타남\n\nRNA의 염기는 A, U, G, C로, DNA의 T 대신 **U**가 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "유전 정보의 흐름. 첫 장면은 핵 속 DNA, 둘째 장면은 전사로 만들어진 RNA, 셋째 장면은 리보솜에서 번역으로 만들어진 단백질이다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 30,
+                "y": 110,
+                "w": 110,
+                "h": 70,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 85,
+                "y": 135,
+                "text": "DNA",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 85,
+                "y": 160,
+                "text": "(핵 속)",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 140,
+                "y1": 145,
+                "x2": 180,
+                "y2": 145,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 160,
+                "y": 95,
+                "text": "전사",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 185,
+                "y": 110,
+                "w": 110,
+                "h": 70,
+                "fill": "light",
+                "stroke": "ink",
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 135,
+                "text": "RNA",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 160,
+                "text": "(복사본)",
+                "size": 19,
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 295,
+                "y1": 145,
+                "x2": 335,
+                "y2": 145,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 318,
+                "y": 95,
+                "text": "번역",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 340,
+                "y": 110,
+                "w": 120,
+                "h": 70,
+                "fill": "leaf",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 135,
+                "text": "단백질",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 160,
+                "text": "(리보솜)",
+                "size": 19,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 250,
+                "text": "유전자 → RNA → 단백질 → 형질",
+                "size": 19,
+                "color": "ink-soft"
+              }
+            ],
+            "frames": [
+              "DNA",
+              "전사",
+              "번역"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "order",
+          "prompt": "유전 정보가 흐르는 차례로 놓아 봐.",
+          "answer": {
+            "kind": "order",
+            "items": [
+              "단백질",
+              "DNA",
+              "RNA"
+            ],
+            "correct": [
+              1,
+              2,
+              0
+            ]
+          },
+          "hints": [
+            "어디서 시작하지?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                0,
+                2
+              ],
+              "misconception": "sl-dogma-order"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "DNA의 유전 정보가 RNA로 복사되는 과정은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "번역",
+              "전사",
+              "복제"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "복사해서 옮겨 적는 과정"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sl-transcribe"
+            },
+            {
+              "value": 2,
+              "misconception": "sl-transcribe"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "번역이 일어나는 장소는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "핵",
+              "세포막",
+              "리보솜"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "단백질을 만드는 곳"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sl-organelle2"
+            },
+            {
+              "value": 1,
+              "misconception": "sl-organelle2"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**코돈과 아미노산**: RNA의 염기는 **3개씩 묶여 하나의 아미노산**을 지정해. 이 염기 3개를 **코돈**이라고 해. 염기 4가지로 3개를 늘어놓으면 4 × 4 × 4 = 64가지라 20가지 아미노산을 모두 지정할 수 있어. 또 전사 때 DNA 염기와 RNA 염기는 짝을 지어: DNA의 A → RNA의 U, T → A, G → C, C → G."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "RNA와 코돈. RNA 염기 9개 AUGGCAUUC가 3개씩 묶여 코돈 세 개가 되고, 각 코돈이 아미노산 하나씩을 지정해 아미노산 세 개가 연결된다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 100,
+                "w": 36,
+                "h": 40,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 78,
+                "y": 120,
+                "text": "A",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 100,
+                "y": 100,
+                "w": 36,
+                "h": 40,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 118,
+                "y": 120,
+                "text": "U",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 100,
+                "w": 36,
+                "h": 40,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 158,
+                "y": 120,
+                "text": "G",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 180,
+                "y": 100,
+                "w": 36,
+                "h": 40,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 198,
+                "y": 120,
+                "text": "G",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 220,
+                "y": 100,
+                "w": 36,
+                "h": 40,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 238,
+                "y": 120,
+                "text": "C",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 260,
+                "y": 100,
+                "w": 36,
+                "h": 40,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 278,
+                "y": 120,
+                "text": "A",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 100,
+                "w": 36,
+                "h": 40,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 318,
+                "y": 120,
+                "text": "U",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 340,
+                "y": 100,
+                "w": 36,
+                "h": 40,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 358,
+                "y": 120,
+                "text": "U",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 380,
+                "y": 100,
+                "w": 36,
+                "h": 40,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 398,
+                "y": 120,
+                "text": "C",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 150,
+                "x2": 176,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 118,
+                "y": 175,
+                "text": "코돈 1",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 118,
+                "cy": 220,
+                "r": 16,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 150,
+                "x2": 296,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 238,
+                "y": 175,
+                "text": "코돈 2",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 238,
+                "cy": 220,
+                "r": 16,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 150,
+                "x2": 416,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 358,
+                "y": 175,
+                "text": "코돈 3",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 358,
+                "cy": 220,
+                "r": 16,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 76,
+                "y1": 236,
+                "x2": 236,
+                "y2": 236,
+                "stroke": "line",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 275,
+                "text": "염기 3개(코돈) → 아미노산 1개",
+                "size": 19,
+                "color": "ink-soft"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 70,
+                "text": "RNA",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "RNA 염기 12개로 지정할 수 있는 아미노산은 몇 개일까? (코돈은 염기 3개)",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "12 ÷ 3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 36,
+              "misconception": "sl-codon"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "DNA의 염기가 TAC일 때 전사된 RNA의 염기는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "AUG",
+              "ATG",
+              "UAC"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "T → A, A → U, C → G"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sl-pair-rna"
+            },
+            {
+              "value": 2,
+              "misconception": "sl-pair-rna"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "염기 4가지로 20가지 아미노산을 지정하려면 염기 2개가 아니라 3개를 묶어야 하는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "2개면 4 × 4 = 16가지라고 썼나요?",
+              "3개면 64가지로 20가지를 넘는다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 유전자 하나, 단백질 하나**: 유전자에 문제가 생기면 그 유전자가 만드는 단백질이 제대로 만들어지지 않아 형질이 달라져. 예를 들어 피부색을 만드는 색소(멜라닌)를 만드는 효소의 유전자에 이상이 있으면 색소를 만들지 못해. 유전자 → 단백질(효소) → 형질의 관계를 보여 주는 예야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "유전자에서 형질까지. 유전자가 효소 단백질을 만들고, 효소가 색소를 만들어 피부색이 나타난다. 유전자에 이상이 있으면 효소가 만들어지지 않아 색소가 생기지 않는다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 34,
+                "y": 85,
+                "w": 73,
+                "h": 31,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 100,
+                "text": "유전자",
+                "size": 19,
+                "anchor": "middle",
+                "bold": false
+              },
+              {
+                "kind": "line",
+                "x1": 110,
+                "y1": 100,
+                "x2": 160,
+                "y2": 100,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 150,
+                "y": 85,
+                "w": 121,
+                "h": 31,
+                "fill": "leaf",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 210,
+                "y": 100,
+                "text": "효소 단백질",
+                "size": 19,
+                "anchor": "middle",
+                "bold": false
+              },
+              {
+                "kind": "line",
+                "x1": 265,
+                "y1": 100,
+                "x2": 315,
+                "y2": 100,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 314,
+                "y": 85,
+                "w": 131,
+                "h": 31,
+                "fill": "soil",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 100,
+                "text": "색소 → 형질",
+                "size": 19,
+                "anchor": "middle",
+                "bold": false
+              },
+              {
+                "kind": "rect",
+                "x": 10,
+                "y": 195,
+                "w": 121,
+                "h": 31,
+                "fill": "heat",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 210,
+                "text": "유전자 이상",
+                "size": 19,
+                "anchor": "middle",
+                "bold": false
+              },
+              {
+                "kind": "line",
+                "x1": 120,
+                "y1": 210,
+                "x2": 160,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 159,
+                "y": 195,
+                "w": 102,
+                "h": 31,
+                "fill": "line",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 210,
+                "y": 210,
+                "text": "효소 없음",
+                "size": 19,
+                "anchor": "middle",
+                "bold": false
+              },
+              {
+                "kind": "line",
+                "x1": 255,
+                "y1": 210,
+                "x2": 315,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 329,
+                "y": 195,
+                "w": 102,
+                "h": 31,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 210,
+                "text": "색소 없음",
+                "size": 19,
+                "anchor": "middle",
+                "bold": false
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "유전자와 형질의 관계를 바르게 나타낸 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "형질 → 단백질 → 유전자",
+              "유전자 → 단백질 → 형질",
+              "단백질 → 유전자 → 형질"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "정보가 흐르는 방향"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sl-dogma-order"
+            },
+            {
+              "value": 2,
+              "misconception": "sl-dogma-order"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "색소를 만드는 효소의 유전자에 이상이 생기면 나타날 수 있는 일은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "색소가 두 배로 많아진다",
+              "유전자가 사라진다",
+              "색소가 만들어지지 않는다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "효소가 없으면 반응이 일어나지 않아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sl-gene-trait"
+            },
+            {
+              "value": 1,
+              "misconception": "sl-gene-trait"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "유전자에 담긴 정보는 직접적으로 무엇을 만드는 정보일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "단백질",
+              "지방",
+              "녹말"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "번역의 결과물"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sl-gene-trait"
+            },
+            {
+              "value": 2,
+              "misconception": "sl-gene-trait"
+            }
+          ],
+          "tags": [
+            "observe"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 염기 수와 아미노산 수**: 아미노산 n개로 된 단백질을 만들려면 코돈이 n개, RNA 염기가 3n개 필요해(번역을 시작하고 멈추는 신호는 여기서는 생각하지 않을게). 아미노산 100개짜리 단백질이면 RNA 염기 300개가 필요해."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "가상의 코돈표 (연습용)",
+            "headers": [
+              "코돈",
+              "아미노산"
+            ],
+            "rows": [
+              [
+                "AUG",
+                "가"
+              ],
+              [
+                "GCA",
+                "나"
+              ],
+              [
+                "UUC",
+                "다"
+              ],
+              [
+                "GGU",
+                "라"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "코돈 끊어 읽기. RNA 염기 AUGUUCGCA를 처음부터 3개씩 끊으면 AUG, UUC, GCA가 되고 가상 코돈표로 가, 다, 나가 차례로 연결된다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 80,
+                "w": 36,
+                "h": 40,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 78,
+                "y": 100,
+                "text": "A",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 100,
+                "y": 80,
+                "w": 36,
+                "h": 40,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 118,
+                "y": 100,
+                "text": "U",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 80,
+                "w": 36,
+                "h": 40,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 158,
+                "y": 100,
+                "text": "G",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 180,
+                "y": 80,
+                "w": 36,
+                "h": 40,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 198,
+                "y": 100,
+                "text": "U",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 220,
+                "y": 80,
+                "w": 36,
+                "h": 40,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 238,
+                "y": 100,
+                "text": "U",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 260,
+                "y": 80,
+                "w": 36,
+                "h": 40,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 278,
+                "y": 100,
+                "text": "C",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 80,
+                "w": 36,
+                "h": 40,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 318,
+                "y": 100,
+                "text": "G",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 340,
+                "y": 80,
+                "w": 36,
+                "h": 40,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 358,
+                "y": 100,
+                "text": "C",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 380,
+                "y": 80,
+                "w": 36,
+                "h": 40,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 398,
+                "y": 100,
+                "text": "A",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 178,
+                "y1": 70,
+                "x2": 178,
+                "y2": 130,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 298,
+                "y1": 70,
+                "x2": 298,
+                "y2": 130,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 118,
+                "cy": 200,
+                "r": 22,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 118,
+                "y": 200,
+                "text": "가",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 238,
+                "cy": 200,
+                "r": 22,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 238,
+                "y": 200,
+                "text": "다",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 358,
+                "cy": 200,
+                "r": 22,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 358,
+                "y": 200,
+                "text": "나",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 140,
+                "y1": 200,
+                "x2": 216,
+                "y2": 200,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 260,
+                "y1": 200,
+                "x2": 336,
+                "y2": 200,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "처음부터 3개씩 끊어 차례로 읽는다",
+                "size": 19,
+                "color": "ink-soft"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "아미노산 50개로 된 단백질을 만들려면 RNA 염기가 몇 개 필요할까? (시작·멈춤 신호는 생각하지 않음)",
+          "answer": {
+            "kind": "number",
+            "value": 150
+          },
+          "hints": [
+            "코돈 50개",
+            "50 × 3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 50,
+              "misconception": "sl-codon"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "표의 가상 코돈표에서 RNA 염기 AUGUUCGCA가 지정하는 아미노산 차례는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "가 – 나 – 다",
+              "가 – 다 – 나",
+              "다 – 나 – 가"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "3개씩 끊어 읽어 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sl-codon-read"
+            },
+            {
+              "value": 2,
+              "misconception": "sl-codon-read"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "DNA 염기 CGT를 전사한 RNA 염기는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "GCU",
+              "CGU",
+              "GCA"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "C → G, G → C, T → A"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sl-pair-rna"
+            },
+            {
+              "value": 1,
+              "misconception": "sl-pair-rna"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "RNA 염기 600개가 모두 코돈으로 읽힌다면 아미노산 몇 개가 연결될까?",
+          "answer": {
+            "kind": "number",
+            "value": 200
+          },
+          "hints": [
+            "600 ÷ 3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1800,
+              "misconception": "sl-codon"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "RNA에 있고 DNA에는 없는 염기는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "U",
+              "A",
+              "G"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "T 대신 들어가는 염기"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sl-pair-rna"
+            },
+            {
+              "value": 2,
+              "misconception": "sl-pair-rna"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "전사와 번역을 '요리책과 요리'에 빗대어 설명하는 비유를 만들어 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "DNA를 원본 요리책에 빗댔나요?",
+              "RNA를 옮겨 적은 쪽지, 단백질을 요리에 빗댔나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "색깔 구슬 네 가지로 코돈과 아미노산을 보여 주는 놀이를 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "구슬 3개를 한 묶음으로 정했나요?",
+              "묶음마다 아미노산을 정하는 표를 만들었나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: DNA의 염기 하나가 바뀌면 코돈이 바뀌어 다른 아미노산이 들어갈 수 있어. 낫 모양 적혈구 빈혈증은 헤모글로빈 단백질을 만드는 유전자의 염기 하나가 바뀌어 아미노산 하나가 달라진 결과야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "염기 하나의 변화. 정상 RNA의 코돈 GAG가 GUG로 바뀌어 다른 아미노산이 들어가고, 적혈구가 둥근 모양에서 낫 모양으로 바뀐다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 67,
+                "y": 65,
+                "w": 106,
+                "h": 31,
+                "fill": "leaf",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 80,
+                "text": "정상: GAG",
+                "size": 19,
+                "anchor": "middle",
+                "bold": false
+              },
+              {
+                "kind": "rect",
+                "x": 307,
+                "y": 65,
+                "w": 106,
+                "h": 31,
+                "fill": "heat",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 80,
+                "text": "바뀜: GUG",
+                "size": 19,
+                "anchor": "middle",
+                "bold": false
+              },
+              {
+                "kind": "ellipse",
+                "cx": 120,
+                "cy": 180,
+                "rx": 40,
+                "ry": 25,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    320,
+                    190
+                  ],
+                  [
+                    350,
+                    160
+                  ],
+                  [
+                    390,
+                    155
+                  ],
+                  [
+                    410,
+                    170
+                  ],
+                  [
+                    380,
+                    170
+                  ],
+                  [
+                    350,
+                    185
+                  ]
+                ],
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 240,
+                "text": "둥근 적혈구",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 240,
+                "text": "낫 모양 적혈구",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 80,
+                "x2": 290,
+                "y2": 80,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "DNA 염기 하나가 바뀌었을 때 단백질이 달라질 수 있는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "리보솜이 사라져서",
+              "코돈이 바뀌어 다른 아미노산이 들어갈 수 있어서",
+              "RNA가 만들어지지 않아서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "코돈 → 아미노산"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sl-mutation"
+            },
+            {
+              "value": 2,
+              "misconception": "sl-mutation"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "낫 모양 적혈구 빈혈증에서 처음 바뀐 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "적혈구의 세포막 전체",
+              "혈액의 양",
+              "헤모글로빈 유전자의 염기 하나"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "원인은 유전자"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sl-mutation"
+            },
+            {
+              "value": 1,
+              "misconception": "sl-mutation"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "64가지 암호를 푼 사람들",
+      "md": "1960년대 과학자들은 RNA의 염기 3개가 어떤 아미노산을 지정하는지 하나씩 밝혀냈어. 1961년 마셜 니런버그와 하인리히 마테이는 U만 이어진 RNA로 단백질을 만들게 했더니 한 가지 아미노산만 이어진 사슬이 생기는 것을 발견했지. 이렇게 시작된 연구로 64가지 코돈의 뜻이 모두 밝혀졌고, 니런버그는 1968년 노벨 생리의학상을 받았어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "유전자를 읽는 생물정보학자",
+      "md": "생물정보학자는 수십억 개의 DNA 염기 순서를 컴퓨터로 분석해 유전자가 어디에 있는지, 어떤 단백질을 만드는지 찾아내. 병을 일으키는 유전자 변화를 찾거나 새 약의 목표가 될 단백질을 고르는 일에도 이 분석이 쓰여.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "sl-dogma-order",
+      "description": "유전 정보의 흐름 순서를 혼동함",
+      "hint": "DNA → (전사) → RNA → (번역) → 단백질 → 형질 순서를 그림으로 확인하게 한다."
+    },
+    {
+      "id": "sl-transcribe",
+      "description": "전사와 번역을 혼동함",
+      "hint": "전사는 DNA의 정보를 RNA로 복사, 번역은 RNA의 정보로 단백질을 만드는 과정임을 비교하게 한다."
+    },
+    {
+      "id": "sl-organelle2",
+      "description": "번역이 핵에서 일어난다고 생각함",
+      "hint": "전사는 핵, 번역은 리보솜에서 일어난다는 것을 그림으로 확인하게 한다."
+    },
+    {
+      "id": "sl-codon",
+      "description": "코돈 수와 염기 수의 관계를 반대로 계산함",
+      "hint": "코돈 하나는 염기 3개이므로 염기 수 = 아미노산 수 × 3, 아미노산 수 = 염기 수 ÷ 3임을 확인하게 한다."
+    },
+    {
+      "id": "sl-pair-rna",
+      "description": "RNA에 T가 있다고 생각하거나 염기 짝을 잘못 맞춤",
+      "hint": "RNA에는 T 대신 U가 있고, DNA A → RNA U, T → A, G → C, C → G임을 확인하게 한다."
+    },
+    {
+      "id": "sl-gene-trait",
+      "description": "유전자가 직접 형질을 만들거나 단백질이 아닌 물질을 만든다고 생각함",
+      "hint": "유전자는 단백질을 만드는 정보이고, 단백질이 일해서 형질이 나타난다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "sl-codon-read",
+      "description": "코돈을 3개씩 끊어 읽지 않거나 순서를 섞음",
+      "hint": "RNA를 처음부터 3개씩 끊어 표에서 차례로 찾게 한다."
+    },
+    {
+      "id": "sl-mutation",
+      "description": "염기 하나의 변화가 단백질에 영향을 주지 않는다고 생각함",
+      "hint": "염기 하나가 바뀌면 코돈이 바뀌어 다른 아미노산이 들어갈 수 있음을 예로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **흐름 정리**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "RNA의 정보로 단백질을 만드는 과정은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "번역",
+                "전사",
+                "복제"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "RNA → 단백질",
+              "리보솜에서",
+              "번역"
+            ],
+            "solution": "**번역**이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "RNA 염기 21개로 지정할 수 있는 아미노산은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "코돈 = 염기 3개",
+              "21 ÷ 3",
+              "7"
+            ],
+            "solution": "21 ÷ 3 = **7**개야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "DNA 염기 A와 짝을 짓는 RNA 염기는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "T",
+                "U",
+                "G"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "RNA에는 T가 없어.",
+              "A의 짝은 U",
+              "U"
+            ],
+            "solution": "**U**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **염기 읽기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "DNA 염기 ATGC를 전사한 RNA 염기는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "TACG",
+                "AUGC",
+                "UACG"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "A → U, T → A",
+              "G → C, C → G",
+              "UACG"
+            ],
+            "solution": "**UACG**야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "아미노산 120개로 된 단백질을 만드는 RNA 염기는 몇 개일까? (시작·멈춤 신호는 생각하지 않음)",
+            "answer": {
+              "kind": "number",
+              "value": 360
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "아미노산 1개 = 염기 3개",
+              "120 × 3",
+              "360"
+            ],
+            "solution": "120 × 3 = **360**개야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "가상 코돈표(AUG 가, GCA 나, UUC 다, GGU 라)에서 GGUAUGGGU가 지정하는 아미노산 차례는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "라 – 가 – 라",
+                "가 – 라 – 가",
+                "라 – 라 – 가"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "GGU / AUG / GGU",
+              "라 / 가 / 라",
+              "차례대로"
+            ],
+            "solution": "**라 – 가 – 라**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **변화 추론**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "가상 코돈표에서 GCA가 GGU로 바뀌면 그 자리의 아미노산은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "그대로 나이다",
+                "나 → 라로 바뀐다",
+                "없어진다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "GCA는 나",
+              "GGU는 라",
+              "바뀌어"
+            ],
+            "solution": "**나 → 라**로 바뀌어."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "염기 2개를 한 묶음으로 쓴다면 지정할 수 있는 종류는 몇 가지일까? (염기 4가지)",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "자리 2개",
+              "4 × 4",
+              "16"
+            ],
+            "solution": "4 × 4 = **16**가지야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "같은 사람의 근육 세포와 피부 세포가 서로 다른 단백질을 많이 만드는 까닭으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "세포마다 DNA가 완전히 달라서",
+                "근육 세포에는 핵이 없어서",
+                "세포마다 쓰이는(전사되는) 유전자가 달라서"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "DNA는 모든 세포에서 같아.",
+              "쓰이는 유전자가 달라.",
+              "그래서 단백질이 달라."
+            ],
+            "solution": "**세포마다 쓰이는 유전자가 달라서**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

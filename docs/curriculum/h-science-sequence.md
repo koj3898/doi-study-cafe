@@ -130,3 +130,12 @@
 | 2 | s.h1.mech.projectile | 던진 물체와 지구 주위의 운동 | 1 | 10통과1-03-03 |
 | 3 | s.h1.mech.inertia | 관성과 운동량 | 2, s.m1.force.friction | 10통과1-03-04 |
 | 4 | s.h1.mech.impulse | 충격량과 안전장치 (올림피아드 4층) | 3 | 10통과1-03-04 |
+
+### 고1 6단원 생명 시스템 (T346)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h1.life.cell | 생명 시스템과 세포 | s.h1.mech.impulse, s.m1.bio.cell | 10통과1-03-05 |
+| 2 | s.h1.life.membrane | 세포막과 물질 출입 | 1, s.m2.animal.breathe | 10통과1-03-05 |
+| 3 | s.h1.life.enzyme | 물질대사와 효소 (올림피아드 4층) | 2, s.m2.animal.digest | 10통과1-03-05 |
+| 4 | s.h1.life.gene | 유전자와 단백질 합성 | 3, s.h1.bonding.unit | 10통과1-03-06 |

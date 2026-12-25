@@ -1,0 +1,1631 @@
+{
+  "id": "s.h1.life.enzyme",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h1",
+  "domain": "life",
+  "title": "물질대사와 효소",
+  "summary": "생명체 안에서 일어나는 모든 화학 반응을 물질대사라고 해. 몸속 반응은 체온처럼 낮은 온도에서도 빠르게 일어나야 하는데, 이를 돕는 생체 촉매가 효소야. 효소는 반응에 필요한 활성화 에너지를 낮춰 반응을 빠르게 하고, 반응 뒤에도 그대로 남아 다시 쓰여. 효소는 꼭 맞는 기질하고만 반응하는 특이성이 있고, 주로 단백질이라 온도와 pH에 영향을 받아. 김치·요구르트 같은 발효 식품, 소화제, 효소 세제는 일상에서 효소를 활용한 예야.",
+  "prerequisites": [
+    "s.h1.life.membrane",
+    "s.m2.animal.digest"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**물질대사와 효소**: 생명체 안에서 일어나는 화학 반응을 **물질대사**라고 해. 큰 분자를 작게 쪼개는 반응(소화, 세포 호흡)과 작은 분자로 큰 분자를 만드는 반응(광합성, 단백질 합성)이 있어. 이 반응들은 **효소**가 있어야 체온 정도의 온도에서 빠르게 일어나. 효소는 반응을 시작하는 데 필요한 에너지인 **활성화 에너지를 낮춰** 반응 속도를 높이는 **생체 촉매**야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "효소와 활성화 에너지. 효소가 없을 때는 에너지 언덕이 높고, 효소가 있을 때는 언덕이 낮다. 효소가 있든 없든 반응물과 생성물의 에너지는 같다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 60,
+                "y2": 30,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 180,
+                "x2": 160,
+                "y2": 180,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 160,
+                "y1": 180,
+                "x2": 240,
+                "y2": 60,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 60,
+                "x2": 320,
+                "y2": 210,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 160,
+                "y1": 180,
+                "x2": 240,
+                "y2": 130,
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 130,
+                "x2": 320,
+                "y2": 210,
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 320,
+                "y1": 210,
+                "x2": 420,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 45,
+                "text": "효소 없음",
+                "size": 19,
+                "color": "heat"
+              },
+              {
+                "kind": "text",
+                "x": 335,
+                "y": 165,
+                "text": "효소 있음",
+                "size": 19,
+                "color": "blue",
+                "anchor": "start"
+              },
+              {
+                "kind": "text",
+                "x": 440,
+                "y": 275,
+                "text": "반응 진행",
+                "size": 19,
+                "anchor": "end"
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 25,
+                "text": "에너지",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "line",
+                "x1": 130,
+                "y1": 180,
+                "x2": 130,
+                "y2": 60,
+                "stroke": "heat",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 105,
+                "y": 100,
+                "text": "활성화",
+                "size": 19,
+                "color": "heat"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "생명체 안에서 일어나는 화학 반응을 통틀어 무엇이라고 할까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물질대사",
+              "확산",
+              "삼투"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "대사라는 말을 떠올려 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sl-metabolism"
+            },
+            {
+              "value": 2,
+              "misconception": "sl-metabolism"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "효소가 반응을 빠르게 하는 방법은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "온도를 크게 높인다",
+              "활성화 에너지를 낮춘다",
+              "반응물의 양을 늘린다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "그래프의 언덕 높이"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sl-enzyme-how"
+            },
+            {
+              "value": 2,
+              "misconception": "sl-enzyme-how"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "반응이 끝난 뒤 효소는 어떻게 될까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "모두 사라진다",
+              "생성물이 된다",
+              "변하지 않고 다시 쓰인다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "촉매의 특징"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sl-enzyme-used"
+            },
+            {
+              "value": 1,
+              "misconception": "sl-enzyme-used"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**효소의 특이성과 성질**: 효소는 모양이 꼭 맞는 **기질**하고만 결합해 반응시켜(열쇠와 자물쇠처럼). 이것을 **기질 특이성**이라고 해. 아밀레이스는 녹말만, 펩신은 단백질만 분해해. 또 효소는 주로 **단백질**로 되어 있어 온도와 pH의 영향을 받아. 사람 몸의 효소는 대부분 **35~40 °C**에서 가장 잘 작용하고, 너무 뜨거우면 구조가 바뀌어 기능을 잃어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "효소와 기질의 결합. 첫 장면은 효소 위에 기질이 다가오는 모습, 둘째 장면은 기질이 효소의 오목한 자리에 꼭 맞게 결합한 모습, 셋째 장면은 생성물이 떨어져 나가는 모습이다.",
+            "shapes": [
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    120,
+                    200
+                  ],
+                  [
+                    200,
+                    200
+                  ],
+                  [
+                    200,
+                    150
+                  ],
+                  [
+                    180,
+                    150
+                  ],
+                  [
+                    170,
+                    170
+                  ],
+                  [
+                    150,
+                    170
+                  ],
+                  [
+                    140,
+                    150
+                  ],
+                  [
+                    120,
+                    150
+                  ]
+                ],
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 160,
+                "y": 230,
+                "text": "효소",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    140,
+                    150
+                  ],
+                  [
+                    180,
+                    150
+                  ],
+                  [
+                    170,
+                    125
+                  ],
+                  [
+                    150,
+                    125
+                  ]
+                ],
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 160,
+                "y": 105,
+                "text": "기질",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    140,
+                    150
+                  ],
+                  [
+                    180,
+                    150
+                  ],
+                  [
+                    170,
+                    170
+                  ],
+                  [
+                    150,
+                    170
+                  ]
+                ],
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 120,
+                "text": "꼭 맞는 기질만 결합",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 160,
+                "r": 14,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 340,
+                "cy": 180,
+                "r": 14,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 120,
+                "text": "생성물이 떨어져 나감",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 280,
+                "text": "효소는 반응 뒤에도 그대로 다시 쓰인다",
+                "size": 19,
+                "color": "ink-soft"
+              }
+            ],
+            "frames": [
+              "다가옴",
+              "결합",
+              "생성물"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "아밀레이스가 녹말만 분해하고 단백질은 분해하지 못하는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "효소는 모양이 맞는 기질하고만 결합하는 특이성이 있어서",
+              "단백질이 너무 작아서",
+              "아밀레이스가 단백질이라서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "열쇠와 자물쇠"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sl-specific"
+            },
+            {
+              "value": 2,
+              "misconception": "sl-specific"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "사람 몸의 효소가 가장 잘 작용하는 온도에 가까운 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "약 0 °C",
+              "약 37 °C",
+              "약 100 °C"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "체온을 떠올려 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sl-temp"
+            },
+            {
+              "value": 2,
+              "misconception": "sl-temp"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "달걀을 삶아 굳은 흰자처럼 효소도 너무 뜨거우면 기능을 잃는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "효소가 단백질이라고 썼나요?",
+              "열에 구조가 바뀐다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 감자와 과산화 수소**: 생감자를 갈아 과산화 수소수에 넣으면 감자 속 효소(카탈레이스)가 과산화 수소를 물과 산소로 분해해 거품이 많이 생겨. 온도를 달리해 1분 동안 생긴 거품(산소)의 높이를 재면 효소가 잘 작용하는 온도를 알 수 있어. 삶은 감자를 넣으면 거품이 거의 생기지 않아."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "온도에 따른 거품 높이 (1분)",
+            "headers": [
+              "온도 (°C)",
+              "거품 높이 (mm)"
+            ],
+            "rows": [
+              [
+                "10",
+                "12"
+              ],
+              [
+                "20",
+                "25"
+              ],
+              [
+                "35",
+                "40"
+              ],
+              [
+                "60",
+                "8"
+              ],
+              [
+                "삶은 감자",
+                "0"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "온도별 거품 높이 막대. 10도 12, 20도 25, 35도 40, 60도 8밀리미터이고 삶은 감자는 0이다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 80,
+                "y": 202,
+                "w": 50,
+                "h": 48,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 105,
+                "y": 272,
+                "text": "10 °C",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 105,
+                "y": 187,
+                "text": "12",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 152,
+                "y": 150,
+                "w": 50,
+                "h": 100,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 177,
+                "y": 272,
+                "text": "20 °C",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 177,
+                "y": 135,
+                "text": "25",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 224,
+                "y": 90,
+                "w": 50,
+                "h": 160,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 249,
+                "y": 272,
+                "text": "35 °C",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 249,
+                "y": 75,
+                "text": "40",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 296,
+                "y": 218,
+                "w": 50,
+                "h": 32,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 321,
+                "y": 272,
+                "text": "60 °C",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 321,
+                "y": 203,
+                "text": "8",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 368,
+                "y": 250,
+                "w": 50,
+                "h": 1,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 393,
+                "y": 272,
+                "text": "삶음",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 393,
+                "y": 235,
+                "text": "0",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 40,
+                "text": "거품 높이 (mm)",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 감자 속 효소가 가장 잘 작용한 온도는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "10 °C",
+              "60 °C",
+              "35 °C"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "거품이 가장 높은 온도"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sl-temp"
+            },
+            {
+              "value": 1,
+              "misconception": "sl-temp"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "삶은 감자에서 거품이 거의 생기지 않는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "효소가 열에 구조가 바뀌어 기능을 잃어서",
+              "삶은 감자에는 물이 없어서",
+              "과산화 수소가 사라져서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "효소는 단백질이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sl-temp"
+            },
+            {
+              "value": 2,
+              "misconception": "sl-temp"
+            }
+          ],
+          "tags": [
+            "observe"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "표에서 35 °C의 거품 높이는 10 °C의 몇 배일까? (소수 둘째 자리에서 반올림)",
+          "answer": {
+            "kind": "number",
+            "value": 3.3
+          },
+          "hints": [
+            "40 ÷ 12"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 28,
+              "misconception": "sl-ratio2"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 생활 속 화학 반응과 효소**: 우리는 일상에서 효소와 화학 반응을 많이 활용해.\n\n- **발효**: 미생물의 효소로 김치, 요구르트, 된장, 빵을 만듦\n- **소화제**: 소화 효소가 들어 있어 음식 분해를 도움\n- **효소 세제**: 단백질·지방 얼룩을 효소로 분해\n- **연육제**: 키위·파인애플의 단백질 분해 효소로 고기를 연하게 함\n\n효소를 쓸 때는 잘 작용하는 온도와 pH를 맞춰야 해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "생활 속 효소 활용. 김치 항아리, 요구르트 병, 효소 세제 통, 키위가 나란히 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 120,
+                "w": 80,
+                "h": 100,
+                "fill": "heat",
+                "stroke": "ink",
+                "rx": 20
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 245,
+                "text": "김치",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 150,
+                "y": 130,
+                "w": 60,
+                "h": 90,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 180,
+                "y": 245,
+                "text": "요구르트",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 240,
+                "y": 110,
+                "w": 80,
+                "h": 110,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 280,
+                "y": 245,
+                "text": "효소 세제",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "ellipse",
+                "cx": 390,
+                "cy": 170,
+                "rx": 45,
+                "ry": 50,
+                "fill": "leaf",
+                "stroke": "soil",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 390,
+                "cy": 170,
+                "r": 15,
+                "fill": "light-soft",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 245,
+                "text": "키위",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "효소를 활용한 생활 속 예",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "효소 세제를 뜨거운 물(약 90 °C)보다 미지근한 물에 쓰라고 하는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "뜨거운 물에서는 효소가 더 강해져서",
+              "효소가 너무 뜨거우면 기능을 잃어서",
+              "세제가 물에 녹지 않아서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "효소의 온도 영향"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sl-temp"
+            },
+            {
+              "value": 2,
+              "misconception": "sl-temp"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "고기를 재울 때 키위를 갈아 넣으면 고기가 연해지는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "키위의 녹말이 고기를 녹여서",
+              "키위가 고기의 물을 빼서",
+              "키위의 단백질 분해 효소가 고기 단백질을 분해해서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "고기는 주로 단백질"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sl-specific"
+            },
+            {
+              "value": 1,
+              "misconception": "sl-specific"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "김치가 익는 과정에서 일어나는 일로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "미생물의 효소로 당이 분해되어 신맛을 내는 물질이 생긴다",
+              "효소 없이 저절로 소금이 생긴다",
+              "배추의 세포가 새로 자란다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "발효"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sl-metabolism"
+            },
+            {
+              "value": 2,
+              "misconception": "sl-metabolism"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "효소 하나가 1초에 기질 200개를 분해한다면 1분 동안 몇 개를 분해할까? (효소는 반복해서 쓰임)",
+          "answer": {
+            "kind": "number",
+            "value": 12000
+          },
+          "hints": [
+            "200 × 60"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 200,
+              "misconception": "sl-enzyme-used"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "소화제를 먹으면 소화가 잘되는 까닭으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "소화제가 음식물을 없애서",
+              "소화 효소가 음식물 분해 반응을 빠르게 해서",
+              "소화제가 위를 데워서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "효소의 역할"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sl-enzyme-how"
+            },
+            {
+              "value": 2,
+              "misconception": "sl-enzyme-how"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "감자와 과산화 수소로 pH가 효소에 주는 영향을 알아보는 실험을 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "pH만 바꾸고 나머지 조건은 같게 했나요?",
+              "무엇을 재서 비교할지 정했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "우리 집에서 효소를 활용한 물건이나 음식을 세 가지 찾아 어떤 반응을 돕는지 조사해 발표 자료로 정리해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "효소가 돕는 반응을 썼나요?",
+              "잘 작용하는 조건을 함께 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 효소마다 잘 작용하는 pH가 달라. 위에서 일하는 펩신은 산성(pH 약 2)에서, 소장의 트립신은 약한 염기성(pH 약 8)에서 가장 잘 작용해. 사는 곳의 환경에 맞춰져 있는 거야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "pH에 따른 효소 활성. 펩신은 pH 2 근처에서, 트립신은 pH 8 근처에서 봉우리가 가장 높다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 60,
+                "y2": 40,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 240,
+                "x2": 110,
+                "y2": 80,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 110,
+                "y1": 80,
+                "x2": 160,
+                "y2": 240,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 230,
+                "y1": 240,
+                "x2": 300,
+                "y2": 80,
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 80,
+                "x2": 370,
+                "y2": 240,
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 60,
+                "text": "펩신 (pH 2)",
+                "size": 19,
+                "bold": true,
+                "color": "heat"
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 60,
+                "text": "트립신 (pH 8)",
+                "size": 19,
+                "bold": true,
+                "color": "blue"
+              },
+              {
+                "kind": "text",
+                "x": 440,
+                "y": 275,
+                "text": "pH",
+                "size": 19,
+                "anchor": "end"
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 30,
+                "text": "활성",
+                "size": 19,
+                "anchor": "start"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "펩신이 위에서 잘 작용하는 까닭으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "위가 염기성이라서",
+              "펩신은 pH의 영향을 받지 않아서",
+              "위는 산성이고 펩신은 산성에서 가장 잘 작용해서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "그래프의 봉우리"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sl-ph"
+            },
+            {
+              "value": 1,
+              "misconception": "sl-ph"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "트립신을 pH 2인 용액에 넣으면 어떻게 될까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "거의 작용하지 못한다",
+              "가장 잘 작용한다",
+              "펩신으로 바뀐다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "트립신의 봉우리는 pH 8"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sl-ph"
+            },
+            {
+              "value": 2,
+              "misconception": "sl-ph"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "부순 효모즙으로도 일어난 발효",
+      "md": "19세기 많은 과학자는 발효가 살아 있는 효모 세포가 있어야만 일어난다고 생각했어. 그런데 1897년 독일의 에두아르트 부흐너는 효모를 모래와 함께 갈아 세포를 모두 부순 즙만으로도 설탕이 발효된다는 것을 보였어. 세포가 아니라 그 안의 물질, 곧 효소가 반응을 일으킨다는 것을 밝힌 실험으로 그는 1907년 노벨 화학상을 받았어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "효소로 새 제품을 만드는 생명 공학 연구원",
+      "md": "생명 공학 연구원은 미생물에서 쓸모 있는 효소를 찾아내고, 낮은 온도에서도 잘 작용하도록 고쳐서 세제, 식품, 의약품에 넣어. 찬물 세탁용 효소 세제도 이런 연구로 만들어졌어.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "sl-metabolism",
+      "description": "물질대사의 뜻이나 발효의 원리를 모름",
+      "hint": "생명체 안의 모든 화학 반응이 물질대사이고, 발효는 미생물의 효소가 일으키는 반응임을 떠올리게 한다."
+    },
+    {
+      "id": "sl-enzyme-how",
+      "description": "효소가 온도를 높이거나 반응물을 늘려 반응을 빠르게 한다고 생각함",
+      "hint": "효소는 활성화 에너지를 낮춰 반응을 빠르게 한다는 것을 그래프로 확인하게 한다."
+    },
+    {
+      "id": "sl-enzyme-used",
+      "description": "효소가 반응에서 소모된다고 생각함",
+      "hint": "효소는 반응 뒤에도 변하지 않아 반복해서 쓰인다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "sl-specific",
+      "description": "효소가 모든 물질을 분해한다고 생각함",
+      "hint": "효소는 모양이 맞는 기질하고만 반응하는 특이성이 있음을 열쇠와 자물쇠로 확인하게 한다."
+    },
+    {
+      "id": "sl-temp",
+      "description": "효소가 온도가 높을수록 계속 잘 작용한다고 생각함",
+      "hint": "적당한 온도에서 가장 잘 작용하고 너무 뜨거우면 기능을 잃는다는 것을 표로 확인하게 한다."
+    },
+    {
+      "id": "sl-ratio2",
+      "description": "몇 배인지 구할 때 빼기로 계산함",
+      "hint": "몇 배는 나누어 구한다는 것을 확인하게 한다."
+    },
+    {
+      "id": "sl-ph",
+      "description": "효소가 pH의 영향을 받지 않는다고 생각함",
+      "hint": "효소마다 잘 작용하는 pH가 다르다는 것을 그래프로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **효소 기본**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "녹말을 분해하는 효소는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "펩신",
+                "아밀레이스",
+                "트립신"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "녹말 분해",
+              "침 속 효소",
+              "아밀레이스"
+            ],
+            "solution": "**아밀레이스**야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "효소의 주된 성분은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "녹말",
+                "지방",
+                "단백질"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "효소는 생체 촉매",
+              "열에 약해.",
+              "단백질"
+            ],
+            "solution": "주로 **단백질**이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "효소 하나가 1초에 기질 50개를 분해한다면 10초 동안 몇 개를 분해할까?",
+            "answer": {
+              "kind": "number",
+              "value": 500
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "1초에 50개",
+              "10초",
+              "50 × 10"
+            ],
+            "solution": "50 × 10 = **500**개야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **실험 해석**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "감자와 과산화 수소 실험에서 생기는 거품의 기체는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "산소",
+                "이산화 탄소",
+                "수소"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "observe"
+            ],
+            "hints": [
+              "과산화 수소 → 물 + 산소",
+              "거품은 기체",
+              "산소"
+            ],
+            "solution": "**산소**야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "표에서 20 °C 거품 높이(25 mm)는 60 °C(8 mm)보다 몇 mm 높을까?",
+            "answer": {
+              "kind": "number",
+              "value": 17
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "25 − 8",
+              "17",
+              "mm"
+            ],
+            "solution": "25 − 8 = **17** mm야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "효소 실험에서 온도만 바꾸고 감자의 양, 과산화 수소의 양과 농도를 같게 하는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "거품을 더 많이 만들려고",
+                "온도의 영향만 알아보려고",
+                "실험 시간을 줄이려고"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "변인 통제",
+              "한 가지만 바꿔.",
+              "온도의 영향만"
+            ],
+            "solution": "**온도의 영향만 알아보려고**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **조건 추론**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "냉장고에 넣은 음식이 덜 상하는 까닭과 가장 관계 깊은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "낮은 온도에서 효소가 더 빨라져서",
+                "냉장고가 효소를 없애서",
+                "낮은 온도에서 미생물의 효소 작용이 느려져서"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "미생물도 효소로 살아.",
+              "낮은 온도에서 효소가 느려져.",
+              "덜 상해."
+            ],
+            "solution": "**낮은 온도에서 효소 작용이 느려져서**야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "효소 하나가 1초에 기질 300개를 분해할 때, 기질 18000개를 1분 안에 모두 분해하려면 효소가 최소 몇 개 필요할까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "효소 하나가 1분에 300 × 60 = 18000개",
+              "기질 18000개",
+              "1개면 충분"
+            ],
+            "solution": "효소 하나가 1분에 18000개를 분해하니 **1**개면 돼."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "통조림을 높은 온도로 가열해 밀봉하는 까닭으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "미생물과 효소의 기능을 없애 상하지 않게 하려고",
+                "효소를 활성화하려고",
+                "음식을 차갑게 하려고"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "높은 온도",
+              "효소와 미생물이 기능을 잃어.",
+              "상하지 않아."
+            ],
+            "solution": "**미생물과 효소의 기능을 없애려고**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 **올림피아드: 효소의 숫자**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "효소 하나가 1초에 기질 1000개를 분해해. 효소 5개가 2분 동안 분해하는 기질은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 600000
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "효소 1개, 1초에 1000개",
+              "5개 × 120초",
+              "1000 × 5 × 120"
+            ],
+            "solution": "1000 × 5 × 120 = **600000**개야."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "효소가 없을 때 활성화 에너지가 75, 효소가 있을 때 25(같은 단위)라면 효소가 낮춘 활성화 에너지는 처음의 몇 분의 몇일까? 분자를 구해 봐. (분모 3)",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "낮춘 양 = 75 − 25 = 50",
+              "50 ÷ 75 = 2/3",
+              "분자 2"
+            ],
+            "solution": "50 ÷ 75 = 2/3이라 분자는 **2**야."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "과산화 수소 분해 실험에서 35 °C의 거품 높이 40 mm는 10 °C 12 mm와 20 °C 25 mm를 더한 값보다 몇 mm 높을까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "12 + 25 = 37",
+              "40 − 37",
+              "3"
+            ],
+            "solution": "40 − 37 = **3** mm야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
