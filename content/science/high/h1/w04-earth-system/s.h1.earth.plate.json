@@ -1,0 +1,1642 @@
+{
+  "id": "s.h1.earth.plate",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h1",
+  "domain": "earth-space",
+  "title": "판구조론과 판의 경계",
+  "summary": "지구의 겉은 지각과 맨틀 윗부분으로 된 단단한 판 여러 개로 나뉘어 있고, 판은 맨틀 대류에 실려 1년에 몇 cm씩 움직여. 판이 멀어지는 발산형 경계에는 해령과 열곡대가, 다가오는 수렴형 경계에는 해구, 화산, 습곡 산맥이, 어긋나는 보존형 경계에는 변환 단층이 생겨. 그래서 지진과 화산은 판의 경계를 따라 띠 모양으로 분포해. 판을 움직이는 에너지는 지구 내부 에너지야.",
+  "prerequisites": [
+    "s.h1.earth.cycle",
+    "s.m2.crust.plate"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**판과 판구조론**: 지구 겉의 단단한 부분(지각 + 맨틀 윗부분, 약 100 km 두께)을 **암석권**이라고 하고, 암석권은 여러 조각의 **판**으로 나뉘어 있어. 판 아래의 맨틀은 아주 천천히 흐르며 **맨틀 대류**를 일으키고, 판은 그 위에 실려 1년에 몇 cm씩 움직여. 판의 움직임으로 지진, 화산, 산맥 같은 지각 변동을 설명하는 이론이 **판구조론**이야. 판을 움직이는 에너지는 **지구 내부 에너지**야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "맨틀 대류와 판. 지구 단면에서 맨틀이 둥글게 흐르며 대류하고, 그 위의 판이 양쪽으로 움직인다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 280,
+                "r": 230,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 280,
+                "r": 120,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 10,
+                "y": 30,
+                "w": 460,
+                "h": 20,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    480,
+                    0
+                  ],
+                  [
+                    480,
+                    30
+                  ],
+                  [
+                    0,
+                    30
+                  ]
+                ],
+                "fill": "none",
+                "stroke": "none"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 140,
+                "cy": 120,
+                "rx": 70,
+                "ry": 45,
+                "fill": "none",
+                "stroke": "ink",
+                "dashed": true
+              },
+              {
+                "kind": "ellipse",
+                "cx": 340,
+                "cy": 120,
+                "rx": 70,
+                "ry": 45,
+                "fill": "none",
+                "stroke": "ink",
+                "dashed": true
+              },
+              {
+                "kind": "line",
+                "x1": 210,
+                "y1": 110,
+                "x2": 210,
+                "y2": 75,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 270,
+                "y1": 75,
+                "x2": 270,
+                "y2": 110,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 150,
+                "text": "맨틀 대류가 판을 움직인다",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 22,
+                "text": "",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "판을 움직이는 주된 원인은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "바람",
+              "맨틀 대류",
+              "밀물과 썰물"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "판 아래의 흐름이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "se-plate-cause"
+            },
+            {
+              "value": 2,
+              "misconception": "se-plate-cause"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "판이 움직이는 빠르기는 대략 어느 정도일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "1초에 몇 m",
+              "1년에 몇 km",
+              "1년에 몇 cm"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "손톱이 자라는 빠르기와 비슷해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "se-plate-speed"
+            },
+            {
+              "value": 1,
+              "misconception": "se-plate-speed"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "판을 이루는 부분은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "지각과 맨틀 윗부분",
+              "외핵",
+              "내핵"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "단단한 암석권이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "se-plate-part"
+            },
+            {
+              "value": 2,
+              "misconception": "se-plate-part"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**판의 경계 세 가지**:\n\n- **발산형 경계**: 판이 서로 멀어짐. 맨틀 물질이 올라와 새 판이 생김 → **해령**, **열곡대**(동아프리카)\n- **수렴형 경계**: 판이 서로 다가옴. 무거운 판이 가라앉으면 **해구**와 **화산**(일본), 대륙끼리 부딪히면 **습곡 산맥**(히말라야)\n- **보존형 경계**: 판이 서로 어긋남. 판이 생기거나 사라지지 않음 → **변환 단층**(산안드레아스 단층)"
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "판의 경계 세 가지. 첫 장면은 두 판이 멀어지며 가운데로 마그마가 올라오는 발산형, 둘째 장면은 한 판이 다른 판 아래로 가라앉으며 화산이 생기는 수렴형, 셋째 장면은 두 판이 반대 방향으로 어긋나는 보존형이다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 150,
+                "w": 190,
+                "h": 40,
+                "fill": "rock",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 250,
+                "y": 150,
+                "w": 190,
+                "h": 40,
+                "fill": "rock",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    230,
+                    150
+                  ],
+                  [
+                    240,
+                    120
+                  ],
+                  [
+                    250,
+                    150
+                  ]
+                ],
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 210,
+                "x2": 100,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 210,
+                "x2": 380,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 250,
+                "text": "발산형: 해령·열곡대",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 270,
+                "x2": 240,
+                "y2": 195,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 150,
+                "w": 200,
+                "h": 40,
+                "fill": "rock",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    240,
+                    150
+                  ],
+                  [
+                    440,
+                    150
+                  ],
+                  [
+                    440,
+                    190
+                  ],
+                  [
+                    240,
+                    190
+                  ]
+                ],
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    200,
+                    190
+                  ],
+                  [
+                    240,
+                    190
+                  ],
+                  [
+                    300,
+                    260
+                  ],
+                  [
+                    260,
+                    260
+                  ]
+                ],
+                "fill": "rock",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    300,
+                    150
+                  ],
+                  [
+                    330,
+                    100
+                  ],
+                  [
+                    360,
+                    150
+                  ]
+                ],
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 210,
+                "x2": 180,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 420,
+                "y1": 210,
+                "x2": 340,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 280,
+                "text": "수렴형: 해구·화산·습곡 산맥",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 100,
+                "w": 400,
+                "h": 50,
+                "fill": "rock",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 150,
+                "w": 400,
+                "h": 50,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 150,
+                "x2": 440,
+                "y2": 150,
+                "stroke": "heat",
+                "width": 4,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 125,
+                "x2": 180,
+                "y2": 125,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 175,
+                "x2": 300,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 240,
+                "text": "보존형: 변환 단층",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  2
+                ]
+              }
+            ],
+            "frames": [
+              "발산형",
+              "수렴형",
+              "보존형"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "해령이 생기는 판의 경계는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "수렴형 경계",
+              "발산형 경계",
+              "보존형 경계"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "새 판이 생기는 곳이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "se-boundary"
+            },
+            {
+              "value": 2,
+              "misconception": "se-boundary"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "히말라야산맥이 만들어진 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "판이 멀어지는 발산형 경계라서",
+              "판이 어긋나는 보존형 경계라서",
+              "대륙판끼리 부딪히는 수렴형 경계라서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "인도 대륙이 북쪽으로 밀고 올라갔어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "se-boundary"
+            },
+            {
+              "value": 1,
+              "misconception": "se-boundary"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "보존형 경계에서는 화산이 거의 생기지 않는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "판이 생기거나 사라지지 않는다고 썼나요?",
+              "마그마가 만들어지지 않는다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 지진과 화산의 분포**: 세계 지도에 지진과 화산이 일어난 곳을 찍어 보면 대부분 **판의 경계**를 따라 좁은 띠 모양으로 모여. 태평양 둘레를 따라 화산과 지진이 많은 지역을 **환태평양 조산대**('불의 고리')라고 해. 우리나라는 유라시아판 안쪽에 있어 일본보다 지진과 화산이 적지만, 판 내부에서도 지진은 일어날 수 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "지진과 화산의 분포 모식도. 바다 위 두 대륙 사이에 판의 경계가 선으로 그려져 있고, 지진과 화산을 나타내는 점들이 그 선을 따라 늘어서 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 30,
+                "y": 40,
+                "w": 420,
+                "h": 220,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    60,
+                    70
+                  ],
+                  [
+                    150,
+                    60
+                  ],
+                  [
+                    170,
+                    140
+                  ],
+                  [
+                    110,
+                    200
+                  ],
+                  [
+                    60,
+                    160
+                  ]
+                ],
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    260,
+                    60
+                  ],
+                  [
+                    420,
+                    70
+                  ],
+                  [
+                    430,
+                    180
+                  ],
+                  [
+                    330,
+                    230
+                  ],
+                  [
+                    270,
+                    170
+                  ]
+                ],
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 200,
+                "y1": 40,
+                "x2": 220,
+                "y2": 260,
+                "stroke": "heat",
+                "width": 4,
+                "dashed": true
+              },
+              {
+                "kind": "line",
+                "x1": 250,
+                "y1": 60,
+                "x2": 260,
+                "y2": 190,
+                "stroke": "heat",
+                "width": 4
+              },
+              {
+                "kind": "circle",
+                "cx": 203,
+                "cy": 80,
+                "r": 6,
+                "fill": "fire",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 208,
+                "cy": 130,
+                "r": 6,
+                "fill": "fire",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 214,
+                "cy": 190,
+                "r": 6,
+                "fill": "fire",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 252,
+                "cy": 90,
+                "r": 6,
+                "fill": "fire",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 256,
+                "cy": 150,
+                "r": 6,
+                "fill": "fire",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "지진·화산은 판의 경계를 따라 띠 모양으로 분포",
+                "size": 19,
+                "color": "ink-soft"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "지진과 화산이 띠 모양으로 분포하는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "대부분 판의 경계에서 일어나서",
+              "바닷가에서만 일어나서",
+              "적도 근처에서만 일어나서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "지도의 선을 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "se-distribution"
+            },
+            {
+              "value": 2,
+              "misconception": "se-distribution"
+            }
+          ],
+          "tags": [
+            "observe"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "환태평양 조산대에 대한 설명으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "대서양 한가운데의 해령이다",
+              "태평양 둘레를 따라 지진과 화산이 많은 지역이다",
+              "지진이 전혀 없는 지역이다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "'불의 고리'"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "se-distribution"
+            },
+            {
+              "value": 2,
+              "misconception": "se-distribution"
+            }
+          ],
+          "tags": [
+            "observe"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "우리나라가 일본보다 지진과 화산이 적은 까닭으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "우리나라에는 판이 없어서",
+              "우리나라는 바다 위에 떠 있어서",
+              "판의 경계에서 좀 더 떨어진 판 안쪽에 있어서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "판의 경계와의 거리"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "se-distribution"
+            },
+            {
+              "value": 1,
+              "misconception": "se-plate-part"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 판의 속력으로 시간 재기**: 판이 1년에 몇 cm씩 움직여도 오랜 시간이 쌓이면 대륙이 갈라지고 바다가 생겨. 대서양은 1년에 약 2.5 cm씩 넓어지고 있어. 거리 = 속력 × 시간으로 계산해 보자. 단위를 맞추는 것을 잊지 마(1 km = 100000 cm)."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "대서양이 넓어지는 모습. 가운데 해령을 사이에 두고 양쪽 대륙이 1년에 약 2.5 센티미터씩 멀어진다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 100,
+                "w": 120,
+                "h": 120,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 340,
+                "y": 100,
+                "w": 120,
+                "h": 120,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 120,
+                "w": 200,
+                "h": 100,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    230,
+                    220
+                  ],
+                  [
+                    240,
+                    150
+                  ],
+                  [
+                    250,
+                    220
+                  ]
+                ],
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 200,
+                "y1": 250,
+                "x2": 150,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 280,
+                "y1": 250,
+                "x2": 330,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 280,
+                "text": "1년에 약 2.5 cm씩 넓어짐",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 90,
+                "text": "아메리카",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 90,
+                "text": "유럽·아프리카",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 100,
+                "text": "해령",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "판이 1년에 5 cm씩 움직인다면 100만 년(1000000년) 동안 몇 km 움직일까? (1 km = 100000 cm)",
+          "answer": {
+            "kind": "number",
+            "value": 50
+          },
+          "hints": [
+            "5 × 1000000 = 5000000 cm",
+            "÷ 100000"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5000000,
+              "misconception": "se-unit-km"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "대서양이 1년에 2.5 cm씩 넓어진다면 1000년 동안 몇 m 넓어질까? (1 m = 100 cm)",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "hints": [
+            "2.5 × 1000 = 2500 cm",
+            "÷ 100"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2500,
+              "misconception": "se-unit-km"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "두 대륙이 1년에 4 cm씩 멀어져 지금 4000 km 떨어져 있다면, 처음 붙어 있던 때는 몇백만 년 전일까? (1 km = 100000 cm)",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "4000 km = 400000000 cm",
+            "÷ 4 = 100000000년 = 100백만 년"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1000,
+              "misconception": "se-unit-km"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "일본에 화산과 지진이 많은 까닭으로 가장 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "해양판이 대륙판 아래로 가라앉는 수렴형 경계 근처라서",
+              "발산형 경계 한가운데라서",
+              "판의 경계에서 아주 멀어서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "일본 해구를 떠올려 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "se-boundary"
+            },
+            {
+              "value": 2,
+              "misconception": "se-distribution"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "해령에서 멀어질수록 해양 지각의 나이가 많아지는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "해령에서 지각이 사라져서",
+              "해령에서 새로 만들어진 지각이 양쪽으로 밀려 나가서",
+              "해령이 판을 끌어당겨서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "발산형 경계의 특징"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "se-boundary"
+            },
+            {
+              "value": 2,
+              "misconception": "se-boundary"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "찰흙이나 스펀지로 세 종류의 판 경계를 보여 주는 모형 실험을 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "멀어짐, 다가옴, 어긋남을 모두 보여 주었나요?",
+              "각 경계에서 생기는 지형을 표현했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "1억 년 뒤 세계 지도가 어떻게 바뀔지, 판의 움직임을 근거로 상상해 그려 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "지금 판이 움직이는 방향을 근거로 했나요?",
+              "넓어지거나 좁아지는 바다를 넣었나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 하와이처럼 판의 경계에서 먼 곳에도 화산이 있어. 맨틀 깊은 곳에서 뜨거운 물질이 기둥처럼 올라오는 **열점** 위를 판이 지나가며 화산섬이 줄지어 생겨."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "열점과 화산섬. 고정된 열점 위로 판이 오른쪽에서 왼쪽으로 움직여, 오른쪽에 새 화산섬, 왼쪽으로 갈수록 오래된 섬이 줄지어 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 150,
+                "w": 440,
+                "h": 40,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 280,
+                "x2": 240,
+                "y2": 195,
+                "stroke": "heat",
+                "width": 8
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 270,
+                "text": "열점",
+                "size": 19,
+                "bold": true,
+                "color": "heat"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    210,
+                    150
+                  ],
+                  [
+                    240,
+                    90
+                  ],
+                  [
+                    270,
+                    150
+                  ]
+                ],
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    130,
+                    150
+                  ],
+                  [
+                    160,
+                    115
+                  ],
+                  [
+                    190,
+                    150
+                  ]
+                ],
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    50,
+                    150
+                  ],
+                  [
+                    80,
+                    130
+                  ],
+                  [
+                    110,
+                    150
+                  ]
+                ],
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 380,
+                "y1": 120,
+                "x2": 300,
+                "y2": 120,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 100,
+                "text": "판의 움직임",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 110,
+                "text": "오래됨",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 70,
+                "text": "새로 생김",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "하와이 화산섬들이 한 줄로 늘어서 있고 한쪽 끝으로 갈수록 오래된 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "열점이 판을 따라 움직여서",
+              "섬들이 바다를 떠다녀서",
+              "고정된 열점 위를 판이 움직이며 지나가서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "열점은 거의 제자리야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "se-hotspot"
+            },
+            {
+              "value": 1,
+              "misconception": "se-hotspot"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "열점 위 판이 1년에 8 cm씩 움직인다면 500만 년(5000000년) 전 열점 위에서 생긴 섬은 지금 열점에서 몇 km 떨어져 있을까? (1 km = 100000 cm)",
+          "answer": {
+            "kind": "number",
+            "value": 400
+          },
+          "hints": [
+            "8 × 5000000 = 40000000 cm"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 40000000,
+              "misconception": "se-unit-km"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "대륙이 움직인다고 말한 베게너",
+      "md": "알프레트 베게너는 1880년 독일에서 태어난 기상학자야. 그는 대서양 양쪽 대륙의 해안선이 퍼즐처럼 맞고, 멀리 떨어진 대륙에서 같은 화석과 암석이 나온다는 것을 근거로 1912년 대륙 이동설을 발표했어. 대륙을 움직이는 힘을 설명하지 못해 오랫동안 인정받지 못했지만, 훗날 해저 탐사와 판구조론으로 그의 생각이 옳았다는 것이 밝혀졌어.",
+      "sources": [
+        "https://www.britannica.com/biography/Alfred-Wegener"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "story",
+      "title": "물 위로 드러난 해령, 아이슬란드",
+      "md": "아이슬란드는 대서양 중앙 해령이 바다 위로 드러난 드문 곳이야. 섬 한가운데로 북아메리카판과 유라시아판의 경계가 지나가고, 싱벨리르 국립공원에서는 두 판이 벌어지며 생긴 틈 사이를 걸어 볼 수 있어. 화산이 많아 지열 발전과 온천으로 난방을 하는 집도 많아.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "se-plate-cause",
+      "description": "판을 움직이는 원인을 바람이나 조석으로 생각함",
+      "hint": "판 아래 맨틀 대류가 판을 움직이며 그 에너지는 지구 내부 에너지임을 떠올리게 한다."
+    },
+    {
+      "id": "se-plate-speed",
+      "description": "판의 이동 속력을 실제보다 매우 빠르게 생각함",
+      "hint": "판은 1년에 몇 cm, 손톱이 자라는 빠르기 정도로 움직인다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "se-plate-part",
+      "description": "판을 지각만으로 생각하거나 핵까지 포함함",
+      "hint": "판은 지각과 맨틀 윗부분으로 된 단단한 암석권이라는 것을 그림으로 확인하게 한다."
+    },
+    {
+      "id": "se-boundary",
+      "description": "판의 경계 종류와 생기는 지형을 잘못 짝지음",
+      "hint": "발산형은 해령·열곡대, 수렴형은 해구·화산·습곡 산맥, 보존형은 변환 단층임을 표로 확인하게 한다."
+    },
+    {
+      "id": "se-distribution",
+      "description": "지진과 화산의 분포를 판의 경계와 연결하지 못함",
+      "hint": "지진·화산이 판의 경계를 따라 띠 모양으로 모인다는 것을 지도로 확인하게 한다."
+    },
+    {
+      "id": "se-unit-km",
+      "description": "cm를 km나 m로 바꾸지 않고 답함",
+      "hint": "1 m = 100 cm, 1 km = 100000 cm로 단위를 바꾸게 한다."
+    },
+    {
+      "id": "se-hotspot",
+      "description": "열점이 판과 함께 움직인다고 생각함",
+      "hint": "열점은 거의 제자리에 있고 판이 그 위를 지나간다는 것을 그림으로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **경계 분류**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "동아프리카 열곡대가 있는 판의 경계는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "발산형",
+                "수렴형",
+                "보존형"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "열곡대는 땅이 갈라지는 곳",
+              "판이 멀어져.",
+              "발산형"
+            ],
+            "solution": "**발산형** 경계야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "산안드레아스 단층이 있는 판의 경계는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "발산형",
+                "보존형",
+                "수렴형"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "변환 단층",
+              "판이 어긋나.",
+              "보존형"
+            ],
+            "solution": "**보존형** 경계야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "판이 1년에 3 cm씩 움직인다면 100년 동안 몇 cm 움직일까?",
+            "answer": {
+              "kind": "number",
+              "value": 300
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "3 cm × 100",
+              "300",
+              "cm 단위 그대로"
+            ],
+            "solution": "3 × 100 = **300** cm야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **속력 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "판이 1년에 6 cm씩 움직인다면 200만 년(2000000년) 동안 몇 km 움직일까? (1 km = 100000 cm)",
+            "answer": {
+              "kind": "number",
+              "value": 120
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "6 × 2000000 = 12000000 cm",
+              "÷ 100000",
+              "120 km"
+            ],
+            "solution": "12000000 ÷ 100000 = **120** km야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "해령에서 300 km 떨어진 해양 지각의 나이가 1000만 년(10000000년)이라면 이 판은 1년에 몇 cm씩 움직였을까? (1 km = 100000 cm)",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "300 km = 30000000 cm",
+              "÷ 10000000년",
+              "3"
+            ],
+            "solution": "30000000 ÷ 10000000 = **3** cm/년이야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "해양판과 대륙판이 만나는 수렴형 경계에서 아래로 가라앉는 판은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "밀도가 작은 대륙판",
+                "둘 다 가라앉지 않는다",
+                "밀도가 큰 해양판"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "해양판은 밀도가 커.",
+              "무거운 판이 가라앉아.",
+              "해양판"
+            ],
+            "solution": "**밀도가 큰 해양판**이 가라앉아."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **판의 역사**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "같은 종류의 고생물 화석이 지금은 바다로 떨어진 남아메리카와 아프리카에서 함께 발견되는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "두 대륙이 과거에 붙어 있었다가 판의 이동으로 갈라져서",
+                "화석이 바다를 헤엄쳐 건너서",
+                "두 대륙에 우연히 같은 생물이 따로 생겨서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "같은 화석",
+              "바다를 건널 수 없는 생물",
+              "대륙이 붙어 있었어."
+            ],
+            "solution": "**두 대륙이 붙어 있었다가 갈라졌기** 때문이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "열점 위 판이 1년에 10 cm씩 움직이고, 두 화산섬 사이 거리가 200 km라면 두 섬의 나이 차이는 몇백만 년일까? (1 km = 100000 cm)",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "200 km = 20000000 cm",
+              "÷ 10 = 2000000년",
+              "2백만 년"
+            ],
+            "solution": "20000000 ÷ 10 = 2000000년 = **2**백만 년이야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "해령을 가운데 두고 양쪽 해양 지각의 나이가 대칭으로 늘어나는 것이 뒷받침하는 생각은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "해령에서 지각이 사라진다",
+                "해령에서 새 지각이 생겨 양쪽으로 퍼진다",
+                "해양 지각은 모두 나이가 같다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "해령에서 새 지각",
+              "양쪽으로 밀려 나가",
+              "나이가 대칭"
+            ],
+            "solution": "**해령에서 새 지각이 생겨 양쪽으로 퍼진다**는 생각이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
