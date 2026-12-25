@@ -1,0 +1,600 @@
+{
+  "id": "m.h1.ineq.linear",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "number-operation",
+  "title": "연립일차부등식",
+  "summary": "두 개 이상의 일차부등식을 한 쌍으로 묶어 나타낸 것을 연립일차부등식이라 한다. 각 부등식의 해를 수직선에 나타내어 공통부분을 구한다. A < B < C 꼴은 A < B, B < C 를 연립하여 푼다. 공통부분이 없으면 해가 없다.",
+  "prerequisites": [
+    "m.m2.ineq.solve",
+    "m.h1.eqn.quadquad"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "연립부등식의 해는 **각 부등식의 해의 공통부분**이야. 수직선에 두 해를 그리고 겹치는 곳을 찾아. 경계에 등호(≤, ≥)가 있으면 그 점도 포함해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "연립부등식 $\\begin{cases} 2x - 1 > 3 \\\\ x + 4 \\le 9 \\end{cases}$를 만족하는 정수 x 는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "2x − 1 > 3 에서 x > 2.",
+            "x + 4 ≤ 9 에서 x ≤ 5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "hm-ineq-endpoint"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "부등식 $-1 < 2x + 3 \\le 7$을 만족하는 정수 x 중 가장 큰 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "−1 < 2x + 3 과 2x + 3 ≤ 7 로 나눠.",
+            "−2 < x ≤ 2."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "연립부등식 $\\begin{cases} x > 3 \\\\ x < 1 \\end{cases}$의 해를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "해가 없다",
+              "1 < x < 3",
+              "x > 3"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "수직선에 두 범위를 그려 봐.",
+            "겹치는 부분이 있을까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-ineq-union"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "부등식의 양변에 음수를 곱하거나 나누면 부등호 방향이 바뀌어. A < B < C 는 A < B, B < C 두 개로 나눠 각각 푼 뒤 공통부분을 구해. A < B 와 A < C 처럼 나누면 안 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "연립부등식 $\\begin{cases} 3x - 2 \\ge x + 4 \\\\ 2x - 1 < x + 5 \\end{cases}$를 만족하는 정수 x 의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "첫째 x ≥ 3, 둘째 x < 6.",
+            "3, 4, 5."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "부등식 $x - 3 < 2x + 1 \\le x + 4$를 만족하는 정수 x 는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "x − 3 < 2x + 1 에서 x > −4.",
+            "2x + 1 ≤ x + 4 에서 x ≤ 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "hm-ineq-endpoint"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "부등식 A < B < C 를 A < B, B < C 로 나누어 푸는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "A < B < C 는 A < B 이고 B < C 라는 뜻이라고 했나요?",
+              "A < C 는 두 식에서 저절로 나오는 조건이라 B 에 대한 정보가 없다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "'이상·이하·미만·초과'가 두 번 나오는 조건은 연립부등식으로 세워. 답은 개수나 사람 수처럼 자연수인 경우가 많아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "한 개에 300 원인 사탕과 500 원인 초콜릿을 합쳐 10 개 사려고 해. 쓰는 돈을 3600 원 이상 4000 원 이하로 할 때, 초콜릿은 최대 몇 개 살 수 있을까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "사탕을 x 개라 하면 3600 ≤ 300x + 500(10 − x) ≤ 4000.",
+            "5 ≤ x ≤ 7."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 7,
+              "misconception": "hm-ineq-which"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "학생들이 긴 의자에 4 명씩 앉으면 5 명이 남고, 6 명씩 앉으면 빈 의자 없이 마지막 의자에만 6 명보다 적게 앉아. 학생 수의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "hints": [
+            "의자 x 개, 학생 4x + 5 명.",
+            "6(x − 1) < 4x + 5 < 6x."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "화씨온도 F 와 섭씨온도 C 사이에는 F = 1.8C + 32 가 성립해. 화씨로 59 이상 77 이하인 날의 섭씨온도의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "hints": [
+            "59 ≤ 1.8C + 32 ≤ 77.",
+            "27 ≤ 1.8C ≤ 45."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "문자가 있는 부등식은 해를 문자로 나타내고, 정수 해의 개수 조건을 수직선에서 경계의 범위로 바꿔. 경계에 등호가 들어가는지 꼭 확인해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "연립부등식 $\\begin{cases} x + 2 > 3 \\\\ 2x - a \\le 1 \\end{cases}$를 만족하는 정수 x 가 2 개일 때, 정수 a 의 값을 모두 더하면 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 11
+          },
+          "hints": [
+            "x > 1, x ≤ (a + 1)/2.",
+            "정수 2, 3 만 들어가야 해: 3 ≤ (a + 1)/2 < 4."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "연립부등식 $\\begin{cases} 3x - 1 < 2x + a \\\\ x \\ge 2 \\end{cases}$의 해가 없을 때 정수 a 의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "x < a + 1, x ≥ 2.",
+            "a + 1 ≤ 2 이면 겹치는 부분이 없어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-ineq-endpoint"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "부등식 $2x - 3 < x + a < 3x$의 해가 1 < x < 4 일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "2x − 3 < x + a 에서 x < a + 3.",
+            "x + a < 3x 에서 x > a/2."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "연립부등식 $\\begin{cases} x - 1 \\ge 2 \\\\ x < k \\end{cases}$를 만족하는 정수 x 가 3 개일 때 k 의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "x ≥ 3, x < k.",
+            "정수 3, 4, 5 가 들어가려면 5 < k ≤ 6."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "hm-ineq-endpoint"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "a < 0 일 때 부등식 ax + 2 > 0 의 해를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$x > -\\frac{2}{a}$",
+              "$x < -\\frac{2}{a}$",
+              "$x < \\frac{2}{a}$"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "ax > −2.",
+            "양변을 음수 a 로 나누면 부등호 방향이 바뀌어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-ineq-flip"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "해가 주어지면 문자로 나타낸 해와 비교해 문자의 값을 정해. 정수 해가 하나뿐이면 경계가 어느 두 정수 사이에 있는지 생각해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "연립부등식 $\\begin{cases} 2x + 1 \\ge a \\\\ x - 3 < b \\end{cases}$의 해가 −1 ≤ x < 4 일 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0
+          },
+          "hints": [
+            "x ≥ (a − 1)/2 = −1.",
+            "x < b + 3 = 4."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "연립부등식 $\\begin{cases} x > a \\\\ 2x - 1 \\le 7 \\end{cases}$를 만족하는 정수 x 가 하나뿐일 때, a 의 값의 범위를 p ≤ a < q 라 하면 p + q 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "x ≤ 4.",
+            "정수 해가 4 하나뿐이려면 3 ≤ a < 4."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **공통부분 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "연립부등식 $\\begin{cases} x + 3 > 1 \\\\ 3x \\le 12 \\end{cases}$를 만족하는 정수 x 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "각각 풀어 수직선에 그려.",
+              "x + 3 > 1 에서 x > −2.",
+              "x > −2, x ≤ 4."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "−1, 0, 1, 2, 3, 4 로 **6**개."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "부등식 $5 < 2x + 1 < 11$을 만족하는 정수 x 의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "5 < 2x + 1, 2x + 1 < 11 로 나눠.",
+              "2 < x < 5.",
+              "2 < x < 5."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "정수 3, 4 의 합 **7**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "연립부등식 $\\begin{cases} 2(x - 1) \\ge x \\\\ \\frac{x}{2} < 3 \\end{cases}$를 만족하는 정수 x 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "2x − 2 ≥ x.",
+              "x < 6.",
+              "x ≥ 2, x < 6."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "2, 3, 4, 5 로 **4**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **조건 세우기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "부등식 $x - 4 < 3x \\le 2x + 5$를 만족하는 정수 x 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "x − 4 < 3x, 3x ≤ 2x + 5 로 나눠.",
+              "x > −2, x ≤ 5.",
+              "x > −2, x ≤ 5."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "−1 부터 5 까지 **7**개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "연립부등식 $\\begin{cases} x > 2 \\\\ x < a \\end{cases}$를 만족하는 정수 x 가 없을 때 a 의 최댓값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "2 < x < a 에 정수가 들어가지 않으려면?",
+              "a = 3 이면 2 < x < 3.",
+              "x = 3 이 들어가지 않아야 해."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "a ≤ 3 이면 2 < x < a 에 정수가 없어. 최댓값 **3**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "연속한 세 자연수의 합이 30 이상 36 미만일 때, 세 수 중 가장 큰 수의 최댓값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "세 수 n, n + 1, n + 2.",
+              "9 ≤ n < 11.",
+              "가장 작은 수 n: 30 ≤ 3n + 3 < 36."
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "9 ≤ n < 11 이라 n = 10 일 때 가장 큰 수 **12**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **문자가 있는 부등식**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "연립부등식 $\\begin{cases} 3x + 1 \\le a \\\\ x > -2 \\end{cases}$를 만족하는 정수 x 가 3 개일 때, 정수 a 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "x ≤ (a − 1)/3.",
+              "1 ≤ (a − 1)/3 < 2.",
+              "정수 −1, 0, 1 이 들어가야 해."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "x ≤ (a − 1)/3 에서 1 ≤ (a − 1)/3 < 2, 4 ≤ a < 7. 정수 a 는 4, 5, 6 으로 **3**개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "부등식 ax > 2 의 해가 x < −1 일 때 a 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -2,
+              "signed": true
+            },
+            "hints": [
+              "양수로 나누면 x > 2/a 가 돼.",
+              "음수로 나눴다는 뜻.",
+              "부등호 방향이 바뀌었으니 a < 0."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "a < 0 이면 x < 2/a 이고 2/a = −1, a = **−2**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "연립부등식 $\\begin{cases} 2x - 1 > x + a \\\\ 3x - 1 \\le 2x + 3 \\end{cases}$가 해를 갖게 하는 정수 a 의 최댓값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "둘째 식은 x ≤ 4.",
+              "a + 1 < 4.",
+              "x > a + 1, x ≤ 4."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "a + 1 < 4 이어야 해. a < 3 이므로 정수 a 의 최댓값 **2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "약 먹는 시간과 부등식",
+      "md": "약의 혈중 농도는 '효과가 나는 값 이상, 해가 되는 값 이하'로 유지해야 해. 의사와 약사는 이런 연립부등식으로 먹는 양과 간격을 정해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "범위 줄이기 놀이",
+      "md": "친구가 생각한 정수는 3 배 해서 1 을 빼면 10 보다 크고, 2 를 더하면 9 보다 작대. 어떤 수일까? 조건을 하나씩 더할 때마다 수직선 위 범위가 줄어드는 걸 확인해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-ineq-endpoint",
+      "description": "경계값을 해에 넣을지 뺄지 헷갈림",
+      "hint": "경계값을 원래 부등식에 직접 넣어 참인지 확인하게 한다."
+    },
+    {
+      "id": "hm-ineq-union",
+      "description": "공통부분 대신 두 해 사이의 구간을 답으로 고름",
+      "hint": "수직선에 두 해를 다른 색으로 그려 겹치는 곳만 칠하게 한다."
+    },
+    {
+      "id": "hm-ineq-flip",
+      "description": "음수로 나눌 때 부등호 방향을 바꾸지 않음",
+      "hint": "−2x > 4 같은 간단한 예로 x = −3 을 넣어 확인하게 한다."
+    },
+    {
+      "id": "hm-ineq-which",
+      "description": "구한 범위에서 묻는 값이 아닌 다른 값을 답함",
+      "hint": "무엇을 x 로 두었는지 문장 옆에 적게 한다."
+    }
+  ]
+}
