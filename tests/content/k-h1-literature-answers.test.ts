@@ -110,7 +110,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h1.literature.communication/g2-3": [
     "네 해석은 '혼자'라는 구절을 근거로 했구나.",
-    "하지만 나는 다음 연의 '불빛을 깔아 준다'를 보면 외로움보다 돌봄이 더 크다고 봐.",
+    "하지만 나는 다음 연의 '둥근 불빛을 한 장씩 깔아 준다'를 보면 외로움보다 돌봄이 더 크다고 봐.",
     "그래서 이 시는 외로움 속에서도 남을 돌보는 마음을 그렸다고 생각해."
   ],
   "k.h1.literature.communication/g3-1": [
@@ -120,7 +120,7 @@ const EXPECTED: Record<string, unknown> = {
     "창작 맥락을 알면 해석이 깊어질 수 있지만, 작품 속 표현과 함께 따져야 한다"
   ],
   "k.h1.literature.communication/g3-3": [
-    "'둥근 불빛을 깔아 준다'는 표현에서 남을 돌보는 마음이 느껴진다",
+    "'둥근 불빛을 한 장씩 깔아 준다'는 표현에서 남을 돌보는 마음이 느껴진다",
     "'아무도 고맙다 말하지 않아도'를 보면 보답을 바라지 않는 태도가 드러난다"
   ],
   "k.h1.literature.genre/c1": [
@@ -189,7 +189,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h1.literature.genre/a4": [
     "인물의 대사와 행동으로 사건을 직접 보여 준다",
-    "무대나 화면이라는 시간·공간의 제약을 받는다",
+    "공연이나 촬영을 위한 대본이라 무대·화면에 맞게 장면을 짠다",
     "지금 눈앞에서 일어나는 일처럼 보여 준다"
   ],
   "k.h1.literature.genre/a5": [
@@ -238,7 +238,7 @@ const EXPECTED: Record<string, unknown> = {
     "소리 내어 읽으며 대사와 지문을 다듬는다"
   ],
   "k.h1.literature.genre/g3-1": [
-    "배우가 연기할 행동과 장면의 때·곳을 밝히는 지문"
+    "장면 번호(S#)와 때·곳, 배우의 행동을 지시하는 지문"
   ],
   "k.h1.literature.genre/g3-2": [
     "밝은 꽃길 장면에 조용하고 쓸쓸한 음악을 겹쳐 겉과 속의 차이를 드러낸다"
@@ -456,8 +456,8 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h1.ut.literature/r1-12": [
     "작품을 읽고 나의 해석과 근거를 정리한다",
-    "토론에서 해석과 근거를 말한다",
-    "다른 친구의 해석을 듣고 내 생각을 다듬는다"
+    "토론에서 해석과 근거를 주고받는다",
+    "토론이 끝난 뒤 들은 해석을 떠올리며 내 생각을 다듬어 정리한다"
   ],
   "k.h1.ut.literature/r1-13": [
     "그림과 칸, 말풍선"
