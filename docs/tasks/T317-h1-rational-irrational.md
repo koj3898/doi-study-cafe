@@ -12,8 +12,8 @@
 | 노드 ID | 이름 | 선수 노드 | 영재·올림피아드 |
 | --- | --- | --- | --- |
 | m.h1.ri.ratexpr | 유리식과 유리함수 | m.h1.func.meaning, m.h1.poly.factor | 3층 |
-| m.h1.ri.irrational | 무리식과 무리함수 | ratexpr, m.h1.cir.transform | 3층 |
-| m.h1.ri.ratgraph | 유리함수의 그래프 | ratexpr, m.h1.cir.transform | 3층 + 🌟 4층 |
+| m.h1.ri.irrational | 무리식과 무리함수 | ratexpr, m.h1.cir.transform, m.h1.func.inverse | 3층 |
+| m.h1.ri.ratgraph | 유리함수의 그래프 | ratexpr, m.h1.cir.transform, m.h1.func.inverse | 3층 + 🌟 4층 |
 
 - 노드마다 개념·원리·실생활·응용·심화 3·3·3·5·2문항, 영재 3층 × 3문항(힌트 3개 이상, 풀이·사고력 태그), 흥미 카드 2장, 단원 전체 오개념 6개(노드에 연결, 전역 피드백 문장 포함).
 - 유리식과 유리함수: 두 다항식 A, B (B ≠ 0) 에 대하여 A/B 꼴로 나타낸 식을 유리식이라 한다. 유리식은 분수처럼 약분과 통분으로 계산하는데, 약분은 분자와 분모를 인수분해한 뒤 공통인수로만 한다. y = f(x) 에서 f(x) 가 x 에 대한 유리식이면 유리함수라 하고, 정의역이 따로 주어지지 않으면 분모를 0 으로 만들지 않는 실수 전체를 정의역으로 한다.

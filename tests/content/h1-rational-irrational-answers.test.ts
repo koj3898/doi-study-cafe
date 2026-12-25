@@ -117,7 +117,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ri.irrational/g1-2": 9,
   "m.h1.ri.irrational/g1-3": 3,
   "m.h1.ri.irrational/g2-1": [
-    9,
+    5,
     4
   ],
   "m.h1.ri.irrational/g2-2": 8,
@@ -125,9 +125,9 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ri.irrational/g3-1": -4,
   "m.h1.ri.irrational/g3-2": 2,
   "m.h1.ri.irrational/g3-3": 10,
-  "m.h1.ut.ratirr/r1-01": 3,
-  "m.h1.ut.ratirr/r1-02": 5,
-  "m.h1.ut.ratirr/r1-03": 4,
+  "m.h1.ut.ratirr/r1-01": 5,
+  "m.h1.ut.ratirr/r1-02": -5,
+  "m.h1.ut.ratirr/r1-03": 6,
   "m.h1.ut.ratirr/r1-04": 2,
   "m.h1.ut.ratirr/r1-05": [
     "제2사분면과 제4사분면"
@@ -136,13 +136,10 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.ratirr/r1-07": 17,
   "m.h1.ut.ratirr/r1-08": 4,
   "m.h1.ut.ratirr/r1-09": 6,
-  "m.h1.ut.ratirr/r1-10": 10,
-  "m.h1.ut.ratirr/r1-11": 6,
+  "m.h1.ut.ratirr/r1-10": 12,
+  "m.h1.ut.ratirr/r1-11": 3,
   "m.h1.ut.ratirr/r1-12": 3,
-  "m.h1.ut.ratirr/r1-13": [
-    15,
-    16
-  ],
+  "m.h1.ut.ratirr/r1-13": 14,
   "m.h1.ut.ratirr/r1-14": 8,
   "m.h1.ut.ratirr/r1-15": 13,
   "m.h1.ut.ratirr/r1-16": 7,
@@ -167,9 +164,9 @@ const EXPECTED: Record<string, unknown> = {
     6
   ],
   "m.h1.ut.ratirr/r1-25": 12,
-  "m.h1.ut.ratirr/r2-01": -4,
-  "m.h1.ut.ratirr/r2-02": 3,
-  "m.h1.ut.ratirr/r2-03": 5,
+  "m.h1.ut.ratirr/r2-01": -2,
+  "m.h1.ut.ratirr/r2-02": -3,
+  "m.h1.ut.ratirr/r2-03": 7,
   "m.h1.ut.ratirr/r2-04": 1,
   "m.h1.ut.ratirr/r2-05": [
     "제1사분면과 제3사분면"
@@ -179,12 +176,9 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.ratirr/r2-08": 13,
   "m.h1.ut.ratirr/r2-09": -2,
   "m.h1.ut.ratirr/r2-10": 3,
-  "m.h1.ut.ratirr/r2-11": 2,
+  "m.h1.ut.ratirr/r2-11": 3,
   "m.h1.ut.ratirr/r2-12": 9,
-  "m.h1.ut.ratirr/r2-13": [
-    29,
-    45
-  ],
+  "m.h1.ut.ratirr/r2-13": 19,
   "m.h1.ut.ratirr/r2-14": -13,
   "m.h1.ut.ratirr/r2-15": 4,
   "m.h1.ut.ratirr/r2-16": 7,
@@ -209,9 +203,9 @@ const EXPECTED: Record<string, unknown> = {
     3
   ],
   "m.h1.ut.ratirr/r2-25": 9,
-  "m.h1.ut.ratirr/r3-01": 4,
-  "m.h1.ut.ratirr/r3-02": -2,
-  "m.h1.ut.ratirr/r3-03": 7,
+  "m.h1.ut.ratirr/r3-01": 0,
+  "m.h1.ut.ratirr/r3-02": 2,
+  "m.h1.ut.ratirr/r3-03": 13,
   "m.h1.ut.ratirr/r3-04": 2,
   "m.h1.ut.ratirr/r3-05": [
     "제4사분면"
@@ -221,12 +215,9 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.ratirr/r3-08": -6,
   "m.h1.ut.ratirr/r3-09": -4,
   "m.h1.ut.ratirr/r3-10": 2,
-  "m.h1.ut.ratirr/r3-11": 6,
+  "m.h1.ut.ratirr/r3-11": 4,
   "m.h1.ut.ratirr/r3-12": 2,
-  "m.h1.ut.ratirr/r3-13": [
-    11,
-    26
-  ],
+  "m.h1.ut.ratirr/r3-13": 12,
   "m.h1.ut.ratirr/r3-14": 4,
   "m.h1.ut.ratirr/r3-15": 0,
   "m.h1.ut.ratirr/r3-16": 9,

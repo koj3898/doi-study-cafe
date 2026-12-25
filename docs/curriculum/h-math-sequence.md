@@ -172,5 +172,5 @@
 | # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
 | --- | --- | --- | --- | --- |
 | 1 | m.h1.ri.ratexpr | 유리식과 유리함수 | m.h1.func.meaning, m.h1.poly.factor | 10공수2-03-04 |
-| 2 | m.h1.ri.irrational | 무리식과 무리함수 | 1, m.h1.cir.transform | 10공수2-03-05 |
-| 3 | m.h1.ri.ratgraph | 유리함수의 그래프 (올림피아드 4층) | 1, m.h1.cir.transform | 10공수2-03-04 |
+| 2 | m.h1.ri.irrational | 무리식과 무리함수 | 1, m.h1.cir.transform, m.h1.func.inverse | 10공수2-03-05 |
+| 3 | m.h1.ri.ratgraph | 유리함수의 그래프 (올림피아드 4층) | 1, m.h1.cir.transform, m.h1.func.inverse | 10공수2-03-04 |
