@@ -99,7 +99,7 @@
 
 | # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
 | --- | --- | --- | --- | --- |
-| 1 | s.h1.cosmos.spectrum | 빛의 스펙트럼과 원소 | s.m2.wave.color, s.m2.star.bright | 10통과1-02-01 |
+| 1 | s.h1.cosmos.spectrum | 빛의 스펙트럼과 원소 | s.h1.basics.scale, s.m2.wave.color, s.m2.star.bright | 10통과1-02-01 |
 | 2 | s.h1.cosmos.bigbang | 빅뱅과 가벼운 원소 | 1, s.m2.star.universe | 10통과1-02-01 |
 | 3 | s.h1.cosmos.stars | 별에서 만들어지는 원소 (올림피아드 4층) | 2 | 10통과1-02-02 |
 | 4 | s.h1.cosmos.solar | 태양계와 생명의 재료 | 3, s.m1.solar.planets | 10통과1-02-02 |

@@ -11,7 +11,7 @@
 
 | 노드 ID | 이름 | 선수 노드 | 영재·올림피아드 |
 | --- | --- | --- | --- |
-| s.h1.cosmos.spectrum | 빛의 스펙트럼과 원소 | s.m2.wave.color, s.m2.star.bright | 3층 |
+| s.h1.cosmos.spectrum | 빛의 스펙트럼과 원소 | s.h1.basics.scale, s.m2.wave.color, s.m2.star.bright | 3층 |
 | s.h1.cosmos.bigbang | 빅뱅과 가벼운 원소 | spectrum, s.m2.star.universe | 3층 |
 | s.h1.cosmos.stars | 별에서 만들어지는 원소 | bigbang | 3층 + 🌟 4층 |
 | s.h1.cosmos.solar | 태양계와 생명의 재료 | stars, s.m1.solar.planets | 3층 |
