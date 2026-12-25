@@ -60,3 +60,11 @@
 | 1 | m.h1.poly.arrange | 다항식의 정리와 덧셈·뺄셈 | m.m3.poly.identities | 10공수1-01-01 |
 | 2 | m.h1.poly.multiply | 다항식의 곱셈과 곱셈 공식의 변형 | 1, m.m3.poly.identities | 10공수1-01-01 |
 | 3 | m.h1.poly.divide | 다항식의 나눗셈 (올림피아드 4층) | 2 | 10공수1-01-01 |
+
+### 고1 2단원 나머지정리와 인수분해 (T304)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | m.h1.poly.identity | 항등식과 미정계수법 | m.h1.poly.divide | 10공수1-01-02 |
+| 2 | m.h1.poly.remainder | 나머지정리와 인수정리 | 1 | 10공수1-01-02 |
+| 3 | m.h1.poly.factor | 인수분해 (올림피아드 4층) | 2, m.m3.poly.factor | 10공수1-01-03 |
