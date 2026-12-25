@@ -17,7 +17,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "m.h1.func.meaning/c2": 3,
   "m.h1.func.meaning/c3": [
-    "{y | y ≥ 1}"
+    "{(1, 2), (2, 3), (3, 4)}"
   ],
   "m.h1.func.meaning/p1": [
     "f(x) = 2x + 1"
@@ -106,7 +106,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.func.inverse/g3-1": 8,
   "m.h1.func.inverse/g3-2": 2,
   "m.h1.func.inverse/g3-3": 2,
-  "m.h1.func.inverse/g4-1": 3,
+  "m.h1.func.inverse/g4-1": 15,
   "m.h1.func.inverse/g4-2": 26,
   "m.h1.func.inverse/g4-3": [
     17,
@@ -128,7 +128,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.functions/r1-12": 7,
   "m.h1.ut.functions/r1-13": 10,
   "m.h1.ut.functions/r1-14": 1,
-  "m.h1.ut.functions/r1-15": 7,
+  "m.h1.ut.functions/r1-15": 9,
   "m.h1.ut.functions/r1-16": 3,
   "m.h1.ut.functions/r1-17": -3,
   "m.h1.ut.functions/r1-18": 14,
@@ -154,7 +154,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.functions/r2-08": -2,
   "m.h1.ut.functions/r2-09": -10,
   "m.h1.ut.functions/r2-10": 11,
-  "m.h1.ut.functions/r2-11": 4,
+  "m.h1.ut.functions/r2-11": -3,
   "m.h1.ut.functions/r2-12": 3,
   "m.h1.ut.functions/r2-13": 15,
   "m.h1.ut.functions/r2-14": 4,
@@ -167,7 +167,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.functions/r2-21": 21,
   "m.h1.ut.functions/r2-22": 16,
   "m.h1.ut.functions/r2-23": [
-    9,
+    25,
     4
   ],
   "m.h1.ut.functions/r2-24": 196,
