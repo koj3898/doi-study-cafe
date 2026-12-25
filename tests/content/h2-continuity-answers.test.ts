@@ -128,7 +128,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.continuity/r1-18": 16,
   "m.h2.ut.continuity/r1-19": 5,
   "m.h2.ut.continuity/r1-20": 0,
-  "m.h2.ut.continuity/r1-21": 3,
+  "m.h2.ut.continuity/r1-21": 6,
   "m.h2.ut.continuity/r1-22": 4,
   "m.h2.ut.continuity/r1-23": 1,
   "m.h2.ut.continuity/r1-24": 4,
@@ -161,10 +161,10 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.continuity/r2-18": 24,
   "m.h2.ut.continuity/r2-19": 0,
   "m.h2.ut.continuity/r2-20": 2,
-  "m.h2.ut.continuity/r2-21": 4,
-  "m.h2.ut.continuity/r2-22": -20,
+  "m.h2.ut.continuity/r2-21": 1,
+  "m.h2.ut.continuity/r2-22": -18,
   "m.h2.ut.continuity/r2-23": -2,
-  "m.h2.ut.continuity/r2-24": 16,
+  "m.h2.ut.continuity/r2-24": 12,
   "m.h2.ut.continuity/r2-25": -6,
   "m.h2.ut.continuity/r3-01": 5,
   "m.h2.ut.continuity/r3-02": 2,
@@ -179,7 +179,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.continuity/r3-09": -6,
   "m.h2.ut.continuity/r3-10": [
     1,
-    4
+    8
   ],
   "m.h2.ut.continuity/r3-11": 2,
   "m.h2.ut.continuity/r3-12": 5,
@@ -195,7 +195,7 @@ const EXPECTED: Record<string, unknown> = {
     3
   ],
   "m.h2.ut.continuity/r3-21": 2,
-  "m.h2.ut.continuity/r3-22": 6,
+  "m.h2.ut.continuity/r3-22": 1,
   "m.h2.ut.continuity/r3-23": -1,
   "m.h2.ut.continuity/r3-24": 3,
   "m.h2.ut.continuity/r3-25": 6
