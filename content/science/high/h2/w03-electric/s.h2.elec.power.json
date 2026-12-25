@@ -1,0 +1,1441 @@
+{
+  "id": "s.h2.elec.power",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "motion-energy",
+  "title": "저항의 연결과 소비 전력",
+  "summary": "저항을 직렬로 연결하면 전체 저항은 각 저항의 합이고 전류가 같아. 병렬로 연결하면 전체 저항이 가장 작은 저항보다도 작아지고 전압이 같아. 소비 전력은 전압 × 전류 = 전류² × 저항 = 전압² ÷ 저항이고, 전력량은 소비 전력 × 시간이야. 직렬에서는 저항이 큰 쪽이, 병렬에서는 저항이 작은 쪽이 전력을 더 많이 소비해.",
+  "prerequisites": [
+    "s.h2.elec.potential",
+    "s.m2.elec.ohm"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**저항의 직렬과 병렬 연결**\n\n- **직렬**: 전류가 흐르는 길이 하나라서 모든 저항에 **같은 전류**가 흘러. 전체 저항 = 각 저항의 합.\n- **병렬**: 길이 여러 갈래라서 모든 저항에 **같은 전압**이 걸려. 전체 저항의 역수 = 각 저항 역수의 합. 두 저항이면 전체 저항 = 곱 ÷ 합.\n\n병렬로 연결할수록 전체 저항은 작아져."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "저항의 직렬 연결과 병렬 연결. 직렬은 두 저항이 한 줄로 이어져 있고, 병렬은 두 갈래로 나뉘어 이어져 있다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 70,
+                "x2": 380,
+                "y2": 70,
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 230,
+                "x2": 380,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 70,
+                "x2": 100,
+                "y2": 130,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 170,
+                "x2": 100,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 90,
+                "y": 130,
+                "w": 20,
+                "h": 40,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 150,
+                "text": "전원",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 380,
+                "y1": 70,
+                "x2": 380,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 60,
+                "w": 50,
+                "h": 20,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 270,
+                "y": 60,
+                "w": 50,
+                "h": 20,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 275,
+                "text": "직렬: 전류가 같다",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 70,
+                "x2": 380,
+                "y2": 70,
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 70,
+                "x2": 240,
+                "y2": 130,
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 170,
+                "x2": 240,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 230,
+                "y": 130,
+                "w": 20,
+                "h": 40,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 380,
+                "y1": 70,
+                "x2": 380,
+                "y2": 130,
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 380,
+                "y1": 170,
+                "x2": 380,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 370,
+                "y": 130,
+                "w": 20,
+                "h": 40,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 275,
+                "text": "병렬: 전압이 같다",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "직렬",
+              "병렬"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "3 Ω과 6 Ω 저항을 직렬로 연결한 전체 저항은 몇 Ω일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "직렬은 더해.",
+            "3 + 6"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "rp-series-parallel"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "3 Ω과 6 Ω 저항을 병렬로 연결한 전체 저항은 몇 Ω일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "두 저항의 곱 ÷ 합",
+            "18 ÷ 9"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9,
+              "misconception": "rp-series-parallel"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "가정의 전기 기구들을 병렬로 연결하는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "모든 기구에 같은 전압이 걸리고 하나를 꺼도 나머지가 작동해서",
+              "전체 저항이 커져 안전해서",
+              "모든 기구에 흐르는 전류가 같아서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "병렬에서 같은 것은?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "rp-home"
+            },
+            {
+              "value": 2,
+              "misconception": "rp-home"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**소비 전력과 전력량**: 전기 기구가 1초 동안 쓰는 전기 에너지가 **소비 전력**(W)이야.\n\n소비 전력 = 전압 × 전류 = 전류² × 저항 = 전압² ÷ 저항\n\n쓴 전기 에너지의 양인 **전력량**은 소비 전력 × 사용 시간(Wh, kWh)이야. 직렬에서는 전류가 같아 **저항이 큰 쪽**이, 병렬에서는 전압이 같아 **저항이 작은 쪽**이 전력을 더 많이 소비해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "2옴과 4옴 저항을 12볼트 전원에 직렬로 연결한 회로. 저항이 큰 4옴 쪽이 전력을 더 많이 소비한다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 70,
+                "w": 360,
+                "h": 160,
+                "fill": "none",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 50,
+                "y": 130,
+                "w": 20,
+                "h": 40,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 150,
+                "text": "12 V",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "rect",
+                "x": 150,
+                "y": 60,
+                "w": 50,
+                "h": 20,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 175,
+                "y": 45,
+                "text": "2 Ω",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 290,
+                "y": 60,
+                "w": 50,
+                "h": 20,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 315,
+                "y": 45,
+                "text": "4 Ω",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 265,
+                "text": "직렬: 저항이 큰 쪽이 전력이 크다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "220 V에서 2 A의 전류가 흐르는 전기 기구의 소비 전력은 몇 W일까?",
+          "answer": {
+            "kind": "number",
+            "value": 440
+          },
+          "hints": [
+            "전압 × 전류",
+            "220 × 2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 110,
+              "misconception": "rp-power"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "같은 전원에 2 Ω과 4 Ω 저항을 병렬로 연결하면 소비 전력이 더 큰 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "4 Ω 저항",
+              "2 Ω 저항",
+              "둘이 같다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "병렬은 전압이 같아. 전압² ÷ 저항"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rp-which"
+            },
+            {
+              "value": 2,
+              "misconception": "rp-which"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "직렬로 연결하면 저항이 큰 전구가 더 밝고, 병렬로 연결하면 저항이 작은 전구가 더 밝은 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "직렬은 전류가 같아 전류² × 저항으로 비교했나요?",
+              "병렬은 전압이 같아 전압² ÷ 저항으로 비교했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 우리 집 전기 기구**: 기구마다 소비 전력과 쓰는 시간이 달라(가상 자료). 전력량을 구할 때는 둘을 곱해."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "기구별 하루 사용",
+            "headers": [
+              "기구",
+              "소비 전력",
+              "하루 사용 시간"
+            ],
+            "rows": [
+              [
+                "LED 전등",
+                "10 W",
+                "5시간"
+              ],
+              [
+                "선풍기",
+                "50 W",
+                "4시간"
+              ],
+              [
+                "전자레인지",
+                "1000 W",
+                "0.5시간"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "멀티탭에 꽂은 여러 기구. 꽂은 기구가 많을수록 멀티탭 전선에 흐르는 전체 전류가 커져 열이 난다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 180,
+                "w": 300,
+                "h": 50,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 100,
+                "cy": 205,
+                "r": 10,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 160,
+                "cy": 205,
+                "r": 10,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 220,
+                "cy": 205,
+                "r": 10,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 280,
+                "cy": 205,
+                "r": 10,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 340,
+                "cy": 205,
+                "r": 10,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 360,
+                "y1": 205,
+                "x2": 440,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 180,
+                "x2": 80,
+                "y2": 90,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 160,
+                "y1": 180,
+                "x2": 130,
+                "y2": 90,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 220,
+                "y1": 180,
+                "x2": 180,
+                "y2": 90,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 280,
+                "y1": 180,
+                "x2": 230,
+                "y2": 90,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 340,
+                "y1": 180,
+                "x2": 280,
+                "y2": 90,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "꽂을수록 전선의 전체 전류가 커진다",
+                "size": 19
+              },
+              {
+                "kind": "icon",
+                "x": 420,
+                "y": 110,
+                "char": "🔥",
+                "size": 30
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "소비 전력 1000 W인 전자레인지를 하루 0.5시간 쓰면 하루 전력량은 몇 Wh일까?",
+          "answer": {
+            "kind": "number",
+            "value": 500
+          },
+          "hints": [
+            "소비 전력 × 시간",
+            "1000 × 0.5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2000,
+              "misconception": "rp-energy"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "소비 전력 50 W인 선풍기를 하루 4시간씩 30일 쓰면 전력량은 몇 kWh일까? (1 kWh = 1000 Wh)",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "50 × 4 × 30 = 6000 Wh",
+            "6000 ÷ 1000"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6000,
+              "misconception": "rp-energy"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "멀티탭 하나에 소비 전력이 큰 기구를 여러 개 꽂아 쓰면 위험한 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "기구를 꽂을수록 전체 전압이 높아져서",
+              "기구를 꽂을수록 전체 저항이 커져서",
+              "병렬로 연결된 기구가 늘수록 멀티탭 전선에 흐르는 전체 전류가 커져 열이 많이 나서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "병렬 연결이 늘면 전체 저항과 전류는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rp-home"
+            },
+            {
+              "value": 1,
+              "misconception": "rp-series-parallel"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 회로에서 전력 따지기**: 회로 문제는 차례로 풀어.\n\n1. 전체 저항을 구한다.\n2. 전체 전류 = 전원 전압 ÷ 전체 저항.\n3. 각 저항의 전류나 전압을 구해 소비 전력을 계산한다."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "기구별 소비 전력 막대. LED 전등 10와트, 선풍기 50와트, 전자레인지 1000와트이다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 100,
+                "y": 242,
+                "w": 60,
+                "h": 8,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 275,
+                "text": "LED 전등",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 230,
+                "text": "10 W",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 220,
+                "y": 240,
+                "w": 60,
+                "h": 10,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 275,
+                "text": "선풍기",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 228,
+                "text": "50 W",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 340,
+                "y": 60,
+                "w": 60,
+                "h": 190,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 275,
+                "text": "전자레인지",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 48,
+                "text": "1000 W",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "12 V 전원에 2 Ω과 4 Ω 저항을 직렬로 연결했어. 회로에 흐르는 전류는 몇 A일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "전체 저항 6 Ω",
+            "12 ÷ 6"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9,
+              "misconception": "rp-series-parallel"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "12 V 전원에 2 Ω과 4 Ω 저항을 직렬로 연결했어. 4 Ω 저항의 소비 전력은 몇 W일까?",
+          "answer": {
+            "kind": "number",
+            "value": 16
+          },
+          "hints": [
+            "전류 2 A",
+            "전류² × 저항 = 4 × 4"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 36,
+              "misconception": "rp-which"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "12 V 전원에 3 Ω과 6 Ω 저항을 병렬로 연결했어. 회로 전체의 소비 전력은 몇 W일까?",
+          "answer": {
+            "kind": "number",
+            "value": 72
+          },
+          "hints": [
+            "각각 전압² ÷ 저항",
+            "48 + 24"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 16,
+              "misconception": "rp-series-parallel"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "220 V에서 소비 전력이 1100 W인 전기 주전자의 저항은 몇 Ω일까?",
+          "answer": {
+            "kind": "number",
+            "value": 44
+          },
+          "hints": [
+            "저항 = 전압² ÷ 소비 전력",
+            "48400 ÷ 1100"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "rp-power"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "같은 220 V에 연결하는 전기 난로를 저항이 더 작은 것으로 바꾸면 소비 전력은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "커진다",
+              "작아진다",
+              "변하지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "전압이 같으면 전압² ÷ 저항"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "rp-which"
+            },
+            {
+              "value": 2,
+              "misconception": "rp-which"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "우리 집 한 달 전기 사용량을 줄이는 계획을 세우고, 기구별 소비 전력과 사용 시간을 근거로 효과를 계산해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "소비 전력 × 시간으로 전력량을 계산했나요?",
+              "줄일 수 있는 기구를 골라 근거를 댔나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "전구 두 개와 스위치로 '하나를 꺼도 다른 하나는 켜져 있는' 회로를 설계하고 그림으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "병렬 연결을 썼나요?",
+              "스위치를 어디에 두었는지 설명했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 같은 전원에 같은 전구 두 개를 직렬로 연결하면 전체 저항이 커서 전체 소비 전력이 작고, 병렬로 연결하면 전체 저항이 작아 전체 소비 전력이 커. 전기 요금은 쓴 전력량(kWh)에 따라 매겨져."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "직렬과 병렬의 전체 소비 전력 막대. 같은 전원에 같은 두 전구를 연결할 때 병렬의 막대가 직렬의 4배이다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 110,
+                "y": 205,
+                "w": 60,
+                "h": 45,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 310,
+                "y": 70,
+                "w": 60,
+                "h": 180,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 140,
+                "y": 195,
+                "text": "1",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 340,
+                "y": 60,
+                "text": "4배",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 140,
+                "y": 275,
+                "text": "직렬",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 340,
+                "y": 275,
+                "text": "병렬",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "같은 전원, 같은 두 전구의 전체 소비 전력",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "같은 전원에 연결한 같은 전구 두 개를 직렬에서 병렬로 바꾸면 전체 소비 전력은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "작아진다",
+              "커진다",
+              "변하지 않는다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "전체 저항이 어떻게 변할까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rp-series-parallel"
+            },
+            {
+              "value": 2,
+              "misconception": "rp-series-parallel"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "소비 전력 2000 W인 에어컨을 하루 5시간씩 30일 쓸 때 전기 요금은 몇 원일까? (1 kWh당 150원이라고 가정)",
+          "answer": {
+            "kind": "number",
+            "value": 45000
+          },
+          "hints": [
+            "전력량 2000 × 5 × 30 = 300000 Wh = 300 kWh",
+            "300 × 150"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 45000000,
+              "misconception": "rp-energy"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "문어발 멀티탭이 위험한 까닭",
+      "md": "멀티탭에 꽂은 기구들은 서로 병렬로 연결돼. 기구를 하나 더 꽂을 때마다 전체 저항은 작아지고, 멀티탭과 벽 콘센트를 잇는 전선에 흐르는 전체 전류는 커져. 전선에서 나는 열은 전류의 제곱에 비례해서 커지기 때문에, 전기난로와 전기밥솥처럼 소비 전력이 큰 기구를 한 멀티탭에 여러 개 꽂으면 전선이 뜨거워져 불이 날 수 있어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "건물의 전기를 설계하는 전기 설비 설계자",
+      "md": "전기 설비 설계자는 새 건물에 들어갈 조명, 냉난방기, 엘리베이터의 소비 전력을 모두 더해 필요한 전기의 양을 계산해. 방마다 회로를 나누고, 각 회로에 흐를 전류에 맞춰 전선의 굵기와 차단기의 크기를 정해. 저항의 연결과 소비 전력 계산이 매일 쓰는 도구야.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "rp-series-parallel",
+      "description": "직렬과 병렬의 전체 저항 계산이나 성질을 서로 바꿔 생각함",
+      "hint": "직렬은 전류가 같고 저항을 더하며, 병렬은 전압이 같고 전체 저항이 작아진다는 것을 회로도로 비교하게 한다."
+    },
+    {
+      "id": "rp-home",
+      "description": "가정의 전기 기구가 직렬로 연결되어 있다고 생각하거나 병렬의 장점을 모름",
+      "hint": "콘센트마다 220 V가 걸리고 하나를 꺼도 나머지가 켜지는 까닭을 병렬로 설명하게 한다."
+    },
+    {
+      "id": "rp-power",
+      "description": "소비 전력을 전압 ÷ 전류 등으로 잘못 계산함",
+      "hint": "소비 전력 = 전압 × 전류를 단위(W = V × A)로 확인하게 한다."
+    },
+    {
+      "id": "rp-which",
+      "description": "직렬·병렬에서 어느 저항이 전력을 더 많이 소비하는지 혼동함",
+      "hint": "직렬은 전류² × 저항, 병렬은 전압² ÷ 저항으로 비교하게 한다."
+    },
+    {
+      "id": "rp-energy",
+      "description": "전력량을 계산할 때 시간을 곱하지 않거나 단위(Wh, kWh)를 혼동함",
+      "hint": "전력량 = 소비 전력 × 시간, 1 kWh = 1000 Wh를 표로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **저항과 전력 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "2 Ω, 3 Ω, 5 Ω 저항을 직렬로 연결한 전체 저항은 몇 Ω일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "직렬은 더하기",
+              "2 + 3 + 5",
+              "단위 Ω"
+            ],
+            "solution": "2 + 3 + 5 = **10** Ω이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "6 V에서 0.5 A가 흐르는 전구의 소비 전력은 몇 W일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "소비 전력 = 전압 × 전류",
+              "6 × 0.5",
+              "단위 W"
+            ],
+            "solution": "6 × 0.5 = **3** W야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "직렬로 연결된 저항들에서 모두 같은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "전압",
+                "소비 전력",
+                "전류"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "직렬은 길이 하나",
+              "모든 곳에 같은 양이 흐른다",
+              "전류"
+            ],
+            "solution": "**전류**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **전력과 전력량**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "4 Ω 저항 두 개를 병렬로 연결한 전체 저항은 몇 Ω일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "곱 ÷ 합",
+              "16 ÷ 8",
+              "같은 저항 2개면 절반"
+            ],
+            "solution": "16 ÷ 8 = **2** Ω이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "소비 전력 40 W인 전등 5개를 하루 6시간 켜면 하루 전력량은 몇 Wh일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1200
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전등 하나 40 × 6 = 240 Wh",
+              "5개",
+              "240 × 5"
+            ],
+            "solution": "240 × 5 = **1200** Wh야."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "저항 10 Ω에 2 A의 전류가 흐를 때 소비 전력은 몇 W일까?",
+            "answer": {
+              "kind": "number",
+              "value": 40
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전류² × 저항",
+              "2 × 2 × 10",
+              "단위 W"
+            ],
+            "solution": "4 × 10 = **40** W야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **섞인 회로**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "6 Ω 저항과, 3 Ω과 6 Ω을 병렬로 연결한 부분을 직렬로 이어 16 V 전원에 연결했어. 전체 전류는 몇 A일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "병렬 부분 3 × 6 ÷ 9 = 2 Ω",
+              "전체 6 + 2 = 8 Ω",
+              "16 ÷ 8"
+            ],
+            "solution": "16 ÷ 8 = **2** A야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "같은 전원에 저항이 같은 전구 A, B를 직렬로 연결했다가 병렬로 바꾸면 전구 A의 밝기는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "밝아진다",
+                "어두워진다",
+                "변하지 않는다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "직렬: A에 걸린 전압은 전원의 절반",
+              "병렬: A에 전원 전압 그대로",
+              "전력은 전압²에 비례 → 4배"
+            ],
+            "solution": "**밝아져.** 전력이 4배가 돼."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "220 V용 1100 W 전열기를 110 V에 연결하면 소비 전력은 몇 W가 될까? (저항은 변하지 않는다고 가정)",
+            "answer": {
+              "kind": "number",
+              "value": 275
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "저항 일정",
+              "전력은 전압²에 비례",
+              "1100 × (1/2)²"
+            ],
+            "solution": "1100 ÷ 4 = **275** W야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 **올림피아드: 회로 설계**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "12 V 전원에 6 Ω 저항 3개를 모두 써서 전체 소비 전력이 가장 크도록 연결하면 전체 소비 전력은 몇 W일까?",
+            "answer": {
+              "kind": "number",
+              "value": 72
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전체 저항이 가장 작을 때 전력 최대",
+              "모두 병렬 6 ÷ 3 = 2 Ω",
+              "144 ÷ 2"
+            ],
+            "solution": "144 ÷ 2 = **72** W야."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "12 V 전원에 6 Ω 저항 3개를 모두 써서 전체 소비 전력이 가장 작도록 연결하면 전체 소비 전력은 몇 W일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전체 저항이 가장 클 때 전력 최소",
+              "모두 직렬 18 Ω",
+              "144 ÷ 18"
+            ],
+            "solution": "144 ÷ 18 = **8** W야."
+          },
+          {
+            "id": "g4-3",
+            "type": "choice",
+            "prompt": "전구 A(저항 4 Ω)와 전구 B(저항 12 Ω)를 직렬로 연결해 전원에 이으면 두 전구의 소비 전력 관계는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "A가 B의 3배",
+                "B가 A의 3배",
+                "둘이 같다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "직렬은 전류가 같다",
+              "전력 = 전류² × 저항",
+              "12 ÷ 4 = 3"
+            ],
+            "solution": "**B가 A의 3배**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

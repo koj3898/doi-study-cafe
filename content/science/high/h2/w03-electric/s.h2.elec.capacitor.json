@@ -1,0 +1,1279 @@
+{
+  "id": "s.h2.elec.capacitor",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "motion-energy",
+  "title": "축전기와 센서",
+  "summary": "축전기는 두 도체판을 떨어뜨려 마주 놓은 장치로, 전압을 걸면 두 판에 크기가 같고 종류가 반대인 전하가 저장돼. 저장되는 전하량은 전기 용량 × 전압이고, 평행판 축전기의 전기 용량은 판이 넓을수록, 간격이 좁을수록 커. 저장된 전기 에너지는 ½ × 전하량 × 전압이고, 터치스크린, 키보드, 마이크, 가속도 센서는 전기 용량의 변화를 신호로 써.",
+  "prerequisites": [
+    "s.h2.elec.power",
+    "s.h1.bonding.electric"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**축전기와 전기 용량**: 두 금속판을 조금 떨어뜨려 마주 놓고 전원에 이으면, 한 판에는 양(+)전하, 다른 판에는 같은 양의 음(−)전하가 모여. 이렇게 전하를 저장하는 장치가 **축전기**야.\n\n저장된 전하량 (C) = 전기 용량 (F) × 전압 (V)\n\n같은 전압에서 전하를 많이 저장할수록 **전기 용량**이 커."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "축전기 충전. 전원을 이으면 두 금속판에 양전하와 음전하가 같은 양씩 모인다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 160,
+                "y": 60,
+                "w": 20,
+                "h": 180,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 60,
+                "w": 20,
+                "h": 180,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 240,
+                "x2": 170,
+                "y2": 270,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 310,
+                "y1": 240,
+                "x2": 310,
+                "y2": 270,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 270,
+                "x2": 220,
+                "y2": 270,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 260,
+                "y1": 270,
+                "x2": 310,
+                "y2": 270,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 220,
+                "y": 255,
+                "w": 40,
+                "h": 30,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 193,
+                "y": 90,
+                "text": "+",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 287,
+                "y": 90,
+                "text": "-",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 193,
+                "y": 130,
+                "text": "+",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 287,
+                "y": 130,
+                "text": "-",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 193,
+                "y": 170,
+                "text": "+",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 287,
+                "y": 170,
+                "text": "-",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 193,
+                "y": 210,
+                "text": "+",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 287,
+                "y": 210,
+                "text": "-",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "전원을 잇기 전",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "두 판에 반대 전하가 모인다",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "잇기 전",
+              "충전"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "전기 용량 0.002 F인 축전기에 10 V의 전압을 걸면 저장되는 전하량은 몇 C일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.02
+          },
+          "hints": [
+            "전하량 = 전기 용량 × 전압",
+            "0.002 × 10"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.0002,
+              "misconception": "cp-def"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "충전된 축전기의 두 판에 저장되는 전하는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "같은 종류의 전하",
+              "한쪽 판에만 모인 전하",
+              "크기가 같고 종류가 반대인 전하"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "한 판에 + 가 모이면 다른 판은?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cp-charge"
+            },
+            {
+              "value": 1,
+              "misconception": "cp-charge"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "어떤 축전기에 6 V를 걸었더니 전하량 0.03 C가 저장되었다면 전기 용량은 몇 F일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.005
+          },
+          "hints": [
+            "전기 용량 = 전하량 ÷ 전압",
+            "0.03 ÷ 6"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.18,
+              "misconception": "cp-def"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**전기 용량을 정하는 것과 저장 에너지**: 평행판 축전기의 전기 용량은\n\n- 판의 넓이가 **넓을수록** 커지고\n- 두 판 사이 간격이 **좁을수록** 커지며\n- 판 사이에 절연체(유전체)를 넣으면 커져.\n\n축전기에 저장된 전기 에너지는 ½ × 전하량 × 전압 = ½ × 전기 용량 × 전압²이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "판의 넓이와 간격. 판이 넓고 간격이 좁은 축전기가 보통 축전기보다 전기 용량이 크다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 80,
+                "y": 80,
+                "w": 20,
+                "h": 140,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 80,
+                "w": 20,
+                "h": 140,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 250,
+                "text": "보통",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 280,
+                "y": 50,
+                "w": 20,
+                "h": 200,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 320,
+                "y": 50,
+                "w": 20,
+                "h": 200,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 310,
+                "y": 280,
+                "text": "넓고 가깝게",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 25,
+                "text": "판이 넓고 간격이 좁을수록 전기 용량이 크다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "평행판 축전기의 두 판 사이 간격을 좁히면 전기 용량은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "커진다",
+              "작아진다",
+              "변하지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "간격이 좁을수록?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "cp-geometry"
+            },
+            {
+              "value": 2,
+              "misconception": "cp-geometry"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "전기 용량 0.01 F인 축전기에 20 V를 걸었을 때 저장된 전기 에너지는 몇 J일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "½ × 전기 용량 × 전압²",
+            "½ × 0.01 × 400"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "cp-energy"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "판이 넓고 간격이 좁은 축전기가 같은 전압에서 전하를 더 많이 저장하는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "판이 넓으면 전하가 모일 자리가 많다고 썼나요?",
+              "간격이 좁으면 반대 전하가 더 세게 당겨 많이 모인다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 축전기(콘덴서라고도 해)가 숨은 제품**: 정전식 **터치스크린**은 손가락이 닿은 곳의 전기 용량 변화를 감지해 위치를 알아내. 축전기식 **키보드**는 키를 누를 때 판 간격이 좁아져 전기 용량이 커지는 것을 신호로 써. **카메라 플래시**는 축전기에 모아 둔 에너지를 한꺼번에 내보내 짧고 강한 빛을 내."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "정전식 터치스크린. 손가락이 화면에 닿은 곳의 전기 용량이 바뀌어 위치를 알아낸다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 20,
+                "w": 200,
+                "h": 230,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 160,
+                "y": 40,
+                "w": 160,
+                "h": 190,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 260,
+                "cy": 135,
+                "rx": 22,
+                "ry": 40,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 260,
+                "cy": 135,
+                "r": 40,
+                "fill": "none",
+                "stroke": "orange",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 280,
+                "text": "손가락이 닿은 곳의 전기 용량 변화",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "정전식 터치스크린이 손가락이 닿은 위치를 알아내는 원리는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "손가락 무게로 눌린 곳을 감지한다",
+              "손가락이 닿은 곳의 전기 용량이 변하는 것을 감지한다",
+              "손가락의 온도를 감지한다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "손가락은 전기가 통하는 물체야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cp-sensor"
+            },
+            {
+              "value": 2,
+              "misconception": "cp-sensor"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "축전기식 키보드에서 눌렀던 키를 놓으면 두 판 사이 간격이 다시 넓어져. 이때 전기 용량은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "커진다",
+              "변하지 않는다",
+              "작아진다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "간격과 전기 용량의 관계"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cp-geometry"
+            },
+            {
+              "value": 1,
+              "misconception": "cp-geometry"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "카메라 플래시가 아주 짧은 순간 강한 빛을 낼 수 있는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "축전기에 모아 둔 전기 에너지를 한꺼번에 내보내서",
+              "전지가 스스로 강한 빛을 내서",
+              "카메라가 빛을 미리 저장해 두어서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "모았다가 한꺼번에"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "cp-energy"
+            },
+            {
+              "value": 2,
+              "misconception": "cp-energy"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 눌림을 신호로 바꾸기**: 축전기의 판 간격이나 겹친 넓이가 바뀌면 전기 용량이 바뀌고, 같은 전압에서 저장된 전하량도 바뀌어. 이 변화를 재면 누름, 떨림, 기울기 같은 움직임을 전기 신호로 바꿀 수 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "축전기식 키보드. 키를 누르면 아래 두 판의 간격이 좁아져 전기 용량이 커진다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 120,
+                "y": 60,
+                "w": 120,
+                "h": 30,
+                "fill": "light",
+                "stroke": "ink",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 120,
+                "y": 200,
+                "w": 120,
+                "h": 20,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 120,
+                "y": 130,
+                "w": 120,
+                "h": 10,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 120,
+                "y": 180,
+                "w": 120,
+                "h": 10,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 90,
+                "x2": 180,
+                "y2": 130,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 90,
+                "x2": 180,
+                "y2": 180,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 150,
+                "text": "간격이 넓다",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 150,
+                "text": "간격 좁음: 용량 큼",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "누르기 전",
+              "누름"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "평행판 축전기의 판 넓이를 2배로 하고 간격을 절반으로 하면 전기 용량은 몇 배가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "넓이 2배 → 2배",
+            "간격 절반 → 2배"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "cp-geometry"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "전기 용량 0.004 F인 축전기를 50 V로 충전했을 때 저장된 에너지는 몇 J일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "½ × 0.004 × 2500",
+            "단위 J"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "cp-energy"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "전기 용량이 일정한 축전기의 전압을 3배로 높이면 저장 에너지는 몇 배가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "에너지는 전압²에 비례",
+            "3 × 3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "cp-energy"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "콘덴서 마이크에서 소리가 전기 신호로 바뀌는 원리는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "소리가 전기를 직접 만들어서",
+              "소리에 진동판이 떨려 판 사이 간격과 전기 용량이 변해서",
+              "소리가 자석을 움직여서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "진동판은 축전기의 한 판이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cp-sensor"
+            },
+            {
+              "value": 2,
+              "misconception": "cp-sensor"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "전기 용량 0.003 F인 축전기에 전하량 0.06 C가 저장되어 있다면 두 판 사이 전압은 몇 V일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "전압 = 전하량 ÷ 전기 용량",
+            "0.06 ÷ 0.003"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.00018,
+              "misconception": "cp-def"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "알루미늄 포일과 종이로 누르면 신호가 바뀌는 '축전기 버튼'을 설계하고, 누를 때 무엇이 바뀌는지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "두 도체판과 절연체를 넣었나요?",
+              "누르면 간격이 좁아져 전기 용량이 커진다고 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "장갑을 낀 손으로 정전식 터치스크린이 잘 작동하지 않는 까닭을 설명하고, 장갑을 끼고도 쓸 수 있는 방법을 제안해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "장갑이 전기를 잘 통하지 않는다는 점을 썼나요?",
+              "전기가 통하는 실이나 펜 같은 해결책을 냈나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 축전기는 전하를 아주 빠르게 저장하고 내보낼 수 있지만, 전지보다 저장하는 에너지 양은 적어. 그래서 순간적으로 큰 에너지가 필요한 곳에 알맞아. 축전기를 병렬로 연결하면 판의 넓이가 늘어난 것과 같아서 전체 전기 용량은 각 용량의 합이 돼."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "카메라 플래시. 축전기에 모은 에너지를 한꺼번에 내보내 플래시가 번쩍 빛난다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 100,
+                "y": 110,
+                "w": 280,
+                "h": 120,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 170,
+                "r": 40,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 85,
+                "w": 60,
+                "h": 25,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 80,
+                "x2": 330,
+                "y2": 30,
+                "stroke": "orange",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 345,
+                "y1": 80,
+                "x2": 380,
+                "y2": 40,
+                "stroke": "orange",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 315,
+                "y1": 80,
+                "x2": 280,
+                "y2": 40,
+                "stroke": "orange",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "모아 둔 에너지를 한꺼번에",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "축전기와 전지를 비교한 설명으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "축전기는 화학 반응으로 전기를 만든다",
+              "전지는 축전기보다 충전과 방전이 훨씬 빠르다",
+              "축전기는 전하를 짧은 시간에 저장하고 내보내는 데 알맞다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "축전기는 전하를 모아 두는 장치야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cp-def"
+            },
+            {
+              "value": 1,
+              "misconception": "cp-def"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "전기 용량 0.002 F과 0.003 F인 축전기를 병렬로 연결하면 전체 전기 용량은 몇 F일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.005
+          },
+          "hints": [
+            "병렬은 넓이가 늘어난 것과 같아.",
+            "0.002 + 0.003"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.0012,
+              "misconception": "cp-series"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "손가락으로 그리는 화면",
+      "md": "스마트폰의 정전식 터치스크린 속에는 눈에 보이지 않는 투명한 전극이 가로세로로 촘촘하게 깔려 있어. 전극들 사이에는 작은 축전기가 수없이 만들어지는데, 전기가 통하는 손가락이 다가오면 그 자리의 전기 용량이 살짝 바뀌어. 화면은 1초에 수십 번 넘게 모든 자리의 전기 용량을 재서, 손가락이 어디에 있는지 알아내.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "작은 축전기로 움직임을 재는 센서 개발 엔지니어",
+      "md": "센서 개발 엔지니어는 머리카락보다 가는 빗살 모양의 판으로 이루어진 아주 작은 축전기를 반도체 칩 위에 만들어. 휴대 전화가 기울거나 흔들리면 판이 조금 움직여 전기 용량이 바뀌고, 이 변화로 화면을 돌리거나 걸음 수를 세. 자동차 에어백 센서에도 같은 원리가 쓰여.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "cp-def",
+      "description": "전하량, 전기 용량, 전압의 관계를 곱하기와 나누기로 혼동함",
+      "hint": "전하량 = 전기 용량 × 전압을 단위(C = F × V)로 확인하게 한다."
+    },
+    {
+      "id": "cp-charge",
+      "description": "축전기 두 판에 같은 종류의 전하가 모이거나 한쪽에만 모인다고 생각함",
+      "hint": "한 판에서 빠져나간 전하만큼 다른 판에 반대 전하가 모인다는 것을 그림으로 확인하게 한다."
+    },
+    {
+      "id": "cp-geometry",
+      "description": "판 넓이와 간격이 전기 용량에 주는 영향을 거꾸로 생각함",
+      "hint": "판 넓이를 넓히고 간격을 좁힌 축전기의 전기 용량을 비교하게 한다."
+    },
+    {
+      "id": "cp-energy",
+      "description": "저장 에너지에서 ½이나 전압의 제곱을 빠뜨림",
+      "hint": "½ × 전기 용량 × 전압²을 대입하고 전압 2배일 때 4배가 되는지 확인하게 한다."
+    },
+    {
+      "id": "cp-series",
+      "description": "축전기 병렬 연결의 전기 용량을 저항 병렬처럼 계산함",
+      "hint": "축전기를 병렬로 이으면 판 넓이가 늘어난 것과 같아 용량이 더해진다는 것을 그림으로 확인하게 한다."
+    },
+    {
+      "id": "cp-sensor",
+      "description": "축전기 센서가 무게나 온도를 잰다고 생각함",
+      "hint": "누름·떨림·손가락이 전기 용량을 바꾸는 과정을 차례로 설명하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **전기 용량 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "전기 용량 0.005 F인 축전기에 12 V를 걸면 저장되는 전하량은 몇 C일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.06
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전하량 = 전기 용량 × 전압",
+              "0.005 × 12",
+              "단위 C"
+            ],
+            "solution": "0.005 × 12 = **0.06** C야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "다음 가운데 축전기를 이용하는 장치는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "정전식 터치스크린",
+                "백열전구",
+                "전기 다리미"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "전기 용량 변화를 쓰는 장치",
+              "손가락 감지",
+              "터치스크린"
+            ],
+            "solution": "**정전식 터치스크린**이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "평행판 축전기의 판 넓이를 넓히면 전기 용량은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "작아진다",
+                "커진다",
+                "변하지 않는다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "넓을수록",
+              "전하가 모일 자리",
+              "커진다"
+            ],
+            "solution": "**커져.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **저장 에너지**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "전기 용량 0.02 F인 축전기에 10 V를 걸었을 때 저장된 에너지는 몇 J일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "½ × 전기 용량 × 전압²",
+              "½ × 0.02 × 100",
+              "단위 J"
+            ],
+            "solution": "½ × 0.02 × 100 = **1** J이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "전기 용량 0.001 F인 축전기에 저장된 에너지가 0.05 J라면 걸린 전압은 몇 V일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "½ × 0.001 × 전압² = 0.05",
+              "전압² = 100",
+              "제곱근"
+            ],
+            "solution": "전압 = **10** V야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "축전기에 연결한 전원의 전압을 높이면 저장되는 전하량은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "줄어든다",
+                "변하지 않는다",
+                "전압에 비례해 늘어난다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "전하량 = 전기 용량 × 전압",
+              "전기 용량 일정",
+              "비례"
+            ],
+            "solution": "**전압에 비례해 늘어나.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **판 사이 전기장**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "판 간격 0.002 m인 평행판 축전기에 100 V를 걸었을 때 판 사이 전기장 세기는 몇 V/m일까?",
+            "answer": {
+              "kind": "number",
+              "value": 50000
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전기장 = 전압 ÷ 간격",
+              "100 ÷ 0.002",
+              "단위 V/m"
+            ],
+            "solution": "100 ÷ 0.002 = **50000** V/m야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "같은 축전기에 저장된 전하량이 2배가 되면 저장 에너지는 몇 배가 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전하량 2배면 전압도 2배",
+              "에너지 = ½ × 전하량 × 전압",
+              "2 × 2"
+            ],
+            "solution": "**4**배야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "휴대 전화 속 가속도 센서의 축전기가 기울기를 알아내는 원리는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "움직이는 판의 위치가 바뀌어 생기는 전기 용량 변화를 잰다",
+                "휴대 전화의 무게를 잰다",
+                "주변 빛의 세기를 잰다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "움직이는 판",
+              "간격 변화",
+              "전기 용량 변화"
+            ],
+            "solution": "**판의 위치 변화로 생기는 전기 용량 변화를 재.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
