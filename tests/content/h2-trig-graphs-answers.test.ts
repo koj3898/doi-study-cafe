@@ -171,18 +171,15 @@ const EXPECTED: Record<string, unknown> = {
     1,
     2
   ],
-  "m.h2.tg.equation/g4-2": 4,
-  "m.h2.tg.equation/g4-3": [
-    2,
-    3
-  ],
+  "m.h2.tg.equation/g4-2": 5,
+  "m.h2.tg.equation/g4-3": 11,
   "m.h2.ut.trigraph/r1-01": -15,
   "m.h2.ut.trigraph/r1-02": [
     "y = sin 4x"
   ],
   "m.h2.ut.trigraph/r1-03": -1,
   "m.h2.ut.trigraph/r1-04": [
-    "−sin θ"
+    "cos (5π/6)"
   ],
   "m.h2.ut.trigraph/r1-05": 2,
   "m.h2.ut.trigraph/r1-06": [
@@ -198,8 +195,11 @@ const EXPECTED: Record<string, unknown> = {
     3
   ],
   "m.h2.ut.trigraph/r1-10": 0,
-  "m.h2.ut.trigraph/r1-11": 2,
-  "m.h2.ut.trigraph/r1-12": 0,
+  "m.h2.ut.trigraph/r1-11": [
+    -3,
+    4
+  ],
+  "m.h2.ut.trigraph/r1-12": 1,
   "m.h2.ut.trigraph/r1-13": 2,
   "m.h2.ut.trigraph/r1-14": [
     2,
@@ -212,7 +212,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "m.h2.ut.trigraph/r1-17": 3,
   "m.h2.ut.trigraph/r1-18": [
-    2,
+    4,
     3
   ],
   "m.h2.ut.trigraph/r1-19": 4,
@@ -230,7 +230,10 @@ const EXPECTED: Record<string, unknown> = {
     2
   ],
   "m.h2.ut.trigraph/r1-24": 3,
-  "m.h2.ut.trigraph/r1-25": 8,
+  "m.h2.ut.trigraph/r1-25": [
+    1,
+    3
+  ],
   "m.h2.ut.trigraph/r2-01": 5,
   "m.h2.ut.trigraph/r2-02": [
     "y = tan 2x"
@@ -240,7 +243,7 @@ const EXPECTED: Record<string, unknown> = {
     4
   ],
   "m.h2.ut.trigraph/r2-04": [
-    "1/tan θ"
+    "cos (3π/4)"
   ],
   "m.h2.ut.trigraph/r2-05": 3,
   "m.h2.ut.trigraph/r2-06": [
@@ -253,7 +256,10 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.trigraph/r2-08": 12,
   "m.h2.ut.trigraph/r2-09": 12,
   "m.h2.ut.trigraph/r2-10": 9,
-  "m.h2.ut.trigraph/r2-11": 5,
+  "m.h2.ut.trigraph/r2-11": [
+    3,
+    4
+  ],
   "m.h2.ut.trigraph/r2-12": 1,
   "m.h2.ut.trigraph/r2-13": [
     5,
@@ -295,7 +301,7 @@ const EXPECTED: Record<string, unknown> = {
     2
   ],
   "m.h2.ut.trigraph/r3-04": [
-    "−cos θ"
+    "tan (3π/4)"
   ],
   "m.h2.ut.trigraph/r3-05": 2,
   "m.h2.ut.trigraph/r3-06": [
@@ -328,8 +334,8 @@ const EXPECTED: Record<string, unknown> = {
     4
   ],
   "m.h2.ut.trigraph/r3-18": [
-    4,
-    3
+    1,
+    2
   ],
   "m.h2.ut.trigraph/r3-19": [
     1,

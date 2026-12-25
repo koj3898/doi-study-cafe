@@ -55,13 +55,14 @@
           "id": "r1-04",
           "level": "basic",
           "type": "choice",
-          "prompt": "cos ($\\frac{3\\pi}{2}$ − θ) 와 늘 같은 것을 골라 봐.",
+          "prompt": "다음 중 값이 나머지 셋과 다른 하나를 골라 봐: sin ($\\frac{\\pi}{3}$), cos ($\\frac{\\pi}{6}$), sin ($\\frac{2\\pi}{3}$), cos ($\\frac{5\\pi}{6}$)",
           "answer": {
             "kind": "choice",
             "options": [
-              "sin θ",
-              "cos θ",
-              "−sin θ"
+              "sin (π/3)",
+              "cos (π/6)",
+              "cos (5π/6)",
+              "sin (2π/3)"
             ],
             "correct": [
               2
@@ -151,11 +152,15 @@
         {
           "id": "r1-11",
           "level": "apply",
-          "type": "number",
-          "prompt": "함수 y = sin² x + 2 sin x + 3 의 최솟값은 얼마일까?",
+          "type": "fraction",
+          "prompt": "$\\frac{\\pi}{2}$ ≤ x ≤ $\\frac{7\\pi}{6}$ 에서 함수 y = sin² x + 2 sin x 의 최솟값은 얼마일까?",
           "answer": {
-            "kind": "number",
-            "value": 2,
+            "kind": "fraction",
+            "value": [
+              -3,
+              4
+            ],
+            "acceptEquivalent": true,
             "signed": true
           }
         },
@@ -163,10 +168,10 @@
           "id": "r1-12",
           "level": "apply",
           "type": "number",
-          "prompt": "cos ($\\frac{\\pi}{9}$) + cos ($\\frac{2\\pi}{9}$) + cos ($\\frac{3\\pi}{9}$) + … + cos ($\\frac{8\\pi}{9}$) 의 값은 얼마일까?",
+          "prompt": "sin ($\\frac{\\pi}{6}$) + sin ($\\frac{5\\pi}{6}$) + sin ($\\frac{7\\pi}{6}$) + sin ($\\frac{13\\pi}{6}$) 의 값은 얼마일까?",
           "answer": {
             "kind": "number",
-            "value": 0,
+            "value": 1,
             "signed": true
           }
         },
@@ -239,17 +244,17 @@
           "id": "r1-18",
           "level": "composite",
           "type": "fraction",
-          "prompt": "0 ≤ x < 2π 에서 부등식 2 sin² x + 5 sin x − 3 ≥ 0 을 만족하는 x 의 범위의 길이가 kπ 일 때 k 의 값은 얼마일까?",
+          "prompt": "0 ≤ x < 2π 에서 부등식 |sin x| ≥ 1/2 을 만족하는 x 의 범위의 길이의 합이 kπ 일 때 k 의 값은 얼마일까?",
           "answer": {
             "kind": "fraction",
             "value": [
-              2,
+              4,
               3
             ],
             "acceptEquivalent": true,
             "signed": true
           },
-          "solution": "(2 sin x − 1)(sin x + 3) ≥ 0 이고 sin x + 3 > 0 이라 sin x ≥ 1/2. $\\frac{\\pi}{6}$ ≤ x ≤ $\\frac{5\\pi}{6}$, 길이 $\\frac{2\\pi}{3}$, k = **2/3**."
+          "solution": "sin x ≥ 1/2 에서 $\\frac{\\pi}{6}$ ≤ x ≤ $\\frac{5\\pi}{6}$, sin x ≤ −1/2 에서 $\\frac{7\\pi}{6}$ ≤ x ≤ $\\frac{11\\pi}{6}$. 길이 $\\frac{2\\pi}{3}$ + $\\frac{2\\pi}{3}$ = $\\frac{4\\pi}{3}$, k = **4/3**."
         },
         {
           "id": "r1-19",
@@ -338,14 +343,18 @@
         {
           "id": "r1-25",
           "level": "olympiad",
-          "type": "number",
-          "prompt": "0 < k < 1 일 때, 0 ≤ x < 4π 에서 방정식 cos x = k 의 모든 해의 합이 mπ 야. m 의 값은 얼마일까?",
+          "type": "fraction",
+          "prompt": "0 ≤ x ≤ 2π 에서 y = 2 sin x 의 그래프가 직선 y = 1 과 만나는 두 점을 A, B, 그래프에서 가장 높은 점을 P 라 할 때 삼각형 PAB 의 넓이가 kπ 야. k 의 값은 얼마일까?",
           "answer": {
-            "kind": "number",
-            "value": 8,
+            "kind": "fraction",
+            "value": [
+              1,
+              3
+            ],
+            "acceptEquivalent": true,
             "signed": true
           },
-          "solution": "0 ≤ x < 2π 에서 해는 α, 2π − α, 다음 주기에서 2π + α, 4π − α. 더하면 α 가 지워져 8π, m = **8**."
+          "solution": "sin x = 1/2 에서 A($\\frac{\\pi}{6}$, 1), B($\\frac{5\\pi}{6}$, 1), 가장 높은 점 P($\\frac{\\pi}{2}$, 2). 밑변 AB = $\\frac{2\\pi}{3}$, 높이 1 이라 넓이 $\\frac{\\pi}{3}$, k = **1/3**."
         }
       ]
     },
@@ -399,16 +408,17 @@
           "id": "r2-04",
           "level": "basic",
           "type": "choice",
-          "prompt": "tan ($\\frac{\\pi}{2}$ − θ) 와 늘 같은 것을 골라 봐.",
+          "prompt": "값이 나머지 셋과 다른 것은 어느 것일까? cos ($\\frac{\\pi}{4}$), sin ($\\frac{3\\pi}{4}$), sin ($\\frac{\\pi}{4}$), cos ($\\frac{3\\pi}{4}$)",
           "answer": {
             "kind": "choice",
             "options": [
-              "tan θ",
-              "−1/tan θ",
-              "1/tan θ"
+              "cos (π/4)",
+              "cos (3π/4)",
+              "sin (3π/4)",
+              "sin (π/4)"
             ],
             "correct": [
-              2
+              1
             ]
           }
         },
@@ -491,11 +501,15 @@
         {
           "id": "r2-11",
           "level": "apply",
-          "type": "number",
-          "prompt": "함수 y = cos² x − 3 cos x + 1 의 최댓값은 얼마일까?",
+          "type": "fraction",
+          "prompt": "0 ≤ x ≤ $\\frac{2\\pi}{3}$ 에서 함수 y = cos² x − cos x 의 최댓값은 얼마일까?",
           "answer": {
-            "kind": "number",
-            "value": 5,
+            "kind": "fraction",
+            "value": [
+              3,
+              4
+            ],
+            "acceptEquivalent": true,
             "signed": true
           }
         },
@@ -739,16 +753,17 @@
           "id": "r3-04",
           "level": "basic",
           "type": "choice",
-          "prompt": "sin ($\\frac{3\\pi}{2}$ + θ) 와 늘 같은 것을 골라 봐.",
+          "prompt": "tan ($\\frac{\\pi}{4}$), tan ($\\frac{5\\pi}{4}$), tan (−$\\frac{3\\pi}{4}$), tan ($\\frac{3\\pi}{4}$) 가운데 값이 다른 하나를 골라 봐.",
           "answer": {
             "kind": "choice",
             "options": [
-              "cos θ",
-              "−sin θ",
-              "−cos θ"
+              "tan (3π/4)",
+              "tan (π/4)",
+              "tan (5π/4)",
+              "tan (−3π/4)"
             ],
             "correct": [
-              2
+              0
             ]
           }
         },
@@ -927,17 +942,17 @@
           "id": "r3-18",
           "level": "composite",
           "type": "fraction",
-          "prompt": "0 ≤ x < 2π 에서 부등식 2 sin² x − 5 sin x + 2 > 0 을 만족하는 x 의 범위의 길이의 합이 kπ 일 때 k 의 값은 얼마일까?",
+          "prompt": "0 ≤ x < 2π 에서 sin x > cos x 와 sin x cos x > 0 을 함께 만족하는 x 의 범위의 길이의 합이 kπ 일 때 k 의 값은 얼마일까?",
           "answer": {
             "kind": "fraction",
             "value": [
-              4,
-              3
+              1,
+              2
             ],
             "acceptEquivalent": true,
             "signed": true
           },
-          "solution": "(2 sin x − 1)(sin x − 2) > 0 이고 sin x − 2 < 0 이라 sin x < 1/2. 0 ≤ x < $\\frac{\\pi}{6}$ 또는 $\\frac{5\\pi}{6}$ < x < 2π, 길이 합 2π − $\\frac{2\\pi}{3}$ = $\\frac{4\\pi}{3}$, k = **4/3**."
+          "solution": "sin x cos x > 0 이면 제1사분면 또는 제3사분면. 제1사분면에서 sin x > cos x 는 $\\frac{\\pi}{4}$ < x < $\\frac{\\pi}{2}$, 제3사분면에서는 π < x < $\\frac{5\\pi}{4}$. 길이 $\\frac{\\pi}{4}$ + $\\frac{\\pi}{4}$ = $\\frac{\\pi}{2}$, k = **1/2**."
         },
         {
           "id": "r3-19",
