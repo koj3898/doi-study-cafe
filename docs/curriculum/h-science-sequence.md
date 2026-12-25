@@ -184,3 +184,12 @@
 | 2 | s.h1.power.plant | 발전소와 전력 수송 | 1 | 10통과2-02-05 |
 | 3 | s.h1.power.efficiency | 에너지 효율 (올림피아드 4층) | 2 | 10통과2-02-06 |
 | 4 | s.h1.power.renewable | 신재생에너지와 지속가능한 발전 | 3 | 10통과2-02-06 |
+
+### 고1 12단원 과학과 미래 사회 (T352)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h1.future.infection | 감염병과 과학 | s.h1.power.renewable, s.m3.future.bio | 10통과2-03-01 |
+| 2 | s.h1.future.bigdata | 빅데이터와 과학기술사회 | 1, s.m3.future.data | 10통과2-03-02 |
+| 3 | s.h1.future.ai | 인공지능 로봇과 사물인터넷 (올림피아드 4층) | 2, s.m3.future.work | 10통과2-03-03 |
+| 4 | s.h1.future.ethics | 과학 관련 사회적 쟁점과 과학 윤리 | 3, s.m3.future.plan | 10통과2-03-04 |

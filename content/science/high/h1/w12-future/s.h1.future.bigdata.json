@@ -1,0 +1,1467 @@
+{
+  "id": "s.h1.future.bigdata",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h1",
+  "domain": "science-society",
+  "title": "빅데이터와 과학기술사회",
+  "summary": "빅데이터는 양이 아주 많고, 빠르게 쌓이며, 글·사진·위치처럼 형태가 다양한 데이터야. 과학기술사회에서는 빅데이터를 분석해 교통 흐름을 예측하고, 날씨를 예보하고, 감염병의 확산을 추적하고, 사람들에게 맞는 상품을 추천해. 빅데이터를 쓰면 사람이 찾기 어려운 경향과 규칙을 발견할 수 있지만, 개인 정보가 새어 나가거나, 데이터가 한쪽으로 치우치거나, 함께 변하는 것을 원인과 결과로 잘못 해석하는 문제가 생길 수 있어.",
+  "prerequisites": [
+    "s.h1.future.infection",
+    "s.m3.future.data"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**빅데이터**: 스마트폰, 교통 카드, 인터넷 검색, 센서 등에서 쏟아지는 데이터를 모으면 그 **양**이 아주 많고, 실시간으로 **빠르게** 쌓이며, 글·사진·영상·위치처럼 **형태가 다양**해. 이런 데이터를 **빅데이터**라고 해. 빅데이터는 컴퓨터로 분석해야 의미 있는 경향을 찾을 수 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "빅데이터의 특징. 가운데 빅데이터 원에서 양, 속도, 다양성의 세 상자로 선이 이어진다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 29,
+                "y": 75,
+                "w": 142,
+                "h": 31,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 90,
+                "text": "양: 아주 많다",
+                "size": 19,
+                "anchor": "middle",
+                "bold": false
+              },
+              {
+                "kind": "rect",
+                "x": 290,
+                "y": 75,
+                "w": 180,
+                "h": 31,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 90,
+                "text": "속도: 계속 쌓인다",
+                "size": 19,
+                "anchor": "middle",
+                "bold": false
+              },
+              {
+                "kind": "rect",
+                "x": 127,
+                "y": 215,
+                "w": 226,
+                "h": 31,
+                "fill": "leaf",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 230,
+                "text": "다양성: 글·사진·위치",
+                "size": 19,
+                "anchor": "middle",
+                "bold": false
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 150,
+                "r": 40,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 156,
+                "text": "빅데이터",
+                "size": 19,
+                "bold": true,
+                "color": "white"
+              },
+              {
+                "kind": "line",
+                "x1": 200,
+                "y1": 140,
+                "x2": 150,
+                "y2": 105,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 280,
+                "y1": 140,
+                "x2": 330,
+                "y2": 105,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 190,
+                "x2": 240,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 2
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "빅데이터의 특징으로 알맞지 않은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "양이 아주 많다",
+              "빠르게 쌓인다",
+              "양이 적고 형태가 한 가지다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "양, 속도, 다양성"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "fd-def"
+            },
+            {
+              "value": 1,
+              "misconception": "fd-def"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "다음 가운데 빅데이터가 만들어지는 곳으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "교통 카드 사용 기록",
+              "공책에 적은 혼잣말 한 줄",
+              "책상 위의 돌멩이"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "많은 사람이 날마다 남기는 기록"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "fd-def"
+            },
+            {
+              "value": 2,
+              "misconception": "fd-def"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "빅데이터를 분석하는 데 컴퓨터가 꼭 필요한 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "컴퓨터는 틀리지 않아서",
+              "데이터가 너무 많고 빠르게 쌓여 사람이 직접 다루기 어려워서",
+              "데이터가 아주 적어서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "양과 속도"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "fd-def"
+            },
+            {
+              "value": 2,
+              "misconception": "fd-ai"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**빅데이터 활용의 장점과 문제점**: 빅데이터로 교통 체증을 예측해 신호를 조절하고, 날씨를 더 정확하게 예보하고, 감염병 확산 경로를 추적하고, 소비자에게 맞는 상품을 추천해. 하지만 **개인 정보 침해**, 일부 집단만 담긴 **치우친 데이터**, 그리고 **함께 변하는 것(상관관계)을 원인과 결과(인과 관계)로 잘못 해석**하는 문제가 생길 수 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "상관관계와 인과 관계. 아이스크림 판매량이 늘수록 물놀이 사고도 느는 점들이 오른쪽 위로 놓여 있고, 둘 다 기온이 높을 때 늘어난다고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 60,
+                "y2": 40,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 280,
+                "text": "아이스크림 판매량",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 35,
+                "text": "물놀이 사고 (가상 자료)",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "circle",
+                "cx": 90,
+                "cy": 230,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 140,
+                "cy": 215,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 190,
+                "cy": 200,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 170,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 290,
+                "cy": 160,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 340,
+                "cy": 120,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 390,
+                "cy": 100,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 420,
+                "cy": 80,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 220,
+                "text": "둘 다 기온이 높을 때 늘어남",
+                "size": 19,
+                "color": "heat"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "빅데이터 활용의 문제점으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "교통 체증을 예측할 수 있다",
+              "날씨 예보가 정확해진다",
+              "개인 정보가 새어 나갈 수 있다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "장점과 문제점"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "fd-risk"
+            },
+            {
+              "value": 1,
+              "misconception": "fd-risk"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "아이스크림 판매량과 물놀이 사고가 함께 늘었을 때 가장 알맞은 해석은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "기온 같은 다른 요인이 둘 다를 늘렸을 수 있다",
+              "아이스크림이 물놀이 사고를 일으킨다",
+              "물놀이 사고가 아이스크림 판매를 늘린다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "함께 변한다고 원인은 아님"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "fd-corr"
+            },
+            {
+              "value": 2,
+              "misconception": "fd-corr"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "빅데이터를 쓸 때 데이터가 한쪽으로 치우치면 어떤 문제가 생기는지 예를 들어 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "치우친 데이터의 예를 들었나요?",
+              "그 결과 잘못된 결론이나 불공정이 생긴다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 방문자 수 데이터 분석 (가상 자료)**: 어느 과학관의 요일별 방문자 수를 모았어. 데이터를 표와 그래프로 정리하면 경향을 쉽게 찾을 수 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "요일별 방문자 수 (가상 자료)",
+            "headers": [
+              "요일",
+              "방문자 수"
+            ],
+            "rows": [
+              [
+                "월",
+                "120"
+              ],
+              [
+                "화",
+                "150"
+              ],
+              [
+                "수",
+                "210"
+              ],
+              [
+                "목",
+                "180"
+              ],
+              [
+                "금",
+                "240"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "요일별 방문자 수 막대그래프. 월 120, 화 150, 수 210, 목 180, 금 240명이다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 450,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 60,
+                "y2": 40,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 65,
+                "y": 35,
+                "text": "방문자 수 (가상 자료)",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "rect",
+                "x": 90,
+                "y": 154.0,
+                "w": 40,
+                "h": 96.0,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 275,
+                "text": "월",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 144.0,
+                "text": "120",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 165,
+                "y": 130.0,
+                "w": 40,
+                "h": 120.0,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 185,
+                "y": 275,
+                "text": "화",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 185,
+                "y": 120.0,
+                "text": "150",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 240,
+                "y": 82.0,
+                "w": 40,
+                "h": 168.0,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 275,
+                "text": "수",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 72.0,
+                "text": "210",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 315,
+                "y": 106.0,
+                "w": 40,
+                "h": 144.0,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 335,
+                "y": 275,
+                "text": "목",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 335,
+                "y": 96.0,
+                "text": "180",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 390,
+                "y": 58.0,
+                "w": 40,
+                "h": 192.0,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 275,
+                "text": "금",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 48.0,
+                "text": "240",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "표에서 월요일부터 금요일까지 방문자 수(120, 150, 210, 180, 240)의 평균은 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 180
+          },
+          "hints": [
+            "합 900",
+            "900 ÷ 5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 900,
+              "misconception": "fd-avg"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표에서 월요일 120명이던 방문자가 금요일 240명이 되었다면 몇 % 늘었을까?",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "늘어난 수 120",
+            "120 ÷ 120 × 100"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 120,
+              "misconception": "fd-avg"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "이 데이터만으로 '금요일에 방문자가 가장 많은 까닭은 날씨 때문'이라고 결론 내리기 어려운 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "금요일 방문자가 가장 적어서",
+              "날씨 데이터가 없어 원인을 확인할 수 없어서",
+              "방문자 수는 데이터가 아니어서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "원인을 확인할 자료"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "fd-corr"
+            },
+            {
+              "value": 2,
+              "misconception": "fd-corr"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 생활 속 빅데이터**: 내비게이션은 많은 차의 위치와 속도 데이터를 모아 막히는 길을 피해 가는 길을 알려 줘. 동영상 앱은 내가 본 영상 기록으로 다음 영상을 추천해. 기상청은 관측소와 위성에서 모은 방대한 자료를 슈퍼컴퓨터로 분석해 날씨를 예보해. 편리하지만, 추천이 비슷한 내용만 보여 주어 생각이 한쪽으로 쏠리게 할 수도 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "내비게이션. 지도 위에 빨간색으로 막히는 길과 초록색으로 추천하는 우회로가 표시되어 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 0,
+                "w": 480,
+                "h": 300,
+                "fill": "white",
+                "stroke": "none"
+              },
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 150,
+                "x2": 440,
+                "y2": 150,
+                "stroke": "heat",
+                "width": 8
+              },
+              {
+                "kind": "path",
+                "d": "M 40 150 Q 240 40 440 150",
+                "fill": "none",
+                "stroke": "leaf",
+                "width": 6
+              },
+              {
+                "kind": "circle",
+                "cx": 40,
+                "cy": 150,
+                "r": 12,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 440,
+                "cy": 150,
+                "r": 12,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 185,
+                "text": "막히는 길",
+                "size": 19,
+                "bold": true,
+                "color": "heat"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 70,
+                "text": "추천 우회로",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 40,
+                "y": 185,
+                "text": "출발",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 440,
+                "y": 185,
+                "text": "도착",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "내비게이션이 막히는 길을 알려 줄 수 있는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "도로에 사람이 서 있어서",
+              "지도가 바뀌지 않아서",
+              "많은 차의 위치와 속도 데이터를 모아 분석해서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "많은 차의 데이터"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "fd-use"
+            },
+            {
+              "value": 1,
+              "misconception": "fd-use"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "동영상 추천 서비스가 비슷한 영상만 계속 보여 줄 때 생길 수 있는 문제는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "다양한 정보를 접하지 못해 생각이 한쪽으로 쏠릴 수 있다",
+              "영상이 더 다양해진다",
+              "전기가 절약된다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "추천의 한계"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "fd-risk"
+            },
+            {
+              "value": 2,
+              "misconception": "fd-risk"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "1 TB가 1000 GB라면 사진 한 장이 0.004 GB일 때 1 TB에 사진을 몇 장 저장할 수 있을까?",
+          "answer": {
+            "kind": "number",
+            "value": 250000
+          },
+          "hints": [
+            "1000 GB ÷ 0.004 GB"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "fd-unit"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "개인 정보를 보호하면서 빅데이터를 쓰는 방법으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "모든 개인 정보를 공개한다",
+              "이름 같은 개인 식별 정보를 지우고 분석한다",
+              "동의 없이 위치를 모은다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "누구인지 알 수 없게"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "fd-risk"
+            },
+            {
+              "value": 2,
+              "misconception": "fd-risk"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "가상 자료에서 어느 앱 이용자 2000명 가운데 10대가 1600명이라면 10대의 비율은 몇 %일까?",
+          "answer": {
+            "kind": "number",
+            "value": 80
+          },
+          "hints": [
+            "1600 ÷ 2000 × 100"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20,
+              "misconception": "fd-avg"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "우리 학교 급식 잔반을 줄이는 데 빅데이터를 쓴다면 어떤 데이터를 모으고 어떻게 분석할지 계획을 세워 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "모을 데이터가 구체적인가요?",
+              "개인 정보 보호 방법을 넣었나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "빅데이터 활용의 장점과 문제점을 담은 토론 개요서를 만들어 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "장점과 문제점의 예를 각각 들었나요?",
+              "문제점을 줄일 방법을 제안했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 데이터가 많다고 항상 옳은 결론이 나오는 것은 아니야. 어떤 사람들의 데이터가 빠져 있는지, 데이터가 언제 어떻게 모였는지, 함께 변하는 두 값 뒤에 다른 원인은 없는지 따져 봐야 해. 앞의 탐구에서 본 방문자 수 데이터의 평균은 전체 경향을 요약해 주지만, 요일별 차이는 평균만으로는 보이지 않아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "평균과 흩어짐. 같은 평균선 위아래로 점들이 고르게 모인 묶음과 크게 흩어진 묶음이 나란히 있다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 150,
+                "x2": 450,
+                "y2": 150,
+                "stroke": "blue",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 440,
+                "y": 140,
+                "text": "평균",
+                "size": 19,
+                "anchor": "end",
+                "color": "blue"
+              },
+              {
+                "kind": "circle",
+                "cx": 60,
+                "cy": 145,
+                "r": 6,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 90,
+                "cy": 155,
+                "r": 6,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 148,
+                "r": 6,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 150,
+                "cy": 152,
+                "r": 6,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 180,
+                "cy": 150,
+                "r": 6,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 280,
+                "cy": 70,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 310,
+                "cy": 230,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 340,
+                "cy": 110,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 370,
+                "cy": 200,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 410,
+                "cy": 95,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 260,
+                "text": "모여 있음",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 340,
+                "y": 270,
+                "text": "흩어져 있음",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "데이터의 평균만 보고 판단할 때의 한계로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전체 경향을 전혀 알 수 없다",
+              "평균은 언제나 가장 큰 값이다",
+              "값들이 얼마나 흩어져 있는지 알 수 없다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "흩어짐"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "fd-avg"
+            },
+            {
+              "value": 1,
+              "misconception": "fd-avg"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "빅데이터로 결론을 내리기 전에 따져야 할 것으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "어떤 사람들의 데이터가 빠졌는지",
+              "데이터 파일의 이름",
+              "컴퓨터의 색깔"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "치우침"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "fd-risk"
+            },
+            {
+              "value": 2,
+              "misconception": "fd-risk"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "데이터에서 답을 찾는 데이터 과학자",
+      "md": "데이터 과학자는 많은 데이터를 모으고 정리해 그 안에 숨은 경향을 찾아. 병원에서는 진료 기록으로 질병의 위험을 예측하고, 도시에서는 교통 데이터로 버스 노선을 다시 짜. 통계와 프로그래밍뿐 아니라, 데이터가 공정하게 쓰이는지 따지는 윤리 감각도 중요해.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "fd-def",
+      "description": "빅데이터의 뜻과 특징을 모름",
+      "hint": "양, 속도, 다양성의 세 가지 특징을 예와 짝짓게 한다."
+    },
+    {
+      "id": "fd-risk",
+      "description": "빅데이터의 문제점을 모름",
+      "hint": "개인 정보 침해, 치우친 데이터, 생각의 쏠림 같은 문제를 사례로 확인하게 한다."
+    },
+    {
+      "id": "fd-corr",
+      "description": "함께 변하는 것을 원인과 결과로 단정함",
+      "hint": "두 값을 함께 늘리는 다른 요인이 있는지 찾게 한다."
+    },
+    {
+      "id": "fd-avg",
+      "description": "평균이나 비율 계산을 잘못함",
+      "hint": "평균은 합 ÷ 개수, 비율은 부분 ÷ 전체 × 100임을 확인하게 한다."
+    },
+    {
+      "id": "fd-use",
+      "description": "빅데이터 활용 사례의 원리를 모름",
+      "hint": "많은 사람의 데이터를 모아 경향을 찾는다는 것을 사례로 확인하게 한다."
+    },
+    {
+      "id": "fd-unit",
+      "description": "데이터 단위를 바꾸어 계산하지 못함",
+      "hint": "1 TB = 1000 GB처럼 단위를 맞춘 뒤 나누게 한다."
+    },
+    {
+      "id": "fd-ai",
+      "description": "컴퓨터 분석이 항상 옳다고 생각함",
+      "hint": "컴퓨터는 많은 데이터를 다룰 수 있지만 데이터가 틀리면 결과도 틀린다는 것을 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **빅데이터 기본**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "빅데이터 분석으로 기상청이 하는 일은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "비를 만든다",
+                "날씨를 예보한다",
+                "구름을 없앤다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "관측 자료가 아주 많음",
+              "슈퍼컴퓨터로 분석",
+              "날씨 예보"
+            ],
+            "solution": "**날씨를 예보해.**"
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "가상 자료에서 이틀 동안 방문자가 각각 160명, 200명이었다면 평균은 몇 명일까?",
+            "answer": {
+              "kind": "number",
+              "value": 180
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "160 + 200 = 360",
+              "이틀",
+              "360 ÷ 2"
+            ],
+            "solution": "360 ÷ 2 = **180**명이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "다음 가운데 개인 정보에 해당하는 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "오늘의 기온",
+                "세계 인구",
+                "주민 등록 번호"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "한 사람을 알아볼 수 있는 정보",
+              "번호",
+              "주민 등록 번호"
+            ],
+            "solution": "**주민 등록 번호**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **해석과 판단**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "어떤 설문을 인터넷으로만 받았다면 결과가 치우칠 수 있는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "인터넷을 쓰지 않는 사람의 의견이 빠져서",
+                "인터넷이 빠르기 때문에",
+                "설문 문항이 많아서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "인터넷으로만 물음",
+              "빠진 사람이 있음",
+              "치우침"
+            ],
+            "solution": "**인터넷을 쓰지 않는 사람의 의견이 빠져.**"
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "가상 자료에서 이용자 5000명 가운데 2 %가 오류를 신고했다면 신고한 사람은 몇 명일까?",
+            "answer": {
+              "kind": "number",
+              "value": 100
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "5000 × 2 %",
+              "5000 × 0.02",
+              "100"
+            ],
+            "solution": "5000 × 0.02 = **100**명이야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "신발 크기가 클수록 읽기 점수가 높다는 초등학생 데이터를 해석한 것으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "발이 크면 책을 잘 읽는다",
+                "나이가 많을수록 발도 크고 읽기도 잘해서 함께 변한 것일 수 있다",
+                "읽기를 잘하면 발이 커진다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "둘 다 나이와 관계",
+              "함께 변함",
+              "원인은 아님"
+            ],
+            "solution": "**나이**라는 다른 요인 때문에 함께 변한 것일 수 있어."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **빅데이터 심화**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "1 GB가 1000 MB라면 노래 한 곡이 4 MB일 때 2 GB에 노래를 몇 곡 저장할 수 있을까?",
+            "answer": {
+              "kind": "number",
+              "value": 500
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "2 GB = 2000 MB",
+              "한 곡 4 MB",
+              "2000 ÷ 4"
+            ],
+            "solution": "2000 ÷ 4 = **500**곡이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "감염병 확산을 추적할 때 위치 데이터를 쓰는 것의 장점과 문제점을 바르게 짝지은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "사생활 보호 - 확산 증가",
+                "정확도 감소 - 비용 감소",
+                "빠른 접촉자 확인 - 사생활 침해 우려"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "장점: 빠른 확인",
+              "문제점: 사생활",
+              "짝짓기"
+            ],
+            "solution": "**빠른 접촉자 확인과 사생활 침해 우려**야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "같은 데이터로 두 사람이 다른 결론을 낼 수 있는 까닭으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "분석 방법과 해석 기준이 다를 수 있어서",
+                "데이터는 늘 하나의 답만 주어서",
+                "숫자는 바뀌지 않아서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "분석 방법",
+              "해석 기준",
+              "사람마다 다름"
+            ],
+            "solution": "**분석 방법과 해석 기준이 다를 수 있어서**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
