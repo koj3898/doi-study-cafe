@@ -112,9 +112,9 @@ export function RetrySession({ items, store, onDone }: Props) {
             )}
           </div>
         )}
-        <div className="mt-auto flex justify-end gap-3">
+        <div className="mt-auto flex flex-wrap items-center justify-end gap-3">
           {!solved && attempts >= 2 && (
-            <button type="button" onClick={next} className="min-h-12 rounded-full px-5 text-lg text-ink-soft underline">
+            <button type="button" onClick={next} className="min-h-12 whitespace-nowrap break-keep rounded-full px-5 text-lg text-ink-soft underline">
               다음에 다시 할래
             </button>
           )}

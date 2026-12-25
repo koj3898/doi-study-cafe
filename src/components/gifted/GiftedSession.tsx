@@ -262,9 +262,9 @@ function GiftedSessionInner({ node, tier, data, store, afterSave, next: nextTier
                 📖 풀이 보기
               </button>
             ))}
-          <div className="mt-auto flex justify-end gap-3">
+          <div className="mt-auto flex flex-wrap items-center justify-end gap-3">
             {!solved && (attempts >= 2 || showSolution) && (
-              <button type="button" onClick={() => void next()} className="min-h-12 rounded-full px-5 text-lg text-ink-soft underline">
+              <button type="button" onClick={() => void next()} className="min-h-12 whitespace-nowrap break-keep rounded-full px-5 text-lg text-ink-soft underline">
                 다음 문제로 넘어가기
               </button>
             )}
