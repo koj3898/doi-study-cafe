@@ -68,6 +68,7 @@ Claude 가 단원(작업 명세)을 하나 끝낼 때마다 갱신한다. 마지
 - 병합: 자동 검사(CI)와 리뷰에서 지적이 없으면 Claude 가 단원마다 병합한다(보호자 2026-12-24 "34단원, 영어처럼 진행"). Codex 한도가 차 있으면 별도 Claude 리뷰어로 대신하고, 한도가 풀리면 Codex 리뷰를 다시 받는다.
 - 단원 생성기는 `/mnt/project-files/gen/hm/`(도우미 `mlib.py`: 정답을 sympy 로 계산, 노드 기준·오개념 연결·풀이 검사, 고르기 정답 자리 돌리기, 수식 뒤 조사 맞추기). 단원을 넣으면 `python3 /mnt/project-files/gen/hm/answers_test.py` 로 정답 표 테스트를 만들고, `standards_map.py` 로 연결표를 다시 만들고, `curriculum-audit.test.ts` 수학 고등 칸, `node-standards.test.ts` 올림피아드 표 수(T60 표에 한 줄), 순서 문서에 단원 노드 표를 더한다.
 - 수식은 `tests/unit/math-text-high.test.ts` 가 고등 수학 콘텐츠의 모든 `$...$` 를 KaTeX 로 미리 그려 본다.
+- 진행(2026-12-25): T302~T336 34단원을 모두 만들었다(T336 병합으로 마무리). Codex 사용 한도 때문에 고등 수학 PR(#325~#361 중 해당 PR)은 별도 Claude 리뷰어 검토만 받았으므로, 한도가 풀리면 Codex 재검토(`@codex review`)를 요청하고 P0·P1 지적을 반영한다.
 
 ### 학교급 안 잠금 풀기 (2026-12-25, T337)
 
@@ -384,6 +385,7 @@ npm run build && npx playwright test --trace off   # 화면 코드를 바꿨을 
 | 2026-12-25 | T332 고3 수학(확률과 통계) 2단원 중복조합과 이항정리 (`h3/w02-combinations-binomial`, 생성기 hm/h3_comb.py) | 병합 (PR 357) |
 | 2026-12-25 | T333 고3 수학(확률과 통계) 3단원 확률의 뜻과 활용 (`h3/w03-probability`, 생성기 hm/h3_prob.py) | 병합 (PR 358) |
 | 2026-12-25 | T334 고3 수학(확률과 통계) 4단원 조건부확률 (`h3/w04-conditional-probability`, 생성기 hm/h3_cond.py) | 병합 (PR 359) |
-| 2026-12-25 | T335 고3 수학(확률과 통계) 5단원 확률분포 (`h3/w05-distributions`, 생성기 hm/h3_dist.py) | PR 올림 |
+| 2026-12-25 | T335 고3 수학(확률과 통계) 5단원 확률분포 (`h3/w05-distributions`, 생성기 hm/h3_dist.py) | 병합 (PR 360) |
+| 2026-12-25 | T336 고3 수학(확률과 통계) 6단원 통계적 추정 (`h3/w06-estimation`, 생성기 hm/h3_est.py) | PR 올림 |
 
 > 2026-12-15부터 GitHub Actions 사용량이 다 되어 1월 1일까지 CI 가 돌지 않는다. 보호자 결정("직접 돌려서 병합해")으로 그동안은 Claude 가 lint·typecheck·test:coverage·validate:content·build 를 직접 돌려 통과하면 병합한다(E2E 는 작업 환경에서 브라우저를 받을 수 없어 생략).

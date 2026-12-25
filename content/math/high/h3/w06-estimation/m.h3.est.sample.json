@@ -1,0 +1,653 @@
+{
+  "id": "m.h3.est.sample",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h3",
+  "domain": "data-probability",
+  "title": "모집단과 표본",
+  "summary": "조사하려는 대상 전체를 모집단이라 하고, 모집단 전체를 조사하는 것을 전수조사, 모집단의 일부를 뽑아 조사하는 것을 표본조사라 한다. 표본조사에서 뽑은 일부를 표본, 그 개수를 표본의 크기라 한다. 모집단의 각 대상이 뽑힐 가능성이 모두 같도록 표본을 뽑는 것을 임의추출이라 하고, 이렇게 해야 표본이 모집단을 고르게 대표할 수 있다. 한 번 뽑은 것을 되돌려 놓고 다시 뽑는 것을 복원추출, 되돌려 놓지 않고 뽑는 것을 비복원추출이라 한다.",
+  "prerequisites": [
+    "m.h3.dist.mean"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "조사 대상 전체가 **모집단**, 그중 뽑아서 조사한 일부가 **표본** 이야. 되돌려 놓고 뽑으면 **복원추출**, 되돌려 놓지 않으면 **비복원추출** 이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "다음 중 전수조사보다 표본조사가 알맞은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "선거에서 당선자를 정하는 개표",
+              "공장에서 만든 전구의 수명 조사",
+              "비행기 탑승객의 보안 검색"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "조사하면 제품이 망가지거나, 대상이 너무 많아 다 조사하기 어려운 경우를 찾아."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "1 부터 5 까지의 번호가 적힌 카드 5 장에서 복원추출로 2 장을 차례로 뽑을 때, 뽑힌 순서까지 생각한 표본은 모두 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "hints": [
+            "매번 5 장 중에서 뽑아.",
+            "5 × 5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20,
+              "misconception": "hm-sp-rep"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "1 부터 5 까지의 번호가 적힌 카드 5 장에서 비복원추출로 2 장을 차례로 뽑을 때, 뽑힌 순서까지 생각한 표본은 모두 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "두 번째에는 4 장 중에서 뽑아.",
+            "5 × 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 25,
+              "misconception": "hm-sp-rep"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "모집단의 **각 대상이 뽑힐 가능성이 같아야** 표본이 모집단을 고르게 닮아. 그렇지 않으면 표본이 한쪽으로 치우쳐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "임의추출의 뜻으로 알맞은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "조사하기 쉬운 대상부터 차례로 뽑는 것",
+              "모집단의 절반 이상을 뽑는 것",
+              "모집단의 각 대상이 뽑힐 가능성이 모두 같도록 뽑는 것"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "누구나 같은 기회로 뽑혀야 해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-sp-bias"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "explain",
+          "prompt": "표본조사에서 임의추출을 해야 하는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "표본으로 모집단 전체의 성질을 짐작하려 한다고 했나요?",
+              "특정한 대상만 뽑히면 표본이 한쪽으로 치우친다고 했나요?",
+              "각 대상이 같은 가능성으로 뽑혀야 표본이 모집단을 고르게 대표한다고 했나요?"
+            ]
+          }
+        },
+        {
+          "id": "p3",
+          "type": "choice",
+          "prompt": "전교생의 평균 수면 시간을 알아보려고 학생 50 명을 뽑으려고 해. 알맞은 방법을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전교생 명단에서 번호를 무작위로 50 개 뽑아 그 학생들을 조사한다",
+              "아침에 도서관에 가장 먼저 온 학생 50 명을 조사한다",
+              "축구부 학생 50 명을 조사한다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "어떤 학생이든 뽑힐 가능성이 같아야 해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-sp-bias"
+            },
+            {
+              "value": 2,
+              "misconception": "hm-sp-bias"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "여론 조사, 제품 검사처럼 **일부만 조사해 전체를 짐작** 하는 일이 표본조사야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "fraction",
+          "prompt": "학생 200 명 중에서 20 명을 비복원추출로 임의추출할 때 한 학생이 표본에 뽑힐 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              10
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "누구나 뽑힐 가능성이 같아.",
+            "20/200."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "fraction",
+          "prompt": "공장에서 만든 제품 중 50 개를 임의추출해 검사했더니 불량품이 2 개였어. 표본에서 불량품의 비율은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              25
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "2/50."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "fraction",
+          "prompt": "1 부터 4 까지의 번호가 적힌 공 4 개에서 복원추출로 2 개를 차례로 뽑을 때 두 번호가 같을 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              4
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "전체 4 × 4 = 16 가지.",
+            "같은 번호 4 가지."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "복원추출은 **매번 같은 개수** 에서, 비복원추출은 **하나씩 줄어든 개수** 에서 뽑는다고 생각하고 세어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "1 부터 6 까지의 번호가 적힌 카드 6 장에서 복원추출로 3 장을 차례로 뽑을 때, 뽑힌 순서까지 생각한 표본은 모두 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 216
+          },
+          "hints": [
+            "매번 6 가지.",
+            "6³."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 120,
+              "misconception": "hm-sp-rep"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "1 부터 6 까지의 번호가 적힌 카드 6 장에서 비복원추출로 3 장을 차례로 뽑을 때, 뽑힌 순서까지 생각한 표본은 모두 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 120
+          },
+          "hints": [
+            "6 × 5 × 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 216,
+              "misconception": "hm-sp-rep"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "1 부터 6 까지의 번호가 적힌 카드 6 장에서 비복원추출로 3 장을 뽑을 때, 순서는 생각하지 않은 표본은 모두 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "${}_{6}\\mathrm{C}_{3}$."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "fraction",
+          "prompt": "남학생 10 명, 여학생 15 명인 반에서 2 명을 비복원추출로 임의추출할 때 두 명이 모두 여학생일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              7,
+              20
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "${}_{15}\\mathrm{C}_{2}$/${}_{25}\\mathrm{C}_{2}$.",
+            "105/300."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "fraction",
+          "prompt": "1, 2, 3 이 적힌 카드에서 복원추출로 2 장을 차례로 뽑을 때 두 수의 합이 4 일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              3
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "전체 9 가지.",
+            "(1, 3), (3, 1), (2, 2)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "표본에서 나온 값들의 **합이나 평균** 이 얼마일 확률도 경우를 세어 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "fraction",
+          "prompt": "1 부터 4 까지의 번호가 적힌 공 4 개에서 복원추출로 2 개를 차례로 뽑을 때 두 번호의 합이 5 이상일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              5,
+              8
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "합이 4 이하인 경우를 세어 빼도 돼.",
+            "합 2, 3, 4: 1 + 2 + 3 = 6 가지.",
+            "1 − 6/16."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "fraction",
+          "prompt": "1 부터 4 까지의 번호가 적힌 공 4 개에서 복원추출로 2 개를 차례로 뽑을 때 두 번호의 평균이 2.5 일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              4
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "평균 2.5 이면 합이 5.",
+            "(1, 4), (2, 3), (3, 2), (4, 1).",
+            "4/16."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **추출 방법 세기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "fraction",
+            "prompt": "1 부터 5 까지의 번호가 적힌 카드 5 장에서 3 장을 비복원추출로 뽑을 때 1 이 적힌 카드가 표본에 들어갈 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                5
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "순서 없이 ${}_{5}\\mathrm{C}_{3}$ = 10 가지.",
+              "1 을 넣고 나머지 4 장 중 2 장: ${}_{4}\\mathrm{C}_{2}$ = 6.",
+              "6/10."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "6/10 = **3/5**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "1 부터 4 까지의 번호가 적힌 공 4 개에서 복원추출로 3 개를 차례로 뽑을 때 세 번호가 모두 다를 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                8
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "전체 4³ = 64 가지.",
+              "모두 다른 것 4 × 3 × 2 = 24 가지.",
+              "24/64."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "24/64 = **3/8**."
+          },
+          {
+            "id": "g1-3",
+            "type": "fraction",
+            "prompt": "남학생 3 명과 여학생 3 명 중에서 3 명을 비복원추출로 뽑을 때 남학생과 여학생이 모두 들어갈 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                9,
+                10
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "전체 ${}_{6}\\mathrm{C}_{3}$ = 20 가지.",
+              "한 성별만 뽑힌 경우 2 가지.",
+              "1 − 2/20."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "1 − 1/10 = **9/10**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **고르게 뽑기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "1 학년 300 명, 2 학년 200 명, 3 학년 100 명인 학교에서 학년별 학생 수의 비율대로 모두 60 명을 뽑으려고 해. 2 학년에서는 몇 명을 뽑아야 할까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "전체 600 명.",
+              "2 학년은 전체의 200/600.",
+              "60 × 1/3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "60 × 200/600 = **20** 명."
+          },
+          {
+            "id": "g2-2",
+            "type": "fraction",
+            "prompt": "1 학년 300 명, 2 학년 200 명, 3 학년 100 명인 학교에서 학년별 비율대로 1 학년 30 명, 2 학년 20 명, 3 학년 10 명을 각 학년에서 임의추출해. 3 학년 학생 한 명이 뽑힐 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                10
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "3 학년 100 명 중 10 명을 뽑아.",
+              "10/100.",
+              "다른 학년도 같은 확률인지 확인해 봐."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "10/100 = **1/10**. 1 학년 30/300, 2 학년 20/200 도 같아."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "1 학년 300 명, 2 학년 200 명, 3 학년 100 명인 학교에서 60 명을 뽑을 때 모든 학생이 뽑힐 확률이 같은 방법을 골라 봐.",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "학년마다 20 명씩 임의추출한다",
+                "학년별 학생 수의 비율대로 1 학년 30 명, 2 학년 20 명, 3 학년 10 명을 각각 임의추출한다",
+                "1 학년에서만 60 명을 임의추출한다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "hints": [
+              "각 방법에서 1 학년 학생과 3 학년 학생이 뽑힐 확률을 구해 봐.",
+              "학년마다 20 명씩이면 1 학년은 20/300, 3 학년은 20/100.",
+              "확률이 모두 같은 방법을 찾아."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "비율대로 뽑으면 모든 학년에서 1/10 로 같아."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **표본의 값 세기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "fraction",
+            "prompt": "0, 1, 2 가 적힌 카드에서 복원추출로 3 장을 차례로 뽑을 때 세 수의 평균이 1 일 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                7,
+                27
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "평균 1 이면 합이 3.",
+              "(1, 1, 1) 1 가지, 0·1·2 의 순서 6 가지.",
+              "7/27."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "합이 3 인 경우 7 가지라 **7/27**."
+          },
+          {
+            "id": "g3-2",
+            "type": "fraction",
+            "prompt": "1 부터 4 까지의 번호가 적힌 공 4 개에서 복원추출로 2 개를 차례로 뽑을 때 두 번호의 평균이 3 이상일 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                8
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "평균 3 이상이면 합이 6 이상.",
+              "합 6: 3 가지, 7: 2 가지, 8: 1 가지.",
+              "6/16."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "6/16 = **3/8**."
+          },
+          {
+            "id": "g3-3",
+            "type": "fraction",
+            "prompt": "1 부터 10 까지의 번호가 적힌 카드에서 2 장을 비복원추출로 뽑을 때 두 수의 차가 5 이상일 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                3
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "전체 ${}_{10}\\mathrm{C}_{2}$ = 45 가지.",
+              "차 5, 6, 7, 8, 9 인 짝: 5, 4, 3, 2, 1 가지.",
+              "15/45."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "15/45 = **1/3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "1936 년의 잡지 여론 조사",
+      "md": "1936 년 미국 대통령 선거 때 한 잡지는 수백만 명에게 설문을 받고도 결과를 크게 틀렸어. 설문 대상을 전화번호부와 자동차 등록 명단 등에서 골라 당시 형편이 넉넉한 사람이 많이 뽑혔기 때문이라는 설명이 널리 알려져 있어. 표본이 크더라도 고르게 뽑지 않으면 소용없다는 이야기야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "제비뽑기는 공평할까",
+      "md": "제비 10 개 중 당첨이 1 개일 때 10 명이 차례로 비복원추출로 뽑으면 먼저 뽑는 사람이 유리할까? 두 번째 사람이 당첨될 확률을 구해 첫 번째 사람과 비교해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-sp-rep",
+      "description": "복원추출과 비복원추출에서 경우의 수를 바꾸어 셈",
+      "hint": "뽑은 카드를 되돌려 놓는지 그림으로 그려 보게 한다."
+    },
+    {
+      "id": "hm-sp-bias",
+      "description": "한쪽으로 치우친 방법으로 뽑은 표본도 모집단을 대표한다고 봄",
+      "hint": "모집단의 모든 대상이 같은 가능성으로 뽑히는지 하나씩 따져 보게 한다."
+    }
+  ]
+}
