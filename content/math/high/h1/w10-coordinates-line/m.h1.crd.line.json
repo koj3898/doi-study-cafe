@@ -1,0 +1,711 @@
+{
+  "id": "m.h1.crd.line",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "geometry-measurement",
+  "title": "직선의 방정식과 평행·수직",
+  "summary": "점 (x₁, y₁) 을 지나고 기울기가 m 인 직선의 방정식은 y − y₁ = m(x − x₁) 이고, 서로 다른 두 점 (x₁, y₁), (x₂, y₂) (x₁ ≠ x₂) 를 지나는 직선의 기울기는 (y₂ − y₁)/(x₂ − x₁) 이다. 두 직선 y = mx + n, y = m'x + n' 은 m = m', n ≠ n' 일 때 평행하고, mm' = −1 일 때 수직이다.",
+  "prerequisites": [
+    "m.h1.crd.division",
+    "m.m2.func.graph"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 점 (x₁, y₁), (x₂, y₂) 를 지나는 직선의 **기울기**는 $\\frac{y_2 - y_1}{x_2 - x_1}$ 이야(y 의 증가량이 위). 기울기 m 과 지나는 점 (x₁, y₁) 을 알면 직선은 $y - y_1 = m(x - x_1)$ 이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "두 점 (1, 2), (5, 4) 를 지나는 직선의 기울기는 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "y 의 증가량 2, x 의 증가량 4.",
+            "2 ÷ 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                2,
+                1
+              ],
+              "misconception": "hm-line-flip"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "기울기가 2 이고 점 (1, 3) 을 지나는 직선의 y절편은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "y − 3 = 2(x − 1).",
+            "y = 2x + 1."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "두 점 (−1, 5), (2, −1) 을 지나는 직선의 y절편은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "기울기 (−1 − 5) ÷ (2 − (−1)) = −2.",
+            "y − 5 = −2(x + 1)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 직선의 기울기가 같고 y절편이 다르면 **평행**해. 기울기의 곱이 −1 이면 **수직**이야. 수직인 기울기는 '뒤집고 부호를 바꾼' 수야: 2 에 수직인 기울기는 $-\\frac{1}{2}$."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "직선 $y = 3x + 1$에 수직인 직선의 기울기는 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              -1,
+              3
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "기울기의 곱이 −1.",
+            "3 × m = −1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                -3,
+                1
+              ],
+              "misconception": "hm-line-perp"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "두 직선 $y = (a - 1)x + 2$, $y = 3x - 5$가 평행할 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "평행하면 기울기가 같아.",
+            "a − 1 = 3."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "기울기가 각각 m, m' 인 두 직선이 수직이면 mm' = −1 인 까닭을, 기울기가 2 인 직선과 그 직선을 90° 돌린 직선으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "기울기 2 는 오른쪽 1 칸, 위쪽 2 칸이라고 했나요?",
+              "90° 돌리면 오른쪽 2 칸, 아래쪽 1 칸이 되어 기울기 −1/2 이라고 했나요?",
+              "그래서 두 기울기의 곱이 −1 이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "일정하게 변하는 두 양은 직선으로 나타낼 수 있어. 경사로의 기울기는 (높이) ÷ (수평 거리)야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "물탱크의 물 높이가 일정하게 올라가고 있어. 2 시간 후 16 cm, 6 시간 후 28 cm 였을 때 처음 물 높이는 몇 cm 였을까?",
+          "answer": {
+            "kind": "number",
+            "value": 10,
+            "signed": true
+          },
+          "hints": [
+            "4 시간에 12 cm, 한 시간에 3 cm.",
+            "16 − 2 × 3."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "지도에서 도로가 (0, 2), (4, 4) 를 지나는 직선이야. 이 도로에 수직이고 (4, 4) 를 지나는 새 도로의 y절편은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12,
+            "signed": true
+          },
+          "hints": [
+            "처음 도로의 기울기 1/2, 수직인 기울기 −2.",
+            "y − 4 = −2(x − 4)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "hm-line-perp"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "fraction",
+          "prompt": "경사로가 수평으로 12 m 갈 때 3 m 올라가. 이 경사로의 기울기는 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              4
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "(높이) ÷ (수평 거리).",
+            "3 ÷ 12."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                4,
+                1
+              ],
+              "misconception": "hm-line-flip"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "일반형 $ax + by + c = 0$ 은 $y = -\\frac{a}{b}x - \\frac{c}{b}$ 로 바꿔 기울기를 읽어. 선분 AB 의 수직이등분선은 AB 의 중점을 지나고 AB 에 수직인 직선이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "점 (2, 1) 을 지나고 직선 $2x + y - 3 = 0$에 평행한 직선의 y절편은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "2x + y − 3 = 0 은 y = −2x + 3.",
+            "y − 1 = −2(x − 2)."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "점 (3, 2) 를 지나고 직선 $x - 2y + 1 = 0$에 수직인 직선의 y절편은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "x − 2y + 1 = 0 의 기울기 1/2.",
+            "수직인 기울기 −2, y − 2 = −2(x − 3)."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "두 점 A(1, 1), B(5, 5) 를 잇는 선분 AB 의 수직이등분선의 y절편은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "중점 (3, 3), AB 의 기울기 1.",
+            "y − 3 = −(x − 3)."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "세 점 (1, 2), (3, 6), (k, 10) 이 한 직선 위에 있을 때 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "앞의 두 점으로 기울기 2.",
+            "(10 − 2) ÷ (k − 1) = 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 17,
+              "misconception": "hm-line-flip"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "fraction",
+          "prompt": "두 직선 $ax + 2y - 1 = 0$, $3x - y + 4 = 0$이 수직일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              3
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "기울기 −a/2 와 3.",
+            "(−a/2) × 3 = −1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                -6,
+                1
+              ],
+              "misconception": "hm-line-perp"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "세 직선이 한 점에서 만나면 두 직선의 교점이 셋째 직선 위에 있어. 두 직선이 평행할 조건을 쓸 때는 두 직선이 겹치는 경우를 빼야 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "fraction",
+          "prompt": "세 직선 $y = x + 1$, $y = -x + 5$, $y = mx$ 가 한 점에서 만날 때 m 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "앞의 두 직선의 교점 (2, 3).",
+            "3 = 2m."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                2,
+                3
+              ],
+              "misconception": "hm-line-flip"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "두 직선 $(a + 1)x + y - 3 = 0$, $2x + ay - 1 = 0$ 이 평행하고 a > 0 일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "기울기 −(a + 1) 과 −2/a 가 같아.",
+            "a(a + 1) = 2 에서 a = 1 또는 −2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **기울기와 직선**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "두 점 (−2, 3), (4, −9) 를 지나는 직선의 기울기는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -2,
+              "signed": true
+            },
+            "hints": [
+              "기울기는 y 의 증가량 ÷ x 의 증가량.",
+              "y 의 증가량 −12, x 의 증가량 6.",
+              "−12 ÷ 6."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "(−9 − 3) ÷ (4 − (−2)) = −12 ÷ 6 = **−2**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "직선 $y = 2x - 1$과 평행하고 점 (−1, 4) 를 지나는 직선의 y절편은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6,
+              "signed": true
+            },
+            "hints": [
+              "평행하면 기울기가 같아.",
+              "기울기 2 인 직선이 (−1, 4) 를 지나.",
+              "y − 4 = 2(x + 1)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "기울기 2, y − 4 = 2(x + 1) 에서 y = 2x + 6. y절편 **6**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "직선 $y = -\\frac{1}{2}x + 3$에 수직이고 원점을 지나는 직선의 기울기는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "수직이면 기울기의 곱이 −1.",
+              "기울기를 m 으로 둬.",
+              "(−1/2) × m = −1."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "(−1/2) × m = −1 이라 m = **2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **수선과 교점**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "fraction",
+            "prompt": "점 A(4, 1) 에서 직선 y = x 에 내린 수선의 발의 x좌표는 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                5,
+                2
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "수선은 y = x 에 수직이니 기울기 −1.",
+              "A 를 지나는 기울기 −1 인 직선.",
+              "y = −x + 5 와 y = x 의 교점."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "수선은 기울기 −1 이고 A 를 지나 y = −x + 5. y = x 와 만나는 점의 x좌표 **5/2**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "세 점 A(0, 0), B(6, 0), C(2, 4) 를 꼭짓점으로 하는 삼각형에서, C 에서 변 AB 에 내린 수선과 A 에서 변 BC 에 내린 수선의 교점의 y좌표는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "AB 는 x축 위에 있어.",
+              "BC 의 기울기 (4 − 0) ÷ (2 − 6) = −1.",
+              "x = 2 와 y = x 의 교점."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "C 에서 AB 에 내린 수선은 x = 2. BC 의 기울기 −1 이라 A 에서 내린 수선은 y = x. 교점 (2, 2), y좌표 **2**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "직선 y = mx + 2 가 두 점 A(1, 1), B(3, 7) 을 잇는 선분 AB 와 만나도록 하는 m 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "y = mx + 2 는 m 에 관계없이 (0, 2) 를 지나.",
+              "(0, 2) 와 A 를 지날 때 기울기 −1.",
+              "B 를 지날 때 기울기 5/3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "직선은 늘 (0, 2) 를 지나. A 를 지날 때 기울기 −1, B 를 지날 때 5/3. 그 사이 기울기에서 선분과 만나니 최솟값 **−1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **조건으로 직선 정하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "두 직선 x + y = 4, x − y = 2 의 교점을 지나고 직선 y = 3x 와 평행한 직선의 y절편은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -8,
+              "signed": true
+            },
+            "hints": [
+              "두 직선을 연립해 교점부터.",
+              "기울기 3 인 직선이 교점을 지나.",
+              "교점 (3, 1)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "교점 (3, 1), 기울기 3 이라 y − 1 = 3(x − 3), y = 3x − 8. y절편 **−8**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "점 (1, 2) 를 지나고 원점을 지나지 않는 직선 중에서 x절편과 y절편이 같은 직선의 y절편은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "두 절편을 a 로 둬.",
+              "직선은 x + y = a.",
+              "x/a + y/a = 1 에 (1, 2) 를 넣어."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "두 절편이 a 면 x/a + y/a = 1, 곧 x + y = a. (1, 2) 를 넣으면 a = **3**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "직선 (k + 1)x − (k − 1)y − 2 = 0 이 k 의 값에 관계없이 늘 지나는 점의 x좌표와 y좌표의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "식을 k 에 대해 정리해.",
+              "k(x − y) + (x + y − 2) = 0.",
+              "x − y = 0, x + y − 2 = 0."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "k(x − y) + (x + y − 2) = 0 이 모든 k 에 대해 성립하려면 x − y = 0, x + y − 2 = 0. 점 (1, 1), 합 **2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "점 (2, 3) 을 지나는 직선이 x축, y축의 양의 부분과 각각 만날 때, 이 직선과 두 좌표축으로 둘러싸인 삼각형의 넓이의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12,
+              "signed": true
+            },
+            "hints": [
+              "기울기를 −t (t > 0) 으로 두고 두 절편을 t 로 나타내.",
+              "넓이 = (2 + 3/t)(3 + 2t) ÷ 2 = 6 + 2t + 9/(2t).",
+              "넓이를 S 로 두고 t 에 대한 이차방정식이 양의 실근을 가질 조건을 따져."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "직선 y − 3 = −t(x − 2) (t > 0) 의 x절편 2 + 3/t, y절편 3 + 2t. 넓이 S = 6 + 2t + 9/(2t). 양변에 2t 를 곱하면 4t² + (12 − 2S)t + 9 = 0 이 양의 실근을 가져야 하므로 판별식 (12 − 2S)² − 144 ≥ 0, S ≥ 12. t = 3/2 일 때 넓이의 최솟값 **12**."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "네 점 (0, 0), (6, 0), (6, 4), (0, 4) 를 꼭짓점으로 하는 직사각형의 넓이를 직선 y = m(x − 1) 이 이등분할 때 m 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "직사각형의 넓이를 이등분하는 직선은 직사각형의 중심을 지나.",
+              "중심은 두 대각선의 중점 (3, 2).",
+              "2 = m(3 − 1)."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "직사각형의 중심 (3, 2) 를 지나는 직선은 넓이를 이등분해. 2 = m(3 − 1) 에서 m = **1**."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "세 점 O(0, 0), A(4, 0), B(1, 3) 을 꼭짓점으로 하는 삼각형에서, 세 꼭짓점에서 같은 거리에 있는 점의 x좌표와 y좌표의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "그 점은 두 변의 수직이등분선의 교점.",
+              "OA 의 수직이등분선은 x = 2.",
+              "OB 의 수직이등분선은 중점 (1/2, 3/2) 을 지나고 기울기 −1/3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "OA 의 수직이등분선 x = 2, OB 의 수직이등분선 y − 3/2 = −(x − 1/2)/3. x = 2 를 넣으면 y = 1. 점 (2, 1), 합 **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "기울기와 경사로 기준",
+      "md": "건물 입구의 휠체어 경사로는 기울기가 가파르면 오르기 힘들어. 그래서 법으로 기울기의 최댓값을 정해 둬. 수평 거리에 비해 높이가 얼마인지가 바로 기울기야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "직각 찾기 놀이",
+      "md": "모눈종이에 기울기가 2/3 인 선분을 그려 봐. 그 선분과 수직인 선분은 어느 쪽으로 몇 칸씩 가야 할까? 직접 그려서 각도기로 재 보자.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-line-flip",
+      "description": "기울기를 x 의 증가량 ÷ y 의 증가량으로 거꾸로 계산함",
+      "hint": "기울기는 '오른쪽 1 칸 갈 때 올라가는 양'임을 그림으로 확인하게 한다."
+    },
+    {
+      "id": "hm-line-perp",
+      "description": "수직인 기울기를 부호만 바꾸거나 역수만 취함",
+      "hint": "기울기의 곱이 −1 인지 직접 곱해 확인하게 한다."
+    }
+  ]
+}

@@ -1,0 +1,618 @@
+{
+  "id": "m.h1.crd.division",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "geometry-measurement",
+  "title": "선분의 내분점",
+  "summary": "선분 AB 위의 점 P 가 AP : PB = m : n (m > 0, n > 0) 일 때 점 P 는 선분 AB 를 m : n 으로 내분한다고 한다. A(x₁, y₁), B(x₂, y₂) 일 때 P 의 좌표는 ((mx₂ + nx₁)/(m + n), (my₂ + ny₁)/(m + n)) 이고, 중점은 ((x₁ + x₂)/2, (y₁ + y₂)/2) 이다. 삼각형의 무게중심은 세 꼭짓점의 좌표의 평균이다.",
+  "prerequisites": [
+    "m.h1.crd.distance"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "선분 AB 를 m : n 으로 **내분**하는 점 P 의 x좌표는 $\\frac{mx_2 + nx_1}{m + n}$ 이야(y좌표도 같은 방법). m 은 B 의 좌표에, n 은 A 의 좌표에 곱해. 중점은 1 : 1 로 내분하는 점이라 두 좌표를 더해 2 로 나눠."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "두 점 A(1, 3), B(7, 9) 를 잇는 선분 AB 의 중점의 x좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "(1 + 7) ÷ 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "hm-crd-half"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "두 점 A(2, 1), B(8, 7) 을 잇는 선분 AB 를 2 : 1 로 내분하는 점의 x좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "B 의 x좌표에 2, A 의 x좌표에 1 을 곱해.",
+            "(2 × 8 + 1 × 2) ÷ 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "hm-crd-swap"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "두 점 A(−1, 4), B(5, −2) 를 잇는 선분 AB 를 1 : 2 로 내분하는 점의 y좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "B 의 y좌표에 1, A 의 y좌표에 2 를 곱해.",
+            "(1 × (−2) + 2 × 4) ÷ 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-crd-swap"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "m : n 으로 내분하는 점은 A 에서 B 쪽으로 전체의 $\\frac{m}{m + n}$ 만큼 간 점이야. 그래서 x좌표는 $x_1 + \\frac{m}{m + n}(x_2 - x_1)$ 이고, 정리하면 내분점 공식이 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "두 점 O(0, 0), B(10, 5) 를 잇는 선분 OB 를 3 : 2 로 내분하는 점의 x좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "O 에서 B 쪽으로 3/5 만큼.",
+            "10 × 3/5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "hm-crd-swap"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "선분 AB 의 중점이 M(4, 5) 이고 A(1, 2) 일 때 점 B 의 x좌표와 y좌표의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15,
+            "signed": true
+          },
+          "hints": [
+            "(1 + x) ÷ 2 = 4, (2 + y) ÷ 2 = 5.",
+            "B = (7, 8)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "hm-crd-half"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "선분 AB 를 m : n 으로 내분하는 점의 좌표를 구할 때 B 의 좌표에 m 을, A 의 좌표에 n 을 곱하는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "P 가 A 에서 B 쪽으로 m/(m + n) 만큼 간 점이라고 했나요?",
+              "x₁ + m/(m + n)(x₂ − x₁) 을 정리했나요?",
+              "정리하면 (mx₂ + nx₁)/(m + n) 이 된다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 장소 사이 길을 일정한 비로 나누는 지점, 두 사람의 중간 지점은 내분점으로 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "두 마을 A(2, 0), B(14, 6) 을 곧게 잇는 길에서 A 쪽부터 1 : 2 로 나누는 지점에 정류장을 세우려고 해. 정류장의 x좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "(1 × 14 + 2 × 2) ÷ 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "hm-crd-swap"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "두 친구가 지도의 (−3, 2), (5, 6) 에 있어. 두 사람을 잇는 선분의 중점에서 만나기로 했을 때 만나는 곳의 x좌표와 y좌표의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "중점은 (1, 4).",
+            "1 + 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "hm-crd-half"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "A(1, 1) 에서 B(9, 5) 까지 곧게 가는 길의 4 분의 3 을 간 지점은 선분 AB 를 3 : 1 로 내분하는 점이야. 이 지점의 y좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "(3 × 5 + 1 × 1) ÷ 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "hm-crd-swap"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "삼각형의 **무게중심**은 중선을 2 : 1 로 내분하는 점이고, 좌표는 세 꼭짓점 좌표의 평균이야. 평행사변형은 두 대각선의 중점이 같아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "세 점 A(1, 2), B(4, 7), C(7, 0) 을 꼭짓점으로 하는 삼각형 ABC 의 무게중심의 x좌표와 y좌표의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "x좌표 (1 + 4 + 7) ÷ 3.",
+            "y좌표 (2 + 7 + 0) ÷ 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 21,
+              "misconception": "hm-crd-half"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "두 점 A(2, 5), B(x, y) 를 잇는 선분 AB 를 2 : 1 로 내분하는 점이 P(4, 1) 일 때 x + y 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "(2x + 2) ÷ 3 = 4.",
+            "(2y + 5) ÷ 3 = 1."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "평행사변형 ABCD 에서 A(1, 1), B(6, 2), C(8, 7) 일 때 꼭짓점 D 의 x좌표와 y좌표의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9,
+            "signed": true
+          },
+          "hints": [
+            "AC 의 중점 = BD 의 중점.",
+            "D = A + C − B."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "두 점 A(−2, 1), B(4, 7) 을 잇는 선분 AB 를 1 : 2 로 내분하는 점을 P, 2 : 1 로 내분하는 점을 Q 라 할 때 $PQ^2$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "P(0, 3), Q(2, 5).",
+            "2² + 2²."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "삼각형 ABC 의 무게중심이 G(3, 1) 이고 A(1, 5), B(6, −1) 일 때 꼭짓점 C 의 x좌표와 y좌표의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "(1 + 6 + x) ÷ 3 = 3.",
+            "(5 − 1 + y) ÷ 3 = 1."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "내분점은 같은 선분 위에 여러 번 찍을 수 있어. 삼등분점은 1 : 2, 2 : 1 로 내분하는 두 점이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "세 점 A(1, 2), B(7, 5), C(4, 11) 을 꼭짓점으로 하는 삼각형 ABC 에서 변 AB 의 중점을 M 이라 할 때, 선분 CM 을 2 : 1 로 내분하는 점의 y좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "CM 을 2 : 1 로 내분하는 점은 무게중심.",
+            "(2 + 5 + 11) ÷ 3."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "선분 AB 를 삼등분하는 두 점 중 A 에 가까운 점이 (2, 3), B 에 가까운 점이 (4, 7) 일 때 점 B 의 y좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 11,
+            "signed": true
+          },
+          "hints": [
+            "(4, 7) 은 (2, 3) 과 B 를 잇는 선분의 중점.",
+            "(3 + y) ÷ 2 = 7."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "hm-crd-half"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **내분점 계산**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "두 점 A(3, −2), B(9, 4) 를 잇는 선분 AB 의 중점의 x좌표와 y좌표의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7,
+              "signed": true
+            },
+            "hints": [
+              "중점은 두 좌표의 평균.",
+              "x좌표 (3 + 9) ÷ 2.",
+              "중점 (6, 1)."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "중점은 ((3 + 9) ÷ 2, (−2 + 4) ÷ 2) = (6, 1). 합 **7**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "두 점 A(−4, 0), B(8, 6) 을 잇는 선분 AB 를 1 : 3 으로 내분하는 점의 x좌표는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "B 의 x좌표에 1, A 의 x좌표에 3 을 곱해.",
+              "1 × 8 + 3 × (−4).",
+              "(8 − 12) ÷ 4."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "(1 × 8 + 3 × (−4)) ÷ 4 = **−1**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "세 점 O(0, 0), A(6, 0), B(3, 9) 를 꼭짓점으로 하는 삼각형의 무게중심의 y좌표는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "무게중심은 세 꼭짓점 좌표의 평균.",
+              "y좌표만 구하면 돼.",
+              "(0 + 0 + 9) ÷ 3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "세 y좌표의 평균 (0 + 0 + 9) ÷ 3 = **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **거꾸로 구하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "fraction",
+            "prompt": "두 점 A(1, 3), B(7, −6) 을 잇는 선분 AB 를 m : 1 로 내분하는 점이 x축 위에 있을 때 m 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                2
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "내분점이 x축 위에 있으면 y좌표가 0.",
+              "y좌표는 (−6m + 3)/(m + 1).",
+              "−6m + 3 = 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "내분점의 y좌표 (−6m + 3)/(m + 1) = 0 에서 m = **1/2**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "삼각형 ABC 의 세 변 AB, BC, CA 의 중점이 (2, 1), (5, 3), (3, 5) 일 때 세 꼭짓점의 x좌표의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10,
+              "signed": true
+            },
+            "hints": [
+              "세 꼭짓점의 x좌표를 a, b, c 로 둬.",
+              "(a + b) + (b + c) + (c + a) = 2(a + b + c).",
+              "세 중점의 x좌표를 더하면 꼭짓점 x좌표의 합과 같아."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "중점의 x좌표를 더하면 ((a + b) + (b + c) + (c + a)) ÷ 2 = a + b + c. 2 + 5 + 3 = **10**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "두 점 A(2, 1), B(8, 10) 을 잇는 선분 AB 위의 점 P 가 AP : PB = 2 : 1 일 때 P 의 x좌표와 y좌표의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 13,
+              "signed": true
+            },
+            "hints": [
+              "AP : PB = 2 : 1 이면 2 : 1 로 내분하는 점.",
+              "((2 × 8 + 2) ÷ 3, (2 × 10 + 1) ÷ 3).",
+              "P = (6, 7)."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "2 : 1 로 내분하는 점 ((16 + 2) ÷ 3, (20 + 1) ÷ 3) = (6, 7). 합 **13**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **도형 속 내분점**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "평행사변형 ABCD 에서 A(0, 0), B(4, 1), C(5, 4) 일 때 꼭짓점 D 의 x좌표와 y좌표의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "평행사변형은 두 대각선이 서로를 이등분해.",
+              "AC 의 중점 = BD 의 중점.",
+              "D = (1, 3)."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "AC 의 중점 (5/2, 2) 와 BD 의 중점이 같아 D = A + C − B = (1, 3). 합 **4**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "삼각형 ABC 에서 A(1, 1) 이고 변 BC 의 중점이 M(4, 7) 일 때, 무게중심의 x좌표와 y좌표의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8,
+              "signed": true
+            },
+            "hints": [
+              "무게중심은 중선 AM 을 2 : 1 로 내분해.",
+              "((2 × 4 + 1) ÷ 3, (2 × 7 + 1) ÷ 3).",
+              "G = (3, 5)."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "무게중심은 AM 을 2 : 1 로 내분해. ((2 × 4 + 1) ÷ 3, (2 × 7 + 1) ÷ 3) = (3, 5). 합 **8**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "두 점 A(−1, 2), B(5, 8) 을 잇는 선분 AB 를 1 : 2 로 내분하는 점을 P, 2 : 1 로 내분하는 점을 Q 라 할 때, 선분 PQ 의 중점의 x좌표와 y좌표의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7,
+              "signed": true
+            },
+            "hints": [
+              "P, Q 를 먼저 구해.",
+              "P(1, 4), Q(3, 6).",
+              "PQ 의 중점 = AB 의 중점."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "P(1, 4), Q(3, 6) 이라 중점 (2, 5). (AB 의 중점과 같아.) 합 **7**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "내비게이션의 경로 위 지점",
+      "md": "내비게이션이 '목적지까지 3 분의 1 남았어요'라고 알려 줄 때, 출발지와 목적지를 잇는 길을 2 : 1 로 나누는 지점을 계산하는 것과 같은 원리를 써.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "무게중심 균형 잡기",
+      "md": "두꺼운 종이로 삼각형을 오리고 세 꼭짓점의 좌표 평균에 해당하는 점을 찍어 봐. 그 점을 연필 끝에 올리면 삼각형이 균형을 잡을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-crd-swap",
+      "description": "내분점 공식에서 m, n 을 곱할 좌표를 바꿈",
+      "hint": "m 은 B 의 좌표에, n 은 A 의 좌표에 곱함을 그림으로 확인하게 한다."
+    },
+    {
+      "id": "hm-crd-half",
+      "description": "중점·무게중심에서 좌표를 더하기만 하고 나누지 않음",
+      "hint": "중점은 2 로, 무게중심은 3 으로 나누는 평균임을 확인하게 한다."
+    }
+  ]
+}

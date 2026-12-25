@@ -1,0 +1,614 @@
+{
+  "id": "m.h1.crd.distance",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "geometry-measurement",
+  "title": "두 점 사이의 거리",
+  "summary": "좌표평면 위의 두 점 A(x₁, y₁), B(x₂, y₂) 사이의 거리는 AB = √((x₂ − x₁)² + (y₂ − y₁)²) 이다. x좌표의 차와 y좌표의 차를 두 변으로 하는 직각삼각형에 피타고라스 정리를 쓴 것이다. 거리가 같은 점을 찾을 때는 거리의 제곱이 같다는 식을 세운다.",
+  "prerequisites": [
+    "m.m2.pyth.distance",
+    "m.h1.mat.mult"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 점 A(x₁, y₁), B(x₂, y₂) 사이의 거리는 $AB = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$ 이야. 가로로 간 거리와 세로로 간 거리를 두 변으로 하는 직각삼각형의 빗변이 AB 거든."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "두 점 A(1, 2), B(4, 6) 사이의 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "가로 4 − 1 = 3, 세로 6 − 2 = 4.",
+            "√(3² + 4²)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 7,
+              "misconception": "hm-crd-nosq"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "두 점 A(−2, 3), B(4, −5) 사이의 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10,
+            "signed": true
+          },
+          "hints": [
+            "x좌표의 차 4 − (−2) = 6.",
+            "y좌표의 차 −5 − 3 = −8, 제곱하면 64."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 14,
+              "misconception": "hm-crd-nosq"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "두 점 A(1, −1), B(3, 2) 에 대하여 $AB^2$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 13,
+            "signed": true
+          },
+          "hints": [
+            "x좌표의 차 2, y좌표의 차 3.",
+            "2² + 3²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "hm-crd-nosq"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "좌표의 차를 **제곱**하니 빼는 순서는 상관없어. 대신 음수를 뺄 때 괄호를 꼭 써: 3 − (−1) = 4 야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "두 점 A(−1, 2), B(3, −1) 에 대하여 $AB^2$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25,
+            "signed": true
+          },
+          "hints": [
+            "3 − (−1) = 4.",
+            "−1 − 2 = −3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 13,
+              "misconception": "hm-crd-sign"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "두 점 A(a, 1), B(2, 5) 사이의 거리가 5 이고 a > 0 일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "(2 − a)² + 4² = 25.",
+            "(2 − a)² = 9 에서 a = −1 또는 5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -1,
+              "misconception": "hm-crd-sign"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "두 점 A, B 사이의 거리를 구할 때 x₂ − x₁ 대신 x₁ − x₂ 로 빼도 같은 값이 나오는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "두 수는 부호만 다르다고 했나요?",
+              "제곱하면 부호와 상관없이 같아진다고 했나요?",
+              "그래서 거리 공식에서 빼는 순서는 상관없다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "지도 위 장소를 좌표로 나타내면 직선거리를 계산할 수 있어. 한 칸이 1 km 면 거리도 km 단위야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "지도에서 학교는 (2, 1), 집은 (8, 9) 에 있어. 한 칸이 1 km 일 때 학교와 집 사이의 직선거리는 몇 km 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10,
+            "signed": true
+          },
+          "hints": [
+            "가로 6 km, 세로 8 km.",
+            "√(36 + 64)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 14,
+              "misconception": "hm-crd-nosq"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "드론이 원점에서 출발해 (−5, 12) 지점으로 곧게 날아갔어. 한 칸이 1 m 일 때 날아간 거리는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 13,
+            "signed": true
+          },
+          "hints": [
+            "가로 5 m, 세로 12 m.",
+            "√(25 + 144)."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "두 가게가 지도의 (1, 3), (7, −5) 에 있어. 한 칸이 100 m 일 때 두 가게 사이의 직선거리는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1000,
+            "signed": true
+          },
+          "hints": [
+            "칸으로 잰 거리는 √(6² + 8²) = 10.",
+            "한 칸이 100 m."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1400,
+              "misconception": "hm-crd-nosq"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 점에서 **같은 거리**에 있는 점 P 를 찾을 때는 PA = PB 대신 PA² = PB² 으로 식을 세우면 근호가 없어져."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "x축 위의 점 P 가 두 점 A(1, 3), B(5, 1) 에서 같은 거리에 있을 때 P 의 x좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "P(x, 0) 으로 둬.",
+            "(x − 1)² + 9 = (x − 5)² + 1."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "y축 위의 점 P 가 두 점 A(2, 1), B(4, 5) 에서 같은 거리에 있을 때 P 의 y좌표는 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              9,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "P(0, y) 로 둬.",
+            "4 + (y − 1)² = 16 + (y − 5)²."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "세 점 A(1, 1), B(4, 5), C(5, −2) 를 꼭짓점으로 하는 삼각형 ABC 는 어떤 삼각형일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "직각이등변삼각형",
+              "정삼각형",
+              "둔각삼각형"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "AB², BC², CA² 을 구해.",
+            "25, 50, 25."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "세 점 O(0, 0), A(6, 0), B(0, 8) 에서 같은 거리에 있는 점의 x좌표와 y좌표의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "P(a, b) 로 두고 PO² = PA², PO² = PB².",
+            "a = 3, b = 4."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "x축 위의 점 P 와 두 점 A(−1, 0), B(3, 0) 에 대하여 $PA^2 + PB^2$의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "P(x, 0) 이면 (x + 1)² + (x − 3)².",
+            "2x² − 4x + 10 = 2(x − 1)² + 8."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$PA^2 + PB^2$ 처럼 거리의 제곱을 더한 식은 이차식이야. 완전제곱식으로 바꾸면 최솟값을 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "직선 y = x 위의 점 P 와 두 점 A(1, 3), B(5, 1) 에 대하여 $PA^2 + PB^2$의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 11,
+            "signed": true
+          },
+          "hints": [
+            "P(t, t) 로 둬.",
+            "4t² − 20t + 36 을 완전제곱식으로."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "fraction",
+          "prompt": "x축 위의 점 P 가 두 점 A(−2, 1), B(4, 3) 에서 같은 거리에 있을 때 $PA^2$의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              130,
+              9
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "(x + 2)² + 1 = (x − 4)² + 9 에서 x = 5/3.",
+            "PA² = (5/3 + 2)² + 1."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **거리 계산**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "두 점 A(−3, −1), B(3, 7) 사이의 거리는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10,
+              "signed": true
+            },
+            "hints": [
+              "x좌표의 차와 y좌표의 차부터.",
+              "6 과 8.",
+              "√(36 + 64)."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "x좌표의 차 6, y좌표의 차 8 이라 √(36 + 64) = **10**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "두 점 A(1, 2), B(6, b) 사이의 거리가 13 이고 b > 2 일 때 b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 14,
+              "signed": true
+            },
+            "hints": [
+              "거리의 제곱으로 식을 세워.",
+              "5² + (b − 2)² = 169.",
+              "(b − 2)² = 144 에서 b − 2 = 12."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "5² + (b − 2)² = 169, (b − 2)² = 144. b > 2 라 b = **14**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "세 점 O(0, 0), A(3, 4), B(6, 0) 을 꼭짓점으로 하는 삼각형의 둘레의 길이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16,
+              "signed": true
+            },
+            "hints": [
+              "세 변의 길이를 각각 구해.",
+              "AB = √(3² + 4²).",
+              "OA = 5, AB = 5, OB = 6."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "OA = 5, AB = √(9 + 16) = 5, OB = 6. 둘레 **16**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **같은 거리에 있는 점**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "x축 위의 점 P 가 두 점 A(1, 1), B(3, 5) 에서 같은 거리에 있을 때 P 의 x좌표는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8,
+              "signed": true
+            },
+            "hints": [
+              "P(x, 0) 으로 두고 PA² = PB².",
+              "(x − 1)² + 1 = (x − 3)² + 25.",
+              "−2x + 2 = −6x + 34."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(x − 1)² + 1 = (x − 3)² + 25 에서 4x = 32, x = **8**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "세 점 O(0, 0), A(8, 0), B(0, 6) 에서 같은 거리에 있는 점 P 에 대하여 선분 OP 의 길이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5,
+              "signed": true
+            },
+            "hints": [
+              "P(x, y) 로 두고 PO² = PA², PO² = PB².",
+              "x = 4, y = 3.",
+              "P = (4, 3)."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "PO = PA 에서 x = 4, PO = PB 에서 y = 3. OP = √(16 + 9) = **5**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "y축 위의 점 P 가 두 점 A(2, 3), B(−1, 2) 에서 같은 거리에 있을 때 P 의 y좌표는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "P(0, y) 로 두고 PA² = PB².",
+              "4 + (y − 3)² = 1 + (y − 2)².",
+              "−6y + 13 = −4y + 5."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "4 + (y − 3)² = 1 + (y − 2)² 에서 −2y = −8, y = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **거리의 제곱 다루기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "x축 위의 점 P 와 두 점 A(0, 2), B(4, 6) 에 대하여 $PA^2 + PB^2$의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 48,
+              "signed": true
+            },
+            "hints": [
+              "P(x, 0) 으로 둬.",
+              "x² + 4 + (x − 4)² + 36 을 정리해.",
+              "2(x − 2)² + 48."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "P(x, 0) 이면 x² + 4 + (x − 4)² + 36 = 2x² − 8x + 56 = 2(x − 2)² + 48. 최솟값 **48**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "네 점 O(0, 0), A(4, 0), B(4, 3), C(0, 3) 으로 이루어진 직사각형 안의 점 P(1, 1) 에 대하여 $PO^2 + PB^2 - PA^2 - PC^2$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0,
+              "signed": true
+            },
+            "hints": [
+              "네 거리의 제곱을 하나씩 구해.",
+              "PO² = 2, PB² = 13.",
+              "2 + 13 − 10 − 5."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "PO² = 2, PB² = 9 + 4 = 13, PA² = 9 + 1 = 10, PC² = 1 + 4 = 5. 2 + 13 − 10 − 5 = **0**. (직사각형 안의 어느 점에서나 0 이야.)"
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "점 P(x, y) 와 두 점 A(1, 0), B(5, 0) 에 대하여 $PA^2 - PB^2 = 8$ 일 때 x 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "y² 은 지워져.",
+              "(x − 1)² − (x − 5)² 을 전개해.",
+              "8x − 24 = 8."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(x − 1)² + y² − (x − 5)² − y² = 8x − 24 = 8 이라 x = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "데카르트의 파리",
+      "md": "데카르트가 침대에 누워 천장의 파리를 보다가 '두 벽에서 얼마나 떨어졌는지'로 파리의 자리를 나타낼 수 있다는 생각을 했다는 이야기가 전해져. 사실인지는 확실하지 않지만, 좌표로 도형을 다루는 생각은 그렇게 시작됐어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "같은 거리 찾기",
+      "md": "모눈종이에 (0, 0) 과 (6, 0) 을 찍고, 두 점에서 같은 거리에 있는 격자점을 다섯 개 찾아 봐. 찾은 점들은 어떤 선 위에 놓여 있을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-crd-nosq",
+      "description": "좌표의 차를 제곱하지 않고 그대로 더함",
+      "hint": "가로·세로를 두 변으로 하는 직각삼각형을 그려 피타고라스 정리를 쓰게 한다."
+    },
+    {
+      "id": "hm-crd-sign",
+      "description": "음수를 빼거나 부호 조건을 확인할 때 부호를 놓침",
+      "hint": "음수를 뺄 때 괄호를 쓰고, 조건(부호)을 마지막에 확인하게 한다."
+    }
+  ]
+}
