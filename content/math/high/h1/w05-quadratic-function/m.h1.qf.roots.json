@@ -1,0 +1,589 @@
+{
+  "id": "m.h1.qf.roots",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "change-relation",
+  "title": "이차방정식과 이차함수의 관계",
+  "summary": "이차함수 y = ax² + bx + c 의 그래프와 x축의 교점의 x좌표는 이차방정식 ax² + bx + c = 0 의 실근이다. 판별식 D 가 D > 0 이면 서로 다른 두 점, D = 0 이면 한 점(접함), D < 0 이면 만나지 않는다.",
+  "prerequisites": [
+    "m.h1.qeq.vieta",
+    "m.m3.qfunc.transform"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "y = ax² + bx + c 의 그래프가 x축과 만나는 점은 y = 0 인 점이야. 그래서 교점의 x좌표는 **ax² + bx + c = 0 의 실근**이고, 교점의 개수는 **실근의 개수**와 같아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "이차함수 y = $x^2 - 5x + 6$의 그래프가 x축과 만나는 두 점의 x좌표의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "x² − 5x + 6 = 0 의 두 근.",
+            "(x − 2)(x − 3) = 0."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "이차함수 y = $x^2 + 4x + k$의 그래프가 x축에 접할 때 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "접한다 ⇔ D = 0.",
+            "D/4 = 4 − k."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "이차함수 y = $x^2 - 2x + 3$의 그래프와 x축의 위치 관계를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "만나지 않는다",
+              "두 점에서 만난다",
+              "한 점에서 만난다(접한다)"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "x² − 2x + 3 = 0 의 판별식.",
+            "D/4 = 1 − 3 < 0."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-qf-disc-sign"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "그래프로 보면: D > 0 ⇔ x축과 서로 다른 두 점, D = 0 ⇔ x축에 접함, D < 0 ⇔ 만나지 않음. 두 교점 사이의 거리는 두 실근의 차 |α − β| 야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "이차함수 y = $x^2 - 6x + 5$의 그래프가 x축과 만나는 두 점 사이의 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "두 근 1, 5.",
+            "|5 − 1|."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "이차함수 y = $x^2 + 2x + k$의 그래프가 x축과 서로 다른 두 점에서 만나게 하는 정수 k 의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0
+          },
+          "hints": [
+            "D/4 = 1 − k > 0.",
+            "k < 1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-qf-strict"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "이차함수의 그래프가 x축과 만나는 점의 개수가 이차방정식의 실근의 개수와 같은 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "x축 위의 점은 y = 0 이라고 했나요?",
+              "그래서 교점의 x좌표가 방정식 ax² + bx + c = 0 의 실근이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "공이 땅에 닿는 순간, 다리 아치가 도로와 만나는 곳처럼 높이 0 이 되는 때를 이차방정식으로 찾아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "공의 높이가 h = −5t² + 20t (m) 일 때 공이 다시 땅에 떨어지는 시각 t(초)는 언제일까? (t > 0)",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "h = 0: −5t(t − 4) = 0."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "아치형 문의 모양이 y = −x² + 9 (m) 일 때 문의 바닥 폭(그래프가 x축과 만나는 두 점 사이의 거리)은 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "−x² + 9 = 0 에서 x = ±3."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "포물선 모양 미끄럼틀의 높이가 y = x² − 6x + k (m) 야. 가장 낮은 점이 바닥(높이 0)에 딱 닿게(x축에 접하게) 하려면 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "x² − 6x + k = 0 이 중근.",
+            "D/4 = 9 − k = 0."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 교점의 좌표나 거리가 주어지면 근과 계수의 관계로 계수를 찾아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "이차함수 y = $x^2 + ax + b$의 그래프가 x축과 두 점 (−1, 0), (4, 0) 에서 만날 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -7,
+            "signed": true
+          },
+          "hints": [
+            "두 근 −1, 4: 합 3, 곱 −4.",
+            "a = −3, b = −4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -1,
+              "misconception": "hm-qf-vieta-sign"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "이차함수 y = $x^2 - 2kx + k + 6$의 그래프가 x축에 접하게 하는 k 의 값을 모두 더하면 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "D/4 = k² − k − 6 = 0.",
+            "(k − 3)(k + 2) = 0."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "이차함수 y = $x^2 - 4x + k$의 그래프가 x축과 만나는 두 점 사이의 거리가 6 일 때 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -5,
+            "signed": true
+          },
+          "hints": [
+            "(α − β)² = 16 − 4k = 36.",
+            "k = −5."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "이차함수 y = $-x^2 + 2x + k$의 그래프가 x축과 만나지 않게 하는 정수 k 의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "−x² + 2x + k = 0 의 D/4 = 1 + k < 0.",
+            "k < −1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -1,
+              "misconception": "hm-qf-strict"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "이차함수 y = $ax^2 + bx + c$ (a > 0) 의 그래프가 x축과 만나지 않을 때 항상 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "모든 실수 x 에서 y < 0",
+              "모든 실수 x 에서 y > 0",
+              "c < 0"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "a > 0 이면 아래로 볼록.",
+            "x축과 만나지 않으면 그래프 전체가 x축 위."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "hm-qf-disc-sign"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "문자에 관계없이 x축에 접한다면 판별식이 그 문자에 대한 항등식으로 0 이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "이차함수 y = $x^2 - 2(a + k)x + k^2 + 2k + b$의 그래프가 실수 k 의 값에 관계없이 x축에 접할 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "D/4 = (a + k)² − (k² + 2k + b) = (2a − 2)k + a² − b.",
+            "2a − 2 = 0, a² − b = 0."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "이차함수 y = $x^2 + kx + 4$의 그래프가 x축과 만나는 두 점이 모두 x축의 음의 부분에 있을 때 정수 k 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "두 근이 모두 음수: D > 0, 합 −k < 0, 곱 4 > 0.",
+            "k² − 16 > 0, k > 0 에서 k > 4."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **교점 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "이차함수 y = $x^2 - 2x - 8$의 그래프와 x축의 두 교점 사이의 거리는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "x² − 2x − 8 = (x − 4)(x + 2).",
+              "두 근 4, −2.",
+              "|4 − (−2)|."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "두 근 4, −2 사이 거리 **6**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "이차함수 y = $x^2 + kx + 9$의 그래프가 x축에 접할 때 양수 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "k² − 36 = 0.",
+              "D = k² − 4 × 9 = 0.",
+              "양수만 골라."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "k = ±6 중 양수 **6**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "이차함수 y = $2x^2 - 4x + k$의 그래프가 x축과 적어도 한 점에서 만날 때 k 의 최댓값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "D/4 = 4 − 2k ≥ 0.",
+              "적어도 한 점 ⇔ D ≥ 0.",
+              "k ≤ 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "k ≤ 2 이므로 **2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **근의 위치**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "이차함수 y = $x^2 - (k + 2)x + 2k$의 그래프가 x축과 두 점에서 만나고 그중 한 점이 (5, 0) 일 때 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "x = 5 를 넣으면 25 − 5k − 10 + 2k = 0.",
+              "인수분해: (x − 2)(x − k).",
+              "x² − (k + 2)x + 2k = (x − 2)(x − k).",
+              "한 근은 늘 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(x − 2)(x − k) 이므로 k = **5**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "이차함수 y = $x^2 - 2kx + 9$의 그래프가 x축의 양의 부분과 서로 다른 두 점에서 만날 때 정수 k 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "D/4 = k² − 9 > 0, 합 2k > 0.",
+              "k > 3.",
+              "두 근이 모두 양수: D > 0, 합 > 0, 곱 > 0.",
+              "곱 9 는 늘 양수."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "k > 3 이므로 최솟값 **4**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "이차함수 y = $x^2 + ax + b$의 그래프가 x축과 만나는 두 점의 x좌표가 1 − √2, 1 + √2 일 때 b − a 의 값은 얼마일까? (a, b 는 유리수)",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "합 2, 곱 1 − 2 = −1.",
+              "a = −2, b = −1.",
+              "a = −(합), b = 곱."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "b − a = −1 + 2 = **1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **접하는 조건**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "이차함수 y = $x^2 + 2(k - 2)x + k^2 - 8$의 그래프가 x축에 접할 때 접점의 x좌표는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "D/4 = (k − 2)² − (k² − 8) = −4k + 12 = 0.",
+              "접점의 x좌표는 꼭짓점의 x좌표 −(k − 2).",
+              "−4k + 12 = 0 에서 k = 3.",
+              "y = (x + 1)²."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "k = 3 이므로 y = x² + 2x + 1 = (x + 1)², 접점의 x좌표 **−1**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "두 이차함수 y = $x^2 + 2x + k$와 y = $x^2 - 4x + 2k$의 그래프가 모두 x축과 만나지 않는 정수 k 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "1 − k < 0, 4 − 2k < 0.",
+              "k > 2.",
+              "첫째 D/4 = 1 − k < 0.",
+              "둘째 D/4 = 4 − 2k < 0."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "k > 1 이고 k > 2 이므로 **3**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "이차함수 y = $x^2 - 6x + k$의 그래프가 x축과 만나는 두 점 A, B 와 꼭짓점 C 가 넓이 27 인 삼각형을 이룰 때 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0
+            },
+            "hints": [
+              "꼭짓점 (3, k − 9), 높이 9 − k.",
+              "AB = 2√(9 − k), 넓이 = √(9 − k) × (9 − k).",
+              "두 근의 차 = √(36 − 4k).",
+              "넓이 = ½ × √(36 − 4k) × (9 − k)."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "(9 − k)^(3/2) = 27 에서 9 − k = 9, k = **0**. 확인: y = x² − 6x 는 x축과 (0, 0), (6, 0) 에서 만나고 꼭짓점 (3, −9), 넓이 ½ × 6 × 9 = 27."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "포물선 다리 설계",
+      "md": "아치 다리는 포물선 모양으로 짓는 경우가 많아. 아치가 강물 위 어디에서 물과 만나는지는 이차방정식의 근으로 계산해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "그래프 그림자 놀이",
+      "md": "y = x² − 4x + k 에서 k 를 0, 4, 8 로 바꿔 가며 그래프를 그려 봐. x축과 만나는 점이 2개, 1개, 0개로 바뀌는 순간의 k 를 찾아보자.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-qf-disc-sign",
+      "description": "판별식의 부호와 교점의 개수를 거꾸로 연결함",
+      "hint": "D 를 계산한 뒤 표(D > 0 → 2개, D = 0 → 1개, D < 0 → 0개)를 보며 고르게 한다."
+    },
+    {
+      "id": "hm-qf-strict",
+      "description": "조건의 부등호에 등호를 넣을지 빼야 할지 헷갈림",
+      "hint": "경계값을 넣어 접하는지(교점 1개) 확인하게 한다."
+    },
+    {
+      "id": "hm-qf-vieta-sign",
+      "description": "교점의 x좌표로 계수를 구할 때 합의 부호를 바꾸지 않음",
+      "hint": "y = (x + 1)(x − 4) 로 쓰고 전개하게 한다."
+    }
+  ]
+}
