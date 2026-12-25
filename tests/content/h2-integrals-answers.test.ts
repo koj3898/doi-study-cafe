@@ -228,16 +228,16 @@ const EXPECTED: Record<string, unknown> = {
     2
   ],
   "m.h2.ut.integrals/r1-18": [
-    19,
+    34,
     3
   ],
-  "m.h2.ut.integrals/r1-19": 3,
-  "m.h2.ut.integrals/r1-20": 10,
-  "m.h2.ut.integrals/r1-21": [
-    32,
+  "m.h2.ut.integrals/r1-19": 4,
+  "m.h2.ut.integrals/r1-20": -2,
+  "m.h2.ut.integrals/r1-21": 9,
+  "m.h2.ut.integrals/r1-22": [
+    2,
     3
   ],
-  "m.h2.ut.integrals/r1-22": 24,
   "m.h2.ut.integrals/r1-23": [
     -9,
     2
@@ -255,7 +255,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.integrals/r2-03": 6,
   "m.h2.ut.integrals/r2-04": 16,
   "m.h2.ut.integrals/r2-05": 2,
-  "m.h2.ut.integrals/r2-06": 1,
+  "m.h2.ut.integrals/r2-06": 13,
   "m.h2.ut.integrals/r2-07": 8,
   "m.h2.ut.integrals/r2-08": [
     "0"
@@ -284,36 +284,33 @@ const EXPECTED: Record<string, unknown> = {
     32,
     3
   ],
-  "m.h2.ut.integrals/r2-18": 20,
+  "m.h2.ut.integrals/r2-18": 9,
   "m.h2.ut.integrals/r2-19": 5,
   "m.h2.ut.integrals/r2-20": 6,
   "m.h2.ut.integrals/r2-21": [
     1,
-    3
+    12
   ],
   "m.h2.ut.integrals/r2-22": 15,
   "m.h2.ut.integrals/r2-23": 16,
-  "m.h2.ut.integrals/r2-24": [
-    27,
-    4
-  ],
+  "m.h2.ut.integrals/r2-24": 108,
   "m.h2.ut.integrals/r2-25": [
     17,
     4
   ],
   "m.h2.ut.integrals/r3-01": 3,
   "m.h2.ut.integrals/r3-02": 4,
-  "m.h2.ut.integrals/r3-03": 9,
+  "m.h2.ut.integrals/r3-03": 6,
   "m.h2.ut.integrals/r3-04": [
-    4,
+    14,
     3
   ],
   "m.h2.ut.integrals/r3-05": 14,
   "m.h2.ut.integrals/r3-06": -5,
   "m.h2.ut.integrals/r3-07": 4,
-  "m.h2.ut.integrals/r3-08": 4,
+  "m.h2.ut.integrals/r3-08": 6,
   "m.h2.ut.integrals/r3-09": 7,
-  "m.h2.ut.integrals/r3-10": 5,
+  "m.h2.ut.integrals/r3-10": 0,
   "m.h2.ut.integrals/r3-11": 7,
   "m.h2.ut.integrals/r3-12": [
     125,
@@ -334,7 +331,7 @@ const EXPECTED: Record<string, unknown> = {
     2
   ],
   "m.h2.ut.integrals/r3-18": [
-    -25,
+    25,
     3
   ],
   "m.h2.ut.integrals/r3-19": [
@@ -346,7 +343,7 @@ const EXPECTED: Record<string, unknown> = {
     23,
     3
   ],
-  "m.h2.ut.integrals/r3-22": 4,
+  "m.h2.ut.integrals/r3-22": 1,
   "m.h2.ut.integrals/r3-23": -2,
   "m.h2.ut.integrals/r3-24": 1,
   "m.h2.ut.integrals/r3-25": [
