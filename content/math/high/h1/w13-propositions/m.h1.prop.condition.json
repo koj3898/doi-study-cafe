@@ -1,0 +1,670 @@
+{
+  "id": "m.h1.prop.condition",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "number-operation",
+  "title": "충분조건과 필요조건",
+  "summary": "명제 p → q 가 참일 때 p 는 q 이기 위한 충분조건, q 는 p 이기 위한 필요조건이라 한다. p → q 와 q → p 가 모두 참이면 p 는 q 이기 위한 필요충분조건이다. 진리집합으로는 P ⊂ Q 이면 p 는 q 이기 위한 충분조건이고, P = Q 이면 필요충분조건이다.",
+  "prerequisites": [
+    "m.h1.prop.converse"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "p → q 가 참이면 p 는 q 이기 위한 **충분조건**, q 는 p 이기 위한 **필요조건**이야. 화살표의 출발점이 충분, 도착점이 필요. 양쪽 다 참이면 **필요충분조건**이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "p: x = 1, q: x² = 1 일 때 p 는 q 이기 위한 어떤 조건일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "충분조건이지만 필요조건은 아니야",
+              "필요조건이지만 충분조건은 아니야",
+              "필요충분조건이야"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "x = 1 이면 x² = 1 은 참.",
+            "x² = 1 이면 x = 1 은 거짓(x = −1)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-cond-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "hm-cond-both"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "p: x² = 4, q: x = 2 일 때 p 는 q 이기 위한 어떤 조건일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "충분조건이지만 필요조건은 아니야",
+              "필요조건이지만 충분조건은 아니야",
+              "필요충분조건이야"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "q → p 는 참.",
+            "p → q 는 거짓(x = −2)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-cond-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "hm-cond-both"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "p: |x| = 3, q: x² = 9 일 때 p 는 q 이기 위한 어떤 조건일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "충분조건이지만 필요조건은 아니야",
+              "필요조건이지만 충분조건은 아니야",
+              "필요충분조건이야"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "두 진리집합이 모두 {−3, 3}."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-cond-both"
+            },
+            {
+              "value": 1,
+              "misconception": "hm-cond-both"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "진리집합으로 보면 **P ⊂ Q** 일 때 p 는 q 이기 위한 충분조건이야. 범위로 주어진 조건은 수직선에 P, Q 를 그려 어느 쪽이 안에 들어가는지 봐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "p: |x − 1| ≤ 2, q: x ≤ a 에 대하여 p 가 q 이기 위한 충분조건이 되게 하는 실수 a 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "P = {x | −1 ≤ x ≤ 3}.",
+            "P ⊂ Q 이려면 a ≥ 3."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "p: x² − 4x + 3 ≤ 0, q: a ≤ x ≤ a + 4 에 대하여 p 가 q 이기 위한 충분조건이 되게 하는 정수 a 는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "P = [1, 3].",
+            "a ≤ 1, a + 4 ≥ 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "hm-cond-dir"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "p 가 q 이기 위한 충분조건이라는 것을 진리집합 P, Q 의 포함 관계로 설명하고, 왜 '충분' 이라고 부르는지 말해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "p → q 가 참이면 P ⊂ Q 라고 했나요?",
+              "P 에 속하기만 하면 Q 에 속하는 것이 보장된다고 했나요?",
+              "그래서 p 만으로 q 가 되기에 충분하다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속 조건도 '이것이면 저것이다' 가 성립하는 방향을 따져 충분·필요를 가려."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "'서울에 산다' 는 '한국에 산다' 이기 위한 어떤 조건일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "충분조건이지만 필요조건은 아니야",
+              "필요조건이지만 충분조건은 아니야",
+              "필요충분조건이야"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "서울에 살면 한국에 살아.",
+            "한국에 산다고 서울에 사는 건 아니야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-cond-dir"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "'네 변의 길이가 같은 사각형이다' 는 '정사각형이다' 이기 위한 어떤 조건일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "충분조건이지만 필요조건은 아니야",
+              "필요조건이지만 충분조건은 아니야",
+              "필요충분조건이야"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "정사각형이면 네 변의 길이가 같아.",
+            "마름모는 정사각형이 아닐 수 있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-cond-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "hm-cond-both"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "'x² = x' 는 'x = 0' 이기 위한 어떤 조건일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "충분조건이지만 필요조건은 아니야",
+              "필요조건이지만 충분조건은 아니야",
+              "필요충분조건이야"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "x = 0 이면 x² = x.",
+            "x² = x 이면 x = 0 또는 1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-cond-dir"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "p 가 q 이기 위한 **필요조건**이면 Q ⊂ P 야. 방정식의 해를 원소로 갖는 진리집합이면 '해가 그 집합에 들어간다' 로 식을 세워."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "p: x² − 5x + 6 = 0 이 q: x = a 이기 위한 필요조건이 되게 하는 모든 a 의 값의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "Q ⊂ P.",
+            "a = 2 또는 3."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "p: x ≥ a, q: x² − 2x − 8 ≥ 0 에 대하여 p 가 q 이기 위한 충분조건이 되게 하는 실수 a 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "Q = {x | x ≤ −2 또는 x ≥ 4}.",
+            "x ≥ a 가 x ≥ 4 안에."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "p: x² − ax + 6 = 0 이 q: x = 2 이기 위한 필요조건일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "x = 2 가 p 의 해.",
+            "4 − 2a + 6 = 0."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "p: |x − a| < 2, q: −1 < x < 5 에 대하여 p 가 q 이기 위한 충분조건이 되게 하는 정수 a 는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "P = (a − 2, a + 2).",
+            "a − 2 ≥ −1, a + 2 ≤ 5."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "p: x = 1 또는 x = 3, q: x² + ax + b = 0 에 대하여 p 가 q 이기 위한 필요충분조건일 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "q 의 해가 정확히 1, 3.",
+            "a = −4, b = 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 7,
+              "misconception": "hm-cond-both"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "p 는 q 의 충분조건, q 는 r 의 충분조건이면 p 는 r 의 충분조건이야. 여러 조건은 진리집합을 수직선에 함께 그려."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "p 는 q 이기 위한 충분조건이고, r 은 q 이기 위한 필요조건일 때 p 는 r 이기 위한 어떤 조건일까? (더 알 수 있는 것은 없어.)",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "충분조건이지만 필요조건은 아니야",
+              "필요조건이지만 충분조건은 아니야",
+              "필요충분조건이야"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "p → q, q → r.",
+            "p → r 은 참이지만 r → p 는 알 수 없어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-cond-dir"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "p: 1 ≤ x ≤ 3, q: x ≥ a, r: x ≤ b 에 대하여 p 는 q 이기 위한 충분조건이고 r 은 p 이기 위한 필요조건일 때 b − a 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "P ⊂ Q 에서 a ≤ 1.",
+            "P ⊂ R 에서 b ≥ 3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **조건 판별**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "p: x > 2, q: x > 1 일 때 p 는 q 이기 위한 어떤 조건일까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "충분조건이지만 필요조건은 아니야",
+                "필요조건이지만 충분조건은 아니야",
+                "필요충분조건이야"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "hints": [
+              "두 진리집합을 비교해.",
+              "x > 2 인 수는 모두 x > 1.",
+              "P ⊂ Q."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "x > 2 이면 x > 1 이지만 그 역은 아니라 p 는 q 이기 위한 **충분조건이지만 필요조건은 아니야**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "p: −1 ≤ x ≤ 4, q: a ≤ x ≤ 2a + 1 (a > 0) 에 대하여 p 가 q 이기 위한 필요조건이 되게 하는 a 의 최댓값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                2
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "필요조건이면 Q ⊂ P.",
+              "a ≥ −1 은 늘 성립.",
+              "2a + 1 ≤ 4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "필요조건이면 Q ⊂ P. a ≥ −1, 2a + 1 ≤ 4 에서 a ≤ 3/2. 최댓값 **3/2**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "p: x² < 4, q: x < a 에 대하여 p 가 q 이기 위한 충분조건이 되게 하는 실수 a 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "P = {x | −2 < x < 2}.",
+              "충분조건이면 P ⊂ Q.",
+              "P = (−2, 2)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "P = {x | −2 < x < 2} ⊂ {x | x < a} 이려면 a ≥ 2. 최솟값 **2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **조건으로 범위 구하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "p: (x − 1)(x − 5) ≤ 0 이 q: |x − a| ≤ 1 이기 위한 필요조건이 되게 하는 정수 a 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "필요조건이면 Q ⊂ P.",
+              "P = [1, 5], Q = [a − 1, a + 1].",
+              "[a − 1, a + 1] ⊂ [1, 5]."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "Q ⊂ P: a − 1 ≥ 1, a + 1 ≤ 5 에서 2 ≤ a ≤ 4, **3**개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "p: x² − 4x + 3 < 0, q: x² − (a + 1)x + a < 0 (a > 1) 에 대하여 p 가 q 이기 위한 충분조건이 되게 하는 a 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "두 이차부등식을 풀어.",
+              "q 는 (x − 1)(x − a) < 0.",
+              "P = (1, 3), Q = (1, a)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "P = (1, 3) ⊂ Q = (1, a) 이려면 a ≥ 3. 최솟값 **3**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "p: x³ − ax² + 4 = 0 이 q: x = 2 이기 위한 필요조건일 때 a 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "필요조건이면 Q ⊂ P, 곧 x = 2 가 p 를 만족해.",
+              "p 에 x = 2 를 넣어.",
+              "8 − 4a + 4 = 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x = 2 가 p 의 해여야 하니 8 − 4a + 4 = 0, a = **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **조건 잇기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "두 명제 p → q, ~r → ~q 가 참일 때 r 은 p 이기 위한 어떤 조건일까? (더 알 수 있는 것은 없어.)",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "충분조건이지만 필요조건은 아니야",
+                "필요조건이지만 충분조건은 아니야",
+                "필요충분조건이야"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "hints": [
+              "~r → ~q 의 대우를 구해.",
+              "p → q → r.",
+              "q → r 이라 p → r."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "~r → ~q 의 대우 q → r, 이어서 p → r 이 참. 그래서 r 은 p 이기 위한 **필요조건이지만 충분조건은 아니야**(r → p 는 알 수 없어)."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "p: |x| ≤ a, q: x² − 2x − 3 ≤ 0 에 대하여 p 가 q 이기 위한 충분조건이 되게 하는 양수 a 의 최댓값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "Q 를 구간으로 구해.",
+              "충분조건이면 P ⊂ Q.",
+              "[−a, a] ⊂ [−1, 3]."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "Q = [−1, 3]. [−a, a] ⊂ Q 이려면 a ≤ 1. 최댓값 **1**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "전체집합 U 에서 p 가 q 이기 위한 필요충분조건이고 n(P) = 4 일 때 n(P ∪ Q) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "필요충분조건이면 진리집합이 같아.",
+              "P ∪ Q 는 P 와 같아.",
+              "P = Q."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "필요충분조건이면 P = Q 라 n(P ∪ Q) = n(P) = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "운전면허와 필요조건",
+      "md": "운전면허를 따려면 나이가 일정 이상이어야 해. 나이는 면허의 필요조건이지만, 나이만 차면 면허가 생기는 건 아니라 충분조건은 아니야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "화살표 그리기",
+      "md": "'정사각형', '직사각형', '평행사변형', '사각형' 네 낱말을 충분조건에서 필요조건으로 화살표를 그어 이어 봐. 화살표는 몇 개나 그을 수 있을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-cond-dir",
+      "description": "충분조건과 필요조건의 방향을 거꾸로 봄",
+      "hint": "p → q 에서 출발점 p 가 충분, 도착점 q 가 필요임을 화살표로 확인하게 한다."
+    },
+    {
+      "id": "hm-cond-both",
+      "description": "한쪽 방향만 확인하고 필요충분조건 여부를 판단함",
+      "hint": "p → q 와 q → p 를 따로 확인하게 한다."
+    }
+  ]
+}

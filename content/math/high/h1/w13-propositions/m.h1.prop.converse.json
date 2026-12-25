@@ -1,0 +1,682 @@
+{
+  "id": "m.h1.prop.converse",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "number-operation",
+  "title": "명제의 역과 대우, 증명",
+  "summary": "명제 p → q 에 대하여 q → p 를 역, ~q → ~p 를 대우라 한다. 명제와 그 대우는 참, 거짓이 늘 같지만 명제와 역의 참, 거짓은 같지 않을 수 있다. 그래서 명제를 직접 증명하기 어려울 때 대우를 증명하기도 하고, 결론을 부정하여 모순을 이끌어 내는 귀류법을 쓰기도 한다.",
+  "prerequisites": [
+    "m.h1.prop.truth"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "p → q 의 **역**은 q → p, **대우**는 ~q → ~p 야. 대우는 가정과 결론을 **바꾸고 둘 다 부정**해. 명제와 대우는 참·거짓이 늘 같지만 역은 다를 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "명제 'x = 2 이면 x² = 4 이다' 의 대우를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "x² = 4 이면 x = 2 이다",
+              "x² ≠ 4 이면 x ≠ 2 이다",
+              "x ≠ 2 이면 x² ≠ 4 이다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "가정과 결론을 바꿔.",
+            "둘 다 부정해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-prop-conv"
+            },
+            {
+              "value": 2,
+              "misconception": "hm-prop-contra"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "명제 'x = 2 이면 x² = 4 이다' 의 역은 참일까, 거짓일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "거짓",
+              "참"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "역은 'x² = 4 이면 x = 2 이다'.",
+            "x = −2 도 x² = 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-prop-conv"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "명제 p → q 가 참일 때 반드시 참인 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "~q → ~p",
+              "q → p",
+              "~p → ~q"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "대우는 참·거짓이 원래 명제와 같아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-prop-conv"
+            },
+            {
+              "value": 2,
+              "misconception": "hm-prop-contra"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "대우가 참이면 원래 명제도 참이야. 그래서 직접 보이기 어려우면 **대우를 증명**해. '아니라고 가정하면 모순' 을 보이는 방법은 **귀류법**이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "명제 'x + y ≤ 4 이면 x ≤ a 또는 y ≤ 2 이다' 가 참이 되게 하는 실수 a 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "대우: x > a 이고 y > 2 이면 x + y > 4.",
+            "a + 2 ≥ 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "hm-prop-contra"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "√2 가 무리수임을 보일 때 '√2 가 유리수라고 가정하면 모순이 생긴다' 를 보이는 증명법을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "대우를 이용한 증명",
+              "귀류법",
+              "반례 찾기"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "결론을 부정해서 시작해.",
+            "모순이 나오면 처음 가정이 성립하지 않아."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "자연수 n 에 대하여 'n² 이 짝수이면 n 은 짝수이다' 를 대우를 이용해 증명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "대우 'n 이 홀수이면 n² 은 홀수이다' 를 썼나요?",
+              "n = 2k + 1 로 두고 n² = 2(2k² + 2k) + 1 이라고 계산했나요?",
+              "대우가 참이라 원래 명제도 참이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "생활 속 규칙도 대우로 바꿔 생각하면 확인할 것이 분명해져."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "명제 '비가 오면 땅이 젖는다' 의 대우를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "땅이 젖으면 비가 왔다",
+              "비가 오지 않으면 땅이 젖지 않는다",
+              "땅이 젖지 않으면 비가 오지 않았다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "바꾸고 둘 다 부정해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-prop-conv"
+            },
+            {
+              "value": 1,
+              "misconception": "hm-prop-contra"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "'우리 반 학생이면 교복을 입는다' 가 참이야. 교복을 입지 않은 사람에 대해 알 수 있는 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "우리 반 학생이 아니다",
+              "우리 반 학생이다",
+              "아무것도 알 수 없다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "대우: 교복을 입지 않으면 우리 반 학생이 아니다."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-prop-contra"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "카드 앞면에는 숫자, 뒷면에는 색이 있어. '앞면이 짝수이면 뒷면은 빨강이다' 가 맞는지 확인하려고 앞면 3, 앞면 8, 뒷면 빨강, 뒷면 파랑인 카드 네 장 중 꼭 뒤집어야 할 카드를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "앞면 8 과 뒷면 빨강",
+              "앞면 8 과 뒷면 파랑",
+              "앞면 3 과 뒷면 파랑"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "짝수인 카드의 뒷면을 확인해.",
+            "대우: 빨강이 아니면 홀수."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-prop-conv"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "문자가 있는 명제가 참이 되는 조건을 구할 때 대우로 바꾸면 '같다', '그리고' 꼴이 되어 다루기 쉬워."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "명제 'x² ≠ 9 이면 x ≠ a 이다' 가 참이 되게 하는 양수 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "대우: x = a 이면 x² = 9.",
+            "a² = 9."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "명제 'x ≥ a 이면 x² ≥ 16 이다' 가 참이 되게 하는 양수 a 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "x² ≥ 16 은 x ≤ −4 또는 x ≥ 4.",
+            "x ≥ a 가 x ≥ 4 안에."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "p: x = 1, q: x² − (a + 1)x + a = 0 에 대하여 p → q 와 그 역이 모두 참이 되게 하는 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "q 의 해는 x = 1, a.",
+            "역이 참이려면 q 의 해가 1 뿐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-prop-conv"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "'자연수 n 에 대하여 n² 이 3 의 배수이면 n 도 3 의 배수이다' 를 대우로 증명할 때, n 을 3 으로 나눈 나머지가 1 이거나 2 이면 n² 을 3 으로 나눈 나머지는 늘 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "n = 3k + 1 이면 n² = 3(3k² + 2k) + 1.",
+            "n = 3k + 2 이면 n² = 3(3k² + 4k + 1) + 1."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "√3 이 무리수임을 귀류법으로 보일 때 √3 = p/q (p, q 는 서로소인 자연수) 로 두면 p² = 3q² 이야. 이때 p 는 어떤 소수의 배수일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "p² 이 3 의 배수.",
+            "3 은 소수라 p 도 3 의 배수."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "p → q, q → r 이 참이면 p → r 도 참이야. 대우를 함께 쓰면 여러 명제를 이어 결론을 얻을 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "두 명제 p → q, q → r 이 참일 때 반드시 참인 명제를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "r → p",
+              "~p → ~r",
+              "~r → ~p"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "p → r 이 참.",
+            "그 대우."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-prop-conv"
+            },
+            {
+              "value": 1,
+              "misconception": "hm-prop-contra"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "두 명제 p → ~q, r → q 가 참일 때 반드시 참인 명제를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "p → ~r",
+              "r → p",
+              "~p → r"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "r → q 의 대우 ~q → ~r.",
+            "p → ~q → ~r."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-prop-conv"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **대우로 생각하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "명제 'x² − 5x + 6 ≠ 0 이면 x ≠ a 이다' 가 참이 되게 하는 모든 a 의 값의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "대우로 바꿔.",
+              "x² − 5x + 6 = (x − 2)(x − 3).",
+              "대우: x = a 이면 x² − 5x + 6 = 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "대우 'x = a 이면 x² − 5x + 6 = 0' 이 참이려면 a 가 2 또는 3. 합 **5**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "명제 'x > 2 이면 x > a 이다' 의 역이 참이 되게 하는 실수 a 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "역은 가정과 결론을 바꾼 것.",
+              "x > a 인 모든 x 가 x > 2 이어야 해.",
+              "역: x > a 이면 x > 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "역 'x > a 이면 x > 2' 가 참이려면 a ≥ 2. 최솟값 **2**."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "명제 '두 자연수 m, n 에 대하여 mn 이 홀수이면 m, n 은 모두 홀수이다' 의 대우를 골라 봐.",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "m, n 이 모두 짝수이면 mn 은 짝수이다",
+                "m, n 중 적어도 하나가 짝수이면 mn 은 짝수이다",
+                "mn 이 짝수이면 m, n 중 적어도 하나는 짝수이다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "hints": [
+              "가정과 결론을 바꿔.",
+              "'모두 홀수이다' 의 부정을 생각해.",
+              "'모두 홀수' 의 부정은 '적어도 하나는 짝수'."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "가정과 결론을 바꾸고 둘 다 부정해. '모두 홀수' 의 부정은 '적어도 하나는 짝수' 라 대우는 **m, n 중 적어도 하나가 짝수이면 mn 은 짝수이다**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **참이 되는 조건**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "명제 'x + y ≤ 6 이면 x ≤ 2 또는 y ≤ a 이다' 가 참이 되게 하는 실수 a 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "'또는' 이 있으면 대우로 바꿔 '그리고' 로.",
+              "x > 2, y > a 이면 x + y > 2 + a.",
+              "대우: x > 2 이고 y > a 이면 x + y > 6."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "대우가 참이려면 2 + a ≥ 6, a ≥ 4. 최솟값 **4**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "명제 'x² − ax + 8 ≠ 0 이면 x ≠ 2 이다' 가 참일 때 a 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "'≠' 이 있으면 대우로 바꿔.",
+              "x = 2 이면 x² − ax + 8 = 0.",
+              "대우: x = 2 이면 x² − ax + 8 = 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "대우에 x = 2 를 넣으면 4 − 2a + 8 = 0, a = **6**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "√2 + √3 이 유리수라고 가정하면 (√2 + √3)² = 5 + 2√6 도 유리수라서 √k 가 유리수가 되는 모순이 생겨. k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "유리수끼리 더하고 빼고 나누면 유리수야.",
+              "(√2 + √3)² 을 전개해.",
+              "5 + 2√6 이 유리수면 √6 도 유리수."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "(√2 + √3)² = 5 + 2√6 이 유리수이면 √6 = ((√2 + √3)² − 5) ÷ 2 도 유리수가 되어 모순. k = **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **명제 잇기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "두 명제 p → q, ~r → ~q 가 참일 때 반드시 참인 명제를 골라 봐.",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "r → p",
+                "q → p",
+                "p → r"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "hints": [
+              "~r → ~q 의 대우를 구해.",
+              "q → r.",
+              "~r → ~q 의 대우 q → r."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "~r → ~q 의 대우 q → r 와 p → q 를 이으면 **p → r**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "카드 앞면에는 알파벳, 뒷면에는 숫자가 있어. '앞면이 모음이면 뒷면은 짝수이다' 를 확인하려고 A, K, 4, 7 이 보이는 네 장 중 꼭 뒤집어야 할 카드는 몇 장일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "모음 카드는 뒷면을 확인해.",
+              "홀수 카드는 대우로 앞면을 확인해.",
+              "A 와 7."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "A 는 뒷면이 짝수인지, 7 은 앞면이 모음이 아닌지(대우) 확인해야 해. K 와 4 는 뒤집지 않아도 돼. **2**장."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "'정수 n 에 대하여 n² + 2n 이 홀수이면 n 은 홀수이다' 를 대우로 증명할 때 n = 2k 로 두면 n² + 2n = 2(2k² + ak) 야. a 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "n = 2k 를 n² + 2n 에 넣어.",
+              "(2k)² + 2(2k).",
+              "(2k)² + 2(2k) = 4k² + 4k."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "n² + 2n = 4k² + 4k = 2(2k² + 2k) 라 a = **2**. n 이 짝수면 n² + 2n 이 짝수라는 대우가 참이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "피타고라스 학파와 √2",
+      "md": "고대 그리스 피타고라스 학파는 모든 길이가 정수의 비로 나타난다고 믿었어. 그런데 한 변이 1 인 정사각형의 대각선 √2 가 분수로 나타낼 수 없다는 것이 귀류법으로 밝혀졌다고 전해져.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "네 장의 카드",
+      "md": "앞면이 짝수인 카드의 뒷면은 모두 빨강이어야 한다는 규칙이 있어. 카드 네 장(2, 5, 빨강, 초록) 중 최소 몇 장을 뒤집으면 규칙이 지켜졌는지 알 수 있을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-prop-conv",
+      "description": "명제가 참이면 역도 참이라고 여김",
+      "hint": "역은 따로 확인해야 하고, 반례를 찾아보게 한다."
+    },
+    {
+      "id": "hm-prop-contra",
+      "description": "대우를 만들 때 가정과 결론을 바꾸지 않거나 부정하지 않음",
+      "hint": "대우는 '바꾸고, 둘 다 부정' 두 단계를 모두 해야 함을 확인하게 한다."
+    }
+  ]
+}

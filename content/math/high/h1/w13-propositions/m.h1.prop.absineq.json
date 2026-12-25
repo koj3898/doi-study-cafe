@@ -1,0 +1,652 @@
+{
+  "id": "m.h1.prop.absineq",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "number-operation",
+  "title": "절대부등식",
+  "summary": "문자에 어떤 실수를 대입해도 성립하는 부등식을 절대부등식이라 한다. a² + b² ≥ 2ab 와 a > 0, b > 0 일 때 (a + b)/2 ≥ √(ab) (등호는 a = b 일 때) 는 대표적인 절대부등식이다. 산술평균과 기하평균의 관계를 쓰면 합이 일정할 때 곱의 최댓값, 곱이 일정할 때 합의 최솟값을 구할 수 있다.",
+  "prerequisites": [
+    "m.h1.prop.converse",
+    "m.h1.ineq.quad"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "모든 실수에서 성립하는 부등식이 **절대부등식**이야. a > 0, b > 0 이면 $\\frac{a + b}{2} \\ge \\sqrt{ab}$, 곧 $a + b \\ge 2\\sqrt{ab}$ 이고 **등호는 a = b** 일 때야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "a > 0, b > 0, ab = 9 일 때 a + b 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "a + b ≥ 2√(ab).",
+            "2√9 = 6."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "hm-am-two"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "x > 0 일 때 x + 4/x 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "x + 4/x ≥ 2√(x × 4/x).",
+            "등호는 x = 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "hm-am-two"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "다음 중 절대부등식인 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "x² + 1 > 0",
+              "x² > 0",
+              "x² − 2x + 1 > 0"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "x = 0 을 넣어 봐.",
+            "x = 1 을 넣어 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$(\\sqrt{a} - \\sqrt{b})^2 \\ge 0$ 을 전개하면 $a + b \\ge 2\\sqrt{ab}$ 가 나와. **곱이 일정**하면 합의 최솟값, **합이 일정**하면 곱의 최댓값을 구할 수 있어. 등호가 실제로 성립하는지 꼭 확인해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "a > 0, b > 0, a + b = 10 일 때 ab 의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "hints": [
+            "10 ≥ 2√(ab).",
+            "√(ab) ≤ 5."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "x > 1 일 때 x + 9/(x − 1) 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "(x − 1) + 9/(x − 1) + 1 로 바꿔.",
+            "(x − 1) + 9/(x − 1) ≥ 6."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "hm-am-eq"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "a > 0, b > 0 일 때 a + b ≥ 2√(ab) 가 성립하는 까닭과 등호가 언제 성립하는지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "(√a − √b)² ≥ 0 에서 시작했나요?",
+              "전개하면 a − 2√(ab) + b ≥ 0 이라고 했나요?",
+              "등호는 √a = √b, 곧 a = b 일 때라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "둘레가 정해진 울타리로 가장 넓은 밭을 만들거나, 넓이가 정해진 밭의 울타리를 가장 짧게 만들 때 쓰여."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "둘레가 20 m 인 직사각형 밭의 넓이의 최댓값은 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "hints": [
+            "가로 + 세로 = 10.",
+            "가로 × 세로 ≤ 25."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "넓이가 36 m² 인 직사각형 밭에 울타리를 두를 때 울타리 길이의 최솟값은 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "가로 + 세로 ≥ 2√36 = 12.",
+            "둘레는 그 2 배."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 12,
+              "misconception": "hm-am-two"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "벽을 한 변으로 쓰고 나머지 세 변에 길이 40 m 인 울타리를 둘러 직사각형 밭을 만들 때 넓이의 최댓값은 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 200
+          },
+          "hints": [
+            "벽과 수직인 변 x, 평행한 변 40 − 2x.",
+            "2x(40 − 2x) ≤ 400."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "식을 **곱이 일정한 두 양수의 합**으로 바꿔. 분모가 x − a 면 x − a 를 한 덩어리로 보고, 전개해서 상수가 생기면 따로 더해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "x > 0 일 때 (x + 1/x)(4x + 1/x) 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "전개하면 4x² + 1/x² + 5.",
+            "4x² + 1/x² ≥ 4."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "a > 0, b > 0, 2a + 3b = 12 일 때 ab 의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "2a + 3b ≥ 2√(6ab).",
+            "√(6ab) ≤ 6."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "x > 0, y > 0, xy = 8 일 때 2x + y 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "2x + y ≥ 2√(2xy).",
+            "2√16."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "hm-am-two"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "x > 0 일 때 (x² + 2x + 4)/x 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "x + 2 + 4/x 로 나눠.",
+            "x + 4/x ≥ 4."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "a > 0, b > 0 일 때 (a + b)(1/a + 4/b) 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "전개하면 5 + b/a + 4a/b.",
+            "b/a + 4a/b ≥ 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "hm-am-eq"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 번 따로 쓰면 등호 조건이 어긋날 수 있어. 하나로 묶어 한 번만 쓰거나, 조건식을 곱해 전개해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "x > 0, y > 0, x + y = 1 일 때 1/x + 4/y 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "(x + y)(1/x + 4/y) 로 바꿔.",
+            "5 + y/x + 4x/y ≥ 9."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "hm-am-eq"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "실수 a, b 가 a² + b² = 8 을 만족할 때 ab 의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "a² + b² ≥ 2ab.",
+            "8 ≥ 2ab."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **최솟값과 최댓값**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "x > 0 일 때 x + 16/x 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "곱이 일정한 두 양수의 합.",
+              "x × 16/x = 16.",
+              "2√16."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "x + 16/x ≥ 2√16 = 8, 등호는 x = 4. 최솟값 **8**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "a > 0, b > 0, a + b = 6 일 때 ab 의 최댓값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "합이 일정하면 곱의 최댓값.",
+              "a + b ≥ 2√(ab).",
+              "√(ab) ≤ 3."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "6 ≥ 2√(ab) 에서 ab ≤ 9, 등호는 a = b = 3. 최댓값 **9**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "x > 0 일 때 9x + 1/x 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "9x × 1/x = 9 로 일정.",
+              "등호는 9x = 1/x.",
+              "2√9."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "9x + 1/x ≥ 2√9 = 6, 등호는 x = 1/3. 최솟값 **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **식 바꾸어 쓰기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "x > 2 일 때 x + 4/(x − 2) 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "분모 x − 2 를 한 덩어리로.",
+              "x = (x − 2) + 2.",
+              "(x − 2) + 4/(x − 2) + 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(x − 2) + 4/(x − 2) ≥ 4 라 x + 4/(x − 2) ≥ 6, 등호는 x = 4. 최솟값 **6**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "x > 0, y > 0, 1/x + 1/y = 1 일 때 x + y 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "조건 1/x + 1/y = 1 을 곱해.",
+              "전개해 y/x + x/y.",
+              "(x + y)(1/x + 1/y) ≥ 4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x + y = (x + y)(1/x + 1/y) = 2 + y/x + x/y ≥ 4, 등호는 x = y = 2. 최솟값 **4**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "a > 0, b > 0, ab = a + b + 3 일 때 ab 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "a + b 를 √(ab) 로 나타내.",
+              "a + b ≥ 2√(ab).",
+              "√(ab) = t 로 두면 t² − 2t − 3 ≥ 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a + b ≥ 2√(ab) 이라 ab ≥ 2√(ab) + 3. √(ab) = t 로 두면 (t − 3)(t + 1) ≥ 0, t ≥ 3. ab ≥ 9 이고 a = b = 3 일 때 등호. **9**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **등호 조건 살피기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "x > 0, y > 0, x + 2y = 4 일 때 xy 의 최댓값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "x 와 2y 의 곱은 2xy.",
+              "합 4 가 일정.",
+              "x + 2y ≥ 2√(2xy)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "4 ≥ 2√(2xy) 에서 xy ≤ 2, 등호는 x = 2y = 2. 최댓값 **2**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "a > 0, b > 0 일 때 (a + 1/b)(b + 4/a) 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "괄호를 풀어 전개해.",
+              "ab 와 4/(ab) 의 곱은 4.",
+              "전개하면 ab + 4/(ab) + 5."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "ab + 4/(ab) + 5 ≥ 4 + 5 = 9, 등호는 ab = 2. 최솟값 **9**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "x > 0 일 때 x² + 1/x² + x + 1/x 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "x + 1/x = t 로 둬.",
+              "x² + 1/x² = t² − 2.",
+              "t = x + 1/x ≥ 2 로 두면 t² + t − 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "t = x + 1/x (t ≥ 2) 로 두면 x² + 1/x² = t² − 2 라 식은 t² + t − 2. t ≥ 2 에서 커지기만 하니 t = 2 (x = 1) 일 때 최솟값 **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "a > 0, b > 0, c > 0 일 때 (a + b + c)(1/a + 1/b + 1/c) 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "전개하면 3 + (a/b + b/a) + (b/c + c/b) + (c/a + a/c).",
+              "괄호마다 2 이상.",
+              "등호는 a = b = c 일 때 한꺼번에 성립해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "전개하면 3 + (a/b + b/a) + (b/c + c/b) + (c/a + a/c) ≥ 3 + 2 + 2 + 2 = 9. 세 등호가 a = b = c 일 때 모두 성립해 최솟값 **9**."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "x > 0, y > 0, x + y = 2 일 때 (1 + 1/x)(1 + 1/y) 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "전개하면 1 + (x + y)/(xy) + 1/(xy) = 1 + 3/(xy).",
+              "xy 의 최댓값을 구해.",
+              "x + y = 2 ≥ 2√(xy) 에서 xy ≤ 1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(1 + 1/x)(1 + 1/y) = 1 + 3/(xy). xy ≤ 1 (등호 x = y = 1) 이라 1 + 3/(xy) ≥ 4. 최솟값 **4**."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "x > 0 일 때 (x + 2)(x + 8)/x 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 18
+            },
+            "hints": [
+              "전개하면 (x² + 10x + 16)/x.",
+              "x + 16/x + 10 으로 나눠.",
+              "x + 16/x ≥ 8."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(x + 2)(x + 8)/x = x + 16/x + 10 ≥ 8 + 10 = 18, 등호는 x = 4. 최솟값 **18**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "디도 여왕의 땅",
+      "md": "전설 속 디도 여왕은 소가죽 한 장으로 둘러쌀 수 있는 만큼의 땅을 얻기로 했대. 가죽을 가늘게 잘라 이어 가장 넓은 땅을 둘렀다는 이야기는, 둘레가 같을 때 넓이를 가장 크게 하는 문제야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "끈으로 직사각형 만들기",
+      "md": "길이 24 cm 끈으로 직사각형을 여러 개 만들어 넓이를 재 봐. 가로 1, 2, 3, …, 11 cm 일 때 넓이를 표로 쓰면 어디서 가장 클까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-am-two",
+      "description": "a + b ≥ 2√(ab) 에서 2 를 빠뜨리거나 둘레를 두 배 하지 않음",
+      "hint": "(√a − √b)² ≥ 0 을 전개해 2√(ab) 가 나오는 과정을 다시 보게 한다."
+    },
+    {
+      "id": "hm-am-eq",
+      "description": "산술·기하 평균을 여러 번 쓰거나 식을 덜 바꿔 등호가 성립하지 않는 값을 최솟값으로 씀",
+      "hint": "등호가 성립하는 x 가 실제로 있는지 대입해 확인하게 한다."
+    }
+  ]
+}
