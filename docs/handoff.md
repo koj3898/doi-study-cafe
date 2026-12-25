@@ -376,6 +376,7 @@ npm run build && npx playwright test --trace off   # 화면 코드를 바꿨을 
 | 2026-12-25 | T324 고2 수학(대수) 7단원 수열의 합과 수학적 귀납법 (`h2/w07-series-induction`, 생성기 hm/h2_series.py) | 병합 (PR 349) |
 | 2026-12-25 | T325 고2 수학(미적분Ⅰ) 8단원 함수의 극한 (`h2/w08-limits`, 생성기 hm/h2_limits.py) | 병합 (PR 350) |
 | 2026-12-25 | T326 고2 수학(미적분Ⅰ) 9단원 함수의 연속 (`h2/w09-continuity`, 생성기 hm/h2_cont.py) | 병합 (PR 351) |
-| 2026-12-25 | T327 고2 수학(미적분Ⅰ) 10단원 미분계수와 도함수 (`h2/w10-derivatives`, 생성기 hm/h2_deriv.py) | PR 올림 |
+| 2026-12-25 | T327 고2 수학(미적분Ⅰ) 10단원 미분계수와 도함수 (`h2/w10-derivatives`, 생성기 hm/h2_deriv.py) | 병합 (PR 352) |
+| 2026-12-25 | T328 고2 수학(미적분Ⅰ) 11단원 도함수의 활용 (1) (`h2/w11-derivative-graphs`, 생성기 hm/h2_dgraph.py) | PR 올림 |
 
 > 2026-12-15부터 GitHub Actions 사용량이 다 되어 1월 1일까지 CI 가 돌지 않는다. 보호자 결정("직접 돌려서 병합해")으로 그동안은 Claude 가 lint·typecheck·test:coverage·validate:content·build 를 직접 돌려 통과하면 병합한다(E2E 는 작업 환경에서 브라우저를 받을 수 없어 생략).
