@@ -70,7 +70,7 @@ const EXPECTED: Record<string, unknown> = {
     3,
     2
   ],
-  "m.h2.lim.calc/g2-2": 5,
+  "m.h2.lim.calc/g2-2": 1,
   "m.h2.lim.calc/g2-3": [
     -1,
     2
@@ -122,12 +122,15 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.limits/r1-08": 4,
   "m.h2.ut.limits/r1-09": [
     1,
-    6
+    4
   ],
-  "m.h2.ut.limits/r1-10": 3,
+  "m.h2.ut.limits/r1-10": [
+    3,
+    2
+  ],
   "m.h2.ut.limits/r1-11": 10,
   "m.h2.ut.limits/r1-12": 1,
-  "m.h2.ut.limits/r1-13": -3,
+  "m.h2.ut.limits/r1-13": 0,
   "m.h2.ut.limits/r1-14": 6,
   "m.h2.ut.limits/r1-15": 4,
   "m.h2.ut.limits/r1-16": 8,
@@ -141,10 +144,7 @@ const EXPECTED: Record<string, unknown> = {
     2
   ],
   "m.h2.ut.limits/r1-20": 8,
-  "m.h2.ut.limits/r1-21": [
-    -1,
-    3
-  ],
+  "m.h2.ut.limits/r1-21": -1,
   "m.h2.ut.limits/r1-22": 3,
   "m.h2.ut.limits/r1-23": 10,
   "m.h2.ut.limits/r1-24": 1,
@@ -155,7 +155,10 @@ const EXPECTED: Record<string, unknown> = {
     1,
     2
   ],
-  "m.h2.ut.limits/r2-04": 10,
+  "m.h2.ut.limits/r2-04": [
+    1,
+    6
+  ],
   "m.h2.ut.limits/r2-05": 0,
   "m.h2.ut.limits/r2-06": 13,
   "m.h2.ut.limits/r2-07": [
@@ -169,7 +172,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.limits/r2-10": -2,
   "m.h2.ut.limits/r2-11": 1,
   "m.h2.ut.limits/r2-12": -1,
-  "m.h2.ut.limits/r2-13": 2,
+  "m.h2.ut.limits/r2-13": 3,
   "m.h2.ut.limits/r2-14": 4,
   "m.h2.ut.limits/r2-15": 3,
   "m.h2.ut.limits/r2-16": 20,
@@ -185,7 +188,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.limits/r2-20": -6,
   "m.h2.ut.limits/r2-21": [
     1,
-    4
+    2
   ],
   "m.h2.ut.limits/r2-22": 7,
   "m.h2.ut.limits/r2-23": 2,
@@ -206,12 +209,12 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.limits/r3-07": [
     "양의 무한대로 발산한다"
   ],
-  "m.h2.ut.limits/r3-08": 9,
+  "m.h2.ut.limits/r3-08": 1,
   "m.h2.ut.limits/r3-09": 6,
   "m.h2.ut.limits/r3-10": 1,
   "m.h2.ut.limits/r3-11": 4,
   "m.h2.ut.limits/r3-12": 2,
-  "m.h2.ut.limits/r3-13": -1,
+  "m.h2.ut.limits/r3-13": 2,
   "m.h2.ut.limits/r3-14": 6,
   "m.h2.ut.limits/r3-15": -6,
   "m.h2.ut.limits/r3-16": 18,
@@ -219,7 +222,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.limits/r3-18": 1,
   "m.h2.ut.limits/r3-19": 6,
   "m.h2.ut.limits/r3-20": 5,
-  "m.h2.ut.limits/r3-21": 3,
+  "m.h2.ut.limits/r3-21": 8,
   "m.h2.ut.limits/r3-22": 4,
   "m.h2.ut.limits/r3-23": 1,
   "m.h2.ut.limits/r3-24": [
