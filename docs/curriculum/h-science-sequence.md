@@ -148,3 +148,12 @@
 | 2 | s.h1.evol.extinct | 환경 변화와 대멸종 | 1, s.h1.earth.impact | 10통과2-01-01 |
 | 3 | s.h1.evol.select | 변이와 자연선택 (올림피아드 4층) | 2, s.m3.gene.meiosis | 10통과2-01-02 |
 | 4 | s.h1.evol.diversity | 생물다양성과 종 분화 | 3, s.m1.bio.conserve | 10통과2-01-02 |
+
+### 고1 8단원 산화·환원과 산·염기 (T348)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h1.react.redox | 산화와 환원 | s.h1.evol.diversity, s.m3.react.change, s.m2.matter.ion | 10통과2-01-03 |
+| 2 | s.h1.react.acid | 산과 염기 | 1 | 10통과2-01-04 |
+| 3 | s.h1.react.neutral | 중화 반응 (올림피아드 4층) | 2 | 10통과2-01-04 |
+| 4 | s.h1.react.energy | 에너지의 흡수와 방출 | 3, s.m3.react.energy | 10통과2-01-05 |
