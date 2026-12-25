@@ -1,0 +1,606 @@
+{
+  "id": "m.h1.cir.transform",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "geometry-measurement",
+  "title": "평행이동과 대칭이동",
+  "summary": "점 (x, y) 를 x축의 방향으로 m 만큼, y축의 방향으로 n 만큼 평행이동하면 (x + m, y + n) 이 되고, 도형 f(x, y) = 0 은 f(x − m, y − n) = 0 이 된다. 점 (x, y) 를 x축, y축, 원점, 직선 y = x 에 대하여 대칭이동하면 각각 (x, −y), (−x, y), (−x, −y), (y, x) 가 되고, 도형의 방정식도 x, y 를 같은 방식으로 바꾸어 얻는다.",
+  "prerequisites": [
+    "m.h1.cir.equation"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "점은 그대로 움직여: (x, y) → (x + m, y + n). 그런데 **도형** f(x, y) = 0 을 옮길 때는 x 대신 **x − m**, y 대신 **y − n** 을 넣어. 옮긴 뒤의 점 (X, Y) 에서 거꾸로 돌아가면 원래 도형 위에 있어야 하거든."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "점 (2, −3) 을 x축의 방향으로 4 만큼, y축의 방향으로 −1 만큼 평행이동한 점의 x좌표와 y좌표의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "(2 + 4, −3 − 1).",
+            "(6, −4)."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "직선 $y = 2x + 1$을 x축의 방향으로 3 만큼 평행이동한 직선의 y절편은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -5,
+            "signed": true
+          },
+          "hints": [
+            "x 대신 x − 3 을 넣어.",
+            "y = 2(x − 3) + 1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 7,
+              "misconception": "hm-trf-sign"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "원 x² + y² = 4 를 x축의 방향으로 2 만큼, y축의 방향으로 −3 만큼 평행이동한 원의 중심의 y좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          },
+          "hints": [
+            "중심 (0, 0) 이 (2, −3) 으로 옮겨가.",
+            "(x − 2)² + (y + 3)² = 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "hm-trf-sign"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "대칭이동은 x축 → (x, **−y**), y축 → (**−x**, y), 원점 → (**−x**, **−y**), 직선 y = x → (**y**, **x**) 야. 도형의 방정식도 x, y 를 같은 방식으로 바꿔 넣어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "점 (3, −5) 를 직선 y = x 에 대하여 대칭이동한 점의 x좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -5,
+            "signed": true
+          },
+          "hints": [
+            "y = x 대칭은 두 좌표를 서로 바꿔.",
+            "(−5, 3)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -3,
+              "misconception": "hm-trf-swap"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "직선 $y = 3x - 2$를 원점에 대하여 대칭이동한 직선의 y절편은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "x 대신 −x, y 대신 −y.",
+            "−y = −3x − 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -2,
+              "misconception": "hm-trf-swap"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "도형 f(x, y) = 0 을 x축의 방향으로 m 만큼 평행이동할 때 x 대신 x + m 이 아니라 x − m 을 넣는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "옮긴 도형 위의 점을 (X, Y) 라 했나요?",
+              "그 점을 −m 만큼 되돌린 (X − m, Y) 가 원래 도형 위에 있다고 했나요?",
+              "그래서 f(X − m, Y) = 0 이 옮긴 도형의 방정식이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "게임 화면의 캐릭터 이동, 거울에 비친 모습, 종이 접기는 평행이동과 대칭이동이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "게임 캐릭터가 (1, 2) 에서 오른쪽으로 5 칸, 아래로 3 칸 움직였어. 새 위치의 x좌표와 y좌표의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "(1 + 5, 2 − 3).",
+            "(6, −1)."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "y축을 거울로 삼을 때 점 (−4, 7) 이 거울에 비친 점의 x좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "y축 대칭은 x좌표의 부호만 바꿔."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 7,
+              "misconception": "hm-trf-swap"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "종이를 직선 y = x 를 따라 접었더니 점 (2, 5) 가 다른 점과 겹쳤어. 겹친 점의 y좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "y = x 대칭은 두 좌표를 바꿔.",
+            "(5, 2)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "hm-trf-swap"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "이동을 여러 번 하면 차례대로 해. 대칭이동으로 길을 펼치면 **최단 거리**를 직선 거리로 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "원 $(x - 1)^2 + (y + 2)^2 = 9$를 x축의 방향으로 a 만큼, y축의 방향으로 3 만큼 평행이동한 원의 중심이 직선 y = 2x 위에 있을 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              -1,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "옮긴 중심 (1 + a, 1).",
+            "1 = 2(1 + a)."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "점 (2, 3) 을 x축에 대하여 대칭이동한 뒤 직선 y = x 에 대하여 대칭이동한 점의 x좌표와 y좌표의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "x축 대칭 (2, −3).",
+            "y = x 대칭 (−3, 2)."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "직선 $x + 2y - 4 = 0$을 직선 y = x 에 대하여 대칭이동한 직선의 기울기는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "x 와 y 를 바꿔 2x + y − 4 = 0.",
+            "y = −2x + 4."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "포물선 y = x² 을 x축의 방향으로 2 만큼, y축의 방향으로 −1 만큼 평행이동한 포물선의 꼭짓점의 x좌표와 y좌표의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "꼭짓점 (0, 0) 이 옮겨가.",
+            "(2, −1)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -1,
+              "misconception": "hm-trf-sign"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "두 점 A(1, 3), B(5, 1) 과 x축 위의 점 P 에 대하여 AP + PB 의 최솟값을 m 이라 할 때 m² 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 32,
+            "signed": true
+          },
+          "hints": [
+            "A 를 x축에 대칭이동한 A'(1, −3).",
+            "AP + PB 의 최솟값은 A'B."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "x축(또는 y축) 위의 점을 거쳐 가는 최단 경로는 한 점을 그 축에 대칭이동해 직선으로 이어. 원을 대칭이동하면 중심만 옮기고 반지름은 그대로야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "두 점 A(2, 1), B(6, 5) 와 y축 위의 점 P 에 대하여 AP + PB 의 최솟값을 m 이라 할 때 m² 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 80,
+            "signed": true
+          },
+          "hints": [
+            "A 를 y축에 대칭이동한 A'(−2, 1).",
+            "A'B² = 8² + 4²."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "원 $(x - 3)^2 + (y - 1)^2 = 1$을 직선 y = x 에 대하여 대칭이동한 원의 중심과 처음 원의 중심 사이의 거리의 제곱은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "대칭이동한 중심 (1, 3).",
+            "(3 − 1)² + (1 − 3)²."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **이동한 점과 도형**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "점 (−1, 4) 를 원점에 대하여 대칭이동한 뒤 x축의 방향으로 3 만큼 평행이동한 점의 x좌표와 y좌표의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0,
+              "signed": true
+            },
+            "hints": [
+              "이동을 차례대로 해.",
+              "원점 대칭은 두 좌표의 부호를 모두 바꿔.",
+              "(1, −4) → (4, −4)."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "원점 대칭 (1, −4), 평행이동 (4, −4). 합 **0**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "직선 $y = -x + 5$를 y축의 방향으로 −2 만큼 평행이동한 직선의 x절편은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "y 대신 y + 2 를 넣어.",
+              "y + 2 = −x + 5.",
+              "y = −x + 3 에서 y = 0."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "y 대신 y + 2 를 넣으면 y = −x + 3. x절편 **3**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "원 $x^2 + y^2 - 4x + 2y = 0$을 x축에 대하여 대칭이동한 원의 중심의 x좌표와 y좌표의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "원을 표준형으로 바꿔 중심부터.",
+              "처음 중심 (2, −1).",
+              "x축 대칭은 y좌표의 부호만 바꿔."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "(x − 2)² + (y + 1)² = 5, 중심 (2, −1). x축 대칭 (2, 1). 합 **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **이동을 거꾸로**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "직선 y = 2x + k 를 x축의 방향으로 3 만큼, y축의 방향으로 2 만큼 평행이동한 직선이 원점을 지날 때 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "옮긴 직선의 방정식부터 세워.",
+              "x 대신 x − 3, y 대신 y − 2.",
+              "y − 2 = 2(x − 3) + k 에 (0, 0)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "옮긴 직선 y − 2 = 2(x − 3) + k 가 (0, 0) 을 지나면 −2 = −6 + k, k = **4**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "점 (a, b) 를 직선 y = x 에 대하여 대칭이동한 뒤 x축의 방향으로 2 만큼 평행이동했더니 (5, −1) 이 됐어. a + b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "이동을 차례대로 해 결과를 a, b 로 나타내.",
+              "y = x 대칭 (b, a).",
+              "(b + 2, a) = (5, −1)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(a, b) → (b, a) → (b + 2, a) = (5, −1). b = 3, a = −1 이라 a + b = **2**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "원 $(x + 1)^2 + (y - 2)^2 = 4$를 x축의 방향으로 m 만큼, y축의 방향으로 n 만큼 평행이동했더니 원 $(x - 3)^2 + (y + 1)^2 = 4$가 됐어. m + n 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "원은 중심만 옮겨가.",
+              "반지름은 그대로.",
+              "중심 (−1, 2) → (3, −1)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "중심이 (−1, 2) 에서 (3, −1) 로 옮겨가 m = 4, n = −3. 합 **1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **대칭으로 길 펼치기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "두 점 A(1, 2), B(4, 6) 과 x축 위의 점 P 에 대하여 AP + PB 의 최솟값을 m 이라 할 때 m² 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 73,
+              "signed": true
+            },
+            "hints": [
+              "A 를 x축에 대칭이동해 길을 펼쳐.",
+              "AP = A'P.",
+              "A'(1, −2), A'B² = 3² + 8²."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "A 를 x축에 대칭이동한 A'(1, −2) 에 대해 AP = A'P. 최솟값 A'B, 제곱 9 + 64 = **73**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "두 점 A(1, 4), B(6, 7) 과 직선 y = x 위의 점 P 에 대하여 AP + PB 의 최솟값을 m 이라 할 때 m² 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 40,
+              "signed": true
+            },
+            "hints": [
+              "A, B 가 y = x 의 같은 쪽에 있는지 확인해.",
+              "A 를 y = x 에 대칭이동하면 (4, 1).",
+              "A'(4, 1), A'B² = 2² + 6²."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "A, B 는 직선 y = x 의 같은 쪽에 있어. A 를 대칭이동한 A'(4, 1) 에 대해 최솟값 A'B, 제곱 4 + 36 = **40**."
+          },
+          {
+            "id": "g3-3",
+            "type": "fraction",
+            "prompt": "원 x² + y² = 1 을 x축의 방향으로 a 만큼 평행이동한 원이 직선 3x + 4y = 0 에 접하고 a > 0 일 때 a 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                5,
+                3
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "옮긴 원의 중심은 (a, 0).",
+              "중심에서 직선까지 거리 = 반지름 1.",
+              "|3a| ÷ 5 = 1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "옮긴 원의 중심 (a, 0) 에서 직선까지 거리 |3a| ÷ 5 = 1 이고 a > 0 이라 a = **5/3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "에셔의 쪽매맞춤",
+      "md": "네덜란드 화가 에셔는 도마뱀, 새 같은 그림을 평행이동하고 대칭이동해 평면을 빈틈없이 덮는 그림을 그렸어. 도형의 이동만으로 놀라운 무늬가 만들어져.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "당구공의 길",
+      "md": "당구대 벽에 공을 한 번 맞혀 목표 공에 보내려면 어디를 겨눠야 할까? 목표 공을 벽에 대칭이동한 점을 겨누면 돼. 모눈종이에 직접 그려 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-trf-sign",
+      "description": "도형을 평행이동할 때 x 대신 x + m 을 넣거나 이동 방향의 부호를 바꿈",
+      "hint": "옮긴 도형 위의 점을 되돌려 원래 도형에 넣는 과정을 따라가게 한다."
+    },
+    {
+      "id": "hm-trf-swap",
+      "description": "대칭이동의 종류를 헷갈려 좌표를 바꾸지 않거나 부호를 잘못 바꿈",
+      "hint": "네 가지 대칭이동을 점 하나로 직접 그려 비교하게 한다."
+    }
+  ]
+}
