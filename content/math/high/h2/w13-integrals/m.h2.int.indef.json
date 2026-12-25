@@ -1,0 +1,591 @@
+{
+  "id": "m.h2.int.indef",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "change-relation",
+  "title": "부정적분",
+  "summary": "함수 F(x) 의 도함수가 f(x), 곧 F′(x) = f(x) 일 때 F(x) 를 f(x) 의 부정적분이라 하고 $\\displaystyle\\int f(x)\\,dx$ = F(x) + C (C 는 적분상수) 로 나타낸다. f(x) 의 부정적분끼리는 상수만큼만 다르다. n 이 0 또는 자연수일 때 $\\displaystyle\\int x^{n}\\,dx = \\frac{x^{n+1}}{n+1} + C$ 이고, 상수 k 에 대하여 $\\displaystyle\\int kf(x)\\,dx$ = k$\\displaystyle\\int f(x)\\,dx$, $\\displaystyle\\int \\{f(x) \\pm  g(x)\\}\\,dx$ = $\\displaystyle\\int f(x)\\,dx$ ± $\\displaystyle\\int g(x)\\,dx$ 이다. 이를 이용해 다항함수의 부정적분을 구한다.",
+  "prerequisites": [
+    "m.h2.der.rules"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "미분하면 f(x) 가 되는 함수를 f(x) 의 **부정적분** 이라 해. 하나를 찾으면 나머지는 **상수 C 만큼만 차이** 나."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "다음 중 미분하면 3x² 이 되는 함수를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "3x³",
+              "x³ + 4",
+              "6x"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "보기를 하나씩 미분해 봐.",
+            "x³ 을 미분하면 3x²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-in-pow"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "4x³ 의 부정적분 F(x) = x⁴ + C 중 F(1) = 3 인 것의 C 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "F(1) = 1 + C.",
+            "1 + C = 3."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$\\displaystyle\\int (6x^{2} + 2x)\\,dx$ = ax³ + bx² + C 일 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "6x² 의 부정적분은 2x³.",
+            "2x 의 부정적분은 x²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "hm-in-pow"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "미분 공식을 거꾸로 쓰면 **xⁿ 의 부정적분은 x 의 (n + 1) 제곱을 n + 1 로 나눈 것** 이야. 실수배·합·차는 항마다 적분해 더하면 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$\\displaystyle\\int (3x^{2} - 4x + 5)\\,dx$ = x³ + ax² + bx + C 일 때 ab 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -10,
+            "signed": true
+          },
+          "hints": [
+            "−4x 의 부정적분은 −2x².",
+            "5 의 부정적분은 5x.",
+            "a = −2, b = 5."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "부정적분 $\\displaystyle\\int f(x)\\,dx$ 를 미분하면 무엇이 될까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "f(x) + C",
+              "f′(x)",
+              "f(x)"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "부정적분은 미분해서 f(x) 가 되는 함수야."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "$\\displaystyle\\int x^{n}\\,dx = \\frac{x^{n+1}}{n+1} + C$ 가 되는 까닭을 미분으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "x 의 (n + 1) 제곱을 n + 1 로 나눈 식을 미분했나요?",
+              "미분하면 (n + 1) 이 약분되어 xⁿ 이 된다고 했나요?",
+              "상수는 미분하면 0 이라 어떤 상수 C 를 더해도 된다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "변화의 빠르기(변화율)를 알면 적분해서 **원래 양** 을 되찾을 수 있어. 처음 값으로 C 를 정해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "빈 물통에 t 분일 때 분당 (2t + 3) L 의 빠르기로 물이 채워져. 2 분 뒤 물통의 물은 몇 L 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10,
+            "signed": true
+          },
+          "hints": [
+            "물의 양 V(t) 의 도함수가 2t + 3.",
+            "V(t) = t² + 3t + C, V(0) = 0.",
+            "V(2) 를 계산해."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "물건을 x 개 만들 때 비용 P(x) (만 원) 의 도함수가 P′(x) = 4x + 10 이고 P(0) = 50 일 때 P(5) 는 몇 만 원일까?",
+          "answer": {
+            "kind": "number",
+            "value": 150,
+            "signed": true
+          },
+          "hints": [
+            "P(x) = 2x² + 10x + C.",
+            "P(0) = 50 이라 C = 50."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "곡선 y = f(x) 위의 점 (x, f(x)) 에서의 접선의 기울기가 2x − 4 이고 곡선이 점 (0, 3) 을 지날 때 f(3) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0,
+            "signed": true
+          },
+          "hints": [
+            "f′(x) = 2x − 4.",
+            "f(x) = x² − 4x + C, f(0) = 3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "f′(x) 가 주어지면 적분해서 f(x) + C 꼴을 만들고, **주어진 한 점의 값으로 C** 를 정해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "f′(x) = 6x² − 2x, f(1) = 4 일 때 f(2) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15,
+            "signed": true
+          },
+          "hints": [
+            "f(x) = 2x³ − x² + C.",
+            "f(1) = 1 + C = 4."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "f(x) = $\\displaystyle\\int (x - 1)(x + 1)\\,dx$ 이고 f(0) = 1 일 때 f(3) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "전개하면 x² − 1.",
+            "f(x) = x³/3 − x + C.",
+            "f(0) = C = 1."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "다항함수 f(x) 가 $\\displaystyle\\int f(x)\\,dx$ = x³ − 2x² + 7x + C 를 만족할 때 f(2) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 11,
+            "signed": true
+          },
+          "hints": [
+            "양변을 미분해.",
+            "f(x) = 3x² − 4x + 7."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "$\\displaystyle\\int (2x + 1)^{2}\\,dx$ 를 전개해 적분했을 때 x² 의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "(2x + 1)² = 4x² + 4x + 1.",
+            "4x 의 부정적분은 2x²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "hm-in-pow"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "곡선 y = f(x) 위의 점 (x, f(x)) 에서의 접선의 기울기가 3x² − 6x 이고 f(x) 의 극솟값이 −1 일 때 f(x) 의 극댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "f(x) = x³ − 3x² + C.",
+            "극솟값은 f(2) = C − 4.",
+            "극댓값은 f(0) = C."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "식이 구간마다 다르면 **이어 붙는 점에서 연속** 이 되게 C 를 정하고, 조건식은 미분해서 f(x) 의 꼴부터 찾아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "f′(x) = 2x + 1 (x < 1), f′(x) = 3 (x > 1) 이고 f(x) 가 연속이며 f(0) = 1 일 때 f(2) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "x < 1 에서 f(x) = x² + x + 1.",
+            "연속이라 f(1) = 3.",
+            "x > 1 에서 f(x) = 3x + c."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "다항함수 f(x) 의 한 부정적분 F(x) 가 F(x) = xf(x) − 2x³ + 3x² 을 만족하고 f(1) = 2 일 때 f(2) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "양변을 미분하면 f(x) = f(x) + xf′(x) − 6x² + 6x.",
+            "f′(x) = 6x − 6.",
+            "f(x) = 3x² − 6x + c."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **조건으로 함수 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "f′(x) = 3x² + 2ax 이고 f(0) = 1, f(1) = 4 일 때 f(2) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 17,
+              "signed": true
+            },
+            "hints": [
+              "f(x) = x³ + ax² + C.",
+              "f(0) = 1 이라 C = 1.",
+              "f(1) = 2 + a = 4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "f(x) = x³ + ax² + 1, f(1) = 2 + a = 4 에서 a = 2. f(2) = 8 + 8 + 1 = **17**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "f′(x) = 4x³ − 4x 이고 f(x) 의 극솟값이 0 일 때 f(x) 의 극댓값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "f(x) = x⁴ − 2x² + C.",
+              "극솟값은 x = ±1 에서 C − 1.",
+              "극댓값은 x = 0 에서 C."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "f(x) = x⁴ − 2x² + C 의 극솟값 f(±1) = C − 1 = 0 이라 C = 1. 극댓값 f(0) = **1**."
+          },
+          {
+            "id": "g1-3",
+            "type": "fraction",
+            "prompt": "f(x) = $\\displaystyle\\int (x^{2} - 4)\\,dx$ 의 극댓값과 극솟값의 차는 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                32,
+                3
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "f(x) = x³/3 − 4x + C.",
+              "극대 x = −2, 극소 x = 2.",
+              "차를 구하면 C 는 지워져."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "f(−2) − f(2) = (−8/3 + 8) − (8/3 − 8) = **32/3**. C 는 빼면 사라져."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **도함수 식을 거꾸로**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "f′(x) + g′(x) = 4x, f′(x) − g′(x) = 2 이고 f(0) = 1 일 때 f(2) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7,
+              "signed": true
+            },
+            "hints": [
+              "두 식을 더하면 2f′(x) = 4x + 2.",
+              "f′(x) = 2x + 1.",
+              "f(x) = x² + x + 1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "f′(x) = 2x + 1 이라 f(x) = x² + x + C, f(0) = 1 에서 C = 1. f(2) = **7**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "모든 실수 x 에 대하여 {xf(x)}′ = 3x² + 4x 일 때 다항함수 f(x) 의 f(2) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8,
+              "signed": true
+            },
+            "hints": [
+              "양변을 적분하면 xf(x) = x³ + 2x² + C.",
+              "x = 0 을 넣으면 C = 0.",
+              "f(x) = x² + 2x."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "xf(x) = x³ + 2x² + C 에 x = 0 을 넣으면 C = 0 이라 f(x) = x² + 2x, f(2) = **8**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "f′(x) = |x| 이고 f(0) = 0 일 때 f(2) − f(−2) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "x ≥ 0 이면 f′(x) = x.",
+              "x < 0 이면 f′(x) = −x.",
+              "f(0) = 0 에서 양쪽의 C 를 정해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x ≥ 0 에서 f(x) = x²/2, x < 0 에서 f(x) = −x²/2 라 f(2) − f(−2) = 2 − (−2) = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **부정적분과 미분의 관계**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$F(x) = \\dfrac{d}{dx}\\displaystyle\\int (x^{3} - x)\\,dx$, $G(x) = \\displaystyle\\int \\Big\\{\\dfrac{d}{dx}(x^{3} - x)\\Big\\}\\,dx$ 이고 G(0) = 2 일 때 F(2) + G(2) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 14,
+              "signed": true
+            },
+            "hints": [
+              "적분하고 미분하면 원래 식.",
+              "미분하고 적분하면 상수가 붙어.",
+              "F(x) = x³ − x, G(x) = x³ − x + 2."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "F(x) = x³ − x, G(x) = x³ − x + 2 라 F(2) + G(2) = 6 + 8 = **14**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "F(x) 와 G(x) 가 모두 3x² − 2 의 부정적분이고 F(0) = 1, G(1) = 4 일 때 F(2) − G(2) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -4,
+              "signed": true
+            },
+            "hints": [
+              "F(x) = x³ − 2x + 1.",
+              "G(x) = x³ − 2x + C, G(1) = −1 + C.",
+              "C = 5."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "F − G 는 늘 같은 상수야. F(x) − G(x) = 1 − 5 = **−4**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "f(x) = $\\displaystyle\\int (3x^{2} + ax)\\,dx$ 에서 f(0) = 1 이고 곡선 y = f(x) 위의 x = 1 인 점에서의 접선의 기울기가 7 일 때 f(1) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "f′(x) = 3x² + ax.",
+              "f′(1) = 3 + a = 7.",
+              "f(x) = x³ + 2x² + 1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a = 4 라 f(x) = x³ + 2x² + C, f(0) = 1 에서 C = 1. f(1) = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "거꾸로 가는 계산",
+      "md": "덧셈과 뺄셈, 곱셈과 나눗셈처럼 미분에도 거꾸로 가는 계산이 있어. 그게 적분이야. 미분하면 상수가 사라지기 때문에 적분할 때는 사라진 상수를 C 로 되살려 둬.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "상수 C 찾기",
+      "md": "미분해서 2x 가 되는 함수는 x², x² + 1, x² − 5 … 끝없이 많아. 그래프로 그리면 모두 위아래로 옮긴 모양이야. 이 중에서 점 (1, 4) 를 지나는 것은 하나뿐이야. 어떤 함수일까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-in-pow",
+      "description": "xⁿ 을 적분할 때 지수를 올리기만 하고 n + 1 로 나누지 않음",
+      "hint": "적분한 식을 다시 미분해 원래 식이 되는지 확인하게 한다."
+    }
+  ]
+}

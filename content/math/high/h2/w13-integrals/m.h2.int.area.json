@@ -1,0 +1,640 @@
+{
+  "id": "m.h2.int.area",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "change-relation",
+  "title": "곡선으로 둘러싸인 도형의 넓이",
+  "summary": "닫힌구간 [a, b] 에서 연속인 함수 f(x) 에 대하여 곡선 y = f(x) 와 x 축 및 두 직선 x = a, x = b 로 둘러싸인 도형의 넓이는 $\\displaystyle\\int_{a}^{b} |f(x)|\\,dx$ 이다. f(x) 의 부호가 바뀌는 점에서 구간을 나누어, f(x) ≤ 0 인 구간은 정적분 값의 부호를 바꾸어 더한다. 두 곡선 y = f(x), y = g(x) 와 두 직선 x = a, x = b 로 둘러싸인 도형의 넓이는 $\\displaystyle\\int_{a}^{b} |f(x) - g(x)|\\,dx$ 이고, 두 곡선만으로 둘러싸인 도형은 두 교점의 x 좌표를 a, b 로 잡는다.",
+  "prerequisites": [
+    "m.h2.int.definite"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이는 **늘 0 이상** 이야. x 축 아래 부분은 정적분 값이 음수라 **부호를 바꿔** 더해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "곡선 y = x² 과 x 축 및 직선 x = 3 으로 둘러싸인 도형의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9,
+            "signed": true
+          },
+          "hints": [
+            "$\\displaystyle\\int_{0}^{3} x^{2}\\,dx$.",
+            "27/3."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "fraction",
+          "prompt": "곡선 y = x² − 4 와 x 축으로 둘러싸인 도형의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              32,
+              3
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "x 축과 x = ±2 에서 만나.",
+            "그 사이에서 곡선은 x 축 아래.",
+            "−$\\displaystyle\\int_{-2}^{2} (x^{2} - 4)\\,dx$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                -32,
+                3
+              ],
+              "misconception": "hm-in-area"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "곡선 y = 3x² 과 x 축 및 두 직선 x = −1, x = 1 로 둘러싸인 도형의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "곡선은 x 축 위에 있어.",
+            "$\\displaystyle\\int_{-1}^{1} 3x^{2}\\,dx$."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 곡선 사이의 넓이는 **(위 곡선) − (아래 곡선)** 을 교점 사이에서 적분해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "곡선 y = x² 과 직선 y = x 로 둘러싸인 도형의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              6
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "교점은 x = 0, 1.",
+            "그 사이에서 직선이 위.",
+            "$\\displaystyle\\int_{0}^{1} (x - x^{2})\\,dx$."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "fraction",
+          "prompt": "곡선 y = x³ 과 x 축 및 두 직선 x = −1, x = 2 로 둘러싸인 도형의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              17,
+              4
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "x = 0 에서 부호가 바뀌어.",
+            "[−1, 0] 의 넓이 1/4.",
+            "[0, 2] 의 넓이 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                15,
+                4
+              ],
+              "misconception": "hm-in-area"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "곡선 y = f(x) 가 구간 [a, b] 에서 x 축 아래에 있을 때 넓이가 정적분 값에 − 를 붙인 것과 같은 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "그 구간에서 f(x) ≤ 0 이라 −f(x) ≥ 0 이라고 했나요?",
+              "y = −f(x) 는 y = f(x) 를 x 축에 대해 대칭이동한 것이라 넓이가 같다고 했나요?",
+              "그래서 넓이는 −f(x) 의 정적분, 곧 f(x) 의 정적분에 − 를 붙인 값이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "화단, 터널 입구처럼 **곡선으로 둘러싸인 모양의 넓이** 도 좌표 위에 그리면 적분으로 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "공원 화단의 경계가 좌표평면에서 곡선 y = 9 − x² 과 x 축이야. 한 칸이 1 m 일 때 화단의 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 36,
+            "signed": true
+          },
+          "hints": [
+            "x 축과 x = ±3 에서 만나.",
+            "$\\displaystyle\\int_{-3}^{3} (9 - x^{2})\\,dx$."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "fraction",
+          "prompt": "터널 입구가 곡선 y = 4x − x² 과 x 축으로 둘러싸인 모양이야. 한 칸이 1 m 일 때 입구의 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              32,
+              3
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "x 축과 x = 0, 4 에서 만나.",
+            "$\\displaystyle\\int_{0}^{4} (4x - x^{2})\\,dx$."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "fraction",
+          "prompt": "강의 두 물가가 좌표평면에서 곡선 y = x² 과 직선 y = 2x 로 그려져. 한 칸이 1 km 일 때 두 물가 사이 물의 넓이는 몇 km² 일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              4,
+              3
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "교점은 x = 0, 2.",
+            "그 사이에서 직선이 위.",
+            "$\\displaystyle\\int_{0}^{2} (2x - x^{2})\\,dx$."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "먼저 **교점을 구해 구간을 정하고**, 구간마다 어느 쪽이 위인지 확인해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "곡선 y = x² − 2x 와 직선 y = x 로 둘러싸인 도형의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              9,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "x² − 2x = x 에서 x = 0, 3.",
+            "그 사이에서 직선이 위.",
+            "$\\displaystyle\\int_{0}^{3} (3x - x^{2})\\,dx$."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "두 곡선 y = x² 과 y = −x² + 8 로 둘러싸인 도형의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              64,
+              3
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "교점은 x = ±2.",
+            "$\\displaystyle\\int_{-2}^{2} (8 - 2x^{2})\\,dx$."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "곡선 y = x³ − x 와 x 축으로 둘러싸인 도형의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "x 축과 x = −1, 0, 1 에서 만나.",
+            "[−1, 0] 은 위, [0, 1] 은 아래.",
+            "1/4 + 1/4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                0,
+                1
+              ],
+              "misconception": "hm-in-area"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "fraction",
+          "prompt": "곡선 y = x² 과 직선 y = 4 로 둘러싸인 도형의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              32,
+              3
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "교점은 x = ±2.",
+            "$\\displaystyle\\int_{-2}^{2} (4 - x^{2})\\,dx$."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "곡선 y = x² + 1 과 x 축, y 축 및 직선 x = a (a > 0) 으로 둘러싸인 도형의 넓이가 12 일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "넓이는 a³/3 + a.",
+            "a³/3 + a = 12.",
+            "a = 3 을 넣어 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이가 같다는 조건은 **정적분 값이 0** 이라는 식으로 바꿀 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "곡선 y = x² − 4x 와 x 축 및 직선 x = k (k > 4) 로 둘러싸인 두 부분의 넓이가 같을 때 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "x 축 아래 부분과 위 부분의 넓이가 같아.",
+            "$\\displaystyle\\int_{0}^{k} (x^{2} - 4x)\\,dx$ = 0.",
+            "k³/3 − 2k² = 0."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "곡선 y = x² 과 직선 y = mx (m > 0) 으로 둘러싸인 도형의 넓이가 36 일 때 m 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "교점은 x = 0, m.",
+            "$\\displaystyle\\int_{0}^{m} (mx - x^{2})\\,dx$ = m³/6.",
+            "m³ = 216."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **두 곡선 사이**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "곡선 y = x³ 과 직선 y = 4x 로 둘러싸인 도형의 넓이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8,
+              "signed": true
+            },
+            "hints": [
+              "교점은 x = −2, 0, 2.",
+              "두 부분은 원점에 대해 대칭.",
+              "2$\\displaystyle\\int_{0}^{2} (4x - x^{3})\\,dx$."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "원점 대칭이라 넓이는 2$\\displaystyle\\int_{0}^{2} (4x - x^{3})\\,dx$ = 2 × (8 − 4) = **8**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "곡선 y = x² − 4x + 3 과 직선 y = x − 1 로 둘러싸인 도형의 넓이는 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                9,
+                2
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "x² − 5x + 4 = 0 에서 x = 1, 4.",
+              "그 사이에서 직선이 위.",
+              "$\\displaystyle\\int_{1}^{4} (-x^{2} + 5x - 4)\\,dx$."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "$\\displaystyle\\int_{1}^{4} (-x^{2} + 5x - 4)\\,dx$ = **9/2**."
+          },
+          {
+            "id": "g1-3",
+            "type": "fraction",
+            "prompt": "곡선 y = x² 과 이 곡선 위의 점 (1, 1) 에서의 접선 및 y 축으로 둘러싸인 도형의 넓이는 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                3
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "접선은 y = 2x − 1.",
+              "곡선이 접선보다 위.",
+              "$\\displaystyle\\int_{0}^{1} (x - 1)^{2}\\,dx$."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "접선 y = 2x − 1 이라 $\\displaystyle\\int_{0}^{1} (x^{2} - 2x + 1)\\,dx$ = **1/3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **넓이 조건으로 미지수**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "곡선 y = x² − kx (k > 0) 과 x 축으로 둘러싸인 도형의 넓이가 4/3 일 때 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "교점은 x = 0, k.",
+              "넓이는 k³/6.",
+              "k³ = 8."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "−$\\displaystyle\\int_{0}^{k} (x^{2} - kx)\\,dx$ = k³/6 = 4/3 에서 k = **2**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "곡선 y = 3x² (x ≥ 0) 과 y 축 및 직선 y = 12 로 둘러싸인 도형의 넓이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16,
+              "signed": true
+            },
+            "hints": [
+              "곡선과 직선은 x = 2 에서 만나.",
+              "가로 2, 세로 12 인 직사각형에서 곡선 아래 부분을 빼.",
+              "24 − $\\displaystyle\\int_{0}^{2} 3x^{2}\\,dx$."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "$\\displaystyle\\int_{0}^{2} (12 - 3x^{2})\\,dx$ = 24 − 8 = **16**."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "곡선 y = x(x − 3)² 과 x 축으로 둘러싸인 도형의 넓이는 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                27,
+                4
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "x 축과 x = 0, 3 에서 만나.",
+              "x = 3 에서는 접해.",
+              "$\\displaystyle\\int_{0}^{3} (x^{3} - 6x^{2} + 9x)\\,dx$."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "0 ≤ x ≤ 3 에서 곡선은 x 축 위라 $\\displaystyle\\int_{0}^{3} (x^{3} - 6x^{2} + 9x)\\,dx$ = 81/4 − 54 + 81/2 = **27/4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **여러 조각과 나누기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "fraction",
+            "prompt": "곡선 y = x³ − 3x² + 2x 와 x 축으로 둘러싸인 두 부분의 넓이의 합은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                2
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "x(x − 1)(x − 2) = 0.",
+              "[0, 1] 은 위, [1, 2] 는 아래.",
+              "두 부분은 점 (1, 0) 에 대해 대칭."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "두 부분은 점 (1, 0) 에 대해 대칭이라 2$\\displaystyle\\int_{0}^{1} (x^{3} - 3x^{2} + 2x)\\,dx$ = 2 × 1/4 = **1/2**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "곡선 y = |x² − 1| 과 직선 y = 3 으로 둘러싸인 도형의 넓이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8,
+              "signed": true
+            },
+            "hints": [
+              "|x² − 1| = 3 에서 x = ±2.",
+              "직선 아래 넓이 12 에서 곡선 아래 넓이를 빼.",
+              "$\\displaystyle\\int_{-2}^{2} |x^{2} - 1|\\,dx$ = 4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "12 − $\\displaystyle\\int_{-2}^{2} |x^{2} - 1|\\,dx$ = 12 − 4 = **8**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "곡선 y = 6x − x² 과 x 축으로 둘러싸인 도형의 넓이를 직선 y = mx (0 < m < 6) 이 이등분할 때 (6 − m)³ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 108,
+              "signed": true
+            },
+            "hints": [
+              "전체 넓이는 36.",
+              "곡선과 직선은 x = 0, 6 − m 에서 만나.",
+              "그 사이 넓이 (6 − m)³/6 = 18."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "$\\displaystyle\\int_{0}^{6-m} \\{(6 - m)x - x^{2}\\}\\,dx$ = (6 − m)³/6 이 전체 36 의 절반 18 이라 (6 − m)³ = **108**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "구불구불한 땅의 넓이",
+      "md": "모양이 구불구불한 땅이나 호수의 넓이를 잴 때도 경계를 함수로 나타내 적분하는 생각을 써. 지도 프로그램이 공원의 넓이를 알려 주는 것도 비슷한 계산이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "포물선 안의 삼각형",
+      "md": "곡선 y = x² 과 직선 y = 1 로 둘러싸인 넓이는 4/3 이야. 두 교점과 원점을 이은 삼각형의 넓이는 1 이지. 포물선 쪽이 삼각형의 4/3 배인 셈이야. 다른 포물선과 직선으로 해도 4/3 배가 나올까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-in-area",
+      "description": "x 축 아래 부분이나 부호가 바뀌는 구간을 나누지 않고 정적분 값을 그대로 넓이나 값으로 씀",
+      "hint": "그래프를 그려 x 축 아래 부분에 색칠하게 한다."
+    }
+  ]
+}
