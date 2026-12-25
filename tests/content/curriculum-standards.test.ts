@@ -10,6 +10,7 @@ import { loadAllNodes, loadExtraNodes } from "@/lib/content/loader";
  * 일부만 다루거나(partial) 다루는 노드가 없는(gap) 성취기준은 사유를 적고, 목록이 뜻하지 않게 바뀌면 알려 준다.
  * T277: 고등 영어(공통영어1·2, 영어Ⅰ·Ⅱ, 영어 독해와 작문) 83개 코드도 같은 표에 두고, 아직 만들지 않은 단원의 코드만 gap 으로 둔다.
  * T340: 고등 과학(통합과학1·2, 일반 선택 4과목, 진로 선택 8과목) 225개 코드도 과학 표에 노드 단위로 두고, 아직 만들지 않은 단원의 코드만 gap 으로 둔다.
+ * T420: 고등 국어(공통국어1·2, 화법과 언어, 독서와 작문, 문학) 71개 코드도 국어 표에 단원 단위로 두고, 아직 만들지 않은 단원의 코드만 gap 으로 둔다.
  * T302: 고등 수학(공통수학1·2, 대수, 미적분Ⅰ, 확률과 통계) 93개 코드도 수학 표에 노드 단위로 두고, 아직 만들지 않은 단원의 코드만 gap 으로 둔다.
  */
 type Coverage = "full" | "partial" | "gap";
@@ -44,7 +45,11 @@ const scienceHigh = {
 } as const;
 const sciHighCode = /^(10통과[12]-0[1-3]-\d\d|12(물리|화학|생과|지구|역학|전자|물에|반응|세포|유전|지시|행우)0[1-4]-\d\d)$/;
 const sciCourseOf = (code: string) => (code.startsWith("10통과") ? code.slice(0, 5) : code.slice(0, 4));
-const isHigh = (code: string) => highCode.test(code) || mathHighCode.test(code) || sciHighCode.test(code);
+/** T420 고등 국어 과목별 성취기준 수 (화법과 언어·독서와 작문은 한국교육과정평가원 최소 성취수준 보장지도 자료로 대조, 나머지는 공개 정리본) */
+const koreanHigh = { "10공국1": 14, "10공국2": 15, "12화언": 15, "12독작": 15, "12문학": 12 } as const;
+const koHighCode = /^(10공국[12]-0[1-6]-\d\d|12(화언|독작|문학)01-\d\d)$/;
+const koCourseOf = (code: string) => (code.startsWith("10공국") ? code.slice(0, 5) : code.slice(0, 4));
+const isHigh = (code: string) => highCode.test(code) || mathHighCode.test(code) || sciHighCode.test(code) || koHighCode.test(code);
 const mathCourseOf = (code: string) => (code.startsWith("10공수") ? code.slice(0, 5) : code.startsWith("12미적Ⅰ") ? "12미적Ⅰ" : code.slice(0, 4));
 const courseOf = (code: string) => (code.startsWith("12영독") ? "12영독" : code.split("-")[0]);
 
@@ -152,6 +157,51 @@ describe("T270 초5~중3 성취기준 연결표", () => {
           for (const id of ids) expect(st.nodes, `${code} → ${id}`).toContain(id);
         }
         for (const id of st.nodes) expect(allIds.get(id)?.grade, `${code} → ${id}`).toMatch(/^h[123]$/);
+      }
+    });
+  });
+
+  describe("T420 고등 국어", () => {
+    const high = map.subjects.korean.standards.filter((st) => koHighCode.test(st.code));
+    /** k-high-sequence.md 전체 흐름 표: (학년, 폴더) → 코드 */
+    const plan = readFileSync(join(process.cwd(), "docs/curriculum/k-high-sequence.md"), "utf8")
+      .split("\n")
+      .map((line) => line.split("|").map((c) => c.trim()))
+      .filter((c) => /^고[123]$/.test(c[1] ?? "") && /^`w\d\d-[a-z0-9-]+`$/.test(c[6] ?? ""))
+      .map((c) => ({ grade: `h${c[1].slice(1)}`, folder: c[6].replace(/`/g, ""), codes: c[5].split(",").map((x) => x.trim()) }));
+    const unitDir = (u: { grade: string; folder: string }) => join(process.cwd(), "content/korean/high", u.grade, u.folder);
+
+    it("과목별 성취기준 코드가 모두 있고 문장이 있다", () => {
+      const count: Record<string, number> = {};
+      for (const st of high) {
+        count[koCourseOf(st.code)] = (count[koCourseOf(st.code)] ?? 0) + 1;
+        expect(st.text?.length ?? 0, st.code).toBeGreaterThan(10);
+      }
+      expect(count).toEqual(koreanHigh);
+    });
+
+    it("순서 문서의 24단원이 코드를 빠짐없이 한 번씩 나눠 맡는다", () => {
+      expect(plan).toHaveLength(24);
+      for (const g of ["h1", "h2", "h3"]) expect(plan.filter((u) => u.grade === g), g).toHaveLength(8);
+      const codes = plan.flatMap((u) => u.codes);
+      expect(new Set(codes).size).toBe(codes.length);
+      expect([...codes].sort()).toEqual(high.map((st) => st.code).sort());
+    });
+
+    it("만든 단원의 코드는 full 이고 그 단원 노드 4개가 모두 연결되며, 아직 없는 단원의 코드는 gap 이다", () => {
+      for (const st of high) {
+        const u = plan.find((x) => x.codes.includes(st.code))!;
+        if (!existsSync(unitDir(u))) {
+          expect(st.coverage, st.code).toBe("gap");
+          expect(st.nodes, st.code).toEqual([]);
+          expect(st.note?.length ?? 0, st.code).toBeGreaterThan(10);
+          continue;
+        }
+        expect(st.coverage, st.code).toBe("full");
+        // 노드 ID 는 k.<학년>.<폴더의 주제>.<이름> (예: w01-dialogue → k.h1.dialogue.coop)
+        const ids = unitNodes.filter((n) => n.subject === "korean" && n.id.startsWith(`k.${u.grade}.${u.folder.slice(4)}.`)).map((n) => n.id);
+        expect(ids.length, `${u.grade}/${u.folder}`).toBe(4);
+        expect([...st.nodes].sort(), st.code).toEqual([...ids].sort());
       }
     });
   });
