@@ -1,0 +1,703 @@
+{
+  "id": "m.h3.dist.binom",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h3",
+  "domain": "data-probability",
+  "title": "이항분포",
+  "summary": "한 번의 시행에서 사건 A 가 일어날 확률이 p 일 때 n 번의 독립시행에서 사건 A 가 일어나는 횟수를 X 라 하면 P(X = r) = ${}_{n}\\mathrm{C}_{r}$ $p^{r}q^{n-r}$ (r = 0, 1, …, n, q = 1 − p) 이다. 이 확률분포를 이항분포라 하고 B(n, p) 로 나타낸다. 확률변수 X 가 이항분포 B(n, p) 를 따르면 E(X) = np, V(X) = npq, σ(X) = √(npq) 이다.",
+  "prerequisites": [
+    "m.h3.dist.mean",
+    "m.h3.cond.indep"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "같은 시행을 서로 독립으로 n 번 할 때 사건이 일어난 **횟수** 는 이항분포 B(n, p) 를 따라. 평균은 **np**, 분산은 **npq** 야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "확률변수 X 가 이항분포 B(4, 1/2) 을 따를 때 P(X = 2) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              8
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "${}_{4}\\mathrm{C}_{2}$ × (1/2)² × (1/2)².",
+            "6/16."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                16
+              ],
+              "misconception": "hm-bn-c"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "확률변수 X 가 이항분포 B(10, 1/5) 을 따를 때 E(X) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "E(X) = np.",
+            "10 × 1/5."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "fraction",
+          "prompt": "확률변수 X 가 이항분포 B(10, 1/5) 을 따를 때 V(X) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              8,
+              5
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "V(X) = npq.",
+            "10 × 1/5 × 4/5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                2,
+                1
+              ],
+              "misconception": "hm-bn-v"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "r 번 일어나는 **순서** 가 ${}_{n}\\mathrm{C}_{r}$ 가지이고 각 순서의 확률이 $p^{r}q^{n-r}$ 이라 둘을 곱해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "확률변수 X 가 이항분포 B(3, 1/3) 을 따를 때 P(X = 1) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              4,
+              9
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "${}_{3}\\mathrm{C}_{1}$ × 1/3 × (2/3)².",
+            "3 × 4/27."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                4,
+                27
+              ],
+              "misconception": "hm-bn-c"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "explain",
+          "prompt": "이항분포의 확률 P(X = r) 의 식에 ${}_{n}\\mathrm{C}_{r}$ 가 곱해지는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "n 번 중 사건이 일어나는 r 번의 자리를 고르는 방법이 C(n,r) 가지라고 했나요?",
+              "자리마다 확률이 pʳ qⁿ⁻ʳ 로 같다고 했나요?",
+              "그 경우들은 서로 배반이라 더하면 C(n,r) pʳ qⁿ⁻ʳ 이라고 했나요?"
+            ]
+          }
+        },
+        {
+          "id": "p3",
+          "type": "number",
+          "prompt": "확률변수 X 가 이항분포 B(n, p) 를 따르고 E(X) = 6, V(X) = 4 일 때 n 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "npq ÷ np = q = 4/6 = 2/3.",
+            "p = 1/3.",
+            "n × 1/3 = 6."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "명중, 불량, 찍어서 맞히기처럼 **같은 확률로 되풀이되는 일** 의 횟수는 이항분포야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "명중률이 0.8 인 선수가 서로 영향 없이 5 번 쏠 때 명중한 횟수의 평균은 몇 번일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "X 는 B(5, 0.8) 을 따라.",
+            "5 × 0.8."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "fraction",
+          "prompt": "불량률이 2 % 인 제품 100 개를 서로 독립으로 골랐을 때 불량품의 개수를 X 라 하자. V(X) 를 분수로 나타내면 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              49,
+              25
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "X 는 B(100, 0.02) 를 따라.",
+            "100 × 0.02 × 0.98 = 1.96."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                2,
+                1
+              ],
+              "misconception": "hm-bn-v"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "fraction",
+          "prompt": "O, X 로 답하는 문제 4 개를 아무렇게나 찍을 때 정확히 3 개를 맞힐 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              4
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "X 는 B(4, 1/2) 을 따라.",
+            "${}_{4}\\mathrm{C}_{3}$ × (1/2)⁴ = 4/16."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "n, p 를 먼저 찾고 **평균·분산 공식** 이나 **확률 식** 에 넣어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "확률변수 X 가 이항분포 B(5, 1/2) 을 따를 때 P(X ≥ 4) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              16
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "P(X = 4) + P(X = 5).",
+            "(5 + 1)/32."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "확률변수 X 가 이항분포 B(n, 1/2) 을 따르고 E(X) = 8 일 때 σ(X) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "n/2 = 8 에서 n = 16.",
+            "V(X) = 16 × 1/4 = 4."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "확률변수 X 가 이항분포 B(18, 1/3) 을 따를 때 σ(3X + 1) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "V(X) = 18 × 1/3 × 2/3 = 4, σ(X) = 2.",
+            "σ(3X + 1) = 3σ(X)."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "fraction",
+          "prompt": "주사위 하나를 6 번 던질 때 1 의 눈이 나온 횟수를 X 라 하자. E(X²) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              11,
+              6
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "X 는 B(6, 1/6) 을 따라.",
+            "E(X) = 1, V(X) = 5/6.",
+            "E(X²) = V(X) + {E(X)}²."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "확률변수 X 가 이항분포 B(4, p) 를 따르고 P(X = 4) = 1/16 일 때 E(X) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "p⁴ = 1/16 에서 p = 1/2.",
+            "E(X) = 4 × 1/2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "E(X), E(X²) 이나 한 값의 확률에서 n, p 를 **거꾸로** 찾아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "확률변수 X 가 이항분포 B(n, p) 를 따르고 E(X) = 4, E(X²) = 18 일 때 n 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "V(X) = 18 − 16 = 2.",
+            "q = 2/4 = 1/2, p = 1/2.",
+            "n × 1/2 = 4."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "fraction",
+          "prompt": "확률변수 X 가 이항분포 B(3, p) 를 따르고 P(X = 0) = 8/27 일 때 P(X = 3) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              27
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "q³ = 8/27 에서 q = 2/3.",
+            "p = 1/3.",
+            "p³."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **식으로 n, p 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "확률변수 X 가 이항분포 B(n, p) 를 따르고 E(2X + 3) = 13, V(2X + 3) = 16 일 때 n 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 25
+            },
+            "hints": [
+              "E(X) = 5, V(X) = 4.",
+              "q = 4/5, p = 1/5.",
+              "n × 1/5 = 5."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "n = **25**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "확률변수 X 가 이항분포 B(5, p) (0 < p < 1) 을 따르고 P(X = 1) = P(X = 2) 일 때 E(X) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                5,
+                3
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "5pq⁴ = 10p²q³.",
+              "q = 2p 에서 p = 1/3.",
+              "E(X) = 5 × 1/3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "p = 1/3 이라 **5/3**."
+          },
+          {
+            "id": "g1-3",
+            "type": "fraction",
+            "prompt": "확률변수 X 가 이항분포 B(n, 1/2) 을 따르고 P(X = 1) = 5/32 일 때 V(X) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                5,
+                4
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "P(X = 1) = n/2ⁿ.",
+              "n = 5 이면 5/32.",
+              "V(X) = 5 × 1/4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "n = 5 라 **5/4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **독립시행으로 바꾸기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "동전을 10 번 던질 때 (앞면이 나온 횟수) − (뒷면이 나온 횟수) 를 Y 라 하자. V(Y) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "앞면 횟수 X 는 B(10, 1/2), Y = X − (10 − X) = 2X − 10.",
+              "V(X) = 10/4.",
+              "V(Y) = 4V(X)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "4 × 5/2 = **10**."
+          },
+          {
+            "id": "g2-2",
+            "type": "fraction",
+            "prompt": "주사위 하나를 12 번 던질 때 3 의 배수의 눈이 나온 횟수를 X 라 하자. E(X²) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                56,
+                3
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "X 는 B(12, 1/3).",
+              "E(X) = 4, V(X) = 8/3.",
+              "8/3 + 16."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "8/3 + 16 = **56/3**."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "주사위 하나를 3 번 던질 때 짝수의 눈이 적어도 한 번 나올 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                7,
+                8
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "짝수의 눈이 나온 횟수 X 는 B(3, 1/2).",
+              "P(X ≥ 1) = 1 − P(X = 0).",
+              "1 − 1/8."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "1 − 1/8 = **7/8**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **가장 잘 나오는 값**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "확률변수 X 가 이항분포 B(6, 1/2) 을 따를 때 P(X = k) 가 가장 큰 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "P(X = k) = ${}_{6}\\mathrm{C}_{k}$/64.",
+              "${}_{6}\\mathrm{C}_{k}$ 가 가장 큰 k.",
+              "${}_{6}\\mathrm{C}_{3}$ = 20."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "${}_{6}\\mathrm{C}_{3}$ = 20 이 가장 커서 **3**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "확률변수 X 가 이항분포 B(4, 1/3) 을 따를 때 P(X = k) 가 가장 큰 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "P(X = 0) = 16/81.",
+              "P(X = 1) = 32/81, P(X = 2) = 24/81.",
+              "P(X = 3) = 8/81, P(X = 4) = 1/81."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "32/81 가 가장 커서 **1**."
+          },
+          {
+            "id": "g3-3",
+            "type": "fraction",
+            "prompt": "확률변수 X 가 이항분포 B(10, 1/2) 을 따를 때 X 가 짝수일 확률은 얼마일까? (0 도 짝수야.)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                2
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "P(X = k) = ${}_{10}\\mathrm{C}_{k}$/1024.",
+              "${}_{10}\\mathrm{C}_{0}$ + ${}_{10}\\mathrm{C}_{2}$ + … + ${}_{10}\\mathrm{C}_{10}$ = 2⁹.",
+              "512/1024."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "짝수 번째 이항계수의 합은 2⁹ 이라 **1/2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "fraction",
+            "prompt": "동전을 4 번 던질 때 앞면이 나온 횟수가 뒷면이 나온 횟수보다 많을 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                5,
+                16
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "앞면 횟수 X 는 B(4, 1/2).",
+              "앞면이 더 많으려면 X ≥ 3.",
+              "(4 + 1)/16."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "P(X ≥ 3) = **5/16**."
+          },
+          {
+            "id": "g4-2",
+            "type": "fraction",
+            "prompt": "수직선의 원점에 있는 점이 동전을 던져 앞면이면 오른쪽으로 2, 뒷면이면 왼쪽으로 1 만큼 움직여. 동전을 6 번 던진 뒤 점의 좌표를 Y 라 할 때 V(Y) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                27,
+                2
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "앞면 횟수 X 는 B(6, 1/2).",
+              "Y = 2X − (6 − X) = 3X − 6.",
+              "V(Y) = 9V(X) = 9 × 3/2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "9 × 3/2 = **27/2**."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "동전을 n 번 던질 때 앞면이 적어도 한 번 나올 확률이 0.99 이상이 되는 가장 작은 자연수 n 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "앞면이 한 번도 안 나올 확률 (1/2)ⁿ.",
+              "(1/2)ⁿ ≤ 1/100.",
+              "2⁶ = 64, 2⁷ = 128."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2ⁿ ≥ 100 인 가장 작은 n 은 **7**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "베르누이와 큰 수의 법칙",
+      "md": "스위스의 수학자 야코프 베르누이는 같은 시행을 많이 되풀이할수록 사건이 일어난 비율이 그 확률에 가까워진다는 것을 증명했어. 이 내용은 그가 세상을 떠난 뒤 1713 년에 나온 책 '추측술' 에 실렸어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "골턴 보드",
+      "md": "못이 삼각형 모양으로 박힌 판 위에서 공이 못을 만날 때마다 왼쪽이나 오른쪽으로 같은 확률로 떨어져. 못을 4 층 지나면 공이 도착하는 칸은 오른쪽으로 꺾인 횟수로 정해져. 가운데 칸에 공이 가장 많이 모이는 까닭을 이항분포로 설명해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-bn-c",
+      "description": "이항분포의 확률에서 ${}_{n}\\mathrm{C}_{r}$ 를 곱하지 않음",
+      "hint": "일어나는 자리를 바꾼 순서를 모두 적어 보게 한다."
+    },
+    {
+      "id": "hm-bn-v",
+      "description": "이항분포의 분산을 npq 가 아니라 np 로 계산함",
+      "hint": "평균 np 와 분산 npq 를 나란히 적고 q 의 뜻을 말하게 한다."
+    }
+  ]
+}
