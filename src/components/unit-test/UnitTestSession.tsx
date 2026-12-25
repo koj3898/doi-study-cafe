@@ -121,8 +121,8 @@ function UnitTestSessionInner({ title, round, problems, submit }: Props) {
             <p className="text-xl">
               {answered < problems.length ? `아직 ${problems.length - answered}문제가 비어 있어. ` : ""}이대로 제출할까?
             </p>
-            <div className="flex gap-3">
-              <button type="button" onClick={() => setConfirming(false)} className="min-h-12 rounded-full border-2 border-line bg-white px-6 text-xl">
+            <div className="flex flex-wrap items-center justify-end gap-3">
+              <button type="button" onClick={() => setConfirming(false)} className="min-h-12 whitespace-nowrap break-keep rounded-full border-2 border-line bg-white px-6 text-xl">
                 더 풀래
               </button>
               <BigButton icon="📮" disabled={busy} onClick={() => void finish()}>
@@ -131,16 +131,16 @@ function UnitTestSessionInner({ title, round, problems, submit }: Props) {
             </div>
           </div>
         ) : (
-          <div className="mt-auto flex items-center justify-between gap-3">
-            <button type="button" disabled={idx === 0 || busy} onClick={() => setIdx(idx - 1)} className="min-h-12 rounded-full border-2 border-line bg-white px-6 text-xl disabled:opacity-40">
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
+            <button type="button" disabled={idx === 0 || busy} onClick={() => setIdx(idx - 1)} className="min-h-12 whitespace-nowrap rounded-full border-2 border-line bg-white px-6 text-xl disabled:opacity-40">
               ⬅️ 이전
             </button>
             {last ? (
-              <BigButton icon="📮" disabled={busy} onClick={() => setConfirming(true)}>
+              <BigButton icon="📮" className="ml-auto" disabled={busy} onClick={() => setConfirming(true)}>
                 다 풀었어
               </BigButton>
             ) : (
-              <BigButton icon="➡️" disabled={busy} onClick={() => setIdx(idx + 1)}>
+              <BigButton icon="➡️" className="ml-auto" disabled={busy} onClick={() => setIdx(idx + 1)}>
                 다음 문제
               </BigButton>
             )}

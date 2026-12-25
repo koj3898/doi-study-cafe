@@ -26,6 +26,7 @@ test("휴대폰 폭에서도 넘어가기 버튼 글자가 한 줄로 보인다"
   const overlapX = skipBox.x < checkBox.x + checkBox.width && checkBox.x < skipBox.x + skipBox.width;
   const overlapY = skipBox.y < checkBox.y + checkBox.height && checkBox.y < skipBox.y + skipBox.height;
   expect(overlapX && overlapY).toBe(false);
+  expect(skipBox.x).toBeGreaterThanOrEqual(0);
   expect(skipBox.x + skipBox.width).toBeLessThanOrEqual(390);
   expect(checkBox.x + checkBox.width).toBeLessThanOrEqual(390);
   await page.screenshot({ path: "test-results/phone-skip-button.png" });
