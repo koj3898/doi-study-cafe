@@ -7,7 +7,7 @@ const grades = ["e5", "e6", "m1", "m2", "m3", "h1", "h2", "h3"] as const;
 const expected = {
   korean: { nodes: [32, 32, 32, 32, 32, 0, 0, 0], units: [8, 8, 8, 8, 8, 0, 0, 0] },
   english: { nodes: [32, 32, 32, 32, 32, 32, 32, 32], units: [8, 8, 8, 8, 8, 8, 8, 8] },
-  math: { nodes: [50, 33, 41, 31, 29, 47, 40, 9], units: [12, 12, 10, 9, 8, 15, 13, 3] },
+  math: { nodes: [50, 33, 41, 31, 29, 47, 40, 12], units: [12, 12, 10, 9, 8, 15, 13, 4] },
   science: { nodes: [25, 27, 28, 33, 33, 0, 0, 0], units: [8, 8, 7, 8, 8, 0, 0, 0] },
 } as const;
 
@@ -22,10 +22,10 @@ describe("T266 초5~중3 교육과정 구현 수량", () => {
     });
   }
 
-  it("전체 225단원, 842노드, 225단원 평가다 (T268 중3 상자그림, T271 성취기준 보완 노드 5개, T278~ 고등 영어, T303~ 고등 수학 포함)", () => {
-    expect(nodes).toHaveLength(842);
-    expect(unitTests).toHaveLength(225);
-    expect(Object.values(expected).reduce((sum, item) => sum + item.units.reduce<number>((a, b) => a + b, 0), 0)).toBe(225);
+  it("전체 226단원, 845노드, 226단원 평가다 (T268 중3 상자그림, T271 성취기준 보완 노드 5개, T278~ 고등 영어, T303~ 고등 수학 포함)", () => {
+    expect(nodes).toHaveLength(845);
+    expect(unitTests).toHaveLength(226);
+    expect(Object.values(expected).reduce((sum, item) => sum + item.units.reduce<number>((a, b) => a + b, 0), 0)).toBe(226);
   });
 });
 

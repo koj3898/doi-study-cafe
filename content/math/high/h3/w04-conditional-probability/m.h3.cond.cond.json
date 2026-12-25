@@ -1,0 +1,674 @@
+{
+  "id": "m.h3.cond.cond",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h3",
+  "domain": "data-probability",
+  "title": "조건부확률",
+  "summary": "사건 A 가 일어났다고 할 때 사건 B 가 일어날 확률을 사건 A 가 일어났을 때의 사건 B 의 조건부확률이라 하고 $P(B \\mid A)$ 로 나타낸다. P(A) > 0 일 때 $P(B|A) = \\dfrac{P(A \\cap B)}{P(A)}$ 이다. 근원사건이 일어날 가능성이 모두 같으면 사건 A 를 새로운 표본공간으로 보고 $P(B \\mid A)$ = n($A \\cap B$)/n(A) 로 구할 수 있다.",
+  "prerequisites": [
+    "m.h3.prob.add"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$P(B \\mid A)$ 는 **A 가 일어난 경우만 놓고** 그중 B 도 일어나는 비율이야. 분모가 전체가 아니라 **P(A)** 야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "P(A) = 1/2, P($A \\cap B$) = 1/5 일 때 $P(B \\mid A)$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              5
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "P($A \\cap B$) ÷ P(A).",
+            "1/5 ÷ 1/2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                5
+              ],
+              "misconception": "hm-cd-den"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "fraction",
+          "prompt": "주사위 하나를 던져 짝수의 눈이 나왔을 때 그 눈이 4 이상일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              3
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "짝수 2, 4, 6 만 놓고 봐.",
+            "그중 4 이상은 4, 6."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                3
+              ],
+              "misconception": "hm-cd-den"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "fraction",
+          "prompt": "P(A) = 0.4, P(B) = 0.5, P($A \\cap B$) = 0.2 일 때 $P(A \\mid B)$ 를 분수로 나타내면 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              5
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "B 가 일어났을 때 A 의 확률.",
+            "0.2 ÷ 0.5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                2
+              ],
+              "misconception": "hm-cd-rev"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "A 가 일어났다는 정보가 생기면 **표본공간이 A 로 줄어** 들어. 줄어든 공간에서 비율을 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "주사위 2 개를 동시에 던져 나온 두 눈의 합이 8 일 때 두 눈이 모두 짝수일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              5
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "합 8: (2, 6), (3, 5), (4, 4), (5, 3), (6, 2).",
+            "모두 짝수: (2, 6), (4, 4), (6, 2)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                12
+              ],
+              "misconception": "hm-cd-den"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "$P(B \\mid A)$ 의 뜻으로 알맞은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "사건 A 가 일어났을 때 사건 B 가 일어날 확률",
+              "사건 B 가 일어났을 때 사건 A 가 일어날 확률",
+              "두 사건 A, B 가 동시에 일어날 확률"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "세로선 오른쪽이 이미 일어난 사건이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-cd-rev"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "근원사건이 일어날 가능성이 모두 같을 때 $P(B \\mid A)$ = n($A \\cap B$)/n(A) 인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "P(A ∩ B) = n(A ∩ B)/n(S), P(A) = n(A)/n(S) 라고 썼나요?",
+              "두 식을 나누면 n(S) 가 약분된다고 했나요?",
+              "그래서 A 를 새 표본공간으로 보고 그 안에서 비율을 구한 것과 같다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "설문이나 표에서 **어떤 무리 안에서의 비율** 을 묻는 것이 조건부확률이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "fraction",
+          "prompt": "어느 반 학생 30 명 중 안경을 쓴 학생은 12 명이고, 그중 여학생은 5 명이야. 안경을 쓴 학생 중 한 명을 뽑을 때 여학생일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              5,
+              12
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "안경 쓴 12 명만 놓고 봐.",
+            "5/12."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "fraction",
+          "prompt": "학생 100 명 중 강아지를 키우는 학생은 40 명, 강아지와 고양이를 모두 키우는 학생은 10 명이야. 강아지를 키우는 학생 중 한 명을 뽑을 때 고양이도 키울 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              4
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "강아지를 키우는 40 명이 새 표본공간.",
+            "10/40."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "fraction",
+          "prompt": "학생 50 명 중 남학생 30 명이 있고, 버스로 다니는 학생은 남학생 18 명, 여학생 8 명이야. 버스로 다니는 학생 중 한 명을 뽑을 때 남학생일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              9,
+              13
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "버스로 다니는 학생 18 + 8 = 26 명.",
+            "그중 남학생 18 명."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "P($A \\cap B$) = P(A)$P(B \\mid A)$ 로 바꿔 쓰거나, 덧셈정리로 P($A \\cap B$) 를 먼저 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "P(A) = 1/3, $P(B \\mid A)$ = 3/4 일 때 P($A \\cap B$) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              4
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "P($A \\cap B$) = P(A) × $P(B \\mid A)$.",
+            "1/3 × 3/4."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "P(A) = 0.6, P(B) = 0.5, P($A \\cup B$) = 0.8 일 때 $P(B \\mid A)$ 를 분수로 나타내면 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              2
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "P($A \\cap B$) = 0.6 + 0.5 − 0.8 = 0.3.",
+            "0.3 ÷ 0.6."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "1 부터 20 까지의 번호가 적힌 카드 중 한 장을 뽑았더니 3 의 배수였어. 이 카드가 짝수일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              2
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "3 의 배수: 3, 6, 9, 12, 15, 18.",
+            "그중 짝수 6, 12, 18."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "fraction",
+          "prompt": "동전 3 개를 던졌더니 적어도 하나는 앞면이었어. 세 개 모두 앞면일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              7
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "적어도 하나 앞면인 경우 7 가지.",
+            "모두 앞면 1 가지."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "fraction",
+          "prompt": "흰 공 3 개와 검은 공 2 개가 든 주머니에서 2 개를 동시에 꺼냈더니 두 공의 색이 같았어. 두 공이 흰 공일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              4
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "같은 색: 흰 ${}_{3}\\mathrm{C}_{2}$ = 3, 검 1.",
+            "3/4."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$P(A \\mid B)$, $P(B \\mid A)$, P($A \\cap B$) 중 두 가지를 알면 **P(A), P(B)** 를 거꾸로 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "fraction",
+          "prompt": "$P(A \\mid B)$ = 1/2, $P(B \\mid A)$ = 1/3, P($A \\cap B$) = 1/6 일 때 P($A \\cup B$) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              3
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "P(B) = P($A \\cap B$) ÷ $P(A \\mid B)$ = 1/3.",
+            "P(A) = 1/6 ÷ 1/3 = 1/2.",
+            "덧셈정리."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "fraction",
+          "prompt": "주사위를 2 번 던져 첫 번째 눈이 두 번째 눈보다 작았어. 두 눈의 합이 7 일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              5
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "첫 눈 < 둘째 눈: 15 가지.",
+            "그중 합 7: (1, 6), (2, 5), (3, 4)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **줄어든 표본공간**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "fraction",
+            "prompt": "동전 4 개를 던졌더니 앞면이 2 개 이상이었어. 앞면이 정확히 3 개일 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                4,
+                11
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "앞면 2 개 이상: 6 + 4 + 1 = 11.",
+              "정확히 3 개: 4.",
+              "4/11."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "줄어든 표본공간 11 가지 중 4 가지라 **4/11**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "a, b, c, d, e 를 일렬로 나열했더니 a 가 맨 앞이었어. b 가 맨 뒤일 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                4
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "a 를 맨 앞에 두면 나머지 4 개 나열.",
+              "b 가 맨 뒤인 것 3!.",
+              "6/24."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "나머지 네 자리 중 b 가 맨 뒤에 올 확률 **1/4**."
+          },
+          {
+            "id": "g1-3",
+            "type": "fraction",
+            "prompt": "주사위 2 개를 던졌더니 적어도 한 눈이 6 이었어. 두 눈의 합이 10 이상일 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                5,
+                11
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "적어도 하나 6: 11 가지.",
+              "그중 합 10 이상: (4, 6), (6, 4), (5, 6), (6, 5), (6, 6).",
+              "5/11."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "11 가지 중 5 가지라 **5/11**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **식으로 거꾸로 구하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "fraction",
+            "prompt": "P(A) = 2/5, P(B) = 1/2, $P(B \\mid A)$ = 1/4 일 때 $P(A \\mid B)$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                5
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "P($A \\cap B$) = 2/5 × 1/4 = 1/10.",
+              "$P(A \\mid B)$ = P($A \\cap B$) ÷ P(B).",
+              "1/10 ÷ 1/2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "P($A \\cap B$) = 1/10 이라 $P(A \\mid B)$ = **1/5**."
+          },
+          {
+            "id": "g2-2",
+            "type": "fraction",
+            "prompt": "A 의 여사건의 확률이 2/3, $P(B \\mid A)$ = 1/2, P($A \\cup B$) = 3/4 일 때 P(B) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                7,
+                12
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "P(A) = 1/3.",
+              "P($A \\cap B$) = 1/3 × 1/2 = 1/6.",
+              "P(B) = P($A \\cup B$) − P(A) + P($A \\cap B$)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "3/4 − 1/3 + 1/6 = **7/12**."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "$P(A \\mid B)$ = $P(B \\mid A)$ = 1/3 이고 P($A \\cup B$) = 1 일 때 P(A) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                5
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "P($A \\cap B$) = P(A)/3 = P(B)/3 이라 P(A) = P(B).",
+              "P(A) = p 로 놓으면 2p − p/3 = 1.",
+              "5p/3 = 1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "p = **3/5**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **조건이 붙은 배열**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "fraction",
+            "prompt": "남학생 4 명과 여학생 2 명이 일렬로 섰더니 양 끝의 두 사람이 같은 성별이었어. 양 끝이 모두 남학생일 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                6,
+                7
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "양 끝 남: 4 × 3 × 4! = 288.",
+              "양 끝 여: 2 × 1 × 4! = 48.",
+              "288/336."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "288/(288 + 48) = **6/7**."
+          },
+          {
+            "id": "g3-2",
+            "type": "fraction",
+            "prompt": "1 부터 7 까지의 자연수 중 서로 다른 두 수를 뽑았더니 두 수의 합이 짝수였어. 두 수가 모두 홀수일 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                2,
+                3
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "합이 짝수 ⇔ 둘 다 홀수 또는 둘 다 짝수.",
+              "둘 다 홀수 ${}_{4}\\mathrm{C}_{2}$ = 6, 둘 다 짝수 ${}_{3}\\mathrm{C}_{2}$ = 3.",
+              "6/9."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "6/9 = **2/3**."
+          },
+          {
+            "id": "g3-3",
+            "type": "fraction",
+            "prompt": "주사위 3 개를 던졌더니 세 눈의 합이 6 이었어. 세 눈이 모두 다를 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                5
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "합 6 인 경우 10 가지.",
+              "모두 다른 것은 1, 2, 3 의 나열 6 가지.",
+              "6/10."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "6/10 = **3/5**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "정보가 바꾸는 확률",
+      "md": "카드 한 장을 뒤집어 보기 전과 뒤에 같은 사건의 확률이 달라질 수 있어. 새로 알게 된 사실만큼 가능한 경우가 줄어들기 때문이야. 일기 예보나 의료 검사도 이런 생각을 써.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "두 아이 문제",
+      "md": "아이가 둘인 집에 적어도 한 명은 딸이라는 걸 알았어. 두 아이가 모두 딸일 확률은 1/2 일까, 1/3 일까? 아들과 딸이 태어날 가능성은 같다고 하고 가능한 경우를 모두 적어 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-cd-den",
+      "description": "조건부확률에서 분모를 P(A) 가 아니라 전체로 두어 P($A \\cap B$) 를 답함",
+      "hint": "이미 일어난 사건만 남긴 표본공간을 먼저 적게 한다."
+    },
+    {
+      "id": "hm-cd-rev",
+      "description": "$P(B \\mid A)$ 와 $P(A \\mid B)$ 를 바꾸어 계산함",
+      "hint": "세로선 오른쪽 사건이 이미 일어난 사건임을 말로 확인하게 한다."
+    }
+  ]
+}
