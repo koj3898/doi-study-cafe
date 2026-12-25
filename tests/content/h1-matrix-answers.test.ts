@@ -12,7 +12,7 @@ import { correctResponse } from "./unit-test-helpers";
  * 채점 엔진이 정답을 정답으로 받는지도 확인한다.
  */
 const EXPECTED: Record<string, unknown> = {
-  "m.h1.mat.meaning/c1": 6,
+  "m.h1.mat.meaning/c1": 2,
   "m.h1.mat.meaning/c2": [
     "3 × 2 행렬"
   ],
@@ -109,7 +109,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.matrix/r1-10": 1,
   "m.h1.ut.matrix/r1-11": 4,
   "m.h1.ut.matrix/r1-12": 4,
-  "m.h1.ut.matrix/r1-13": 12,
+  "m.h1.ut.matrix/r1-13": 26,
   "m.h1.ut.matrix/r1-14": -1,
   "m.h1.ut.matrix/r1-15": 8400,
   "m.h1.ut.matrix/r1-16": -1,
@@ -118,7 +118,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.matrix/r1-19": 15,
   "m.h1.ut.matrix/r1-20": 12,
   "m.h1.ut.matrix/r1-21": 165,
-  "m.h1.ut.matrix/r1-22": 128,
+  "m.h1.ut.matrix/r1-22": 256,
   "m.h1.ut.matrix/r1-23": -2,
   "m.h1.ut.matrix/r1-24": 4,
   "m.h1.ut.matrix/r1-25": -2,
@@ -136,7 +136,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.matrix/r2-10": 3,
   "m.h1.ut.matrix/r2-11": 5,
   "m.h1.ut.matrix/r2-12": 3,
-  "m.h1.ut.matrix/r2-13": 15,
+  "m.h1.ut.matrix/r2-13": 47,
   "m.h1.ut.matrix/r2-14": 6,
   "m.h1.ut.matrix/r2-15": 8700,
   "m.h1.ut.matrix/r2-16": -4,
@@ -163,14 +163,14 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.matrix/r3-10": 1,
   "m.h1.ut.matrix/r3-11": 6,
   "m.h1.ut.matrix/r3-12": 6,
-  "m.h1.ut.matrix/r3-13": 8,
+  "m.h1.ut.matrix/r3-13": 34,
   "m.h1.ut.matrix/r3-14": 1,
   "m.h1.ut.matrix/r3-15": 5000,
   "m.h1.ut.matrix/r3-16": -3,
   "m.h1.ut.matrix/r3-17": 8,
   "m.h1.ut.matrix/r3-18": 2,
   "m.h1.ut.matrix/r3-19": 15,
-  "m.h1.ut.matrix/r3-20": 84,
+  "m.h1.ut.matrix/r3-20": 72,
   "m.h1.ut.matrix/r3-21": 275,
   "m.h1.ut.matrix/r3-22": 648,
   "m.h1.ut.matrix/r3-23": 0,
