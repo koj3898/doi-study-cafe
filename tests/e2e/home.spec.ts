@@ -78,9 +78,9 @@ test("T112 과목 탭 → 학교급: 중등을 고르면 중등 기준으로 보
   await schools.getByRole("button", { name: "중등" }).click();
   await expect(page).toHaveURL(/\?subject=math&school=middle$/);
   await expect(page.getByRole("navigation", { name: "학교급" }).getByRole("button", { name: "중등" })).toHaveAttribute("aria-pressed", "true");
-  // 처음 시작한 아이는 초등 개념을 익혀야 중등이 열린다
-  await expect(page.getByRole("region", { name: "아직 열리지 않음" })).toContainText("중등 개념은 앞에서 배우는 개념을 익히면 하나씩 열려요");
-  await expect(page.getByRole("button", { name: /시작/ })).toBeDisabled();
+  // T337: 잠금은 학교급 안에서만 푼다. 처음 시작한 아이도 중등 첫 개념부터 바로 시작할 수 있다
+  await expect(page.getByRole("region", { name: "아직 열리지 않음" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /시작/ })).toBeEnabled();
   // 주소 없이 다시 와도 이 기기에서 고른 중등이 열린다
   await page.goto("/progress");
   await expect(page.getByRole("region", { name: "개념 지도" }).getByText("중1 · 수와 연산")).toBeVisible();

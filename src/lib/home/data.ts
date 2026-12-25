@@ -16,7 +16,7 @@ import { TIME_ZONE } from "@/lib/rewards/config";
 export type HomeAdaptive = { level: LevelOrUnknown; auto: boolean; newCount: number };
 
 /**
- * 고른 과목·학교급(T112)으로 거른 진도·순서. 잠금 풀기는 전체 기준으로 이미 계산된 progress 를 쓴다.
+ * 고른 과목·학교급(T112)으로 거른 진도·순서. 잠금 풀기는 전체 노드로 이미 계산된 progress 를 쓴다(잠금에는 같은 학교급 안의 선수만 센다, T337).
  * requested: 주소·쿠키 순서의 후보. 없거나 콘텐츠가 없으면 지금 배우는 곳
  */
 function scoped<P extends { nodeId: string; status: string }>(progress: P[], nodes: ConceptNode[], requested: (Scope | undefined)[]) {

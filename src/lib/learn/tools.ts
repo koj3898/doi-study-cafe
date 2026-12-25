@@ -1,7 +1,7 @@
 import { ALL_STAGES, STAGE_ORDER, stagesOf, tierOfStage, type AttemptStage, type ConceptNode, type NodeKind, type Problem, type StageName, type Subject } from "@/lib/content/types";
 import { GRADE_LABEL, sectionOf } from "@/lib/content/catalog";
 import { findGiftedProblem, tierAccess } from "./gifted";
-import type { NodeProgress } from "@/lib/engine/mastery";
+import { unlockPrerequisites, type NodeProgress } from "@/lib/engine/mastery";
 import { hasStarted } from "./started";
 
 /**
@@ -185,7 +185,7 @@ export type MapNode = {
 export type MapGroup = { key: string; label: string; section: { key: string; label: string }; nodes: MapNode[] };
 
 /** 개념 지도: 교육과정 순서대로, 학년·영역별로 묶고 과목·학교급 제목을 단다 */
-/** only: 보여 줄 개념 id (T112, 고른 학교급). 잠금·선수 이름은 전체 nodes 로 계산한다 */
+/** only: 보여 줄 개념 id (T112, 고른 학교급). 잠금·선수 이름은 전체 nodes 로 계산하되, 잠금에 쓰는 선수는 같은 학교급 안의 것만 (T337) */
 export function buildConceptMap(progress: NodeProgress[], nodes: ConceptNode[], order: string[], now: Date, only?: Set<string>): MapGroup[] {
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const prog = new Map(progress.map((p) => [p.nodeId, p]));
@@ -199,7 +199,8 @@ export function buildConceptMap(progress: NodeProgress[], nodes: ConceptNode[], 
     const node = byId.get(id);
     if (!node || (only && !only.has(id))) continue;
     const p = prog.get(id);
-    const status = p?.status ?? (node.prerequisites.every(mastered) ? "learning" : "locked");
+    const gate = unlockPrerequisites(node, byId);
+    const status = p?.status ?? (gate.every(mastered) ? "learning" : "locked");
     const currentStage = p?.currentStage ?? "concept";
     const stages = stagesOf(node);
     const stagesDone =
@@ -224,7 +225,7 @@ export function buildConceptMap(progress: NodeProgress[], nodes: ConceptNode[], 
       stagesDone,
       deepenDone: status !== "locked" && (p?.deepenDone ?? false),
       due: p !== undefined && dueReviews([p], now).length > 0,
-      needs: status === "locked" ? node.prerequisites.filter((r) => !mastered(r)).map((r) => byId.get(r)?.title ?? r) : [],
+      needs: status === "locked" ? gate.filter((r) => !mastered(r)).map((r) => byId.get(r)?.title ?? r) : [],
       giftedTiers: node.gifted?.tiers.length ?? 0,
       giftedTier: p?.giftedTier ?? 0,
       giftedOpen: ([4, 3, 2, 1] as const).find((t) => tierAccess(node, t, p, progress, titles).open) ?? 0,
