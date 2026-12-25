@@ -78,13 +78,15 @@ describe("과목·학교급 선택", () => {
     expect(resolveScope(nodes, [{ subject: "science", school: "elementary" }], auto)).toEqual({ subject: "science", school: "elementary" });
   });
 
-  it("개념 지도는 고른 학교급만 보여 주고, 다른 학교급 선수 개념도 이름으로 알려 준다", () => {
+  it("개념 지도는 고른 학교급만 보여 주고, 먼저 익힐 개념은 같은 학교급(중등) 개념 이름으로 알려 준다 (T337)", () => {
     const only = new Set(nodes.filter((n) => n.subject === "math" && n.grade.startsWith("m")).map((n) => n.id));
     const groups = buildConceptMap(unlockReady([], nodes), nodes, order, NOW, only);
     expect(groups.every((g) => g.section.label === "중등 수학")).toBe(true);
     const needs = groups.flatMap((g) => g.nodes.flatMap((n) => n.needs));
     expect(needs.length).toBeGreaterThan(0);
     expect(needs.some((name) => /^m\.(e|m)\d\./.test(name))).toBe(false);
+    const middleTitles = new Set(nodes.filter((n) => n.subject === "math" && n.grade.startsWith("m")).map((n) => n.title));
+    expect(needs.every((name) => middleTitles.has(name))).toBe(true);
   });
 
   it("나의 진도 미리보기: 쿠키로 중등을 고르면 중등 개념 지도", () => {
