@@ -1,0 +1,1853 @@
+{
+  "id": "s.h2.energy.mechanical",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "motion-energy",
+  "title": "위치 에너지와 역학적 에너지 보존",
+  "summary": "기준면에서 높이 h에 있는 물체의 중력 위치 에너지는 질량 × 중력 가속도 × 높이이고, 늘어나거나 줄어든 용수철의 탄성 위치 에너지는 ½ × 용수철 상수 × 변형된 길이²이야. 운동 에너지와 위치 에너지의 합인 역학적 에너지는 마찰과 공기 저항이 없으면 일정하게 보존돼.",
+  "prerequisites": [
+    "s.h2.energy.work",
+    "s.m3.motion.energy"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**위치 에너지**: 높은 곳에 있는 물체는 떨어지면서 일을 할 수 있어. 이 에너지가 **중력 위치 에너지**야.\n\n중력 위치 에너지 = 질량 × 중력 가속도 × 높이\n\n높이는 **기준면**에서 잰 값이야. 늘어나거나 눌린 용수철, 당긴 활처럼 모양이 바뀐 물체도 에너지를 가지는데, 이것이 **탄성 위치 에너지** = ½ × 용수철 상수 × 변형된 길이²이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "높이가 다른 세 공. 기준면에서 1미터, 3미터, 5미터 높이에 공이 있고, 높을수록 위치 에너지가 크다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 260,
+                "x2": 440,
+                "y2": 260,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 260,
+                "x2": 80,
+                "y2": 40,
+                "stroke": "line",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 35,
+                "text": "높이",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "circle",
+                "cx": 160,
+                "cy": 230,
+                "r": 16,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 280,
+                "cy": 160,
+                "r": 16,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 400,
+                "cy": 70,
+                "r": 16,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 160,
+                "y": 200,
+                "text": "1 m",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 280,
+                "y": 130,
+                "text": "3 m",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 40,
+                "text": "5 m",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 290,
+                "text": "기준면",
+                "size": 19,
+                "color": "ink-soft"
+              }
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "용수철 누르기. 자연 길이의 용수철을 0.1미터 눌러 탄성 위치 에너지를 저장한다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 140,
+                "w": 20,
+                "h": 100,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 240,
+                "x2": 440,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 175,
+                "x2": 70,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 205,
+                "x2": 80,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 175,
+                "x2": 90,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 90,
+                "y1": 205,
+                "x2": 100,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 175,
+                "x2": 110,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 110,
+                "y1": 205,
+                "x2": 120,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 120,
+                "y1": 175,
+                "x2": 130,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 130,
+                "y1": 205,
+                "x2": 140,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 140,
+                "y1": 175,
+                "x2": 150,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 205,
+                "x2": 160,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 160,
+                "y1": 175,
+                "x2": 170,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 205,
+                "x2": 180,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 175,
+                "x2": 190,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 190,
+                "y1": 205,
+                "x2": 200,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 200,
+                "y1": 175,
+                "x2": 210,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 210,
+                "y1": 205,
+                "x2": 220,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 220,
+                "y": 165,
+                "w": 50,
+                "h": 50,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 175,
+                "x2": 66,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 66,
+                "y1": 205,
+                "x2": 72,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 72,
+                "y1": 175,
+                "x2": 79,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 79,
+                "y1": 205,
+                "x2": 85,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 85,
+                "y1": 175,
+                "x2": 91,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 91,
+                "y1": 205,
+                "x2": 98,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 98,
+                "y1": 175,
+                "x2": 104,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 104,
+                "y1": 205,
+                "x2": 110,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 110,
+                "y1": 175,
+                "x2": 116,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 116,
+                "y1": 205,
+                "x2": 122,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 122,
+                "y1": 175,
+                "x2": 129,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 129,
+                "y1": 205,
+                "x2": 135,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 135,
+                "y1": 175,
+                "x2": 141,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 141,
+                "y1": 205,
+                "x2": 148,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 148,
+                "y1": 175,
+                "x2": 154,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 154,
+                "y1": 205,
+                "x2": 160,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 160,
+                "y": 165,
+                "w": 50,
+                "h": 50,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 80,
+                "text": "자연 길이",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 80,
+                "text": "0.1 m 눌러 에너지 저장",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "자연 길이",
+              "눌림"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "질량 2 kg인 물체가 기준면에서 5 m 높이에 있을 때 중력 위치 에너지는 몇 J일까? (중력 가속도 10 m/s²)",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "질량 × 중력 가속도 × 높이",
+            "2 × 10 × 5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "pe-g"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "같은 물체를 더 높은 곳으로 옮기면 중력 위치 에너지는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "작아진다",
+              "커진다",
+              "변하지 않는다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "높이에 비례해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "pe-height"
+            },
+            {
+              "value": 2,
+              "misconception": "pe-height"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "용수철 상수가 200 N/m인 용수철을 0.1 m 늘였을 때 탄성 위치 에너지는 몇 J일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "½ × 용수철 상수 × 길이²",
+            "½ × 200 × 0.1 × 0.1"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20,
+              "misconception": "pe-spring"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**역학적 에너지 보존**: 운동 에너지와 위치 에너지를 더한 것을 **역학적 에너지**라고 해. 마찰과 공기 저항이 없으면 물체가 떨어지는 동안 줄어든 위치 에너지만큼 운동 에너지가 늘어 **역학적 에너지가 일정**해. 그래서 높이 h에서 정지 상태로 떨어진 물체는\n\n질량 × 중력 가속도 × 높이 = ½ × 질량 × 속력²\n\n이 되고, 바닥 속력은 질량과 관계없어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "떨어지는 공의 에너지 막대. 공이 내려갈수록 위치 에너지 막대는 줄고 운동 에너지 막대는 늘지만 합은 같다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 260,
+                "x2": 300,
+                "y2": 260,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 40,
+                "x2": 70,
+                "y2": 260,
+                "stroke": "line",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "circle",
+                "cx": 70,
+                "cy": 50,
+                "r": 14,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 330,
+                "y": 80,
+                "w": 40,
+                "h": 180,
+                "fill": "blue",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 390,
+                "y": 260,
+                "w": 40,
+                "h": 0,
+                "fill": "orange",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 70,
+                "cy": 150,
+                "r": 14,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 330,
+                "y": 170,
+                "w": 40,
+                "h": 90,
+                "fill": "blue",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 390,
+                "y": 170,
+                "w": 40,
+                "h": 90,
+                "fill": "orange",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 70,
+                "cy": 245,
+                "r": 14,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 330,
+                "y": 260,
+                "w": 40,
+                "h": 0,
+                "fill": "blue",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 390,
+                "y": 80,
+                "w": 40,
+                "h": 180,
+                "fill": "orange",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 285,
+                "text": "위치",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 285,
+                "text": "운동",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 190,
+                "y": 40,
+                "text": "합은 늘 같다",
+                "size": 20,
+                "bold": true
+              }
+            ],
+            "frames": [
+              "꼭대기",
+              "가운데",
+              "바닥"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "높이 20 m에서 가만히 떨어뜨린 공이 바닥에 닿기 직전 속력은 몇 m/s일까? (공기 저항 무시) (중력 가속도 10 m/s²)",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "10 × 20 = ½ × 속력²",
+            "속력² = 400"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 200,
+              "misconception": "me-conserve"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "질량 1 kg인 공이 높이 5 m에서 2 m까지 떨어지면 운동 에너지는 몇 J 늘어날까? (공기 저항 무시) (중력 가속도 10 m/s²)",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "줄어든 위치 에너지만큼 늘어.",
+            "1 × 10 × 3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 50,
+              "misconception": "me-conserve"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "진자가 가장 낮은 곳을 지날 때 가장 빠른 까닭을 역학적 에너지 보존으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "가장 낮은 곳에서 위치 에너지가 가장 작다고 썼나요?",
+              "줄어든 위치 에너지만큼 운동 에너지가 커진다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 롤러코스터의 에너지**: 마찰이 없다고 보고, 높이 20 m 꼭대기에서 정지 상태로 출발한 질량 1 kg(계산하기 쉽게 잡은 값) 차량의 에너지를 계산했어(가상 자료, 중력 가속도 10 m/s²)."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "높이에 따른 에너지",
+            "headers": [
+              "높이 (m)",
+              "위치 에너지 (J)",
+              "운동 에너지 (J)"
+            ],
+            "rows": [
+              [
+                "20",
+                "200",
+                "0"
+              ],
+              [
+                "15",
+                "150",
+                "50"
+              ],
+              [
+                "5",
+                "50",
+                "150"
+              ],
+              [
+                "0",
+                "0",
+                "200"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "롤러코스터 트랙. 높이 20미터 꼭대기에서 출발한 차량이 내려갔다 15미터 언덕을 넘어 바닥으로 간다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 60,
+                "x2": 100,
+                "y2": 70,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 70,
+                "x2": 170,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 230,
+                "x2": 240,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 150,
+                "x2": 300,
+                "y2": 120,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 120,
+                "x2": 360,
+                "y2": 200,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 360,
+                "y1": 200,
+                "x2": 450,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 38,
+                "w": 40,
+                "h": 22,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 20,
+                "y1": 260,
+                "x2": 460,
+                "y2": 260,
+                "stroke": "line",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 95,
+                "text": "20 m",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 95,
+                "text": "15 m",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 285,
+                "text": "0 m",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 높이가 낮아질수록 운동 에너지는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "작아진다",
+              "높이와 함께 0이 된다",
+              "커지고, 위치 에너지와의 합은 일정하다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "두 에너지를 더해 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "me-conserve"
+            },
+            {
+              "value": 1,
+              "misconception": "me-conserve"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "높이 20 m에서 정지 상태로 출발한 질량 1 kg 롤러코스터가 높이 10 m를 지날 때 운동 에너지는 몇 J일까? (마찰 무시) (중력 가속도 10 m/s²)",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "줄어든 높이 10 m",
+            "1 × 10 × 10"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 200,
+              "misconception": "me-conserve"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "마찰이 있는 실제 롤러코스터에서 둘째 언덕을 첫 언덕보다 낮게 만드는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "마찰과 공기 저항으로 역학적 에너지 일부가 열로 바뀌어서",
+              "둘째 언덕에서는 중력이 더 커서",
+              "위치 에너지가 저절로 늘어나서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "실제로는 마찰이 있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "me-conserve"
+            },
+            {
+              "value": 2,
+              "misconception": "me-conserve"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 높이와 속력 맞바꾸기**: 역학적 에너지가 보존되면 **높이를 알면 속력을, 속력을 알면 높이를** 구할 수 있어. 그네, 미끄럼틀, 위로 던진 공, 용수철로 쏜 공 모두 같은 방법으로 풀어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "진자 운동. 진자가 한쪽 가장 높은 곳에서 가장 낮은 곳을 지나 반대쪽 가장 높은 곳까지 간다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 140,
+                "y1": 30,
+                "x2": 340,
+                "y2": 30,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 30,
+                "x2": 118,
+                "y2": 176,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 118,
+                "cy": 176,
+                "r": 18,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 30,
+                "x2": 240,
+                "y2": 220,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 220,
+                "r": 18,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 30,
+                "x2": 362,
+                "y2": 176,
+                "stroke": "ink",
+                "width": 2,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 362,
+                "cy": 176,
+                "r": 18,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "가장 높은 곳: 위치 에너지 최대",
+                "size": 19,
+                "frames": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "가장 낮은 곳: 운동 에너지 최대",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "왼쪽 끝",
+              "가장 낮은 곳",
+              "오른쪽 끝"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "그네가 가장 낮은 곳보다 0.8 m 높은 곳에서 정지 상태로 출발했어. 가장 낮은 곳에서 속력은 몇 m/s일까? (마찰 무시) (중력 가속도 10 m/s²)",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "10 × 0.8 = ½ × 속력²",
+            "속력² = 16"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "me-conserve"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "질량 0.5 kg인 공을 지면에서 연직 위로 10 m/s로 던지면 최고 높이는 몇 m일까? (공기 저항 무시) (중력 가속도 10 m/s²)",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "½ × 속력² = 10 × 높이",
+            "100 ÷ 20"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "me-conserve"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "용수철 상수 400 N/m인 용수철을 0.2 m 압축했다가 놓아 질량 1 kg인 공을 수평으로 쏘면 공의 속력은 몇 m/s일까? (마찰 무시)",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "탄성 위치 에너지 ½ × 400 × 0.04 = 8 J",
+            "½ × 1 × 속력² = 8"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "pe-spring"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "마찰이 없는 미끄럼틀의 같은 높이에서 출발한 몸무게가 다른 두 아이가 바닥에 닿을 때 속력은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "무거운 아이가 더 빠르다",
+              "같다",
+              "가벼운 아이가 더 빠르다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "식에서 질량이 양쪽에 있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "me-mass"
+            },
+            {
+              "value": 2,
+              "misconception": "me-mass"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "질량 2 kg인 공이 높이 10 m에서 떨어져 지면에 닿기 직전 속력이 12 m/s였어. 공기 저항 때문에 줄어든 역학적 에너지는 몇 J일까? (중력 가속도 10 m/s²)",
+          "answer": {
+            "kind": "number",
+            "value": 56
+          },
+          "hints": [
+            "처음 위치 에너지 200 J",
+            "나중 운동 에너지 144 J"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 144,
+              "misconception": "me-conserve"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "구슬과 휘어지는 관으로 구슬이 끝까지 멈추지 않고 가는 구슬 롤러코스터를 설계해 봐. 언덕 높이를 어떻게 정했는지 역학적 에너지로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "출발점보다 높은 언덕을 두지 않았나요?",
+              "마찰로 줄어드는 에너지를 생각했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "장대높이뛰기 선수가 더 높이 넘으려면 무엇을 바꿔야 할지 에너지 전환으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "달리는 속력(운동 에너지)을 넣었나요?",
+              "장대의 탄성 위치 에너지를 거쳐 위치 에너지가 된다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 위치 에너지의 값은 기준면을 어디로 잡느냐에 따라 달라져. 하지만 두 높이 사이의 **위치 에너지 차이**는 기준면과 관계없어서, 떨어질 때 얻는 운동 에너지는 같아. 기준면보다 낮은 곳의 위치 에너지는 음수로 나타내기도 해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "책상과 구덩이. 바닥 높이에 기준면 점선이 있고, 높이 1미터 책상 위 물체와 바닥보다 3미터 낮은 구덩이가 있다(구덩이는 줄여 그림). 기준면을 어디로 잡아도 두 높이 사이의 위치 에너지 차이는 같다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 150,
+                "w": 140,
+                "h": 12,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 160,
+                "y1": 162,
+                "x2": 160,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 260,
+                "y1": 162,
+                "x2": 260,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 195,
+                "y": 120,
+                "w": 30,
+                "h": 30,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 230,
+                "x2": 330,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 230,
+                "x2": 330,
+                "y2": 295,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 295,
+                "x2": 440,
+                "y2": 295,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 440,
+                "y1": 295,
+                "x2": 440,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 20,
+                "y1": 230,
+                "x2": 460,
+                "y2": 230,
+                "stroke": "line",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 255,
+                "text": "기준면",
+                "size": 19,
+                "color": "ink-soft"
+              },
+              {
+                "kind": "text",
+                "x": 385,
+                "y": 205,
+                "text": "구덩이 3 m",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 190,
+                "text": "책상 1 m",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 50,
+                "text": "기준면에 따라 값은 달라도 차이는 같다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "기준면을 바닥에서 책상 면으로 바꾸면 달라지는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "두 높이 사이의 위치 에너지 차이",
+              "떨어질 때 얻는 운동 에너지",
+              "위치 에너지의 값"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "차이는 그대로야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "pe-height"
+            },
+            {
+              "value": 1,
+              "misconception": "pe-height"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "높이 1 m 책상 위의 질량 2 kg 물체가 바닥보다 3 m 낮은 구덩이 바닥으로 떨어지면 위치 에너지는 몇 J 줄어들까? (중력 가속도 10 m/s²)",
+          "answer": {
+            "kind": "number",
+            "value": 80
+          },
+          "hints": [
+            "떨어진 높이 1 + 3 = 4 m",
+            "2 × 10 × 4"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20,
+              "misconception": "pe-height"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "장대가 바꾸는 에너지",
+      "md": "장대높이뛰기 선수는 힘껏 달려 운동 에너지를 얻은 다음, 장대를 땅에 꽂아 크게 휘게 해. 이때 운동 에너지가 휘어진 장대의 탄성 위치 에너지로 바뀌고, 장대가 펴지면서 선수를 들어 올려 중력 위치 에너지가 돼. 남자 세계 기록은 6 m를 넘는데, 빠르게 달릴수록 넘을 수 있는 높이가 커져.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "person",
+      "title": "보존 법칙의 뿌리를 찾은 에미 뇌터",
+      "md": "에미 뇌터는 1882년 독일에서 태어난 수학자야. 여성이 대학에서 가르치기 어려웠던 시대에 연구를 이어 가, 1918년 발표한 정리에서 자연 법칙의 대칭성과 보존 법칙을 하나로 이었어. 예를 들어 자연 법칙이 시간이 지나도 변하지 않으면 에너지가 보존된다는 거야. 이 정리는 오늘날 물리학에서 보존 법칙을 이해하는 바탕이 되었어.",
+      "sources": [
+        "https://www.britannica.com/biography/Emmy-Noether"
+      ],
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "pe-g",
+      "description": "중력 위치 에너지 식에서 중력 가속도나 질량을 빠뜨림",
+      "hint": "질량 × 중력 가속도 × 높이를 단위와 함께 쓰게 한다."
+    },
+    {
+      "id": "pe-height",
+      "description": "위치 에너지가 기준면과 높이에 따라 어떻게 정해지는지 혼동함",
+      "hint": "기준면을 바꿔 값과 차이를 각각 계산해 비교하게 한다."
+    },
+    {
+      "id": "pe-spring",
+      "description": "탄성 위치 에너지에서 ½이나 제곱을 빠뜨림",
+      "hint": "½ × 용수철 상수 × 변형된 길이²를 대입해 확인하게 한다."
+    },
+    {
+      "id": "me-conserve",
+      "description": "역학적 에너지 보존을 쓰지 못하거나 위치·운동 에너지를 잘못 주고받음",
+      "hint": "높이마다 위치·운동 에너지 막대의 합이 같은지 표로 확인하게 한다."
+    },
+    {
+      "id": "me-mass",
+      "description": "역학적 에너지 보존에서 무거운 물체가 더 빠르다고 생각함",
+      "hint": "질량 × 중력 가속도 × 높이 = ½ × 질량 × 속력²에서 질량이 약분된다는 것을 보게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **위치 에너지 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "질량 3 kg인 물체가 높이 4 m에 있을 때 중력 위치 에너지는 몇 J일까? (중력 가속도 10 m/s²)",
+            "answer": {
+              "kind": "number",
+              "value": 120
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "질량 × 중력 가속도 × 높이",
+              "3 × 10 × 4",
+              "단위 J"
+            ],
+            "solution": "3 × 10 × 4 = **120** J이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "높이 5 m에서 가만히 떨어뜨린 물체가 바닥에 닿기 직전 속력은 몇 m/s일까? (공기 저항 무시) (중력 가속도 10 m/s²)",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "10 × 5 = ½ × 속력²",
+              "속력² = 100",
+              "제곱근"
+            ],
+            "solution": "속력 = **10** m/s야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "가장 낮은 곳을 기준면으로 할 때 진자가 가장 높은 곳에 있으면 가장 큰 에너지는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "위치 에너지",
+                "운동 에너지",
+                "둘 다 0"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "가장 높은 곳에서 잠깐 멈춤",
+              "운동 에너지 0",
+              "위치 에너지 최대"
+            ],
+            "solution": "**위치 에너지**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **보존 법칙 쓰기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "마찰 없는 언덕 아래에서 8 m/s로 출발한 수레가 올라갈 수 있는 최대 높이는 몇 m일까? (중력 가속도 10 m/s²)",
+            "answer": {
+              "kind": "number",
+              "value": 3.2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "½ × 64 = 10 × 높이",
+              "32 = 10 × 높이",
+              "32 ÷ 10"
+            ],
+            "solution": "높이 = **3.2** m야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "용수철 상수 100 N/m인 용수철을 0.3 m 늘였을 때 탄성 위치 에너지는 몇 J일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4.5
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "½ × 용수철 상수 × 길이²",
+              "½ × 100 × 0.09",
+              "단위 J"
+            ],
+            "solution": "½ × 100 × 0.09 = **4.5** J이야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "공기 저항이 없을 때 높은 곳에서 떨어지는 공의 역학적 에너지는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "점점 커진다",
+                "일정하다",
+                "점점 작아진다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "공기 저항 없음",
+              "위치 에너지 → 운동 에너지",
+              "합 일정"
+            ],
+            "solution": "역학적 에너지는 **일정해**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **중간 지점 따지기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "높이 45 m에서 가만히 떨어뜨린 공이 높이 25 m를 지날 때 속력은 몇 m/s일까? (공기 저항 무시) (중력 가속도 10 m/s²)",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "떨어진 높이 45 − 25 = 20 m",
+              "10 × 20 = ½ × 속력²",
+              "속력² = 400"
+            ],
+            "solution": "속력 = **20** m/s야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "높이 2 m에서 3 m/s로 달리던 수레가 마찰 없는 내리막을 지나 높이 0 m에 도착하면 속력은 몇 m/s일까? (중력 가속도 10 m/s²)",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "처음 운동 에너지 ½ × 9 (1 kg당)",
+              "위치 에너지 10 × 2 = 20 (1 kg당)",
+              "½ × 속력² = 4.5 + 20"
+            ],
+            "solution": "속력² = 49, 속력 = **7** m/s야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "마찰이 없는 반원 모양 그릇의 한쪽 가장자리에서 구슬을 가만히 놓으면?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "반대쪽에서 더 높이 올라간다",
+                "바닥에서 멈춘다",
+                "반대쪽 같은 높이까지 올라간다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "마찰 없음",
+              "역학적 에너지 보존",
+              "처음 높이까지"
+            ],
+            "solution": "**반대쪽 같은 높이까지** 올라가."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
