@@ -1,0 +1,766 @@
+{
+  "id": "m.h2.trig.relation",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "change-relation",
+  "title": "삼각함수 사이의 관계",
+  "summary": "삼각함수의 정의에서 tan θ = sin θ / cos θ 이고, 단위원 위의 점 (cos θ, sin θ) 가 x² + y² = 1 을 만족하므로 sin² θ + cos² θ = 1 이다. 이를 이용하면 한 삼각함수의 값과 사분면에서 나머지 값을 구할 수 있고, (sin θ ± cos θ)² = 1 ± 2 sin θ cos θ 를 써서 합, 차, 곱 사이를 오갈 수 있다.",
+  "prerequisites": [
+    "m.h2.trig.define",
+    "m.h1.qeq.vieta"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**tan θ = sin θ / cos θ**, **sin² θ + cos² θ = 1**. 제곱근을 씌울 때는 **사분면으로 부호** 를 정해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "sin θ = 3/5 이고 θ 가 제2사분면의 각일 때 cos θ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              -4,
+              5
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "cos² θ = 1 − 9/25.",
+            "제2사분면이라 cos θ < 0."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                4,
+                5
+              ],
+              "misconception": "hm-trig-signroot"
+            },
+            {
+              "value": [
+                2,
+                5
+              ],
+              "misconception": "hm-trig-pyth"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "fraction",
+          "prompt": "sin θ = 1/3 일 때 cos² θ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              8,
+              9
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "sin² θ + cos² θ = 1.",
+            "1 − 1/9."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                2,
+                3
+              ],
+              "misconception": "hm-trig-pyth"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "fraction",
+          "prompt": "sin θ = −12/13, cos θ = 5/13 일 때 tan θ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              -12,
+              5
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "tan θ = sin θ / cos θ."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                -5,
+                12
+              ],
+              "misconception": "hm-trig-tan"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "(sin θ + cos θ)² = **1 + 2 sin θ cos θ** 야. tan θ 가 주어지면 분자·분모를 **cos θ 로 나눠** tan θ 의 식으로 바꿔."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "sin θ + cos θ = 1/2 일 때 sin θ cos θ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              -3,
+              8
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "양변을 제곱해.",
+            "1 + 2 sin θ cos θ = 1/4."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "tan θ = 2 일 때 (sin θ + cos θ)/(sin θ − cos θ) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "분자·분모를 cos θ 로 나눠.",
+            "(tan θ + 1)/(tan θ − 1)."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "sin² θ + cos² θ = 1 이 모든 각 θ 에서 성립하는 까닭을 단위원으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "단위원 위의 점 P 를 (cos θ, sin θ) 로 나타냈나요?",
+              "P 가 원 x² + y² = 1 위에 있다고 했나요?",
+              "좌표를 대입하면 cos² θ + sin² θ = 1 이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "비탈길, 그네, 사다리처럼 한 각의 cos 값만 알아도 sin 값으로 높이를 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "fraction",
+          "prompt": "단위원 위를 도는 점의 x좌표가 0.6 일 때 y좌표의 제곱은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              16,
+              25
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "x² + y² = 1.",
+            "1 − 0.36."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "비탈길이 수평면과 이루는 각 θ (0 < θ < $\\frac{\\pi}{2}$) 에 대하여 cos θ = 12/13 야. 비탈길을 따라 26 m 올라가면 몇 m 높아질까?",
+          "answer": {
+            "kind": "number",
+            "value": 10,
+            "signed": true
+          },
+          "hints": [
+            "sin θ = 5/13.",
+            "26 × 5/13."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "길이 5 m 인 그네 줄이 연직선과 각 θ 를 이루며 cos θ = 4/5 일 때, 그네는 가장 낮은 위치보다 몇 m 높이 있을까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "줄 끝의 연직 거리 5 cos θ = 4.",
+            "5 − 4."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "합이나 차를 알면 **제곱해서 곱** 을, 곱을 알면 **제곱근으로 합·차** 를 구해. 세제곱은 a³ ± b³ = (a ± b)(a² ∓ ab + b²) 를 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "θ 가 제3사분면의 각이고 cos θ = −4/5 일 때 tan θ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              4
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "sin θ = −3/5.",
+            "tan θ = sin θ / cos θ."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                -3,
+                4
+              ],
+              "misconception": "hm-trig-signroot"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "sin θ − cos θ = 1/3 일 때 sin³ θ − cos³ θ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              13,
+              27
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "sin θ cos θ = 4/9.",
+            "(sin θ − cos θ)(1 + sin θ cos θ)."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "(1 + tan² θ) cos² θ 의 값은 얼마일까? (cos θ ≠ 0)",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "tan² θ = sin² θ / cos² θ.",
+            "cos² θ + sin² θ."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "fraction",
+          "prompt": "이차방정식 2x² − x + k = 0 의 두 근이 sin θ, cos θ 일 때 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              -3,
+              4
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "sin θ + cos θ = 1/2, sin θ cos θ = k/2.",
+            "1/4 = 1 + k."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "fraction",
+          "prompt": "sin θ cos θ = 12/25 이고 θ 가 제3사분면의 각일 때 sin θ + cos θ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              -7,
+              5
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "(sin θ + cos θ)² = 1 + 24/25.",
+            "제3사분면이라 합은 음수."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                7,
+                5
+              ],
+              "misconception": "hm-trig-signroot"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "분수식은 **통분한 뒤 1 − sin² θ = cos² θ** 로 바꿔. tan θ + 1/tan θ = 1/(sin θ cos θ) 처럼 정리되는 모양을 익혀 둬."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "fraction",
+          "prompt": "1/(1 − sin θ) + 1/(1 + sin θ) = 8 일 때 cos² θ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              4
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "통분하면 2/(1 − sin² θ).",
+            "2/cos² θ = 8."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "fraction",
+          "prompt": "tan θ + 1/tan θ = 4 일 때 sin θ cos θ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              4
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "sin θ/cos θ + cos θ/sin θ.",
+            "(sin² θ + cos² θ)/(sin θ cos θ)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **제곱 관계**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "fraction",
+            "prompt": "cos θ = 0.6 이고 0 < θ < $\\frac{\\pi}{2}$ 일 때 sin θ + tan θ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                32,
+                15
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "sin θ = 0.8.",
+              "tan θ = 4/3.",
+              "더해."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "sin θ = 4/5, tan θ = 4/3 라 합 12/15 + 20/15 = **32/15**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "tan θ = 3 일 때 sin θ cos θ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                10
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "sin θ cos θ = sin θ cos θ / (sin² θ + cos² θ).",
+              "분자·분모를 cos² θ 로 나눠.",
+              "tan θ / (1 + tan² θ)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "sin θ cos θ = tan θ / (tan² θ + 1) = 3/10 = **3/10**."
+          },
+          {
+            "id": "g1-3",
+            "type": "fraction",
+            "prompt": "sin θ = 2 cos θ 일 때 sin² θ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                4,
+                5
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "cos² θ = sin² θ / 4.",
+              "sin² θ + sin² θ/4 = 1.",
+              "5/4 sin² θ = 1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "cos² θ = sin² θ / 4 를 넣으면 (5/4) sin² θ = 1, sin² θ = **4/5**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **합과 곱**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "fraction",
+            "prompt": "sin θ + cos θ = 1/5 이고 0 < θ < π 일 때 tan θ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                -4,
+                3
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "sin θ cos θ = −12/25.",
+              "sin θ, cos θ 는 t² − t/5 − 12/25 = 0 의 근.",
+              "sin θ > 0 이라 sin θ = 4/5."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "sin θ cos θ = (1/25 − 1)/2 = −12/25. 두 수는 4/5, −3/5 이고 0 < θ < π 라 sin θ = 4/5, cos θ = −3/5. tan θ = **−4/3**."
+          },
+          {
+            "id": "g2-2",
+            "type": "fraction",
+            "prompt": "sin θ − cos θ = 1/2 일 때 sin⁴ θ + cos⁴ θ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                23,
+                32
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "sin θ cos θ = 3/8.",
+              "sin⁴ θ + cos⁴ θ = 1 − 2 sin² θ cos² θ.",
+              "1 − 2 × 9/64."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "sin θ cos θ = (1 − 1/4)/2 = 3/8. sin⁴ θ + cos⁴ θ = 1 − 2 × 9/64 = **23/32**."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "이차방정식 5x² + ax + b = 0 의 두 근이 sin θ, cos θ 이고 θ 가 제2사분면의 각, tan θ = −4/3 일 때 a + b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                -17,
+                5
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "sin θ = 4/5, cos θ = −3/5.",
+              "두 근의 합 −a/5, 곱 b/5.",
+              "a = −1, b = −12/5."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "sin θ = 4/5, cos θ = −3/5. 합 1/5 = −a/5 에서 a = −1, 곱 −12/25 = b/5 에서 b = −12/5. a + b = **−17/5**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **식 다루기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "(sin θ + cos θ)² + (sin θ − cos θ)² 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "각각 펼쳐.",
+              "1 + 2 sin θ cos θ, 1 − 2 sin θ cos θ.",
+              "더해."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "(1 + 2 sin θ cos θ) + (1 − 2 sin θ cos θ) = **2**."
+          },
+          {
+            "id": "g3-2",
+            "type": "fraction",
+            "prompt": "tan θ = 1/2 일 때 1/(1 + sin θ) + 1/(1 − sin θ) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                5,
+                2
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "통분하면 2/cos² θ.",
+              "1/cos² θ = 1 + tan² θ.",
+              "2 × 5/4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2/(1 − sin² θ) = 2/cos² θ = 2(1 + tan² θ) = 2 × 5/4 = **5/2**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "sin θ + sin² θ = 1 일 때 cos² θ + cos⁴ θ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "sin θ = 1 − sin² θ = cos² θ.",
+              "cos⁴ θ = sin² θ.",
+              "sin θ + sin² θ."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "sin θ = 1 − sin² θ = cos² θ 라 cos² θ + cos⁴ θ = sin θ + sin² θ = **1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "fraction",
+            "prompt": "sin θ + cos θ = 7/5 이고 0 < θ < $\\frac{\\pi}{4}$ 일 때 tan θ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                4
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "sin θ cos θ = 12/25.",
+              "두 수는 3/5, 4/5.",
+              "0 < θ < $\\frac{\\pi}{4}$ 이면 sin θ < cos θ."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "sin θ cos θ = (49/25 − 1)/2 = 12/25 라 두 수는 3/5, 4/5. 0 < θ < $\\frac{\\pi}{4}$ 에서 sin θ < cos θ 라 sin θ = 3/5, cos θ = 4/5, tan θ = **3/4**."
+          },
+          {
+            "id": "g4-2",
+            "type": "fraction",
+            "prompt": "sin⁶ θ + cos⁶ θ = 7/16 일 때 sin² θ cos² θ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                16
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "a = sin² θ, b = cos² θ 로 놓으면 a + b = 1.",
+              "a³ + b³ = (a + b)³ − 3ab(a + b).",
+              "1 − 3ab = 7/16."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a + b = 1 이라 a³ + b³ = 1 − 3ab = 7/16, ab = **3/16**."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "이차방정식 x² − kx + k − 1/2 = 0 의 두 근이 sin θ, cos θ 일 때 실수 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0,
+              "signed": true
+            },
+            "hints": [
+              "합 k, 곱 k − 1/2.",
+              "k² = 1 + 2(k − 1/2).",
+              "k = 0 또는 2, (sin θ + cos θ)² ≤ 2 를 확인."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "k² = 1 + 2k − 1 에서 k = 0 또는 2. (sin θ + cos θ)² = 1 + 2 sin θ cos θ ≤ 1 + (sin² θ + cos² θ) = 2 라 합은 2 가 될 수 없어. k = **0**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "피타고라스에서 단위원까지",
+      "md": "sin² θ + cos² θ = 1 은 피타고라스 정리를 단위원 위에서 쓴 거야. 직각삼각형에서만 쓰던 관계가 모든 각으로 넓어진 셈이지.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "합만 알면 곱도 안다",
+      "md": "두 수의 제곱의 합이 1 일 때, 두 수의 합을 알면 곱도 알 수 있어. 합이 1 이면 곱은 얼마일까? 그런 두 수는 어떤 각의 sin, cos 일까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-trig-pyth",
+      "description": "sin² θ + cos² θ = 1 을 sin θ + cos θ = 1 처럼 제곱 없이 씀",
+      "hint": "단위원 위의 점 (3/5, 4/5) 로 합과 제곱의 합을 비교하게 한다."
+    },
+    {
+      "id": "hm-trig-signroot",
+      "description": "제곱근을 구한 뒤 사분면에 따른 부호를 정하지 않음",
+      "hint": "주어진 사분면에서 sin, cos, tan 의 부호를 먼저 적게 한다."
+    },
+    {
+      "id": "hm-trig-tan",
+      "description": "tan θ 를 cos θ / sin θ 로 뒤집어 씀",
+      "hint": "tan θ = y/x 와 sin θ = y/r, cos θ = x/r 를 나눠 보며 확인하게 한다."
+    }
+  ]
+}
