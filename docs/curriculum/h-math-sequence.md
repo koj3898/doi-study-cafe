@@ -174,3 +174,11 @@
 | 1 | m.h1.ri.ratexpr | 유리식과 유리함수 | m.h1.func.meaning, m.h1.poly.factor | 10공수2-03-04 |
 | 2 | m.h1.ri.irrational | 무리식과 무리함수 | 1, m.h1.cir.transform, m.h1.func.inverse | 10공수2-03-05 |
 | 3 | m.h1.ri.ratgraph | 유리함수의 그래프 (올림피아드 4층) | 1, m.h1.cir.transform, m.h1.func.inverse | 10공수2-03-04 |
+
+### 고2 1단원 지수와 로그 (T318)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | m.h2.exp.root | 거듭제곱근 | m.m3.root.meaning, m.h1.eqn.higher | 12대수01-01 |
+| 2 | m.h2.exp.law | 지수의 확장과 지수법칙 | 1 | 12대수01-02, 12대수01-03 |
+| 3 | m.h2.exp.log | 로그의 뜻과 성질 (올림피아드 4층) | 2 | 12대수01-04 |
