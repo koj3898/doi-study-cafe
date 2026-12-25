@@ -1,0 +1,592 @@
+{
+  "id": "m.h1.qeq.discriminant",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "change-relation",
+  "title": "이차방정식의 판별식",
+  "summary": "계수가 실수인 이차방정식 ax² + bx + c = 0 은 복소수 범위에서 항상 근을 가진다. 판별식 D = b² − 4ac 가 D > 0 이면 서로 다른 두 실근, D = 0 이면 중근(실근), D < 0 이면 서로 다른 두 허근이다. b = 2b' 이면 D/4 = b'² − ac 를 쓴다.",
+  "prerequisites": [
+    "m.h1.cplx.negroot",
+    "m.m3.quad.solve"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "근의 공식 $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$에서 근호 안의 $b^2 - 4ac$를 **판별식 D** 라고 해. 계수가 실수일 때 D > 0 이면 **서로 다른 두 실근**, D = 0 이면 **중근**, D < 0 이면 **서로 다른 두 허근**이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "이차방정식 $x^2 - 5x + 3 = 0$ 의 판별식 D 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 13
+          },
+          "hints": [
+            "D = b² − 4ac.",
+            "25 − 12."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 37,
+              "misconception": "hm-qeq-disc-sign"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "이차방정식 $x^2 + 2x + 5 = 0$ 의 근을 판별한 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "서로 다른 두 허근",
+              "서로 다른 두 실근",
+              "중근"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "D = 4 − 20 < 0.",
+            "D < 0 이면 허근."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-qeq-disc-sign"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "이차방정식 $x^2 - 6x + k = 0$ 이 중근을 가질 때 실수 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "D = 0.",
+            "36 − 4k = 0."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "x 의 계수가 짝수 2b' 이면 $\\frac{D}{4} = b'^2 - ac$ 로 계산하면 편해. 부호만 필요하면 D 대신 D/4 를 써도 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "이차방정식 $3x^2 - 4x + 1 = 0$ 에서 $\\frac{D}{4}$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "b' = −2.",
+            "(−2)² − 3 × 1."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "이차방정식 $x^2 - 4x + k = 0$ 이 서로 다른 두 허근을 가질 때 정수 k 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "D/4 = 4 − k < 0.",
+            "k > 4 인 가장 작은 정수."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "hm-qeq-strict"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "계수가 실수인 이차방정식에서 판별식이 음수이면 두 근이 허수가 되는 까닭을 근의 공식으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "근의 공식의 √(b² − 4ac) 를 봤나요?",
+              "근호 안이 음수면 √(−p) = √p i 가 된다고 했나요?",
+              "그래서 두 근이 p + qi, p − qi 꼴의 허수라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "공을 던져 올린 높이나 이익을 이차식으로 나타낼 때, 그 값에 닿는지 아닌지는 판별식으로 알 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "공의 높이가 h = −5t² + 20t (m) 일 때 공이 높이 25 m 에 닿는지 알아보려고 −5t² + 20t = 25 를 만들었어. 이 방정식의 근을 판별한 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "서로 다른 두 실근",
+              "서로 다른 두 허근",
+              "중근"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "−5t² + 20t − 25 = 0 → t² − 4t + 5 = 0.",
+            "D/4 = 4 − 5 < 0."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "가게 이익이 P = −x² + 10x − 16 (만 원)일 때 이익이 정확히 k 만 원이 되는 x 가 하나뿐이려면 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "−x² + 10x − 16 = k 가 중근.",
+            "x² − 10x + (16 + k) = 0 의 D/4 = 25 − 16 − k = 0."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "위로 던진 공의 t 초 뒤 높이가 h = −t² + 6t (m) 야. 공이 높이 k m 에 닿으려면(−t² + 6t = k 인 실수 t 가 있으려면) k 의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "t² − 6t + k = 0 이 실근을 가져야 해.",
+            "D/4 = 9 − k ≥ 0, 등호도 포함돼."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "hm-qeq-strict"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "판별식에 문자가 있으면 D > 0, D = 0, D < 0 을 부등식이나 방정식으로 풀어. 이차방정식이라는 조건(x² 의 계수 ≠ 0)도 잊지 마."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "이차방정식 $x^2 + 2(k - 1)x + k^2 + 3 = 0$ 이 실근을 가질 때 실수 k 의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "D/4 = (k − 1)² − (k² + 3) ≥ 0.",
+            "−2k − 2 ≥ 0."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "x 에 대한 이차방정식 $(k - 1)x^2 - 4x + 2 = 0$ 이 중근을 가질 때 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "D/4 = 4 − 2(k − 1) = 0.",
+            "k − 1 ≠ 0 도 확인."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "이차식 $x^2 + kx + k + 3$이 완전제곱식이 되는 양수 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "완전제곱식 ⇔ D = 0.",
+            "k² − 4k − 12 = 0."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "x 에 대한 이차방정식 $x^2 - 2kx + k^2 + k - 6 = 0$이 서로 다른 두 실근을 갖게 하는 자연수 k 는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "D/4 = k² − (k² + k − 6) = 6 − k > 0.",
+            "k < 6 인 자연수."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "hm-qeq-strict"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "계수가 실수인 이차방정식 $ax^2 + bx + c = 0$에서 ac < 0 일 때 근에 대해 항상 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "중근을 가진다",
+              "서로 다른 두 허근을 가진다",
+              "서로 다른 두 실근을 가진다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "D = b² − 4ac.",
+            "ac < 0 이면 −4ac > 0."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 이차방정식의 근을 함께 판별할 때는 각각의 판별식 조건을 동시에 만족하는 범위를 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "두 이차방정식 $x^2 + 2x + k = 0$, $x^2 - 4x + 2k + 3 = 0$이 모두 허근을 갖는 50 이하의 자연수 k 는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 49
+          },
+          "hints": [
+            "첫째: 1 − k < 0 에서 k > 1.",
+            "둘째: 4 − (2k + 3) < 0 에서 k > 1/2.",
+            "두 조건을 함께 만족하는 50 이하 자연수를 세어 봐."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "x 에 대한 이차방정식 $x^2 + 2(a + k)x + k^2 + 4k + b = 0$이 실수 k 의 값에 관계없이 항상 중근을 가질 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "D/4 = (a + k)² − (k² + 4k + b) = (2a − 4)k + a² − b.",
+            "k 에 대한 항등식: 2a − 4 = 0, a² − b = 0."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **근 판별**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "이차방정식 $x^2 + kx + 9 = 0$이 중근을 갖게 하는 실수 k 의 값을 모두 곱하면 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -36,
+              "signed": true
+            },
+            "hints": [
+              "중근 ⇔ D = 0.",
+              "D = k² − 36 = 0.",
+              "곱 6 × (−6)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "k = ±6 이므로 곱은 **−36**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "이차방정식 $2x^2 - 3x + k = 0$이 실근을 갖게 하는 정수 k 의 최댓값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "9 − 8k ≥ 0.",
+              "k ≤ 9/8.",
+              "D = 9 − 8k ≥ 0.",
+              "9/8 = 1.125."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "k ≤ 9/8 이므로 정수 최댓값 **1**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "이차방정식 $x^2 - 2x + k = 0$이 서로 다른 두 허근을 갖고, $x^2 + 4x + k = 0$이 서로 다른 두 실근을 갖는 정수 k 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "첫째 D/4 = 1 − k < 0, 둘째 D/4 = 4 − k > 0.",
+              "k > 1, k < 4.",
+              "공통 범위의 정수."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "1 < k < 4 인 정수 2, 3 으로 **2**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **완전제곱식**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "이차식 $x^2 - 2(k + 1)x + k^2 + 5$가 완전제곱식일 때 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "D/4 = (k + 1)² − (k² + 5) = 0.",
+              "완전제곱식 ⇔ D = 0.",
+              "k² + 2k + 1 − k² − 5."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2k − 4 = 0 에서 k = **2**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "x 에 대한 이차식 $x^2 + 2kx + 3k + 4$가 완전제곱식이 되는 k 의 값을 모두 더하면 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "k² − 3k − 4 = 0.",
+              "D/4 = k² − (3k + 4) = 0.",
+              "(k − 4)(k + 1) = 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "k = 4, −1 이므로 합 **3**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "모든 실수 x 에 대하여 $x^2 - 6x + k$의 값이 항상 양수일 때 정수 k 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "x² − 6x + k = 0 이 실근을 갖지 않아야 해.",
+              "9 − k < 0.",
+              "항상 양수 ⇔ x 축과 만나지 않음.",
+              "D/4 = 9 − k < 0."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "k > 9 이므로 최솟값 **10**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **문자가 둘**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "이차방정식 $x^2 + 2ax + b = 0$이 중근 −3 을 가질 때 a + b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "(x + 3)² = x² + 6x + 9.",
+              "2a = 6, b = 9.",
+              "중근 −3 이면 (x + 3)² = 0.",
+              "계수 비교."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a = 3, b = 9 이므로 **12**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "x 에 대한 이차방정식 $x^2 - 2(m - 1)x + m^2 - 3m + 2 = 0$이 실근을 갖는 정수 m 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "D/4 = (m − 1)² − (m² − 3m + 2) = m − 1 ≥ 0.",
+              "(m² − 2m + 1) − (m² − 3m + 2).",
+              "m − 1 ≥ 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "m ≥ 1 이므로 최솟값 **1**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "a, b 가 실수이고 $x^2 + ax + b = 0$이 중근을 가질 때, $x^2 + (a + 2)x + b + a + 1 = 0$의 판별식 D 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0
+            },
+            "hints": [
+              "a² = 4b.",
+              "(a + 2)² − 4(b + a + 1) = a² − 4b.",
+              "첫 식의 D = a² − 4b = 0.",
+              "둘째 식의 D 를 전개해."
+            ],
+            "tags": [
+              "proof"
+            ],
+            "solution": "D = a² + 4a + 4 − 4b − 4a − 4 = a² − 4b = **0**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "다리는 몇 번 만날까",
+      "md": "다리의 아치를 이차함수로, 도로를 직선으로 나타내면 둘이 만나는 점의 개수는 이차방정식의 실근 개수와 같아. 설계자는 판별식으로 미리 확인해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "k 의 문을 열어라",
+      "md": "x² + kx + 16 = 0 이 중근을 갖는 문은 두 개뿐이야. 실근을 갖는 문은 수직선의 어느 쪽에 있을까? 수직선에 k 의 범위를 칠해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-qeq-disc-sign",
+      "description": "판별식 b² − 4ac 에서 −4ac 의 부호를 잘못 계산함",
+      "hint": "a, b, c 를 부호까지 따로 적은 뒤 대입하게 한다."
+    },
+    {
+      "id": "hm-qeq-strict",
+      "description": "D > 0 과 D ≥ 0, D < 0 과 D ≤ 0 을 구별하지 않음",
+      "hint": "경계값을 넣어 중근이 되는지 확인하게 한다."
+    }
+  ]
+}

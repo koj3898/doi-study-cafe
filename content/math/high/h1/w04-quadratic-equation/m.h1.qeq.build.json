@@ -1,0 +1,638 @@
+{
+  "id": "m.h1.qeq.build",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "change-relation",
+  "title": "두 수를 근으로 하는 이차방정식",
+  "summary": "두 수 α, β 를 근으로 하고 x² 의 계수가 1 인 이차방정식은 x² − (α + β)x + αβ = 0 이다. 이를 이용하면 복소수 범위에서 이차식을 일차식의 곱으로 인수분해할 수 있다. 계수가 유리수인 이차방정식의 한 근이 p + q√m (p, q 는 유리수, q ≠ 0, √m 은 무리수) 이면 다른 근은 p − q√m, 계수가 실수인 이차방정식의 한 근이 p + qi (p, q 는 실수, q ≠ 0) 이면 다른 근은 p − qi 다.",
+  "prerequisites": [
+    "m.h1.qeq.vieta"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "α, β 를 두 근으로 하는 이차방정식(x² 의 계수 1): **$x^2 - (\\alpha + \\beta)x + \\alpha\\beta = 0$**. 합과 곱만 알면 방정식을 만들 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "두 수 3, −5 를 근으로 하고 x² 의 계수가 1 인 이차방정식을 $x^2 + ax + b = 0$이라 할 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -13,
+            "signed": true
+          },
+          "hints": [
+            "합 −2, 곱 −15.",
+            "x² − (−2)x + (−15)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -17,
+              "misconception": "hm-build-sign"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "두 수 1 + 2i, 1 − 2i 를 근으로 하고 x² 의 계수가 1 인 이차방정식의 상수항은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "곱 (1 + 2i)(1 − 2i) = 1 + 4."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "합이 4, 곱이 7 인 두 수를 근으로 하는 이차방정식을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$x^2 - 4x + 7 = 0$",
+              "$x^2 + 4x + 7 = 0$",
+              "$x^2 - 7x + 4 = 0$"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "x² − (합)x + (곱) = 0."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-build-sign"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**켤레근**: 계수가 유리수이고 한 근이 $p + q\\sqrt{m}$ (p, q 는 유리수, q ≠ 0, √m 은 무리수)이면 다른 근은 $p - q\\sqrt{m}$. 계수가 실수이고 한 근이 p + qi (p, q 는 실수, q ≠ 0) 이면 다른 근은 p − qi 야. **복소수 범위의 인수분해**: 두 근 α, β 를 구해 $a(x - \\alpha)(x - \\beta)$ 로 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "계수가 유리수인 이차방정식 $x^2 + ax + b = 0$의 한 근이 $2 + \\sqrt{3}$일 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          },
+          "hints": [
+            "다른 근은 2 − √3.",
+            "합 4, 곱 4 − 3 = 1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -4,
+              "misconception": "hm-build-conj"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "계수가 실수인 이차방정식 $x^2 + ax + b = 0$의 한 근이 3 − i 일 때 b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "다른 근은 3 + i.",
+            "곱 (3 − i)(3 + i) = 10."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "계수가 실수인 이차방정식의 한 근이 1 + 2i 일 때 다른 한 근이 꼭 1 − 2i 여야 하는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "근의 공식에서 허근은 −b/(2a) ± (√(−D)/(2a)) i 꼴로 짝지어 나온다고 했나요?",
+              "또는 두 근의 합과 곱이 실수가 되려면 켤레여야 한다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이·둘레처럼 합과 곱이 정해진 문제는 이차방정식을 만들어 풀 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "넓이가 24, 둘레가 22 인 직사각형의 가로와 세로를 두 근으로 하는 이차방정식 $x^2 - 11x + c = 0$에서 c 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "합 = 둘레 ÷ 2 = 11.",
+            "곱 = 넓이."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "두 자연수의 합이 15, 곱이 56 이야. 두 수 중 큰 수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "x² − 15x + 56 = 0.",
+            "(x − 7)(x − 8) = 0."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "어떤 수 t 와 그 역수 $\\frac{1}{t}$의 합이 3 일 때, t 와 $\\frac{1}{t}$을 두 근으로 하고 x² 의 계수가 1 인 이차방정식의 상수항은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "두 수의 곱 t × (1/t) = 1."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "근을 바꾼 새 방정식(2α, 2β 또는 α + 1, β + 1 등)은 새 근의 합과 곱을 먼저 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "이차방정식 $x^2 - 3x + 1 = 0$의 두 근 α, β 에 대하여 2α, 2β 를 근으로 하고 x² 의 계수가 1 인 이차방정식의 상수항은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "새 근의 곱 4αβ."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "hm-build-scale"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "이차방정식 $x^2 + 2x - 4 = 0$의 두 근 α, β 에 대하여 α + 1, β + 1 을 근으로 하고 x² 의 계수가 1 인 이차방정식의 x 의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0
+          },
+          "hints": [
+            "새 근의 합 (α + β) + 2 = 0."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "이차방정식 $x^2 - 5x + 2 = 0$의 두 근 α, β 에 대하여 $\\frac{1}{\\alpha}$, $\\frac{1}{\\beta}$을 근으로 하는 이차방정식 $2x^2 + px + q = 0$에서 p + q 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -4,
+            "signed": true
+          },
+          "hints": [
+            "새 근의 합 (α + β)/(αβ) = 5/2, 곱 1/(αβ) = 1/2.",
+            "2(x² − (5/2)x + 1/2) = 2x² − 5x + 1."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "이차식 $x^2 + 4$를 복소수 범위에서 인수분해하면 (x + ai)(x − ai) 야. 양수 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "x² + 4 = 0 의 근 ±2i."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "이차식 $x^2 - 2x + 5$를 복소수 범위에서 인수분해하면 (x − 1 − ai)(x − 1 + ai) 야. 양수 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "근의 공식: x = 1 ± 2i."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "켤레근과 근과 계수의 관계를 함께 쓰면 계수를 거꾸로 찾을 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "계수가 실수인 이차방정식 $x^2 + ax + b = 0$의 한 근이 $\\frac{5}{1 + 2i}$일 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "5/(1 + 2i) = 1 − 2i.",
+            "다른 근 1 + 2i: 합 2, 곱 5."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "계수가 유리수인 이차방정식 $x^2 + ax + b = 0$의 한 근이 $\\frac{1}{2 - \\sqrt{3}}$일 때 b − a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "1/(2 − √3) = 2 + √3.",
+            "다른 근 2 − √3: 합 4, 곱 1."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **방정식 만들기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "두 수 $2 + \\sqrt{5}$, $2 - \\sqrt{5}$를 근으로 하는 이차방정식 $x^2 + ax + b = 0$에서 a − b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -3,
+              "signed": true
+            },
+            "hints": [
+              "합 4, 곱 4 − 5 = −1.",
+              "x² − (합)x + (곱) = 0 과 비교.",
+              "a = −(합), b = 곱."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "a = −4, b = −1 이므로 a − b = **−3**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "이차방정식 $x^2 - 4x + 2 = 0$의 두 근 α, β 에 대하여 $\\alpha^2$, $\\beta^2$을 근으로 하는 이차방정식 $x^2 + px + q = 0$에서 p + q 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -8,
+              "signed": true
+            },
+            "hints": [
+              "새 근의 합 α² + β² = 16 − 4 = 12.",
+              "새 근의 곱 (αβ)² = 4.",
+              "α + β = 4, αβ = 2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "p = −12, q = 4 이므로 **−8**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "이차식 $x^2 + 6x + 10$을 복소수 범위에서 인수분해하면 (x + p + i)(x + p − i) 야. p 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "근 −3 ± i.",
+              "x² + 6x + 10 = 0 의 근을 구해.",
+              "x = (−6 ± √(36 − 40)) ÷ 2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "x = −3 ± i 이므로 (x + 3 − i)(x + 3 + i), p = **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **켤레근**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "계수가 실수인 이차방정식 $x^2 + ax + b = 0$의 한 근이 $i^{3} + 2$일 때 a + b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "i³ = −i 이니 한 근은 2 − i.",
+              "다른 근 2 + i.",
+              "a = −(합), b = 곱."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "합 4, 곱 5 이므로 a = −4, b = 5, a + b = **1**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "계수가 유리수인 이차방정식 $x^2 + px + q = 0$의 한 근이 $\\sqrt{3} - 1$일 때 pq 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -4,
+              "signed": true
+            },
+            "hints": [
+              "다른 근 −√3 − 1.",
+              "합 −2, 곱 1 − 3 = −2.",
+              "p = −(합), q = 곱."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "p = 2, q = −2 이므로 **−4**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "계수가 실수인 이차방정식 $ax^2 + 2x + b = 0$의 한 근이 1 + i 일 때 a + b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -3,
+              "signed": true
+            },
+            "hints": [
+              "다른 근 1 − i, 합 2, 곱 2.",
+              "합 = −2/a, 곱 = b/a.",
+              "a 를 먼저 구해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "−2/a = 2 에서 a = −1, b/a = 2 에서 b = −2, a + b = **−3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **새 방정식**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "이차방정식 $x^2 + x + 1 = 0$의 두 근 α, β 에 대하여 $\\alpha^2$, $\\beta^2$을 근으로 하는 이차방정식 $x^2 + px + q = 0$에서 p + q 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "α² + β² = 1 − 2 = −1.",
+              "α²β² = 1.",
+              "α² + β² = (α + β)² − 2αβ."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "새 근의 합 −1, 곱 1 이므로 p = 1, q = 1, p + q = **2**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "이차방정식 $x^2 - 3x + 4 = 0$의 두 근 α, β 에 대하여 α + β, αβ 를 두 근으로 하는 이차방정식 $x^2 + px + q = 0$에서 q − p 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 19
+            },
+            "hints": [
+              "새 근은 3 과 4.",
+              "α + β = 3, αβ = 4.",
+              "3 과 4 를 근으로: x² − 7x + 12."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "p = −7, q = 12 이므로 **19**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "f(x) = $x^2 + ax + b$ 에 대하여 f(x) = 0 의 두 근이 2, 5 일 때 f(2x − 1) = 0 의 두 근의 곱을 분수로 나타내면 얼마일까? 분자만 답해 봐. (기약분수 꼴)",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "2x − 1 = 2 또는 2x − 1 = 5.",
+              "x = 3/2, 3.",
+              "f(2x − 1) = 0 ⇔ 2x − 1 이 2 또는 5."
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "두 근 3/2, 3 의 곱은 9/2, 분자는 **9**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "이차방정식 $x^2 - 2x + 3 = 0$의 두 근 α, β 에 대하여 $\\alpha^{3}$, $\\beta^{3}$을 근으로 하는 이차방정식 $x^2 + px + q = 0$에서 p + q 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 37
+            },
+            "hints": [
+              "α³ + β³ = 8 − 18 = −10.",
+              "α³β³ = 27.",
+              "새 방정식은 x² − (α³ + β³)x + α³β³ = 0."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "p = 10, q = 27 이므로 **37**."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "이차방정식 $x^2 - x + 1 = 0$의 한 근을 ω 라 할 때 $\\omega^{2026}$을 $a\\omega + b$ 꼴로 나타내면 a + b 의 값은 얼마일까? (a, b 는 실수)",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "양변에 x + 1 을 곱하면 x³ + 1 = 0, 곧 ω³ = −1.",
+              "2026 = 3 × 675 + 1.",
+              "ω²⁰²⁵ = (ω³)⁶⁷⁵ 으로 묶어."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "ω²⁰²⁶ = (ω³)⁶⁷⁵ × ω = (−1)⁶⁷⁵ × ω = −ω 이므로 a = −1, b = 0, a + b = **−1**."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "x 에 대한 이차방정식 $x^2 - (2k + 1)x + k^2 + 2 = 0$의 두 근이 모두 자연수가 되게 하는 정수 k 중 가장 작은 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "D = (2k + 1)² − 4(k² + 2) = 4k − 7 이 완전제곱수여야 해.",
+              "실근이려면 k ≥ 7/4.",
+              "k = 2 를 넣어 두 근을 구해 봐."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "k ≥ 2 이고 k = 2 이면 D = 1, 두 근 2, 3 이 자연수야. 가장 작은 값은 **2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "짝으로 다니는 근",
+      "md": "자연에서 진동하는 물체의 운동을 나타내는 방정식은 허근이 늘 켤레로 짝지어 나와. 그래서 실제로 관찰하는 값은 실수가 돼.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "방정식 주문서",
+      "md": "주문서에 ‘두 근의 합 6, 곱 13’ 이라고 적혀 있어. 어떤 방정식을 배달해야 할까? 근이 실수인지 허수인지도 맞혀 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-build-sign",
+      "description": "두 근의 합을 x 의 계수로 그대로 써서 부호를 바꾸지 않음",
+      "hint": "(x − α)(x − β) 를 전개해 −(α + β) 를 확인하게 한다."
+    },
+    {
+      "id": "hm-build-conj",
+      "description": "켤레근을 쓰지 않고 주어진 근 하나만으로 계수를 정함",
+      "hint": "유리수 계수면 무리수 근이 짝으로 나온다는 것을 근의 공식으로 확인하게 한다."
+    },
+    {
+      "id": "hm-build-scale",
+      "description": "근을 2배 하면 곱도 2배라고 생각함",
+      "hint": "2α × 2β = 4αβ 를 직접 써 보게 한다."
+    }
+  ]
+}
