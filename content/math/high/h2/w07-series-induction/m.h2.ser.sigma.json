@@ -1,0 +1,589 @@
+{
+  "id": "m.h2.ser.sigma",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "change-relation",
+  "title": "합의 기호 ∑",
+  "summary": "수열 $a_{n}$ 의 첫째항부터 제 n 항까지의 합 $a_{1}$ + $a_{2}$ + … + $a_{n}$ 을 합의 기호 ∑ 를 써서 $\\displaystyle\\sum_{k=1}^{n}$ $a_{k}$ 로 나타낸다. ∑ 에는 ∑($a_{k}$ + $b_{k}$) = ∑$a_{k}$ + ∑$b_{k}$, ∑($a_{k}$ − $b_{k}$) = ∑$a_{k}$ − ∑$b_{k}$, ∑c $a_{k}$ = c∑$a_{k}$, $\\displaystyle\\sum_{k=1}^{n}$ c = cn (c 는 상수) 인 성질이 있다. 그러나 ∑$a_{k}$ $b_{k}$ 는 ∑$a_{k}$ × ∑$b_{k}$ 와 같지 않다.",
+  "prerequisites": [
+    "m.h2.seq.sum"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$\\displaystyle\\sum_{k=1}^{n}$ $a_{k}$ 는 **k 에 1, 2, …, n 을 차례로 넣어 더한 것** 이야. 상수 c 를 n 번 더하면 **cn**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{5}$ k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15,
+            "signed": true
+          },
+          "hints": [
+            "1 + 2 + 3 + 4 + 5."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{10}$ 3 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30,
+            "signed": true
+          },
+          "hints": [
+            "3 을 10 번 더해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "hm-sig-const"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{4}$ (2k − 1) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 16,
+            "signed": true
+          },
+          "hints": [
+            "1 + 3 + 5 + 7."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "∑ 는 **더하기와 빼기, 상수배** 로 나눌 수 있어. 하지만 **곱은 나눌 수 없어**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{10}$ $a_{k}$ = 20, $\\displaystyle\\sum_{k=1}^{10}$ $b_{k}$ = 5 일 때 $\\displaystyle\\sum_{k=1}^{10}$ (3$a_{k}$ − 2$b_{k}$ + 1) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 60,
+            "signed": true
+          },
+          "hints": [
+            "3 × 20 − 2 × 5.",
+            "$\\displaystyle\\sum_{k=1}^{10}$ 1 = 10."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 51,
+              "misconception": "hm-sig-const"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{10}$ $a_{k}$ = 4, $\\displaystyle\\sum_{k=1}^{10}$ $b_{k}$ = 6 일 때 $\\displaystyle\\sum_{k=1}^{10}$ $a_{k}$ $b_{k}$ 의 값으로 알맞은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "주어진 조건만으로는 알 수 없다",
+              "24",
+              "10"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "$a_{1}$ $b_{1}$ + $a_{2}$ $b_{2}$ + … 를 생각해 봐.",
+            "곱의 합은 합의 곱과 달라."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-sig-mult"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{n}$ ca_k = c$\\displaystyle\\sum_{k=1}^{n}$ $a_{k}$ 인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "왼쪽을 c a_1 + c a_2 + … + c a_n 으로 풀어 썼나요?",
+              "공통인 c 로 묶었나요?",
+              "그래서 c(a_1 + a_2 + … + a_n) 이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "날마다, 층마다 바뀌는 양의 합계를 ∑ 로 짧게 나타내."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "k 번째 날에 2k 쪽씩 책을 읽으면 10 일 동안 읽은 쪽수 $\\displaystyle\\sum_{k=1}^{10}$ 2k 는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 110,
+            "signed": true
+          },
+          "hints": [
+            "2 × (1 + 2 + … + 10)."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "건물의 k 층에 화분을 (3k + 2) 개 놓을 때 1 층부터 6 층까지 놓은 화분은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 75,
+            "signed": true
+          },
+          "hints": [
+            "3 × 21 + 2 × 6."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "k 번째 주에 (k + 4) km 를 달리면 8 주 동안 달린 거리는 몇 km 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 68,
+            "signed": true
+          },
+          "hints": [
+            "36 + 4 × 8."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$\\displaystyle\\sum_{k=1}^{n}$ $a_{k}$ 가 n 의 식이면 그것이 **$S_{n}$** 이야. 같은 수열의 합 두 개를 빼면 **가운데 항만** 남아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{n}$ $a_{k}$ = n² + n 일 때 $a_{10}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20,
+            "signed": true
+          },
+          "hints": [
+            "$a_{10}$ = $S_{10}$ − $S_{9}$.",
+            "110 − 90."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{20}$ $a_{k}$ − $\\displaystyle\\sum_{k=1}^{15}$ $a_{k}$ 를 $\\displaystyle\\sum_{k=m}^{20}$ $a_{k}$ 로 나타낼 때 m 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 16,
+            "signed": true
+          },
+          "hints": [
+            "남는 것은 $a_{16}$ 부터 $a_{20}$ 까지."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{10}$ (k + 1)² − $\\displaystyle\\sum_{k=1}^{10}$ (k − 1)² 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 220,
+            "signed": true
+          },
+          "hints": [
+            "하나의 ∑ 로 합쳐.",
+            "(k + 1)² − (k − 1)² = 4k."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{10}$ $a_{k}$ = 30, $\\displaystyle\\sum_{k=1}^{10}$ $a_{k}$² = 100 일 때 $\\displaystyle\\sum_{k=1}^{10}$ ($a_{k}$ + 1)² 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 170,
+            "signed": true
+          },
+          "hints": [
+            "($a_{k}$ + 1)² = $a_{k}$² + 2$a_{k}$ + 1.",
+            "100 + 60 + 10."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 161,
+              "misconception": "hm-sig-const"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "$a_{1}$ = 3, $a_{6}$ = 20 일 때 $\\displaystyle\\sum_{k=1}^{5}$ ($a_{k+1}$ − $a_{k}$) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 17,
+            "signed": true
+          },
+          "hints": [
+            "풀어 쓰면 서로 지워져.",
+            "$a_{6}$ − $a_{1}$."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "∑ 의 범위와 첨자를 바꿔도 같은 항을 더하면 값이 같아. 짝수 번째·홀수 번째 항으로 나눠 생각하기도 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{10}$ ($a_{2k-1}$ + $a_{2k}$) 를 $\\displaystyle\\sum_{k=1}^{m}$ $a_{k}$ 로 나타낼 때 m 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20,
+            "signed": true
+          },
+          "hints": [
+            "$a_{1}$ + $a_{2}$ + $a_{3}$ + $a_{4}$ + ….",
+            "마지막은 $a_{20}$."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{n}$ $a_{k}$ = 2ⁿ − 1 일 때 $\\displaystyle\\sum_{k=1}^{5}$ $a_{2k}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 682,
+            "signed": true
+          },
+          "hints": [
+            "$a_{n}$ = $2^{n-1}$.",
+            "$a_{2k}$ = $2^{2k-1}$.",
+            "2 + 8 + 32 + 128 + 512."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **성질 쓰기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$\\displaystyle\\sum_{k=1}^{10}$ (2$a_{k}$ + 3) = 50 일 때 $\\displaystyle\\sum_{k=1}^{10}$ $a_{k}$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10,
+              "signed": true
+            },
+            "hints": [
+              "2∑$a_{k}$ + 30 = 50.",
+              "$\\displaystyle\\sum_{k=1}^{10}$ 3 = 30.",
+              "나눠."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2∑$a_{k}$ + 3 × 10 = 50 에서 ∑$a_{k}$ = **10**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$a_{1}$ = 1 이고 $\\displaystyle\\sum_{k=1}^{n}$ ($a_{k+1}$ − $a_{k}$) = n² + 2n 일 때 $a_{11}$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 121,
+              "signed": true
+            },
+            "hints": [
+              "왼쪽은 $a_{n+1}$ − $a_{1}$.",
+              "n = 10 을 넣어.",
+              "$a_{11}$ − 1 = 120."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "왼쪽은 지워져서 $a_{n+1}$ − $a_{1}$. n = 10 이면 $a_{11}$ − 1 = 120, $a_{11}$ = **121**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$\\displaystyle\\sum_{k=1}^{10}$ ($a_{k}$ + $b_{k}$) = 30, $\\displaystyle\\sum_{k=1}^{10}$ ($a_{k}$ − $b_{k}$) = 10 일 때 $\\displaystyle\\sum_{k=1}^{10}$ $a_{k}$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20,
+              "signed": true
+            },
+            "hints": [
+              "두 식을 더해.",
+              "$b_{k}$ 가 지워져.",
+              "2∑$a_{k}$ = 40."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "두 식을 더하면 2∑$a_{k}$ = 40 이라 **20**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **일반항과 합**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "$\\displaystyle\\sum_{k=1}^{n}$ $a_{k}$ = 3n² − n 일 때 $\\displaystyle\\sum_{k=1}^{10}$ $a_{2k}$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 620,
+              "signed": true
+            },
+            "hints": [
+              "$a_{n}$ = 6n − 4 ($a_{1}$ = 2 도 맞아).",
+              "$a_{2k}$ = 12k − 4.",
+              "12 × 55 − 40."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "$a_{1}$ = 2, n ≥ 2 이면 $a_{n}$ = 6n − 4 이고 n = 1 에도 맞아. $a_{2k}$ = 12k − 4 라 ∑ = 12 × 55 − 4 × 10 = **620**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$\\displaystyle\\sum_{k=1}^{20}$ $(-1)^{k}$ k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10,
+              "signed": true
+            },
+            "hints": [
+              "−1 + 2 − 3 + 4 − ….",
+              "두 항씩 묶으면 1.",
+              "10 묶음."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "(−1 + 2) + (−3 + 4) + … + (−19 + 20) 은 1 이 10 개라 **10**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "$\\displaystyle\\sum_{k=1}^{10}$ |k − 4| 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 27,
+              "signed": true
+            },
+            "hints": [
+              "k = 1, 2, 3 이면 3, 2, 1.",
+              "k = 4 이면 0.",
+              "k = 5 부터 1, 2, …, 6."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "3 + 2 + 1 + 0 + (1 + 2 + … + 6) = 6 + 21 = **27**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **합에서 다시 보기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "fraction",
+            "prompt": "$\\displaystyle\\sum_{k=1}^{n}$ $a_{k}$ = n/(n + 1) 일 때 $a_{4}$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                20
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "$a_{4}$ = $S_{4}$ − $S_{3}$.",
+              "$S_{4}$ = 4/5, $S_{3}$ = 3/4.",
+              "4/5 − 3/4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "$a_{4}$ = 4/5 − 3/4 = **1/20**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "수열 $a_{n}$ 이 n 이 홀수이면 1, 짝수이면 3 일 때 $\\displaystyle\\sum_{k=1}^{21}$ $a_{k}$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 41,
+              "signed": true
+            },
+            "hints": [
+              "홀수 번째 항 11 개.",
+              "짝수 번째 항 10 개.",
+              "11 + 30."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "홀수 번째 11 개의 합 11, 짝수 번째 10 개의 합 30 이라 **41**."
+          },
+          {
+            "id": "g3-3",
+            "type": "fraction",
+            "prompt": "$\\displaystyle\\sum_{k=1}^{10}$ (k − a)² 의 값이 가장 작아지는 실수 a 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                11,
+                2
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "a 에 대한 이차식으로 풀어 써.",
+              "10a² − 2a∑k + ∑k².",
+              "∑k = 55."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "∑(k − a)² = 10a² − 110a + ∑k² 은 a = 110/20 = **11/2** 에서 가장 작아."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "오일러와 시그마",
+      "md": "합을 나타내는 기호 ∑ 는 그리스 문자 시그마로, 합(sum)의 첫 글자 S 에 해당해. 18세기 오일러가 이 기호를 쓰면서 널리 퍼졌어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "∑ 로 써 보기",
+      "md": "2 + 4 + 6 + … + 100 과 1 + 4 + 9 + … + 100 을 각각 ∑ 로 나타내 봐. k 에 무엇을 넣어야 할까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-sig-const",
+      "description": "상수 c 를 n 번 더한 합을 c 로 쓰거나 항의 개수를 잘못 셈",
+      "hint": "c 를 n 번 더하는 것임을 풀어 써서 확인하게 한다."
+    },
+    {
+      "id": "hm-sig-mult",
+      "description": "∑aₖbₖ 를 ∑aₖ × ∑bₖ 로 계산함",
+      "hint": "두 항짜리 예로 a₁b₁ + a₂b₂ 와 (a₁ + a₂)(b₁ + b₂) 를 비교하게 한다."
+    }
+  ]
+}

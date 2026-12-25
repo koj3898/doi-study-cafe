@@ -372,6 +372,7 @@ npm run build && npx playwright test --trace off   # 화면 코드를 바꿨을 
 | 2026-12-25 | T320 고2 수학(대수) 3단원 삼각함수 (`h2/w03-trig-functions`, 생성기 hm/h2_trig.py) | 병합 (PR 344) |
 | 2026-12-25 | T321 고2 수학(대수) 4단원 삼각함수의 그래프 (`h2/w04-trig-graphs`, 생성기 hm/h2_trigraph.py) | 병합 (PR 345) |
 | 2026-12-25 | T322 고2 수학(대수) 5단원 사인법칙과 코사인법칙 (`h2/w05-sine-cosine-law`, 생성기 hm/h2_law.py) | 병합 (PR 346) |
-| 2026-12-25 | T323 고2 수학(대수) 6단원 등차수열과 등비수열 (`h2/w06-sequences`, 생성기 hm/h2_seq.py) | PR 올림 |
+| 2026-12-25 | T323 고2 수학(대수) 6단원 등차수열과 등비수열 (`h2/w06-sequences`, 생성기 hm/h2_seq.py) | 병합 (PR 348) |
+| 2026-12-25 | T324 고2 수학(대수) 7단원 수열의 합과 수학적 귀납법 (`h2/w07-series-induction`, 생성기 hm/h2_series.py) | PR 올림 |
 
 > 2026-12-15부터 GitHub Actions 사용량이 다 되어 1월 1일까지 CI 가 돌지 않는다. 보호자 결정("직접 돌려서 병합해")으로 그동안은 Claude 가 lint·typecheck·test:coverage·validate:content·build 를 직접 돌려 통과하면 병합한다(E2E 는 작업 환경에서 브라우저를 받을 수 없어 생략).
