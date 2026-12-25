@@ -1,0 +1,600 @@
+{
+  "id": "m.h2.ser.sums",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "change-relation",
+  "title": "여러 가지 수열의 합",
+  "summary": "자연수의 거듭제곱의 합은 $\\displaystyle\\sum_{k=1}^{n}$ k = n(n + 1)/2, $\\displaystyle\\sum_{k=1}^{n}$ k² = n(n + 1)(2n + 1)/6, $\\displaystyle\\sum_{k=1}^{n}$ k³ = {n(n + 1)/2}² 이다. 분수꼴의 합은 1/(k(k + 1)) = 1/k − 1/(k + 1) 처럼 두 항의 차로 나누면 가운데 항들이 지워져 앞뒤 몇 항만 남는다. 근호가 있는 합도 분모를 유리화해 같은 방법으로 구한다.",
+  "prerequisites": [
+    "m.h2.ser.sigma"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**∑k² = n(n + 1)(2n + 1)/6**, **∑k³ = {n(n + 1)/2}²**. 일차식은 ∑k 와 상수의 합으로 나눠."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{10}$ k² 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 385,
+            "signed": true
+          },
+          "hints": [
+            "10 × 11 × 21 ÷ 6."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3025,
+              "misconception": "hm-sm-formula"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{5}$ k³ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 225,
+            "signed": true
+          },
+          "hints": [
+            "(5 × 6 ÷ 2)²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 55,
+              "misconception": "hm-sm-formula"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{10}$ (2k + 1) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 120,
+            "signed": true
+          },
+          "hints": [
+            "2 × 55 + 10."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "1/(k(k + 1)) = **1/k − 1/(k + 1)** 로 나누면 앞뒤가 지워져 **처음과 끝만** 남아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{9}$ 1/(k(k + 1)) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              9,
+              10
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "1/k − 1/(k + 1) 로 나눠.",
+            "1 − 1/10."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                10
+              ],
+              "misconception": "hm-sm-tele"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{6}$ (k² + k) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 112,
+            "signed": true
+          },
+          "hints": [
+            "∑k² = 91.",
+            "∑k = 21."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{n}$ 1/(k(k + 1)) = 1 − 1/(n + 1) 인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "1/(k(k + 1)) = 1/k − 1/(k + 1) 로 바꿨나요?",
+              "풀어 쓰면 (1 − 1/2) + (1/2 − 1/3) + … 라고 했나요?",
+              "가운데가 지워져 1 − 1/(n + 1) 이 남는다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "쌓아 올린 블록, 격자 속 정사각형처럼 층마다 제곱만큼 늘어나는 개수를 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "정사각형 모양으로 블록을 쌓는데 위에서부터 k 번째 층에 k² 개를 놓아. 8 층짜리면 블록은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 204,
+            "signed": true
+          },
+          "hints": [
+            "$\\displaystyle\\sum_{k=1}^{8}$ k².",
+            "8 × 9 × 17 ÷ 6."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "가로세로 5 칸인 정사각형 격자에서 찾을 수 있는 정사각형(크기 1 × 1 부터 5 × 5 까지)은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 55,
+            "signed": true
+          },
+          "hints": [
+            "크기 k × k 는 (6 − k)² 개.",
+            "25 + 16 + 9 + 4 + 1."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "공을 삼각형 모양으로 쌓는데 위에서부터 k 번째 층에 k(k + 1)/2 개를 놓아. 6 층짜리면 공은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 56,
+            "signed": true
+          },
+          "hints": [
+            "(∑k² + ∑k) ÷ 2.",
+            "(91 + 21) ÷ 2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "일반항을 **k 의 다항식으로 전개** 한 뒤 공식을 쓰고, 분수꼴은 **두 분수의 차** 로, 근호는 **유리화** 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{10}$ (k + 1)(k − 1) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 375,
+            "signed": true
+          },
+          "hints": [
+            "(k + 1)(k − 1) = k² − 1.",
+            "385 − 10."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "1 + 3 + 5 + … + (2n − 1) = 144 일 때 n 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12,
+            "signed": true
+          },
+          "hints": [
+            "$\\displaystyle\\sum_{k=1}^{n}$ (2k − 1) = n².",
+            "n² = 144."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{20}$ 1/((2k − 1)(2k + 1)) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              20,
+              41
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "(1/2)(1/(2k − 1) − 1/(2k + 1)).",
+            "(1/2)(1 − 1/41)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                40,
+                41
+              ],
+              "misconception": "hm-sm-tele"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "1 × 2 + 2 × 3 + 3 × 4 + … + 10 × 11 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 440,
+            "signed": true
+          },
+          "hints": [
+            "$\\displaystyle\\sum_{k=1}^{10}$ k(k + 1).",
+            "385 + 55."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{15}$ 1/($\\sqrt{k+1}$ + √k) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "분모를 유리화하면 $\\sqrt{k+1}$ − √k.",
+            "√16 − √1."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "∑k³ = (∑k)² 이야. 범위가 중간부터면 **1 부터의 합에서 앞부분을 빼**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$\\displaystyle\\sum_{k=1}^{n}$ k = 36 일 때 $\\displaystyle\\sum_{k=1}^{n}$ k³ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1296,
+            "signed": true
+          },
+          "hints": [
+            "∑k³ = (∑k)².",
+            "36²."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$\\displaystyle\\sum_{k=11}^{20}$ k² 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2485,
+            "signed": true
+          },
+          "hints": [
+            "$\\displaystyle\\sum_{k=1}^{20}$ k² − $\\displaystyle\\sum_{k=1}^{10}$ k².",
+            "2870 − 385."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **공식 다루기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "1² + 3² + 5² + … + 19² 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1330,
+              "signed": true
+            },
+            "hints": [
+              "$\\displaystyle\\sum_{k=1}^{10}$ (2k − 1)².",
+              "4∑k² − 4∑k + 10.",
+              "1540 − 220 + 10."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "$\\displaystyle\\sum_{k=1}^{10}$ (4k² − 4k + 1) = 4 × 385 − 4 × 55 + 10 = **1330**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$\\displaystyle\\sum_{k=1}^{10}$ (k³ − k) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2970,
+              "signed": true
+            },
+            "hints": [
+              "∑k³ = 3025.",
+              "∑k = 55.",
+              "빼."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "3025 − 55 = **2970**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "1 + (1 + 2) + (1 + 2 + 3) + … + (1 + 2 + … + 10) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 220,
+              "signed": true
+            },
+            "hints": [
+              "k 번째 괄호는 k(k + 1)/2.",
+              "$\\displaystyle\\sum_{k=1}^{10}$ k(k + 1)/2.",
+              "(385 + 55) ÷ 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "k 번째 항은 k(k + 1)/2 라 합은 (∑k² + ∑k)/2 = (385 + 55)/2 = **220**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **지워지는 합**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "fraction",
+            "prompt": "$\\displaystyle\\sum_{k=1}^{8}$ 1/(k(k + 2)) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                29,
+                45
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "(1/2)(1/k − 1/(k + 2)).",
+              "남는 항은 1, 1/2, −1/9, −1/10.",
+              "(1/2)(3/2 − 19/90)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(1/2)∑(1/k − 1/(k + 2)) 에서 1 + 1/2 − 1/9 − 1/10 이 남아. (1/2)(135/90 − 19/90) = **29/45**."
+          },
+          {
+            "id": "g2-2",
+            "type": "fraction",
+            "prompt": "$\\displaystyle\\sum_{k=1}^{n}$ $a_{k}$ = n² 일 때 $\\displaystyle\\sum_{k=1}^{10}$ 1/($a_{k}$ $a_{k+1}$) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                10,
+                21
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "$a_{k}$ = 2k − 1.",
+              "1/((2k − 1)(2k + 1)).",
+              "(1/2)(1 − 1/21)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "$a_{k}$ = 2k − 1 이라 ∑ 1/((2k − 1)(2k + 1)) = (1/2)(1 − 1/21) = **10/21**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "$\\displaystyle\\sum_{k=1}^{24}$ log₅ (1 + 1/k) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "1 + 1/k = (k + 1)/k.",
+              "로그의 합은 진수의 곱.",
+              "2/1 × 3/2 × … × 25/24 = 25."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "진수를 모두 곱하면 2/1 × 3/2 × … × 25/24 = 25 라 log₅ 25 = **2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **규칙을 식으로**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "1 × 10 + 2 × 9 + 3 × 8 + … + 10 × 1 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 220,
+              "signed": true
+            },
+            "hints": [
+              "k 번째 항은 k(11 − k).",
+              "11∑k − ∑k².",
+              "605 − 385."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "$\\displaystyle\\sum_{k=1}^{10}$ k(11 − k) = 11 × 55 − 385 = **220**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$\\displaystyle\\sum_{k=1}^{10}$ (k² − 10k) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -165,
+              "signed": true
+            },
+            "hints": [
+              "∑k² 과 ∑k 로 나눠.",
+              "∑k² = 385, ∑k = 55.",
+              "385 − 10 × 55."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "∑k² − 10∑k = 385 − 550 = **−165**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "자연수를 (1), (2, 3), (4, 5, 6), … 처럼 n 번째 묶음에 n 개씩 넣을 때 10 번째 묶음의 수의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 505,
+              "signed": true
+            },
+            "hints": [
+              "9 번째 묶음까지 45 개.",
+              "10 번째 묶음은 46 부터 55.",
+              "10 × (46 + 55) ÷ 2."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "9 번째 묶음까지 1 + 2 + … + 9 = 45 개라 10 번째 묶음은 46, 47, …, 55. 합 **505**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "아르키메데스와 제곱의 합",
+      "md": "고대 그리스의 아르키메데스는 나선이 만드는 넓이를 구하면서 1² + 2² + … + n² 을 다루었다고 해. 잘게 나눈 조각의 합으로 넓이를 구하는 이 생각은 오래도록 이어졌어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "격자 속 정사각형",
+      "md": "체스판(8 × 8)에는 크기가 다른 정사각형이 모두 몇 개 숨어 있을까? 1 × 1, 2 × 2, … 를 따로 세어 더해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-sm-formula",
+      "description": "∑k² 을 (∑k)² 이나 다른 공식과 섞어 씀",
+      "hint": "n = 2, 3 처럼 작은 수로 공식을 직접 확인하게 한다."
+    },
+    {
+      "id": "hm-sm-tele",
+      "description": "두 분수의 차로 나눈 뒤 지워지고 남는 항이나 앞의 계수를 잘못 셈",
+      "hint": "처음 세 항과 마지막 두 항을 풀어 써서 남는 항을 확인하게 한다."
+    }
+  ]
+}
