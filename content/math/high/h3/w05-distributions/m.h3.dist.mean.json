@@ -1,0 +1,606 @@
+{
+  "id": "m.h3.dist.mean",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h3",
+  "domain": "data-probability",
+  "title": "이산확률변수의 기댓값과 표준편차",
+  "summary": "이산확률변수 X 의 확률분포가 P(X = xᵢ) = pᵢ (i = 1, 2, …, n) 일 때 E(X) = x₁p₁ + x₂p₂ + … + xₙpₙ 을 X 의 기댓값 또는 평균이라 한다. 평균을 m 이라 할 때 (X − m)² 의 평균을 분산 V(X) 라 하고 V(X) = E(X²) − {E(X)}² 이다. 분산의 양의 제곱근 σ(X) = √V(X) 를 표준편차라 한다. 상수 a, b 에 대하여 E(aX + b) = aE(X) + b, V(aX + b) = a²V(X), σ(aX + b) = |a|σ(X) 이다.",
+  "prerequisites": [
+    "m.h3.dist.rv"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "기댓값은 **값 × 확률** 을 모두 더한 거야. 분산은 평균에서 떨어진 정도를 제곱해 평균 낸 값이고, 표준편차는 그 **제곱근** 이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "확률변수 X 가 1, 2, 3 을 가질 확률이 차례로 1/2, 1/3, 1/6 일 때 E(X) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              5,
+              3
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "1 × 1/2 + 2 × 1/3 + 3 × 1/6.",
+            "1/2 + 2/3 + 1/2."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "확률변수 X 에 대하여 E(X) = 3 일 때 E(2X + 1) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "E(aX + b) = aE(X) + b.",
+            "2 × 3 + 1."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "확률변수 X 에 대하여 V(X) = 4 일 때 σ(X) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "표준편차는 분산의 양의 제곱근."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "분산은 **E(X²) − {E(X)}²** 로 구하면 편해. X 를 a 배 하면 분산은 **a²** 배가 되고, 더한 수 b 는 분산에 영향을 주지 않아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "확률변수 X 가 0, 4 를 가질 확률이 각각 1/2 일 때 V(X) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "E(X) = 2.",
+            "E(X²) = 0 × 1/2 + 16 × 1/2 = 8.",
+            "8 − 2²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "hm-mn-sq"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "explain",
+          "prompt": "V(X) = E((X − m)²) 에서 V(X) = E(X²) − m² 이 되는 까닭을 설명해 봐. (m = E(X))",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "(X − m)² = X² − 2mX + m² 으로 펼쳤나요?",
+              "E(X² − 2mX + m²) = E(X²) − 2mE(X) + m² 이라고 했나요?",
+              "E(X) = m 을 넣어 E(X²) − m² 이 된다고 했나요?"
+            ]
+          }
+        },
+        {
+          "id": "p3",
+          "type": "number",
+          "prompt": "확률변수 X 에 대하여 V(X) = 3 일 때 V(2X + 5) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "V(aX + b) = a²V(X).",
+            "2² × 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 11,
+              "misconception": "hm-mn-lin"
+            },
+            {
+              "value": 6,
+              "misconception": "hm-mn-lin"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "복권이나 게임에서 **한 번에 평균 얼마** 를 받는지 알려 주는 것이 기댓값이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "복권 1000 장 중 10000 원짜리 1 장, 1000 원짜리 10 장이 들어 있고 나머지는 상금이 없어. 한 장을 살 때 받는 상금의 기댓값은 몇 원일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "10000 × 1/1000 + 1000 × 10/1000.",
+            "10 + 10."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "동전을 2 번 던져 나온 앞면 1 개마다 100 원을 받는 게임이 있어. 받는 돈의 기댓값은 몇 원일까?",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "받는 돈 0, 100, 200 원의 확률 1/4, 1/2, 1/4.",
+            "0 + 50 + 50."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "fraction",
+          "prompt": "어느 반 학생의 하루 독서 시간 X (시간) 가 0, 1, 2 일 확률이 차례로 1/4, 1/2, 1/4 이야. V(X) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              2
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "E(X) = 1.",
+            "E(X²) = 0 + 1/2 + 4/4 = 3/2.",
+            "3/2 − 1."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "확률분포 표에서 E(X), E(X²) 을 차례로 구하고, 일차식으로 바뀐 확률변수는 **성질** 로 계산해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "주사위 하나를 던져 나온 눈을 X 라 할 때 E(X) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              7,
+              2
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "(1 + 2 + … + 6) × 1/6.",
+            "21/6."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "주사위 하나를 던져 나온 눈을 X 라 할 때 V(X) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              35,
+              12
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "E(X²) = (1 + 4 + … + 36)/6 = 91/6.",
+            "E(X) = 7/2.",
+            "91/6 − 49/4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                35,
+                3
+              ],
+              "misconception": "hm-mn-sq"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "확률변수 X 에 대하여 E(X) = 2, V(X) = 3 일 때 E(X²) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "V(X) = E(X²) − {E(X)}².",
+            "3 + 4."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "확률변수 X 에 대하여 σ(X) = 3 일 때 σ(3X − 2) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "σ(aX + b) = |a|σ(X).",
+            "3 × 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 7,
+              "misconception": "hm-mn-lin"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "확률변수 X 에 대하여 E(X) = 4, V(X) = 2 이고 Y = aX + b (a > 0) 에 대하여 E(Y) = 10, V(Y) = 8 일 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "V(Y) = a² × 2 = 8 에서 a = 2.",
+            "E(Y) = 2 × 4 + b = 10 에서 b = 2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "확률분포 표를 직접 만든 뒤 기댓값을 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "fraction",
+          "prompt": "1 부터 10 까지의 번호가 적힌 카드 중 한 장을 뽑을 때 나온 수를 X 라 하자. E(X) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              11,
+              2
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "(1 + 2 + … + 10)/10.",
+            "55/10."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "fraction",
+          "prompt": "흰 공 2 개와 검은 공 3 개가 든 주머니에서 공 2 개를 동시에 꺼낼 때 나온 흰 공의 개수를 X 라 하자. E(X) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              4,
+              5
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "P(X = 0) = 3/10, P(X = 1) = 6/10, P(X = 2) = 1/10.",
+            "0 + 6/10 + 2/10."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **분포에서 평균과 분산**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "fraction",
+            "prompt": "동전을 3 번 던질 때 앞면이 나온 횟수를 X 라 하자. V(X) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                4
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "X = 0, 1, 2, 3 의 확률 1/8, 3/8, 3/8, 1/8.",
+              "E(X) = 3/2, E(X²) = (3 + 12 + 9)/8 = 3.",
+              "3 − 9/4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "3 − 9/4 = **3/4**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "주사위 2 개를 던져 나온 두 눈 중 큰 쪽의 눈 (두 눈이 같으면 그 눈) 을 X 라 하자. E(X) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                161,
+                36
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "P(X = k) = (2k − 1)/36.",
+              "E(X) = (1 × 1 + 2 × 3 + 3 × 5 + 4 × 7 + 5 × 9 + 6 × 11)/36.",
+              "161/36."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "합 161 이라 **161/36**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "1 부터 5 까지의 번호가 적힌 카드 중 2 장을 동시에 뽑을 때 두 수 중 큰 수를 X 라 하자. E(X) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "큰 수가 k 인 경우 k − 1 가지.",
+              "P(X = 2, 3, 4, 5) = 1/10, 2/10, 3/10, 4/10.",
+              "(2 + 6 + 12 + 20)/10."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "40/10 = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **성질로 거꾸로 구하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "확률변수 X 와 Y = 3X − 1 에 대하여 E(Y) = 8, V(Y) = 18 일 때 E(X²) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 11
+            },
+            "hints": [
+              "3E(X) − 1 = 8 에서 E(X) = 3.",
+              "9V(X) = 18 에서 V(X) = 2.",
+              "E(X²) = V(X) + {E(X)}²."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2 + 9 = **11**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "확률변수 X 에 대하여 E(X) = 10, σ(X) = 2 이고 Z = (X − 10)/2 일 때 V(Z) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "Z = X/2 − 5.",
+              "V(Z) = (1/2)² V(X).",
+              "1/4 × 4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "평균을 빼고 표준편차로 나누면 분산이 **1** 이 돼."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "확률변수 X 의 확률분포가 P(X = x) = x/6 (x = 1, 2, 3) 일 때 E(6X + 1) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "E(X) = (1 + 4 + 9)/6 = 7/3.",
+              "E(6X + 1) = 6E(X) + 1.",
+              "14 + 1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "6 × 7/3 + 1 = **15**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **게임과 기댓값**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "주사위 하나를 던져 나온 눈의 100 배를 상금 (원) 으로 받는 게임이 있어. 상금의 기댓값과 참가비가 같아야 공정하다면 참가비는 몇 원일까?",
+            "answer": {
+              "kind": "number",
+              "value": 350
+            },
+            "hints": [
+              "상금 X = 100Y, Y 는 나온 눈.",
+              "E(Y) = 7/2.",
+              "E(X) = 100 × 7/2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "**350** 원."
+          },
+          {
+            "id": "g3-2",
+            "type": "fraction",
+            "prompt": "앞면이 나오면 멈추고, 그렇지 않으면 다시 던지는 방법으로 동전을 많아야 3 번 던질 때 던진 횟수를 X 라 하자. E(X) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                7,
+                4
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "P(X = 1) = 1/2, P(X = 2) = 1/4.",
+              "세 번째에는 결과와 상관없이 멈추니 P(X = 3) = 1/4.",
+              "1/2 + 2/4 + 3/4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "1/2 + 1/2 + 3/4 = **7/4**."
+          },
+          {
+            "id": "g3-3",
+            "type": "fraction",
+            "prompt": "흰 공 2 개와 검은 공 2 개가 든 주머니에서 공을 하나씩 꺼낼 때 (꺼낸 공은 되돌려 놓지 않아.) 처음으로 흰 공이 나올 때까지 꺼낸 횟수를 X 라 하자. E(X) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                5,
+                3
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "P(X = 1) = 1/2.",
+              "P(X = 2) = 2/4 × 2/3 = 1/3, P(X = 3) = 2/4 × 1/3 = 1/6.",
+              "1/2 + 2/3 + 3/6."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "1/2 + 2/3 + 1/2 = **5/3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "보험과 기댓값",
+      "md": "보험 회사는 사고가 날 확률과 지급할 돈을 곱해 기댓값을 계산하고, 그보다 조금 많게 보험료를 정해. 한 사람에게는 사고가 나거나 나지 않거나 둘 중 하나지만, 가입한 사람이 많으면 평균은 기댓값에 가까워지거든.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "공정한 게임 만들기",
+      "md": "동전을 2 번 던져 둘 다 앞면이면 상금을 받는 게임을 만들려고 해. 참가비가 100 원일 때 상금의 기댓값이 참가비와 같으려면 상금을 얼마로 정해야 할까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-mn-sq",
+      "description": "분산을 E(X²) − E(X) 로 계산해 평균을 제곱하지 않음",
+      "hint": "V(X) = E(X²) − {E(X)}² 에서 중괄호 밖의 제곱을 색칠해 보게 한다."
+    },
+    {
+      "id": "hm-mn-lin",
+      "description": "V(aX + b) 를 aV(X) + b 나 aV(X) 로 계산함",
+      "hint": "모든 값을 a 배 하고 b 만큼 옮긴 그림으로 퍼진 정도가 어떻게 변하는지 보게 한다."
+    }
+  ]
+}
