@@ -94,3 +94,12 @@
 | 2 | s.h1.basics.units | 기본량과 단위 (올림피아드 4층) | 1, s.m2.property.density | 10통과1-01-02 |
 | 3 | s.h1.basics.estimate | 측정과 어림, 측정 표준 | 2 | 10통과1-01-03 |
 | 4 | s.h1.basics.digital | 측정과 디지털 정보 | 3, s.m3.future.data | 10통과1-01-04 |
+
+### 고1 2단원 우주의 시작과 원소의 생성 (T342)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h1.cosmos.spectrum | 빛의 스펙트럼과 원소 | s.m2.wave.color, s.m2.star.bright | 10통과1-02-01 |
+| 2 | s.h1.cosmos.bigbang | 빅뱅과 가벼운 원소 | 1, s.m2.star.universe | 10통과1-02-01 |
+| 3 | s.h1.cosmos.stars | 별에서 만들어지는 원소 (올림피아드 4층) | 2 | 10통과1-02-02 |
+| 4 | s.h1.cosmos.solar | 태양계와 생명의 재료 | 3, s.m1.solar.planets | 10통과1-02-02 |
