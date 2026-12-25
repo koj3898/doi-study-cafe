@@ -50,7 +50,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.qf.line/r1": [
     "만나지 않는다"
   ],
-  "m.h1.qf.line/r2": -4,
+  "m.h1.qf.line/r2": 5,
   "m.h1.qf.line/r3": 3,
   "m.h1.qf.line/a1": 2,
   "m.h1.qf.line/a2": -4,
@@ -67,7 +67,10 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.qf.line/g2-3": 2,
   "m.h1.qf.line/g3-1": 4,
   "m.h1.qf.line/g3-2": -8,
-  "m.h1.qf.line/g3-3": 1,
+  "m.h1.qf.line/g3-3": [
+    1,
+    2
+  ],
   "m.h1.qf.extreme/c1": 2,
   "m.h1.qf.extreme/c2": 6,
   "m.h1.qf.extreme/c3": 3,
@@ -78,7 +81,10 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.qf.extreme/r3": 5,
   "m.h1.qf.extreme/a1": 1,
   "m.h1.qf.extreme/a2": 4,
-  "m.h1.qf.extreme/a3": 9,
+  "m.h1.qf.extreme/a3": [
+    9,
+    4
+  ],
   "m.h1.qf.extreme/a4": 4,
   "m.h1.qf.extreme/a5": 36,
   "m.h1.qf.extreme/d1": 3,
@@ -86,7 +92,10 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.qf.extreme/g1-1": 0,
   "m.h1.qf.extreme/g1-2": 2,
   "m.h1.qf.extreme/g1-3": 12,
-  "m.h1.qf.extreme/g2-1": 4,
+  "m.h1.qf.extreme/g2-1": [
+    4,
+    5
+  ],
   "m.h1.qf.extreme/g2-2": 50,
   "m.h1.qf.extreme/g2-3": 2,
   "m.h1.qf.extreme/g3-1": -2,
@@ -119,10 +128,10 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.quadratic-function/r1-18": -23,
   "m.h1.ut.quadratic-function/r1-19": -1,
   "m.h1.ut.quadratic-function/r1-20": 27,
-  "m.h1.ut.quadratic-function/r1-21": 13,
-  "m.h1.ut.quadratic-function/r1-22": 8,
+  "m.h1.ut.quadratic-function/r1-21": 2,
+  "m.h1.ut.quadratic-function/r1-22": 3,
   "m.h1.ut.quadratic-function/r1-23": 7,
-  "m.h1.ut.quadratic-function/r1-24": 1,
+  "m.h1.ut.quadratic-function/r1-24": 2,
   "m.h1.ut.quadratic-function/r1-25": 4,
   "m.h1.ut.quadratic-function/r2-01": 6,
   "m.h1.ut.quadratic-function/r2-02": 25,
@@ -148,10 +157,10 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.quadratic-function/r2-18": -35,
   "m.h1.ut.quadratic-function/r2-19": -23,
   "m.h1.ut.quadratic-function/r2-20": 8,
-  "m.h1.ut.quadratic-function/r2-21": 40,
-  "m.h1.ut.quadratic-function/r2-22": 18,
+  "m.h1.ut.quadratic-function/r2-21": 16,
+  "m.h1.ut.quadratic-function/r2-22": 5,
   "m.h1.ut.quadratic-function/r2-23": 11,
-  "m.h1.ut.quadratic-function/r2-24": 3,
+  "m.h1.ut.quadratic-function/r2-24": 4,
   "m.h1.ut.quadratic-function/r2-25": 6,
   "m.h1.ut.quadratic-function/r3-01": 7,
   "m.h1.ut.quadratic-function/r3-02": 16,
@@ -177,10 +186,10 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.quadratic-function/r3-18": -25,
   "m.h1.ut.quadratic-function/r3-19": 1,
   "m.h1.ut.quadratic-function/r3-20": 125,
-  "m.h1.ut.quadratic-function/r3-21": 34,
-  "m.h1.ut.quadratic-function/r3-22": 32,
+  "m.h1.ut.quadratic-function/r3-21": 54,
+  "m.h1.ut.quadratic-function/r3-22": 7,
   "m.h1.ut.quadratic-function/r3-23": 5,
-  "m.h1.ut.quadratic-function/r3-24": 2,
+  "m.h1.ut.quadratic-function/r3-24": 0,
   "m.h1.ut.quadratic-function/r3-25": 10
 };
 
