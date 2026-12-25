@@ -1,0 +1,553 @@
+{
+  "id": "m.h1.poly.identity",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "change-relation",
+  "title": "항등식과 미정계수법",
+  "summary": "문자에 어떤 값을 넣어도 늘 성립하는 등식이 항등식이다. 항등식이면 양변의 같은 차수 항의 계수가 같다(계수비교법). 문자에 계산하기 좋은 값을 넣어 미정계수를 구할 수도 있다(수치대입법).",
+  "prerequisites": [
+    "m.h1.poly.divide"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "x에 **어떤 값을 넣어도** 늘 성립하는 등식을 x에 대한 **항등식**이라고 해. $ax^2 + bx + c = 0$이 x에 대한 항등식이면 a = b = c = 0 이고, $ax^2 + bx + c = a'x^2 + b'x + c'$이 항등식이면 a = a', b = b', c = c' 야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "다음 중 x에 대한 항등식을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$x^2 + 1 = 2x$",
+              "$2x + 3 = 5$",
+              "$(x + 1)^2 = x^2 + 2x + 1$"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "x에 0, 1, 2 를 넣어 봐: 늘 맞는 것은 하나뿐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-id-equation"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "등식 $ax^2 + (a + b)x + c$ = $2x^2 + 5x + 3$이 x에 대한 항등식일 때 a + b + c 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "같은 차수끼리 계수를 비교해: a = 2.",
+            "a + b = 5 에서 b = 3, c = 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "hm-id-sum-coef"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "등식 (a − 3)x + (b + 2) = 0 이 x에 대한 항등식일 때 a − b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "x의 계수와 상수항이 모두 0.",
+            "a = 3, b = −2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**계수비교법**: 양변을 전개해 같은 차수끼리 계수를 비교해. **수치대입법**: x에 식을 간단하게 만드는 값(괄호가 0이 되는 값)을 넣어. 항등식이니 어떤 값을 넣어도 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "등식 $a(x - 2) + b(x + 1)$ = $x + 7$이 x에 대한 항등식일 때 ab 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -6,
+            "signed": true
+          },
+          "hints": [
+            "x = −1 을 넣으면 −3a = 6.",
+            "x = 2 를 넣으면 3b = 9."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "등식 $x^2 - 3x + 4$ = $a(x - 1)^2 + b(x - 1) + c$가 x에 대한 항등식일 때 a + b + c 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "x = 1 을 넣으면 c 가 나와.",
+            "a + b + c 는 x = 2 를 넣은 값과 같아: 4 − 6 + 4."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "x에 대한 항등식에서 x에 아무 값이나 넣어도 되는 까닭과, 방정식에서는 그렇지 않은 까닭을 비교해 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "항등식은 모든 x에서 성립한다고 했나요?",
+              "방정식은 특정한 x(해)에서만 성립한다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "규칙이 늘 성립한다는 말은 항등식이라는 뜻이야. 모든 경우에 맞도록 상수를 정할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "어떤 가게의 요금은 무게 x kg일 때 a(x + 2) + b 원이고, 이 요금이 어떤 무게에서든 늘 3x + 10 원과 같아. a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "a(x + 2) + b = 3x + 10 이 항등식.",
+            "a = 3, 2a + b = 10."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "직사각형의 넓이가 x 의 값과 관계없이 늘 (x + a)(x + 3) = x² + bx + 12 로 나타난다. a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 11
+          },
+          "hints": [
+            "상수항: 3a = 12.",
+            "x의 계수: a + 3 = b."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "1, 2, 3, … 어떤 자연수 n 에서도 (n + 1)² − (n − 1)² = kn 이 성립해. k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "좌변을 전개하면 4n.",
+            "모든 n 에서 성립하니 계수 비교."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "미정계수가 여러 개면 계수비교와 수치대입을 섞어 써. 'k 의 값에 관계없이'도 k 에 대한 항등식이라는 뜻이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "등식 (2k + 1)x + (k − 1)y − 3k − 3 = 0 이 k 의 값에 관계없이 늘 성립할 때 x + y 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "k 로 묶어: k(2x + y − 3) + (x − y − 3) = 0.",
+            "2x + y − 3 = 0, x − y − 3 = 0."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "등식 $x^3 + ax^2 + 5x + 2$ = $(x + 1)(x^2 + cx + 2)$가 x에 대한 항등식일 때 a + c 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "우변을 전개: x³ + (c + 1)x² + (c + 2)x + 2.",
+            "x 의 계수: c + 2 = 5, x² 의 계수: a = c + 1."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "등식 $x^2 + x + 3$ = $a(x - 1)(x - 2) + b(x - 1) + c$가 x에 대한 항등식일 때 c 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "x = 1 을 넣으면 오른쪽은 c 만 남아."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "등식 $x^2 + x + 3$ = $a(x - 1)(x - 2) + b(x - 1) + c$가 x에 대한 항등식일 때 b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "x = 1 에서 c = 5.",
+            "x = 2 를 넣으면 9 = b + 5."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "등식 $(x + 1)^4 = a_0 + a_1x + a_2x^2 + a_3x^3 + a_4x^4$이 항등식일 때 $a_0 + a_1 + a_2 + a_3 + a_4$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 16
+          },
+          "hints": [
+            "계수를 모두 더한 값은 x = 1 을 넣은 값.",
+            "(1 + 1)⁴."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "x 에 1, −1 을 넣어 더하고 빼면 짝수 차수·홀수 차수 계수의 합을 따로 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "등식 $(x^2 - x + 1)^3 = a_0 + a_1x + a_2x^2 + \\cdots + a_6x^6$이 항등식일 때 $a_0 + a_2 + a_4 + a_6$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 14
+          },
+          "hints": [
+            "x = 1 을 넣으면 전체 합, x = −1 을 넣으면 짝수 차수 합 − 홀수 차수 합.",
+            "1 과 27 을 더해 2 로 나눠."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "모든 실수 x 에 대하여 $x^3 = a(x - 1)^3 + b(x - 1)^2 + c(x - 1) + d$가 성립할 때 a + b + c + d 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "x = 2 를 넣으면 a + b + c + d.",
+            "2³."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **계수 비교**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "등식 $(x + a)(x - 2)$ = $x^2 + bx - 6$이 x에 대한 항등식일 때 a + b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "상수항: −2a = −6.",
+              "x의 계수: a − 2 = b.",
+              "a = 3 을 넣어 b 를 구해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a = 3, b = 1 이므로 **4**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "등식 $a(x + 1)^2 + b(x + 1) + c$ = $x^2$이 x에 대한 항등식일 때 b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -2,
+              "signed": true
+            },
+            "hints": [
+              "x = −1 을 넣으면 c = 1.",
+              "x² 의 계수 a = 1.",
+              "x 의 계수 2a + b = 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a(x + 1)² + b(x + 1) + c = x² + (2a + b)x + (a + b + c) 에서 a = 1, 2a + b = 0 이므로 b = **−2**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "등식 (a + b)x + (a − b) = 5x + 1 이 x에 대한 항등식일 때 ab 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "a + b = 5, a − b = 1.",
+              "두 식을 더하면 2a = 6.",
+              "a = 3 을 넣어 b 를 구해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a = 3, b = 2 이므로 ab = **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **어떤 값이든**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "등식 k(x − 2) + (y − 3) = 0 이 k 의 값에 관계없이 성립할 때 xy 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "k 에 대한 항등식.",
+              "x − 2 = 0, y − 3 = 0.",
+              "k 앞의 식과 k 가 없는 식이 모두 0."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "x = 2, y = 3 이므로 **6**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "등식 $(2x - 1)^5 = a_0 + a_1x + \\cdots + a_5x^5$이 항등식일 때 $a_0 + a_1 + \\cdots + a_5$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "x = 1 을 넣어.",
+              "우변은 x = 1 이면 계수를 모두 더한 값.",
+              "좌변에 x = 1 을 넣으면 1⁵."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "(2 − 1)⁵ = **1**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "등식 $(2x - 1)^5 = a_0 + a_1x + \\cdots + a_5x^5$이 항등식일 때 $a_0$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "상수항은 x = 0 을 넣은 값.",
+              "우변에 x = 0 을 넣으면 a₀ 만 남아.",
+              "(2 × 0 − 1)⁵."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "(−1)⁵ = **−1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **숨은 항등식**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$x^4 + ax^2 + b$가 $x^2 + x + 1$로 나누어떨어질 때 a + b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "$x^4 + ax^2 + b = (x^2 + x + 1)(x^2 + px + q)$로 두고 전개.",
+              "x³ 의 계수: p + 1 = 0.",
+              "x² 의 계수 q + p + 1 = a, x 의 계수 p + q = 0 에서 q = 1.",
+              "곱하면 x⁴ + x² + 1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(x² + x + 1)(x² − x + 1) = x⁴ + x² + 1 이므로 a = 1, b = 1, a + b = **2**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "등식 $x^3 - 1 = (x - 1)(x^2 + ax + b)$가 항등식일 때 a + b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "x³ − 1 = (x − 1)(x² + x + 1).",
+              "오른쪽을 전개해 x² 의 계수와 x 의 계수를 비교.",
+              "x² 의 계수: a − 1 = 0."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "a = b = 1 이므로 **2**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "등식 $(1 + x)^{6} = a_0 + a_1x + \\cdots + a_6x^6$이 항등식일 때 $a_1 + a_3 + a_5$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 32
+            },
+            "hints": [
+              "x = 1 이면 64, x = −1 이면 0.",
+              "홀수 차수 합 = (64 − 0) ÷ 2.",
+              "두 값을 빼면 짝수 차수는 지워져."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "(f(1) − f(−1)) ÷ 2 = (64 − 0) ÷ 2 = **32**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "늘 맞는 공식",
+      "md": "넓이 공식이나 곱셈 공식은 어떤 수를 넣어도 맞는 항등식이야. 계산기 없이 숫자를 넣어 공식을 점검하는 습관은 공학자들이 식을 검산할 때도 써.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "계수 맞히기 놀이",
+      "md": "친구에게 (x + □)(x + △) = x² + 7x + 12 가 늘 성립하게 □, △ 를 채워 보라고 해 봐. 답이 몇 쌍인지도 함께 생각해 보자.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-id-equation",
+      "description": "방정식(특정한 x 에서만 성립)과 항등식(모든 x 에서 성립)을 구별하지 못함",
+      "hint": "x 에 0, 1, 2 를 차례로 넣어 늘 성립하는지 확인하게 한다."
+    },
+    {
+      "id": "hm-id-sum-coef",
+      "description": "계수를 구하지 않고 오른쪽 계수를 그대로 더하거나, 계수의 합을 다른 값으로 착각함",
+      "hint": "미정계수를 하나씩 구한 뒤 더하게 하고, 계수의 합은 x = 1 을 넣은 값임을 확인하게 한다."
+    }
+  ]
+}

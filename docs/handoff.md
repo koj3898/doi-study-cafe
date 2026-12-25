@@ -348,6 +348,7 @@ npm run build && npx playwright test --trace off   # 화면 코드를 바꿨을 
 | 2026-12-24 | T299 고3 영어(영어 독해와 작문) 6단원 Agree to Disagree (`h3/w06-opinion`, 생성기 en_h3_opinion.py) | 병합 (PR 322) |
 | 2026-12-24 | T300 고3 영어(영어 독해와 작문) 7단원 Dear Admissions (`h3/w07-letters`, 생성기 en_h3_letters.py) | 병합 (PR 323) |
 | 2026-12-24 | T301 고3 영어(영어 독해와 작문) 8단원 Read and Cite (`h3/w08-cite`, 생성기 en_h3_cite.py) | 병합 (PR 324) |
-| 2026-12-25 | T302·T303 고등 수학 순서·검사·수식 표시 준비, 고1 수학(공통수학1) 1단원 다항식의 연산 (`h1/w01-polynomial-ops`, 생성기 hm/h1_polyops.py) | PR 올림 |
+| 2026-12-25 | T302·T303 고등 수학 순서·검사·수식 표시 준비, 고1 수학(공통수학1) 1단원 다항식의 연산 (`h1/w01-polynomial-ops`, 생성기 hm/h1_polyops.py) | 병합 (PR 325) |
+| 2026-12-25 | T304 고1 수학(공통수학1) 2단원 나머지정리와 인수분해 (`h1/w02-remainder-factor`, 생성기 hm/h1_remfactor.py) | PR 올림 |
 
 > 2026-12-15부터 GitHub Actions 사용량이 다 되어 1월 1일까지 CI 가 돌지 않는다. 보호자 결정("직접 돌려서 병합해")으로 그동안은 Claude 가 lint·typecheck·test:coverage·validate:content·build 를 직접 돌려 통과하면 병합한다(E2E 는 작업 환경에서 브라우저를 받을 수 없어 생략).

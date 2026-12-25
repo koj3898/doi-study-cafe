@@ -1,0 +1,649 @@
+{
+  "id": "m.h1.poly.factor",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "change-relation",
+  "title": "인수분해",
+  "summary": "a³ ± b³, (a + b + c)² 같은 곱셈 공식을 거꾸로 써서 인수분해한다. 공통부분은 한 문자로 바꾸고, 사차식 x⁴ + ax² + b 는 x² 을 한 덩어리로 본다. 삼차 이상의 식은 인수정리로 일차식 인수를 찾고 조립제법으로 몫을 구한다.",
+  "prerequisites": [
+    "m.h1.poly.remainder",
+    "m.m3.poly.factor"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "곱셈 공식을 거꾸로: $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$, $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$, $a^2 + b^2 + c^2 + 2ab + 2bc + 2ca = (a + b + c)^2$."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "$x^3 + 8$을 인수분해한 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$(x + 2)(x^2 - 2x + 4)$",
+              "$(x + 2)(x^2 + 2x + 4)$",
+              "$(x + 2)^3$"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "8 = 2³ 이니 a³ + b³ 꼴.",
+            "가운데 항의 부호는 −."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-fac-cube-sign"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$x^3 - 27$ = $(x - 3)(x^2 + ax + b)$일 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "A³ − B³ = (A − B)(A² + AB + B²) 에서 A = x, B = 3.",
+            "그러면 a = 3, b = 9."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "hm-fac-cube-sign"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$x^2 + y^2 + 1 + 2xy + 2x + 2y$ = $(x + y + k)^2$일 때 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "(a + b + c)² 에서 c² = 1, 2c·x = 2x."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**공통부분 바꾸기**: 같은 식이 되풀이되면 X 로 바꿔. **복이차식** $x^4 + ax^2 + b$는 $x^2 = X$로 두거나, $A^2 - B^2$ 꼴로 만들어. **인수정리**: 최고차항의 계수가 1 인 정수 계수 다항식이면 P(a) = 0 인 정수 a 를 상수항의 약수(±) 중에서 찾아 x − a 로 나눠. (최고차항의 계수가 1 이 아니면 ±(상수항의 약수)/(최고차항 계수의 약수)도 넣어 봐.)"
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$(x^2 + x)^2 - 8(x^2 + x) + 12$를 인수분해하면 (x + a)(x + b)(x + c)(x + d) 꼴이 돼. a + b + c + d 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "X = x² + x 로 두면 X² − 8X + 12 = (X − 2)(X − 6).",
+            "x² + x − 2 와 x² + x − 6 을 다시 인수분해."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "$x^3 - 2x^2 - 5x + 6$을 인수분해하면 (x − 1)(x + a)(x + b) 꼴이야. ab 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -6,
+            "signed": true
+          },
+          "hints": [
+            "P(1) = 0 이니 x − 1 로 조립제법.",
+            "몫 x² − x − 6 = (x − 3)(x + 2)."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "삼차식의 인수를 찾을 때 상수항의 약수(±)를 넣어 보는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "정수 계수에서 x − a 가 인수면 a 가 상수항의 약수라고 했나요?",
+              "P(a) = 0 이면 x − a 가 인수(인수정리)라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "부피나 넓이 식을 인수분해하면 각 변의 길이를 찾을 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "부피가 $x^3 + 6x^2 + 11x + 6$인 직육면체의 세 모서리가 모두 x 에 대한 일차식 (x + 1), (x + a), (x + b) 야. a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "P(−1) = 0 이니 x + 1 이 인수.",
+            "몫 x² + 5x + 6 = (x + 2)(x + 3)."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "한 모서리가 x 인 정육면체 상자에서 한 모서리가 1 인 정육면체를 잘라 냈어. 남은 부피 $x^3 - 1$을 (x − 1)(x² + ax + b) 로 인수분해할 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "a³ − b³ 공식."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "$101^3 - 1$을 100 으로 나눈 몫은 얼마일까? (x = 101 로 두고 $x^3 - 1$을 인수분해해 봐.)",
+          "answer": {
+            "kind": "number",
+            "value": 10303
+          },
+          "hints": [
+            "x³ − 1 = (x − 1)(x² + x + 1).",
+            "100 × (101² + 101 + 1)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "인수분해한 결과로 식의 값을 쉽게 구하거나, 남은 인수의 계수를 비교할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$x^4 - 5x^2 + 4$를 인수분해하면 일차식 네 개의 곱이야. 그 일차식 중 상수항이 가장 큰 것의 상수항은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "x² = X: X² − 5X + 4 = (X − 1)(X − 4).",
+            "(x − 1)(x + 1)(x − 2)(x + 2)."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$x^4 + x^2 + 1$ = $(x^2 + ax + 1)(x^2 + bx + 1)$이고 a > b 일 때 a − b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "x⁴ + 2x² + 1 − x² = (x² + 1)² − x².",
+            "A² − B² = (A + B)(A − B)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-fac-biquad"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$x^3 + ax^2 - 4x - 4$가 x + 1 로 나누어떨어질 때 나머지 인수는 (x + b)(x + c) 꼴이야. a + |b| + |c| 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "P(−1) = 0 에서 a = 1.",
+            "x³ + x² − 4x − 4 = (x + 1)(x − 2)(x + 2)."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "a + b = 3, ab = 2 일 때 $a^3 + b^3$을 인수분해 공식으로 구한 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "a³ + b³ = (a + b)(a² − ab + b²).",
+            "a² + b² = 9 − 4 = 5."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "$x^2 - y^2 + 2y - 1$을 인수분해한 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$(x + y + 1)(x - y - 1)$",
+              "$(x + y - 1)(x - y + 1)$",
+              "$(x - y - 1)^2$"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "−y² + 2y − 1 = −(y − 1)².",
+            "x² − (y − 1)²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-fac-group-sign"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "모양이 대칭인 식은 a + b + c, ab + bc + ca 로 정리하면 인수가 보여."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$a^3 + b^3 + c^3 - 3abc = (a + b + c)(a^2 + b^2 + c^2 - ab - bc - ca)$를 써서, a + b + c = 4, ab + bc + ca = 3, abc = 1 일 때 $a^3 + b^3 + c^3$의 값을 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": 31
+          },
+          "hints": [
+            "a² + b² + c² = 16 − 6 = 10.",
+            "4 × (10 − 3) + 3."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$x^4 + 4$를 $(x^2 + ax + 2)(x^2 + bx + 2)$로 인수분해할 때 $a^2 + b^2$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "x⁴ + 4x² + 4 − 4x² = (x² + 2)² − (2x)².",
+            "a = 2, b = −2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **공식 거꾸로**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$8x^3 - 1$ = $(2x - 1)(ax^2 + bx + 1)$일 때 a + b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "(2x)³ − 1³.",
+              "(A − B)(A² + AB + B²) 에서 A = 2x, B = 1.",
+              "A² = 4x², AB = 2x."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "(2x − 1)(4x² + 2x + 1) 이므로 a + b = **6**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$x^3 + 3x^2 + 3x + 1$을 $(x + k)^3$으로 인수분해할 때 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "(a + b)³ 꼴.",
+              "계수 1, 3, 3, 1 은 (a + b)³ 의 계수야.",
+              "전개해서 확인해."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "(x + 1)³ 이므로 k = **1**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$99^3 + 1$을 100 으로 나눈 몫은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9703
+            },
+            "hints": [
+              "x³ + 1 = (x + 1)(x² − x + 1), x = 99.",
+              "99 + 1 = 100.",
+              "99² − 99 + 1 = 9801 − 98."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "(99 + 1)(99² − 99 + 1) 이므로 몫은 99² − 98 = 9801 − 98 = **9703**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **치환과 인수정리**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "$(x + 1)(x + 2)(x + 3)(x + 4) - 24$를 인수분해하면 $x(x + 5)(x^2 + ax + b)$ 꼴이야. a + b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "(x + 1)(x + 4) = x² + 5x + 4, (x + 2)(x + 3) = x² + 5x + 6.",
+              "X = x² + 5x: (X + 4)(X + 6) − 24 = X(X + 10).",
+              "X(X + 10) 에서 X = x² + 5x."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "X(X + 10) = x(x + 5)(x² + 5x + 10) 이므로 a + b = **15**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$x^3 - 7x + 6$의 일차식 인수의 상수항을 모두 더한 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0
+            },
+            "hints": [
+              "상수항의 약수 ±1, ±2, ±3, ±6 을 넣어 봐.",
+              "P(1) = 0 이니 x − 1 로 나눠.",
+              "몫 x² + x − 6 = (x + 3)(x − 2).",
+              "세 인수의 상수항 −1, −2, 3."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "(x − 1)(x − 2)(x + 3) 이므로 −1 − 2 + 3 = **0**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "$x^4 - 10x^2 + 9$를 인수분해할 때 나오는 일차식 인수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "X = x²: (X − 1)(X − 9).",
+              "x² − 1, x² − 9 를 다시 인수분해.",
+              "모두 일차식 네 개."
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "(x − 1)(x + 1)(x − 3)(x + 3) 이므로 **4**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **대칭식**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$a^2(b - c) + b^2(c - a) + c^2(a - b)$를 인수분해하면 −(a − b)(b − c)(c − a) 야. a = 3, b = 2, c = 1 일 때 원래 식의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "a = b 를 넣으면 0 이니 a − b 가 인수.",
+              "b = c, c = a 일 때도 0 이 돼.",
+              "인수분해한 식에 넣으면 −(1)(1)(−2).",
+              "원래 식에 직접 넣어 확인해."
+            ],
+            "tags": [
+              "proof"
+            ],
+            "solution": "−(3 − 2)(2 − 1)(1 − 3) = **2**. 직접 계산 9 − 8 + 1 = 2 와 같아."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "x + y + z = 0 이고 xyz = 3 일 때 $x^3 + y^3 + z^3$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "x³ + y³ + z³ − 3xyz 의 인수분해.",
+              "a + b + c = 0 이면 오른쪽 곱이 0.",
+              "3 × 3."
+            ],
+            "tags": [
+              "proof"
+            ],
+            "solution": "x + y + z = 0 이면 x³ + y³ + z³ = 3xyz = **9**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "$2^{12} - 1$을 인수분해 공식으로 나눠 보면 $(2^6 - 1)(2^6 + 1)$이야. 이 수를 나누는 가장 큰 소수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 13
+            },
+            "hints": [
+              "2⁶ − 1 = 63 = 7 × 9, 2⁶ + 1 = 65 = 5 × 13.",
+              "63 = 3² × 7.",
+              "65 = 5 × 13."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "4095 = 3² × 5 × 7 × 13 이므로 **13**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "$x^4 + 4y^4$을 $(x^2 + axy + 2y^2)(x^2 + bxy + 2y^2)$으로 인수분해할 때 ab 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -4,
+              "signed": true
+            },
+            "hints": [
+              "x⁴ + 4x²y² + 4y⁴ − 4x²y² = (x² + 2y²)² − (2xy)².",
+              "(x² + 2y²)² − (2xy)² 을 합과 차의 곱으로.",
+              "a = 2, b = −2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "(x² + 2xy + 2y²)(x² − 2xy + 2y²) 이므로 ab = 2 × (−2) = **−4**."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "$x^4 + 4$를 최고차항의 계수가 1 인 정수 계수 두 이차식의 곱으로 인수분해한 뒤 x = 2026 을 넣었어. 두 이차식의 값 중 작은 쪽은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4100626
+            },
+            "hints": [
+              "x⁴ + 4 = (x² + 2x + 2)(x² − 2x + 2).",
+              "x = 2026.",
+              "x² − 2x + 2 가 더 작아.",
+              "2026² = 4104676."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "작은 인수는 2026² − 2 × 2026 + 2 = **4100626**."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "자연수 n 에 대하여 $n^3 - n$은 항상 어떤 수의 배수야. 그런 수 중 가장 큰 자연수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "n³ − n = (n − 1)n(n + 1).",
+              "연속한 세 수 중 하나는 3 의 배수.",
+              "연속한 두 수 중 하나는 짝수.",
+              "n = 2 를 넣어 더 큰 수는 안 됨을 확인해."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "연속한 세 자연수의 곱은 2 와 3 의 배수라서 6 의 배수이고, n = 2 이면 6 이므로 가장 큰 수는 **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "암호와 인수분해",
+      "md": "인터넷 결제에 쓰이는 암호는 큰 수를 두 소수의 곱으로 나누기가 매우 어렵다는 사실을 이용해. 다항식 인수분해와 수의 소인수분해는 닮은 생각이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "인수 찾기 탐정",
+      "md": "x³ − 6x² + 11x − 6 의 인수는 상수항 6 의 약수 중에 숨어 있어. ±1, ±2, ±3, ±6 을 하나씩 넣어 0 이 되는 탐정 놀이를 해 보자. 몇 번 만에 찾았니?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-fac-cube-sign",
+      "description": "a³ ± b³ 인수분해에서 이차식의 가운데 항 부호를 거꾸로 씀",
+      "hint": "(a + b)(a² − ab + b²) 를 전개해 a³ + b³ 이 나오는지 확인하게 한다."
+    },
+    {
+      "id": "hm-fac-biquad",
+      "description": "x⁴ + x² + 1 을 x² = X 로 바꿔도 인수분해되지 않자 더 진행하지 못함",
+      "hint": "x² 을 더하고 빼서 (x² + 1)² − x² 꼴을 만들게 한다."
+    },
+    {
+      "id": "hm-fac-group-sign",
+      "description": "−(y − 1)² 을 묶을 때 괄호 안 부호를 잘못 바꿈",
+      "hint": "x² − (y − 1)² 으로 다시 쓴 뒤 A² − B² 를 적용하게 한다."
+    }
+  ]
+}
