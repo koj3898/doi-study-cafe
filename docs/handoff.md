@@ -419,5 +419,6 @@ npm run build && npx playwright test --trace off   # 화면 코드를 바꿨을 
 | 2026-12-25 | T421 고1 국어 1단원 대화와 토론 (`h1/w01-dialogue`, 생성기 kh/units/h1_w01_dialogue.py) | PR 올림 |
 | 2026-12-25 | T422 고1 국어 2단원 논증 읽기와 매체 분석 (`h1/w02-argument`, 생성기 kh/units/h1_w02_argument.py) | PR 올림 |
 | 2026-12-25 | T423 고1 국어 3단원 음운 변동과 언어 실천 (`h1/w03-phonology`, 생성기 kh/units/h1_w03_phonology.py) | PR 올림 |
+| 2026-12-25 | T424 고1 국어 4단원 문학 소통과 매체 제작 (`h1/w04-literature`, 생성기 kh/units/h1_w04_literature.py) | PR 올림 |
 
 > 2026-12-15부터 GitHub Actions 사용량이 다 되어 1월 1일까지 CI 가 돌지 않는다. 보호자 결정("직접 돌려서 병합해")으로 그동안은 Claude 가 lint·typecheck·test:coverage·validate:content·build 를 직접 돌려 통과하면 병합한다(E2E 는 작업 환경에서 브라우저를 받을 수 없어 생략).
