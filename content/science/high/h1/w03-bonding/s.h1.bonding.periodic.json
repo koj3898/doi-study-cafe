@@ -1,0 +1,2513 @@
+{
+  "id": "s.h1.bonding.periodic",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h1",
+  "domain": "matter",
+  "title": "원소의 주기성",
+  "summary": "원소를 원자 번호 순서로 늘어놓으면 성질이 비슷한 원소가 일정한 간격으로 다시 나타나. 이 규칙을 담은 것이 주기율표야. 같은 족 원소는 바깥 전자 껍질의 전자 수(원자가 전자 수)가 같아서 화학적 성질이 비슷해. 1족 알칼리 금속은 물과 세게 반응하고, 17족 할로젠은 금속과 잘 반응하며, 18족 비활성 기체는 거의 반응하지 않아.",
+  "prerequisites": [
+    "s.m2.matter.periodic",
+    "s.h1.cosmos.solar"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**주기율표**: 원소를 **원자 번호**(양성자 수) 순서로 늘어놓고, 성질이 비슷한 원소를 같은 세로줄에 모은 표야.\n\n- 가로줄은 **주기**: 전자가 들어 있는 전자 껍질의 수와 같아.\n- 세로줄은 **족**: 같은 족은 **원자가 전자 수**가 같아 성질이 비슷해.\n\n멘델레예프는 1869년 원자량 순으로 표를 만들며 빈칸을 남겨 아직 발견되지 않은 원소를 예언했어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "주기율표의 일부. 1주기에 H와 He, 2주기에 Li부터 Ne, 3주기에 Na부터 Ar, 4주기에 K와 Ca가 있다. 1족은 노란색, 17족은 하늘색, 18족은 보라색으로 칠해져 있다.",
+            "caption": "같은 세로줄(족)끼리 성질이 비슷해.",
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 25,
+                "text": "주기율표의 일부 (1~4주기)",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 55,
+                "text": "1족",
+                "size": 19,
+                "color": "ink-soft"
+              },
+              {
+                "kind": "text",
+                "x": 112,
+                "y": 55,
+                "text": "2족",
+                "size": 19,
+                "color": "ink-soft"
+              },
+              {
+                "kind": "text",
+                "x": 164,
+                "y": 55,
+                "text": "13족",
+                "size": 19,
+                "color": "ink-soft"
+              },
+              {
+                "kind": "text",
+                "x": 216,
+                "y": 55,
+                "text": "14족",
+                "size": 19,
+                "color": "ink-soft"
+              },
+              {
+                "kind": "text",
+                "x": 268,
+                "y": 55,
+                "text": "15족",
+                "size": 19,
+                "color": "ink-soft"
+              },
+              {
+                "kind": "text",
+                "x": 320,
+                "y": 55,
+                "text": "16족",
+                "size": 19,
+                "color": "ink-soft"
+              },
+              {
+                "kind": "text",
+                "x": 372,
+                "y": 55,
+                "text": "17족",
+                "size": 19,
+                "color": "ink-soft"
+              },
+              {
+                "kind": "text",
+                "x": 424,
+                "y": 55,
+                "text": "18족",
+                "size": 19,
+                "color": "ink-soft"
+              },
+              {
+                "kind": "rect",
+                "x": 36,
+                "y": 70,
+                "w": 48,
+                "h": 44,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 92,
+                "text": "H",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 400,
+                "y": 70,
+                "w": 48,
+                "h": 44,
+                "fill": "gas",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 424,
+                "y": 92,
+                "text": "He",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 36,
+                "y": 120,
+                "w": 48,
+                "h": 44,
+                "fill": "light-soft",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 142,
+                "text": "Li",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 88,
+                "y": 120,
+                "w": 48,
+                "h": 44,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 112,
+                "y": 142,
+                "text": "Be",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 120,
+                "w": 48,
+                "h": 44,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 164,
+                "y": 142,
+                "text": "B",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 192,
+                "y": 120,
+                "w": 48,
+                "h": 44,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 216,
+                "y": 142,
+                "text": "C",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 244,
+                "y": 120,
+                "w": 48,
+                "h": 44,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 268,
+                "y": 142,
+                "text": "N",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 296,
+                "y": 120,
+                "w": 48,
+                "h": 44,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 320,
+                "y": 142,
+                "text": "O",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 348,
+                "y": 120,
+                "w": 48,
+                "h": 44,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 372,
+                "y": 142,
+                "text": "F",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 400,
+                "y": 120,
+                "w": 48,
+                "h": 44,
+                "fill": "gas",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 424,
+                "y": 142,
+                "text": "Ne",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 36,
+                "y": 170,
+                "w": 48,
+                "h": 44,
+                "fill": "light-soft",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 192,
+                "text": "Na",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 88,
+                "y": 170,
+                "w": 48,
+                "h": 44,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 112,
+                "y": 192,
+                "text": "Mg",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 170,
+                "w": 48,
+                "h": 44,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 164,
+                "y": 192,
+                "text": "Al",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 192,
+                "y": 170,
+                "w": 48,
+                "h": 44,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 216,
+                "y": 192,
+                "text": "Si",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 244,
+                "y": 170,
+                "w": 48,
+                "h": 44,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 268,
+                "y": 192,
+                "text": "P",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 296,
+                "y": 170,
+                "w": 48,
+                "h": 44,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 320,
+                "y": 192,
+                "text": "S",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 348,
+                "y": 170,
+                "w": 48,
+                "h": 44,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 372,
+                "y": 192,
+                "text": "Cl",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 400,
+                "y": 170,
+                "w": 48,
+                "h": 44,
+                "fill": "gas",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 424,
+                "y": 192,
+                "text": "Ar",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 36,
+                "y": 220,
+                "w": 48,
+                "h": 44,
+                "fill": "light-soft",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 242,
+                "text": "K",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 88,
+                "y": 220,
+                "w": 48,
+                "h": 44,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 112,
+                "y": 242,
+                "text": "Ca",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 18,
+                "y": 92,
+                "text": "1",
+                "size": 19,
+                "color": "ink-soft"
+              },
+              {
+                "kind": "text",
+                "x": 18,
+                "y": 142,
+                "text": "2",
+                "size": 19,
+                "color": "ink-soft"
+              },
+              {
+                "kind": "text",
+                "x": 18,
+                "y": 192,
+                "text": "3",
+                "size": 19,
+                "color": "ink-soft"
+              },
+              {
+                "kind": "text",
+                "x": 18,
+                "y": 242,
+                "text": "4",
+                "size": 19,
+                "color": "ink-soft"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 290,
+                "text": "가로줄 = 주기, 세로줄 = 족",
+                "size": 19,
+                "color": "ink-soft"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "주기율표에서 원소를 늘어놓는 기준은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "원자 번호(양성자 수)",
+              "발견된 해",
+              "원소 이름의 가나다순"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "원자 번호는 양성자 수야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sb-table-order"
+            },
+            {
+              "value": 2,
+              "misconception": "sb-table-order"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "주기율표에서 같은 세로줄에 있는 원소들의 공통점은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "질량이 같다",
+              "원자가 전자 수가 같아 화학적 성질이 비슷하다",
+              "모두 기체이다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "세로줄은 족이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sb-group-period"
+            },
+            {
+              "value": 2,
+              "misconception": "sb-group-period"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "3주기 원소의 공통점으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "원자가 전자가 3개이다",
+              "모두 금속이다",
+              "전자가 들어 있는 전자 껍질이 3개이다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "주기는 전자 껍질 수와 같아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sb-group-period"
+            },
+            {
+              "value": 1,
+              "misconception": "sb-metal-all"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**원자가 전자와 성질**: 원자의 가장 바깥 껍질에 있는 전자를 **원자가 전자**라고 해. 화학 반응에서 주로 이 전자가 움직여서, 원자가 전자 수가 같은 원소는 비슷하게 반응해. 리튬(전자 3개: 2, 1)과 나트륨(전자 11개: 2, 8, 1)은 둘 다 원자가 전자가 1개라 1족이야. 첫째 껍질에는 2개, 둘째와 셋째 껍질에는 8개까지 채워 생각해(20번까지)."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "리튬과 나트륨의 전자 배치. 리튬은 껍질 2개에 전자 2개와 1개, 나트륨은 껍질 3개에 전자 2개, 8개, 1개가 있다. 둘 다 가장 바깥 껍질에 전자가 1개이다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 140,
+                "r": 16,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 140,
+                "text": "Li",
+                "size": 19,
+                "bold": true,
+                "color": "white"
+              },
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 140,
+                "r": 34,
+                "fill": "none",
+                "stroke": "line"
+              },
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 106,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 174,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 140,
+                "r": 54,
+                "fill": "none",
+                "stroke": "line"
+              },
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 86,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 140,
+                "r": 16,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 140,
+                "text": "Na",
+                "size": 19,
+                "bold": true,
+                "color": "white"
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 140,
+                "r": 34,
+                "fill": "none",
+                "stroke": "line"
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 106,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 174,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 140,
+                "r": 54,
+                "fill": "none",
+                "stroke": "line"
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 86,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 388,
+                "cy": 102,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 404,
+                "cy": 140,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 388,
+                "cy": 178,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 194,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 312,
+                "cy": 178,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 296,
+                "cy": 140,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 312,
+                "cy": 102,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 140,
+                "r": 74,
+                "fill": "none",
+                "stroke": "line"
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 66,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 260,
+                "text": "Li: 2, 1",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 260,
+                "text": "Na: 2, 8, 1",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 25,
+                "text": "바깥 껍질 전자 1개 = 1족",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "산소(원자 번호 8)의 전자 배치가 2, 6일 때 원자가 전자는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "가장 바깥 껍질의 전자 수야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "sb-valence"
+            },
+            {
+              "value": 2,
+              "misconception": "sb-valence"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "마그네슘(전자 배치 2, 8, 2)은 몇 족일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "2족",
+              "8족",
+              "12족"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "원자가 전자 수를 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sb-valence"
+            },
+            {
+              "value": 2,
+              "misconception": "sb-valence"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "리튬과 나트륨이 화학적 성질이 비슷한 까닭을 전자 배치로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "둘 다 원자가 전자가 1개라고 썼나요?",
+              "반응에서 원자가 전자가 주로 움직인다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 알칼리 금속과 물**: 리튬, 나트륨, 칼륨을 작게 잘라 물에 넣으면 모두 **수소 기체**를 내며 반응하고, 물은 **염기성**이 돼(페놀프탈레인 용액이 붉게 변함). 아래로 갈수록 반응이 더 격렬해. 알칼리 금속은 공기 중 산소, 물과 잘 반응해 **석유 속에 보관**해. ⚠️ 이 실험은 반드시 선생님과 함께 아주 작은 조각으로만 해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "알칼리 금속과 물의 반응. 첫 장면은 리튬, 둘째는 나트륨까지, 셋째는 칼륨까지 물에 넣은 모습이고, 아래로 갈수록 기포가 크고 많다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 120,
+                "w": 100,
+                "h": 110,
+                "fill": "water",
+                "stroke": "ink",
+                "frames": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 90,
+                "cy": 125,
+                "r": 12,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 75,
+                "cy": 100,
+                "r": 5,
+                "fill": "white",
+                "stroke": "line",
+                "frames": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 255,
+                "text": "리튬",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 190,
+                "y": 120,
+                "w": 100,
+                "h": 110,
+                "fill": "water",
+                "stroke": "ink",
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 125,
+                "r": 12,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 225,
+                "cy": 100,
+                "r": 6,
+                "fill": "white",
+                "stroke": "line",
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 252,
+                "cy": 92,
+                "r": 6,
+                "fill": "white",
+                "stroke": "line",
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 255,
+                "text": "나트륨",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 340,
+                "y": 120,
+                "w": 100,
+                "h": 110,
+                "fill": "water",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 390,
+                "cy": 125,
+                "r": 12,
+                "fill": "metal",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 375,
+                "cy": 100,
+                "r": 7,
+                "fill": "white",
+                "stroke": "line",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 402,
+                "cy": 92,
+                "r": 7,
+                "fill": "white",
+                "stroke": "line",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 390,
+                "cy": 80,
+                "r": 7,
+                "fill": "white",
+                "stroke": "line",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 255,
+                "text": "칼륨",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 25,
+                "text": "아래로 갈수록 물과 더 세게 반응한다",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 52,
+                "text": "물이 염기성이 되고 수소 기체가 나온다",
+                "size": 19,
+                "color": "ink-soft"
+              }
+            ],
+            "frames": [
+              "리튬",
+              "나트륨",
+              "칼륨"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "나트륨을 물에 넣었을 때 나오는 기체는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "산소",
+              "수소",
+              "이산화 탄소"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "불을 대면 '퍽' 소리가 나는 기체야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sb-alkali-gas"
+            },
+            {
+              "value": 2,
+              "misconception": "sb-alkali-gas"
+            }
+          ],
+          "tags": [
+            "observe"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "리튬, 나트륨, 칼륨 가운데 물과 가장 격렬하게 반응하는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "리튬",
+              "나트륨",
+              "칼륨"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "같은 족에서 아래로 갈수록 반응성이 커져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sb-reactivity-trend"
+            },
+            {
+              "value": 1,
+              "misconception": "sb-reactivity-trend"
+            }
+          ],
+          "tags": [
+            "observe"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "나트륨을 석유 속에 보관하는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "공기 중 산소와 수분과 반응하지 않게 하려고",
+              "나트륨이 녹지 않게 하려고",
+              "나트륨을 무겁게 하려고"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "알칼리 금속은 반응성이 아주 커."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sb-alkali-gas"
+            },
+            {
+              "value": 2,
+              "misconception": "sb-alkali-gas"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 족별 성질 예측하기**: 같은 족 원소는 성질이 비슷하니, 한 원소의 성질로 같은 족 원소의 성질을 예측할 수 있어. 17족 **할로젠**(플루오린, 염소, 브로민, 아이오딘)은 원자가 전자가 7개로 금속과 잘 반응해 염을 만들고, 18족 **비활성 기체**(헬륨, 네온, 아르곤)는 바깥 껍질이 꽉 차 있어 거의 반응하지 않아."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "세 족의 특징",
+            "headers": [
+              "족",
+              "원자가 전자",
+              "예",
+              "성질"
+            ],
+            "rows": [
+              [
+                "1족 알칼리 금속",
+                "1",
+                "Li, Na, K",
+                "물과 세게 반응"
+              ],
+              [
+                "17족 할로젠",
+                "7",
+                "F, Cl, Br",
+                "금속과 반응해 염"
+              ],
+              [
+                "18족 비활성 기체",
+                "8 (He는 2)",
+                "He, Ne, Ar",
+                "거의 반응 안 함"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "세 족의 대표 원소 전자 배치. 나트륨 2, 8, 1, 염소 2, 8, 7, 아르곤 2, 8, 8이다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 85,
+                "cy": 140,
+                "r": 16,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 85,
+                "y": 140,
+                "text": "Na",
+                "size": 19,
+                "bold": true,
+                "color": "white"
+              },
+              {
+                "kind": "circle",
+                "cx": 85,
+                "cy": 140,
+                "r": 34,
+                "fill": "none",
+                "stroke": "line"
+              },
+              {
+                "kind": "circle",
+                "cx": 85,
+                "cy": 106,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 85,
+                "cy": 174,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 85,
+                "cy": 140,
+                "r": 54,
+                "fill": "none",
+                "stroke": "line"
+              },
+              {
+                "kind": "circle",
+                "cx": 85,
+                "cy": 86,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 123,
+                "cy": 102,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 139,
+                "cy": 140,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 123,
+                "cy": 178,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 85,
+                "cy": 194,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 47,
+                "cy": 178,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 31,
+                "cy": 140,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 47,
+                "cy": 102,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 85,
+                "cy": 140,
+                "r": 74,
+                "fill": "none",
+                "stroke": "line"
+              },
+              {
+                "kind": "circle",
+                "cx": 85,
+                "cy": 66,
+                "r": 5,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 140,
+                "r": 16,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 140,
+                "text": "Cl",
+                "size": 19,
+                "bold": true,
+                "color": "white"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 140,
+                "r": 34,
+                "fill": "none",
+                "stroke": "line"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 106,
+                "r": 5,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 174,
+                "r": 5,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 140,
+                "r": 54,
+                "fill": "none",
+                "stroke": "line"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 86,
+                "r": 5,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 278,
+                "cy": 102,
+                "r": 5,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 294,
+                "cy": 140,
+                "r": 5,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 278,
+                "cy": 178,
+                "r": 5,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 194,
+                "r": 5,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 202,
+                "cy": 178,
+                "r": 5,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 186,
+                "cy": 140,
+                "r": 5,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 202,
+                "cy": 102,
+                "r": 5,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 140,
+                "r": 74,
+                "fill": "none",
+                "stroke": "line"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 66,
+                "r": 5,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 298,
+                "cy": 94,
+                "r": 5,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 312,
+                "cy": 156,
+                "r": 5,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 272,
+                "cy": 207,
+                "r": 5,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 208,
+                "cy": 207,
+                "r": 5,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 168,
+                "cy": 156,
+                "r": 5,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 182,
+                "cy": 94,
+                "r": 5,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 395,
+                "cy": 140,
+                "r": 16,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 395,
+                "y": 140,
+                "text": "Ar",
+                "size": 19,
+                "bold": true,
+                "color": "white"
+              },
+              {
+                "kind": "circle",
+                "cx": 395,
+                "cy": 140,
+                "r": 34,
+                "fill": "none",
+                "stroke": "line"
+              },
+              {
+                "kind": "circle",
+                "cx": 395,
+                "cy": 106,
+                "r": 5,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 395,
+                "cy": 174,
+                "r": 5,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 395,
+                "cy": 140,
+                "r": 54,
+                "fill": "none",
+                "stroke": "line"
+              },
+              {
+                "kind": "circle",
+                "cx": 395,
+                "cy": 86,
+                "r": 5,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 433,
+                "cy": 102,
+                "r": 5,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 449,
+                "cy": 140,
+                "r": 5,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 433,
+                "cy": 178,
+                "r": 5,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 395,
+                "cy": 194,
+                "r": 5,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 357,
+                "cy": 178,
+                "r": 5,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 341,
+                "cy": 140,
+                "r": 5,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 357,
+                "cy": 102,
+                "r": 5,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 395,
+                "cy": 140,
+                "r": 74,
+                "fill": "none",
+                "stroke": "line"
+              },
+              {
+                "kind": "circle",
+                "cx": 395,
+                "cy": 66,
+                "r": 5,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 447,
+                "cy": 88,
+                "r": 5,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 469,
+                "cy": 140,
+                "r": 5,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 447,
+                "cy": 192,
+                "r": 5,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 395,
+                "cy": 214,
+                "r": 5,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 343,
+                "cy": 192,
+                "r": 5,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 321,
+                "cy": 140,
+                "r": 5,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 343,
+                "cy": 88,
+                "r": 5,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 85,
+                "y": 260,
+                "text": "1족",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 260,
+                "text": "17족",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 395,
+                "y": 260,
+                "text": "18족",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "칼륨(K)이 나트륨과 같은 1족이라는 것만 알 때 예측할 수 있는 성질은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물에 넣어도 반응하지 않는다",
+              "물과 반응해 수소 기체를 낸다",
+              "실온에서 기체이다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "같은 족은 성질이 비슷해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sb-group-period"
+            },
+            {
+              "value": 2,
+              "misconception": "sb-metal-all"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "염소(원자 번호 17)의 전자 배치가 2, 8, 7이라면 바깥 껍질을 8개로 채우려면 전자가 몇 개 더 필요할까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "8 − 7"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 7,
+              "misconception": "sb-valence"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "네온 광고판 속 네온이 다른 물질과 거의 반응하지 않는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "원자가 전자가 1개라서",
+              "금속이라서",
+              "바깥 전자 껍질이 전자로 꽉 차 안정해서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "18족이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sb-noble"
+            },
+            {
+              "value": 1,
+              "misconception": "sb-metal-all"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "원자 번호 13인 알루미늄의 전자 배치는 2, 8, 3이야. 알루미늄은 몇 족일까? (2주기·3주기에서 원자가 전자 3개는 13족)",
+          "answer": {
+            "kind": "number",
+            "value": 13
+          },
+          "hints": [
+            "원자가 전자 3개",
+            "13족"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "sb-valence"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "브로민(Br)이 염소와 같은 17족이라면 브로민의 원자가 전자 수는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "7개",
+              "1개",
+              "17개"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "같은 족은 원자가 전자 수가 같아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sb-valence"
+            },
+            {
+              "value": 2,
+              "misconception": "sb-valence"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "우리 반 친구들을 '주기율표처럼' 정리한다면 가로줄과 세로줄을 무엇으로 정할지 계획해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "순서를 정하는 기준을 세웠나요?",
+              "비슷한 성질끼리 같은 줄에 모이게 했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "멘델레예프가 빈칸을 남긴 일이 과학에서 왜 중요한지 내 생각을 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "규칙으로 예측했다는 점을 썼나요?",
+              "나중에 발견으로 확인되었다는 점을 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 같은 주기에서 오른쪽으로 갈수록 원자가 전자 수가 1씩 늘어. 2주기에서 리튬(1)부터 네온(8)까지 차례로 늘어나는 것도 주기성이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "2주기 원소의 원자가 전자 수 막대. 리튬 1, 베릴륨 2, 붕소 3, 탄소 4, 질소 5, 산소 6, 플루오린 7, 네온 8로 한 칸씩 높아진다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 250,
+                "x2": 450,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 55,
+                "y": 226,
+                "w": 36,
+                "h": 24,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 73,
+                "y": 272,
+                "text": "Li",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 73,
+                "y": 214,
+                "text": "1",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 105,
+                "y": 202,
+                "w": 36,
+                "h": 48,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 123,
+                "y": 272,
+                "text": "Be",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 123,
+                "y": 190,
+                "text": "2",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 155,
+                "y": 178,
+                "w": 36,
+                "h": 72,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 173,
+                "y": 272,
+                "text": "B",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 173,
+                "y": 166,
+                "text": "3",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 205,
+                "y": 154,
+                "w": 36,
+                "h": 96,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 223,
+                "y": 272,
+                "text": "C",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 223,
+                "y": 142,
+                "text": "4",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 255,
+                "y": 130,
+                "w": 36,
+                "h": 120,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 273,
+                "y": 272,
+                "text": "N",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 273,
+                "y": 118,
+                "text": "5",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 305,
+                "y": 106,
+                "w": 36,
+                "h": 144,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 323,
+                "y": 272,
+                "text": "O",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 323,
+                "y": 94,
+                "text": "6",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 355,
+                "y": 82,
+                "w": 36,
+                "h": 168,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 373,
+                "y": 272,
+                "text": "F",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 373,
+                "y": 70,
+                "text": "7",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 405,
+                "y": 58,
+                "w": 36,
+                "h": 192,
+                "fill": "gas",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 423,
+                "y": 272,
+                "text": "Ne",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 423,
+                "y": 46,
+                "text": "8",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "2주기 원자가 전자 수",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "2주기에서 원자가 전자가 4개인 원소는 리튬(1개)에서 오른쪽으로 몇 칸 떨어져 있을까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "4 − 1"
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "원자가 전자 수가 주기마다 1부터 8까지 되풀이되는 것과 관계 깊은 현상은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "원자의 질량이 모두 같다",
+              "원소의 성질이 주기적으로 되풀이된다",
+              "원소가 모두 금속이다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "주기율표의 이름을 떠올려 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sb-table-order"
+            },
+            {
+              "value": 2,
+              "misconception": "sb-metal-all"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "빈칸으로 미래를 맞힌 멘델레예프",
+      "md": "드미트리 멘델레예프는 1834년 러시아 시베리아에서 태어났어. 대학에서 화학을 가르치며 교과서를 쓰던 그는 원소 이름과 성질을 카드에 적어 늘어놓으며 규칙을 찾았어. 1869년 그는 원자량 순으로 원소를 배열한 표를 발표하면서 맞지 않는 자리는 빈칸으로 남기고 그 자리에 올 원소의 성질을 예언했지. 1875년에 갈륨, 1886년에 저마늄이 발견되어 예언이 들어맞았어.",
+      "sources": [
+        "https://www.britannica.com/biography/Dmitri-Mendeleev"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "story",
+      "title": "석유 속에서 잠자는 금속",
+      "md": "나트륨은 칼로 자를 수 있을 만큼 무르고, 자른 면은 은빛으로 반짝이다가 금세 하얗게 흐려져. 공기 중 산소와 수분과 바로 반응하기 때문이야. 그래서 실험실에서는 나트륨을 석유 속에 넣어 보관해. 우리가 먹는 소금 속 나트륨이 이렇게 격렬한 금속이라는 게 놀랍지?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "sb-table-order",
+      "description": "주기율표의 배열 기준을 원자 번호가 아닌 다른 것으로 생각함",
+      "hint": "원자 번호(양성자 수) 순서로 배열하고 비슷한 성질을 같은 족에 모은다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "sb-group-period",
+      "description": "족과 주기의 뜻을 혼동함",
+      "hint": "세로줄 족은 원자가 전자 수, 가로줄 주기는 전자 껍질 수와 관계있다는 것을 표로 확인하게 한다."
+    },
+    {
+      "id": "sb-metal-all",
+      "description": "같은 족이나 주기 원소가 모두 같은 상태나 금속이라고 생각함",
+      "hint": "같은 족이라도 상태는 다를 수 있고, 주기에는 금속과 비금속이 섞여 있다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "sb-valence",
+      "description": "원자가 전자를 전체 전자 수나 첫 껍질 전자 수로 생각함",
+      "hint": "가장 바깥 껍질의 전자 수가 원자가 전자라는 것을 전자 배치로 확인하게 한다."
+    },
+    {
+      "id": "sb-alkali-gas",
+      "description": "알칼리 금속과 물이 반응할 때 산소가 나온다고 생각하거나 보관 이유를 모름",
+      "hint": "알칼리 금속이 물과 반응하면 수소 기체가 나오고, 반응성이 커서 석유 속에 보관한다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "sb-reactivity-trend",
+      "description": "같은 족에서 반응성이 위로 갈수록 크다고 생각함",
+      "hint": "1족에서는 아래로 갈수록 물과 더 세게 반응한다는 것을 실험 그림으로 확인하게 한다."
+    },
+    {
+      "id": "sb-noble",
+      "description": "비활성 기체가 반응하지 않는 까닭을 모름",
+      "hint": "바깥 껍질이 전자로 꽉 차 안정하다는 것을 전자 배치로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **전자 배치 읽기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "원자 번호 16인 황의 전자 배치가 2, 8, 6이라면 원자가 전자는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "가장 바깥 껍질을 봐.",
+              "2, 8, 6에서 마지막 수",
+              "6"
+            ],
+            "solution": "바깥 껍질 전자가 **6**개야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "다음 가운데 18족 원소는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "염소",
+                "칼슘",
+                "아르곤"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "18족은 비활성 기체야.",
+              "헬륨, 네온, 아르곤",
+              "아르곤"
+            ],
+            "solution": "**아르곤**이 18족이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "원자 번호 12인 마그네슘에서 첫째 껍질에 2개, 둘째 껍질에 8개를 채우면 셋째 껍질에는 전자가 몇 개 들어갈까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전체 전자 12개",
+              "12 − 2 − 8",
+              "2"
+            ],
+            "solution": "12 − 2 − 8 = **2**개야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **족과 주기 찾기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "전자 배치가 2, 8, 5인 원소는 몇 주기 몇 족일까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "3주기 15족",
+                "5주기 3족",
+                "2주기 15족"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "껍질이 3개면 3주기",
+              "원자가 전자 5개",
+              "3주기에서 원자가 전자 5개는 15족"
+            ],
+            "solution": "**3주기 15족**(인)이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "원자 번호 19인 칼륨의 전자 배치는 2, 8, 8, 1이야. 칼륨은 몇 주기일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "전자 껍질이 몇 개인지 세어 봐.",
+              "2, 8, 8, 1은 네 껍질",
+              "4주기"
+            ],
+            "solution": "껍질이 4개라 **4**주기야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "전자 배치가 2, 7인 원소와 성질이 가장 비슷한 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "2, 8, 1인 원소",
+                "2, 8, 7인 원소",
+                "2, 8인 원소"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "2, 7은 원자가 전자 7개",
+              "같은 족을 찾아.",
+              "2, 8, 7도 원자가 전자 7개"
+            ],
+            "solution": "원자가 전자가 같은 **2, 8, 7인 원소**(염소)야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **규칙으로 예측**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "아직 배우지 않은 원소 X가 2족이고 4주기라고 해. X의 전자 배치로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "2, 8, 2",
+                "2, 2, 8, 8",
+                "2, 8, 8, 2"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "4주기면 껍질 4개",
+              "2족이면 원자가 전자 2개",
+              "2, 8, 8, 2"
+            ],
+            "solution": "껍질 4개, 바깥 전자 2개라 **2, 8, 8, 2**(칼슘)야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "1~3주기 원소는 모두 몇 개일까? (1주기 2개, 2주기 8개, 3주기 8개)",
+            "answer": {
+              "kind": "number",
+              "value": 18
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "1주기 2개",
+              "2주기 8개, 3주기 8개",
+              "2 + 8 + 8"
+            ],
+            "solution": "2 + 8 + 8 = **18**개야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "알칼리 금속 X를 물에 넣었더니 칼륨보다 더 격렬하게 반응했어. X의 위치로 가장 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "1족에서 칼륨보다 아래",
+                "1족에서 리튬보다 위",
+                "18족"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "1족은 아래로 갈수록 반응성이 커져.",
+              "칼륨보다 더 격렬",
+              "칼륨보다 아래"
+            ],
+            "solution": "**1족에서 칼륨보다 아래**(루비듐 등)야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

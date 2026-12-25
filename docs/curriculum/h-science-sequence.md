@@ -103,3 +103,12 @@
 | 2 | s.h1.cosmos.bigbang | 빅뱅과 가벼운 원소 | 1, s.m2.star.universe | 10통과1-02-01 |
 | 3 | s.h1.cosmos.stars | 별에서 만들어지는 원소 (올림피아드 4층) | 2 | 10통과1-02-02 |
 | 4 | s.h1.cosmos.solar | 태양계와 생명의 재료 | 3, s.m1.solar.planets | 10통과1-02-02 |
+
+### 고1 3단원 물질의 규칙성과 결합 (T343)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h1.bonding.periodic | 원소의 주기성 | s.m2.matter.periodic, s.h1.cosmos.solar | 10통과1-02-03 |
+| 2 | s.h1.bonding.bond | 이온 결합과 공유 결합 (올림피아드 4층) | 1, s.m2.matter.ion | 10통과1-02-03, 10통과1-02-04 |
+| 3 | s.h1.bonding.unit | 기본 단위체로 만든 물질 | 2, s.m2.crust.mineral | 10통과1-02-05 |
+| 4 | s.h1.bonding.electric | 물질의 전기적 성질과 소재 | 2, s.m2.elec.ohm | 10통과1-02-06 |
