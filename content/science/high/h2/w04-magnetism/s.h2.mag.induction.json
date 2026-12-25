@@ -1,0 +1,1457 @@
+{
+  "id": "s.h2.mag.induction",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "motion-energy",
+  "title": "전자기 유도와 무선 충전",
+  "summary": "코일을 지나는 자기 선속(자기장 × 면적)이 변하면 코일에 유도 기전력이 생겨. 유도 기전력은 감은 수 × 자기 선속의 변화 ÷ 걸린 시간이고(패러데이 법칙), 유도 전류는 자기 선속의 변화를 방해하는 방향으로 흘러(렌츠 법칙). 변압기는 두 코일의 감은 수 비로 교류 전압을 바꾸고, 무선 충전, 교통카드, 인덕션 레인지, 금속 탐지기는 전자기 유도로 에너지와 신호를 전해.",
+  "prerequisites": [
+    "s.h2.mag.force",
+    "s.h1.power.induction"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**자기 선속과 패러데이 법칙**: 코일 면을 수직으로 지나는 자기장의 양을 **자기 선속**이라고 해.\n\n자기 선속 (Wb) = 자기장 (T) × 면적 (m²)\n\n코일을 지나는 자기 선속이 **변하면** 코일에 **유도 기전력**이 생겨.\n\n유도 기전력 (V) = 감은 수 × 자기 선속의 변화 (Wb) ÷ 걸린 시간 (s)\n\n이것이 **패러데이 법칙**이야. 자기 선속이 클 때가 아니라 **빠르게 변할 때** 기전력이 커."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "코일을 지나는 자기력선. 처음에는 두 줄이 지나다가 다섯 줄로 늘어나며 자기 선속이 커진다.",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 150,
+                "rx": 120,
+                "ry": 40,
+                "fill": "none",
+                "stroke": "orange",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 200,
+                "y1": 260,
+                "x2": 200,
+                "y2": 40,
+                "stroke": "blue",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 280,
+                "y1": 260,
+                "x2": 280,
+                "y2": 40,
+                "stroke": "blue",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 160,
+                "y1": 260,
+                "x2": 160,
+                "y2": 40,
+                "stroke": "blue",
+                "width": 2,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 260,
+                "x2": 240,
+                "y2": 40,
+                "stroke": "blue",
+                "width": 2,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 320,
+                "y1": 260,
+                "x2": 320,
+                "y2": 40,
+                "stroke": "blue",
+                "width": 2,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "자기 선속이 적다",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "자기 선속이 늘어 기전력이 생긴다",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "처음",
+              "선속 증가"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "자기장 0.2 T가 면적 0.05 m²인 코일 면을 수직으로 지날 때 자기 선속은 몇 Wb일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.01
+          },
+          "hints": [
+            "자기장 × 면적",
+            "0.2 × 0.05"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "fl-flux"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "감은 수 200번인 코일을 지나는 자기 선속이 0.5초 동안 0.01 Wb만큼 변했다면 유도 기전력은 몇 V일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "감은 수 × 선속 변화 ÷ 시간",
+            "200 × 0.01 ÷ 0.5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "fl-faraday"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "코일을 지나는 자기 선속이 크지만 변하지 않고 일정하면 유도 기전력은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "선속이 크니 가장 크다",
+              "생기지 않는다",
+              "선속에 비례해 꾸준히 생긴다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "유도 기전력은 변화가 있어야 생겨."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "fl-change"
+            },
+            {
+              "value": 2,
+              "misconception": "fl-change"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**렌츠 법칙과 맴돌이 전류**: 유도 전류는 언제나 자기 선속의 **변화를 방해하는 방향**으로 흘러. 자석의 N극을 코일에 가까이 하면 코일의 자석 쪽 끝이 N극이 되어 밀어내고, 멀리 하면 S극이 되어 붙잡아. 만약 반대로 도와준다면 에너지가 저절로 생겨나 에너지 보존 법칙에 어긋나.\n\n금속판이나 금속관 속에도 소용돌이 모양의 유도 전류인 **맴돌이 전류**가 생겨 움직임을 방해하거나 열을 내."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "플라스틱관과 구리관에 떨어뜨린 자석. 같은 시간이 지났을 때 구리관 속 자석이 훨씬 천천히 떨어진다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 100,
+                "y": 30,
+                "w": 60,
+                "h": 230,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 320,
+                "y": 30,
+                "w": 60,
+                "h": 230,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 285,
+                "text": "플라스틱관",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 285,
+                "text": "구리관",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 112,
+                "y": 50,
+                "w": 36,
+                "h": 30,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 332,
+                "y": 50,
+                "w": 36,
+                "h": 30,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 112,
+                "y": 210,
+                "w": 36,
+                "h": 30,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 332,
+                "y": 100,
+                "w": 36,
+                "h": 30,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 15,
+                "text": "구리관 속 자석이 천천히 떨어진다",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "놓는 순간",
+              "잠시 뒤"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "코일에 자석의 N극을 가까이 가져가면 코일의 자석 쪽 끝에 생기는 극은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "S극",
+              "극이 생기지 않는다",
+              "N극"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "다가오는 것을 방해하려면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "fl-lenz"
+            },
+            {
+              "value": 1,
+              "misconception": "fl-change"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "렌츠 법칙에 따르면 유도 전류가 만드는 자기장은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "자기 선속의 변화를 방해하는 방향이다",
+              "언제나 원래 자기장과 같은 방향이다",
+              "언제나 원래 자기장과 반대 방향이다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "'언제나'가 맞는지 생각해 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "fl-lenz"
+            },
+            {
+              "value": 2,
+              "misconception": "fl-lenz"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "렌츠 법칙이 에너지 보존 법칙과 어떻게 이어지는지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "유도 전류가 변화를 돕는다면 에너지가 저절로 생긴다고 썼나요?",
+              "방해하는 힘을 이기는 일이 전기 에너지가 된다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 변압기**: 변압기는 철심에 1차 코일과 2차 코일을 감은 장치야. 1차 코일에 교류를 흘리면 철심 속 자기 선속이 계속 변해 2차 코일에 유도 기전력이 생겨. 1차에 220 V를 걸고 2차 감은 수를 바꾸며 2차 전압을 쟀어(1차 코일은 1000번, 이상적인 변압기)."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "감은 수와 전압",
+            "headers": [
+              "2차 감은 수",
+              "2차 전압"
+            ],
+            "rows": [
+              [
+                "50번",
+                "11 V"
+              ],
+              [
+                "100번",
+                "22 V"
+              ],
+              [
+                "2000번",
+                "440 V"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "변압기. 사각형 철심의 왼쪽에 1차 코일, 오른쪽에 2차 코일이 감겨 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 50,
+                "w": 200,
+                "h": 190,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 180,
+                "y": 90,
+                "w": 120,
+                "h": 110,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 125,
+                "y1": 100,
+                "x2": 195,
+                "y2": 100,
+                "stroke": "orange",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 125,
+                "y1": 120,
+                "x2": 195,
+                "y2": 120,
+                "stroke": "orange",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 125,
+                "y1": 140,
+                "x2": 195,
+                "y2": 140,
+                "stroke": "orange",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 125,
+                "y1": 160,
+                "x2": 195,
+                "y2": 160,
+                "stroke": "orange",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 125,
+                "y1": 180,
+                "x2": 195,
+                "y2": 180,
+                "stroke": "orange",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 285,
+                "y1": 120,
+                "x2": 355,
+                "y2": 120,
+                "stroke": "orange",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 285,
+                "y1": 145,
+                "x2": 355,
+                "y2": 145,
+                "stroke": "orange",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 285,
+                "y1": 170,
+                "x2": 355,
+                "y2": 170,
+                "stroke": "orange",
+                "width": 4
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 280,
+                "text": "1차 코일",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 280,
+                "text": "2차 코일",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "철심",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "표의 규칙대로라면 2차 코일을 500번 감으면 2차 전압은 몇 V일까?",
+          "answer": {
+            "kind": "number",
+            "value": 110
+          },
+          "hints": [
+            "전압은 감은 수에 비례",
+            "1000번일 때 220 V"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 440,
+              "misconception": "fl-transformer"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "변압기가 건전지 같은 직류 전원으로는 전압을 바꾸지 못하는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "직류는 전압이 너무 높아 코일이 견디지 못해서",
+              "직류는 1차 코일이 만드는 자기 선속이 변하지 않아서",
+              "직류가 흐르면 철심이 녹아 버려서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "유도 기전력의 조건"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "fl-change"
+            },
+            {
+              "value": 2,
+              "misconception": "fl-change"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "이상적인 변압기에서 2차 전압이 1차 전압의 20분의 1로 낮아지면 2차 전류는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "1차 전류의 20분의 1이 된다",
+              "1차 전류와 같다",
+              "1차 전류의 20배가 된다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "전력(전압 × 전류)이 보존돼."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "fl-power"
+            },
+            {
+              "value": 1,
+              "misconception": "fl-power"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 전자기 유도로 에너지 보내기**: 코일 두 개를 가까이 두고 한쪽에 교류를 흘리면, 변하는 자기장이 다른 코일에 유도 전류를 만들어 전선 없이 에너지를 보낼 수 있어. 무선 충전 패드가 이 원리야. 인덕션 레인지는 변하는 자기장으로 금속 냄비 바닥에 맴돌이 전류를 만들어 냄비 자체를 뜨겁게 해. 금속 탐지기도 코일의 변하는 자기장이 금속에 만든 맴돌이 전류의 자기장을 다시 감지해 금속을 찾아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "무선 충전. 패드 속 코일과 휴대 전화 속 코일이 마주 보고, 변하는 자기장이 위쪽 코일을 지난다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 100,
+                "y": 210,
+                "w": 280,
+                "h": 40,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 70,
+                "w": 140,
+                "h": 110,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 230,
+                "rx": 30,
+                "ry": 10,
+                "fill": "none",
+                "stroke": "orange",
+                "width": 2
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 160,
+                "rx": 20,
+                "ry": 8,
+                "fill": "none",
+                "stroke": "orange",
+                "width": 2
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 230,
+                "rx": 60,
+                "ry": 10,
+                "fill": "none",
+                "stroke": "orange",
+                "width": 2
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 160,
+                "rx": 40,
+                "ry": 8,
+                "fill": "none",
+                "stroke": "orange",
+                "width": 2
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 230,
+                "rx": 90,
+                "ry": 10,
+                "fill": "none",
+                "stroke": "orange",
+                "width": 2
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 160,
+                "rx": 60,
+                "ry": 8,
+                "fill": "none",
+                "stroke": "orange",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 205,
+                "x2": 240,
+                "y2": 175,
+                "stroke": "blue",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 230,
+                "text": "패드",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 110,
+                "text": "휴대 전화",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "변하는 자기장으로 에너지 전달",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "1차 코일 1100번, 2차 코일 50번인 변압기의 1차 코일에 220 V를 걸면 2차 전압은 몇 V일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "전압 비 = 감은 수 비",
+            "220 × 50 ÷ 1100"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4840,
+              "misconception": "fl-transformer"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "무선 충전 패드 위에 휴대 전화를 올리면 충전되는 원리는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "패드 코일의 변하는 자기장이 휴대 전화 코일에 유도 전류를 만든다",
+              "패드가 휴대 전화에 전자를 직접 쏘아 보내 채운다",
+              "패드에서 나온 열이 배터리에 전달되어 쌓인다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "두 코일 사이에 무엇이 변해?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "fl-wireless"
+            },
+            {
+              "value": 2,
+              "misconception": "fl-wireless"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "인덕션 레인지에서 유리 상판은 직접 뜨거워지지 않는데 금속 냄비 바닥은 뜨거워지는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "유리 상판이 열을 모두 위쪽으로 반사해 모아서",
+              "변하는 자기장이 금속 냄비 바닥에 맴돌이 전류를 만들어 열이 나서",
+              "냄비가 자석에 끌려 상판과 비벼지며 마찰열이 생겨서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "유리와 금속의 차이"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "fl-wireless"
+            },
+            {
+              "value": 2,
+              "misconception": "fl-wireless"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "감은 수 50번인 코일을 지나는 자기 선속이 0.02초 동안 0.004 Wb에서 0.012 Wb로 늘었다면 유도 기전력은 몇 V일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "선속 변화 0.008 Wb",
+            "50 × 0.008 ÷ 0.02"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 30,
+              "misconception": "fl-faraday"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "이상적인 변압기에서 1차 쪽에 220 V, 2 A가 들어가고 2차 전압이 11 V라면 2차 전류는 몇 A일까?",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "hints": [
+            "1차 전력 220 × 2 = 440 W",
+            "440 ÷ 11"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.1,
+              "misconception": "fl-power"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "걸을 때마다 전기를 조금씩 만드는 신발을 전자기 유도로 설계하고, 만든 전기를 어디에 쓸지 제안해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "자석과 코일이 상대적으로 움직이게 했나요?",
+              "자기 선속이 빠르게 변하도록 고민했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "무선 충전이 유선 충전보다 에너지를 더 많이 잃는 까닭을 추리하고, 효율을 높이는 방법을 제안해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "두 코일 사이 거리와 정렬을 생각했나요?",
+              "맴돌이 전류나 열로 잃는 에너지를 생각했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 교통카드에는 전지가 없어. 단말기 코일이 만든 변하는 자기장이 카드 속 코일에 유도 전류를 만들어 칩을 깨우고, 칩은 정보를 단말기로 돌려보내. 발전소에서는 변압기로 전압을 아주 높여 송전하는데, 같은 전력을 보낼 때 전압을 높이면 전류가 작아져 전선에서 열로 잃는 에너지가 크게 줄어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "교통카드와 단말기. 단말기 코일에서 나온 변하는 자기장이 카드 속 코일과 칩에 닿는다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 80,
+                "w": 140,
+                "h": 140,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 110,
+                "cy": 150,
+                "rx": 45,
+                "ry": 45,
+                "fill": "none",
+                "stroke": "orange",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 90,
+                "w": 140,
+                "h": 90,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 310,
+                "y": 100,
+                "w": 120,
+                "h": 70,
+                "fill": "none",
+                "stroke": "orange",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 355,
+                "y": 125,
+                "w": 30,
+                "h": 20,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M 200 110 Q 240 150 200 190",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M 230 100 Q 280 150 230 200",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 245,
+                "text": "단말기",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 205,
+                "text": "교통카드",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "전지 없이 유도 전류로 작동",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "전지가 없는 교통카드가 작동하는 데 필요한 에너지는 어디에서 올까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "카드에 미리 충전해 둔 정전기 에너지",
+              "카드를 쥔 사람 손에서 전해지는 체온",
+              "단말기 코일의 변하는 자기장이 카드 코일에 만든 유도 전류"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "카드 속에도 코일이 있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "fl-wireless"
+            },
+            {
+              "value": 1,
+              "misconception": "fl-wireless"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "송전 전력이 같을 때 송전 전압을 10배로 높이면 전선에 흐르는 전류는 10분의 1이 돼. 전선에서 열로 잃는 전력(전류² × 저항)은 처음의 몇 분의 1이 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "전류가 10분의 1",
+            "제곱하면"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "fl-power"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "자석으로 전기를 만든 패러데이",
+      "md": "마이클 패러데이는 1791년 영국에서 태어나 제본소 견습공으로 일하며 독학한 과학자야. 1831년 코일 근처에서 자석을 움직이거나 다른 코일의 전류를 켜고 끌 때 전류가 흐르는 전자기 유도를 발견했어. 이 발견은 발전기와 변압기의 바탕이 되었고, 정전 용량의 단위 F(패럿)는 그의 이름에서 따왔어.",
+      "sources": [
+        "https://www.britannica.com/biography/Michael-Faraday"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "무선 충전을 연구하는 엔지니어",
+      "md": "무선 충전 엔지니어는 휴대 전화, 무선 이어폰, 전기 자동차를 전선 없이 충전하는 장치를 설계해. 두 코일의 크기와 감은 수, 거리, 교류의 진동수를 바꿔 가며 에너지가 덜 새어 나가게 하고, 주변 금속이 뜨거워지지 않도록 안전 장치도 만들어.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "fl-flux",
+      "description": "자기 선속을 자기장 ÷ 면적으로 구하거나 자기장과 혼동함",
+      "hint": "자기 선속 = 자기장 × 면적을 단위(Wb = T × m²)로 확인하게 한다."
+    },
+    {
+      "id": "fl-faraday",
+      "description": "유도 기전력을 구할 때 선속의 변화 대신 나중 값을 쓰거나 시간을 곱함",
+      "hint": "패러데이 법칙에서 변화량과 걸린 시간으로 나누는 과정을 단계별로 쓰게 한다."
+    },
+    {
+      "id": "fl-change",
+      "description": "자기 선속이 크기만 하면 유도 기전력이 생긴다고 생각함",
+      "hint": "자석을 코일 속에 가만히 둘 때와 움직일 때를 비교하게 한다."
+    },
+    {
+      "id": "fl-lenz",
+      "description": "유도 전류의 방향을 늘 원래 자기장과 같거나 반대라고 생각함",
+      "hint": "선속이 늘 때와 줄 때 유도 전류의 자기장 방향을 따로 그려 보게 한다."
+    },
+    {
+      "id": "fl-transformer",
+      "description": "변압기 전압과 감은 수의 비를 거꾸로 씀",
+      "hint": "전압 비 = 감은 수 비를 1차와 2차에 맞춰 적게 한다."
+    },
+    {
+      "id": "fl-power",
+      "description": "변압기에서 전압이 낮아지면 전류도 낮아진다고 생각함",
+      "hint": "이상적인 변압기에서 1차 전력과 2차 전력이 같다는 것을 계산하게 한다."
+    },
+    {
+      "id": "fl-wireless",
+      "description": "무선 충전, 교통카드, 인덕션 레인지의 원리를 열이나 전하 이동으로 생각함",
+      "hint": "세 장치 모두 변하는 자기장과 유도 전류로 설명하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **자기 선속과 변압기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "자기장 0.4 T가 면적 0.02 m²인 코일 면을 수직으로 지날 때 자기 선속은 몇 Wb일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.008
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "자기장 × 면적",
+              "0.4 × 0.02",
+              "단위 Wb"
+            ],
+            "solution": "0.4 × 0.02 = **0.008** Wb야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "자기 선속의 단위는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "Wb",
+                "T",
+                "V"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "자기장 × 면적의 단위",
+              "T × m²",
+              "웨버"
+            ],
+            "solution": "**Wb**야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "1차 코일 200번, 2차 코일 1000번인 변압기의 1차에 12 V를 걸면 2차 전압은 몇 V일까?",
+            "answer": {
+              "kind": "number",
+              "value": 60
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "감은 수 비 1000 ÷ 200 = 5",
+              "전압도 5배",
+              "12 × 5"
+            ],
+            "solution": "12 × 5 = **60** V야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **패러데이 법칙과 렌츠 법칙**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "감은 수 100번인 코일의 자기 선속이 0.1초 동안 0.03 Wb 줄었다면 유도 기전력의 크기는 몇 V일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "감은 수 × 선속 변화 ÷ 시간",
+              "100 × 0.03 ÷ 0.1",
+              "크기만"
+            ],
+            "solution": "**30** V야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "코일에서 자석의 S극을 멀리 떨어뜨릴 때 코일의 자석 쪽 끝에 생기는 극은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "S극",
+                "N극",
+                "극이 생기지 않는다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "멀어지는 것을 방해",
+              "S극을 붙잡으려면",
+              "N극"
+            ],
+            "solution": "**N극**이 생겨."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "변압기 철심을 얇은 판을 겹쳐 만드는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "철심을 더 무겁고 단단하게 만들려고",
+                "철심 속을 지나는 자기 선속을 없애려고",
+                "맴돌이 전류를 줄여 열로 잃는 에너지를 줄이려고"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "철심에도 맴돌이 전류가 생긴다",
+              "얇게 나누면 전류가 작아진다",
+              "열 손실 감소"
+            ],
+            "solution": "**맴돌이 전류를 줄여 열 손실을 줄이려고**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **유도와 전력**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "면적 0.01 m², 감은 수 500번인 코일 면을 수직으로 지나는 자기장이 0.2초 동안 0.1 T에서 0.5 T로 커지면 유도 기전력은 몇 V일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "자기장 변화 0.4 T",
+              "선속 변화 0.4 × 0.01 = 0.004 Wb",
+              "500 × 0.004 ÷ 0.2"
+            ],
+            "solution": "500 × 0.004 ÷ 0.2 = **10** V야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "알루미늄 판을 강한 자석의 두 극 사이에서 빠르게 빼내려 하면 손에 저항감이 느껴지는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "판에 생긴 맴돌이 전류가 움직임을 방해하는 자기력을 받아서",
+                "알루미늄이 강자성체라 자석에 세게 붙어 버려서",
+                "판과 자석 사이의 마찰력이 아주 커져서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "판이 움직이면 판 속 선속이 변한다",
+              "맴돌이 전류",
+              "움직임을 방해"
+            ],
+            "solution": "**맴돌이 전류가 움직임을 방해하는 자기력을 받아서**야."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "이상적인 변압기의 2차 쪽에 저항 10 Ω을 연결했어. 1차 전압 200 V, 1차 코일 400번, 2차 코일 100번일 때 1차 전류는 몇 A일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1.25
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "2차 전압 200 × 100 ÷ 400 = 50 V",
+              "2차 전력 50² ÷ 10 = 250 W",
+              "1차 전류 250 ÷ 200"
+            ],
+            "solution": "250 ÷ 200 = **1.25** A야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 **올림피아드: 송전과 무선 충전**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "발전소에서 전력 1100 kW를 저항 5 Ω인 송전선으로 보낼 때, 송전 전압이 11000 V이면 송전선에서 열로 잃는 전력은 몇 kW일까?",
+            "answer": {
+              "kind": "number",
+              "value": 50
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전류 1100000 ÷ 11000 = 100 A",
+              "손실 = 전류² × 저항",
+              "100² × 5 = 50000 W"
+            ],
+            "solution": "**50** kW야."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "전력 1100 kW를 송전 전압 11000 V로 보낼 때 송전선에서 열로 잃는 전력을 2 kW로 줄이려면 송전선 저항은 몇 Ω이어야 할까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전류 1100000 ÷ 11000 = 100 A",
+              "손실 2000 W = 100² × 저항",
+              "2000 ÷ 10000"
+            ],
+            "solution": "저항 = **0.2** Ω이야."
+          },
+          {
+            "id": "g4-3",
+            "type": "choice",
+            "prompt": "무선 충전 패드와 휴대 전화 사이가 멀어지면 충전 효율이 떨어지는 주된 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "멀어질수록 전자기파의 속력이 느려져서",
+                "휴대 전화 코일을 지나는 자기 선속의 비율이 줄어서",
+                "멀어지면 휴대 전화 코일의 감은 수가 줄어들어서"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "에너지는 자기 선속으로 전달된다",
+              "멀어지면 받는 선속이 줄어든다",
+              "비율"
+            ],
+            "solution": "**휴대 전화 코일을 지나는 선속의 비율이 줄어서**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
