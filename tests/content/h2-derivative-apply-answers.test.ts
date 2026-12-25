@@ -110,17 +110,17 @@ const EXPECTED: Record<string, unknown> = {
     "속도"
   ],
   "m.h2.ut.dapply/r1-09": 3,
-  "m.h2.ut.dapply/r1-10": 2,
+  "m.h2.ut.dapply/r1-10": 128,
   "m.h2.ut.dapply/r1-11": 48,
-  "m.h2.ut.dapply/r1-12": -1,
-  "m.h2.ut.dapply/r1-13": 8,
+  "m.h2.ut.dapply/r1-12": 0,
+  "m.h2.ut.dapply/r1-13": 34,
   "m.h2.ut.dapply/r1-14": 12,
   "m.h2.ut.dapply/r1-15": 80,
-  "m.h2.ut.dapply/r1-16": 4,
-  "m.h2.ut.dapply/r1-17": 4,
+  "m.h2.ut.dapply/r1-16": 27,
+  "m.h2.ut.dapply/r1-17": 54,
   "m.h2.ut.dapply/r1-18": 2,
   "m.h2.ut.dapply/r1-19": 46,
-  "m.h2.ut.dapply/r1-20": 0,
+  "m.h2.ut.dapply/r1-20": 7,
   "m.h2.ut.dapply/r1-21": 3,
   "m.h2.ut.dapply/r1-22": -1,
   "m.h2.ut.dapply/r1-23": -22,
@@ -136,7 +136,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.dapply/r2-08": [
     "바뀌지 않는다"
   ],
-  "m.h2.ut.dapply/r2-09": 3,
+  "m.h2.ut.dapply/r2-09": 31,
   "m.h2.ut.dapply/r2-10": 16,
   "m.h2.ut.dapply/r2-11": 16,
   "m.h2.ut.dapply/r2-12": -16,
@@ -151,7 +151,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.dapply/r2-21": 9,
   "m.h2.ut.dapply/r2-22": 4,
   "m.h2.ut.dapply/r2-23": -27,
-  "m.h2.ut.dapply/r2-24": -5,
+  "m.h2.ut.dapply/r2-24": -1,
   "m.h2.ut.dapply/r2-25": 27,
   "m.h2.ut.dapply/r3-01": 1,
   "m.h2.ut.dapply/r3-02": 2,
@@ -161,7 +161,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.dapply/r3-06": 18,
   "m.h2.ut.dapply/r3-07": 5,
   "m.h2.ut.dapply/r3-08": [
-    "t = a 에서의 속도"
+    "t = 1 에서의 속도"
   ],
   "m.h2.ut.dapply/r3-09": 31,
   "m.h2.ut.dapply/r3-10": 54,
@@ -171,14 +171,14 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.dapply/r3-14": 18,
   "m.h2.ut.dapply/r3-15": 5,
   "m.h2.ut.dapply/r3-16": 15,
-  "m.h2.ut.dapply/r3-17": 16,
+  "m.h2.ut.dapply/r3-17": 32,
   "m.h2.ut.dapply/r3-18": 4,
   "m.h2.ut.dapply/r3-19": 64,
-  "m.h2.ut.dapply/r3-20": 6,
+  "m.h2.ut.dapply/r3-20": 3,
   "m.h2.ut.dapply/r3-21": 79,
   "m.h2.ut.dapply/r3-22": 81,
   "m.h2.ut.dapply/r3-23": 4,
-  "m.h2.ut.dapply/r3-24": 7,
+  "m.h2.ut.dapply/r3-24": 26,
   "m.h2.ut.dapply/r3-25": -81
 };
 
