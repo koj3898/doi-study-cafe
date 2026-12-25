@@ -358,6 +358,7 @@ npm run build && npx playwright test --trace off   # 화면 코드를 바꿨을 
 | 2026-12-25 | T310 고1 수학(공통수학1) 8단원 경우의 수 (`h1/w08-counting`, 생성기 hm/h1_counting.py) | 병합 (PR 334) |
 | 2026-12-25 | T311 고1 수학(공통수학1) 9단원 행렬 (`h1/w09-matrix`, 생성기 hm/h1_matrix.py) | 병합 (PR 335) |
 | 2026-12-25 | T312 고1 수학(공통수학2) 10단원 평면좌표와 직선 (`h1/w10-coordinates-line`, 생성기 hm/h1_coordline.py) | 병합 (PR 336) |
-| 2026-12-25 | T313 고1 수학(공통수학2) 11단원 원의 방정식과 도형의 이동 (`h1/w11-circle-transform`, 생성기 hm/h1_circle.py) | PR 올림 |
+| 2026-12-25 | T313 고1 수학(공통수학2) 11단원 원의 방정식과 도형의 이동 (`h1/w11-circle-transform`, 생성기 hm/h1_circle.py) | 병합 (PR 337) |
+| 2026-12-25 | T314 고1 수학(공통수학2) 12단원 집합 (`h1/w12-sets`, 생성기 hm/h1_sets.py) | PR 올림 |
 
 > 2026-12-15부터 GitHub Actions 사용량이 다 되어 1월 1일까지 CI 가 돌지 않는다. 보호자 결정("직접 돌려서 병합해")으로 그동안은 Claude 가 lint·typecheck·test:coverage·validate:content·build 를 직접 돌려 통과하면 병합한다(E2E 는 작업 환경에서 브라우저를 받을 수 없어 생략).
