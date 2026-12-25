@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { ChildNav } from "@/components/nav/ChildNav";
 import { LevelBadge } from "@/components/rewards/LevelBadge";
 import { ListenButton } from "@/components/ui/ListenButton";
 import { GIFTED_TIERS, type StageName } from "@/lib/content/types";
 import { stageLabels } from "@/lib/content/stage-labels";
 import { TIER_LABEL } from "@/lib/learn/gifted";
-import { nodeAction, type MapNode } from "@/lib/learn/tools";
+import { findMapNode, nodeAction, type MapNode } from "@/lib/learn/tools";
 import type { ProgressView } from "@/lib/learn/views";
 import { ScopeTabs } from "@/components/nav/ScopeTabs";
 
@@ -158,7 +158,13 @@ function NodeSheet({ node, readOnly, onClose }: { node: MapNode; readOnly: boole
 }
 
 export function ProgressScreen({ view, together = false }: { view: ProgressView; together?: boolean }) {
-  const [open, setOpen] = useState<MapNode | null>(null);
+  // 연 개념은 id 만 기억하고 그림은 늘 지금 받은 view 에서 찾는다 (T339).
+  // 노드 객체를 그대로 기억하면, 학습을 마치고 돌아왔을 때 예전 숙달도·잠금이 그대로 보인다.
+  const [openId, setOpenId] = useState<string | null>(null);
+  const open = openId === null ? null : findMapNode(view.groups, openId);
+  // 이 화면을 떠나면(시트의 시작하기·다른 메뉴) 시트를 닫는다. cacheComponents 는 떠난 화면을 숨겨 두었다가
+  // 돌아올 때 상태 그대로 다시 보여 주므로, 닫지 않으면 돌아왔을 때 학습 전에 열어 둔 시트가 떠 있다 (T339).
+  useLayoutEffect(() => () => setOpenId(null), []);
   const title = view.readOnly ? `${view.nickname}의 진도` : "나의 진도";
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 p-8">
@@ -248,7 +254,7 @@ export function ProgressScreen({ view, together = false }: { view: ProgressView;
                   <li key={n.nodeId} className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => setOpen(n)}
+                      onClick={() => setOpenId(n.nodeId)}
                       aria-label={`${n.title}: ${l.label}`}
                       className={`flex min-h-28 w-full flex-col gap-2 rounded-[var(--radius-card)] border-4 p-4 text-left ${l.card}`}
                     >
@@ -302,7 +308,7 @@ export function ProgressScreen({ view, together = false }: { view: ProgressView;
         </section>
       )}
 
-      {open && <NodeSheet node={open} readOnly={view.readOnly} onClose={() => setOpen(null)} />}
+      {open && <NodeSheet node={open} readOnly={view.readOnly} onClose={() => setOpenId(null)} />}
       {!view.readOnly && <ChildNav current="progress" together={together} />}
     </main>
   );

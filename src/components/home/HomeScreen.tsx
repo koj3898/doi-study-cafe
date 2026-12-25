@@ -46,6 +46,14 @@ export function HomeScreen(props: { data: HomeData; together?: boolean }) {
 function HomeScreenBody({ data, together = false }: { data: HomeData; together?: boolean }) {
   const router = useRouter();
   const [cards, setCards] = useState<HomeCard[]>(data.cards);
+  // 학습을 마치고 홈으로 돌아오면 서버가 새 카드를 보내지만, cacheComponents 는 숨겨 둔 홈의 상태를 그대로 되살린다.
+  // 새 카드가 오면 화면 상태(카드 순서)를 새 카드로 바꿔, 끝낸 개념이 "시작 전"으로 남지 않게 한다 (T339).
+  // 뒤로 가기로 같은 데이터가 돌아오면 아이가 바꾼 순서를 그대로 둔다.
+  const [seen, setSeen] = useState(data.cards);
+  if (seen !== data.cards) {
+    setSeen(data.cards);
+    setCards(data.cards);
+  }
   const [picking, setPicking] = useState(false);
   const drag = useRef<{ from: number; x: number; y: number; moved: boolean } | null>(null);
   const [dragOver, setDragOver] = useState<number | null>(null);

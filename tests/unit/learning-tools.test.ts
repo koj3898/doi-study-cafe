@@ -9,6 +9,7 @@ import {
   buildPracticeView,
   defaultStartStage,
   dueReviews,
+  findMapNode,
   findProblem,
   giftedAfterNode,
   nodeAction,
@@ -217,6 +218,22 @@ describe("개념 지도", () => {
     expect(k).toMatchObject({ status: "learning", stagesDone: 4, deepenDone: true });
     expect(k?.stages.at(-1)).toBe("deepen");
     expect(a).toMatchObject({ status: "locked", deepenDone: false });
+  });
+
+  it("노드 시트는 id 로 지금 받은 지도에서 찾는다: 학습을 마친 뒤 새 지도면 새 숙달도·상태 (T339)", () => {
+    const before = buildConceptMap([], nodes, ["a", "b", "c"], now);
+    const after = buildConceptMap(
+      [p({ nodeId: "a", status: "mastered", mastery: 100, currentStage: "apply", consecutivePasses: 1, lastStudiedAt: "2027-03-10T00:00:00Z" })],
+      nodes,
+      ["a", "b", "c"],
+      now,
+    );
+    expect(findMapNode(before, "a")).toMatchObject({ status: "learning", started: false, mastery: 0 });
+    expect(findMapNode(after, "a")).toMatchObject({ status: "mastered", started: true, mastery: 100 });
+    // 선수를 익혔으니 다음 개념도 열린다
+    expect(findMapNode(before, "b")?.status).toBe("locked");
+    expect(findMapNode(after, "b")?.status).toBe("learning");
+    expect(findMapNode(after, "x")).toBeNull();
   });
 
   it("노드 시트의 큰 버튼", () => {

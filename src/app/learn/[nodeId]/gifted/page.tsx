@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { FreshOnPush } from "@/components/nav/FreshOnPush";
 import { GiftedWithStore } from "@/components/gifted/GiftedWithStore";
 import { loadAllNodes } from "@/lib/content/loader";
 
@@ -23,7 +24,9 @@ export default async function GiftedPage({ params }: PageProps<"/learn/[nodeId]/
   const titles = Object.fromEntries(nodes.map((n) => [n.id, n.title]));
   return (
     <Suspense fallback={<main className="flex flex-1 items-center justify-center text-2xl">불러오는 중…</main>}>
-      <GiftedWithStore node={node} titles={titles} />
+      <FreshOnPush>
+        <GiftedWithStore node={node} titles={titles} />
+      </FreshOnPush>
     </Suspense>
   );
 }
