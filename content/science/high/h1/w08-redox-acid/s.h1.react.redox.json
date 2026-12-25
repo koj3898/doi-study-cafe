@@ -1,0 +1,1461 @@
+{
+  "id": "s.h1.react.redox",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h1",
+  "domain": "matter",
+  "title": "산화와 환원",
+  "summary": "물질이 산소를 얻거나 전자를 잃는 반응을 산화, 산소를 잃거나 전자를 얻는 반응을 환원이라고 해. 한 물질이 산화되면 다른 물질은 반드시 환원되므로 산화와 환원은 동시에 일어나. 광합성과 세포 호흡, 화석 연료의 연소, 철의 제련은 모두 인류와 자연의 역사를 바꾼 산화·환원 반응이야.",
+  "prerequisites": [
+    "s.h1.evol.diversity",
+    "s.m3.react.change",
+    "s.m2.matter.ion"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**산소의 이동으로 본 산화·환원**\n\n- **산화**: 물질이 **산소를 얻는** 반응(마그네슘이 타서 산화 마그네슘이 됨)\n- **환원**: 물질이 **산소를 잃는** 반응(산화 구리가 탄소와 반응해 구리가 됨)\n\n2CuO + C → 2Cu + CO₂에서 산화 구리는 산소를 잃어 환원되고, 탄소는 산소를 얻어 산화돼. 이처럼 **산화와 환원은 항상 동시에** 일어나."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "마그네슘의 연소. 첫 장면은 회색 마그네슘 리본, 둘째 장면은 밝은 빛을 내며 타는 모습, 셋째 장면은 흰색 산화 마그네슘이 남은 모습이다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 200,
+                "w": 200,
+                "h": 20,
+                "fill": "line",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 190,
+                "x2": 330,
+                "y2": 190,
+                "stroke": "rock",
+                "width": 6,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 150,
+                "r": 40,
+                "fill": "light",
+                "stroke": "fire",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 190,
+                "x2": 330,
+                "y2": 190,
+                "stroke": "white",
+                "width": 8,
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "마그네슘 리본",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "산소와 결합하며 밝은 빛",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "흰색 산화 마그네슘",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 260,
+                "text": "마그네슘이 산소를 얻음: 산화",
+                "size": 19,
+                "color": "ink-soft"
+              }
+            ],
+            "frames": [
+              "처음",
+              "연소",
+              "나중"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "물질이 산소를 얻는 반응은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "산화",
+              "환원",
+              "중화"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "마그네슘이 타는 반응"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "rx-o-gain"
+            },
+            {
+              "value": 2,
+              "misconception": "rx-o-gain"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "2CuO + C → 2Cu + CO₂에서 환원되는 물질은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "탄소",
+              "산화 구리",
+              "이산화 탄소"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "산소를 잃은 물질"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rx-which"
+            },
+            {
+              "value": 2,
+              "misconception": "rx-which"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "산화와 환원이 동시에 일어나는 까닭으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "산화가 끝난 뒤에 환원이 시작되기 때문에",
+              "산화와 환원은 같은 뜻이기 때문에",
+              "한 물질이 잃은 산소(전자)를 다른 물질이 얻기 때문에"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "주고받는 관계"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rx-simul"
+            },
+            {
+              "value": 1,
+              "misconception": "rx-simul"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**전자의 이동으로 본 산화·환원**: 산소가 없는 반응도 전자로 설명할 수 있어.\n\n- **산화**: 전자를 **잃는** 반응\n- **환원**: 전자를 **얻는** 반응\n\n아연판을 푸른색 황산 구리(Ⅱ) 수용액에 넣으면 아연(Zn)은 전자 2개를 잃고 아연 이온(Zn²⁺)이 되어 녹아 들어가고(산화), 구리 이온(Cu²⁺)은 그 전자 2개를 얻어 붉은 구리(Cu)로 석출돼(환원). 구리 이온이 줄어 용액의 푸른색이 옅어져."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "아연판과 황산 구리 수용액. 첫 장면은 푸른 용액에 아연판이 담긴 모습, 둘째 장면은 아연판 표면에 붉은 구리가 붙고 용액 색이 옅어진 모습이다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 150,
+                "y": 80,
+                "w": 180,
+                "h": 170,
+                "fill": "sky",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 150,
+                "y": 80,
+                "w": 180,
+                "h": 170,
+                "fill": "water",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 225,
+                "y": 40,
+                "w": 30,
+                "h": 180,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "아연판",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 222,
+                "cy": 120,
+                "r": 5,
+                "fill": "soil",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 258,
+                "cy": 150,
+                "r": 5,
+                "fill": "soil",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 222,
+                "cy": 180,
+                "r": 5,
+                "fill": "soil",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 258,
+                "cy": 100,
+                "r": 5,
+                "fill": "soil",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 222,
+                "cy": 200,
+                "r": 5,
+                "fill": "soil",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 275,
+                "text": "푸른 용액: 구리 이온 많음",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 275,
+                "text": "구리가 붙고 푸른색이 옅어짐",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "처음",
+              "나중"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "아연판을 황산 구리(Ⅱ) 수용액에 넣었을 때 전자를 잃는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "아연",
+              "구리 이온",
+              "황산 이온"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "녹아 들어가는 쪽"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "rx-electron"
+            },
+            {
+              "value": 2,
+              "misconception": "rx-electron"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "위 반응에서 용액의 푸른색이 옅어지는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "아연 이온이 푸른색이라서",
+              "구리 이온이 전자를 얻어 구리로 석출되어 줄어들어서",
+              "물이 증발해서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "푸른색을 내는 이온"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rx-color"
+            },
+            {
+              "value": 2,
+              "misconception": "rx-color"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "산소를 주고받지 않는 반응도 산화·환원이라고 할 수 있는 까닭을 아연과 구리 이온의 반응으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "전자를 잃고 얻는다고 썼나요?",
+              "산화와 환원이 동시에 일어난다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 역사를 바꾼 산화·환원**\n\n- **광합성**: 이산화 탄소가 산소를 잃고 포도당이 됨(이산화 탄소 환원), 물은 산소 기체를 내놓음\n- **세포 호흡·화석 연료 연소**: 포도당·메테인 같은 연료가 산소와 결합(산화)하며 에너지를 냄\n- **철의 제련**: 용광로에서 산화 철(Fe₂O₃)이 코크스에서 생긴 일산화 탄소에게 산소를 빼앗겨 철로 환원됨"
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "용광로. 위로 철광석과 코크스를 넣고, 위에서 이산화 탄소가 빠져나가며, 아래에서 녹은 철이 흘러나온다.",
+            "shapes": [
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    180,
+                    260
+                  ],
+                  [
+                    300,
+                    260
+                  ],
+                  [
+                    280,
+                    60
+                  ],
+                  [
+                    200,
+                    60
+                  ]
+                ],
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 200,
+                "r": 30,
+                "fill": "fire",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 14,
+                "y": 35,
+                "w": 163,
+                "h": 31,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 95,
+                "y": 50,
+                "text": "철광석(Fe₂O₃)",
+                "size": 19,
+                "anchor": "middle",
+                "bold": false
+              },
+              {
+                "kind": "line",
+                "x1": 110,
+                "y1": 62,
+                "x2": 200,
+                "y2": 80,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 28,
+                "y": 105,
+                "w": 104,
+                "h": 31,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 120,
+                "text": "코크스(C)",
+                "size": 19,
+                "anchor": "middle",
+                "bold": false
+              },
+              {
+                "kind": "line",
+                "x1": 125,
+                "y1": 120,
+                "x2": 205,
+                "y2": 120,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 340,
+                "y": 75,
+                "w": 121,
+                "h": 31,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 90,
+                "text": "이산화 탄소",
+                "size": 19,
+                "anchor": "middle",
+                "bold": false
+              },
+              {
+                "kind": "line",
+                "x1": 280,
+                "y1": 75,
+                "x2": 345,
+                "y2": 90,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 358,
+                "y": 225,
+                "w": 83,
+                "h": 31,
+                "fill": "heat",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 240,
+                "text": "녹은 철",
+                "size": 19,
+                "anchor": "middle",
+                "bold": false
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 245,
+                "x2": 360,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "산화 철이 산소를 잃음: 환원",
+                "size": 19,
+                "color": "ink-soft"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "철의 제련에서 산화 철에 일어나는 반응은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "산소를 얻는 산화",
+              "중화",
+              "산소를 잃는 환원"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "철광석에서 철을 얻음"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rx-which"
+            },
+            {
+              "value": 1,
+              "misconception": "rx-which"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "광합성에서 환원되는 물질은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "이산화 탄소",
+              "산소",
+              "포도당"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "산소를 잃는 물질"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "rx-which"
+            },
+            {
+              "value": 2,
+              "misconception": "rx-which"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "화석 연료의 연소와 세포 호흡의 공통점은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "연료가 환원되며 에너지를 흡수한다",
+              "연료가 산화되며 에너지를 낸다",
+              "산소가 만들어진다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "연료와 산소의 결합"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rx-o-gain"
+            },
+            {
+              "value": 2,
+              "misconception": "rx-o-gain"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 생활 속 산화·환원과 철의 양**: 철이 녹스는 것, 사과 단면이 갈색으로 변하는 것, 손난로가 따뜻해지는 것은 모두 산화야. 철의 제련에서 Fe₂O₃(질량 160) 하나에서는 철 원자 2개(질량 56 × 2 = 112)를 얻어. 그래서 산화 철 160 g에서 철 112 g을 얻을 수 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "원자의 상대적 질량",
+            "headers": [
+              "원소",
+              "상대적 질량"
+            ],
+            "rows": [
+              [
+                "철 (Fe)",
+                "56"
+              ],
+              [
+                "산소 (O)",
+                "16"
+              ],
+              [
+                "탄소 (C)",
+                "12"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "녹슨 철과 갈변한 사과. 왼쪽은 붉은 녹이 핀 못, 오른쪽은 단면이 갈색으로 변한 사과다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 80,
+                "w": 30,
+                "h": 150,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 70,
+                "w": 70,
+                "h": 15,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 70,
+                "cy": 120,
+                "r": 7,
+                "fill": "soil",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 82,
+                "cy": 160,
+                "r": 7,
+                "fill": "soil",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 68,
+                "cy": 200,
+                "r": 7,
+                "fill": "soil",
+                "stroke": "none"
+              },
+              {
+                "kind": "text",
+                "x": 75,
+                "y": 260,
+                "text": "녹슨 못",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 330,
+                "cy": 150,
+                "r": 70,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 330,
+                "cy": 150,
+                "rx": 50,
+                "ry": 55,
+                "fill": "soil",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 260,
+                "text": "갈변한 사과",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "Fe₂O₃ 하나의 상대적 질량은 얼마일까? (Fe 56, O 16)",
+          "answer": {
+            "kind": "number",
+            "value": 160
+          },
+          "hints": [
+            "철 2개 + 산소 3개",
+            "112 + 48"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 72,
+              "misconception": "rx-mass"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "산화 철(Fe₂O₃) 160 g을 모두 환원하면 철을 몇 g 얻을 수 있을까? (Fe 56, O 16)",
+          "answer": {
+            "kind": "number",
+            "value": 112
+          },
+          "hints": [
+            "Fe₂O₃ 하나에 철 2개",
+            "56 × 2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 56,
+              "misconception": "rx-mass"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "산화 철(Fe₂O₃)에서 철이 차지하는 질량은 전체의 몇 %일까? (Fe 56, O 16)",
+          "answer": {
+            "kind": "number",
+            "value": 70
+          },
+          "hints": [
+            "112 ÷ 160 × 100"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 56,
+              "misconception": "rx-mass"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "철이 녹스는 것을 늦추려고 페인트를 칠하는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "철을 환원시키려고",
+              "철을 무겁게 하려고",
+              "철이 산소와 물에 닿지 않게 하려고"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "녹은 산화"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rx-o-gain"
+            },
+            {
+              "value": 1,
+              "misconception": "rx-o-gain"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "깎은 사과에 레몬즙을 뿌리면 갈변이 늦어지는 까닭으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "레몬즙의 비타민 C가 대신 산화되어 사과의 산화를 막아서",
+              "레몬즙이 사과를 산화시켜서",
+              "레몬즙이 사과를 차갑게 해서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "누가 대신 산화될까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "rx-simul"
+            },
+            {
+              "value": 2,
+              "misconception": "rx-simul"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "집 안에서 일어나는 산화·환원 반응을 다섯 가지 찾아 산화되는 물질과 환원되는 물질을 표로 정리해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "산화와 환원을 짝지어 썼나요?",
+              "산소나 전자의 이동을 근거로 들었나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "철을 녹슬지 않게 지키는 방법을 새로 하나 고안하고 그 원리를 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "산소나 물을 막는 원리를 썼나요?",
+              "실제로 만들 수 있는 방법인가요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 금속마다 전자를 잃는 정도(반응성)가 달라. 반응성이 큰 금속은 반응성이 작은 금속의 이온에게 전자를 주고 자신은 이온이 돼. K > Ca > Na > Mg > Al > Zn > Fe > … > Cu > Ag > Au 순서라서, 아연은 구리 이온과 반응하지만 구리는 아연 이온과 반응하지 않아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "금속의 반응성 순서. 왼쪽 칼륨부터 오른쪽 금까지 금속 이름이 화살표 위에 늘어서 있고, 왼쪽으로 갈수록 전자를 잘 잃는다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 150,
+                "x2": 450,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "start"
+              },
+              {
+                "kind": "text",
+                "x": 45,
+                "y": 130,
+                "text": "K",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 97,
+                "y": 130,
+                "text": "Na",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 149,
+                "y": 130,
+                "text": "Mg",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 201,
+                "y": 130,
+                "text": "Al",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 253,
+                "y": 130,
+                "text": "Zn",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 305,
+                "y": 130,
+                "text": "Fe",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 357,
+                "y": 130,
+                "text": "Cu",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 409,
+                "y": 130,
+                "text": "Ag",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 461,
+                "y": 130,
+                "text": "Au",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 200,
+                "text": "← 전자를 잘 잃음 (반응성 큼)",
+                "size": 19,
+                "color": "heat"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "구리판을 질산 은 수용액에 넣으면 일어나는 일은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "아무 반응도 없다",
+              "구리가 산화되고 은이 석출된다",
+              "은이 산화되고 구리가 석출된다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "반응성: 구리 > 은"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rx-activity"
+            },
+            {
+              "value": 2,
+              "misconception": "rx-activity"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "구리판을 황산 아연 수용액에 넣으면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "아연이 석출된다",
+              "구리가 모두 녹는다",
+              "반응이 일어나지 않는다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "반응성: 아연 > 구리"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rx-activity"
+            },
+            {
+              "value": 1,
+              "misconception": "rx-activity"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "불을 다스린 사람들, 철기 시대",
+      "md": "사람들은 오래전부터 구리와 주석을 녹여 청동을 만들었지만, 철은 더 높은 온도에서 숯(탄소)으로 산소를 빼앗아야 얻을 수 있었어. 약 3000여 년 전부터 철을 다루는 기술이 널리 퍼지면서 단단한 농기구와 무기를 만들 수 있게 되었고, 이 시기를 철기 시대라고 불러.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "rx-o-gain",
+      "description": "산소를 얻는 것과 잃는 것을 산화·환원과 거꾸로 연결함",
+      "hint": "산소를 얻으면 산화, 잃으면 환원임을 연소 예로 확인하게 한다."
+    },
+    {
+      "id": "rx-which",
+      "description": "반응식에서 산화되는 물질과 환원되는 물질을 혼동함",
+      "hint": "반응 전후 각 물질의 산소가 늘었는지 줄었는지 비교하게 한다."
+    },
+    {
+      "id": "rx-simul",
+      "description": "산화와 환원이 따로 일어난다고 생각함",
+      "hint": "한 물질이 잃은 산소나 전자를 다른 물질이 얻으므로 동시에 일어난다는 것을 확인하게 한다."
+    },
+    {
+      "id": "rx-electron",
+      "description": "전자를 잃는 것과 얻는 것을 산화·환원과 거꾸로 연결함",
+      "hint": "전자를 잃으면 산화, 얻으면 환원임을 아연·구리 반응으로 확인하게 한다."
+    },
+    {
+      "id": "rx-color",
+      "description": "용액 색 변화의 원인을 모름",
+      "hint": "푸른색은 구리 이온 때문이고, 구리 이온이 줄면 색이 옅어진다는 것을 확인하게 한다."
+    },
+    {
+      "id": "rx-mass",
+      "description": "화학식으로 질량을 계산할 때 원자 수를 곱하지 않음",
+      "hint": "Fe₂O₃는 철 2개, 산소 3개이므로 각각 원자 수를 곱해 더하게 한다."
+    },
+    {
+      "id": "rx-activity",
+      "description": "금속의 반응성으로 반응 여부를 예측하지 못함",
+      "hint": "반응성이 큰 금속이 작은 금속의 이온에게 전자를 준다는 것을 순서표로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **산화·환원 판단**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "전자를 얻는 반응은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "환원",
+                "산화",
+                "연소"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "전자를 잃으면 산화",
+              "전자를 얻으면?",
+              "환원"
+            ],
+            "solution": "**환원**이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "숯이 타서 이산화 탄소가 될 때 탄소에 일어나는 반응은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "환원",
+                "산화",
+                "중화"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "C + O₂ → CO₂",
+              "탄소가 산소를 얻음",
+              "산화"
+            ],
+            "solution": "탄소가 산소를 얻으니 **산화**야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "아연 원자 1개가 아연 이온(Zn²⁺)이 될 때 잃는 전자는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "Zn²⁺의 2+",
+              "전자 2개를 잃음",
+              "2"
+            ],
+            "solution": "**2**개야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **반응 해석**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "CuO + H₂ → Cu + H₂O에서 산화되는 물질은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "산화 구리",
+                "구리",
+                "수소"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "H₂ → H₂O",
+              "수소가 산소를 얻음",
+              "수소가 산화"
+            ],
+            "solution": "산소를 얻은 **수소**가 산화돼."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "산화 구리(CuO)의 상대적 질량은 얼마일까? (Cu 64, O 16)",
+            "answer": {
+              "kind": "number",
+              "value": 80
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "CuO = Cu 1 + O 1",
+              "64 + 16",
+              "80"
+            ],
+            "solution": "64 + 16 = **80**이야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "마그네슘 리본을 묽은 염산에 넣으면 수소 기체가 발생해. 마그네슘에 일어나는 반응은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "전자를 잃는 산화",
+                "전자를 얻는 환원",
+                "산소를 잃는 환원"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "Mg → Mg²⁺",
+              "전자를 잃음",
+              "산화"
+            ],
+            "solution": "마그네슘은 **전자를 잃는 산화**가 일어나."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **양 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "산화 구리(CuO) 80 g을 모두 환원하면 구리를 몇 g 얻을 수 있을까? (Cu 64, O 16)",
+            "answer": {
+              "kind": "number",
+              "value": 64
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "CuO 80 g 안의 구리",
+              "64 g",
+              "모두 얻으면 64 g"
+            ],
+            "solution": "CuO 80 g 가운데 구리가 **64** g이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "산화 철(Fe₂O₃) 320 g을 모두 환원하면 철을 몇 g 얻을 수 있을까? (Fe 56, O 16)",
+            "answer": {
+              "kind": "number",
+              "value": 224
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "160 g에서 112 g",
+              "320 g은 2배",
+              "112 × 2"
+            ],
+            "solution": "112 × 2 = **224** g이야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "구리 이온 3개가 모두 구리로 석출되려면 아연 원자가 몇 개 반응해야 할까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "6개",
+                "3개",
+                "2개"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "Cu²⁺ 1개는 전자 2개 필요",
+              "Zn 1개는 전자 2개를 줌",
+              "1 : 1"
+            ],
+            "solution": "아연 1개가 구리 이온 1개에 전자 2개를 주니 **3개**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
