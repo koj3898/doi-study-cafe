@@ -1,0 +1,649 @@
+{
+  "id": "m.h1.cplx.calc",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "number-operation",
+  "title": "복소수의 사칙연산",
+  "summary": "복소수의 덧셈·뺄셈은 실수부분끼리, 허수부분끼리 계산한다. 곱셈은 다항식처럼 전개하고 i² = −1 로 바꾼다. 나눗셈은 분모의 켤레복소수를 분모·분자에 곱해 분모를 실수로 만든다. i 의 거듭제곱은 i, −1, −i, 1 이 4개씩 되풀이된다.",
+  "prerequisites": [
+    "m.h1.cplx.meaning",
+    "m.h1.poly.multiply"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "i 를 문자처럼 생각해서 계산하고, 마지막에 $i^2$을 −1 로 바꿔. (a + bi) + (c + di) = (a + c) + (b + d)i, (a + bi)(c + di) = (ac − bd) + (ad + bc)i."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$(3 + 2i) + (1 - 5i)$를 a + bi 꼴로 나타낼 때 b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          },
+          "hints": [
+            "허수부분끼리: 2 + (−5)."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$(2 + 3i)(1 - i)$를 a + bi 꼴로 나타낼 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "전개: 2 − 2i + 3i − 3i².",
+            "−3i² = +3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -1,
+              "misconception": "hm-cplx-i2-sign"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$i^{10}$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "i⁴ = 1 이라 i¹⁰ = i⁸ × i².",
+            "i² = −1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-cplx-power-cycle"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**나눗셈**: 분모가 c + di 이면 분모와 분자에 켤레 c − di 를 곱해. (c + di)(c − di) = $c^2 + d^2$ 이 실수라서 a + bi 꼴로 정리할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$\\frac{5}{2+i}$를 a + bi 꼴로 나타낼 때 a − b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "분모·분자에 2 − i 를 곱해.",
+            "5(2 − i) ÷ 5 = 2 − i."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "$\\frac{3+i}{1-i}$를 a + bi 꼴로 나타낼 때 b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "분모·분자에 1 + i 를 곱해.",
+            "(3 + i)(1 + i) = 3 + 4i + i² = 2 + 4i, 분모 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -1,
+              "misconception": "hm-cplx-div-conj"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "복소수의 나눗셈에서 분모의 켤레복소수를 곱하는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "(c + di)(c − di) = c² + d² 이 실수라고 했나요?",
+              "분모가 실수가 되면 a + bi 꼴로 나눌 수 있다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "전기 회로에서 두 부품을 이어 붙이면 복소수 임피던스를 더하거나 곱하고 나눠 전체 값을 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "임피던스가 3 + 4i 인 부품과 1 − 2i 인 부품을 한 줄로 이으면 전체 임피던스는 두 수의 합이야. 합의 실수부분은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "실수부분끼리 3 + 1."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "좌표평면의 점을 복소수로 보면, 어떤 수에 i 를 곱하면 원점을 중심으로 90° 돌린 점이 돼. 3 + 2i 에 i 를 곱한 수의 실수부분은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "(3 + 2i)i = 3i + 2i².",
+            "2i² = −2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "hm-cplx-i2-sign"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "회전 장치가 버튼을 한 번 누를 때마다 복소수에 i 를 곱해. 1 에서 시작해 버튼을 27 번 누르면 어떤 수가 될까? 그 수의 허수부분을 구해 봐.",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "i²⁷ = i²⁴ × i³.",
+            "i³ = −i."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-cplx-power-cycle"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "복잡한 식은 먼저 a + bi 꼴로 정리한 다음, 서로 같을 조건을 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$(1 + i)^2$을 a + bi 꼴로 나타낼 때 b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "1 + 2i + i².",
+            "i² = −1."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$(1 + i)^{10}$을 a + bi 꼴로 나타낼 때 b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 32
+          },
+          "hints": [
+            "(1 + i)² = 2i.",
+            "(2i)⁵ = 32i⁵."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "실수 x, y 에 대하여 $(x + yi)(2 - i)$ = $7 - i$일 때 x + y 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "x + yi = (7 − i) ÷ (2 − i).",
+            "분모·분자에 2 + i: (7 − i)(2 + i) = 15 + 5i, 분모 5."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "$i + i^2 + i^3 + \\cdots + i^{102}$을 a + bi 꼴로 나타낼 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0
+          },
+          "hints": [
+            "i + i² + i³ + i⁴ = 0, 네 개씩 지워져.",
+            "102 = 4 × 25 + 2, 남는 것은 i + i²."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "z = 1 + 2i 일 때 $z^2 - 2z + 5$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0
+          },
+          "hints": [
+            "z − 1 = 2i 의 양변을 제곱하면 z² − 2z + 1 = −4.",
+            "z² − 2z + 5 = −4 + 4."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$\\frac{1+i}{1-i} = i$ 처럼 자주 나오는 값을 기억하면 큰 거듭제곱도 쉽게 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$\\left(\\frac{1+i}{1-i}\\right)^{2026}$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "(1 + i)/(1 − i) = i.",
+            "i²⁰²⁶ = i² (2026 = 4 × 506 + 2)."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$\\omega = \\frac{-1 + \\sqrt{3}i}{2}$일 때 $\\omega^3$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "ω² 을 먼저 계산: (1 − 2√3 i − 3)/4.",
+            "ω² = (−1 − √3 i)/2, ω³ = ω × ω²."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **계산 연습**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$(2 - i)^2$을 a + bi 꼴로 나타낼 때 a + b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "4 − 4i + i².",
+              "3 − 4i.",
+              "(a − b)² 공식으로 전개해.",
+              "i² = −1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "(2 − i)² = 3 − 4i 이므로 **−1**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$\\frac{10}{3-i}$을 a + bi 꼴로 나타낼 때 b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "분모·분자에 3 + i.",
+              "분모 (3 − i)(3 + i) = 10.",
+              "분자 10(3 + i) 를 10 으로 나눠."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "10(3 + i) ÷ 10 = 3 + i 이므로 b = **1**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$i^{2026}$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "2026 을 4 로 나눈 나머지.",
+              "i⁴ = 1 이라 지수를 4 로 나눈 나머지만 봐.",
+              "나머지 2 이면 i²."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "2026 = 4 × 506 + 2 이므로 i² = **−1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **식의 값**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "z = 2 + i 일 때 $z^2 - 4z + 5$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0
+            },
+            "hints": [
+              "z − 2 = i 를 제곱해.",
+              "(z − 2)² = i² = −1.",
+              "z² − 4z + 4 = −1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "z² − 4z + 4 = −1 이므로 z² − 4z + 5 = **0**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$(1 - i)^8$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "(1 − i)² = −2i.",
+              "(−2i)⁴.",
+              "(−2i)² = −4, 다시 제곱하면 16."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "(−2i)⁴ = 16i⁴ = **16**."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "z = 3 + 4i 일 때 $\\frac{z}{\\overline{z}} + \\frac{\\overline{z}}{z}$의 값을 분수로 나타내 봐.",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                -14,
+                25
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "통분하면 (z² + z̄²) ÷ (z z̄).",
+              "z z̄ = 25, z² + z̄² = 2 × (9 − 16).",
+              "z² = −7 + 24i, z̄² = −7 − 24i."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "(z² + z̄²) ÷ zz̄ = −14 ÷ 25 = **−14/25**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **되풀이되는 값**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$1 + i + i^2 + \\cdots + i^{2026}$의 허수부분은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "네 개씩 묶으면 0.",
+              "2027 개 = 4 × 506 + 3, 남는 것 1 + i + i².",
+              "1 + i + i² = i."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "남는 1 + i + i² = i 이므로 허수부분 **1**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$\\left(\\frac{1-i}{\\sqrt{2}}\\right)^{8}$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "제곱하면 (1 − 2i + i²)/2 = −i.",
+              "(−i)⁴.",
+              "(−i)² = −1, (−1)² = 1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "(−i)⁴ = **1**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "$\\omega = \\frac{-1 + \\sqrt{3}i}{2}$일 때 $\\omega^2 + \\omega + 1$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0
+            },
+            "hints": [
+              "2ω + 1 = √3 i 의 양변을 제곱해.",
+              "4ω² + 4ω + 1 = −3.",
+              "양변을 4 로 나눠."
+            ],
+            "tags": [
+              "proof"
+            ],
+            "solution": "4ω² + 4ω + 1 = −3 에서 ω² + ω + 1 = **0**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "자연수 n 에 대하여 $(1 + i)^n$이 실수가 되게 하는 100 이하의 자연수 n 은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 25
+            },
+            "hints": [
+              "(1 + i)² = 2i 이니 n 이 짝수면 (2i)^(n/2).",
+              "(2i)^m 이 실수려면 m 이 짝수.",
+              "n 이 홀수면 허수부분이 남아."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "n 이 4 의 배수일 때만 실수야. 100 이하 4 의 배수는 **25**개."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "$\\omega^2 + \\omega + 1 = 0$일 때 $\\omega^{100} + \\omega^{101} + \\omega^{102}$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0
+            },
+            "hints": [
+              "ω³ − 1 = (ω − 1)(ω² + ω + 1) = 0 이라 ω³ = 1.",
+              "ω¹⁰⁰(1 + ω + ω²).",
+              "ω² + ω + 1 = 0 이 주어졌어."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "ω¹⁰⁰(1 + ω + ω²) = ω¹⁰⁰ × 0 = **0**."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "z = $\\frac{1+i}{\\sqrt{2}}$일 때 $z^n = 1$이 되는 가장 작은 자연수 n 은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "z² = (1 + 2i + i²)/2 = i.",
+              "i⁴ = 1.",
+              "z⁴ = i² = −1.",
+              "z⁸ = 1."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "z² = i, z⁸ = i⁴ = 1 이고 그보다 작은 n 에서는 1 이 아니므로 **8**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "사진 압축 속 복소수",
+      "md": "스마트폰이 사진이나 음악 파일을 작게 줄일 때, 신호를 여러 진동으로 나누는 계산을 해. 이 계산은 복소수의 곱셈과 덧셈으로 이루어져 있어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "i 를 곱하는 로봇",
+      "md": "로봇이 좌표평면 위 점 1 에서 출발해 명령마다 i 를 곱해. 오른쪽 → 위 → 왼쪽 → 아래 순서로 도는 걸 그려 봐. 100 번째 명령 뒤에는 어디에 있을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-cplx-i2-sign",
+      "description": "i² 을 1 로 계산하거나 −i² 의 부호를 잘못 바꿈",
+      "hint": "i² = −1 을 대입한 줄을 따로 쓰게 한다."
+    },
+    {
+      "id": "hm-cplx-power-cycle",
+      "description": "i 의 거듭제곱 주기를 잘못 세어 지수를 4 로 나눈 나머지를 틀림",
+      "hint": "i, −1, −i, 1 을 표로 쓰고 나머지에 맞는 칸을 고르게 한다."
+    },
+    {
+      "id": "hm-cplx-div-conj",
+      "description": "나눗셈에서 분모의 켤레가 아닌 같은 수를 곱함",
+      "hint": "(1 − i)(1 − i) 와 (1 − i)(1 + i) 를 비교해 실수가 되는 쪽을 찾게 한다."
+    }
+  ]
+}

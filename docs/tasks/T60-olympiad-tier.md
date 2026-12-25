@@ -89,6 +89,7 @@ T11 의 3층 위에 4층을 하나 더 둔다.
 | 중3 | 8 상관관계 | m.m3.corr.interpret |
 | 고1 | 1 다항식의 연산 | m.h1.poly.divide |
 | 고1 | 2 나머지정리와 인수분해 | m.h1.poly.factor |
+| 고1 | 3 복소수 | m.h1.cplx.calc |
 
 - 중2·중3 17개 단원은 T260(2026-12-17)에서 같은 방식으로 추가했다.
 - 고등 수학 단원(T303~, `docs/curriculum/h-math-sequence.md`)도 단원마다 한 노드에 4층을 두고 이 표에 한 줄씩 더한다.

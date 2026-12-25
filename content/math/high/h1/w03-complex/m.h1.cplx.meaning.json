@@ -1,0 +1,591 @@
+{
+  "id": "m.h1.cplx.meaning",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "number-operation",
+  "title": "복소수의 뜻과 서로 같을 조건",
+  "summary": "제곱해서 −1 이 되는 수를 i 라 하고, 실수 a, b 로 a + bi 꼴로 나타낸 수를 복소수라 한다. a 는 실수부분, b 는 허수부분이다. b ≠ 0 이면 허수, a = 0 이고 b ≠ 0 이면 순허수다. 두 복소수는 실수부분과 허수부분이 각각 같을 때 서로 같다. a + bi 의 켤레복소수는 a − bi 다.",
+  "prerequisites": [
+    "m.h1.poly.factor",
+    "m.m3.root.real"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "제곱해서 −1 이 되는 새로운 수를 **i** 라고 해: $i^2 = -1$. 실수 a, b 에 대해 **a + bi** 꼴의 수를 **복소수**라 하고, a 를 **실수부분**, b 를 **허수부분**이라고 해. b = 0 이면 실수, b ≠ 0 이면 **허수**야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "복소수 $3 - 5i$의 허수부분은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -5,
+            "signed": true
+          },
+          "hints": [
+            "a + bi 꼴에서 b 를 찾아.",
+            "3 + (−5)i."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "hm-cplx-im-sign"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "다음 중 허수인 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$\\sqrt{5}$",
+              "$2 + \\sqrt{3}i$",
+              "$-7$",
+              "$i^2$"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "허수부분이 0 이 아닌 수가 허수야.",
+            "$i^2 = -1$ 은 실수."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "hm-cplx-i2-real"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "복소수 $4i - 6$의 실수부분과 허수부분의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "a + bi 꼴로 고쳐 써: −6 + 4i.",
+            "−6 + 4."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**서로 같을 조건**: 실수 a, b, c, d 에 대해 a + bi = c + di 이면 a = c, b = d. 특히 a + bi = 0 이면 a = 0, b = 0. **켤레복소수**: a + bi 의 켤레는 $\\overline{a + bi} = a - bi$ 야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "실수 x, y 에 대하여 $(x + 2) + (y - 3)i$ = $5 + 4i$일 때 x + y 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "실수부분끼리: x + 2 = 5.",
+            "허수부분끼리: y − 3 = 4."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "복소수 z = $-2 + 7i$의 켤레복소수를 a + bi 라 할 때 b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -7,
+            "signed": true
+          },
+          "hints": [
+            "허수부분의 부호만 바꿔."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 7,
+              "misconception": "hm-cplx-conj-both"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "실수 a, b 에 대해 a + bi = 0 이면 a = 0, b = 0 이어야 하는 까닭을 설명해 봐. (b ≠ 0 이라고 가정하면 어떻게 되는지 생각해.)",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "b ≠ 0 이면 i = −a/b 로 실수가 된다고 했나요?",
+              "i 는 제곱하면 −1 이라 실수가 될 수 없다고 했나요?",
+              "그래서 b = 0, 다시 a = 0 이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "전기 회로나 신호를 다룰 때 크기와 위상을 한꺼번에 나타내려고 복소수를 써. 두 값을 한 쌍으로 다룬다고 생각하면 쉬워."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "전기 공학에서는 저항 3 과 리액턴스 4 를 한 수 3 + 4i 로 나타내. 저항 5, 리액턴스 −2 인 회로를 a + bi 로 나타낼 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "저항이 실수부분, 리액턴스가 허수부분.",
+            "5 + (−2)i."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "좌표평면의 점 (a, b) 를 복소수 a + bi 로 나타내기로 했어. 점 (−3, 2) 를 나타내는 복소수의 켤레복소수가 가리키는 점의 y 좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "켤레는 허수부분의 부호를 바꿔.",
+            "−3 − 2i 는 점 (−3, −2)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "hm-cplx-conj-both"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "두 신호를 복소수 2 + 3i 와 x + yi 로 나타냈더니 같은 신호였어. 실수 x, y 에 대해 xy 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "실수부분 x = 2, 허수부분 y = 3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "미지수가 들어간 복소수가 실수·순허수·0 이 될 조건은 실수부분과 허수부분의 조건으로 바꿔."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "복소수 $(a^2 - 4) + (a + 2)i$가 순허수일 때 실수 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "순허수: 실수부분 = 0, 허수부분 ≠ 0.",
+            "a² − 4 = 0 에서 a = ±2, 그중 a + 2 ≠ 0."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -2,
+              "misconception": "hm-cplx-pure-zero"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "복소수 $(a - 3) + (a^2 - 9)i$가 실수일 때 실수 a 의 값을 모두 더하면 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0
+          },
+          "hints": [
+            "실수: 허수부분 = 0.",
+            "a² − 9 = 0 에서 a = 3, −3."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "실수 x, y 에 대하여 $(x + y) + (x - y)i$ = $6 + 2i$일 때 xy 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "x + y = 6, x − y = 2.",
+            "x = 4, y = 2."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "z = 3 − 2i 일 때 z + $\\overline{z}$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "$\\overline{z}$ = 3 + 2i.",
+            "허수부분끼리 지워져."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "실수 x, y 에 대하여 $(2x - 1) + (3y + 6)i$ = 0 일 때 2x + y 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "실수부분 2x − 1 = 0, 허수부분 3y + 6 = 0."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "켤레복소수끼리 더하면 실수, 빼면 순허수(또는 0)가 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "z = a + bi (a, b 는 실수)에 대하여 z − $\\overline{z}$ = 8i 이고 z + $\\overline{z}$ = −4 일 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "z + z̄ = 2a, z − z̄ = 2bi.",
+            "a = −2, b = 4."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "복소수 $(k^2 - k - 6) + (k^2 - 9)i$가 0 이 아닌 실수일 때 실수 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          },
+          "hints": [
+            "허수부분 k² − 9 = 0 에서 k = ±3.",
+            "실수부분이 0 이 아니어야 해: k = 3 이면 9 − 3 − 6 = 0."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **조건 맞추기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "실수 x, y 에 대하여 $(x + 2y) + (2x - y)i$ = $4 + 3i$일 때 x + y 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "x + 2y = 4, 2x − y = 3.",
+              "두 식을 연립해.",
+              "첫 식 × 2 − 둘째 식: 5y = 5."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x = 2, y = 1 이므로 **3**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "복소수 $(a^2 + a - 2) + (a - 1)i$가 순허수일 때 실수 a 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -2,
+              "signed": true
+            },
+            "hints": [
+              "a² + a − 2 = (a + 2)(a − 1) = 0.",
+              "허수부분 a − 1 ≠ 0.",
+              "실수부분 = 0 에서 a = −2, 1.",
+              "a = 1 이면 허수부분도 0."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "a = −2 또는 1 인데 a = 1 이면 0 이 되므로 a = **−2**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "z = 5 + 12i 일 때 z × $\\overline{z}$의 값은 얼마일까? (곱셈은 다음 노드에서 자세히 배우지만, 분배법칙과 $i^2 = -1$로 계산할 수 있어.)",
+            "answer": {
+              "kind": "number",
+              "value": 169
+            },
+            "hints": [
+              "(5 + 12i)(5 − 12i) = 25 − (12i)².",
+              "(12i)² = −144.",
+              "(a + bi)(a − bi) = a² + b²."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "25 − (−144) = **169**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **켤레의 성질**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "z = a + bi (a, b 는 실수) 일 때 z = $\\overline{z}$이면 z 는 어떤 수일까? b 의 값을 구해 봐.",
+            "answer": {
+              "kind": "number",
+              "value": 0
+            },
+            "hints": [
+              "a + bi = a − bi.",
+              "2bi = 0.",
+              "a + bi = a − bi 에서 허수부분 비교.",
+              "b = −b."
+            ],
+            "tags": [
+              "proof"
+            ],
+            "solution": "허수부분이 같아야 하므로 b = −b, b = **0**. 즉 z 는 실수야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "z = 2 − 3i 일 때 $\\overline{z} - z$를 bi 꼴로 나타낼 때 b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "$\\overline{z}$ = 2 + 3i.",
+              "(2 + 3i) − (2 − 3i).",
+              "결과는 6i."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "6i 이므로 b = **6**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "실수 x 에 대하여 $(x^2 - 1) + (x^2 + x - 2)i$가 0 일 때 x 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "실수부분 x² − 1 = 0, 허수부분 x² + x − 2 = 0.",
+              "두 식을 모두 만족하는 x.",
+              "x² − 1 = 0: x = ±1.",
+              "x² + x − 2 = 0: x = 1, −2."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "x = ±1 과 x = 1, −2 의 공통인 **1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **짝 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "실수 a, b 에 대하여 $(a + b) + (ab)i$ = $5 + 6i$일 때 $a^2 + b^2$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 13
+            },
+            "hints": [
+              "a + b = 5, ab = 6.",
+              "a² + b² = (a + b)² − 2ab.",
+              "실수부분 a + b = 5, 허수부분 ab = 6."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "25 − 12 = **13**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "복소수 $z = (k - 2) + (k^2 - 5k + 6)i$가 실수가 되는 실수 k 의 값을 모두 더하면 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "허수부분 k² − 5k + 6 = 0.",
+              "(k − 2)(k − 3) = 0.",
+              "실수: 허수부분 = 0.",
+              "k = 2 일 때 z = 0 도 실수야."
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "k = 2, 3 이므로 **5**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "z 가 허수이고 z + $\\overline{z}$ = 6, z × $\\overline{z}$ = 13 일 때 z 의 허수부분을 b 라 하면 $b^2$은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "z = a + bi 면 z + z̄ = 2a, z·z̄ = a² + b².",
+              "a = 3.",
+              "2a = 6.",
+              "9 + b² = 13."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a = 3, a² + b² = 13 에서 b² = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "상상의 수에서 쓰이는 수로",
+      "md": "처음 허수를 쓴 수학자들은 이 수를 ‘상상의 수’라고 불렀어. 지금은 전기 회로, 소리 신호 처리, 양자 역학을 계산할 때 없어서는 안 되는 수가 되었어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "i 의 거듭제곱 시계",
+      "md": "i, i², i³, i⁴, i⁵, … 를 차례로 계산해 시계처럼 둥글게 적어 봐. 몇 칸마다 같은 값이 돌아오는지 찾으면 i 의 100제곱도 바로 알 수 있어.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-cplx-im-sign",
+      "description": "허수부분을 말할 때 부호를 빼고 숫자만 씀",
+      "hint": "a + bi 꼴로 다시 써서 b 자리에 부호까지 넣게 한다."
+    },
+    {
+      "id": "hm-cplx-i2-real",
+      "description": "i² 을 허수로 생각함",
+      "hint": "i² = −1 이 실수임을 다시 확인하게 한다."
+    },
+    {
+      "id": "hm-cplx-conj-both",
+      "description": "켤레복소수를 만들 때 허수부분의 부호를 바꾸지 않거나 실수부분까지 바꿈",
+      "hint": "켤레는 허수부분의 부호만 바꾼다는 것을 좌표평면에서 x축 대칭으로 보여 준다."
+    },
+    {
+      "id": "hm-cplx-pure-zero",
+      "description": "순허수 조건에서 허수부분이 0 이 아니어야 한다는 것을 빠뜨림",
+      "hint": "a = −2 를 넣어 0 이 되는지 직접 확인하게 한다."
+    }
+  ]
+}
