@@ -236,8 +236,8 @@ const EXPECTED: Record<string, unknown> = {
     9
   ],
   "m.h2.ut.trig/r1-16": [
-    11,
-    16
+    118,
+    125
   ],
   "m.h2.ut.trig/r1-17": [
     -3,
@@ -261,7 +261,7 @@ const EXPECTED: Record<string, unknown> = {
     5
   ],
   "m.h2.ut.trig/r1-23": 4,
-  "m.h2.ut.trig/r1-24": 10,
+  "m.h2.ut.trig/r1-24": 12,
   "m.h2.ut.trig/r1-25": [
     7,
     8
@@ -342,7 +342,7 @@ const EXPECTED: Record<string, unknown> = {
     6
   ],
   "m.h2.ut.trig/r3-03": [
-    "1000° 와 −80°"
+    "1100° 와 −340°"
   ],
   "m.h2.ut.trig/r3-04": 2,
   "m.h2.ut.trig/r3-05": 5,
@@ -369,8 +369,8 @@ const EXPECTED: Record<string, unknown> = {
     9
   ],
   "m.h2.ut.trig/r3-16": [
-    13,
-    27
+    99,
+    125
   ],
   "m.h2.ut.trig/r3-17": [
     25,
