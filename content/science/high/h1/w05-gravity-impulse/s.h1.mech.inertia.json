@@ -1,0 +1,1389 @@
+{
+  "id": "s.h1.mech.inertia",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h1",
+  "domain": "motion-energy",
+  "title": "관성과 운동량",
+  "summary": "물체에 작용하는 힘의 합이 0이면 정지한 물체는 계속 정지해 있고, 움직이는 물체는 같은 속도로 계속 움직여. 이렇게 운동 상태를 유지하려는 성질이 관성이고, 질량이 클수록 관성이 커. 운동의 효과를 나타내는 양인 운동량은 질량 × 속도이고, 물체끼리 부딪쳐도 밖에서 힘을 받지 않으면 운동량의 합은 변하지 않아.",
+  "prerequisites": [
+    "s.h1.mech.projectile",
+    "s.m1.force.friction"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**상호작용이 없으면 가속되지 않는다**: 물체에 힘이 작용하지 않거나 힘의 합이 0이면\n\n- 정지한 물체는 **계속 정지**\n- 움직이는 물체는 **같은 속력, 같은 방향으로 계속 운동**\n\n이것을 관성 법칙(뉴턴 운동 제1법칙)이라고 해. 운동 상태를 유지하려는 성질을 **관성**이라 하고(멈춰 있으려는 정지 관성, 계속 움직이려는 운동 관성), **질량이 클수록 관성이 커**. 바닥에서 미는 물체가 멈추는 것은 마찰력이라는 힘이 작용하기 때문이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "버스 안의 승객. 첫 장면에서 버스가 서 있고 승객이 똑바로 서 있다. 둘째 장면에서 버스가 앞으로 출발하자 승객의 몸이 뒤로 기운다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 130,
+                "w": 300,
+                "h": 90,
+                "fill": "light",
+                "stroke": "ink",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 110,
+                "cy": 225,
+                "r": 18,
+                "fill": "ink",
+                "stroke": "ink",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 310,
+                "cy": 225,
+                "r": 18,
+                "fill": "ink",
+                "stroke": "ink",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 210,
+                "x2": 240,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 4,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 150,
+                "r": 10,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 210,
+                "x2": 220,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 4,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 215,
+                "cy": 150,
+                "r": 10,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "버스가 멈춰 서 있다가 출발",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "버스가 갑자기 출발하면 몸은 뒤로",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 380,
+                "y1": 175,
+                "x2": 450,
+                "y2": 175,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 415,
+                "y": 150,
+                "text": "버스",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "서 있음",
+              "출발"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "버스가 갑자기 출발하면 서 있던 승객의 몸이 뒤로 기우는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "몸이 정지 상태를 유지하려는 관성 때문에",
+              "뒤에서 누가 밀어서",
+              "버스가 뒤로 가서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "몸은 원래 서 있었어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sm-inertia-force"
+            },
+            {
+              "value": 2,
+              "misconception": "sm-inertia-force"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "마찰과 공기 저항이 전혀 없는 곳에서 굴러가는 공은 어떻게 될까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "점점 느려져 멈춘다",
+              "같은 속력으로 계속 굴러간다",
+              "점점 빨라진다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "힘이 없으면 운동 상태가 그대로야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sm-motion-needs-force"
+            },
+            {
+              "value": 2,
+              "misconception": "sm-motion-needs-force"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "다음 가운데 관성이 가장 큰 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "가장 빠른 자전거",
+              "가장 높이 있는 공",
+              "질량이 가장 큰 트럭"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "관성은 질량과 관계있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sm-inertia-mass"
+            },
+            {
+              "value": 1,
+              "misconception": "sm-inertia-mass"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**운동량**: 같은 속력이라도 트럭이 자전거보다 멈추기 어려워. 운동의 효과를 나타내는 양을 **운동량**이라고 하고\n\n운동량 = 질량 × 속도 (단위 kg·m/s)\n\n질량 2 kg인 공이 3 m/s로 움직이면 운동량은 6 kg·m/s야. 운동량은 방향이 있는 양이라 오른쪽을 +로 정하면 왼쪽으로 가는 물체는 −로 나타내."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "운동량 비교",
+            "headers": [
+              "물체",
+              "질량 (kg)",
+              "속력 (m/s)",
+              "운동량 (kg·m/s)"
+            ],
+            "rows": [
+              [
+                "공",
+                "0.5",
+                "10",
+                "5"
+              ],
+              [
+                "자전거와 사람",
+                "60",
+                "5",
+                "300"
+              ],
+              [
+                "자동차",
+                "1000",
+                "20",
+                "20000"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "같은 속력의 트럭과 자전거. 둘 다 오른쪽으로 10미터 매초로 달리지만 트럭의 질량이 훨씬 커서 운동량이 크다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 80,
+                "w": 220,
+                "h": 90,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 260,
+                "y": 110,
+                "w": 60,
+                "h": 60,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 90,
+                "cy": 175,
+                "r": 18,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 280,
+                "cy": 175,
+                "r": 18,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 340,
+                "y1": 125,
+                "x2": 420,
+                "y2": 125,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 100,
+                "text": "10 m/s",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 170,
+                "y": 60,
+                "text": "트럭 10000 kg",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 100,
+                "cy": 250,
+                "r": 16,
+                "fill": "none",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 170,
+                "cy": 250,
+                "r": 16,
+                "fill": "none",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 250,
+                "x2": 135,
+                "y2": 225,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 135,
+                "y1": 225,
+                "x2": 170,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 200,
+                "y1": 240,
+                "x2": 280,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 215,
+                "text": "10 m/s",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 250,
+                "text": "자전거와 사람 60 kg",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "질량 4 kg인 수레가 5 m/s로 움직일 때 운동량은 몇 kg·m/s일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "운동량 = 질량 × 속도",
+            "4 × 5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9,
+              "misconception": "sm-momentum-calc"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "운동량이 30 kg·m/s인 질량 6 kg 물체의 속력은 몇 m/s일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "속력 = 운동량 ÷ 질량",
+            "30 ÷ 6"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 180,
+              "misconception": "sm-momentum-calc"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "같은 속력으로 달려오는 트럭과 자전거 가운데 트럭을 멈추기 더 어려운 까닭을 운동량으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "트럭의 질량이 커서 운동량이 크다고 썼나요?",
+              "운동량이 크면 멈추기 어렵다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 운동량 보존**: 수평면 위에서 2 kg 수레가 3 m/s로 달려와 정지해 있던 1 kg 수레와 부딪쳐 함께 움직였어. 충돌 전 운동량의 합은 2 × 3 + 1 × 0 = 6 kg·m/s, 충돌 뒤 두 수레(3 kg)의 속력은 6 ÷ 3 = 2 m/s야. 밖에서 힘을 받지 않으면 **부딪친 앞뒤의 운동량 합은 같아**. 이것을 운동량 보존 법칙이라고 해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "두 수레의 충돌. 첫 장면에서 2킬로그램 수레가 3미터 매초로 정지한 1킬로그램 수레 쪽으로 달려가고, 둘째 장면에서 두 수레가 붙어 오른쪽으로 함께 움직인다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 230,
+                "x2": 440,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 80,
+                "y": 180,
+                "w": 60,
+                "h": 50,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 145,
+                "y1": 205,
+                "x2": 205,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 160,
+                "text": "2 kg, 3 m/s",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 180,
+                "w": 60,
+                "h": 50,
+                "fill": "water",
+                "stroke": "ink",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 160,
+                "text": "1 kg, 정지",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 240,
+                "y": 180,
+                "w": 60,
+                "h": 50,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 365,
+                "y1": 205,
+                "x2": 420,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 280,
+                "text": "부딪친 뒤에도 운동량의 합은 같다",
+                "size": 19,
+                "color": "ink-soft"
+              }
+            ],
+            "frames": [
+              "충돌 전",
+              "충돌 뒤"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "2 kg 수레가 3 m/s로 달려와 정지한 1 kg 수레와 부딪쳐 함께 움직이면 충돌 뒤 속력은 몇 m/s일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "충돌 전 운동량 6",
+            "6 ÷ 3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "sm-conserve"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "밖에서 힘을 받지 않는 두 물체가 부딪칠 때 변하지 않는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "운동량의 합",
+              "각 물체의 속력",
+              "각 물체의 운동 방향"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "보존 법칙"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sm-conserve"
+            },
+            {
+              "value": 2,
+              "misconception": "sm-conserve"
+            }
+          ],
+          "tags": [
+            "observe"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "스케이트장에서 서 있던 두 사람이 서로 밀면 어떻게 될까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "둘 다 같은 방향으로 간다",
+              "반대 방향으로 멀어지고, 가벼운 사람이 더 빠르다",
+              "둘 다 그대로 서 있다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "처음 운동량의 합은 0이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sm-conserve"
+            },
+            {
+              "value": 2,
+              "misconception": "sm-conserve"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 운동량 보존으로 속력 찾기**: 충돌 전 운동량의 합 = 충돌 뒤 운동량의 합. 함께 움직이면 (질량 합) × (나중 속도)로 계산해. 처음에 둘 다 정지해 있다가 서로 밀면 처음 합이 0이라 나중에도 합이 0, 즉 두 물체의 운동량 크기가 같고 방향이 반대야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "서로 미는 두 스케이터. 50킬로그램과 25킬로그램인 두 사람이 서로 밀어 반대 방향으로 멀어진다. 무거운 사람은 1미터 매초, 가벼운 사람은 2미터 매초이다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 180,
+                "cy": 120,
+                "r": 18,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 165,
+                "y": 140,
+                "w": 30,
+                "h": 70,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 130,
+                "r": 14,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 288,
+                "y": 146,
+                "w": 24,
+                "h": 55,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 160,
+                "y1": 230,
+                "x2": 100,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 320,
+                "y1": 230,
+                "x2": 400,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 260,
+                "text": "50 kg, 1 m/s",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 260,
+                "text": "25 kg, 2 m/s",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 50,
+                "text": "처음 운동량 합 0 → 나중에도 0",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "정지해 있던 50 kg 사람과 25 kg 사람이 서로 밀었더니 50 kg 사람이 1 m/s로 움직였어. 25 kg 사람의 속력은 몇 m/s일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "50 × 1 = 25 × v"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sm-conserve"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "3 kg 수레가 4 m/s로 달려와 정지한 1 kg 수레와 부딪쳐 함께 움직이면 충돌 뒤 속력은 몇 m/s일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "충돌 전 운동량 12",
+            "12 ÷ 4"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "sm-conserve"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "정지한 대포(질량 500 kg)가 질량 5 kg 포탄을 100 m/s로 쏘면 대포는 뒤로 몇 m/s로 밀려날까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "5 × 100 = 500 × v"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 100,
+              "misconception": "sm-conserve"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "식탁보를 빠르게 잡아당기면 위의 그릇이 거의 그대로 남는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "그릇이 식탁보에 붙어서",
+              "그릇에 중력이 사라져서",
+              "그릇이 정지 상태를 유지하려는 관성 때문에"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "관성의 예"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sm-inertia-force"
+            },
+            {
+              "value": 1,
+              "misconception": "sm-inertia-force"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "1 kg 공이 6 m/s로 오른쪽으로, 2 kg 공이 3 m/s로 왼쪽으로 움직일 때 운동량의 합은? (오른쪽을 +로)",
+          "answer": {
+            "kind": "number",
+            "value": 0
+          },
+          "hints": [
+            "6 + (−6)"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 12,
+              "misconception": "sm-direction"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "생활 속에서 관성 때문에 일어나는 일 세 가지를 찾아 그림 일기로 정리해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "정지 관성과 운동 관성의 예가 모두 있나요?",
+              "왜 관성 때문인지 한 줄씩 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "운동량 보존을 이용해 물로켓이나 풍선 자동차가 나아가는 원리를 설명하는 발표를 준비해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "뒤로 뿜는 물(공기)의 운동량을 넣었나요?",
+              "처음 운동량 합이 0이라는 점을 넣었나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 로켓은 연료를 태워 기체를 뒤로 빠르게 뿜어 내. 처음 운동량 합이 0이니, 뒤로 간 기체의 운동량만큼 로켓은 앞으로 운동량을 얻어. 공기가 없는 우주에서도 로켓이 나아가는 까닭이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "로켓의 원리. 로켓이 아래로 기체를 뿜어 내고 위로 올라간다. 기체의 운동량과 로켓의 운동량은 크기가 같고 방향이 반대이다.",
+            "shapes": [
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    240,
+                    40
+                  ],
+                  [
+                    265,
+                    90
+                  ],
+                  [
+                    265,
+                    200
+                  ],
+                  [
+                    215,
+                    200
+                  ],
+                  [
+                    215,
+                    90
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    220,
+                    200
+                  ],
+                  [
+                    260,
+                    200
+                  ],
+                  [
+                    250,
+                    260
+                  ],
+                  [
+                    230,
+                    260
+                  ]
+                ],
+                "fill": "fire",
+                "stroke": "none"
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 160,
+                "x2": 300,
+                "y2": 80,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 110,
+                "text": "로켓: 위로",
+                "size": 19,
+                "bold": true,
+                "color": "blue"
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 210,
+                "x2": 180,
+                "y2": 280,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 250,
+                "text": "기체: 아래로",
+                "size": 19,
+                "bold": true,
+                "color": "heat"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "공기가 없는 우주에서 로켓이 앞으로 나아갈 수 있는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "뒤로 뿜은 기체의 운동량만큼 반대 방향 운동량을 얻어서",
+              "우주 공기를 밀어서",
+              "우주에는 마찰이 많아서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "운동량 보존"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sm-rocket"
+            },
+            {
+              "value": 2,
+              "misconception": "sm-rocket"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "정지해 있던 로켓(1000 kg)이 기체 10 kg을 뒤로 2000 m/s로 뿜으면 로켓은 몇 m/s로 앞으로 움직일까? (기체를 뿜은 뒤 로켓 질량 990 kg은 1000 kg으로 어림)",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "10 × 2000 = 1000 × v"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2000,
+              "misconception": "sm-rocket"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "apply",
+      "type": "story",
+      "title": "안전띠가 생명을 구하는 까닭",
+      "md": "자동차가 갑자기 멈추면 차 안의 사람은 관성 때문에 원래 빠르기로 계속 앞으로 나아가려 해. 안전띠는 이때 몸을 의자에 붙잡아 앞 유리나 핸들에 부딪히지 않게 해 줘. 뒷자리라고 안전띠를 하지 않으면 앞사람에게 부딪쳐 함께 다칠 수 있어서 모든 좌석에서 안전띠를 매야 해.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "sm-inertia-force",
+      "description": "관성을 물체를 미는 힘으로 생각하거나 다른 원인을 댐",
+      "hint": "관성은 힘이 아니라 운동 상태를 유지하려는 성질임을 버스 예로 확인하게 한다."
+    },
+    {
+      "id": "sm-motion-needs-force",
+      "description": "움직이려면 계속 힘이 필요하다고 생각함",
+      "hint": "마찰이 없으면 힘이 없어도 같은 속도로 계속 움직인다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "sm-inertia-mass",
+      "description": "관성이 속력이나 높이에 따라 커진다고 생각함",
+      "hint": "관성의 크기는 질량에 따라 정해진다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "sm-momentum-calc",
+      "description": "운동량을 질량과 속도의 합으로 계산하거나 나누기·곱하기를 바꿈",
+      "hint": "운동량 = 질량 × 속도, 속도 = 운동량 ÷ 질량을 확인하게 한다."
+    },
+    {
+      "id": "sm-conserve",
+      "description": "충돌 뒤 속력을 구할 때 운동량 보존을 쓰지 않음",
+      "hint": "충돌 전 운동량 합을 구하고, 충돌 뒤 질량 합으로 나눠 속력을 구하게 한다."
+    },
+    {
+      "id": "sm-direction",
+      "description": "운동량의 방향(부호)을 무시하고 크기만 더함",
+      "hint": "반대 방향 운동량은 −로 나타내 더하게 한다."
+    },
+    {
+      "id": "sm-rocket",
+      "description": "로켓이 우주에서 공기를 밀어 나아간다고 생각함",
+      "hint": "뒤로 뿜는 기체와 로켓의 운동량 합이 0으로 보존된다는 것을 떠올리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **운동량 셈**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "질량 0.2 kg인 공이 15 m/s로 날아갈 때 운동량은 몇 kg·m/s일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "운동량 = 질량 × 속력",
+              "0.2 × 15",
+              "3"
+            ],
+            "solution": "0.2 × 15 = **3** kg·m/s야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "다음 가운데 관성 때문에 일어나는 일이 아닌 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "달리던 사람이 돌에 걸려 앞으로 넘어진다",
+                "자석에 철이 붙는다",
+                "옷을 털면 먼지가 떨어진다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "관성은 운동 상태 유지",
+              "자석은 자기력",
+              "관성과 관계없어."
+            ],
+            "solution": "**자석에 철이 붙는 것**은 자기력이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "운동량이 12 kg·m/s이고 속력이 4 m/s인 물체의 질량은 몇 kg일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "질량 = 운동량 ÷ 속력",
+              "12 ÷ 4",
+              "3"
+            ],
+            "solution": "12 ÷ 4 = **3** kg이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **보존 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "4 kg 수레가 6 m/s로 달려와 정지한 2 kg 수레와 부딪쳐 함께 움직이면 충돌 뒤 속력은 몇 m/s일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "충돌 전 4 × 6 = 24",
+              "질량 합 6",
+              "24 ÷ 6"
+            ],
+            "solution": "24 ÷ 6 = **4** m/s야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "정지해 있던 60 kg 사람과 40 kg 사람이 서로 밀었더니 40 kg 사람이 3 m/s로 움직였어. 60 kg 사람의 속력은 몇 m/s일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "40 × 3 = 120",
+              "60 × v = 120",
+              "v = 2"
+            ],
+            "solution": "120 ÷ 60 = **2** m/s야."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "2 kg 공이 5 m/s로 오른쪽으로, 3 kg 공이 2 m/s로 왼쪽으로 움직여. 운동량의 합은? (오른쪽을 +로)",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "2 × 5 = 10",
+              "3 × (−2) = −6",
+              "10 − 6"
+            ],
+            "solution": "10 − 6 = **4** kg·m/s야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **보존 추론**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "1 kg 공이 4 m/s로 오른쪽으로, 1 kg 공이 2 m/s로 왼쪽으로 움직이다 부딪쳐 붙었어. 붙은 뒤 속력은 몇 m/s일까? (오른쪽 +)",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "1 × 4 − 1 × 2 = 2",
+              "질량 합 2",
+              "2 ÷ 2"
+            ],
+            "solution": "2 ÷ 2 = **1** m/s야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "총을 쏠 때 총이 뒤로 밀리는 것과 가장 관계 깊은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "자유 낙하",
+                "관성이 사라짐",
+                "운동량 보존"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "총알이 앞으로 운동량",
+              "총은 반대로 같은 크기",
+              "운동량 보존"
+            ],
+            "solution": "**운동량 보존** 때문이야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "얼음판 위에 정지한 사람이 들고 있던 공을 앞으로 던지면 사람은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "뒤로 밀려난다",
+                "앞으로 미끄러진다",
+                "그대로 있다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "처음 운동량 합 0",
+              "공이 앞으로",
+              "사람은 뒤로"
+            ],
+            "solution": "사람은 **뒤로** 밀려나."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1375 @@
+{
+  "id": "s.h1.mech.impulse",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h1",
+  "domain": "motion-energy",
+  "title": "충격량과 안전장치",
+  "summary": "물체가 받은 충격량은 힘 × 힘이 작용한 시간이고, 이는 운동량의 변화량과 같아. 같은 운동량 변화라도 충돌 시간이 길어지면 물체가 받는 힘이 작아지기 때문에, 에어백, 헬멧, 범퍼, 매트는 충돌 시간을 늘려 사람을 보호해. 반대로 야구나 골프에서 공을 끝까지 밀어 주면 힘을 주는 시간이 길어져 충격량이 커지고 공이 더 빨리 날아가.",
+  "prerequisites": [
+    "s.h1.mech.inertia"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**충격량과 운동량의 변화**: 물체에 힘을 주면 운동량이 변해.\n\n충격량 = 힘 × 힘이 작용한 시간 = 운동량의 변화량 (단위 N·s = kg·m/s)\n\n예를 들어 0.5 kg 공을 10 m/s로 날아가게 하려면 충격량 5 N·s가 필요해. 이 충격량을 0.01초 동안 주면 힘은 5 ÷ 0.01 = 500 N, 0.1초 동안 주면 50 N이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "힘과 시간 그래프. 딱딱한 바닥에 떨어지면 짧은 시간 큰 힘이 뾰족하게, 에어백이나 매트에 떨어지면 긴 시간 작은 힘이 넓게 나타난다. 두 넓이는 같다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 60,
+                "y2": 40,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    80,
+                    250
+                  ],
+                  [
+                    110,
+                    60
+                  ],
+                  [
+                    140,
+                    250
+                  ]
+                ],
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    200,
+                    250
+                  ],
+                  [
+                    260,
+                    190
+                  ],
+                  [
+                    320,
+                    190
+                  ],
+                  [
+                    380,
+                    250
+                  ]
+                ],
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 150,
+                "y": 75,
+                "text": "딱딱한 바닥",
+                "size": 19,
+                "bold": true,
+                "anchor": "start"
+              },
+              {
+                "kind": "text",
+                "x": 290,
+                "y": 175,
+                "text": "에어백·매트",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 440,
+                "y": 275,
+                "text": "시간",
+                "size": 19,
+                "anchor": "end"
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 30,
+                "text": "힘",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "두 넓이(충격량)는 같다",
+                "size": 19,
+                "color": "ink-soft"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "충격량을 바르게 나타낸 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "힘 ÷ 시간",
+              "힘 × 힘이 작용한 시간",
+              "질량 × 시간"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "단위 N·s를 떠올려 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sm-impulse-def"
+            },
+            {
+              "value": 2,
+              "misconception": "sm-impulse-def"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "충격량과 같은 양은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "속력",
+              "질량",
+              "운동량의 변화량"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "힘을 받으면 운동량이 변해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sm-impulse-def"
+            },
+            {
+              "value": 1,
+              "misconception": "sm-impulse-def"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "20 N의 힘을 0.5초 동안 주면 충격량은 몇 N·s일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "20 × 0.5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 40,
+              "misconception": "sm-impulse-calc"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**충돌 시간을 늘려 힘을 줄이기**: 같은 운동량 변화(같은 충격량)라도 **충돌 시간이 길어지면 받는 힘이 작아져**. 그래서\n\n- **에어백**, **헬멧 안의 스펀지**, **자동차 범퍼**, **체육관 매트**는 충돌 시간을 늘려 몸이 받는 힘을 줄여.\n- 높은 곳에서 뛰어내릴 때 **무릎을 굽히면** 멈추는 시간이 길어져 다리가 받는 힘이 줄어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "에어백의 역할. 첫 장면은 운전자가 핸들 쪽으로 쏠리는 순간, 둘째 장면은 에어백이 부푸는 모습, 셋째 장면은 에어백이 멈추는 시간을 늘려 힘을 줄이는 모습이다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 150,
+                "w": 140,
+                "h": 80,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 150,
+                "r": 22,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 285,
+                "y": 172,
+                "w": 30,
+                "h": 60,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 250,
+                "y1": 190,
+                "x2": 200,
+                "y2": 190,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "부딪치는 순간",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "ellipse",
+                "cx": 220,
+                "cy": 160,
+                "rx": 45,
+                "ry": 40,
+                "fill": "white",
+                "stroke": "line",
+                "frames": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "에어백이 부푼다",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "멈추는 시간이 길어져 힘이 작아진다",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 190,
+                "text": "핸들",
+                "size": 19
+              }
+            ],
+            "frames": [
+              "부딪치는 순간",
+              "에어백이 부푼다",
+              "힘이 작아진다"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "자동차 에어백이 사람을 보호하는 원리로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "멈추는 시간을 늘려 몸이 받는 힘을 줄인다",
+              "충격량을 0으로 만든다",
+              "자동차를 더 빨리 멈추게 한다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "같은 충격량, 긴 시간"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sm-time-force"
+            },
+            {
+              "value": 2,
+              "misconception": "sm-time-force"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "운동량이 600 kg·m/s 변하는 충돌에서 충돌 시간이 0.1초라면 받는 평균 힘은 몇 N일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6000
+          },
+          "hints": [
+            "힘 = 충격량 ÷ 시간",
+            "600 ÷ 0.1"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 60,
+              "misconception": "sm-impulse-calc"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "높은 곳에서 뛰어내릴 때 무릎을 굽혀 착지해야 하는 까닭을 충격량으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "멈추는 시간이 길어진다고 썼나요?",
+              "같은 충격량이면 힘이 작아진다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 달걀 떨어뜨리기**: 같은 높이에서 달걀을 딱딱한 바닥과 두꺼운 스펀지 위에 떨어뜨리면, 딱딱한 바닥에서는 깨지고 스펀지에서는 깨지지 않아. 두 경우 모두 달걀이 멈추며 운동량 변화(충격량)는 같지만, 스펀지는 멈추는 시간을 길게 해서 달걀이 받는 힘을 줄여 줘."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "같은 달걀이 멈출 때 (운동량 변화 0.3 N·s)",
+            "headers": [
+              "바닥",
+              "멈추는 시간 (초)",
+              "평균 힘 (N)"
+            ],
+            "rows": [
+              [
+                "딱딱한 바닥",
+                "0.001",
+                "300"
+              ],
+              [
+                "스펀지",
+                "0.03",
+                "10"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "달걀 떨어뜨리기. 왼쪽 딱딱한 바닥에서는 달걀이 깨졌고, 오른쪽 두꺼운 스펀지 위에서는 달걀이 멀쩡하다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 220,
+                "w": 160,
+                "h": 40,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    100,
+                    220
+                  ],
+                  [
+                    110,
+                    205
+                  ],
+                  [
+                    120,
+                    215
+                  ],
+                  [
+                    130,
+                    200
+                  ],
+                  [
+                    140,
+                    220
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 280,
+                "text": "딱딱한 바닥",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 280,
+                "y": 200,
+                "w": 160,
+                "h": 60,
+                "fill": "light-soft",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 360,
+                "cy": 185,
+                "rx": 14,
+                "ry": 18,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 280,
+                "text": "스펀지",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 120,
+                "y1": 60,
+                "x2": 120,
+                "y2": 150,
+                "stroke": "line",
+                "width": 2,
+                "dashed": true,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 360,
+                "y1": 60,
+                "x2": 360,
+                "y2": 150,
+                "stroke": "line",
+                "width": 2,
+                "dashed": true,
+                "arrow": "end"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "달걀이 스펀지 위에서 깨지지 않는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "스펀지 위에서는 충격량이 0이라서",
+              "멈추는 시간이 길어 받는 힘이 작아서",
+              "스펀지가 달걀을 위로 밀어 올려서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "표의 시간과 힘을 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sm-time-force"
+            },
+            {
+              "value": 2,
+              "misconception": "sm-time-force"
+            }
+          ],
+          "tags": [
+            "observe"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표에서 딱딱한 바닥에서 받는 힘은 스펀지에서 받는 힘의 몇 배일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "300 ÷ 10"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 290,
+              "misconception": "sm-ratio"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "두 경우 달걀의 충격량을 비교하면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "딱딱한 바닥이 더 크다",
+              "스펀지가 더 크다",
+              "같다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "둘 다 같은 속력에서 멈춰."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sm-impulse-same"
+            },
+            {
+              "value": 1,
+              "misconception": "sm-impulse-same"
+            }
+          ],
+          "tags": [
+            "observe"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 스포츠 속 충격량**: 야구에서 공을 받을 때 글러브를 뒤로 빼면 멈추는 시간이 길어져 손이 받는 힘이 줄어. 반대로 배트나 골프채로 공을 칠 때 끝까지 휘둘러(팔로스루) 힘을 주는 시간을 늘리면 충격량이 커져 공이 더 빨리 날아가. **힘을 줄이고 싶으면 시간을 늘리고, 속력을 키우고 싶으면 힘과 시간을 함께 키워.**"
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "야구에서의 충격량. 왼쪽은 공을 받으며 글러브를 뒤로 빼는 모습, 오른쪽은 배트를 끝까지 휘둘러 공을 치는 모습이다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 110,
+                "cy": 150,
+                "r": 30,
+                "fill": "soil",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 160,
+                "cy": 150,
+                "r": 10,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 90,
+                "y1": 190,
+                "x2": 60,
+                "y2": 190,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 230,
+                "text": "글러브를 뒤로",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 260,
+                "text": "시간 ↑ 힘 ↓",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 200,
+                "x2": 400,
+                "y2": 110,
+                "stroke": "soil",
+                "width": 8
+              },
+              {
+                "kind": "circle",
+                "cx": 420,
+                "cy": 100,
+                "r": 10,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 430,
+                "y1": 95,
+                "x2": 470,
+                "y2": 80,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 230,
+                "text": "끝까지 휘두르기",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 260,
+                "text": "시간 ↑ 충격량 ↑",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "0.15 kg 야구공을 40 m/s로 받아 멈추게 할 때 손이 주는 충격량은 몇 N·s일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "운동량 변화 = 0.15 × 40"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 40,
+              "misconception": "sm-impulse-calc"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "위의 공을 0.01초 만에 멈추면 받는 평균 힘은 몇 N일까?",
+          "answer": {
+            "kind": "number",
+            "value": 600
+          },
+          "hints": [
+            "충격량 6 N·s",
+            "6 ÷ 0.01"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.06,
+              "misconception": "sm-impulse-calc"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "같은 공을 글러브를 뒤로 빼며 0.1초 만에 멈추면 받는 평균 힘은 몇 N일까?",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "6 ÷ 0.1"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 600,
+              "misconception": "sm-time-force"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "골프에서 공을 칠 때 끝까지 휘두르는 까닭으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "힘을 주는 시간을 늘려 충격량을 키우려고",
+              "공이 받는 힘을 줄이려고",
+              "공의 질량을 늘리려고"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "공을 빠르게 보내고 싶어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sm-follow"
+            },
+            {
+              "value": 2,
+              "misconception": "sm-follow"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "0.05 kg 골프공에 평균 2000 N의 힘을 0.0005초 동안 주면 공은 몇 m/s로 날아갈까? (처음엔 정지)",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "충격량 = 2000 × 0.0005 = 1",
+            "속력 = 1 ÷ 0.05"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sm-impulse-calc"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "높이 3 m에서 떨어뜨려도 달걀이 깨지지 않는 보호 상자를 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "충돌 시간을 늘리는 재료를 골랐나요?",
+              "왜 그 재료가 좋은지 충격량으로 설명했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "놀이터나 학교에서 충격량 원리로 더 안전하게 바꿀 수 있는 곳 두 군데를 찾아 개선안을 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "충돌 시간을 늘리는 방법을 넣었나요?",
+              "실제로 할 수 있는 방법인가요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 공이 벽에 맞고 튀어 나오면 멈출 때보다 운동량 변화가 더 커. 오른쪽으로 10 m/s로 가던 0.5 kg 공이 왼쪽으로 10 m/s로 튀어 나오면 운동량 변화는 0.5 × (−10) − 0.5 × 10 = −10, 크기가 10 kg·m/s로 그냥 멈출 때(5)의 2배야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "벽에 튀는 공. 공이 오른쪽으로 10미터 매초로 벽에 부딪쳐 왼쪽으로 10미터 매초로 튀어 나온다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 400,
+                "y": 40,
+                "w": 30,
+                "h": 220,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 120,
+                "r": 16,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 200,
+                "y1": 120,
+                "x2": 280,
+                "y2": 120,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 95,
+                "text": "10 m/s",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 190,
+                "r": 16,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 280,
+                "y1": 190,
+                "x2": 200,
+                "y2": 190,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 220,
+                "text": "10 m/s",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "튀어 나오면 운동량 변화가 더 크다",
+                "size": 19,
+                "color": "ink-soft"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "0.4 kg 공이 오른쪽으로 5 m/s로 벽에 부딪쳐 왼쪽으로 5 m/s로 튀어 나왔어. 운동량 변화의 크기는 몇 kg·m/s일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "0.4 × (−5) − 0.4 × 5 = −4"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sm-bounce"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "같은 속력으로 날아온 공이 벽에 붙어 멈출 때와 튀어 나올 때 벽이 받는 충격량을 비교하면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "멈출 때가 더 크다",
+              "튀어 나올 때가 더 크다",
+              "같다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "운동량 변화를 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sm-bounce"
+            },
+            {
+              "value": 2,
+              "misconception": "sm-bounce"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "목숨을 구한 바람주머니, 에어백",
+      "md": "에어백은 충돌을 감지하면 약 0.03초 만에 기체로 부풀어 운전자의 머리와 가슴을 받쳐 줘. 사람이 핸들에 부딪혀 멈추는 대신 부드러운 주머니에 천천히 멈추게 해 몸이 받는 힘을 크게 줄이지. 에어백은 안전띠를 맨 상태에서 가장 잘 작동하기 때문에 안전띠도 꼭 매야 해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "충돌 시험을 하는 자동차 안전 연구원",
+      "md": "자동차 안전 연구원은 사람 대신 센서를 단 인체 모형을 차에 태우고 일부러 벽이나 다른 차에 부딪치게 해. 센서가 잰 힘과 가속도로 머리와 가슴이 얼마나 다칠지 계산하고, 범퍼와 차체가 찌그러지며 충돌 시간을 늘리도록 설계를 고쳐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "sm-impulse-def",
+      "description": "충격량의 정의를 힘 ÷ 시간 등으로 혼동함",
+      "hint": "충격량 = 힘 × 시간 = 운동량 변화량임을 단위(N·s = kg·m/s)로 확인하게 한다."
+    },
+    {
+      "id": "sm-impulse-calc",
+      "description": "충격량·힘·시간 계산에서 곱하기와 나누기를 바꿈",
+      "hint": "충격량 = 힘 × 시간, 힘 = 충격량 ÷ 시간을 확인하게 한다."
+    },
+    {
+      "id": "sm-time-force",
+      "description": "충돌 시간이 길어지면 힘이 커진다고 생각하거나 충격량이 줄어든다고 생각함",
+      "hint": "같은 충격량이면 시간이 길수록 힘이 작아진다는 것을 그래프 넓이로 확인하게 한다."
+    },
+    {
+      "id": "sm-ratio",
+      "description": "몇 배인지 구할 때 나누지 않고 뺌",
+      "hint": "몇 배는 나누어 구한다는 것을 확인하게 한다."
+    },
+    {
+      "id": "sm-impulse-same",
+      "description": "멈추는 바닥에 따라 충격량이 달라진다고 생각함",
+      "hint": "같은 속력에서 멈추면 운동량 변화(충격량)가 같고, 시간과 힘만 다르다는 것을 확인하게 한다."
+    },
+    {
+      "id": "sm-follow",
+      "description": "팔로스루의 목적을 힘을 줄이기 위해서라고 생각함",
+      "hint": "힘을 주는 시간을 늘려 충격량을 키우면 공이 더 빨리 날아간다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "sm-bounce",
+      "description": "튀어 나올 때 운동량 변화를 멈출 때와 같거나 0으로 생각함",
+      "hint": "방향이 바뀌면 처음과 나중 운동량의 부호가 달라져 변화량이 커진다는 것을 계산하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **충격량 셈**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "50 N의 힘을 0.2초 동안 주면 충격량은 몇 N·s일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "충격량 = 힘 × 시간",
+              "50 × 0.2",
+              "10"
+            ],
+            "solution": "50 × 0.2 = **10** N·s야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "다음 가운데 충돌 시간을 늘려 힘을 줄이는 장치가 아닌 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "헬멧 안의 스펀지",
+                "자동차 범퍼",
+                "자동차 경적"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "충돌 시간을 늘리는 장치",
+              "헬멧, 범퍼는 해당",
+              "경적은 소리"
+            ],
+            "solution": "**자동차 경적**은 충돌과 관계없어."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "충격량 8 N·s를 0.02초 동안 받으면 평균 힘은 몇 N일까?",
+            "answer": {
+              "kind": "number",
+              "value": 400
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "힘 = 충격량 ÷ 시간",
+              "8 ÷ 0.02",
+              "400"
+            ],
+            "solution": "8 ÷ 0.02 = **400** N이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **힘과 시간**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "0.2 kg 공을 30 m/s로 받아 멈출 때 0.05초가 걸리면 평균 힘은 몇 N일까?",
+            "answer": {
+              "kind": "number",
+              "value": 120
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "충격량 = 0.2 × 30 = 6",
+              "힘 = 6 ÷ 0.05",
+              "120"
+            ],
+            "solution": "6 ÷ 0.05 = **120** N이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "같은 공을 받을 때 멈추는 시간을 3배로 늘리면 받는 평균 힘은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "3분의 1이 된다",
+                "3배가 된다",
+                "같다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "충격량은 같아.",
+              "시간 3배",
+              "힘은 3분의 1"
+            ],
+            "solution": "충격량이 같으니 힘은 **3분의 1**이야."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "처음엔 정지한 0.4 kg 공에 100 N의 힘을 0.02초 동안 주면 공은 몇 m/s로 날아갈까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "충격량 = 100 × 0.02 = 2",
+              "속력 = 2 ÷ 0.4",
+              "5"
+            ],
+            "solution": "2 ÷ 0.4 = **5** m/s야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **튀는 공과 안전**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "0.5 kg 공이 8 m/s로 벽에 부딪쳐 반대 방향으로 6 m/s로 튀어 나왔어. 운동량 변화의 크기는 몇 kg·m/s일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "처음 0.5 × 8 = 4",
+              "나중 0.5 × (−6) = −3",
+              "4 − (−3) = 7"
+            ],
+            "solution": "4 − (−3) = **7** kg·m/s야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "자동차의 앞부분이 일부러 잘 찌그러지게 만들어진 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "자동차를 가볍게 하려고",
+                "충돌 시간을 늘려 탑승자가 받는 힘을 줄이려고",
+                "수리비를 늘리려고"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "찌그러지며 멈춰",
+              "충돌 시간이 길어져",
+              "힘이 작아져."
+            ],
+            "solution": "**충돌 시간을 늘려 탑승자가 받는 힘을 줄이려고**야."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "60 kg 사람이 10 m/s에서 0.5초 동안 멈추면 받는 평균 힘은 몇 N일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1200
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "운동량 변화 = 60 × 10 = 600",
+              "힘 = 600 ÷ 0.5",
+              "1200"
+            ],
+            "solution": "600 ÷ 0.5 = **1200** N이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 **올림피아드: 충돌의 숫자**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "1000 kg 자동차가 20 m/s에서 벽에 부딪쳐 0.1초 만에 멈추면 받는 평균 힘은 몇 N일까?",
+            "answer": {
+              "kind": "number",
+              "value": 200000
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "운동량 변화 = 1000 × 20 = 20000",
+              "÷ 0.1",
+              "200000"
+            ],
+            "solution": "20000 ÷ 0.1 = **200000** N이야."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "1000 kg 자동차가 20 m/s에서 앞부분이 찌그러지며 0.4초 동안 멈추면 평균 힘은 몇 N일까?",
+            "answer": {
+              "kind": "number",
+              "value": 50000
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "20000 ÷ 0.4",
+              "50000",
+              "시간 4배 → 힘 4분의 1"
+            ],
+            "solution": "20000 ÷ 0.4 = **50000** N이야."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "2 kg 수레가 3 m/s로 달려와 정지한 4 kg 수레와 부딪쳐 함께 움직였어. 충돌 동안 2 kg 수레가 받은 충격량의 크기는 몇 N·s일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "충돌 뒤 속력 = 6 ÷ 6 = 1 m/s",
+              "2 kg 수레: 3 → 1 m/s",
+              "2 × (3 − 1)"
+            ],
+            "solution": "2 × (3 − 1) = **4** N·s야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
