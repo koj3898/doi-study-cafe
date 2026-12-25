@@ -30,7 +30,7 @@ const numbers: Record<string, (s: string) => number> = {
   "s.h1.basics.units/a4": (s) => { const x = n(s); return r6(x[0]*x[1]); },
   "s.h1.basics.units/a5": (s) => { const x = n(s); return r6(x[0]*x[2]); },
   "s.h1.basics.units/d2": (s) => { const x = n(s); return r6(x[0]*x[1]); },
-  "s.h1.basics.units/g1-1": (s) => { const x = n(s); return r6(x[0]*1000/3600); },
+  "s.h1.basics.units/g1-1": (s) => { const x = n(s); return r6(x[1]*1000/3600); },
   "s.h1.basics.units/g1-2": (s) => { const x = n(s); return r6(x[2]*x[1]); },
   "s.h1.basics.units/g2-3": (s) => { const x = n(s); return r6(x[0]*1000); },
   "s.h1.basics.units/g3-3": (s) => { const x = n(s); return r6(x[1]*3600); },
