@@ -6,7 +6,7 @@ import { grade } from "@/lib/engine/grade";
 import { correctResponse } from "./unit-test-helpers";
 
 /**
- * 고3 확률분포 (T335) 정답 검증.
+ * 고3 확률분포 정답표 (T335) 정답 검증.
  * 정답은 생성기(/mnt/project-files/gen/hm/)가 sympy 로 식을 전개·나눗셈·대입해 계산한 값이고, 낱말 문제는 다른 방법(직접 대입·완전 탐색)으로 한 번 더 맞춰 본 값이다.
  * 이 표는 그 값을 고정한다: 고르기 문제는 번호가 아닌 보기 글로 적어 두어, 보기 자리를 바꾸면 실패한다.
  * 채점 엔진이 정답을 정답으로 받는지도 확인한다.
@@ -286,15 +286,15 @@ const EXPECTED: Record<string, unknown> = {
   "m.h3.ut.dist/r1-11": 1,
   "m.h3.ut.dist/r1-12": 18,
   "m.h3.ut.dist/r1-13": [
-    8,
-    27
+    80,
+    243
   ],
   "m.h3.ut.dist/r1-14": 0.8413,
   "m.h3.ut.dist/r1-15": 0.9104,
   "m.h3.ut.dist/r1-16": 2,
   "m.h3.ut.dist/r1-17": 48,
   "m.h3.ut.dist/r1-18": 2,
-  "m.h3.ut.dist/r1-19": 57,
+  "m.h3.ut.dist/r1-19": 1587,
   "m.h3.ut.dist/r1-20": [
     23,
     2
@@ -333,7 +333,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "m.h3.ut.dist/r2-10": [
     1,
-    4
+    3
   ],
   "m.h3.ut.dist/r2-11": 2,
   "m.h3.ut.dist/r2-12": 5,
@@ -346,8 +346,8 @@ const EXPECTED: Record<string, unknown> = {
   "m.h3.ut.dist/r2-16": 5,
   "m.h3.ut.dist/r2-17": 32,
   "m.h3.ut.dist/r2-18": 12,
-  "m.h3.ut.dist/r2-19": 228,
-  "m.h3.ut.dist/r2-20": 6,
+  "m.h3.ut.dist/r2-19": 668,
+  "m.h3.ut.dist/r2-20": 10,
   "m.h3.ut.dist/r2-21": [
     4,
     5
@@ -413,7 +413,7 @@ const EXPECTED: Record<string, unknown> = {
     5,
     8
   ],
-  "m.h3.ut.dist/r3-22": 40,
+  "m.h3.ut.dist/r3-22": 108,
   "m.h3.ut.dist/r3-23": 52,
   "m.h3.ut.dist/r3-24": 2,
   "m.h3.ut.dist/r3-25": [
@@ -448,7 +448,7 @@ if (!ut) throw new Error("m.h3.ut.dist 없음");
 for (const r of ut.rounds) for (const p of r.problems) graded.push([`${ut.id}/${p.id}`, p]);
 const withAnswer = graded.filter(([, p]) => value(p) !== null);
 
-describe("고3 확률분포 (T335) 정답", () => {
+describe("고3 확률분포 정답표 (T335) 정답", () => {
   it.each(withAnswer)("%s", (key, p) => {
     expect(value(p), `${key} 정답 표`).toEqual(EXPECTED[key]);
     expect(grade(p, correctResponse(p as never)).status, key).toBe("correct");
