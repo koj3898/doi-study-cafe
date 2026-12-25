@@ -121,7 +121,8 @@ const EXPECTED: Record<string, unknown> = {
     "이유(전제)"
   ],
   "k.h1.report.toulmin/c3": [
-    "재반박"
+    "재반박",
+    "재반론"
   ],
   "k.h1.report.toulmin/p1": [
     [
@@ -156,15 +157,14 @@ const EXPECTED: Record<string, unknown> = {
     "등교 시간을 늦춘 학교의 지각·졸음 변화 조사"
   ],
   "k.h1.report.toulmin/a2": [
-    "\"원하는 학생은 대부분 동아리를 할 수 있어야 한다.\""
+    "\"특별한 사정이 없다면 동아리 활동을 하는 것이 좋다.\""
   ],
   "k.h1.report.toulmin/a3": [
-    "\"옷값 걱정도 있지만, 생활복을 정하면 부담이 준다.\""
+    "\"옷값 걱정도 있지만, 물려 입기 장터를 열면 부담이 준다.\""
   ],
   "k.h1.report.toulmin/a4": [
     "주장을 한 문장으로 정한다",
     "근거를 모으고 신뢰성을 확인한다",
-    "근거와 주장을 잇는 이유를 쓴다",
     "예상 반론을 떠올리고 답을 마련한다"
   ],
   "k.h1.report.toulmin/a5": [
@@ -271,7 +271,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h1.report.report/a2": [
     "따라서 등교 시간 교통 지도가 필요하다.",
-    "과속 방지 시설 설치를 건의한다."
+    "신호 위반 단속 장비 설치를 건의한다."
   ],
   "k.h1.report.report/a3": [
     "댓글로 고칠 점과 까닭을 남기고 함께 정한다"
@@ -300,7 +300,9 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h1.report.report/g1-3": [
     "참고문헌",
-    "참고 문헌"
+    "참고 문헌",
+    "참고 자료",
+    "참고자료"
   ],
   "k.h1.report.report/g2-1": [
     [
@@ -345,7 +347,7 @@ const EXPECTED: Record<string, unknown> = {
   "k.h1.report.theme/p2": [
     [
       "서윤",
-      "설비는 날마다 꾸준히 효과를 낸다"
+      "설비는 사람의 습관과 상관없이 효과를 낸다"
     ],
     [
       "도현",
@@ -371,7 +373,9 @@ const EXPECTED: Record<string, unknown> = {
     "검토해 주시면 감사하겠습니다."
   ],
   "k.h1.ut.report/r1-05": [
-    "한정"
+    "한정",
+    "한정어",
+    "한정 표현"
   ],
   "k.h1.ut.report/r1-06": [
     "고친 기록"
@@ -390,7 +394,7 @@ const EXPECTED: Record<string, unknown> = {
     "\"도서관 책이 낡아 찢어진 책이 많으니 새 책을 사자.\""
   ],
   "k.h1.ut.report/r1-10": [
-    "\"청소년은 대체로 충분히 자는 것이 좋다.\""
+    "\"청소년은 대체로 8~10시간 자는 것이 좋다.\""
   ],
   "k.h1.ut.report/r1-11": [
     "\"응답자 가운데 58%가 아침을 거른다고 답했다.\""
@@ -407,7 +411,8 @@ const EXPECTED: Record<string, unknown> = {
     "이유",
     "전제",
     "이유(전제)",
-    "논거"
+    "논거",
+    "보장"
   ],
   "k.h1.ut.report/r1-15": [
     "[과제 문의] 보고서 제출 기한 연장"
@@ -466,9 +471,11 @@ const EXPECTED: Record<string, unknown> = {
     "출처와 조사 방법을 밝힌다"
   ],
   "k.h1.ut.report/r2-03": [
-    "결과",
-    "조사 결과",
-    "조사결과"
+    "편집",
+    "작업",
+    "집필",
+    "공동 편집",
+    "공동 작업"
   ],
   "k.h1.ut.report/r2-04": [
     "따옴표로 묶고 쓴이와 책 이름을 밝힌다"
@@ -569,12 +576,15 @@ const EXPECTED: Record<string, unknown> = {
     "\"점심시간을 10분 늘려야 한다.\""
   ],
   "k.h1.ut.report/r3-05": [
-    "사실인지 확인하고 도움받았음을 밝힌다"
+    "그 책이 실제로 있는지 확인한다"
   ],
   "k.h1.ut.report/r3-06": [
     "공동",
     "공동 보고서",
-    "공동보고서"
+    "모둠",
+    "모둠 보고서",
+    "협동",
+    "협동 보고서"
   ],
   "k.h1.ut.report/r3-07": [
     "반론과 재반박"
@@ -583,8 +593,8 @@ const EXPECTED: Record<string, unknown> = {
     "표 아래 출처에 원자료 링크를 단다"
   ],
   "k.h1.ut.report/r3-09": [
-    "설문한 대상과 인원",
-    "관찰한 날짜와 시간"
+    "김○○, 「청소년 수면 연구」, ○○출판사, 2024.",
+    "국립○○원 누리집, '청소년 건강 통계', 2025년 3월 확인"
   ],
   "k.h1.ut.report/r3-10": [
     "충분한 잠은 성장과 학습에 꼭 필요하다"
