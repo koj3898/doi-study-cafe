@@ -1,0 +1,567 @@
+{
+  "id": "m.h3.comb.binom",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h3",
+  "domain": "data-probability",
+  "title": "이항정리",
+  "summary": "n 이 자연수일 때 $(a+b)^{n} = {}_{n}\\mathrm{C}_{0}a^{n} + {}_{n}\\mathrm{C}_{1}a^{n-1}b + \\cdots + {}_{n}\\mathrm{C}_{r}a^{n-r}b^{r} + \\cdots + {}_{n}\\mathrm{C}_{n}b^{n}$ 이 성립하고, 이를 이항정리라 한다. 각 항의 계수 ${}_{n}\\mathrm{C}_{r}$ 를 이항계수, ${}_{n}\\mathrm{C}_{r}a^{n-r}b^{r}$ 을 일반항이라 한다. 이항계수를 삼각형 모양으로 늘어놓은 것을 파스칼의 삼각형이라 하고, 1 ≤ r ≤ n − 1 일 때 ${}_{n-1}\\mathrm{C}_{r-1}$ + ${}_{n-1}\\mathrm{C}_{r}$ = ${}_{n}\\mathrm{C}_{r}$ 이다. 또 ${}_{n}\\mathrm{C}_{0}$ + ${}_{n}\\mathrm{C}_{1}$ + ⋯ + ${}_{n}\\mathrm{C}_{n}$ = $2^{n}$ 이다.",
+  "prerequisites": [
+    "m.h1.cnt.comb"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "(a + b) 를 n 번 곱할 때 **b 를 r 번 고르는 방법이 ${}_{n}\\mathrm{C}_{r}$** 가지라, 그게 그 항의 계수야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "(a + b)⁴ 의 전개식에서 a²b² 의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "b 를 2 번 고르는 방법.",
+            "${}_{4}\\mathrm{C}_{2}$."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "(x + 1)⁵ 의 전개식에서 x³ 의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "x 를 3 번, 1 을 2 번 골라.",
+            "${}_{5}\\mathrm{C}_{3}$."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "(x + 2)³ 의 전개식에서 x 의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "x 를 1 번, 2 를 2 번 골라.",
+            "${}_{3}\\mathrm{C}_{1}$ × 2²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "hm-bi-coef"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "일반항 ${}_{n}\\mathrm{C}_{r}a^{n-r}b^{r}$ 에서 b 자리에 들어간 수도 **r 제곱** 해서 곱해야 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "(x + 3)⁴ 의 전개식에서 x² 의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 54
+          },
+          "hints": [
+            "${}_{4}\\mathrm{C}_{2}$ × 3².",
+            "6 × 9."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "hm-bi-coef"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "(x − 1)⁶ 의 전개식에서 x⁵ 의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -6,
+            "signed": true
+          },
+          "hints": [
+            "${}_{6}\\mathrm{C}_{1}$ × (−1).",
+            "−1 을 한 번 골라."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "hm-bi-sign"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "(a + b)ⁿ 의 전개식에서 a 를 (n − r) 번, b 를 r 번 곱한 항의 계수가 ${}_{n}\\mathrm{C}_{r}$ 인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "(a + b) 를 n 번 곱하면 괄호마다 a 나 b 를 하나씩 골라 곱한다고 했나요?",
+              "그 항은 n 개의 괄호 중 b 를 고를 r 개를 정하면 만들어진다고 했나요?",
+              "n 개의 괄호에서 r 개를 고르는 조합의 수가 곧 그 계수라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "동전 던지기, 고르기 같은 세기 문제의 답이 **이항계수** 로 나와."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "서로 다른 동전 5 개를 던질 때 앞면이 정확히 2 개 나오는 경우의 수는 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "앞면이 나올 동전 2 개를 골라.",
+            "${}_{5}\\mathrm{C}_{2}$."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "파스칼의 삼각형에서 1, 6, 15, 20, 15, 6, 1 인 줄의 수를 모두 더한 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 64
+          },
+          "hints": [
+            "${}_{6}\\mathrm{C}_{0}$ 부터 ${}_{6}\\mathrm{C}_{6}$ 까지의 합.",
+            "2 를 6 번 곱한 수."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "토핑이 7 가지인 피자에서 토핑을 고르는 방법의 수는 몇 가지일까? (하나도 안 올려도 돼.)",
+          "answer": {
+            "kind": "number",
+            "value": 128
+          },
+          "hints": [
+            "토핑마다 올린다, 안 올린다.",
+            "${}_{7}\\mathrm{C}_{0}$ + ${}_{7}\\mathrm{C}_{1}$ + ⋯ + ${}_{7}\\mathrm{C}_{7}$."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**일반항** 을 써서 원하는 차수가 나오는 r 을 먼저 찾고, 계수를 계산해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "(2x + 1)⁵ 의 전개식에서 x³ 의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 80
+          },
+          "hints": [
+            "일반항 ${}_{5}\\mathrm{C}_{r}$(2x)⁵⁻ʳ.",
+            "x³ 이면 2x 를 3 번: ${}_{5}\\mathrm{C}_{2}$ × 2³."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "hm-bi-coef"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "(x² + 1/x)⁶ 의 전개식에서 상수항은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "일반항 ${}_{6}\\mathrm{C}_{r}$(x²)⁶⁻ʳ(1/x)ʳ.",
+            "x 의 지수 12 − 3r = 0.",
+            "r = 4."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "(x − 2)⁵ 의 전개식에서 x² 의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -80,
+            "signed": true
+          },
+          "hints": [
+            "x 를 2 번, −2 를 3 번.",
+            "${}_{5}\\mathrm{C}_{3}$ × (−2)³."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 80,
+              "misconception": "hm-bi-sign"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "${}_{7}\\mathrm{C}_{1}$ + ${}_{7}\\mathrm{C}_{2}$ + ⋯ + ${}_{7}\\mathrm{C}_{6}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 126
+          },
+          "hints": [
+            "${}_{7}\\mathrm{C}_{0}$ 부터 ${}_{7}\\mathrm{C}_{7}$ 까지 합은 128.",
+            "양 끝 1 두 개를 빼."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "(1 + x)⁴(1 + x)³ 의 전개식에서 x² 의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 21
+          },
+          "hints": [
+            "(1 + x)⁷ 과 같아.",
+            "${}_{7}\\mathrm{C}_{2}$."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "전개식에 **x = 1, x = −1** 을 넣으면 계수의 합, 짝수 차수·홀수 차수 계수의 합을 알 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "(1 + x)⁸ 의 전개식에서 x 의 홀수 차수 항의 계수의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 128
+          },
+          "hints": [
+            "x = 1 을 넣으면 모든 계수의 합 256.",
+            "x = −1 을 넣으면 (짝수 차수 합) − (홀수 차수 합) = 0.",
+            "두 식을 빼서 2 로 나눠."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "(2x − 1)⁵ 의 전개식에서 모든 계수의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "x = 1 을 넣어.",
+            "(2 − 1)⁵."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **일반항**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "(x + 1/x)⁸ 의 전개식에서 상수항은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 70
+            },
+            "hints": [
+              "일반항 ${}_{8}\\mathrm{C}_{r}$x⁸⁻ʳ(1/x)ʳ.",
+              "8 − 2r = 0.",
+              "r = 4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "r = 4 일 때 ${}_{8}\\mathrm{C}_{4}$ = **70**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "(x + k)⁵ 의 전개식에서 x³ 의 계수가 40 일 때 양수 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "x³ 의 계수 ${}_{5}\\mathrm{C}_{2}$k².",
+              "10k² = 40.",
+              "k > 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "10k² = 40 에서 k = **2**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "(1 + x)⁵(1 − x)⁵ 의 전개식에서 x⁴ 의 계수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "(1 + x)(1 − x) = 1 − x².",
+              "(1 − x²)⁵ 의 전개.",
+              "x⁴ 은 (−x²) 를 2 번 고를 때."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "(1 − x²)⁵ 에서 x⁴ 의 계수 ${}_{5}\\mathrm{C}_{2}$ × (−1)² = **10**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **파스칼의 삼각형**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "${}_{2}\\mathrm{C}_{2}$ + ${}_{3}\\mathrm{C}_{2}$ + ${}_{4}\\mathrm{C}_{2}$ + ⋯ + ${}_{7}\\mathrm{C}_{2}$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 56
+            },
+            "hints": [
+              "${}_{2}\\mathrm{C}_{2}$ = ${}_{3}\\mathrm{C}_{3}$ 으로 바꿔.",
+              "${}_{3}\\mathrm{C}_{3}$ + ${}_{3}\\mathrm{C}_{2}$ = ${}_{4}\\mathrm{C}_{3}$.",
+              "이렇게 이어 더하면 ${}_{8}\\mathrm{C}_{3}$."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "${}_{n-1}\\mathrm{C}_{r-1}$ + ${}_{n-1}\\mathrm{C}_{r}$ = ${}_{n}\\mathrm{C}_{r}$ 를 되풀이하면 ${}_{8}\\mathrm{C}_{3}$ = **56**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "${}_{4}\\mathrm{C}_{1}$ + ${}_{4}\\mathrm{C}_{2}$ + ${}_{5}\\mathrm{C}_{3}$ + ${}_{6}\\mathrm{C}_{4}$ = ${}_{7}\\mathrm{C}_{k}$ 를 만족하는 4 이상인 자연수 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "${}_{4}\\mathrm{C}_{1}$ + ${}_{4}\\mathrm{C}_{2}$ = ${}_{5}\\mathrm{C}_{2}$.",
+              "${}_{5}\\mathrm{C}_{2}$ + ${}_{5}\\mathrm{C}_{3}$ = ${}_{6}\\mathrm{C}_{3}$.",
+              "${}_{6}\\mathrm{C}_{3}$ + ${}_{6}\\mathrm{C}_{4}$ = ${}_{7}\\mathrm{C}_{4}$."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "차례로 더하면 ${}_{7}\\mathrm{C}_{4}$ 라 k = **4** (${}_{7}\\mathrm{C}_{3}$ 도 같지만 4 이상이라 4)."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "파스칼의 삼각형에서 1, n, …, n, 1 로 이루어진 줄의 수를 모두 더한 값이 1024 일 때 n 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "hints": [
+              "그 줄은 ${}_{n}\\mathrm{C}_{0}$, ${}_{n}\\mathrm{C}_{1}$, …, ${}_{n}\\mathrm{C}_{n}$.",
+              "합은 2 를 n 번 곱한 수.",
+              "1024 는 2 의 몇 제곱?"
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2 를 n 번 곱해 1024 이므로 n = **10**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **계수의 합과 나머지**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "${}_{10}\\mathrm{C}_{1}$ + ${}_{10}\\mathrm{C}_{3}$ + ${}_{10}\\mathrm{C}_{5}$ + ${}_{10}\\mathrm{C}_{7}$ + ${}_{10}\\mathrm{C}_{9}$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 512
+            },
+            "hints": [
+              "(1 + x)¹⁰ 에 x = 1, x = −1 을 넣어.",
+              "홀수 번째 합 = 짝수 번째 합.",
+              "1024 의 절반."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "모든 합 1024 에서 홀수 r 합과 짝수 r 합이 같아 **512**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "(1 + x)ⁿ 의 전개식에서 x² 의 계수가 x 의 계수의 3 배일 때 자연수 n 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "x 의 계수 n, x² 의 계수 n(n − 1)/2.",
+              "n(n − 1)/2 = 3n.",
+              "n − 1 = 6."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "n − 1 = 6 에서 n = **7**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "11⁵ 을 100 으로 나눈 나머지는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 51
+            },
+            "hints": [
+              "11 = 10 + 1.",
+              "(10 + 1)⁵ 을 전개하면 10² 이상이 곱해진 항은 100 의 배수.",
+              "${}_{5}\\mathrm{C}_{1}$ × 10 + 1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "100 의 배수가 아닌 항은 ${}_{5}\\mathrm{C}_{1}$ × 10 + 1 = 51 이라 **51**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "파스칼의 삼각형",
+      "md": "위의 두 수를 더해 아래 수를 만드는 수의 삼각형은 파스칼보다 훨씬 먼저 중국, 인도, 페르시아의 수학자들도 알고 있었어. 이 삼각형의 각 줄이 이항계수야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "11 의 거듭제곱",
+      "md": "11 × 11 = 121, 11 을 세 번 곱하면 1331, 네 번 곱하면 14641 이야. 숫자들이 파스칼의 삼각형의 줄과 똑같아. 다섯 번 곱해도 그대로 될까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-bi-coef",
+      "description": "일반항에서 이항계수만 쓰고 b 자리의 수를 거듭제곱해 곱하지 않음",
+      "hint": "일반항의 꼴을 그대로 적고 b 자리에 수를 넣어 거듭제곱하게 한다."
+    },
+    {
+      "id": "hm-bi-sign",
+      "description": "(a − b)ⁿ 의 전개에서 음수를 거듭제곱할 때 부호를 빠뜨림",
+      "hint": "−b 를 한 덩어리로 보고 거듭제곱하게 한다."
+    }
+  ]
+}
