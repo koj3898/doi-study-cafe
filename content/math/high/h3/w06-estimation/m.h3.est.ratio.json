@@ -1,0 +1,629 @@
+{
+  "id": "m.h3.est.ratio",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h3",
+  "domain": "data-probability",
+  "title": "표본비율의 분포",
+  "summary": "모집단에서 어떤 특성을 갖는 대상의 비율을 모비율 p 라 한다. 크기가 n 인 표본에서 그 특성을 갖는 대상이 X 개일 때 $\\hat{p} = \\dfrac{X}{n}$ 을 표본비율이라 한다. X 는 이항분포 B(n, p) 를 따르므로 q = 1 − p 일 때 $E(\\hat{p}) = p$, $V(\\hat{p}) = \\dfrac{pq}{n}$, $\\sigma(\\hat{p}) = \\sqrt{\\dfrac{pq}{n}}$ 이다. n 이 충분히 크면 표본비율 $\\hat{p}$ 은 근사적으로 정규분포 $N\\left(p, \\dfrac{pq}{n}\\right)$ 을 따른다.",
+  "prerequisites": [
+    "m.h3.est.mean",
+    "m.h3.dist.binom"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "표본비율 $\\hat{p}$ 은 표본에서 특성을 가진 **개수를 n 으로 나눈 값** 이야. 평균은 **모비율 p**, 분산은 **pq/n** 이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "학생 400 명을 임의추출했더니 안경을 쓴 학생이 120 명이었어. 안경을 쓴 학생의 표본비율은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              10
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "표본비율 = 개수 ÷ 표본의 크기.",
+            "120/400."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                120,
+                1
+              ],
+              "misconception": "hm-sr-cnt"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "fraction",
+          "prompt": "모비율이 1/5 인 모집단에서 크기가 100 인 표본을 임의추출할 때 표본비율 $\\hat{p}$ 의 평균은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              5
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "E($\\hat{p}$) = p."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                20,
+                1
+              ],
+              "misconception": "hm-sr-cnt"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "fraction",
+          "prompt": "모비율이 1/2 인 모집단에서 크기가 100 인 표본을 임의추출할 때 표본비율 $\\hat{p}$ 의 분산은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              400
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "V($\\hat{p}$) = pq/n.",
+            "1/2 × 1/2 ÷ 100."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                4
+              ],
+              "misconception": "hm-sr-n"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "특성을 가진 개수 X 는 이항분포 B(n, p) 를 따르고, $\\hat{p}$ = X/n 이라 평균과 분산을 X 에서 **n 과 n² 으로 나눠** 얻어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "모비율이 1/5 인 모집단에서 크기가 64 인 표본을 임의추출할 때 표본비율 $\\hat{p}$ 의 표준편차는 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              20
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "V($\\hat{p}$) = (1/5 × 4/5)/64 = 1/400.",
+            "제곱근."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "explain",
+          "prompt": "표본비율 $\\hat{p}$ 의 평균이 모비율 p 와 같은 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "특성을 가진 개수 X 가 이항분포 B(n, p) 를 따른다고 했나요?",
+              "E(X) = np 라고 했나요?",
+              "$\\hat{p}$ = X/n 이라 E($\\hat{p}$) = np/n = p 라고 했나요?"
+            ]
+          }
+        },
+        {
+          "id": "p3",
+          "type": "fraction",
+          "prompt": "모비율이 0.4 인 모집단에서 크기가 24 인 표본을 임의추출할 때 표본비율 $\\hat{p}$ 의 분산을 분수로 나타내면 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              100
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "V($\\hat{p}$) = pq/n.",
+            "0.4 × 0.6 ÷ 24 = 0.01."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                6,
+                25
+              ],
+              "misconception": "hm-sr-n"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "여론 조사의 지지율, 제품의 불량률처럼 **비율** 을 표본으로 짐작할 때 쓰여."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "fraction",
+          "prompt": "어느 지역 가구의 30 % 가 반려동물을 키운다고 해. 100 가구를 임의추출할 때 반려동물을 키우는 가구의 표본비율의 평균은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              10
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "E($\\hat{p}$) = p = 0.3."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "불량률이 10 % 인 공장에서 제품 400 개를 임의추출할 때 불량품의 표본비율의 표준편차는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.015
+          },
+          "hints": [
+            "V($\\hat{p}$) = 0.1 × 0.9 ÷ 400.",
+            "√(0.09/400) = 0.3/20."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "어떤 의견에 찬성하는 사람의 비율이 50 % 인 모집단에서 100 명을 임의추출할 때 찬성하는 사람의 표본비율이 0.6 이상일 확률은 얼마일까? (n 이 충분히 커서 표본비율은 근사적으로 정규분포를 따른다고 해. P(0 ≤ Z ≤ 2) = 0.4772)",
+          "answer": {
+            "kind": "number",
+            "value": 0.0228
+          },
+          "hints": [
+            "σ($\\hat{p}$) = √(0.25/100) = 0.05.",
+            "Z = (0.6 − 0.5)/0.05 = 2.",
+            "0.5 − 0.4772."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "표본비율의 **표준편차 √(pq/n)** 을 구한 뒤 정규분포로 확률을 구하거나 n 을 정해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "크기가 200 인 표본에서 어떤 특성을 가진 대상의 표본비율이 0.35 였어. 그 특성을 가진 대상은 몇 개였을까?",
+          "answer": {
+            "kind": "number",
+            "value": 70
+          },
+          "hints": [
+            "개수 = 표본비율 × 표본의 크기.",
+            "0.35 × 200."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "모비율이 1/2 인 모집단에서 크기가 n 인 표본의 표본비율의 표준편차가 1/20 일 때 n 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "V($\\hat{p}$) = 1/(4n) = 1/400.",
+            "n = 100."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "모비율이 0.2 인 모집단에서 크기가 100 인 표본을 임의추출할 때 표본비율 $\\hat{p}$ 에 대하여 P($\\hat{p}$ ≤ 0.14) 의 근삿값은 얼마일까? (n 이 충분히 커서 $\\hat{p}$ 은 근사적으로 정규분포를 따른다고 해. P(0 ≤ Z ≤ 1.5) = 0.4332)",
+          "answer": {
+            "kind": "number",
+            "value": 0.0668
+          },
+          "hints": [
+            "σ($\\hat{p}$) = √(0.16/100) = 0.04.",
+            "Z = (0.14 − 0.2)/0.04 = −1.5.",
+            "0.5 − 0.4332."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "fraction",
+          "prompt": "모비율이 1/3 인 모집단에서 크기가 50 인 표본을 임의추출할 때 표본비율 $\\hat{p}$ 의 분산은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              225
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "V($\\hat{p}$) = (1/3 × 2/3)/50.",
+            "2/9 ÷ 50."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                2,
+                9
+              ],
+              "misconception": "hm-sr-n"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "모비율이 0.5 인 모집단에서 표본비율의 표준편차가 0.025 이하가 되게 하려면 표본의 크기는 최소 얼마여야 할까?",
+          "answer": {
+            "kind": "number",
+            "value": 400
+          },
+          "hints": [
+            "√(0.25/n) ≤ 0.025.",
+            "0.25/n ≤ 0.000625."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "표준화로 **두 구간** 의 확률을 합치고, 분산에서 **모비율** 을 거꾸로 찾아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "모비율이 0.5 인 모집단에서 크기가 400 인 표본을 임의추출할 때 표본비율 $\\hat{p}$ 에 대하여 P(0.475 ≤ $\\hat{p}$ ≤ 0.55) 의 근삿값은 얼마일까? ($\\hat{p}$ 은 근사적으로 정규분포를 따른다고 해. P(0 ≤ Z ≤ 1) = 0.3413, P(0 ≤ Z ≤ 2) = 0.4772)",
+          "answer": {
+            "kind": "number",
+            "value": 0.8185
+          },
+          "hints": [
+            "σ($\\hat{p}$) = √(0.25/400) = 0.025.",
+            "Z 로 바꾸면 −1 ≤ Z ≤ 2.",
+            "0.3413 + 0.4772."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "fraction",
+          "prompt": "크기가 100 인 표본의 표본비율 $\\hat{p}$ 의 분산이 3/1600 이고 모비율 p 가 1/2 보다 작을 때 p 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              4
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "p(1 − p)/100 = 3/1600.",
+            "p(1 − p) = 3/16.",
+            "p = 1/4 또는 3/4."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **이항분포에서 표본비율로**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "fraction",
+            "prompt": "모비율이 1/5 인 모집단에서 크기가 25 인 표본을 임의추출할 때 표본비율 $\\hat{p}$ 의 분산은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                4,
+                625
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "X 는 B(25, 1/5), V(X) = 4.",
+              "V($\\hat{p}$) = V(X/25) = V(X)/625.",
+              "4/625."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "**4/625**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "모비율이 1/2 인 모집단에서 크기가 25 인 표본을 임의추출할 때 표본비율 $\\hat{p}$ 에 대하여 E($\\hat{p}$²) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                13,
+                50
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "V($\\hat{p}$) = (1/4)/25 = 1/100.",
+              "E($\\hat{p}$²) = V($\\hat{p}$) + {E($\\hat{p}$)}².",
+              "1/100 + 1/4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "26/100 = **13/50**."
+          },
+          {
+            "id": "g1-3",
+            "type": "fraction",
+            "prompt": "모비율이 1/2 인 모집단에서 크기가 10 인 표본을 임의추출할 때 표본비율이 정확히 0.5 일 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                63,
+                256
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "표본비율 0.5 이면 X = 5.",
+              "P(X = 5) = ${}_{10}\\mathrm{C}_{5}$/2¹⁰.",
+              "252/1024."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "252/1024 = **63/256**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **표본 크기 정하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "모비율을 모를 때 표본비율의 표준편차가 반드시 0.05 이하가 되게 하려면 표본의 크기는 최소 얼마여야 할까?",
+            "answer": {
+              "kind": "number",
+              "value": 100
+            },
+            "hints": [
+              "p(1 − p) 는 p = 1/2 일 때 가장 커서 1/4.",
+              "√(1/(4n)) ≤ 0.05.",
+              "1/(4n) ≤ 0.0025."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "n ≥ **100**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "모비율이 0.1 인 모집단에서 표본비율의 표준편차가 0.01 이 되는 표본의 크기는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 900
+            },
+            "hints": [
+              "√(0.09/n) = 0.01.",
+              "0.09/n = 0.0001.",
+              "n = 900."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "**900**."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "표본의 크기를 4 배로 늘리면 표본비율의 분산은 처음의 몇 배가 될까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                4
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "V($\\hat{p}$) = pq/n.",
+              "n 이 4 배.",
+              "분산은 1/4 배."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "**1/4** 배."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **근사 정규분포**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "모비율이 0.5 인 모집단에서 크기가 100 인 표본을 임의추출할 때 표본비율이 0.55 이상일 확률의 근삿값은 얼마일까? (표본비율은 근사적으로 정규분포를 따른다고 해. P(0 ≤ Z ≤ 1) = 0.3413)",
+            "answer": {
+              "kind": "number",
+              "value": 0.1587
+            },
+            "hints": [
+              "σ($\\hat{p}$) = 0.05.",
+              "Z = 0.05/0.05 = 1.",
+              "0.5 − 0.3413."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "**0.1587**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "모비율이 0.4 인 모집단에서 크기가 150 인 표본을 임의추출할 때 표본비율이 0.46 이하일 확률의 근삿값은 얼마일까? (표본비율은 근사적으로 정규분포를 따른다고 해. P(0 ≤ Z ≤ 1.5) = 0.4332)",
+            "answer": {
+              "kind": "number",
+              "value": 0.9332
+            },
+            "hints": [
+              "σ($\\hat{p}$) = √(0.24/150) = 0.04.",
+              "Z = 0.06/0.04 = 1.5.",
+              "0.5 + 0.4332."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "**0.9332**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "모비율이 0.2 인 모집단에서 크기가 400 인 표본을 임의추출할 때 표본비율 $\\hat{p}$ 에 대하여 P($\\hat{p}$ ≥ a) = 0.0228 인 a 의 값은 얼마일까? ($\\hat{p}$ 은 근사적으로 정규분포를 따른다고 해. P(0 ≤ Z ≤ 2) = 0.4772)",
+            "answer": {
+              "kind": "number",
+              "value": 0.24
+            },
+            "hints": [
+              "σ($\\hat{p}$) = √(0.16/400) = 0.02.",
+              "(a − 0.2)/0.02 = 2.",
+              "a = 0.24."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a = **0.24**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "여론 조사의 오차 범위",
+      "md": "뉴스의 여론 조사에는 '오차 범위 ±3.1 %p' 같은 말이 붙어. 1000 명 정도를 뽑으면 표본비율이 모비율에서 크게 벗어나지 않는다는 것을 표본비율의 표준편차로 계산한 값이야. 표본을 4 배로 늘려야 오차 범위가 절반으로 줄어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "동전 100 번의 앞면 비율",
+      "md": "동전을 100 번 던지면 앞면의 비율이 꼭 0.5 일까? 표본비율의 표준편차를 구해서 0.4 와 0.6 사이에 들 확률이 얼마쯤인지 짐작해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-sr-n",
+      "description": "표본비율의 분산을 pq/n 이 아니라 pq 로 계산함",
+      "hint": "X 의 분산 npq 를 n² 으로 나누는 과정을 적게 한다."
+    },
+    {
+      "id": "hm-sr-cnt",
+      "description": "표본비율 대신 특성을 가진 대상의 개수를 답함",
+      "hint": "비율은 0 과 1 사이의 수라는 것을 먼저 확인하게 한다."
+    }
+  ]
+}

@@ -1,0 +1,688 @@
+{
+  "id": "m.h3.est.mean",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h3",
+  "domain": "data-probability",
+  "title": "표본평균의 분포",
+  "summary": "모집단의 평균을 모평균 m, 분산을 모분산 σ², 표준편차를 모표준편차 σ 라 한다. 이 모집단에서 크기가 n 인 표본을 임의추출할 때 표본의 평균 $\\overline{X}$ 를 표본평균이라 하고, $\\overline{X}$ 는 뽑힌 표본에 따라 값이 달라지는 확률변수이다. 이때 $E(\\overline{X}) = m$, $V(\\overline{X}) = \\dfrac{\\sigma^2}{n}$, $\\sigma(\\overline{X}) = \\dfrac{\\sigma}{\\sqrt{n}}$ 이다. 모집단이 정규분포 N(m, σ²) 을 따르면 $\\overline{X}$ 는 정규분포 $N\\left(m, \\dfrac{\\sigma^2}{n}\\right)$ 을 따르고, 모집단이 정규분포가 아니어도 n 이 충분히 크면 $\\overline{X}$ 는 근사적으로 이 정규분포를 따른다.",
+  "prerequisites": [
+    "m.h3.est.sample",
+    "m.h3.dist.normal"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "표본평균 $\\overline{X}$ 의 평균은 **모평균 m** 과 같고, 분산은 모분산을 **n 으로 나눈 값** 이야. 그래서 표준편차는 **σ/√n** 이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "모평균이 50 인 모집단에서 크기가 16 인 표본을 임의추출할 때 표본평균 $\\overline{X}$ 의 평균은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 50
+          },
+          "hints": [
+            "E($\\overline{X}$) = m."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "모표준편차가 20 인 모집단에서 크기가 100 인 표본을 임의추출할 때 표본평균 $\\overline{X}$ 의 표준편차는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "σ($\\overline{X}$) = σ/√n.",
+            "20/√100."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.2,
+              "misconception": "hm-sm-sd"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "모분산이 9 인 모집단에서 크기가 9 인 표본을 임의추출할 때 표본평균 $\\overline{X}$ 의 분산은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "V($\\overline{X}$) = σ²/n.",
+            "9/9."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9,
+              "misconception": "hm-sm-var"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "표본이 클수록 표본평균은 모평균 근처에 **더 촘촘히** 모여. 분산이 σ²/n 으로 작아지기 때문이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "모집단이 정규분포 N(100, 20²) 을 따를 때 크기가 16 인 표본의 표본평균 $\\overline{X}$ 의 표준편차는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "σ($\\overline{X}$) = σ/√n.",
+            "20/4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1.25,
+              "misconception": "hm-sm-sd"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "explain",
+          "prompt": "표본의 크기 n 이 커질수록 표본평균 $\\overline{X}$ 의 분산이 작아진다는 것이 무슨 뜻인지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "V($\\overline{X}$) = σ²/n 에서 n 이 커지면 값이 작아진다고 했나요?",
+              "분산이 작으면 $\\overline{X}$ 의 값이 평균 m 근처에 모인다고 했나요?",
+              "그래서 큰 표본의 평균이 모평균을 더 잘 짐작한다고 했나요?"
+            ]
+          }
+        },
+        {
+          "id": "p3",
+          "type": "fraction",
+          "prompt": "1, 2, 3 이 적힌 카드 3 장을 모집단으로 하여 복원추출로 크기가 2 인 표본을 뽑을 때 표본평균 $\\overline{X}$ 의 분산은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              3
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "모평균 2, 모분산 (1 + 0 + 1)/3 = 2/3.",
+            "V($\\overline{X}$) = σ²/n.",
+            "2/3 ÷ 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                2,
+                3
+              ],
+              "misconception": "hm-sm-var"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "제품 몇 개, 학생 몇 명의 **평균** 이 어느 범위에 있을 확률을 정규분포로 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "어느 과자 한 봉지의 무게는 정규분포 N(100, 4²) 을 따라. 16 봉지를 임의추출할 때 무게의 표본평균이 101 g 이상일 확률은 얼마일까? (P(0 ≤ Z ≤ 1) = 0.3413)",
+          "answer": {
+            "kind": "number",
+            "value": 0.1587
+          },
+          "hints": [
+            "$\\overline{X}$ 는 N(100, 1²) 을 따라.",
+            "Z = (101 − 100)/1 = 1.",
+            "0.5 − 0.3413."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "어느 학교 학생의 키는 정규분포 N(170, 10²) 을 따라. 학생 25 명을 임의추출할 때 키의 표본평균이 168 cm 이상 174 cm 이하일 확률은 얼마일까? (P(0 ≤ Z ≤ 1) = 0.3413, P(0 ≤ Z ≤ 2) = 0.4772)",
+          "answer": {
+            "kind": "number",
+            "value": 0.8185
+          },
+          "hints": [
+            "σ($\\overline{X}$) = 10/5 = 2.",
+            "Z 로 바꾸면 −1 ≤ Z ≤ 2.",
+            "0.3413 + 0.4772."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "모표준편차가 6 인 모집단에서 표본평균의 표준편차가 1 이하가 되게 하려면 표본의 크기는 최소 얼마여야 할까?",
+          "answer": {
+            "kind": "number",
+            "value": 36
+          },
+          "hints": [
+            "6/√n ≤ 1.",
+            "√n ≥ 6."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "표본평균을 **N(m, σ²/n)** 의 확률변수로 보고 표준화해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "모집단이 정규분포 N(60, 8²) 을 따를 때 크기가 16 인 표본의 표본평균 $\\overline{X}$ 에 대하여 P($\\overline{X}$ ≥ 64) 의 값은 얼마일까? (P(0 ≤ Z ≤ 2) = 0.4772)",
+          "answer": {
+            "kind": "number",
+            "value": 0.0228
+          },
+          "hints": [
+            "σ($\\overline{X}$) = 8/4 = 2.",
+            "Z = (64 − 60)/2 = 2.",
+            "0.5 − 0.4772."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.1587,
+              "misconception": "hm-sm-sd"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "모표준편차가 15 인 모집단에서 크기가 n 인 표본의 표본평균의 표준편차가 3 일 때 n 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "hints": [
+            "15/√n = 3.",
+            "√n = 5."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "0, 2 가 적힌 카드 2 장을 모집단으로 하여 복원추출로 크기가 2 인 표본을 뽑을 때 표본평균 $\\overline{X}$ 의 분산은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              2
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "모평균 1, 모분산 1.",
+            "V($\\overline{X}$) = 1/2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                1
+              ],
+              "misconception": "hm-sm-var"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "모집단이 정규분포 N(50, 10²) 을 따를 때 크기가 100 인 표본의 표본평균 $\\overline{X}$ 에 대하여 P(49 ≤ $\\overline{X}$ ≤ 51.5) 의 값은 얼마일까? (P(0 ≤ Z ≤ 1) = 0.3413, P(0 ≤ Z ≤ 1.5) = 0.4332)",
+          "answer": {
+            "kind": "number",
+            "value": 0.7745
+          },
+          "hints": [
+            "σ($\\overline{X}$) = 10/10 = 1.",
+            "Z 로 바꾸면 −1 ≤ Z ≤ 1.5.",
+            "0.3413 + 0.4332."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "표본평균의 표준편차를 절반으로 줄이려면 표본의 크기를 몇 배로 늘려야 할까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "σ/√n 이 절반이 되려면 √n 이 2 배.",
+            "n 은 4 배."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "hm-sm-sd"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "표본평균의 분산에서 **모표준편차** 를 거꾸로 찾거나, 평균에서 떨어진 정도로 확률을 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "크기가 25 인 표본의 표본평균의 분산이 4 일 때 모표준편차는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "σ²/25 = 4.",
+            "σ² = 100."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "모집단이 정규분포 N(m, 6²) 을 따를 때 크기가 9 인 표본의 표본평균 $\\overline{X}$ 에 대하여 P(|$\\overline{X}$ − m| ≤ 3) 의 값은 얼마일까? (P(0 ≤ Z ≤ 1.5) = 0.4332)",
+          "answer": {
+            "kind": "number",
+            "value": 0.8664
+          },
+          "hints": [
+            "σ($\\overline{X}$) = 6/3 = 2.",
+            "|Z| ≤ 1.5.",
+            "2 × 0.4332."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **작은 모집단의 표본평균**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "fraction",
+            "prompt": "1, 3, 5 가 적힌 카드 3 장을 모집단으로 하여 복원추출로 크기가 2 인 표본을 뽑을 때 표본평균 $\\overline{X}$ 의 분산은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                4,
+                3
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "모평균 3.",
+              "모분산 (4 + 0 + 4)/3 = 8/3.",
+              "8/3 ÷ 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "**4/3**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "2, 4, 6, 8 이 적힌 카드 4 장을 모집단으로 하여 복원추출로 크기가 2 인 표본을 뽑을 때 표본평균 $\\overline{X}$ 의 분산은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                5,
+                2
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "모평균 5.",
+              "모분산 (9 + 1 + 1 + 9)/4 = 5.",
+              "5 ÷ 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "**5/2**."
+          },
+          {
+            "id": "g1-3",
+            "type": "fraction",
+            "prompt": "공 4 개 중 1 개에는 1, 나머지 3 개에는 0 이 적혀 있어. 이 공들을 모집단으로 하여 복원추출로 크기가 4 인 표본을 뽑을 때 표본평균 $\\overline{X}$ 의 분산은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                64
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "모평균 1/4.",
+              "모분산 1/4 − 1/16 = 3/16.",
+              "3/16 ÷ 4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "**3/64**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **표본 크기 정하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "모표준편차가 10 인 모집단에서 표본평균의 표준편차가 0.5 이하가 되게 하려면 표본의 크기는 최소 얼마여야 할까?",
+            "answer": {
+              "kind": "number",
+              "value": 400
+            },
+            "hints": [
+              "10/√n ≤ 0.5.",
+              "√n ≥ 20.",
+              "n ≥ 400."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "**400**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "모집단이 정규분포 N(m, 4²) 을 따르고 크기가 n 인 표본의 표본평균 $\\overline{X}$ 에 대하여 P($\\overline{X}$ ≥ m + 1) = 0.0228 일 때 n 의 값은 얼마일까? (P(0 ≤ Z ≤ 2) = 0.4772)",
+            "answer": {
+              "kind": "number",
+              "value": 64
+            },
+            "hints": [
+              "P(Z ≥ 2) = 0.0228.",
+              "1 ÷ (4/√n) = 2.",
+              "√n = 8."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "n = **64**."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "표본의 크기를 9 배로 늘리면 표본평균의 표준편차는 처음의 몇 배가 될까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                3
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "σ/√n 에서 n 이 9 배.",
+              "√n 은 3 배.",
+              "표준편차는 1/3 배."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "**1/3** 배."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **정규분포와 함께**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "모집단이 정규분포 N(80, 12²) 을 따를 때 크기가 36 인 표본의 표본평균 $\\overline{X}$ 에 대하여 P($\\overline{X}$ ≤ 77) 의 값은 얼마일까? (P(0 ≤ Z ≤ 1.5) = 0.4332)",
+            "answer": {
+              "kind": "number",
+              "value": 0.0668
+            },
+            "hints": [
+              "σ($\\overline{X}$) = 12/6 = 2.",
+              "Z = (77 − 80)/2 = −1.5.",
+              "0.5 − 0.4332."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "**0.0668**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "모집단의 확률변수 X 가 정규분포 N(50, 10²) 을 따르고, 크기가 25 인 표본의 표본평균 $\\overline{X}$ 에 대하여 P(X ≥ 60) = P($\\overline{X}$ ≥ a) 일 때 a 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 52
+            },
+            "hints": [
+              "X 를 표준화하면 Z ≥ 1.",
+              "σ($\\overline{X}$) = 2.",
+              "(a − 50)/2 = 1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a = **52**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "모집단이 정규분포 N(m, 10²) 을 따르고 크기가 25 인 표본의 표본평균 $\\overline{X}$ 에 대하여 P($\\overline{X}$ ≥ 72) = 0.0228 일 때 m 의 값은 얼마일까? (P(0 ≤ Z ≤ 2) = 0.4772)",
+            "answer": {
+              "kind": "number",
+              "value": 68
+            },
+            "hints": [
+              "σ($\\overline{X}$) = 2.",
+              "(72 − m)/2 = 2.",
+              "m = 68."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "m = **68**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "1, 2, 3, 4, 5 가 적힌 카드 5 장을 모집단으로 하여 복원추출로 크기가 2 인 표본을 뽑을 때 표본평균 $\\overline{X}$ 의 분산은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "모평균 3.",
+              "모분산 (4 + 1 + 0 + 1 + 4)/5 = 2.",
+              "2 ÷ 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "**1**."
+          },
+          {
+            "id": "g4-2",
+            "type": "fraction",
+            "prompt": "주사위 하나를 3 번 던져 나온 눈의 평균을 $\\overline{X}$ 라 할 때 V($\\overline{X}$) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                35,
+                36
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "주사위 한 번의 눈의 분산 35/12.",
+              "3 번 던지면 크기가 3 인 표본.",
+              "35/12 ÷ 3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "**35/36**."
+          },
+          {
+            "id": "g4-3",
+            "type": "fraction",
+            "prompt": "주사위 하나를 2 번 던져 나온 눈의 평균을 $\\overline{X}$ 라 할 때 $\\overline{X}$ 가 모평균 3.5 와 같을 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                6
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "$\\overline{X}$ = 3.5 이면 두 눈의 합이 7.",
+              "(1, 6), (2, 5), …, (6, 1) 6 가지.",
+              "6/36."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "**1/6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "평균은 덜 흔들린다",
+      "md": "한 사람의 키는 들쑥날쑥하지만 100 명의 평균 키는 조사할 때마다 크게 달라지지 않아. 큰 값과 작은 값이 서로 상쇄되기 때문이야. 표본평균의 표준편차가 σ/√n 으로 줄어드는 것이 바로 이 현상을 식으로 나타낸 거야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "주사위 두 개의 평균",
+      "md": "주사위 하나의 눈은 1 부터 6 까지 고르게 나오지만, 주사위 두 개를 던진 평균은 3.5 근처가 더 자주 나와. 평균이 1 이 되는 경우와 3.5 가 되는 경우를 세어 비교해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-sm-sd",
+      "description": "표본평균의 표준편차를 σ/√n 이 아니라 σ/n 으로 계산함",
+      "hint": "분산 σ²/n 에 제곱근을 씌우는 과정을 적게 한다."
+    },
+    {
+      "id": "hm-sm-var",
+      "description": "표본평균의 분산을 모분산과 같다고 봄",
+      "hint": "작은 모집단에서 표본평균의 분포를 직접 만들어 분산을 비교하게 한다."
+    }
+  ]
+}

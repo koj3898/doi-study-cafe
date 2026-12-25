@@ -384,6 +384,7 @@ npm run build && npx playwright test --trace off   # 화면 코드를 바꿨을 
 | 2026-12-25 | T332 고3 수학(확률과 통계) 2단원 중복조합과 이항정리 (`h3/w02-combinations-binomial`, 생성기 hm/h3_comb.py) | 병합 (PR 357) |
 | 2026-12-25 | T333 고3 수학(확률과 통계) 3단원 확률의 뜻과 활용 (`h3/w03-probability`, 생성기 hm/h3_prob.py) | 병합 (PR 358) |
 | 2026-12-25 | T334 고3 수학(확률과 통계) 4단원 조건부확률 (`h3/w04-conditional-probability`, 생성기 hm/h3_cond.py) | 병합 (PR 359) |
-| 2026-12-25 | T335 고3 수학(확률과 통계) 5단원 확률분포 (`h3/w05-distributions`, 생성기 hm/h3_dist.py) | PR 올림 |
+| 2026-12-25 | T335 고3 수학(확률과 통계) 5단원 확률분포 (`h3/w05-distributions`, 생성기 hm/h3_dist.py) | 병합 (PR 360) |
+| 2026-12-25 | T336 고3 수학(확률과 통계) 6단원 통계적 추정 (`h3/w06-estimation`, 생성기 hm/h3_est.py) | PR 올림 |
 
 > 2026-12-15부터 GitHub Actions 사용량이 다 되어 1월 1일까지 CI 가 돌지 않는다. 보호자 결정("직접 돌려서 병합해")으로 그동안은 Claude 가 lint·typecheck·test:coverage·validate:content·build 를 직접 돌려 통과하면 병합한다(E2E 는 작업 환경에서 브라우저를 받을 수 없어 생략).
