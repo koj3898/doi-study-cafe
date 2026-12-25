@@ -1,0 +1,674 @@
+{
+  "id": "m.h3.cond.mult",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h3",
+  "domain": "data-probability",
+  "title": "확률의 곱셈정리",
+  "summary": "두 사건 A, B 에 대하여 P(A) > 0 일 때 P($A \\cap B$) = P(A)$P(B \\mid A)$ 이고, P(B) > 0 일 때 P($A \\cap B$) = P(B)$P(A \\mid B)$ 이다. 이를 확률의 곱셈정리라 한다. 꺼낸 것을 되돌려 놓지 않고 차례로 뽑는 것처럼 앞의 결과가 뒤의 확률에 영향을 주는 시행에서 쓴다. 또 사건 B 가 일어나는 경우를 A 가 일어나는 경우와 일어나지 않는 경우로 나누면 $P(B) = P(A)P(B|A) + P(A^{C})P(B|A^{C})$ 이다.",
+  "prerequisites": [
+    "m.h3.cond.cond"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 일이 차례로 일어날 확률은 **(첫째 확률) × (첫째가 일어났을 때 둘째 확률)** 이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "P(A) = 1/3, $P(B \\mid A)$ = 1/2 일 때 P($A \\cap B$) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              6
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "P(A) × $P(B \\mid A)$."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "fraction",
+          "prompt": "흰 공 3 개와 검은 공 2 개가 든 주머니에서 공을 하나씩 두 번 꺼낼 때 (꺼낸 공은 되돌려 놓지 않아.) 두 번 모두 흰 공일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              10
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "첫째 흰 공 3/5.",
+            "남은 4 개 중 흰 공 2 개: 2/4.",
+            "곱해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                9,
+                25
+              ],
+              "misconception": "hm-ml-rep"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "fraction",
+          "prompt": "당첨 제비 2 개를 포함한 제비 10 개에서 A, B 가 차례로 하나씩 뽑을 때 (뽑은 제비는 되돌려 놓지 않아.) 두 사람 모두 당첨될 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              45
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "A 당첨 2/10.",
+            "그때 B 당첨 1/9."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                25
+              ],
+              "misconception": "hm-ml-rep"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "뒤의 결과만 물을 때는 **앞의 결과에 따라 경우를 나누어** 곱하고 더해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "당첨 제비 3 개를 포함한 제비 10 개에서 A 가 먼저 하나를 뽑고 B 가 하나를 뽑을 때 (뽑은 제비는 되돌려 놓지 않아.) B 가 당첨될 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              10
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "A 당첨일 때: 3/10 × 2/9.",
+            "A 꽝일 때: 7/10 × 3/9.",
+            "두 경우를 더해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                15
+              ],
+              "misconception": "hm-ml-one"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "fraction",
+          "prompt": "빨간 공 4 개와 파란 공 6 개가 든 주머니에서 공을 하나씩 두 번 꺼낼 때 (꺼낸 공은 되돌려 놓지 않아.) 첫째는 빨간 공, 둘째는 파란 공일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              4,
+              15
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "4/10 × 6/9."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                6,
+                25
+              ],
+              "misconception": "hm-ml-rep"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "P($A \\cap B$) = P(A)$P(B \\mid A)$ 가 성립하는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "조건부확률의 정의 P(B|A) = P(A ∩ B)/P(A) 를 썼나요?",
+              "양변에 P(A) 를 곱했나요?",
+              "그래서 A 가 일어나고 그다음 B 가 일어날 확률이 두 확률의 곱이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "공장의 불량률, 날씨와 지각처럼 **원인이 여러 갈래** 일 때 갈래마다 곱해 더해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "fraction",
+          "prompt": "공장 A 가 제품의 60 %, 공장 B 가 40 % 를 만들고 불량률은 A 가 2 %, B 가 5 % 야. 제품 하나를 골랐을 때 불량품일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              4,
+              125
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "0.6 × 0.02 + 0.4 × 0.05.",
+            "0.012 + 0.02 = 0.032."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "fraction",
+          "prompt": "비가 올 확률은 0.3 이고, 비가 오는 날 지각할 확률은 0.2, 비가 오지 않는 날 지각할 확률은 0.05 야. 어느 날 지각할 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              19,
+              200
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "0.3 × 0.2 + 0.7 × 0.05.",
+            "0.06 + 0.035."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "fraction",
+          "prompt": "열쇠 5 개 중 문에 맞는 열쇠는 1 개야. 열쇠를 하나씩 꽂아 보고 맞지 않으면 빼 둘 때 두 번째에 처음으로 문이 열릴 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              5
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "첫째가 틀릴 확률 4/5.",
+            "남은 4 개 중 맞을 확률 1/4."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**갈래 그림(수형도)** 을 그려 갈래마다 확률을 적고, 원하는 끝으로 가는 갈래끼리 더해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "흰 공 4 개와 검은 공 3 개가 든 주머니에서 공을 하나씩 두 번 꺼낼 때 (꺼낸 공은 되돌려 놓지 않아.) 두 공의 색이 다를 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              4,
+              7
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "흰 다음 검: 4/7 × 3/6.",
+            "검 다음 흰: 3/7 × 4/6.",
+            "더해."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "주머니 A 에는 흰 공 2 개, 검은 공 3 개, 주머니 B 에는 흰 공 4 개, 검은 공 1 개가 있어. 동전을 던져 앞면이면 A, 뒷면이면 B 에서 공 하나를 꺼낼 때 흰 공일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              5
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "1/2 × 2/5 + 1/2 × 4/5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                5
+              ],
+              "misconception": "hm-ml-one"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "P(A) = 1/4, $P(B \\mid A)$ = 2/3, A 의 여사건이 일어났을 때 B 의 조건부확률이 1/3 일 때 P(B) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              5,
+              12
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "1/4 × 2/3 + 3/4 × 1/3."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "fraction",
+          "prompt": "1 부터 5 까지의 번호가 적힌 카드에서 한 장씩 두 번 뽑을 때 (뽑은 카드는 되돌려 놓지 않아.) 두 수가 모두 홀수일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              10
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "3/5 × 2/4."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "fraction",
+          "prompt": "주머니 A 에는 흰 공 2 개, 검은 공 3 개, 주머니 B 에는 흰 공 4 개, 검은 공 1 개가 있어. 동전을 던져 앞면이면 A, 뒷면이면 B 에서 공 하나를 꺼냈더니 흰 공이었어. 이 공을 주머니 A 에서 꺼냈을 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              3
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "A 에서 흰 공: 1/2 × 2/5 = 1/5.",
+            "흰 공일 확률 3/5.",
+            "1/5 ÷ 3/5."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "결과를 보고 **원인의 확률** 을 거꾸로 구할 때는 (그 원인 갈래의 확률) ÷ (결과 전체 확률)."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "fraction",
+          "prompt": "어떤 병에 걸린 사람은 전체의 1 % 이고, 이 병에 걸린 사람이 검사에서 양성으로 나올 확률은 90 %, 걸리지 않은 사람이 양성으로 나올 확률은 10 % 야. 검사에서 양성이 나온 사람이 실제로 병에 걸렸을 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              12
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "병 + 양성: 0.01 × 0.9 = 0.009.",
+            "건강 + 양성: 0.99 × 0.1 = 0.099.",
+            "0.009 ÷ 0.108."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "fraction",
+          "prompt": "흰 공 3 개와 검은 공 2 개가 든 주머니에서 공을 하나씩 꺼낼 때 (꺼낸 공은 되돌려 놓지 않아.) 세 번째에 처음으로 검은 공이 나올 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              5
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "흰, 흰, 검 순서.",
+            "3/5 × 2/4 × 2/3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **차례로 뽑기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "fraction",
+            "prompt": "당첨 제비 1 개를 포함한 제비 5 개를 5 명이 차례로 하나씩 뽑을 때 (뽑은 제비는 되돌려 놓지 않아.) 세 번째 사람이 당첨될 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                5
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "앞의 두 사람이 꽝: 4/5 × 3/4.",
+              "세 번째 당첨: 1/3.",
+              "곱해."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "4/5 × 3/4 × 1/3 = **1/5**. 뽑는 순서와 관계없이 모두 같아."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "흰 공 2 개와 검은 공 3 개가 든 주머니에서 공을 하나씩 꺼낼 때 (꺼낸 공은 되돌려 놓지 않아.) 네 번째로 꺼낸 공이 두 번째 흰 공일 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                10
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "처음 세 번에 흰 공이 정확히 하나, 네 번째가 흰 공.",
+              "흰 공 두 개가 놓일 자리 ${}_{5}\\mathrm{C}_{2}$ = 10 가지가 같은 가능성.",
+              "(1, 4), (2, 4), (3, 4) 의 3 가지."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "흰 공 두 자리를 고르는 10 가지가 같은 가능성이고 그중 3 가지라 **3/10**."
+          },
+          {
+            "id": "g1-3",
+            "type": "fraction",
+            "prompt": "주머니에 흰 공 1 개와 검은 공 1 개가 있어. 공 하나를 꺼내 색을 확인한 뒤, 그 공과 같은 색의 공 하나를 더해 함께 주머니에 넣어. 이렇게 두 번 꺼낼 때 두 번 모두 흰 공일 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                3
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "첫째 흰 공 1/2.",
+              "그러면 주머니는 흰 2, 검 1.",
+              "둘째 흰 공 2/3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "1/2 × 2/3 = **1/3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **원인 거꾸로 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "fraction",
+            "prompt": "제품의 70 % 는 공장 A, 30 % 는 공장 B 에서 만들고 불량률은 A 가 1 %, B 가 3 % 야. 고른 제품이 불량품일 때 공장 B 제품일 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                9,
+                16
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "A 불량 0.007, B 불량 0.009.",
+              "불량 전체 0.016.",
+              "0.009 ÷ 0.016."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "0.009/0.016 = **9/16**."
+          },
+          {
+            "id": "g2-2",
+            "type": "fraction",
+            "prompt": "주머니 A 에 흰 공 3 개, 검은 공 1 개, 주머니 B 에 흰 공 1 개, 검은 공 3 개가 있어. 주사위를 던져 1 또는 2 가 나오면 A, 나머지면 B 에서 공 하나를 꺼냈더니 흰 공이었어. 주머니 A 에서 꺼냈을 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                5
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "A 에서 흰 공: 1/3 × 3/4 = 1/4.",
+              "B 에서 흰 공: 2/3 × 1/4 = 1/6.",
+              "1/4 ÷ (1/4 + 1/6)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(1/4)/(5/12) = **3/5**."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "어떤 병에 걸린 사람은 전체의 1 % 이고, 검사는 걸린 사람의 99 % 를 양성으로, 걸리지 않은 사람의 1 % 를 양성으로 판정해. 양성 판정을 받은 사람이 실제로 병에 걸렸을 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                2
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "병 + 양성 0.01 × 0.99.",
+              "건강 + 양성 0.99 × 0.01.",
+              "두 값이 같아."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "두 갈래의 확률이 같아 **1/2**. 정확한 검사라도 병이 드물면 양성의 절반이 건강한 사람일 수 있어."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **옮기고 뽑기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "fraction",
+            "prompt": "주머니 A 에 흰 공 2 개, 검은 공 2 개, 주머니 B 에 흰 공 1 개, 검은 공 2 개가 있어. A 에서 공 하나를 꺼내 B 에 넣은 뒤 B 에서 공 하나를 꺼낼 때 흰 공일 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                8
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "A 에서 흰 공을 옮기면 B 는 흰 2, 검 2.",
+              "검은 공을 옮기면 B 는 흰 1, 검 3.",
+              "1/2 × 2/4 + 1/2 × 1/4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "1/4 + 1/8 = **3/8**."
+          },
+          {
+            "id": "g3-2",
+            "type": "fraction",
+            "prompt": "흰 공 3 개와 검은 공 3 개가 든 주머니에서 공을 하나씩 두 번 꺼냈더니 (꺼낸 공은 되돌려 놓지 않아.) 두 번째가 흰 공이었어. 첫 번째도 흰 공이었을 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                2,
+                5
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "두 번째가 흰 공일 확률 1/2.",
+              "둘 다 흰 공 3/6 × 2/5 = 1/5.",
+              "1/5 ÷ 1/2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(1/5)/(1/2) = **2/5**."
+          },
+          {
+            "id": "g3-3",
+            "type": "fraction",
+            "prompt": "동전을 던져 앞면이 나오면 주사위 1 개를, 뒷면이 나오면 주사위 2 개를 던질 때 나온 눈의 합이 3 일 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                9
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "앞면: 1/2 × 1/6.",
+              "뒷면: 1/2 × 2/36.",
+              "더해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "1/12 + 1/36 = **1/9**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "베이즈의 생각",
+      "md": "18세기 영국의 베이즈는 결과를 보고 원인의 확률을 다시 계산하는 방법을 연구했어. 지금은 스팸 메일 거르기나 의료 진단 같은 곳에서 이 생각을 써.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "제비뽑기 순서",
+      "md": "당첨 제비 1 개가 든 제비 10 개를 10 명이 차례로 뽑아. 먼저 뽑는 게 유리할까, 나중에 뽑는 게 유리할까? 곱셈정리로 몇 번째 사람까지 계산해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-ml-rep",
+      "description": "꺼낸 것을 되돌려 놓지 않는데 두 번째 확률을 처음과 같게 둠",
+      "hint": "첫째를 꺼낸 뒤 남은 개수를 적게 한다."
+    },
+    {
+      "id": "hm-ml-one",
+      "description": "앞의 결과에 따라 나누어야 할 때 한 갈래만 계산함",
+      "hint": "갈래 그림을 그려 원하는 끝으로 가는 갈래를 모두 찾게 한다."
+    }
+  ]
+}
