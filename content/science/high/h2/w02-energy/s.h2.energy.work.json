@@ -1,0 +1,1334 @@
+{
+  "id": "s.h2.energy.work",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "motion-energy",
+  "title": "일과 운동 에너지",
+  "summary": "물체에 힘을 주어 힘의 방향으로 움직이게 하면 일을 한 거야. 일 = 힘 × 힘의 방향으로 이동한 거리(J)이고, 힘과 이동 방향이 수직이면 일은 0이야. 운동 에너지는 ½ × 질량 × 속력²이고, 알짜힘이 물체에 한 일만큼 운동 에너지가 변해.",
+  "prerequisites": [
+    "s.h2.mech.momentum",
+    "s.m3.motion.work"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**일과 운동 에너지**: 물체에 힘을 주어 **힘의 방향으로** 움직이게 하면 힘이 물체에 **일**을 해.\n\n일 (J) = 힘 (N) × 힘의 방향으로 이동한 거리 (m)\n\n힘을 주어도 움직이지 않거나, 힘과 수직으로만 움직이면 일은 0이야. 움직이는 물체가 가진 에너지는 **운동 에너지** = ½ × 질량 × 속력²이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "상자 밀기. 상자를 20뉴턴의 힘으로 힘의 방향으로 3미터 밀어 60줄의 일을 한다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 230,
+                "x2": 450,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 70,
+                "y": 170,
+                "w": 70,
+                "h": 60,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 320,
+                "y": 170,
+                "w": 70,
+                "h": 60,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 20,
+                "y1": 200,
+                "x2": 68,
+                "y2": 200,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 270,
+                "y1": 200,
+                "x2": 318,
+                "y2": 200,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 40,
+                "y": 175,
+                "text": "20 N",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 290,
+                "y": 175,
+                "text": "20 N",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 105,
+                "y1": 260,
+                "x2": 355,
+                "y2": 260,
+                "stroke": "line",
+                "width": 2,
+                "arrow": "both",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 230,
+                "y": 285,
+                "text": "3 m",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "일 = 20 N × 3 m = 60 J",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "힘의 방향으로 밀기 시작",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              }
+            ],
+            "frames": [
+              "밀기 시작",
+              "3 m 이동"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "물체를 20 N의 힘으로 밀어 힘의 방향으로 3 m 옮기면 한 일은 몇 J일까?",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "일 = 힘 × 거리",
+            "20 × 3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 23,
+              "misconception": "wk-formula"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "가방을 든 채 수평으로 걸어갈 때, 가방을 위로 드는 힘이 가방에 한 일은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "0",
+              "가방 무게 × 걸은 거리",
+              "가방 무게 × 들고 있는 시간"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "드는 힘과 걸어가는 방향을 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "wk-perp"
+            },
+            {
+              "value": 2,
+              "misconception": "wk-perp"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "질량 4 kg인 수레가 3 m/s로 움직일 때 운동 에너지는 몇 J일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "½ × 질량 × 속력²",
+            "½ × 4 × 3 × 3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 12,
+              "misconception": "ke-square"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**일-운동 에너지 정리**: 알짜힘이 물체에 한 일은 물체의 **운동 에너지 변화량**과 같아. 운동 방향으로 일을 하면 운동 에너지가 늘고, 반대 방향(마찰력, 제동력)으로 일을 하면 줄어. 운동 에너지는 속력의 제곱에 비례해서, 속력이 2배면 운동 에너지는 4배, 3배면 9배야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "속력과 운동 에너지 막대. 속력이 1배, 2배, 3배일 때 운동 에너지는 1배, 4배, 9배로 커진다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 260,
+                "x2": 440,
+                "y2": 260,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 110,
+                "y": 238,
+                "w": 60,
+                "h": 22,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 140,
+                "y": 285,
+                "text": "속력 1배",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 140,
+                "y": 228,
+                "text": "1배",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 230,
+                "y": 172,
+                "w": 60,
+                "h": 88,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 285,
+                "text": "속력 2배",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 162,
+                "text": "4배",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 350,
+                "y": 62,
+                "w": 60,
+                "h": 198,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 285,
+                "text": "속력 3배",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 52,
+                "text": "9배",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "가방을 들고 걷는 사람. 드는 힘은 위쪽, 걸어가는 방향은 수평이라 드는 힘이 한 일은 0이다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 250,
+                "x2": 450,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 150,
+                "cy": 110,
+                "r": 16,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 126,
+                "w": 20,
+                "h": 80,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 165,
+                "y": 150,
+                "w": 34,
+                "h": 30,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 182,
+                "y1": 145,
+                "x2": 182,
+                "y2": 100,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 210,
+                "y": 95,
+                "text": "드는 힘",
+                "size": 19,
+                "color": "blue",
+                "anchor": "start"
+              },
+              {
+                "kind": "line",
+                "x1": 220,
+                "y1": 225,
+                "x2": 400,
+                "y2": 225,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 310,
+                "y": 205,
+                "text": "걸어가는 방향",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 40,
+                "text": "힘과 이동 방향이 수직이면 일은 0",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "정지해 있던 질량 4 kg인 수레에 알짜힘이 18 J의 일을 했다면 수레의 속력은 몇 m/s가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "½ × 4 × 속력² = 18",
+            "속력² = 9"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4.5,
+              "misconception": "ke-square"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "속력 10 m/s로 달리던 질량 1000 kg 자동차가 브레이크를 밟아 멈출 때 마찰력이 한 일의 크기는 몇 J일까?",
+          "answer": {
+            "kind": "number",
+            "value": 50000
+          },
+          "hints": [
+            "줄어든 운동 에너지와 같아.",
+            "½ × 1000 × 10 × 10"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10000,
+              "misconception": "ke-square"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "같은 자동차가 속력이 2배일 때 같은 제동력으로 멈추려면 제동 거리가 4배 필요한 까닭을 일과 운동 에너지로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "운동 에너지가 속력의 제곱에 비례한다고 썼나요?",
+              "제동력 × 제동 거리 = 운동 에너지라고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 민 거리와 운동 에너지**: 마찰이 작은 책상 위 수레를 5 N의 일정한 힘으로 밀며, 민 거리마다 수레의 운동 에너지를 쟀어(가상 자료)."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "5 N으로 민 수레",
+            "headers": [
+              "민 거리 (m)",
+              "운동 에너지 (J)"
+            ],
+            "rows": [
+              [
+                "1",
+                "5"
+              ],
+              [
+                "2",
+                "10"
+              ],
+              [
+                "4",
+                "20"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "5뉴턴으로 수레 밀기. 수레를 민 거리와 힘을 곱한 값이 수레의 운동 에너지가 된다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 200,
+                "w": 400,
+                "h": 16,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 90,
+                "y": 160,
+                "w": 80,
+                "h": 40,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 180,
+                "x2": 88,
+                "y2": 180,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 155,
+                "text": "5 N",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 130,
+                "y1": 240,
+                "x2": 370,
+                "y2": 240,
+                "stroke": "line",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 265,
+                "text": "민 거리",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 120,
+                "text": "민 거리 × 힘 = 운동 에너지",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 같은 힘으로 민 거리가 2배가 되면 운동 에너지는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "4배가 된다",
+              "2배가 된다",
+              "같다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "1 m와 2 m를 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ke-square"
+            },
+            {
+              "value": 2,
+              "misconception": "wk-formula"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표에서 수레를 1 m 밀었을 때 운동 에너지가 5 J였다면 수레를 민 힘은 몇 N일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "일 = 힘 × 거리"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.2,
+              "misconception": "wk-formula"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "볼링공의 운동 에너지를 가장 크게 늘리는 방법은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "공의 질량을 2배로 늘린다",
+              "더 밝은 색 공으로 바꾼다",
+              "굴리는 속력을 2배로 높인다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "질량 2배와 속력 2배를 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ke-square"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 미끄럼 자국으로 마찰력 구하기**: 브레이크를 밟은 자동차는 마찰력이 운동 반대 방향으로 일을 해서 운동 에너지가 0이 돼. 그래서 마찰력 × 미끄러진 거리 = 처음 운동 에너지야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "미끄러지는 자동차. 바닥에 40미터 미끄럼 자국이 있고, 마찰력이 운동 반대 방향으로 작용한다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 20,
+                "y1": 240,
+                "x2": 460,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 320,
+                "y": 190,
+                "w": 90,
+                "h": 38,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 340,
+                "cy": 232,
+                "r": 10,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 390,
+                "cy": 232,
+                "r": 10,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 245,
+                "x2": 330,
+                "y2": 245,
+                "stroke": "gray",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 210,
+                "x2": 260,
+                "y2": 210,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 290,
+                "y": 180,
+                "text": "마찰력",
+                "size": 19,
+                "color": "blue"
+              },
+              {
+                "kind": "text",
+                "x": 195,
+                "y": 275,
+                "text": "40 m 미끄러짐",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "마찰력이 한 일 = 줄어든 운동 에너지",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "질량 0.5 kg인 공의 속력이 2 m/s에서 6 m/s로 늘었다면 알짜힘이 공에 한 일은 몇 J일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "나중 운동 에너지 − 처음 운동 에너지",
+            "9 − 1"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "ke-square"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "질량 2 kg인 물체에 운동 방향으로 10 N의 알짜힘이 4 m 동안 작용했어. 처음 운동 에너지가 9 J였다면 나중 운동 에너지는 몇 J일까?",
+          "answer": {
+            "kind": "number",
+            "value": 49
+          },
+          "hints": [
+            "알짜힘이 한 일 10 × 4 = 40",
+            "9 + 40"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 40,
+              "misconception": "wk-energy"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "속력 20 m/s인 자동차의 운동 에너지는 같은 자동차가 10 m/s일 때의 몇 배일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "속력 2배",
+            "운동 에너지는 속력의 제곱"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "ke-square"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "마찰이 있는 바닥에서 미끄러지던 상자가 멈추었어. 마찰력이 상자에 한 일에 대한 설명으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "운동 반대 방향으로 일을 해 운동 에너지를 줄였다",
+              "운동 에너지를 늘렸다",
+              "마찰력은 일을 하지 않았다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "마찰력의 방향을 생각해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "wk-energy"
+            },
+            {
+              "value": 2,
+              "misconception": "wk-perp"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "질량 1000 kg인 자동차가 속력 20 m/s에서 브레이크를 밟아 40 m 미끄러져 멈췄어. 평균 마찰력의 크기는 몇 N일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5000
+          },
+          "hints": [
+            "처음 운동 에너지 200000 J",
+            "200000 ÷ 40"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 500,
+              "misconception": "wk-formula"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "같은 힘으로 공을 던질 때 공을 더 빠르게 던지는 방법을 '일 = 힘 × 거리'를 이용해 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "힘을 주는 거리를 늘리는 생각을 넣었나요?",
+              "한 일이 운동 에너지가 된다고 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "속력을 조금만 높여도 사고 위험이 크게 늘어나는 까닭을 친구에게 알려 주는 짧은 안내문을 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "운동 에너지가 속력의 제곱에 비례한다고 썼나요?",
+              "구체적인 예를 들었나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 운동량(질량 × 속도)과 운동 에너지(½ × 질량 × 속력²)는 다른 양이야. 질량 2 kg, 3 m/s인 공과 질량 1 kg, 6 m/s인 공은 운동량이 6 kg·m/s로 같지만, 운동 에너지는 9 J과 18 J로 달라. 운동량은 방향이 있고, 운동 에너지는 방향이 없어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "운동량이 같은 두 공. 2킬로그램 공은 3미터 매초, 1킬로그램 공은 6미터 매초로 움직인다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 240,
+                "x2": 450,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 130,
+                "cy": 200,
+                "r": 36,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 200,
+                "text": "2 kg",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 200,
+                "x2": 230,
+                "y2": 200,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 140,
+                "text": "3 m/s",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 340,
+                "cy": 210,
+                "r": 26,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 340,
+                "y": 210,
+                "text": "1 kg",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 370,
+                "y1": 210,
+                "x2": 450,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 340,
+                "y": 160,
+                "text": "6 m/s",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "운동량은 같아도 운동 에너지는 다르다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "질량 2 kg, 속력 3 m/s인 물체와 질량 1 kg, 속력 6 m/s인 물체 가운데 운동 에너지가 더 큰 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "2 kg, 3 m/s인 물체",
+              "1 kg, 6 m/s인 물체",
+              "둘이 같다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "각각 ½ × 질량 × 속력²"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ke-square"
+            },
+            {
+              "value": 2,
+              "misconception": "ke-square"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "질량 3 kg인 물체의 운동량이 12 kg·m/s일 때 운동 에너지는 몇 J일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "속력 = 12 ÷ 3 = 4 m/s",
+            "½ × 3 × 4 × 4"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 48,
+              "misconception": "ke-square"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "시속 50 km 충돌은 몇 층 높이일까",
+      "md": "시속 50 km는 1초에 약 14 m를 가는 빠르기야. 이 속력으로 벽에 부딪칠 때의 운동 에너지는 약 10 m 높이, 아파트 3~4층 높이에서 떨어질 때 얻는 운동 에너지와 비슷해. 속력이 2배인 시속 100 km면 운동 에너지는 4배라서 약 40 m 높이에서 떨어지는 것과 같아. 안전띠를 매야 하는 까닭을 숫자로 보여 주는 비교야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "몸의 움직임을 재는 스포츠 과학자",
+      "md": "스포츠 과학자는 고속 카메라와 힘 측정판으로 선수가 땅을 미는 힘과 그 힘이 작용한 거리, 몸의 속력을 재. 선수가 한 일이 공이나 몸의 운동 에너지로 얼마나 잘 바뀌는지 따져, 같은 힘으로 더 빠르게 던지고 더 멀리 뛰는 자세를 찾아.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "wk-formula",
+      "description": "일을 힘 + 거리나 힘 ÷ 거리로 계산함",
+      "hint": "일 = 힘 × 힘의 방향으로 이동한 거리를 단위(N × m = J)와 함께 쓰게 한다."
+    },
+    {
+      "id": "wk-perp",
+      "description": "힘을 주기만 하면 이동 방향과 관계없이 일을 한다고 생각함",
+      "hint": "힘과 이동 방향이 수직이면 일이 0이라는 것을 가방 들고 걷기 장면으로 확인하게 한다."
+    },
+    {
+      "id": "ke-square",
+      "description": "운동 에너지가 속력에 정비례한다고 생각하거나 ½을 빠뜨림",
+      "hint": "속력 1·2·3배일 때 운동 에너지 1·4·9배 막대를 보게 한다."
+    },
+    {
+      "id": "wk-energy",
+      "description": "알짜힘이 한 일과 운동 에너지 변화를 연결하지 못함",
+      "hint": "알짜힘이 한 일 = 나중 운동 에너지 − 처음 운동 에너지를 표로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **일과 운동 에너지 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "50 N의 힘으로 물체를 힘의 방향으로 4 m 끌면 한 일은 몇 J일까?",
+            "answer": {
+              "kind": "number",
+              "value": 200
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "일 = 힘 × 거리",
+              "50 × 4",
+              "단위 J"
+            ],
+            "solution": "50 × 4 = **200** J이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "질량 4 kg인 물체가 5 m/s로 움직일 때 운동 에너지는 몇 J일까?",
+            "answer": {
+              "kind": "number",
+              "value": 50
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "½ × 질량 × 속력²",
+              "½ × 4 × 25",
+              "단위 J"
+            ],
+            "solution": "½ × 4 × 25 = **50** J이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "다음 가운데 물체에 일을 하지 않은 경우는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "수레를 밀어 앞으로 옮기기",
+                "공을 위로 던지기",
+                "무거운 상자를 들고 가만히 서 있기"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "힘의 방향으로 움직였나?",
+              "가만히 서 있으면 이동 거리 0",
+              "일 = 0"
+            ],
+            "solution": "**상자를 들고 가만히 서 있기**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **거꾸로 구하기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "운동 에너지가 32 J인 질량 4 kg 물체의 속력은 몇 m/s일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "½ × 4 × 속력² = 32",
+              "속력² = 16",
+              "제곱근"
+            ],
+            "solution": "속력 = **4** m/s야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "정지해 있던 질량 2 kg 물체를 12 N의 알짜힘으로 3 m 밀면 속력은 몇 m/s가 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "알짜힘이 한 일 12 × 3 = 36 J",
+              "½ × 2 × 속력² = 36",
+              "속력² = 36"
+            ],
+            "solution": "속력 = **6** m/s야."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "같은 물체의 속력이 3배가 되면 운동 에너지는 몇 배가 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "운동 에너지 ∝ 속력²",
+              "3 × 3",
+              "배"
+            ],
+            "solution": "3² = **9**배야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **힘과 거리 따지기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "질량 0.2 kg인 공이 20 m/s로 날아와 글러브를 0.1 m 밀고 멈췄어. 글러브가 공에 준 평균 힘의 크기는 몇 N일까?",
+            "answer": {
+              "kind": "number",
+              "value": 400
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "공의 운동 에너지 ½ × 0.2 × 400 = 40 J",
+              "힘 × 0.1 = 40",
+              "40 ÷ 0.1"
+            ],
+            "solution": "40 ÷ 0.1 = **400** N이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "같은 자동차가 속력 10 m/s일 때와 30 m/s일 때 같은 제동력으로 멈춘다면 제동 거리의 비는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "1 : 9",
+                "1 : 3",
+                "1 : 1"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "pattern"
+            ],
+            "hints": [
+              "제동 거리 ∝ 운동 에너지",
+              "운동 에너지 ∝ 속력²",
+              "1 : 9"
+            ],
+            "solution": "속력 비 1 : 3이라 **1 : 9**야."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "질량 2 kg인 물체의 속력이 3 m/s에서 5 m/s가 되는 동안 알짜힘이 8 m 동안 작용했다면 알짜힘의 크기는 몇 N일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "운동 에너지 변화 ½ × 2 × (25 − 9) = 16 J",
+              "알짜힘 × 8 = 16",
+              "16 ÷ 8"
+            ],
+            "solution": "16 ÷ 8 = **2** N이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

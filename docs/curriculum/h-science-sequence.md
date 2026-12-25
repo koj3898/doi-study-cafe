@@ -202,3 +202,12 @@
 | 2 | s.h2.mech.newton | 뉴턴 운동 법칙과 가속도 | 1, s.h1.mech.gravity | 12물리01-02 |
 | 3 | s.h2.mech.accel | 등가속도 운동과 교통안전 (올림피아드 4층) | 2, s.h1.mech.impulse | 12물리01-02 |
 | 4 | s.h2.mech.momentum | 작용 반작용과 운동량 보존 | 3, s.h1.mech.inertia | 12물리01-03 |
+
+### 고2 2단원 에너지 보존과 열효율 (T354)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h2.energy.work | 일과 운동 에너지 | s.h2.mech.momentum, s.m3.motion.work | 12물리01-04 |
+| 2 | s.h2.energy.mechanical | 위치 에너지와 역학적 에너지 보존 | 1, s.m3.motion.energy | 12물리01-04 |
+| 3 | s.h2.energy.heat | 역학적 에너지와 열 | 2, s.m1.heat.specific | 12물리01-05 |
+| 4 | s.h2.energy.engine | 열기관과 열효율 (올림피아드 4층) | 3, s.h1.power.efficiency | 12물리01-06 |
