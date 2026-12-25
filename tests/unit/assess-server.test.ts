@@ -37,7 +37,7 @@ describe("수준 평가 서버", () => {
     const r = await snapshotLevels(sb(f), "k", [node], NOW);
     expect(r).toMatchObject({ level: "L2", change: "up" });
     // 레벨 변경은 조정 기록에 남고, 되돌리면 이전 레벨로
-    expect(f.tables.adjustments).toEqual([expect.objectContaining({ kind: "level", node_id: null, undo: { level: "L1" }, reason: expect.stringContaining("L1 → L2") })]);
+    expect(f.tables.adjustments).toEqual([expect.objectContaining({ kind: "level", node_id: null, undo: { level: "L1" }, reason: expect.stringContaining("1단계 → 2단계") })]);
     expect(f.tables.level_snapshots?.filter((s) => s.day === "2027-03-10").map((s) => s.domain)).toEqual(["all", "number-operation"]);
     // 같은 날 다시 불러도 한 줄, 변화 없음
     const again = await snapshotLevels(sb(f), "k", [node], NOW);

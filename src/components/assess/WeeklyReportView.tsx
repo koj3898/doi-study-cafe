@@ -43,7 +43,7 @@ export function WeeklyReportView({
   text: FeedbackText;
   tablesReady: boolean;
 }) {
-  const levelName = (l: LevelOrUnknown) => `${text.levels[l].emoji} ${l === "unknown" ? "" : `${l} `}${text.levels[l].name}`;
+  const levelName = (l: LevelOrUnknown) => `${text.levels[l].emoji} ${l === "unknown" ? "" : `${text.levels[l].step} `}${text.levels[l].name}`;
   const s = report.summary;
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-8 p-8">
@@ -83,7 +83,7 @@ export function WeeklyReportView({
             </li>
           ))}
         </ul>
-        <p className="text-lg text-ink-soft">그래프 세로축은 L1(아래)~L5(위), 가로축은 3주 전 → 이번 주입니다. 레벨은 매일 첫 접속 때 다시 계산합니다.</p>
+        <p className="text-lg text-ink-soft">그래프 세로축은 1단계(아래)~5단계(위), 가로축은 3주 전 → 이번 주입니다. 레벨은 매일 첫 접속 때 다시 계산합니다.</p>
       </section>
 
       <section aria-label="강점" className="flex flex-col gap-2">
