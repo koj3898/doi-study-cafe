@@ -234,7 +234,7 @@
           ],
           "wrongAnswers": [
             {
-              "value": 5,
+              "value": 9,
               "misconception": "hm-ex-sign"
             }
           ]
@@ -256,34 +256,47 @@
         },
         {
           "id": "a4",
-          "type": "number",
-          "prompt": "f(x) = x⁴ − 2x² 이 극값을 갖는 x 의 개수는 몇 개일까?",
+          "type": "choice",
+          "prompt": "f(x) = x³ − 3x 의 그래프의 개형을 왼쪽부터 설명한 것으로 옳은 것을 골라 봐.",
           "answer": {
-            "kind": "number",
-            "value": 3,
-            "signed": true
+            "kind": "choice",
+            "options": [
+              "감소하다가 x = −1 에서 극소, 증가하다가 x = 1 에서 극대, 다시 감소한다",
+              "증가하다가 x = −1 에서 극대, 감소하다가 x = 1 에서 극소, 다시 증가한다",
+              "실수 전체에서 증가한다"
+            ],
+            "correct": [
+              1
+            ]
           },
           "hints": [
-            "f′(x) = 4x(x − 1)(x + 1).",
-            "세 점 모두 부호가 바뀌어."
+            "f′(x) = 3(x + 1)(x − 1) 의 부호를 표로 그려.",
+            "+, −, + 순서."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-ex-sign"
+            }
           ]
         },
         {
           "id": "a5",
           "type": "number",
-          "prompt": "f(x) = x³ − 6x² + 9x 의 닫힌구간 [0, 4] 에서의 최댓값과 최솟값의 합은 얼마일까?",
+          "prompt": "f(x) = x³ − 6x² + 9x 의 닫힌구간 [0, 5] 에서의 최댓값과 최솟값의 합은 얼마일까?",
           "answer": {
             "kind": "number",
-            "value": 4,
+            "value": 20,
             "signed": true
           },
           "hints": [
             "극대 f(1) = 4, 극소 f(3) = 0.",
-            "끝 f(0) = 0, f(4) = 4."
+            "끝 f(0) = 0, f(5) = 20.",
+            "모두 비교해."
           ],
           "wrongAnswers": [
             {
-              "value": 0,
+              "value": 4,
               "misconception": "hm-ex-max"
             }
           ]
@@ -497,21 +510,21 @@
           {
             "id": "g3-1",
             "type": "number",
-            "prompt": "한 변이 12 cm 인 정사각형 종이로 귀퉁이를 잘라 만든 뚜껑 없는 상자의 부피의 최댓값은 몇 cm³ 일까?",
+            "prompt": "삼차함수 f(x) 의 도함수의 부호가 x < −1 에서 양, −1 < x < 2 에서 음, x > 2 에서 양이고 f(−1) = 5, f(2) = −4 일 때 y = f(x) 의 그래프와 x 축의 교점은 몇 개일까?",
             "answer": {
               "kind": "number",
-              "value": 128,
+              "value": 3,
               "signed": true
             },
             "hints": [
-              "V = x(12 − 2x)².",
-              "x = 2 에서 최대.",
-              "2 × 8²."
+              "증감표를 그려.",
+              "극댓값 5 > 0, 극솟값 −4 < 0.",
+              "개형을 그려 x 축과 만나는 곳을 세."
             ],
             "tags": [
-              "model"
+              "observe"
             ],
-            "solution": "x = 2 일 때 V = 2 × 64 = **128**."
+            "solution": "증가 → 극대 5 → 감소 → 극소 −4 → 증가 하는 개형이라 x 축과 극대 왼쪽, 두 극값 사이, 극소 오른쪽에서 한 번씩 **3** 번 만나."
           },
           {
             "id": "g3-2",

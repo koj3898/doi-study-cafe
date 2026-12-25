@@ -79,8 +79,10 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.dg.extrema/a1": 7,
   "m.h2.dg.extrema/a2": 1,
   "m.h2.dg.extrema/a3": 6,
-  "m.h2.dg.extrema/a4": 3,
-  "m.h2.dg.extrema/a5": 4,
+  "m.h2.dg.extrema/a4": [
+    "증가하다가 x = −1 에서 극대, 감소하다가 x = 1 에서 극소, 다시 증가한다"
+  ],
+  "m.h2.dg.extrema/a5": 20,
   "m.h2.dg.extrema/d1": -20,
   "m.h2.dg.extrema/d2": 4,
   "m.h2.dg.extrema/g1-1": 4,
@@ -89,7 +91,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.dg.extrema/g2-1": 3,
   "m.h2.dg.extrema/g2-2": 4,
   "m.h2.dg.extrema/g2-3": 27,
-  "m.h2.dg.extrema/g3-1": 128,
+  "m.h2.dg.extrema/g3-1": 3,
   "m.h2.dg.extrema/g3-2": 3,
   "m.h2.dg.extrema/g3-3": 27,
   "m.h2.dg.extrema/g4-1": -32,
@@ -99,9 +101,9 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.dgraph/r1-02": 2,
   "m.h2.ut.dgraph/r1-03": 1,
   "m.h2.ut.dgraph/r1-04": 3,
-  "m.h2.ut.dgraph/r1-05": 2,
+  "m.h2.ut.dgraph/r1-05": 16,
   "m.h2.ut.dgraph/r1-06": [
-    "f(x) = x³, a = 0"
+    "f(x) = (x − 1)³, a = 1"
   ],
   "m.h2.ut.dgraph/r1-07": 8,
   "m.h2.ut.dgraph/r1-08": 2,
@@ -114,10 +116,10 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.dgraph/r1-12": -1,
   "m.h2.ut.dgraph/r1-13": 4,
   "m.h2.ut.dgraph/r1-14": 1,
-  "m.h2.ut.dgraph/r1-15": 4,
+  "m.h2.ut.dgraph/r1-15": 20,
   "m.h2.ut.dgraph/r1-16": -2,
   "m.h2.ut.dgraph/r1-17": 6,
-  "m.h2.ut.dgraph/r1-18": 7,
+  "m.h2.ut.dgraph/r1-18": 3,
   "m.h2.ut.dgraph/r1-19": 144,
   "m.h2.ut.dgraph/r1-20": 5,
   "m.h2.ut.dgraph/r1-21": 2,
@@ -144,7 +146,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "m.h2.ut.dgraph/r2-10": 8,
   "m.h2.ut.dgraph/r2-11": 2,
-  "m.h2.ut.dgraph/r2-12": -2,
+  "m.h2.ut.dgraph/r2-12": 2,
   "m.h2.ut.dgraph/r2-13": 32,
   "m.h2.ut.dgraph/r2-14": 12,
   "m.h2.ut.dgraph/r2-15": 0,
@@ -176,11 +178,11 @@ const EXPECTED: Record<string, unknown> = {
     -1,
     2
   ],
-  "m.h2.ut.dgraph/r3-11": 1,
+  "m.h2.ut.dgraph/r3-11": 4,
   "m.h2.ut.dgraph/r3-12": 3,
   "m.h2.ut.dgraph/r3-13": 32,
   "m.h2.ut.dgraph/r3-14": 12,
-  "m.h2.ut.dgraph/r3-15": 32,
+  "m.h2.ut.dgraph/r3-15": 81,
   "m.h2.ut.dgraph/r3-16": [
     1,
     4
