@@ -20,7 +20,7 @@ const EXPECTED: Record<string, unknown> = {
     "출처"
   ],
   "k.h1.multimodal.multimodal/p1": [
-    "세로축이 30에서 시작해 실제보다 사용량이 크게 늘어난 것처럼 보인다"
+    "세로축이 30에서 시작해 실제보다 늘어난 정도가 크게 보인다"
   ],
   "k.h1.multimodal.multimodal/p2": [
     "갈라진 논바닥 사진을 화면 가득 넣었다",
@@ -40,7 +40,7 @@ const EXPECTED: Record<string, unknown> = {
     "사진 선택에 따라 독자가 사건을 받아들이는 느낌이 달라질 수 있다"
   ],
   "k.h1.multimodal.multimodal/a2": [
-    "세로축이 0에서 시작하는지",
+    "막대그래프는 세로축이 0에서 시작하는지",
     "단위와 기간이 무엇인지",
     "자료를 누가 조사했는지"
   ],
@@ -86,7 +86,7 @@ const EXPECTED: Record<string, unknown> = {
     "제목과 그림이 본문 내용보다 변화를 크게 느끼게 만든다"
   ],
   "k.h1.multimodal.multimodal/g2-2": [
-    "세로축이 0에서 시작한다",
+    "막대그래프의 세로축이 0에서 시작한다",
     "단위와 조사 기간을 밝혔다",
     "출처를 적었다"
   ],
@@ -206,12 +206,12 @@ const EXPECTED: Record<string, unknown> = {
     "의견이 크게 갈려 있어, 어느 한쪽으로 정하기 전에 더 이야기해 볼 필요가 있다"
   ],
   "k.h1.multimodal.compare/g2-2": [
-    "\"두 자료 모두 쉬는 시간의 질을 걱정한다는 점은 같다.\"",
+    "\"두 자료 모두 학생에게 더 나은 학교생활을 바란다는 점은 같다.\"",
     "\"그래서 나는 규칙을 학생이 함께 정하되 시범 기간을 두자고 제안한다.\""
   ],
   "k.h1.multimodal.compare/g2-3": [
-    "누가 언제 처음 쓴 정보인지 거슬러 찾는다",
-    "같은 내용이 믿을 만한 다른 자료에도 있는지 찾는다",
+    "바로 퍼뜨리지 않고 일단 멈춘다",
+    "처음 나온 곳과 믿을 만한 다른 자료를 찾아 견준다",
     "확인된 내용만 출처와 함께 쓴다"
   ],
   "k.h1.multimodal.compare/g3-1": [
@@ -270,7 +270,7 @@ const EXPECTED: Record<string, unknown> = {
   "k.h1.multimodal.critique/r2": [
     "장면을 근거로 자기 해석을 말했다",
     "다른 해석을 듣고 그 장면을 다시 살폈다",
-    "책을 읽고 삶 속에서 새로운 행동을 해 보았다"
+    "다음 모임을 위한 활동을 제안했다"
   ],
   "k.h1.multimodal.critique/r3": [
     "책에서 시작한 생각을 각자의 삶과 지역의 이야기로 이어 나누게 한다"
@@ -292,7 +292,10 @@ const EXPECTED: Record<string, unknown> = {
   "k.h1.multimodal.critique/a5": [
     "기준",
     "평가 기준",
-    "평가기준"
+    "평가기준",
+    "척도",
+    "평가 척도",
+    "평가척도"
   ],
   "k.h1.multimodal.critique/d1": [
     "비평가의 기준과 근거가 타당한지 따져 보고, 나의 관점으로 다시 판단한다"
@@ -319,7 +322,9 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h1.multimodal.critique/g1-3": [
     "비평문",
-    "비평글"
+    "비평글",
+    "평론문",
+    "평론글"
   ],
   "k.h1.multimodal.critique/g2-1": [
     "서로 다른 기준(사실성, 사회적 영향)으로 평가해 결론이 달라졌다"
@@ -362,7 +367,7 @@ const EXPECTED: Record<string, unknown> = {
     "필터버블"
   ],
   "k.h1.multimodal.theme/p1": [
-    "알고리즘의 영향을 줄이려면 기능을 다루는 법과 습관 가운데 무엇이 먼저일까?"
+    "추천 알고리즘이 취향을 좁힐까, 쓰는 사람에 따라 달라질까?"
   ],
   "k.h1.multimodal.theme/p2": [
     [
@@ -488,7 +493,7 @@ const EXPECTED: Record<string, unknown> = {
   "k.h1.ut.multimodal/r1-25": [
     [
       "세로축을 중간에서 시작함",
-      "세로축을 0에서 시작한다"
+      "막대그래프의 세로축을 0에서 시작한다"
     ],
     [
       "출처를 밝히지 않음",
@@ -556,7 +561,9 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h1.ut.multimodal/r2-14": [
     "비평문",
-    "비평글"
+    "비평글",
+    "평론문",
+    "평론글"
   ],
   "k.h1.ut.multimodal/r2-15": [
     "그 근거가 된 장면을 다시 읽어 본다"
@@ -663,15 +670,16 @@ const EXPECTED: Record<string, unknown> = {
     "정확한 자료와 출처"
   ],
   "k.h1.ut.multimodal/r3-12": [
-    "처음 나온 곳을 찾는다",
-    "다른 믿을 만한 자료와 견준다",
-    "확인된 것만 출처와 함께 쓴다"
+    "공유하기 전에 잠깐 멈춘다",
+    "같은 내용을 믿을 만한 곳에서 찾아본다",
+    "확인된 내용만 출처를 밝혀 쓴다"
   ],
   "k.h1.ut.multimodal/r3-13": [
     "연출의 효과"
   ],
   "k.h1.ut.multimodal/r3-14": [
-    "기준"
+    "기준",
+    "척도"
   ],
   "k.h1.ut.multimodal/r3-15": [
     "다른 관점을 만나기 어려워진다"
