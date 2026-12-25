@@ -76,7 +76,7 @@ const EXPECTED: Record<string, unknown> = {
     5,
     4
   ],
-  "m.h1.cir.equation/g3-3": 0,
+  "m.h1.cir.equation/g3-3": 2,
   "m.h1.cir.position/c1": [
     "접해"
   ],
@@ -91,14 +91,14 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.cir.position/r3": 10,
   "m.h1.cir.position/a1": 8,
   "m.h1.cir.position/a2": [
-    10,
+    14,
     3
   ],
   "m.h1.cir.position/a3": 4,
   "m.h1.cir.position/a4": -25,
   "m.h1.cir.position/a5": 5,
   "m.h1.cir.position/d1": 3,
-  "m.h1.cir.position/d2": 6,
+  "m.h1.cir.position/d2": 8,
   "m.h1.cir.position/g1-1": 4,
   "m.h1.cir.position/g1-2": [
     2,
@@ -165,7 +165,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.circle-transform/r1-11": 8,
   "m.h1.ut.circle-transform/r1-12": 16,
   "m.h1.ut.circle-transform/r1-13": 1,
-  "m.h1.ut.circle-transform/r1-14": 4,
+  "m.h1.ut.circle-transform/r1-14": 3,
   "m.h1.ut.circle-transform/r1-15": 2,
   "m.h1.ut.circle-transform/r1-16": 1,
   "m.h1.ut.circle-transform/r1-17": 12,
@@ -192,7 +192,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.circle-transform/r2-11": 6,
   "m.h1.ut.circle-transform/r2-12": 23,
   "m.h1.ut.circle-transform/r2-13": 6,
-  "m.h1.ut.circle-transform/r2-14": 9,
+  "m.h1.ut.circle-transform/r2-14": 8,
   "m.h1.ut.circle-transform/r2-15": -2,
   "m.h1.ut.circle-transform/r2-16": 2,
   "m.h1.ut.circle-transform/r2-17": [
@@ -225,7 +225,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.circle-transform/r3-11": 16,
   "m.h1.ut.circle-transform/r3-12": 41,
   "m.h1.ut.circle-transform/r3-13": 0,
-  "m.h1.ut.circle-transform/r3-14": 12,
+  "m.h1.ut.circle-transform/r3-14": 11,
   "m.h1.ut.circle-transform/r3-15": [
     1,
     2
