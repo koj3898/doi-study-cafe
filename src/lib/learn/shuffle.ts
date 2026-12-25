@@ -35,7 +35,7 @@ const MAX_TRIES = 64;
 
 /**
  * 0..n-1 을 씨앗 글로 섞은 순서. reject 가 참인 순서는 다시 섞는다.
- * 같은 씨앗이면 언제나 같은 순서를 돌려준다.
+ * 같은 씨앗이면 언제나 같은 순서를 돌려준다. 64번 모두 걸러지면(모든 카드 글이 같을 때뿐) 마지막 순서를 그대로 쓴다.
  */
 export function seededPermutation(n: number, seed: string, reject?: (perm: number[]) => boolean): number[] {
   const base = Array.from({ length: n }, (_, i) => i);
@@ -53,6 +53,8 @@ export function seededPermutation(n: number, seed: string, reject?: (perm: numbe
   return perm;
 }
 
+const isPermutation = (p: number[], n: number) => p.length === n && [...p].sort((x, y) => x - y).every((v, i) => v === i);
+
 const sameWords = (a: OrderAnswer, perm: number[]) => perm.every((v, i) => a.items[v] === a.items[a.correct[i]]);
 
 /**
@@ -61,8 +63,9 @@ const sameWords = (a: OrderAnswer, perm: number[]) => perm.every((v, i) => a.ite
  * 단원 평가처럼 정답을 브라우저로 보내지 않을 때는 서버가 미리 구한 shown 을 쓴다.
  */
 export function orderDisplay(a: OrderAnswer): number[] {
-  if (a.shown && a.shown.length === a.items.length) return a.shown;
   const known = a.correct.length === a.items.length;
+  // 서버가 보낸 shown 은 정답을 모를 때(단원 평가 화면)만, 0..n-1 을 하나씩 담은 차례일 때만 믿는다
+  if (!known && a.shown && isPermutation(a.shown, a.items.length)) return a.shown;
   return seededPermutation(a.items.length, `order\u0000${a.items.join("\u0000")}`, known ? (p) => sameWords(a, p) : undefined);
 }
 

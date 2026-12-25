@@ -62,15 +62,20 @@ describe("보기 섞기 도구 (T337)", () => {
     const a: OrderAnswer = { kind: "order", items: ["가", "나", "다"], correct: [1, 2, 0] };
     expect(orderDisplay({ ...a, correct: [], shown: [2, 0, 1] })).toEqual([2, 0, 1]);
     expect(isPerm(orderDisplay({ ...a, correct: [] }), 3)).toBe(true);
-    // 길이가 맞지 않는 shown 은 믿지 않는다
-    expect(isPerm(orderDisplay({ ...a, shown: [0] }), 3)).toBe(true);
+    // 올바른 차례가 아닌 shown 은 믿지 않는다
+    expect(isPerm(orderDisplay({ ...a, correct: [], shown: [0] }), 3)).toBe(true);
+    expect(isPerm(orderDisplay({ ...a, correct: [], shown: [0, 0, 1] }), 3)).toBe(true);
+    // 정답을 아는 화면은 shown 이 있어도 스스로 구한다 (정답 순서 그대로인 shown 이 끼어들 수 없다)
+    expect(orderDisplay({ ...a, shown: [1, 2, 0] })).toEqual(orderDisplay(a));
+    expect(orderDisplay(a)).not.toEqual([1, 2, 0]);
   });
 });
 
 describe("저장소 순서·짝 맞추기 문제를 화면에서 섞기 (T337)", () => {
-  it("문제를 모두 찾았다", () => {
+  it("문제를 모두 찾았다. 콘텐츠에는 화면 차례(shown)를 쓰지 않는다", () => {
     expect(orders.length).toBeGreaterThan(1000);
     expect(matches.length).toBeGreaterThan(1500);
+    expect(all.filter((f) => "shown" in f.answer).map((f) => f.id)).toEqual([]);
   });
 
   it("새로고침·다시 풀기에도 같은 문제는 같은 자리, 그리고 언제나 올바른 섞기", () => {
@@ -104,7 +109,7 @@ describe("저장소 순서·짝 맞추기 문제를 화면에서 섞기 (T337)",
     }
   });
 
-  it("섞인 화면에서 맞게 고르면 채점 엔진이 정답, 틀리게 고르면 다시 해 볼까로 본다", () => {
+  it("화면은 원래 번호로 답을 보내므로 채점 엔진은 그대로 맞힌다. 화면에 보인 차례 그대로 누르면 틀린다 (화면 자리와 번호의 연결은 E2E 가 카드 이름으로 눌러 확인)", () => {
     for (const { answer } of orders) {
       const shown = orderDisplay(answer);
       // 아이는 화면 자리 k 의 카드를 누르고, 화면은 그 카드의 원래 번호 shown[k] 를 보낸다
@@ -121,7 +126,7 @@ describe("저장소 순서·짝 맞추기 문제를 화면에서 섞기 (T337)",
     }
   });
 
-  it("섞은 뒤에는 정답 자리 무늬가 한쪽에 몰리지 않는다 (과목·학교급·모양별 가장 흔한 무늬가 고르게 섞였을 때의 몫 + 우연 폭 안)", () => {
+  it("섞은 뒤에는 정답 자리 무늬가 한쪽에 몰리지 않는다 (과목·학교급·모양별, 문제가 넉넉한 묶음에서 가장 흔한 무늬가 고르게 섞였을 때의 몫 + 우연 폭 안)", () => {
     // 모양별로 나올 수 있는 무늬 수: 순서 n장은 n! - 1 (정답 순서 그대로는 뺌), 짝 맞추기 왼쪽 l·오른쪽 m 은 m!/(m-l)!
     const fact = (n: number): number => (n <= 1 ? 1 : n * fact(n - 1));
     const groups = new Map<string, { kinds: number; patterns: string[] }>();
@@ -141,7 +146,8 @@ describe("저장소 순서·짝 맞추기 문제를 화면에서 섞기 (T337)",
       add(`${where(file)}/match/${l}x${m}`, fact(m) / fact(m - l), matchPattern(answer, matchDisplay(answer)));
     }
     const skewed = [...groups]
-      .filter(([, g]) => g.patterns.length >= 20)
+      // 무늬 수에 비해 문제가 적으면 우연히 겹치는 무늬가 흔해 판단하지 않는다 (무늬 수 × 5 이상, 20문제 이상만)
+      .filter(([, g]) => g.patterns.length >= Math.max(20, 5 * g.kinds))
       .filter(([, g]) => {
         const p = 1 / g.kinds;
         return topShare(g.patterns) > p + 3.5 * Math.sqrt((p * (1 - p)) / g.patterns.length);
