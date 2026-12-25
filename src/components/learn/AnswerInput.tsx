@@ -8,6 +8,7 @@ import { SpeakAnswer } from "@/components/speech/SpeakAnswer";
 import { ProblemAudio } from "@/components/speech/ProblemAudio";
 import { useReadMode } from "@/components/ui/ListenButton";
 import { choiceSpeech, hasSpeech, speakParts, speechParts } from "@/lib/speech/speak";
+import { matchDisplay, orderDisplay } from "@/lib/learn/shuffle";
 import type { Fraction, Problem } from "@/lib/content/types";
 import { ESSAY_MAX_CHARS, essayLength, type Response } from "@/lib/engine/grade";
 
@@ -67,12 +68,12 @@ function AnswerField({ problem, disabled, onChange, readAloud = true }: Props) {
       return <SelfCheckAnswer rubric={answer.rubric} disabled={disabled} onChange={onChange} />;
     case "order":
       return answer.sentence ? (
-        <SentenceAnswer words={answer.items} readAloud={readAloud} disabled={disabled} onChange={onChange} />
+        <SentenceAnswer words={answer.items} shown={orderDisplay(answer)} readAloud={readAloud} disabled={disabled} onChange={onChange} />
       ) : (
-        <OrderAnswer items={answer.items} readAloud={readAloud} disabled={disabled} onChange={onChange} />
+        <OrderAnswer items={answer.items} shown={orderDisplay(answer)} readAloud={readAloud} disabled={disabled} onChange={onChange} />
       );
     case "match":
-      return <MatchAnswer left={answer.left} right={answer.right} disabled={disabled} onChange={onChange} />;
+      return <MatchAnswer left={answer.left} right={answer.right} shown={matchDisplay(answer)} disabled={disabled} onChange={onChange} />;
     case "text":
       return <TextAnswer english={answer.lang === "en"} disabled={disabled} onChange={onChange} />;
     case "speak":
@@ -104,15 +105,16 @@ function TextAnswer({ english = false, disabled, onChange }: { english?: boolean
   );
 }
 
-/** 영어 문장 만들기 (T200): 단어 카드를 차례로 누르면 한 줄로 이어져 문장이 된다. 놓인 카드를 누르면 빠진다. 놓은 단어는 소리로 읽는다 (T262) */
-function SentenceAnswer({ words, readAloud, disabled, onChange }: { words: string[]; readAloud: boolean; disabled: boolean; onChange: (r: Response) => void }) {
+/** 영어 문장 만들기 (T200): 단어 카드를 차례로 누르면 한 줄로 이어져 문장이 된다. 놓인 카드를 누르면 빠진다. 놓은 단어는 소리로 읽는다 (T262).
+ * 남은 카드는 섞인 차례(shown, T338)로 보이고, 답은 원래 카드 번호로 보낸다 */
+function SentenceAnswer({ words, shown, readAloud, disabled, onChange }: { words: string[]; shown: number[]; readAloud: boolean; disabled: boolean; onChange: (r: Response) => void }) {
   const [sequence, setSequence] = useState<number[]>([]);
   const say = useSpeakEnglish(readAloud);
   const update = (next: number[]) => {
     setSequence(next);
     onChange({ kind: "order", sequence: next });
   };
-  const rest = words.map((_, i) => i).filter((i) => !sequence.includes(i));
+  const rest = shown.filter((i) => !sequence.includes(i));
   return (
     <div className="flex flex-col gap-4">
       <p className="text-lg text-ink-soft">단어를 차례대로 눌러 문장을 만들어 봐.</p>
@@ -254,15 +256,16 @@ function EssayAnswer({
   );
 }
 
-/** 순서 맞추기 (T113): 카드를 차례대로 누르면 위 줄에 번호와 함께 놓인다. 놓인 카드를 누르면 빠진다 */
-function OrderAnswer({ items, readAloud, disabled, onChange }: { items: string[]; readAloud: boolean; disabled: boolean; onChange: (r: Response) => void }) {
+/** 순서 맞추기 (T113): 카드를 차례대로 누르면 위 줄에 번호와 함께 놓인다. 놓인 카드를 누르면 빠진다.
+ * 남은 카드는 섞인 차례(shown, T338)로 보이고, 답은 원래 카드 번호로 보낸다 */
+function OrderAnswer({ items, shown, readAloud, disabled, onChange }: { items: string[]; shown: number[]; readAloud: boolean; disabled: boolean; onChange: (r: Response) => void }) {
   const say = useSpeakEnglish(readAloud);
   const [sequence, setSequence] = useState<number[]>([]);
   const update = (next: number[]) => {
     setSequence(next);
     onChange({ kind: "order", sequence: next });
   };
-  const rest = items.map((_, i) => i).filter((i) => !sequence.includes(i));
+  const rest = shown.filter((i) => !sequence.includes(i));
   return (
     <div className="flex flex-col gap-4">
       <p className="text-lg text-ink-soft">먼저 오는 것부터 차례대로 눌러 봐.</p>
@@ -305,8 +308,9 @@ function OrderAnswer({ items, readAloud, disabled, onChange }: { items: string[]
   );
 }
 
-/** 짝 맞추기 (T113): 왼쪽 항목마다 알맞은 짝을 하나씩 고른다 */
-function MatchAnswer({ left, right, disabled, onChange }: { left: string[]; right: string[]; disabled: boolean; onChange: (r: Response) => void }) {
+/** 짝 맞추기 (T113): 왼쪽 항목마다 알맞은 짝을 하나씩 고른다.
+ * 오른쪽 보기는 섞인 차례(shown, T338)로 보이고, 답은 원래 보기 번호로 보낸다 */
+function MatchAnswer({ left, right, shown, disabled, onChange }: { left: string[]; right: string[]; shown: number[]; disabled: boolean; onChange: (r: Response) => void }) {
   const [pairs, setPairs] = useState<number[]>(left.map(() => -1));
   const pick = (i: number, j: number) => {
     const next = pairs.map((v, k) => (k === i ? j : v));
@@ -319,7 +323,8 @@ function MatchAnswer({ left, right, disabled, onChange }: { left: string[]; righ
         <div key={i} className="flex flex-col gap-2">
           <MathText md={l} className="text-xl font-semibold" />
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={`${l}의 짝`}>
-            {right.map((r, j) => {
+            {shown.map((j) => {
+              const r = right[j];
               const on = pairs[i] === j;
               return (
                 <button

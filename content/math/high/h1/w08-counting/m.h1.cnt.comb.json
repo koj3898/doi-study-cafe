@@ -1,0 +1,613 @@
+{
+  "id": "m.h1.cnt.comb",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "data-probability",
+  "title": "조합",
+  "summary": "서로 다른 n 개에서 순서를 생각하지 않고 r (0 < r ≤ n) 개를 택하는 것을 n 개에서 r 개를 택하는 조합이라 하고, 그 수를 ₙCᵣ 로 나타낸다. ₙCᵣ = ₙPᵣ / r! = n!/(r!(n − r)!) 이고, ₙCᵣ = ₙCₙ₋ᵣ 이다. ₙC₀ = 1 로 정한다.",
+  "prerequisites": [
+    "m.h1.cnt.perm"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "뽑기만 하고 **순서를 따지지 않으면 조합**이야. 같은 r 개를 나열하는 방법이 r! 가지씩 겹치니까 $_n\\mathrm{C}_r = \\frac{_n\\mathrm{P}_r}{r!}$."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$_5\\mathrm{C}_2$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "₅P₂ ÷ 2!.",
+            "20 ÷ 2."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$_7\\mathrm{C}_3$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 35
+          },
+          "hints": [
+            "(7 × 6 × 5) ÷ (3 × 2 × 1)."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "6 명 중에서 대표 2 명을 뽑는 방법의 수는 얼마일까? (두 대표의 역할은 같아.)",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "역할이 같으니 순서가 없어.",
+            "₆C₂."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 30,
+              "misconception": "hm-comb-order"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$_n\\mathrm{C}_r = {_n\\mathrm{C}_{n-r}}$: r 개를 고르는 것은 남길 n − r 개를 고르는 것과 같아. 그래서 $_{10}\\mathrm{C}_8$은 $_{10}\\mathrm{C}_2$로 계산하면 편해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$_n\\mathrm{C}_2 = 28$일 때 자연수 n 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "n(n − 1) ÷ 2 = 28.",
+            "n(n − 1) = 56."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "$_{10}\\mathrm{C}_8$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 45
+          },
+          "hints": [
+            "₁₀C₈ = ₁₀C₂.",
+            "(10 × 9) ÷ 2."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "$_n\\mathrm{C}_r = \\frac{_n\\mathrm{P}_r}{r!}$인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "순열은 고른 뒤 나열까지 한 것이라고 했나요?",
+              "고른 r 개를 나열하는 방법이 r! 가지라고 했나요?",
+              "그래서 순열의 수를 r! 로 나누면 조합의 수가 된다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "당번, 대표처럼 역할 구분 없이 뽑거나 점을 이어 선분·도형을 만들 때 조합을 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "8 명 중에서 청소 당번 3 명을 뽑는 방법의 수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 56
+          },
+          "hints": [
+            "₈C₃.",
+            "(8 × 7 × 6) ÷ 6."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "원 위에 서로 다른 7 개의 점이 있어. 두 점을 이어 만들 수 있는 선분은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 21
+          },
+          "hints": [
+            "선분 AB 와 BA 는 같아.",
+            "₇C₂."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "남학생 5 명과 여학생 4 명 중에서 남학생 2 명, 여학생 1 명을 뽑는 방법의 수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "hints": [
+            "남학생 ₅C₂, 여학생 ₄C₁.",
+            "곱의 법칙."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "'적어도 하나'는 전체에서 '하나도 없음'을 빼. 도형의 개수는 '한 직선 위에 있지 않은' 점을 고르는 조합이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "볼록 칠각형의 대각선은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 14
+          },
+          "hints": [
+            "꼭짓점 두 개를 잇는 선분은 ₇C₂.",
+            "그중 7 개는 변이야."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "원 위에 서로 다른 8 개의 점이 있어. 세 점을 꼭짓점으로 하는 삼각형은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 56
+          },
+          "hints": [
+            "원 위의 세 점은 한 직선 위에 있지 않아.",
+            "₈C₃."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "남학생 4 명과 여학생 3 명 중에서 3 명을 뽑을 때, 여학생이 적어도 1 명 포함되는 방법의 수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 31
+          },
+          "hints": [
+            "전체 ₇C₃ 에서 남학생만 뽑는 경우를 빼.",
+            "35 − 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 45,
+              "misconception": "hm-comb-overcount"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "1 부터 9 까지의 자연수에서 서로 다른 세 수를 뽑을 때, 세 수의 합이 짝수인 방법의 수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 44
+          },
+          "hints": [
+            "짝수 4 개, 홀수 5 개.",
+            "짝수 3 개 또는 홀수 2 개 + 짝수 1 개."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "평행한 가로선 4 개와 평행한 세로선 5 개가 서로 만나고 있어. 이 선들로 만들 수 있는 평행사변형은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "가로선 2 개, 세로선 2 개를 고르면 평행사변형 1 개.",
+            "₄C₂ × ₅C₂."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$_n\\mathrm{C}_a = {_n\\mathrm{C}_b}$ 이면 a = b 또는 a + b = n 이야. 도형 문제는 전체에서 조건을 어기는 경우를 빼는 쪽이 쉬울 때가 많아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "정육각형의 꼭짓점 중 세 개를 이어 만든 삼각형 중에서 정육각형과 적어도 한 변을 공유하는 것은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "전체 ₆C₃ 에서 변을 하나도 공유하지 않는 삼각형을 빼.",
+            "변을 공유하지 않는 삼각형은 꼭짓점을 하나씩 건너뛴 2 개."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$_n\\mathrm{C}_3 = {_n\\mathrm{C}_5}$일 때 $_n\\mathrm{C}_2$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 28
+          },
+          "hints": [
+            "3 ≠ 5 이므로 3 + 5 = n.",
+            "₈C₂."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **조합의 수**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$_9\\mathrm{C}_2$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 36
+            },
+            "hints": [
+              "₉C₂ = ₉P₂ ÷ 2!.",
+              "9 × 8 = 72.",
+              "(9 × 8) ÷ 2."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "72 ÷ 2 = **36**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$_{10}\\mathrm{C}_3$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 120
+            },
+            "hints": [
+              "₁₀P₃ = 720.",
+              "3! = 6 으로 나눠.",
+              "(10 × 9 × 8) ÷ 6."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "720 ÷ 6 = **120**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "원 위에 서로 다른 6 개의 점이 있어. 네 점을 꼭짓점으로 하는 사각형은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "hints": [
+              "원 위의 네 점은 늘 사각형을 이뤄.",
+              "6 개에서 4 개를 고르면 돼.",
+              "₆C₄ = ₆C₂."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "₆C₄ = **15**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **조건이 있는 조합**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "A, B 를 포함한 6 명 중에서 3 명을 뽑을 때, A 는 뽑히고 B 는 뽑히지 않는 방법의 수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "A 를 먼저 넣고 B 를 빼면 남은 사람은 4 명.",
+              "4 명 중 2 명.",
+              "A 는 이미 뽑혔고 B 는 빼."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "나머지 4 명에서 2 명: ₄C₂ = **6**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "평행한 두 직선 중 한 직선 위에 4 개의 점, 다른 직선 위에 5 개의 점이 있어. 이 9 개의 점 중 세 점을 꼭짓점으로 하는 삼각형은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 70
+            },
+            "hints": [
+              "전체 ₉C₃.",
+              "한 직선 위 세 점을 고르는 경우를 빼.",
+              "한 직선 위의 세 점은 삼각형이 안 돼."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "₉C₃ − ₄C₃ − ₅C₃ = 84 − 4 − 10 = **70**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "정팔각형의 꼭짓점 중 네 개를 이어 만들 수 있는 직사각형은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "정팔각형은 원에 내접해.",
+              "지름인 대각선은 4 개.",
+              "직사각형의 대각선은 외접원의 지름."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "지름이 되는 대각선 4 개 중 2 개를 고르면 직사각형 1 개. ₄C₂ = **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **조합으로 세기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "1 부터 10 까지의 자연수에서 서로 다른 세 수를 뽑을 때, 연속한 두 수가 들어 있지 않은 방법의 수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 56
+            },
+            "hints": [
+              "떨어진 세 수 a < b < c.",
+              "b − 1, c − 2 로 당겨 봐.",
+              "a < b < c 를 a < b − 1 < c − 2 로 바꿔 봐."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "a, b − 1, c − 2 는 1 ~ 8 에서 고른 서로 다른 세 수와 하나씩 짝이 돼. ₈C₃ = **56**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "x + y + z = 10 을 만족하는 자연수 x, y, z 의 순서쌍은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 36
+            },
+            "hints": [
+              "1 을 10 개 늘어놓고 사이에 칸막이 2 개를 넣어.",
+              "칸막이로 나뉜 세 묶음이 x, y, z.",
+              "사이의 9 곳 중 2 곳: ₉C₂."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "1 사이의 9 곳 중 칸막이 2 곳을 고르면 하나의 순서쌍이 돼. ₉C₂ = **36**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "가로로 4 칸, 세로로 3 칸인 바둑판 모양 길에서 왼쪽 아래 꼭짓점에서 오른쪽 위 꼭짓점까지 가는 최단 경로는 모두 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 35
+            },
+            "hints": [
+              "최단 경로는 오른쪽·위쪽으로만 가.",
+              "7 번 이동 중 위쪽 3 번.",
+              "오른쪽 4 번, 위쪽 3 번 이동."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "7 번 이동 중 위쪽으로 가는 3 번을 고르면 경로가 정해져. ₇C₃ = **35**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "가로로 4 칸, 세로로 3 칸인 바둑판 모양 길에서 왼쪽 아래 꼭짓점 (0, 0) 에서 (4, 3) 까지 가는 최단 경로 중, 점 (2, 1) 을 지나지 않는 것은 모두 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 17
+            },
+            "hints": [
+              "전체 최단 경로부터 구해.",
+              "(2, 1) 을 지나는 경로 = (0, 0)→(2, 1) 의 수 × (2, 1)→(4, 3) 의 수.",
+              "₃C₁ × ₄C₂."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "전체 ₇C₃ = 35, (2, 1) 을 지나는 경로 ₃C₁ × ₄C₂ = 18. 35 − 18 = **17**."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "1 부터 20 까지의 자연수에서 서로 다른 세 수를 뽑을 때, 세 수의 합이 3 의 배수인 방법의 수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 384
+            },
+            "hints": [
+              "3 으로 나눈 나머지가 0, 1, 2 인 수의 개수부터 세.",
+              "나머지가 모두 같거나 모두 다르면 합이 3 의 배수.",
+              "6 개, 7 개, 7 개."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "나머지 0 인 수 6 개, 1 인 수 7 개, 2 인 수 7 개. ₆C₃ + ₇C₃ + ₇C₃ + 6 × 7 × 7 = 20 + 35 + 35 + 294 = **384**."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "대각선이 35 개인 볼록다각형이 있어. 어느 세 대각선도 한 점에서 만나지 않을 때, 대각선끼리 다각형 안에서 만나는 점은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 210
+            },
+            "hints": [
+              "n(n − 3)/2 = 35 에서 n 부터 구해.",
+              "꼭짓점 4 개를 고르면 두 대각선이 안에서 한 번 만나.",
+              "₁₀C₄."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "n = 10. 꼭짓점 4 개로 만든 볼록사각형의 두 대각선이 한 점에서 만나므로 교점은 ₁₀C₄ = **210**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "파스칼의 삼각형",
+      "md": "ₙCᵣ 를 삼각형으로 늘어놓으면 위의 두 수를 더해 아래 수가 나와. 파스칼보다 수백 년 앞서 중국의 양휘, 페르시아의 수학자들도 이 삼각형을 알고 있었어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "악수 퍼즐",
+      "md": "모임에서 모든 사람이 서로 한 번씩 악수했더니 악수가 모두 45 번이었어. 모인 사람은 몇 명일까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-comb-order",
+      "description": "순서가 없는 뽑기를 순열로 셈",
+      "hint": "뽑힌 두 사람을 바꿔도 같은 경우인지 묻는다."
+    },
+    {
+      "id": "hm-comb-overcount",
+      "description": "'적어도 1 명'을 1 명 먼저 고르고 나머지를 고르는 식으로 겹치게 셈",
+      "hint": "같은 3 명이 여러 번 세어지는지 예를 들어 확인하게 한다."
+    }
+  ]
+}

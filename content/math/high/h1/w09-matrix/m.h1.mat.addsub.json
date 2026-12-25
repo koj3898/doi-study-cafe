@@ -1,0 +1,565 @@
+{
+  "id": "m.h1.mat.addsub",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "number-operation",
+  "title": "행렬의 덧셈, 뺄셈, 실수배",
+  "summary": "같은 꼴의 두 행렬 A, B 에 대하여 A + B, A − B 는 대응하는 성분끼리 더하거나 뺀 행렬이고, 실수 k 에 대하여 kA 는 A 의 각 성분에 k 를 곱한 행렬이다. 행렬의 덧셈은 교환법칙과 결합법칙이 성립하고, 모든 성분이 0 인 행렬을 영행렬 O 라 한다.",
+  "prerequisites": [
+    "m.h1.mat.meaning"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "같은 꼴끼리만 더하고 빼. **같은 자리 성분끼리** 계산해. kA 는 모든 성분에 k 를 곱해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "A = $\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$, B = $\\begin{pmatrix} 2 & -1 \\\\ 0 & 5 \\end{pmatrix}$일 때 A + B 의 (2, 2) 성분은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9,
+            "signed": true
+          },
+          "hints": [
+            "같은 자리끼리 더해.",
+            "4 + 5."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "A = $\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$, B = $\\begin{pmatrix} 2 & -1 \\\\ 0 & 5 \\end{pmatrix}$일 때 2A − B 의 (1, 2) 성분은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "2A 의 (1, 2) 성분 4.",
+            "4 − (−1)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "hm-mat-sign"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "같은 꼴의 행렬 A 에 대하여 A − A 를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "영행렬 O",
+              "A",
+              "2A"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "같은 자리끼리 빼.",
+            "모든 성분이 0."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "행렬의 덧셈은 수처럼 **교환법칙** A + B = B + A, **결합법칙** (A + B) + C = A + (B + C) 가 성립해. 그래서 X + A = B 는 X = B − A, 2X − A = B 는 X = ½(A + B) 처럼 풀 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "A = $\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$, B = $\\begin{pmatrix} 2 & -1 \\\\ 0 & 5 \\end{pmatrix}$이고 X + A = B 일 때, 행렬 X 의 모든 성분의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -4,
+            "signed": true
+          },
+          "hints": [
+            "X = B − A.",
+            "성분 1, −3, −3, 1."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "A = $\\begin{pmatrix} 1 & 3 \\\\ 5 & -1 \\end{pmatrix}$, B = $\\begin{pmatrix} 3 & -1 \\\\ 1 & 5 \\end{pmatrix}$이고 2X − A = B 일 때, X 의 (1, 1) 성분은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "2X = A + B.",
+            "(1 + 3) ÷ 2."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "행렬의 덧셈에서 교환법칙이 성립하는 까닭을 성분으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "A + B 의 (i, j) 성분이 aᵢⱼ + bᵢⱼ 라고 했나요?",
+              "수의 덧셈은 aᵢⱼ + bᵢⱼ = bᵢⱼ + aᵢⱼ 라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "달마다 정리한 판매량 행렬을 더하면 합계, 빼면 증감, 실수배하면 가격 계산이 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "한 가게의 1 월, 2 월 판매량을 행렬 A = $\\begin{pmatrix} 20 & 15 \\\\ 12 & 30 \\end{pmatrix}$, B = $\\begin{pmatrix} 25 & 10 \\\\ 18 & 22 \\end{pmatrix}$로 나타냈어. 두 달 판매량의 합 A + B 의 모든 성분의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 152,
+            "signed": true
+          },
+          "hints": [
+            "같은 자리끼리 더해.",
+            "또는 A 의 합과 B 의 합을 더해."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "과일 개수를 행렬 A = $\\begin{pmatrix} 4 & 6 \\\\ 3 & 5 \\end{pmatrix}$로 나타냈어. 모든 과일을 3 배로 늘린 3A 의 (2, 1) 성분은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9,
+            "signed": true
+          },
+          "hints": [
+            "3A 는 모든 성분에 3 을 곱해.",
+            "3 × 3."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "지난주와 이번 주 두 반의 결석 수를 A = $\\begin{pmatrix} 3 & 2 \\\\ 4 & 1 \\end{pmatrix}$, B = $\\begin{pmatrix} 1 & 2 \\\\ 2 & 3 \\end{pmatrix}$로 나타냈어. 이번 주에서 지난주를 뺀 B − A 의 (2, 2) 성분은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "같은 자리끼리 B 에서 A 를 빼.",
+            "3 − 1."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "행렬에 대한 방정식은 수의 방정식처럼 X 를 한쪽에 모아. 두 식이면 연립해서 X, Y 를 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "A = $\\begin{pmatrix} 2 & -1 \\\\ 3 & 0 \\end{pmatrix}$, B = $\\begin{pmatrix} 4 & 5 \\\\ -1 & 6 \\end{pmatrix}$이고 A + 2X = 3B 일 때, X 의 (1, 2) 성분은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "2X = 3B − A.",
+            "(15 − (−1)) ÷ 2."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "X + Y = $\\begin{pmatrix} 4 & 2 \\\\ 6 & 0 \\end{pmatrix}$, X − Y = $\\begin{pmatrix} 2 & 0 \\\\ -2 & 4 \\end{pmatrix}$일 때 X 의 모든 성분의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "두 식을 더하면 2X.",
+            "X = ½(합)."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$\\begin{pmatrix} x & 2 \\\\ -1 & y \\end{pmatrix} + \\begin{pmatrix} 3 & y \\\\ x & 1 \\end{pmatrix} = \\begin{pmatrix} 5 & 5 \\\\ 1 & 4 \\end{pmatrix}$일 때 x + y 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "x + 3 = 5, 2 + y = 5.",
+            "확인: −1 + x = 1, y + 1 = 4."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "A = $\\begin{pmatrix} 1 & 2 \\\\ 0 & -1 \\end{pmatrix}$, B = $\\begin{pmatrix} -2 & 1 \\\\ 3 & 1 \\end{pmatrix}$일 때 3(A − B) − 2(A − 2B) 의 (2, 1) 성분은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "먼저 식을 정리하면 A + B.",
+            "0 + 3."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "A = $\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$, B = $\\begin{pmatrix} 2 & 0 \\\\ 1 & 1 \\end{pmatrix}$에 대하여 xA + yB = $\\begin{pmatrix} 4 & 4 \\\\ 7 & 9 \\end{pmatrix}$일 때 x + y 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "(1, 2) 성분: 2x = 4.",
+            "(1, 1) 성분: x + 2y = 4."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "성분이 네 개면 방정식이 네 개 나와. 미지수보다 식이 많으면 남은 식으로 맞는지 꼭 확인해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "A = $\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$, B = $\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$에 대하여 xA + yB = $\\begin{pmatrix} 3 & -2 \\\\ k & 3 \\end{pmatrix}$를 만족하는 실수 x, y 가 있을 때 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "xA + yB = $\\begin{pmatrix} x & y \\\\ y & x \\end{pmatrix}$.",
+            "y = −2 이므로 (2, 1) 성분도 −2."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "2X + Y = $\\begin{pmatrix} 5 & 1 \\\\ 4 & 3 \\end{pmatrix}$, X − Y = $\\begin{pmatrix} 1 & 2 \\\\ -1 & 0 \\end{pmatrix}$일 때 Y 의 모든 성분의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "두 식을 더하면 3X.",
+            "Y = X − (X − Y)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **성분끼리 계산**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "A = $\\begin{pmatrix} 3 & -1 \\\\ 2 & 4 \\end{pmatrix}$, B = $\\begin{pmatrix} 1 & 5 \\\\ -2 & 0 \\end{pmatrix}$일 때 A − 2B 의 모든 성분의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0,
+              "signed": true
+            },
+            "hints": [
+              "같은 자리끼리 빼.",
+              "2B 의 성분 2, 10, −4, 0.",
+              "A 의 합에서 B 의 합의 2 배를 빼도 돼."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "A 의 성분 합 8, B 의 성분 합 4. 8 − 2 × 4 = **0**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "X − $\\begin{pmatrix} 2 & 1 \\\\ 0 & 3 \\end{pmatrix} = \\begin{pmatrix} 1 & -1 \\\\ 4 & 2 \\end{pmatrix}$일 때 X 의 (2, 2) 성분은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5,
+              "signed": true
+            },
+            "hints": [
+              "X = (오른쪽) + (뺀 행렬).",
+              "X = $\\begin{pmatrix} 1 & -1 \\\\ 4 & 2 \\end{pmatrix}$ + $\\begin{pmatrix} 2 & 1 \\\\ 0 & 3 \\end{pmatrix}$.",
+              "(2, 2) 성분은 2 + 3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2 + 3 = **5**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "3$\\begin{pmatrix} a & 1 \\\\ 2 & b \\end{pmatrix} = \\begin{pmatrix} 6 & 3 \\\\ 6 & -9 \\end{pmatrix}$일 때 a + b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "3 배는 모든 성분에 곱해.",
+              "3a = 6, 3b = −9.",
+              "a = 2, b = −3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a = 2, b = −3 이라 **−1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **행렬 방정식**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "A = $\\begin{pmatrix} 2 & 4 \\\\ 0 & -2 \\end{pmatrix}$, B = $\\begin{pmatrix} 1 & 0 \\\\ 3 & 1 \\end{pmatrix}$이고 2(X − A) = X + B 일 때, X 의 모든 성분의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 13,
+              "signed": true
+            },
+            "hints": [
+              "괄호를 풀면 2X − 2A = X + B.",
+              "X 를 한쪽으로 모아.",
+              "X = 2A + B."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2X − 2A = X + B 에서 X = 2A + B. 2A 의 합 8, B 의 합 5 이라 **13**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "X + 2Y = $\\begin{pmatrix} 5 & 0 \\\\ 3 & 7 \\end{pmatrix}$, 2X − Y = $\\begin{pmatrix} 0 & 5 \\\\ 1 & -1 \\end{pmatrix}$일 때 X 의 (1, 2) 성분은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "Y 를 없애려면 둘째 식을 몇 배 해야 할까?",
+              "둘째 식에 2 를 곱해 더하면 5X.",
+              "5X 의 (1, 2) 성분만 구하면 돼."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "5X = (첫째) + 2(둘째) 의 (1, 2) 성분 0 + 10 = 10. X 의 (1, 2) 성분 **2**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "xA + yB = C 에서 A = $\\begin{pmatrix} 1 & 1 \\\\ 0 & 2 \\end{pmatrix}$, B = $\\begin{pmatrix} 2 & -1 \\\\ 1 & 0 \\end{pmatrix}$, C = $\\begin{pmatrix} 7 & -2 \\\\ 3 & 2 \\end{pmatrix}$일 때 xy 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "성분마다 식을 세워.",
+              "가장 간단한 성분부터.",
+              "(2, 1) 성분: y = 3.",
+              "(2, 2) 성분: 2x = 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x = 1, y = 3. 다른 성분 x + 2y = 7, x − y = −2 도 맞아. xy = **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **성분 조건**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "A = $\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$에 대하여 A + $\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$ = 2A 일 때 a + b + c + d 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10,
+              "signed": true
+            },
+            "hints": [
+              "A 를 한쪽으로 모아.",
+              "A + P = 2A 에서 A = P.",
+              "A = $\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "A = $\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$ 이라 합 **10**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "행렬 A = $\\begin{pmatrix} x^2 & x \\\\ y & y^2 \\end{pmatrix}$, B = $\\begin{pmatrix} x & 2 \\\\ -1 & y \\end{pmatrix}$에 대하여 A − B 의 (1, 2) 성분과 (2, 1) 성분이 모두 0 일 때, A − B 의 (1, 1) 성분과 (2, 2) 성분의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "A − B = $\\begin{pmatrix} x^{2} - x & x - 2 \\\\ y + 1 & y^{2} - y \\end{pmatrix}$.",
+              "x − 2 = 0, y + 1 = 0.",
+              "x = 2, y = −1.",
+              "x² − x 와 y² − y 를 계산해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x = 2, y = −1. (1, 1) 성분 4 − 2 = 2, (2, 2) 성분 1 + 1 = 2. 합 **4**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "A = $\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$, B = $\\begin{pmatrix} 4 & 3 \\\\ 2 & 1 \\end{pmatrix}$일 때 xA + yB 의 모든 성분이 같아지는 실수 x, y 에 대하여, x + y = 2 이면 그 성분의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5,
+              "signed": true
+            },
+            "hints": [
+              "네 성분을 x, y 로 나타내.",
+              "xA + yB = $\\begin{pmatrix} x + 4y & 2x + 3y \\\\ 3x + 2y & 4x + y \\end{pmatrix}$.",
+              "x + 4y = 4x + y 에서 x = y."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "x = y = 1 이면 모든 성분이 5. 답 **5**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "성적표 합치기",
+      "md": "학기마다 과목별 점수를 행렬로 정리하면, 두 학기 점수의 평균은 ½(A + B) 한 번으로 계산돼. 엑셀 같은 표 계산 프로그램이 하는 일이 바로 이것이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "빈칸 행렬",
+      "md": "$\\begin{pmatrix} a & 2 \\\\ 3 & b \\end{pmatrix}$ + $\\begin{pmatrix} 1 & c \\\\ d & 4 \\end{pmatrix}$ = $\\begin{pmatrix} 5 & 5 \\\\ 5 & 5 \\end{pmatrix}$ 가 되도록 a, b, c, d 를 정해 봐. 2$\\begin{pmatrix} a & 2 \\\\ 3 & b \\end{pmatrix}$ − $\\begin{pmatrix} 1 & c \\\\ d & 4 \\end{pmatrix}$ = O 가 되려면 어떻게 될까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-mat-sign",
+      "description": "뺄 때 음수 성분의 부호를 잘못 계산함",
+      "hint": "괄호를 써서 4 − (−1) 처럼 쓰게 한다."
+    }
+  ]
+}

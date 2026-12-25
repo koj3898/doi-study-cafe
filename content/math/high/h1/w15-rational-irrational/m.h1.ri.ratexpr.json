@@ -1,0 +1,605 @@
+{
+  "id": "m.h1.ri.ratexpr",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "change-relation",
+  "title": "유리식과 유리함수",
+  "summary": "두 다항식 A, B (B ≠ 0) 에 대하여 A/B 꼴로 나타낸 식을 유리식이라 한다. 유리식은 분수처럼 약분과 통분으로 계산하는데, 약분은 분자와 분모를 인수분해한 뒤 공통인수로만 한다. y = f(x) 에서 f(x) 가 x 에 대한 유리식이면 유리함수라 하고, 정의역이 따로 주어지지 않으면 분모를 0 으로 만들지 않는 실수 전체를 정의역으로 한다.",
+  "prerequisites": [
+    "m.h1.func.meaning",
+    "m.h1.poly.factor"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "A/B (B 는 0 이 아닌 다항식) 꼴이 **유리식**이야. 약분은 분자·분모를 **인수분해한 뒤 공통인수**로만 해. 유리함수의 정의역은 **분모가 0 이 아닌** 실수 전체야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "(x² − 1)/(x − 1) 을 약분하면 x + a (x ≠ 1) 이야. a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "x² − 1 = (x − 1)(x + 1).",
+            "공통인수 x − 1 로 약분."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "함수 y = (x + 3)/(x − 2) 의 정의역에 속하지 않는 실수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "분모가 0 이 되는 x.",
+            "x − 2 = 0."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -3,
+              "misconception": "hm-rat-domain"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "유리식 (x + 2)/(x + 5) 를 약분한 결과로 맞는 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "더 약분할 수 없다",
+              "2/5",
+              "(1 + 2)/(1 + 5)"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "분자와 분모에 공통인수가 있는지 봐.",
+            "x 끼리 지우는 건 약분이 아니야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-rat-cancel"
+            },
+            {
+              "value": 2,
+              "misconception": "hm-rat-cancel"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "분수처럼 **통분**해서 더하고 빼. $\\frac{1}{x(x+1)} = \\frac{1}{x} - \\frac{1}{x+1}$ 처럼 쪼개면(부분분수) 이어지는 덧셈이 지워져."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "1/x + 1/(x + 1) = (ax + 1)/(x(x + 1)) 일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "통분하면 분자는 (x + 1) + x."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "fraction",
+          "prompt": "1/(1 × 2) + 1/(2 × 3) + 1/(3 × 4) + … + 1/(9 × 10) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              9,
+              10
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "1/(k(k + 1)) = 1/k − 1/(k + 1).",
+            "가운데가 지워지고 1 − 1/10."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "유리함수 y = 1/(x − 3) 의 정의역을 말하고, 왜 그런지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "분모가 0 이면 식의 값이 없다고 했나요?",
+              "x − 3 = 0 인 x = 3 을 빼야 한다고 했나요?",
+              "정의역은 3 이 아닌 실수 전체라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이·일·농도처럼 '나누기'가 들어가는 관계는 유리식으로 나타나."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "넓이가 24 인 직사각형의 가로를 x, 세로를 y 라 하면 y = 24/x 야. 가로가 6 일 때 세로는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "24 ÷ 6."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "어떤 일을 A 는 혼자 6 시간, B 는 혼자 3 시간에 끝내. 둘이 함께 하면 몇 시간에 끝낼까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "한 시간에 하는 일의 양은 1/6, 1/3.",
+            "1 ÷ (1/6 + 1/3)."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "소금 20 g 에 물 x g 을 섞은 소금물의 농도는 2000/(20 + x) % 야. 농도가 10 % 가 되는 x 는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 180,
+            "signed": true
+          },
+          "hints": [
+            "2000/(20 + x) = 10.",
+            "20 + x = 200."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "유리식의 곱셈·나눗셈은 **먼저 인수분해**하고 약분해. x + 1/x 의 값이 주어지면 제곱해서 x² + 1/x² 을 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "{(x² + 3x + 2)/(x + 1)} ÷ {(x + 2)/(x − 1)} 을 간단히 한 식에 x = 5 를 넣은 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "x² + 3x + 2 = (x + 1)(x + 2).",
+            "간단히 하면 x − 1."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "1/(x − 1) − 1/(x + 1) = a/(x² − 1) 일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "통분하면 분자는 (x + 1) − (x − 1)."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "함수 y = k/x 의 그래프가 점 (2, −3) 을 지나. 이 그래프가 점 (−1, b) 를 지날 때 b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "k = 2 × (−3) = −6.",
+            "b = −6/(−1)."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "fraction",
+          "prompt": "1/(1 × 3) + 1/(3 × 5) + 1/(5 × 7) + … + 1/(19 × 21) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              10,
+              21
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "1/((2k − 1)(2k + 1)) = (1/2){1/(2k − 1) − 1/(2k + 1)}.",
+            "(1/2)(1 − 1/21)."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "x + 1/x = 3 일 때 x² + 1/x² 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "(x + 1/x)² = x² + 2 + 1/x².",
+            "9 − 2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "분수 안에 분수가 있는 **번분수식**은 안쪽부터 정리해. 분자의 차수가 분모 이상이면 나눗셈으로 '다항식 + 진분수식' 꼴로 바꿔."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "(x + 1)/(x − 1) = A + B/(x − 1) 일 때 A + B 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "x + 1 = (x − 1) + 2.",
+            "A = 1, B = 2."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "fraction",
+          "prompt": "번분수식 1/{1 − 1/(1 − x)} 에 x = 3 을 넣은 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              3
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "1 − 1/(1 − x) = −x/(1 − x).",
+            "간단히 하면 (x − 1)/x."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **유리식 계산**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "fraction",
+            "prompt": "1/(2 × 3) + 1/(3 × 4) + … + 1/(10 × 11) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                9,
+                22
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "부분분수로 쪼개.",
+              "1/2 − 1/3 + 1/3 − 1/4 + ….",
+              "1/2 − 1/11."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "1/(k(k + 1)) = 1/k − 1/(k + 1) 로 쪼개면 가운데가 지워져 1/2 − 1/11 = **9/22**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "x² − 3x + 1 = 0 일 때 x³ + 1/x³ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 18,
+              "signed": true
+            },
+            "hints": [
+              "양변을 x 로 나눠.",
+              "x + 1/x = 3.",
+              "x³ + 1/x³ = (x + 1/x)³ − 3(x + 1/x)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x ≠ 0 이라 x 로 나누면 x + 1/x = 3. x³ + 1/x³ = 27 − 9 = **18**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "a/b = 2 일 때 (a² + 4b²)/(ab) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "a = 2b 를 넣어.",
+              "(4b² + 4b²)/(2b²).",
+              "b² 으로 약분."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a = 2b 를 넣으면 (4b² + 4b²)/(2b²) = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **부분분수**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "fraction",
+            "prompt": "1/(1 × 3) + 1/(2 × 4) + 1/(3 × 5) + … + 1/(20 × 22) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                325,
+                462
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "1/(k(k + 2)) = (1/2){1/k − 1/(k + 2)}.",
+              "두 칸씩 떨어진 항이 지워져.",
+              "남는 항은 1, 1/2, 1/21, 1/22."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "1/(k(k + 2)) = (1/2){1/k − 1/(k + 2)}. 더하면 (1/2)(1 + 1/2 − 1/21 − 1/22) = **325/462**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "(3x + 5)/((x + 1)(x + 3)) = A/(x + 1) + B/(x + 3) 일 때 AB 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "통분하면 A(x + 3) + B(x + 1) = 3x + 5.",
+              "x = −1 을 넣으면 2A = 2.",
+              "x = −3 을 넣으면 −2B = −4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "A(x + 3) + B(x + 1) = 3x + 5 에 x = −1, −3 을 넣으면 A = 1, B = 2. AB = **2**."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "1/(x(x + 1)) + 1/((x + 1)(x + 2)) + 1/((x + 2)(x + 3)) 에 x = 2 를 넣은 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                10
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "부분분수로 쪼개.",
+              "1/x − 1/(x + 3) 만 남아.",
+              "3/(x(x + 3))."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "쪼개서 더하면 1/x − 1/(x + 3) = 3/(x(x + 3)). x = 2 면 3/10, **3/10**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **유리함수의 값**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "f(x) = (2x + 1)/(x − 2) 일 때 f(f(5)) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5,
+              "signed": true
+            },
+            "hints": [
+              "f(5) = 11/3.",
+              "f(11/3) 을 계산해.",
+              "f∘f 가 항등함수인지 살펴봐."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "f(5) = 11/3, f(11/3) = (25/3) ÷ (5/3) = **5**. 사실 (f∘f)(x) = x 라 어떤 x 를 넣어도 제자리야."
+          },
+          {
+            "id": "g3-2",
+            "type": "fraction",
+            "prompt": "f(x) = x/(x + 1) 에 대하여 f¹ = f, fⁿ⁺¹ = f∘fⁿ 일 때 f¹⁰(1) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                11
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "f(f(x)) = x/(2x + 1).",
+              "fⁿ(x) = x/(nx + 1).",
+              "n = 10, x = 1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "f∘f(x) = x/(2x + 1), f∘f∘f(x) = x/(3x + 1) 로 fⁿ(x) = x/(nx + 1). f¹⁰(1) = **1/11**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "함수 y = (x² − 4)/(x − 2) 의 그래프와 직선 y = 4 는 모두 몇 개의 점에서 만날까?",
+            "answer": {
+              "kind": "number",
+              "value": 0,
+              "signed": true
+            },
+            "hints": [
+              "약분하면 y = x + 2.",
+              "하지만 x = 2 는 정의역이 아니야.",
+              "x + 2 = 4 이면 x = 2."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "y = x + 2 (x ≠ 2) 의 그래프는 점 (2, 4) 가 빠진 직선이야. y = 4 와 만나는 점은 바로 그 빠진 점이라 **0**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "이집트의 단위분수",
+      "md": "고대 이집트 사람들은 2/5 를 1/3 + 1/15 처럼 분자가 1 인 분수의 합으로 썼대. 분수를 쪼개는 생각은 오늘날 부분분수와 닮았어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "끝없는 덧셈",
+      "md": "1/2 + 1/6 + 1/12 + 1/20 + … 처럼 1/(n(n + 1)) 을 계속 더하면 합은 어디에 가까워질까? 10 개, 100 개까지 더한 값을 써 보고 짐작해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-rat-cancel",
+      "description": "분자·분모의 항끼리 지우는 것을 약분으로 봄",
+      "hint": "인수분해한 뒤 곱으로 묶인 공통인수만 약분할 수 있음을 확인하게 한다."
+    },
+    {
+      "id": "hm-rat-domain",
+      "description": "분자가 0 이 되는 값을 빼거나 분모가 0 이 되는 값을 빼지 않음",
+      "hint": "정의역에서 빼는 값은 분모를 0 으로 만드는 값임을 확인하게 한다."
+    }
+  ]
+}

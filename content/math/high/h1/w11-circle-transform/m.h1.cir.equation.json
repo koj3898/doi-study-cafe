@@ -1,0 +1,615 @@
+{
+  "id": "m.h1.cir.equation",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "geometry-measurement",
+  "title": "원의 방정식",
+  "summary": "중심이 (a, b) 이고 반지름이 r 인 원의 방정식은 (x − a)² + (y − b)² = r² 이다. 이를 전개하면 x² + y² + Ax + By + C = 0 꼴이 되고, 거꾸로 이 꼴의 방정식은 완전제곱식으로 바꾸어 A² + B² − 4C > 0 일 때 중심이 (−A/2, −B/2), 반지름이 √(A² + B² − 4C)/2 인 원을 나타낸다.",
+  "prerequisites": [
+    "m.h1.cir.ptline"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "중심이 (a, b), 반지름이 r 인 원은 $(x - a)^2 + (y - b)^2 = r^2$ 이야. 원 위의 점과 중심 사이의 거리가 늘 r 이라는 뜻이지."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "원 $(x - 2)^2 + (y + 3)^2 = 16$의 반지름은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "우변이 r² = 16.",
+            "r = 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 16,
+              "misconception": "hm-cir-rsq"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "원 $(x - 2)^2 + (y + 3)^2 = 16$의 중심의 y좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          },
+          "hints": [
+            "(y + 3)² = (y − (−3))².",
+            "중심 (2, −3)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "hm-cir-csign"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "중심이 (1, −2) 이고 반지름이 3 인 원의 방정식을 x² + y² + Ax + By + C = 0 꼴로 나타낼 때 A + B + C 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "(x − 1)² + (y + 2)² = 9 를 전개해.",
+            "x² + y² − 2x + 4y − 4 = 0."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -6,
+              "misconception": "hm-cir-csign"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$x^2 + y^2 + Ax + By + C = 0$ 은 x 끼리, y 끼리 **완전제곱식**으로 묶어 표준형으로 바꿔. 우변이 양수일 때만 원이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "원 $x^2 + y^2 - 6x + 4y - 3 = 0$의 반지름은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "(x − 3)² + (y + 2)² = 3 + 9 + 4.",
+            "r² = 16."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 16,
+              "misconception": "hm-cir-rsq"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "방정식 x² + y² + 4x − 2y + k = 0 이 원을 나타낼 때 정수 k 의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "(x + 2)² + (y − 1)² = 5 − k.",
+            "5 − k > 0."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "hm-cir-rsq"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "x² + y² + Ax + By + C = 0 을 표준형으로 바꾸는 방법과, 이 식이 원이 되지 않을 수도 있는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "x² + Ax, y² + By 를 각각 완전제곱식으로 바꾼다고 했나요?",
+              "(x + A/2)² + (y + B/2)² = (A² + B² − 4C)/4 가 된다고 했나요?",
+              "우변이 0 이하면 원이 아니라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "전파가 닿는 범위, 스프링클러가 물을 뿌리는 범위처럼 한 점에서 같은 거리까지 퍼지는 모양은 원으로 나타내."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "휴대폰 기지국이 (3, 4) 에 있고 전파가 반지름 5 km 인 원 안에 닿아. 원점에 있는 집은 이 원과 어떤 관계일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "원 안에 있어",
+              "원 위에 있어",
+              "원 밖에 있어"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "원점에서 (3, 4) 까지 거리를 구해.",
+            "√(9 + 16) = 5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-cir-rsq"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "스프링클러가 (−2, 1) 에서 반지름 3 m 인 원 모양으로 물을 뿌려. 이 원의 방정식을 x² + y² + Ax + By + C = 0 꼴로 나타낼 때 C 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -4,
+            "signed": true
+          },
+          "hints": [
+            "(x + 2)² + (y − 1)² = 9.",
+            "C = 4 + 1 − 9."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "지도에서 두 점 (1, 2), (7, 10) 을 지름의 양 끝으로 하는 원 모양 공원이 있어. 공원의 반지름은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "지름은 두 점 사이의 거리 10.",
+            "반지름은 지름의 절반."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "지름의 양 끝이 주어지면 **중점**이 중심이야. 세 점을 지나는 원은 일반형에 세 점을 넣어 A, B, C 를 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "두 점 A(−1, 3), B(5, −5) 를 지름의 양 끝으로 하는 원의 중심의 x좌표와 y좌표의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "중심은 AB 의 중점.",
+            "((−1 + 5) ÷ 2, (3 − 5) ÷ 2)."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "세 점 O(0, 0), A(6, 0), B(0, 8) 을 지나는 원의 반지름은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "원점을 지나니 x² + y² + Dx + Ey = 0 에 두 점 (6, 0), (0, 8) 을 넣어.",
+            "D = −6, E = −8 이라 중심 (3, 4)."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "중심이 (3, −4) 이고 원점을 지나는 원의 방정식을 x² + y² + Ax + By = 0 꼴로 나타낼 때 A + B 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "반지름은 원점까지 거리 5.",
+            "(x − 3)² + (y + 4)² = 25 를 전개해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -2,
+              "misconception": "hm-cir-csign"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "중심이 x축 위에 있고 두 점 (1, 3), (5, 1) 을 지나는 원의 반지름의 제곱은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10,
+            "signed": true
+          },
+          "hints": [
+            "중심을 (a, 0) 으로 둬.",
+            "(a − 1)² + 9 = (a − 5)² + 1 에서 a = 2."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "중심이 제1사분면에 있고 x축과 y축에 모두 접하는 원이 점 (2, 1) 을 지나. 가능한 반지름의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "중심 (r, r), 반지름 r.",
+            "(2 − r)² + (1 − r)² = r² 에서 r² − 6r + 5 = 0."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "원 밖의 점에서 원 위의 점까지 거리는 (중심까지 거리) − r 이 최소, (중심까지 거리) + r 이 최대야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "원 $(x - 3)^2 + (y - 4)^2 = 4$ 위의 점과 원점 사이의 거리의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "원점에서 중심까지 거리 5.",
+            "5 + 2."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "원 $x^2 + y^2 - 4x - 6y + 9 = 0$ 위의 점과 점 (−1, −1) 사이의 거리의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "(x − 2)² + (y − 3)² = 4.",
+            "중심까지 거리 5, 5 − 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-cir-rsq"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **중심과 반지름**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "원 $x^2 + y^2 + 8x - 6y = 0$의 반지름은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5,
+              "signed": true
+            },
+            "hints": [
+              "x 끼리, y 끼리 완전제곱식으로 묶어.",
+              "x² + 8x = (x + 4)² − 16.",
+              "(x + 4)² + (y − 3)² = 25."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "(x + 4)² + (y − 3)² = 16 + 9 = 25 라 반지름 **5**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "중심이 (−1, 2) 이고 점 (2, 6) 을 지나는 원의 반지름은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5,
+              "signed": true
+            },
+            "hints": [
+              "반지름은 중심과 원 위의 점 사이의 거리.",
+              "가로 3, 세로 4.",
+              "√(9 + 16)."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "중심에서 (2, 6) 까지 거리 √(3² + 4²) = **5**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "원 (x − a)² + (y − 1)² = 10 이 점 (2, 4) 를 지날 때 가능한 a 의 값의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "(2, 4) 를 원의 방정식에 넣어.",
+              "(2 − a)² + 9 = 10.",
+              "(2 − a)² = 1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(2 − a)² + 9 = 10 에서 a = 1 또는 3. 합 **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **조건으로 원 정하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "세 점 (1, 1), (5, 1), (1, 7) 을 지나는 원의 반지름의 제곱은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 13,
+              "signed": true
+            },
+            "hints": [
+              "세 점이 이루는 삼각형의 모양을 봐.",
+              "(1, 1) 에서 두 변이 수직이야.",
+              "지름은 (5, 1) 과 (1, 7) 을 잇는 선분."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "세 점이 직각삼각형을 이뤄서 빗변이 지름이야. 빗변의 제곱 16 + 36 = 52, 반지름의 제곱 52 ÷ 4 = **13**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "원 x² + y² − 2x + 4y + k = 0 의 반지름이 3 일 때 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -4,
+              "signed": true
+            },
+            "hints": [
+              "표준형으로 바꿔.",
+              "(x − 1)² + (y + 2)² = 5 − k.",
+              "5 − k = 9."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(x − 1)² + (y + 2)² = 5 − k = 9 에서 k = **−4**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "중심이 직선 y = x 위에 있고 두 점 (0, 4), (2, 0) 을 지나는 원의 반지름의 제곱은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10,
+              "signed": true
+            },
+            "hints": [
+              "중심을 (a, a) 로 둬.",
+              "a² + (a − 4)² = (a − 2)² + a².",
+              "중심 (3, 3)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "중심 (a, a): a² + (a − 4)² = (a − 2)² + a² 에서 a = 3. 반지름의 제곱 9 + 1 = **10**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **원과 거리**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "원 $(x - 1)^2 + (y + 2)^2 = 9$ 위의 점과 점 (5, 1) 사이의 거리의 최댓값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8,
+              "signed": true
+            },
+            "hints": [
+              "최댓값은 (중심까지 거리) + r.",
+              "(5, 1) 에서 중심 (1, −2) 까지 거리 5.",
+              "5 + 3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "(5, 1) 에서 중심 (1, −2) 까지 거리 5. 최댓값 5 + 3 = **8**."
+          },
+          {
+            "id": "g3-2",
+            "type": "fraction",
+            "prompt": "x축에 접하고 두 점 (1, 2), (3, 2) 를 지나는 원의 반지름은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                5,
+                4
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "중심은 두 점의 수직이등분선 x = 2 위에 있어.",
+              "x축에 접하니 중심 (2, r).",
+              "1 + (2 − r)² = r²."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "중심은 두 점의 가운데 x = 2 위에 있고 x축에 접하니 (2, r). 1 + (2 − r)² = r² 에서 r = **5/4**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "원 $(x - 3)^2 + (y - 4)^2 = 9$ 위의 점과 원점 사이의 거리의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "원점이 원 안에 있는지 밖에 있는지 먼저 확인해.",
+              "원점에서 중심 (3, 4) 까지 거리 5.",
+              "5 − 3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "원점은 원 밖에 있어(중심까지 거리 5 > 3). 최솟값은 5 − 3 = **2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "컴퍼스와 원",
+      "md": "고대 그리스의 수학자들은 눈금 없는 자와 컴퍼스만으로 도형을 그렸어. 컴퍼스로 그린 원은 '한 점에서 같은 거리에 있는 점들'이라는 원의 정의를 그대로 보여 줘.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "세 점을 지나는 원",
+      "md": "모눈종이에 한 직선 위에 있지 않은 세 점을 찍고, 두 선분의 수직이등분선을 그려 봐. 만나는 점에 컴퍼스를 대면 세 점을 모두 지나는 원이 그려질까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-cir-rsq",
+      "description": "반지름 r 대신 r² 을 반지름으로 여기거나 원이 될 조건을 등호까지 넣음",
+      "hint": "표준형의 우변이 r² 임을 짚고, 우변이 양수여야 원임을 확인하게 한다."
+    },
+    {
+      "id": "hm-cir-csign",
+      "description": "(x − a)² 에서 중심의 좌표를 −a 로 읽음",
+      "hint": "(x − a)² 은 x = a 일 때 0 이 됨을 확인하게 한다."
+    }
+  ]
+}

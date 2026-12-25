@@ -5,12 +5,13 @@ import { describe, expect, it } from "vitest";
 import { loadAllNodes } from "@/lib/content/loader";
 import { scopeTabs } from "@/lib/content/scope";
 import { SCIENCE_BREAK_LABEL, stageLabel } from "@/lib/content/stage-labels";
-import { SCIENCE_STAGE_ORDER, STAGE_ORDER, stageOf, stageOrderOf, stagesOf, type ConceptNode, type Problem } from "@/lib/content/types";
+import { SCIENCE_STAGE_ORDER, STAGE_ORDER, stageOf, stageOrderOf, stagesOf, type ConceptNode, type OrderAnswer, type Problem } from "@/lib/content/types";
 import { validateConceptNode } from "@/lib/content/validate";
 import { grade } from "@/lib/engine/grade";
 import { completeStage, newProgress } from "@/lib/engine/mastery";
 import { initSession, reduce, stageName, type SessionState } from "@/lib/learn/session";
 import { buildConceptMap, parseStage, reachableStages } from "@/lib/learn/tools";
+import { orderDisplay } from "@/lib/learn/shuffle";
 import { answerText, publicAnswer } from "@/lib/learn/unit-test";
 
 /** T113 과학 준비: 과학 노드 형식, 창의 사고 단계, 순서·짝 맞추기, 결과표, 과학 이야기 카드 */
@@ -124,7 +125,9 @@ describe("T113 순서·짝 맞추기 채점", () => {
   });
 
   it("단원 평가: 아이 화면에는 정답 순서를 보내지 않고, 결과 화면에 정답을 글로 보여 준다", () => {
-    expect(publicAnswer(order.answer)).toEqual({ kind: "order", items: (order.answer as { items: string[] }).items, correct: [] });
+    // 정답 순서는 빼고, 화면에 놓을 차례(shown, T338)만 함께 보낸다
+    const pubOrder = publicAnswer(order.answer);
+    expect(pubOrder).toEqual({ kind: "order", items: (order.answer as { items: string[] }).items, correct: [], shown: orderDisplay(order.answer as OrderAnswer) });
     expect(publicAnswer(match.answer)).toMatchObject({ kind: "match", correct: [] });
     expect(answerText({ ...order, level: "basic" })).toBe("물에 실려 온 알갱이가 쌓인다 → 위에 또 쌓여 누른다 → 단단하게 굳는다");
     expect(answerText({ ...match, level: "basic" })).toBe("진흙 - 이암, 모래 - 사암, 자갈 - 역암");

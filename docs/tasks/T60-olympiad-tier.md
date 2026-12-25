@@ -92,6 +92,17 @@ T11 의 3층 위에 4층을 하나 더 둔다.
 | 고1 | 3 복소수 | m.h1.cplx.calc |
 | 고1 | 4 이차방정식 | m.h1.qeq.build |
 | 고1 | 5 이차방정식과 이차함수 | m.h1.qf.extreme |
+| 고1 | 6 여러 가지 방정식 | m.h1.eqn.quadquad |
+| 고1 | 7 여러 가지 부등식 | m.h1.ineq.quad |
+| 고1 | 8 경우의 수 | m.h1.cnt.comb |
+| 고1 | 9 행렬 | m.h1.mat.mult |
+| 고1 | 10 평면좌표와 직선 | m.h1.crd.line |
+| 고1 | 11 원의 방정식과 도형의 이동 | m.h1.cir.position |
+| 고1 | 12 집합 | m.h1.set.ops |
+| 고1 | 13 명제 | m.h1.prop.absineq |
+| 고1 | 14 함수 | m.h1.func.inverse |
+| 고1 | 15 유리함수와 무리함수 | m.h1.ri.ratgraph |
+| 고2 | 1 지수와 로그 | m.h2.exp.log |
 
 - 중2·중3 17개 단원은 T260(2026-12-17)에서 같은 방식으로 추가했다.
 - 고등 수학 단원(T303~, `docs/curriculum/h-math-sequence.md`)도 단원마다 한 노드에 4층을 두고 이 표에 한 줄씩 더한다.

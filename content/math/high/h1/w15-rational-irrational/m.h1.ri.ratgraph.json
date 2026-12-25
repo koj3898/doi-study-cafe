@@ -1,0 +1,666 @@
+{
+  "id": "m.h1.ri.ratgraph",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "change-relation",
+  "title": "유리함수의 그래프",
+  "summary": "유리함수 y = k/(x − p) + q (k ≠ 0) 의 그래프는 y = k/x 의 그래프를 x축 방향으로 p, y축 방향으로 q 만큼 평행이동한 것이다. 점근선은 두 직선 x = p, y = q 이고, 그래프는 두 점근선의 교점 (p, q) 에 대하여 대칭이다. y = (ax + b)/(cx + d) 꼴은 분자를 분모로 나누어 y = k/(x − p) + q 꼴로 바꾸어 그린다.",
+  "prerequisites": [
+    "m.h1.ri.ratexpr",
+    "m.h1.cir.transform",
+    "m.h1.func.inverse"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "y = k/x 의 그래프는 k > 0 이면 제1, 3사분면, k < 0 이면 제2, 4사분면에 있어. y = k/(x − p) + q 는 이것을 **x축 방향 p, y축 방향 q** 만큼 옮긴 것이고 **점근선은 x = p, y = q** 야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "y = 2/(x − 3) + 1 의 그래프의 점근선이 x = p, y = q 일 때 p + q 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "x − 3 이 0 이 되는 x = 3.",
+            "q = 1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -2,
+              "misconception": "hm-asym-sign"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "y = 3/x 의 그래프가 있는 사분면을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "제2사분면과 제4사분면",
+              "제1사분면과 제3사분면",
+              "제1사분면과 제2사분면"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "k = 3 > 0.",
+            "x, y 의 부호가 같아."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "y = −4/(x + 2) − 5 의 그래프의 두 점근선의 교점을 (p, q) 라 할 때 pq 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10,
+            "signed": true
+          },
+          "hints": [
+            "x + 2 = 0 에서 p = −2.",
+            "q = −5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -10,
+              "misconception": "hm-asym-sign"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "y = (ax + b)/(cx + d) 는 분자를 분모로 나눠 y = k/(x − p) + q 로 바꿔. 점근선은 **x = −d/c, y = a/c** 야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "y = (2x + 1)/(x − 1) 의 그래프의 점근선이 x = p, y = q 일 때 p + q 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "2x + 1 = 2(x − 1) + 3.",
+            "y = 3/(x − 1) + 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-asym-ratio"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "함수 y = (3x − 2)/(x + 1) 의 치역에 속하지 않는 실수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "y = −5/(x + 1) + 3.",
+            "점근선 y = 3 의 값은 나오지 않아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -2,
+              "misconception": "hm-asym-ratio"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "y = (2x + 5)/(x + 2) 의 그래프를 그리기 위해 식을 어떻게 바꾸고, 점근선을 어떻게 찾는지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "2x + 5 = 2(x + 2) + 1 로 나눴나요?",
+              "y = 1/(x + 2) + 2 로 바꿨나요?",
+              "점근선이 x = −2, y = 2 이고 y = 1/x 를 옮긴 그래프라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "x 가 한없이 커질 때 y 가 점근선 y = q 에 가까워지는 성질은 평균 비용, 농도처럼 '결국 가까워지는 값' 을 알려 줘."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "10 % 소금물 100 g 에 5 % 소금물 x g 을 섞은 농도는 y = (5x + 1000)/(x + 100) % 야. x 를 한없이 크게 하면 y 는 어떤 값에 가까워질까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "y = 500/(x + 100) + 5.",
+            "점근선 y = 5."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "물건 x 개를 만들 때 한 개당 비용은 y = (3000 + 500x)/x 원이야. 한 개당 비용이 800 원이 되려면 몇 개를 만들어야 할까?",
+          "answer": {
+            "kind": "number",
+            "value": 10,
+            "signed": true
+          },
+          "hints": [
+            "(3000 + 500x)/x = 800.",
+            "3000 = 300x."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "120 km 를 시속 x km 로 가는 데 걸리는 시간은 y = 120/x 시간이야. 걸리는 시간이 1.5 시간이 되는 속력은 시속 몇 km 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 80,
+            "signed": true
+          },
+          "hints": [
+            "120/x = 1.5.",
+            "x = 120 ÷ 1.5."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "지나는 점은 식에 넣고, 점근선은 p, q 로 읽어 계수를 정해. 정의역이 구간이면 그 구간에서 증가인지 감소인지 보고 양 끝값을 비교해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "y = k/(x − 2) + 3 의 그래프가 점 (4, 7) 을 지날 때 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "7 = k/2 + 3.",
+            "k/2 = 4."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "y = (ax + 1)/(x + b) 의 그래프의 점근선이 x = −2, y = 3 일 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "x = −b 가 점근선.",
+            "y = a 가 점근선."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "2 ≤ x ≤ 5 에서 y = 2/(x − 1) + 1 의 최댓값과 최솟값의 합은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              9,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "x > 1 에서 감소해.",
+            "최댓값 f(2) = 3, 최솟값 f(5) = 3/2."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "y = (2x + 3)/(x + 1) 의 그래프가 점 (a, b) 에 대하여 대칭일 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "y = 1/(x + 1) + 2.",
+            "대칭의 중심은 점근선의 교점 (−1, 2)."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "y = 2/(x − 1) + 3 의 그래프가 지나지 않는 사분면은 제몇 사분면일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "점근선의 교점 (1, 3).",
+            "x < 0 이면 y 는 1 과 3 사이.",
+            "y 절편 1, x 절편 1/3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "y = k/x 위의 점에서 두 축에 내린 수선과 두 축이 만드는 직사각형의 넓이는 늘 |k| 야. 그래프와 직선의 교점은 연립해서 이차방정식으로 풀어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "y = k/x (k > 0) 의 그래프 위의 점 P 에서 x축, y축에 내린 수선과 두 축으로 만든 직사각형의 넓이가 6 일 때 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "P(a, k/a).",
+            "넓이 a × k/a = k."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "y = (x + 3)/(x + 1) 의 그래프와 직선 y = x + 1 의 교점들의 x좌표의 곱은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "x + 3 = (x + 1)².",
+            "x² + x − 2 = 0, x ≠ −1."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **점근선과 계수**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "y = (ax + b)/(x + c) 의 그래프의 점근선이 x = 2, y = −1 이고 점 (3, 1) 을 지날 때 a + b + c 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "c = −2, a = −1.",
+              "(−3 + b)/(3 − 2) = 1.",
+              "b = 4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x = −c = 2, y = a = −1 에서 c = −2, a = −1. 점 (3, 1) 을 넣으면 (−3 + b)/1 = 1, b = 4. 합 **1**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "y = (kx + 3)/(x − 2) 의 그래프가 직선 y = x 에 대하여 대칭이 되도록 하는 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "그래프는 점근선 교점 (2, k) 에 대하여도 대칭.",
+              "y = x 에 대칭이면 역함수가 자기 자신.",
+              "점근선 교점이 y = x 위에 있어야 해."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "점근선 x = 2, y = k. y = x 에 대하여 대칭이면 두 점근선도 서로 바뀌어야 해서 k = **2**. 이때 역함수가 자기 자신이 돼."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "y = k/(x − 1) + 2 (k > 0) 의 그래프가 제3사분면을 지나도록 하는 정수 k 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "왼쪽 아래 가지는 x < 1, y < 2.",
+              "x = 0 일 때 y = −k + 2.",
+              "이 값이 음수여야 해."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "x < 0 에서 y 는 x = 0 일 때의 값 2 − k 보다 작아지지 않아. 2 − k < 0 이어야 제3사분면을 지나니 k > 2, 최솟값 **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **그래프와 직선**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "y = 2/x 의 그래프와 직선 y = −x + k 가 만나지 않도록 하는 정수 k 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5,
+              "signed": true
+            },
+            "hints": [
+              "2/x = −x + k 를 정리해.",
+              "x² − kx + 2 = 0.",
+              "판별식 k² − 8 < 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x² − kx + 2 = 0 이 실근을 갖지 않아야 해. k² < 8 에서 k = −2, −1, 0, 1, 2 의 **5**개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "2 ≤ x ≤ 4 에서 y = (x + 1)/(x − 1) 의 치역에 속하는 정수는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "y = 2/(x − 1) + 1.",
+              "감소하는 함수.",
+              "y 는 5/3 이상 3 이하."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "y = 2/(x − 1) + 1 은 감소해서 치역은 5/3 ≤ y ≤ 3. 정수 2, 3 의 **2**개."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "y = 4/x (x > 0) 의 그래프 위의 점 P 와 직선 x + y = 0 사이 거리의 최솟값의 제곱은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8,
+              "signed": true
+            },
+            "hints": [
+              "P(a, 4/a).",
+              "거리 (a + 4/a)/√2.",
+              "a + 4/a ≥ 4."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "P(a, 4/a) 와 x + y = 0 사이 거리는 (a + 4/a)/√2 ≥ 4/√2 = 2√2 (a = 2). 제곱 **8**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **대칭과 이동**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "y = 3/x 의 그래프를 x축 방향으로 a, y축 방향으로 b 만큼 평행이동하면 y = (2x − 1)/(x − 2) 의 그래프가 돼. a + b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "(2x − 1)/(x − 2) 를 나눠.",
+              "2 + 3/(x − 2).",
+              "a = 2, b = 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "y = (2x − 1)/(x − 2) = 3/(x − 2) + 2 라 a = 2, b = 2. 합 **4**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "y = (2x + 1)/(x − 1) 의 그래프 위의 두 점 P, Q 가 두 점근선의 교점에 대하여 대칭이고 P(2, 5) 일 때 Q 의 y좌표는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "점근선의 교점 (1, 2).",
+              "P 와 Q 의 가운데가 (1, 2).",
+              "Q(0, −1)."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "대칭의 중심 (1, 2) 가 PQ 의 중점이라 Q = (0, −1). y좌표 **−1**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "y = (ax + b)/(x + c) 의 그래프의 두 점근선의 교점이 (−3, 2) 이고 그래프가 원점을 지날 때, 이 함수에 x = 3 을 넣은 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "c = 3, a = 2.",
+              "원점을 지나니 b = 0.",
+              "6/6."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "c = 3, a = 2 이고 원점을 지나 b = 0. y = 2x/(x + 3) 에 x = 3 을 넣으면 **1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "y = 4/(x − 1) + 3 (x > 1) 의 그래프 위의 점 P 에서 두 점근선에 이르는 거리의 합의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "P(a, 4/(a − 1) + 3) 이라 하자.",
+              "두 거리는 a − 1 과 4/(a − 1).",
+              "산술평균과 기하평균의 관계."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "두 거리의 합은 (a − 1) + 4/(a − 1) ≥ 2√4 = 4 이고, a = 3 일 때 등호. 최솟값 **4**."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "f(x) = (x − 3)/(x + 1) 에 대하여 f¹ = f, fⁿ⁺¹ = f∘fⁿ 일 때 f¹⁰¹(2) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -5,
+              "signed": true
+            },
+            "hints": [
+              "f(f(x)) 를 직접 계산해.",
+              "(f∘f∘f)(x) = x.",
+              "101 = 3 × 33 + 2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "(f∘f)(x) = −(x + 3)/(x − 1), (f∘f∘f)(x) = x 라 3 번마다 제자리. 101 을 3 으로 나눈 나머지 2 라 f¹⁰¹(2) = (f∘f)(2) = **−5**."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "y = k/x (k > 0) 의 그래프와 직선 y = −x + 6 이 만나는 두 점 사이의 거리가 4√2 일 때 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5,
+              "signed": true
+            },
+            "hints": [
+              "k/x = −x + 6 에서 x² − 6x + k = 0.",
+              "두 근의 차 √(36 − 4k).",
+              "기울기 −1 인 직선 위 두 점 사이 거리는 √2 × (x좌표 차)."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "x² − 6x + k = 0 의 두 근의 차는 √(36 − 4k). 기울기가 −1 이라 거리는 √2 × √(36 − 4k) = 4√2, 36 − 4k = 16, k = **5**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "가까워지지만 닿지 않는 선",
+      "md": "점근선(漸近線)은 '점점 가까워지는 선' 이라는 뜻이야. y = 1/x 의 그래프는 x축에 한없이 가까워지지만 끝내 만나지 않아.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "쌍곡선 오려 붙이기",
+      "md": "모눈종이에 y = 4/x 를 그리고 그래프 위의 여러 점에서 두 축에 수선을 내려 직사각형을 만들어 봐. 넓이가 모두 같다는 것을 확인할 수 있을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-asym-sign",
+      "description": "점근선 x = p 의 부호를 x − p 의 p 부호 그대로 읽음",
+      "hint": "x − p = 0 이 되는 x 를 직접 구해 점근선을 정하게 한다."
+    },
+    {
+      "id": "hm-asym-ratio",
+      "description": "y = (ax + b)/(cx + d) 의 수평 점근선을 b/d 등으로 읽음",
+      "hint": "분자를 분모로 나누어 y = k/(x − p) + q 꼴로 바꾸게 한다."
+    }
+  ]
+}

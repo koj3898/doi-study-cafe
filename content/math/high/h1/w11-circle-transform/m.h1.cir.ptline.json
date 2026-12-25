@@ -1,0 +1,614 @@
+{
+  "id": "m.h1.cir.ptline",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "geometry-measurement",
+  "title": "점과 직선 사이의 거리",
+  "summary": "점 (x₁, y₁) 과 직선 ax + by + c = 0 사이의 거리 d 는 점에서 직선에 내린 수선의 길이이고 d = |ax₁ + by₁ + c| / √(a² + b²) 이다. 평행한 두 직선 사이의 거리는 한 직선 위의 점에서 다른 직선까지의 거리와 같다.",
+  "prerequisites": [
+    "m.h1.crd.line"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "점 (x₁, y₁) 과 직선 ax + by + c = 0 사이의 거리는 $d = \\frac{|ax_1 + by_1 + c|}{\\sqrt{a^2 + b^2}}$ 이야. 점에서 직선에 내린 **수선의 길이**지."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "점 (1, 2) 와 직선 $3x + 4y + 4 = 0$ 사이의 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "분자 |3 × 1 + 4 × 2 + 4| = 15.",
+            "분모 √(3² + 4²) = 5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 15,
+              "misconception": "hm-cir-norm"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "원점과 직선 $5x - 12y + 26 = 0$ 사이의 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "분자 |26|.",
+            "분모 √(25 + 144) = 13."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 26,
+              "misconception": "hm-cir-norm"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "점 (2, −1) 과 직선 $3x - 4y - 20 = 0$ 사이의 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "3 × 2 − 4 × (−1) − 20 = −10.",
+            "|−10| ÷ 5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -2,
+              "misconception": "hm-cir-abs"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "수선의 발을 일일이 구하지 않아도 공식으로 한 번에 구해. 거리는 음수가 될 수 없어서 분자에 **절댓값**이 있고, 직선의 계수 크기만큼 늘어난 값을 $\\sqrt{a^2 + b^2}$ 로 나눠 바로잡아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "점 (−1, 3) 과 직선 $6x + 8y - 8 = 0$ 사이의 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "−6 + 24 − 8 = 10.",
+            "√(36 + 64) = 10."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "hm-cir-norm"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "점 (a, 0) 과 직선 $3x + 4y - 2 = 0$ 사이의 거리가 2 이고 a > 0 일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "|3a − 2| ÷ 5 = 2.",
+            "3a − 2 = 10 또는 −10."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "점과 직선 사이의 거리 공식에서 분자에 절댓값을 붙이고 √(a² + b²) 로 나누는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "ax₁ + by₁ + c 는 점이 직선의 어느 쪽에 있느냐에 따라 음수도 된다고 했나요?",
+              "거리는 음수가 아니라서 절댓값을 붙인다고 했나요?",
+              "직선의 계수를 모두 2 배 해도 같은 직선이니 √(a² + b²) 로 나눠야 값이 같아진다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "곧은 도로, 담장, 항로를 직선으로 나타내면 한 지점에서 가장 가까운 거리를 공식으로 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "지도에서 직선 도로가 $3x + 4y - 12 = 0$이고 집이 (4, 5) 에 있어. 한 칸이 1 km 일 때 집에서 도로까지 가장 가까운 거리는 몇 km 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "|12 + 20 − 12| ÷ 5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20,
+              "misconception": "hm-cir-norm"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "등대가 원점에 있고, 배가 직선 $5x + 12y - 65 = 0$을 따라 지나가. 한 칸이 1 km 일 때 배가 등대에 가장 가까이 오는 거리는 몇 km 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "|−65| ÷ √(25 + 144)."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "가로등이 (1, 1) 에 있고 곧은 담장이 직선 $4x - 3y + 9 = 0$ 위에 있어. 한 칸이 1 m 일 때 가로등에서 담장까지 가장 가까운 거리는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "|4 − 3 + 9| = 10.",
+            "10 ÷ 5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "hm-cir-norm"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "평행한 두 직선 사이의 거리는 한 직선 위의 아무 점에서 다른 직선까지의 거리야. 거리가 주어지면 절댓값 방정식을 세워."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "평행한 두 직선 $3x + 4y - 2 = 0$, $3x + 4y + 8 = 0$ 사이의 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "첫째 직선 위의 점 (2, −1) 을 골라.",
+            "|6 − 4 + 8| ÷ 5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "hm-cir-norm"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "점 (1, 1) 과 직선 3x − 4y + 4k = 0 사이의 거리가 3 이고 k > 0 일 때 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "|3 − 4 + 4k| ÷ 5 = 3.",
+            "4k − 1 = 15."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "세 점 A(1, 2), B(5, 5), C(4, −1) 을 꼭짓점으로 하는 삼각형 ABC 의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              21,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "AB = 5, 직선 AB 는 3x − 4y + 5 = 0.",
+            "C 에서 직선 AB 까지 거리 21/5."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "원점과 직선 x + y − k = 0 사이의 거리가 √2 이고 k > 0 일 때 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "|−k| ÷ √2 = √2.",
+            "k = 2."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "fraction",
+          "prompt": "점 (3, 1) 과 직선 y = mx 사이의 거리가 1 이고 m ≠ 0 일 때 m 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              4
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "mx − y = 0 으로 바꿔.",
+            "|3m − 1| = √(m² + 1) 의 양변을 제곱해."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "거리를 문자로 나타내면 이차식이 나와. 완전제곱식으로 최솟값을 구하거나, 거리가 가장 큰 직선의 방향을 생각해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "포물선 y = x² 위의 점 (t, t²) 과 직선 2x − y − 3 = 0 사이의 거리의 최솟값을 d 라 할 때 5d² 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "거리는 |2t − t² − 3| ÷ √5 = (t² − 2t + 3) ÷ √5.",
+            "t = 1 일 때 2 ÷ √5."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "점 (2, 1) 을 지나는 직선 중 원점에서의 거리가 가장 큰 직선의 기울기는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "원점에서 가장 먼 직선은 원점과 (2, 1) 을 잇는 선분에 수직이야.",
+            "그 선분의 기울기 1/2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **공식으로 거리 구하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "점 (3, −2) 와 직선 $4x + 3y + 9 = 0$ 사이의 거리는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "공식 |ax₁ + by₁ + c| ÷ √(a² + b²) 에 넣어.",
+              "분모 √(16 + 9) = 5.",
+              "|12 − 6 + 9| ÷ 5."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "|4 × 3 + 3 × (−2) + 9| ÷ √(16 + 9) = 15 ÷ 5 = **3**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "평행한 두 직선 $5x + 12y + 1 = 0$, $5x + 12y - 25 = 0$ 사이의 거리는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "한 직선 위의 점을 하나 골라.",
+              "첫째 직선에서 y = 0 일 때 x = −1/5.",
+              "|−1 − 25| ÷ 13."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "첫째 직선 위의 점 (−1/5, 0) 에서 둘째 직선까지 |−1 − 25| ÷ 13 = **2**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "점 (0, 5) 와 직선 $3x - 4y = 0$ 사이의 거리는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "공식에 (0, 5) 를 넣어.",
+              "분모 √(9 + 16) = 5.",
+              "|0 − 20| ÷ 5."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "|3 × 0 − 4 × 5| ÷ 5 = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **거리로 조건 세우기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "점 (1, 1) 과 직선 3x + 4y + k = 0 사이의 거리가 2 일 때 가능한 k 의 값의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -14,
+              "signed": true
+            },
+            "hints": [
+              "거리 공식으로 식을 세워.",
+              "|3 + 4 + k| ÷ 5 = 2.",
+              "7 + k = 10 또는 −10."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "|7 + k| ÷ 5 = 2 에서 k = 3 또는 −17. 합 **−14**."
+          },
+          {
+            "id": "g2-2",
+            "type": "fraction",
+            "prompt": "세 점 O(0, 0), A(3, 4), B(4, −3) 을 꼭짓점으로 하는 삼각형 OAB 의 넓이는 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                25,
+                2
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "밑변 OA 와 높이를 구해.",
+              "직선 OA 는 4x − 3y = 0.",
+              "B 에서 직선 OA 까지 거리 5."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "OA = 5, 직선 OA 는 4x − 3y = 0. B 까지 거리 |16 + 9| ÷ 5 = 5. 넓이 5 × 5 ÷ 2 = **25/2**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "점 (3, 1) 과 직선 y = x + k 사이의 거리가 √2 일 때 가능한 k 의 값의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -4,
+              "signed": true
+            },
+            "hints": [
+              "y = x + k 를 x − y + k = 0 으로 바꿔.",
+              "|3 − 1 + k| ÷ √2 = √2.",
+              "|2 + k| = 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x − y + k = 0 까지 거리 |3 − 1 + k| ÷ √2 = √2 에서 |2 + k| = 2, k = 0 또는 −4. 합 **−4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **거리로 도형 풀기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "fraction",
+            "prompt": "점 P 가 직선 3x + 4y = 12 위를 움직일 때 선분 OP 의 길이의 최솟값은 얼마일까? (O 는 원점)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                12,
+                5
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "OP 가 가장 짧은 때를 생각해.",
+              "OP 가 직선에 수직일 때.",
+              "원점에서 직선까지 거리."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "OP 가 가장 짧을 때는 OP 가 직선에 수직일 때야. |−12| ÷ 5 = **12/5**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "직선 x + y = 2 위의 점 중에서 직선 x − y + 4 = 0 까지의 거리가 2√2 인 점들의 x좌표의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -2,
+              "signed": true
+            },
+            "hints": [
+              "점을 (t, 2 − t) 로 둬.",
+              "거리 |2t + 2| ÷ √2.",
+              "|2t + 2| = 4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "점 (t, 2 − t) 까지 거리 |t − (2 − t) + 4| ÷ √2 = |2t + 2| ÷ √2 = 2√2 에서 t = 1 또는 −3. 합 **−2**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "x축, y축, 직선 3x + 4y = 12 로 둘러싸인 삼각형의 세 변에 모두 접하는 원의 반지름은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "원의 중심을 (r, r) 로 둬.",
+              "중심에서 직선까지 거리도 r.",
+              "|7r − 12| ÷ 5 = r.",
+              "중심이 삼각형 안에 있으니 3r + 4r < 12, 곧 (12 − 7r) ÷ 5 = r."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "원의 중심을 (r, r) 로 두면 직선까지 거리도 r. 중심이 삼각형 안에 있어 3r + 4r < 12 이므로 (12 − 7r) ÷ 5 = r 에서 r = **1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "지도 앱의 가장 가까운 길",
+      "md": "지도 앱이 '도로까지 120 m'라고 알려 줄 때, 내 위치에서 도로에 내린 수선의 길이를 계산하는 것과 같은 원리를 써.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "점 세 개, 같은 거리",
+      "md": "모눈종이에 직선 하나를 긋고, 그 직선에서 거리가 2 인 격자점을 찾아 봐. 찾은 점들은 어떤 모양으로 늘어설까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-cir-norm",
+      "description": "점과 직선 사이 거리에서 √(a² + b²) 로 나누지 않음",
+      "hint": "직선의 식을 2 배 해도 같은 직선임을 보여 주고, 나누는 까닭을 확인하게 한다."
+    },
+    {
+      "id": "hm-cir-abs",
+      "description": "거리 공식의 절댓값을 빼거나 절댓값 방정식의 다른 경우를 놓침",
+      "hint": "거리는 0 이상이고, 절댓값 방정식은 두 경우로 나눠 조건을 확인하게 한다."
+    }
+  ]
+}
