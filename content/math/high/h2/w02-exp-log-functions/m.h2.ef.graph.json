@@ -1,0 +1,600 @@
+{
+  "id": "m.h2.ef.graph",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "change-relation",
+  "title": "지수함수와 로그함수의 그래프",
+  "summary": "a > 0, a ≠ 1 일 때 y = aˣ 을 지수함수, y = log_a x 를 로그함수라 한다. y = aˣ 의 정의역은 실수 전체, 치역은 양수 전체이고 점 (0, 1) 을 지나며 x축이 점근선이다. y = log_a x 는 y = aˣ 의 역함수로, 정의역은 양수 전체이고 점 (1, 0) 을 지나며 y축이 점근선이다. 두 함수 모두 a > 1 이면 증가하고 0 < a < 1 이면 감소하며, 두 그래프는 직선 y = x 에 대하여 대칭이다.",
+  "prerequisites": [
+    "m.h2.exp.log",
+    "m.h1.func.inverse"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "y = aˣ 은 **(0, 1)** 을 지나고 **x축이 점근선**, y = log_a x 는 **(1, 0)** 을 지나고 **y축이 점근선**이야. a > 1 이면 증가, 0 < a < 1 이면 감소해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "y = 2ˣ + 3 의 그래프의 점근선이 직선 y = k 일 때 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "y = 2ˣ 의 점근선은 y = 0.",
+            "y축 방향으로 3 만큼 옮겼어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-expg-asym"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "함수 y = (1/2)ˣ 에 대한 설명으로 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "그래프가 점 (1, 0) 을 지난다",
+              "치역은 실수 전체이다",
+              "x 가 커지면 y 는 작아진다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "밑이 1 보다 작아.",
+            "x = 0 이면 y = 1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-expg-asym"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "함수 y = log₃ (x − 2) 의 정의역이 {x | x > a} 일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "진수 x − 2 > 0."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -2,
+              "misconception": "hm-expg-shift"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "y = a^(x − p) + q, y = log_a (x − p) + q 는 기본 그래프를 **x축 방향 p, y축 방향 q** 만큼 옮긴 거야. y = aˣ 과 y = log_a x 는 **역함수**라 y = x 에 대하여 대칭이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "y = 2^(x − 1) + 3 의 그래프가 점 (1, b) 를 지날 때 b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "2⁰ + 3."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "y = log₂ x 의 그래프를 x축 방향으로 3, y축 방향으로 −1 만큼 평행이동한 그래프의 점근선이 x = a, x절편이 b 일 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "y = log₂ (x − 3) − 1.",
+            "점근선 x = 3.",
+            "log₂ (x − 3) = 1 에서 x = 5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "hm-expg-shift"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "y = 2ˣ 의 그래프와 y = log₂ x 의 그래프가 직선 y = x 에 대하여 대칭인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "y = log₂ x 는 y = 2ˣ 의 역함수라고 했나요?",
+              "점 (a, b) 가 y = 2ˣ 위에 있으면 (b, a) 가 y = log₂ x 위에 있다고 했나요?",
+              "역함수의 그래프는 y = x 에 대하여 대칭이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "일정한 시간마다 같은 비율로 늘거나 줄어드는 양은 지수함수로 나타나."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "세균 수가 f(t) = 100 × 2^(t/3) 마리 (t 는 시간) 일 때 9 시간 뒤 세균은 몇 마리일까?",
+          "answer": {
+            "kind": "number",
+            "value": 800,
+            "signed": true
+          },
+          "hints": [
+            "2³ = 8."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "방사성 물질의 양이 m(t) = 64 × (1/2)^(t/5) g (t 는 년) 일 때 15 년 뒤에는 몇 g 이 남을까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "(1/2)³ = 1/8."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "원금 1000 만 원이 S(t) = 1000 × 2^(t/10) 만 원 (t 는 년) 으로 불어날 때 30 년 뒤에는 몇 만 원일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8000,
+            "signed": true
+          },
+          "hints": [
+            "2³ = 8."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "지수·로그함수는 **증가인지 감소인지** 보고 구간의 양 끝에서 최대·최소를 찾아. 지수나 진수가 식이면 그 식의 범위부터 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "−1 ≤ x ≤ 3 에서 y = 2ˣ 의 최댓값과 최솟값의 합은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              17,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "증가하는 함수.",
+            "최댓값 2³, 최솟값 2⁻¹."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "1 ≤ x ≤ 7 에서 y = log₂ (x + 1) 의 최댓값과 최솟값의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "증가하는 함수.",
+            "log₂ 8 + log₂ 2."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "함수 y = 3^(x² − 2x) 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              3
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "지수 x² − 2x 의 최솟값 −1.",
+            "밑이 1 보다 커서 지수가 작을수록 작아."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "0 < x < 8 에서 y = log₂ x + log₂ (8 − x) 의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "log₂ x(8 − x).",
+            "x(8 − x) 의 최댓값 16."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "세 수 √2, ³√3, log₂ 3 중 가장 큰 수를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "log₂ 3",
+              "√2",
+              "³√3"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "√2 와 ³√3 은 6제곱해서 비교: 8 < 9.",
+            "log₂ 3 > log₂ 2√2 = 3/2.",
+            "³√3 < 3/2 인지 확인해 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "y = aˣ 위의 점 (p, q) 와 y = log_a x 위의 점 (q, p) 는 서로 대칭이야. 대칭이동·평행이동을 차례로 식에 반영해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "y = 2ˣ 의 그래프 위의 점 A(a, 4) 와 y = log₂ x 의 그래프 위의 점 B(4, b) 에 대하여 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "2ᵃ = 4.",
+            "b = log₂ 4."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "y = 3ˣ 의 그래프를 직선 y = x 에 대하여 대칭이동한 뒤 x축 방향으로 2 만큼 평행이동한 그래프의 식에 x = 11 을 넣은 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "대칭이동: y = log₃ x.",
+            "평행이동: y = log₃ (x − 2).",
+            "log₃ 9."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **그래프와 도형**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "y = 2ˣ, y = 2⁻ˣ 의 그래프와 직선 y = 4 가 만나는 두 점과 두 그래프의 교점을 꼭짓점으로 하는 삼각형의 넓이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6,
+              "signed": true
+            },
+            "hints": [
+              "두 그래프의 교점 (0, 1).",
+              "직선 y = 4 와 만나는 점 (2, 4), (−2, 4).",
+              "밑변 4, 높이 3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "세 꼭짓점 (0, 1), (2, 4), (−2, 4). 밑변 4, 높이 3 이라 넓이 **6**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "y = log₂ x 의 그래프 위의 두 점 A(2, 1), B(8, 3) 과 점 C(8, 0) 으로 만든 삼각형 ABC 의 넓이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9,
+              "signed": true
+            },
+            "hints": [
+              "BC 는 세로 길이 3.",
+              "A 에서 직선 x = 8 까지 거리 6.",
+              "(1/2) × 3 × 6."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "밑변 BC = 3, 높이 8 − 2 = 6 이라 넓이 **9**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "직선 x = t 가 y = 4ˣ, y = 2ˣ 의 그래프와 만나는 두 점 사이의 거리가 12 일 때 t 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "4ᵗ − 2ᵗ = 12.",
+              "2ᵗ = s 로 놓으면 s² − s − 12 = 0.",
+              "s = 4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2ᵗ = s (s > 0) 으로 놓으면 s² − s − 12 = 0, s = 4. t = **2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **치환으로 최대·최소**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "0 ≤ x ≤ 2 에서 y = 4ˣ − 2^(x + 2) + 5 의 최댓값과 최솟값의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6,
+              "signed": true
+            },
+            "hints": [
+              "2ˣ = s 로 놓으면 1 ≤ s ≤ 4.",
+              "y = s² − 4s + 5.",
+              "최솟값 1 (s = 2), 최댓값 5 (s = 4)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2ˣ = s (1 ≤ s ≤ 4) 면 y = (s − 2)² + 1. 최솟값 1, 최댓값 5, 합 **6**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "1 ≤ x ≤ 16 에서 y = (log₂ x)² − 4 log₂ x + 3 의 최댓값과 최솟값의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "log₂ x = s 로 놓으면 0 ≤ s ≤ 4.",
+              "y = (s − 2)² − 1.",
+              "최솟값 −1, 최댓값 3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "s = log₂ x (0 ≤ s ≤ 4) 면 y = (s − 2)² − 1. 최솟값 −1, 최댓값 3, 합 **2**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "x > 1 일 때 log₂ x + log_x 16 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "log_x 16 = 4/log₂ x.",
+              "log₂ x = s > 0.",
+              "s + 4/s ≥ 4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "s = log₂ x > 0 이면 식은 s + 4/s ≥ 2√4 = 4, 등호는 s = 2 (x = 4). 최솟값 **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **역함수와 교점**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "f(x) = 2ˣ + 1 의 역함수를 g 라 할 때 g(9) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "g(9) = a 이면 f(a) = 9.",
+              "2ᵃ = 8.",
+              "a = 3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "f(a) = 9 에서 2ᵃ = 8, a = **3**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "y = (√2)ˣ 과 y = log_√2 x 의 그래프의 교점은 모두 직선 y = x 위에 있어. 교점들의 x좌표의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6,
+              "signed": true
+            },
+            "hints": [
+              "(√2)ˣ = x 를 풀어.",
+              "x = 2 이면 2, x = 4 이면 4.",
+              "두 점 (2, 2), (4, 4)."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "(√2)ˣ = x 에서 x = 2 와 x = 4 가 맞아(그래프는 이 두 점에서만 만나). 합 **6**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "y = 2ˣ − 1 의 그래프와 그 역함수의 그래프는 모두 몇 개의 점에서 만날까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "증가하는 함수라 교점은 y = x 위.",
+              "2ˣ − 1 = x.",
+              "x = 0, 1."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "증가하는 함수와 그 역함수의 교점은 y = x 위. 2ˣ − 1 = x 의 해 x = 0, 1 (아래로 볼록한 곡선과 직선은 많아야 두 점) 이라 **2**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "오일러와 지수함수",
+      "md": "18세기 오일러는 지수함수와 로그함수를 서로의 역함수로 정리하고, 특별한 수 e 를 밑으로 하는 지수함수를 깊이 연구했어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "반으로 접은 종이",
+      "md": "종이를 반으로 접을 때마다 넓이는 반이 돼. 접은 횟수 x 와 넓이 y 의 관계를 그래프로 그리면 어떤 모양일까? y 가 0 이 될 수 있을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-expg-asym",
+      "description": "지수함수 그래프의 점근선이나 지나는 점을 로그함수와 섞음",
+      "hint": "y = aˣ 은 (0, 1), x축이 점근선이고 y = log_a x 는 (1, 0), y축이 점근선임을 비교하게 한다."
+    },
+    {
+      "id": "hm-expg-shift",
+      "description": "평행이동 방향이나 진수 조건의 부호를 거꾸로 읽음",
+      "hint": "x − p 꼴에서 진수나 지수가 0 이 되는 x 로 이동량을 확인하게 한다."
+    }
+  ]
+}

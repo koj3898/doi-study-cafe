@@ -1,0 +1,580 @@
+{
+  "id": "m.h2.ef.common",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "number-operation",
+  "title": "상용로그",
+  "summary": "10 을 밑으로 하는 로그를 상용로그라 하고 밑을 생략하여 log N 으로 쓴다. log N = n + α (n 은 정수, 0 ≤ α < 1) 로 나타낼 때 N ≥ 1 이면 N 의 정수 부분은 n + 1 자리이고, 0 < N < 1 이면 N 은 소수 −n 째 자리에서 처음으로 0 이 아닌 숫자가 나타난다. 상용로그표나 주어진 값을 이용하여 큰 수의 자릿수, 처음 숫자, 늘거나 줄어드는 양이 일정한 값에 이르는 시간을 구할 수 있다.",
+  "prerequisites": [
+    "m.h2.exp.log"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "밑이 10 인 로그가 **상용로그** log N 이야. **log 10ⁿ = n** 이라 10 의 거듭제곱은 바로 계산돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "log 1000 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "1000 = 10³."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "log 0.01 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "0.01 = 10⁻².",
+            "10 을 −2 번 곱한 셈."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "hm-clog-sign"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "log 2 = 0.3010 일 때 log 200 = a + 0.3010 이야. a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "200 = 2 × 10².",
+            "log 2 + log 10²."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "log N 의 **정수 부분이 n** 이면 N ≥ 1 일 때 **n + 1 자리 수**야. 0 < N < 1 이면 log N = −m + α 로 쓸 때 소수 **m 째 자리**에서 처음 0 이 아닌 숫자가 나와."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "log 2 = 0.3010 일 때 2²⁰ 은 몇 자리 수일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "log 2²⁰ = 20 × 0.3010 = 6.02.",
+            "정수 부분 6."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "hm-clog-digit"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "log 2 = 0.3010 일 때 (1/2)¹⁰ 은 소수 몇째 자리에서 처음으로 0 이 아닌 숫자가 나올까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "log (1/2)¹⁰ = −3.010.",
+            "−4 + 0.990 으로 써."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "hm-clog-digit"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "log N 의 정수 부분이 2 일 때 N 이 세 자리 수인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "2 ≤ log N < 3 이라고 했나요?",
+              "그래서 10² ≤ N < 10³ 이라고 했나요?",
+              "100 이상 1000 미만이라 세 자리 수라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "별의 밝기, 소리의 세기, 인구 증가처럼 크기 차이가 큰 양은 상용로그로 비교해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "별의 등급이 m 만큼 차이 나면 밝기는 10^(0.4m) 배 차이 나. 등급이 10 차이 나는 두 별의 밝기는 몇 배 차이일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10000,
+            "signed": true
+          },
+          "hints": [
+            "0.4 × 10 = 4.",
+            "10⁴."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "소리의 크기가 10 dB 커질 때마다 세기는 10 배가 돼. 60 dB 소리와 90 dB 소리의 세기는 몇 배 차이일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1000,
+            "signed": true
+          },
+          "hints": [
+            "30 dB 차이.",
+            "10³."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "인구가 해마다 2 % 씩 늘면 몇 년 뒤 처음의 2 배가 될까? (log 1.02 = 0.0086, log 2 = 0.3010 으로 계산해.)",
+          "answer": {
+            "kind": "number",
+            "value": 35,
+            "signed": true
+          },
+          "hints": [
+            "1.02ⁿ = 2.",
+            "n = 0.3010 ÷ 0.0086."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "aⁿ 이 몇 자리인지는 **n log a 의 정수 부분 + 1**, 몇 째 자리에서 처음 0 이 아닌지는 음수 로그를 **정수 + 0 이상 1 미만** 으로 나눠 읽어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "log 3 = 0.4771 일 때 3³⁰ 은 몇 자리 수일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15,
+            "signed": true
+          },
+          "hints": [
+            "30 × 0.4771 = 14.313.",
+            "정수 부분 14."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 14,
+              "misconception": "hm-clog-digit"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "log 2 = 0.3010, log 3 = 0.4771 일 때 6¹⁰ 은 몇 자리 수일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "log 6 = log 2 + log 3 = 0.7781.",
+            "10 × 0.7781 = 7.781."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "log x 의 정수 부분이 2 인 자연수 x 는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 900,
+            "signed": true
+          },
+          "hints": [
+            "2 ≤ log x < 3.",
+            "100 ≤ x < 1000."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "10 < x < 100 이고 log x 와 log x³ 의 소수 부분이 같을 때 x² 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1000,
+            "signed": true
+          },
+          "hints": [
+            "log x³ − log x = 2 log x 가 정수.",
+            "1 < log x < 2 라 2 log x = 3."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "log 2 = 0.3010 일 때 2ⁿ 이 열 자리 수가 되는 자연수 n 은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "9 ≤ 0.3010n < 10.",
+            "n = 30, 31, 32, 33."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "처음 숫자는 소수 부분으로 정해져. log N 의 소수 부분이 log 2 이상 log 3 미만이면 처음 숫자는 2 야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "log 3 = 0.4771 일 때 (1/3)²⁰ 은 소수 몇째 자리에서 처음으로 0 이 아닌 숫자가 나올까?",
+          "answer": {
+            "kind": "number",
+            "value": 10,
+            "signed": true
+          },
+          "hints": [
+            "log (1/3)²⁰ = −9.542.",
+            "−10 + 0.458."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "log N 의 정수 부분이 3 이고 소수 부분이 log 2 일 때 N 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2000,
+            "signed": true
+          },
+          "hints": [
+            "log N = 3 + log 2.",
+            "N = 10³ × 2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **자릿수와 처음 숫자**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "log 2 = 0.3010 일 때 2¹⁰⁰ 의 가장 높은 자리의 숫자는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "log 2¹⁰⁰ = 30.10.",
+              "소수 부분 0.10.",
+              "0 ≤ 0.10 < log 2."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "log 2¹⁰⁰ = 30.10 이고 소수 부분 0.10 은 log 1 = 0 이상 log 2 = 0.3010 미만이라 가장 높은 자리 숫자는 **1**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "log 3 = 0.4771 일 때 3⁵⁰ 은 몇 자리 수일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24,
+              "signed": true
+            },
+            "hints": [
+              "50 × 0.4771.",
+              "23.855.",
+              "정수 부분 + 1."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "log 3⁵⁰ = 23.855 라 정수 부분 23, **24** 자리."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "1 < x < 100 인 x 에 대하여 log x 의 정수 부분과 소수 부분이 이차방정식 3t² − 4t + 1 = 0 의 두 근일 때 x³ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10000,
+              "signed": true
+            },
+            "hints": [
+              "두 근은 1 과 1/3.",
+              "정수 부분 1, 소수 부분 1/3.",
+              "log x = 4/3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "두 근 1, 1/3 중 정수 부분 1, 소수 부분 1/3 이라 log x = 4/3. x³ = 10⁴ = **10000**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **자릿수 세기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "log 2 = 0.3010 일 때 2ⁿ 이 서른 자리 수가 되는 자연수 n 은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "29 ≤ 0.3010n < 30.",
+              "96.3… ≤ n < 99.6….",
+              "n = 97, 98, 99."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "29 ≤ 0.3010n < 30 에서 96.3… ≤ n < 99.6… 이라 n = 97, 98, 99 의 **3**개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "log 2 = 0.3010 일 때 5²⁰ 은 몇 자리 수일까?",
+            "answer": {
+              "kind": "number",
+              "value": 14,
+              "signed": true
+            },
+            "hints": [
+              "log 5 = 1 − log 2.",
+              "0.6990 × 20.",
+              "13.98."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "log 5 = 0.6990, 20 × 0.6990 = 13.98 이라 **14** 자리."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "2¹⁰ × 5¹² 은 몇 자리 수일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12,
+              "signed": true
+            },
+            "hints": [
+              "2¹⁰ × 5¹⁰ = 10¹⁰.",
+              "남은 5² = 25.",
+              "25 × 10¹⁰."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "2¹⁰ × 5¹² = 25 × 10¹⁰ 이라 **12** 자리."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **늘고 주는 양**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "1 시간마다 3 배로 늘어나는 세균이 처음의 1억 배보다 많아지는 데 걸리는 최소 시간은 몇 시간일까? (log 3 = 0.4771)",
+            "answer": {
+              "kind": "number",
+              "value": 17,
+              "signed": true
+            },
+            "hints": [
+              "3ⁿ > 10⁸.",
+              "0.4771n > 8.",
+              "n > 16.7…."
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "n log 3 > 8 에서 n > 16.7… 이라 최소 **17** 시간."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "한 시간마다 약효가 30 % 씩 줄어들 때 처음의 10 % 이하가 되는 데 걸리는 최소 시간은 몇 시간일까? (log 7 = 0.8451)",
+            "answer": {
+              "kind": "number",
+              "value": 7,
+              "signed": true
+            },
+            "hints": [
+              "0.7ⁿ ≤ 0.1.",
+              "log 0.7 = −0.1549.",
+              "n ≥ 6.45…."
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "n log 0.7 ≤ −1 에서 −0.1549n ≤ −1, n ≥ 6.45… 이라 **7** 시간."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "유리판 한 장을 지날 때마다 빛의 세기가 10 % 씩 줄어. 처음의 절반 이하가 되려면 유리판이 최소 몇 장 필요할까? (log 2 = 0.3010, log 3 = 0.4771)",
+            "answer": {
+              "kind": "number",
+              "value": 7,
+              "signed": true
+            },
+            "hints": [
+              "0.9ⁿ ≤ 1/2.",
+              "log 0.9 = 2 log 3 − 1 = −0.0458.",
+              "n ≥ 6.5…."
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "−0.0458n ≤ −0.3010 에서 n ≥ 6.57… 이라 **7** 장."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "브리그스의 상용로그표",
+      "md": "네이피어의 로그를 본 브리그스는 밑을 10 으로 바꾸면 계산이 훨씬 편하다고 제안했어. 그가 만든 상용로그표는 계산기가 나오기 전까지 300 년 넘게 쓰였어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "2 의 거듭제곱의 첫 숫자",
+      "md": "2¹, 2², 2³, … 의 가장 높은 자리 숫자를 써 보면 1 이 가장 자주 나와. log 2 = 0.3010 을 써서 그 까닭을 짐작해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-clog-sign",
+      "description": "0 과 1 사이 수의 상용로그를 양수로 계산함",
+      "hint": "0.01 = 10⁻² 처럼 10 의 거듭제곱으로 바꿔 지수를 읽게 한다."
+    },
+    {
+      "id": "hm-clog-digit",
+      "description": "자릿수를 정수 부분 그대로 쓰거나 소수 자리를 하나 적게 셈",
+      "hint": "10ⁿ ≤ N < 10ⁿ⁺¹ 이면 n + 1 자리임을 예로 확인하게 한다."
+    }
+  ]
+}
