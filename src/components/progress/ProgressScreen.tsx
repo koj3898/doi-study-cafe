@@ -157,6 +157,17 @@ function NodeSheet({ node, readOnly, onClose }: { node: MapNode; readOnly: boole
   );
 }
 
+/** 5칸 막대: 지금 몇 단계인지 (T411) */
+function LevelDots({ rank }: { rank: number }) {
+  return (
+    <span className="flex gap-1" role="img" aria-label={rank === 0 ? "아직 단계 없음" : `5단계 중 ${rank}단계`}>
+      {[1, 2, 3, 4, 5].map((i) => (
+        <span key={i} className={`h-3 w-5 rounded-full ${i <= rank ? "bg-brand" : "bg-line"}`} />
+      ))}
+    </span>
+  );
+}
+
 export function ProgressScreen({ view, together = false }: { view: ProgressView; together?: boolean }) {
   // 연 개념은 id 만 기억하고 그림은 늘 지금 받은 view 에서 찾는다 (T339).
   // 노드 객체를 그대로 기억하면, 학습을 마치고 돌아왔을 때 예전 숙달도·잠금이 그대로 보인다.
@@ -195,13 +206,23 @@ export function ProgressScreen({ view, together = false }: { view: ProgressView;
 
       {view.levels.length > 0 && (
         <section className="flex flex-col gap-4 rounded-[var(--radius-card)] border border-line bg-white p-6" aria-label="학습 레벨">
-          <h2 className="text-2xl font-bold">📈 나의 학습 레벨</h2>
-          <ul className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h2 className="text-2xl font-bold">📈 나의 학습 레벨</h2>
+            {/* 아래 개념 지도에서 고른 과목·학교급의 레벨이다 (T411) */}
+            <p className="text-lg text-ink-soft">{view.levelScope}</p>
+          </div>
+          <ul className="flex flex-col gap-3">
             {view.levels.map((l) => (
-              <li key={l.domain} className={`flex min-h-12 items-center gap-2 rounded-full border-2 px-4 text-lg ${l.domain === "all" ? "border-brand font-bold" : "border-line"}`}>
-                <span className="text-ink-soft">{l.name}</span>
-                <span aria-hidden="true">{l.emoji}</span>
-                {l.levelName}
+              <li
+                key={l.domain}
+                className={`flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border-2 px-4 py-2 text-lg ${l.domain === "all" ? "border-brand font-bold" : "border-line"}`}
+              >
+                <span className="min-w-28 text-ink-soft">{l.name}</span>
+                <LevelDots rank={l.rank} />
+                <span>
+                  <span aria-hidden="true">{l.emoji}</span> {l.step ? `${l.step} ` : ""}
+                  {l.levelName}
+                </span>
               </li>
             ))}
           </ul>
@@ -211,6 +232,22 @@ export function ProgressScreen({ view, together = false }: { view: ProgressView;
               <ListenButton text={view.levels[0].goal} />
             </div>
           )}
+          <details className="rounded-2xl bg-paper px-4">
+            <summary className="flex min-h-12 cursor-pointer items-center text-lg font-semibold">📖 단계 뜻 보기</summary>
+            <ol className="flex flex-col gap-2 pb-4" aria-label="학습 레벨 단계 뜻">
+              {view.levelGuide.map((g) => (
+                <li key={g.step} className="flex items-start gap-2 text-lg">
+                  <span aria-hidden="true">{g.emoji}</span>
+                  <span>
+                    <b>
+                      {g.step} {g.name}
+                    </b>{" "}
+                    <span className="text-ink-soft">{g.meaning}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </details>
         </section>
       )}
 
@@ -219,10 +256,11 @@ export function ProgressScreen({ view, together = false }: { view: ProgressView;
           <h2 className="text-2xl font-bold">이번 주</h2>
           <ListenButton text={view.week.message} />
         </div>
-        <ol className="flex gap-3" aria-label={`이번 주 ${view.week.studiedDays}일 공부`}>
+        {/* 7칸이 카드 폭을 나눠 쓴다: 휴대폰에서도 일요일이 카드 밖으로 나가지 않게 (T411) */}
+        <ol className="grid max-w-md grid-cols-7 gap-1 sm:gap-3" aria-label={`이번 주 ${view.week.studiedDays}일 공부`}>
           {view.week.days.map((d, i) => (
-            <li key={DAYS[i]} className="flex flex-col items-center gap-1 text-lg">
-              <span aria-hidden="true" className={`flex size-11 items-center justify-center rounded-full text-xl ${d ? "bg-success text-white" : "bg-line"}`}>
+            <li key={DAYS[i]} className="flex min-w-0 flex-col items-center gap-1 text-lg">
+              <span aria-hidden="true" className={`flex aspect-square w-full max-w-11 items-center justify-center rounded-full text-xl ${d ? "bg-success text-white" : "bg-line"}`}>
                 {d ? "✓" : ""}
               </span>
               {DAYS[i]}
@@ -290,7 +328,11 @@ export function ProgressScreen({ view, together = false }: { view: ProgressView;
 
       {view.thinking.length > 0 && (
         <section className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-line bg-white p-6" aria-label="생각 힘">
-          <h2 className="text-2xl font-bold">🧠 생각 힘</h2>
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h2 className="text-2xl font-bold">🧠 생각 힘</h2>
+            {/* 학습 레벨과 같이, 개념 지도에서 고른 과목·학교급만 센다 (T411) */}
+            <p className="text-lg text-ink-soft">{view.levelScope}</p>
+          </div>
           <p className="text-lg text-ink-soft">영재 심화에서 도전한 문제를 주제별로 모았어.</p>
           <ul className="flex flex-col gap-3">
             {view.thinking.map((t) => (

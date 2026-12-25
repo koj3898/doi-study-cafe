@@ -14,6 +14,9 @@ export const ASSESS_CONFIG = {
   l1MasteredRatioBelow: 0.5,
   /** L3·L4: 익힌 노드 중 이 비율 이상 */
   upperRatio: 0.5,
+  /** L3 이상: 그 범위에서 익힌 노드가 이만큼 이상일 때만 (개념 한두 개로 높은 단계가 붙지 않게, T411).
+   *  익힌 노드가 이만큼 있으면 최근 30일 문제가 적어도 알아보는 중으로 돌아가지 않는다 */
+  upperMinMastered: 3,
   /** L5: 🏔️ 3층 통과 노드 수와 단원 도전 해결 수 */
   l5Tier3Nodes: 3,
   l5Challenges: 1,

@@ -16,12 +16,14 @@ export type AssessInput = {
   challenges?: { id: string; nodes: string[] }[];
   now: Date;
   override?: LevelOverride;
+  /** 판정할 영역 (기본: 전체 + 수학 4영역). 콘텐츠가 없는 영역은 빠진다 */
+  domains?: readonly DomainKey[];
 };
 
 /** 전체 + 콘텐츠가 있는 영역마다 학습 레벨 */
 export function assessChild(input: AssessInput): DomainAssessment[] {
   const present = new Set(input.nodes.map((n) => n.domain));
-  return DOMAIN_KEYS.filter((d) => d === "all" || present.has(d)).map((domain) => {
+  return (input.domains ?? DOMAIN_KEYS).filter((d) => d === "all" || present.has(d)).map((domain) => {
     const metrics = computeMetrics({ ...input, domain });
     const judged = effectiveLevel(judgeLevel(metrics), input.override?.[domain]);
     return { domain, ...judged, metrics, goal: nextGoal(judged.level, metrics) };

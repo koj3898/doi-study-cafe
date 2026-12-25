@@ -164,6 +164,8 @@ describe("다시 풀기·개념 지도·생각 힘", () => {
       { tag: "logic", label: "논리와 추론", tried: 1, solved: 0 },
       { tag: "proof", label: "설명과 증명", tried: 1, solved: 1 },
     ]);
+    // 나의 진도는 고른 과목·학교급의 개념만 넘긴다: 다른 과목에서 푼 문제는 세지 않는다 (T411)
+    expect(thinkingStats([{ node_id: node.id, stage: "gifted1", problem_id: "g1-1", result: "correct" }], [])).toEqual([]);
   });
 });
 

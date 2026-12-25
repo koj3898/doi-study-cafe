@@ -36,6 +36,14 @@ export function parseOverride(raw: unknown): LevelOverride {
   return out;
 }
 
+/** 학습 레벨 판정에 쓰는 기록 (최근 HISTORY_DAYS 일) */
+export async function loadAssessAttempts(client: SupabaseClient, childId: string, now = new Date()): Promise<AssessAttempt[]> {
+  const since = new Date(now.getTime() - HISTORY_DAYS * DAY_MS).toISOString();
+  return must<AssessAttempt[]>(
+    client.from("attempts").select("node_id, stage, problem_id, result, hint_level, created_at, response").eq("child_id", childId).gte("created_at", since),
+  );
+}
+
 export type ChildSettings = { autoAdjust: boolean; override: LevelOverride };
 
 /** client 는 아이 본인·그 보호자 로그인 클라이언트 또는 서비스 클라이언트 (RLS로 막힘) */

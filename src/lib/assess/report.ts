@@ -2,18 +2,14 @@ import type { ConceptNode } from "@/lib/content/types";
 import { DAY_MS } from "@/lib/engine/config";
 import type { NodeProgress } from "@/lib/engine/mastery";
 import { thinkingStats } from "@/lib/learn/gifted";
+import { DOMAIN_LABEL } from "@/lib/learn/tools";
 import { levelRank, type LevelOrUnknown } from "./config";
 import { goalText, type FeedbackText } from "./feedback";
 import { applyPassDays, computeMetrics, kstDay, type AssessAttempt, type DomainKey } from "./metrics";
 import type { DomainAssessment } from "./summary";
 
-export const DOMAIN_NAME: Record<DomainKey, string> = {
-  all: "전체",
-  "number-operation": "수와 연산",
-  "change-relation": "변화와 관계",
-  "geometry-measurement": "도형과 측정",
-  "data-probability": "자료와 가능성",
-};
+/** 영역 이름 (개념 지도와 같은 이름) */
+export const DOMAIN_NAME: Record<DomainKey, string> = { all: "전체", ...DOMAIN_LABEL };
 
 export type AdjustmentRow = { id: number; node_id: string | null; kind: string; reason: string; created_at: string; reverted_at: string | null };
 
