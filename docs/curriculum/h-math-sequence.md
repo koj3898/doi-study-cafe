@@ -195,6 +195,6 @@
 
 | # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
 | --- | --- | --- | --- | --- |
-| 1 | m.h2.trig.radian | 일반각과 호도법 | m.m3.trig.meaning, m.m1.circle.sector | 12대수02-01 |
+| 1 | m.h2.trig.radian | 일반각과 호도법 | m.m3.trig.meaning, m.m1.circle.sector, m.h1.cir.equation | 12대수02-01 |
 | 2 | m.h2.trig.define | 삼각함수의 뜻 | 1, m.m3.trig.values, m.h1.cir.equation | 12대수02-01 |
 | 3 | m.h2.trig.relation | 삼각함수 사이의 관계 (올림피아드 4층) | 2, m.h1.qeq.vieta | 12대수02-01 |
