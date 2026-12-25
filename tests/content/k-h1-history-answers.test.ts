@@ -96,7 +96,7 @@ const EXPECTED: Record<string, unknown> = {
     "의미축소"
   ],
   "k.h1.history.change/g2-1": [
-    "가리키는 대상이 손에서 얼굴로 옮겨 간 의미 이동이다"
+    "뜻이 전혀 다른 것으로 옮겨 간 의미 이동이다"
   ],
   "k.h1.history.change/g2-2": [
     "새로운 물건과 기술이 생겨 이름이 필요해졌다",
@@ -115,7 +115,7 @@ const EXPECTED: Record<string, unknown> = {
     "다듬은 안내문을 여러 사람에게 보여 알아듣는지 확인한다"
   ],
   "k.h1.history.change/g3-3": [
-    "\"할아버지, 오늘 생일 잔치에 오세요?\""
+    "\"할아버지, 오늘 생일잔치에 오세요?\""
   ],
   "k.h1.history.spelling/c1": [
     "어법에 맞도록 적는다"
@@ -339,7 +339,8 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h1.history.theme/c2": [
     "암행어사",
-    "어사"
+    "어사",
+    "어사또"
   ],
   "k.h1.history.theme/p1": [
     "원작을 살릴까, 새롭게 바꿀까?"
@@ -355,7 +356,7 @@ const EXPECTED: Record<string, unknown> = {
     ]
   ],
   "k.h1.history.theme/r1": [
-    "몽룡이 한양으로 떠난 뒤 새로 온 사또 변학도는 춘향에게 자기 뜻을 따르라고 억지로 강요한다. 춘향은 끝까지 거절하다 옥에 갇힌다."
+    "몽룡이 한양으로 떠난 뒤 새로 온 사또 변학도는 춘향에게 자기 뜻을 따르라고 강요한다. 춘향은 끝까지 거절하다 옥에 갇힌다."
   ],
   "k.h1.history.theme/r2": [
     "판소리 말맛은 살리고, 춘향이 직접 잘못을 알리는 장면을 더한다"
@@ -370,7 +371,7 @@ const EXPECTED: Record<string, unknown> = {
     "향찰"
   ],
   "k.h1.ut.history/r1-04": [
-    "바닷가"
+    "전봇대"
   ],
   "k.h1.ut.history/r1-05": [
     "종장"
@@ -382,7 +383,7 @@ const EXPECTED: Record<string, unknown> = {
     "신소설"
   ],
   "k.h1.ut.history/r1-08": [
-    "누네"
+    "니믈"
   ],
   "k.h1.ut.history/r1-09": [
     "'어리다': 의미 이동",
@@ -403,7 +404,8 @@ const EXPECTED: Record<string, unknown> = {
     "\"눈여겨본 구절로 네 생각을 말해 봐.\""
   ],
   "k.h1.ut.history/r1-14": [
-    "모음"
+    "모음",
+    "홀소리"
   ],
   "k.h1.ut.history/r1-15": [
     "'스스로 입실 확인'"
@@ -413,8 +415,8 @@ const EXPECTED: Record<string, unknown> = {
     "나뭇잎"
   ],
   "k.h1.ut.history/r1-17": [
-    "누네 → 눈에",
-    "니미 → 님이"
+    "누니 → 눈이",
+    "니믈 → 님을"
   ],
   "k.h1.ut.history/r1-18": [
     [
@@ -447,7 +449,7 @@ const EXPECTED: Record<string, unknown> = {
     "마지막 두 구가 감탄사로 시작해 정서를 모은다"
   ],
   "k.h1.ut.history/r1-24": [
-    "윗층",
+    "뒷편",
     "오후 세시에",
     "준비할수"
   ],
@@ -462,7 +464,9 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h1.ut.history/r2-03": [
     "후렴구",
-    "후렴"
+    "후렴",
+    "여음구",
+    "여음"
   ],
   "k.h1.ut.history/r2-04": [
     "'불쌍하다'에서 '예쁘다'로 바뀌었다"
@@ -509,11 +513,11 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h1.ut.history/r2-13": [
     "고려 말 시조 형식이 생겨났다",
-    "조선 시대에 양반과 기녀 등 여러 계층이 시조를 지었다",
+    "조선 전기에 사대부를 중심으로 널리 지어졌다",
     "조선 후기에는 길이가 길어진 사설시조도 나타났다"
   ],
   "k.h1.ut.history/r2-14": [
-    "횟수"
+    "셋방"
   ],
   "k.h1.ut.history/r2-15": [
     "\"할머니, 점심 메뉴 좀 추천해 주세요.\""
@@ -547,7 +551,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h1.ut.history/r2-24": [
     "뒷뜰",
-    "피잣값"
+    "만두국"
   ],
   "k.h1.ut.history/r2-25": [
     "사랑과 저항의 주제가 시대를 넘어 공감을 얻기 때문이다"
