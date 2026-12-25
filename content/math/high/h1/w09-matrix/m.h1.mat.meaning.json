@@ -1,0 +1,572 @@
+{
+  "id": "m.h1.mat.meaning",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "number-operation",
+  "title": "행렬의 뜻",
+  "summary": "여러 개의 수나 문자를 직사각형 모양으로 배열하여 괄호로 묶은 것을 행렬이라 한다. 가로줄을 행, 세로줄을 열이라 하고, 제 i 행과 제 j 열이 만나는 곳의 성분을 (i, j) 성분 aᵢⱼ 라 한다. m 개의 행과 n 개의 열로 이루어진 행렬을 m × n 행렬이라 한다. 두 행렬은 같은 꼴이고 대응하는 성분이 각각 같을 때 서로 같다.",
+  "prerequisites": [
+    "m.h1.cnt.comb"
+  ],
+  "estimatedMinutes": 35,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**행**은 가로줄, **열**은 세로줄이야. (i, j) 성분은 'i 번째 행, j 번째 열'에 있는 수야. 행이 m 개, 열이 n 개면 m × n 행렬이라 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "행렬 $\\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\end{pmatrix}$의 (2, 3) 성분은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "2 번째 행은 4, 5, 6.",
+            "그중 3 번째 열."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "hm-mat-rowcol"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "행렬 $\\begin{pmatrix} 1 & 0 \\\\ 2 & 5 \\\\ 3 & -1 \\end{pmatrix}$는 몇 × 몇 행렬일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "2 × 3 행렬",
+              "3 × 3 행렬",
+              "3 × 2 행렬"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "가로줄(행)은 몇 개일까?",
+            "세로줄(열)은 몇 개일까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-mat-rowcol"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "2 × 2 행렬 A 의 (i, j) 성분 aᵢⱼ 가 aᵢⱼ = i + 2j 일 때, A 의 모든 성분의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "a₁₁ = 3, a₁₂ = 5.",
+            "a₂₁ = 4, a₂₂ = 6."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 행렬이 **같으려면** 꼴(행과 열의 개수)이 같고 같은 자리의 성분이 모두 같아야 해. 그래서 성분끼리 등식을 세워 미지수를 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "두 행렬 $\\begin{pmatrix} x + 1 & 2 \\\\ 3 & y \\end{pmatrix}$, $\\begin{pmatrix} 4 & 2 \\\\ 3 & -1 \\end{pmatrix}$가 서로 같을 때 x + y 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "x + 1 = 4.",
+            "y = −1."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "3 × 2 행렬 A 의 (i, j) 성분이 aᵢⱼ = 2i − j 일 때, A 의 성분 중 가장 큰 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "i 는 1 ~ 3, j 는 1 ~ 2.",
+            "i 가 크고 j 가 작을 때 커져."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "두 행렬이 서로 같을 조건을 설명하고, 2 × 2 행렬과 2 × 3 행렬이 같을 수 없는 까닭을 말해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "꼴이 같아야 한다고 했나요?",
+              "대응하는 성분이 모두 같아야 한다고 했나요?",
+              "2 × 2 와 2 × 3 은 꼴이 달라 비교할 수 없다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "판매량, 점수, 노선처럼 표로 정리하는 자료를 행렬로 나타낼 수 있어. 행과 열이 각각 무엇을 뜻하는지 먼저 정해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "두 가게 P, Q 의 하루 사과, 배 판매량을 행렬 $\\begin{pmatrix} 12 & 8 \\\\ 10 & 15 \\end{pmatrix}$로 나타냈어. 1 행은 P, 2 행은 Q, 1 열은 사과, 2 열은 배야. (2, 1) 성분이 뜻하는 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "Q 가게의 사과 판매량",
+              "P 가게의 배 판매량",
+              "Q 가게의 배 판매량"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "2 행은 Q 가게.",
+            "1 열은 사과."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-mat-rowcol"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "세 도시 사이의 직항 노선을 행렬 $\\begin{pmatrix} 0 & 1 & 1 \\\\ 1 & 0 & 0 \\\\ 1 & 1 & 0 \\end{pmatrix}$로 나타냈어. i 도시에서 j 도시로 가는 직항 노선이 있으면 (i, j) 성분이 1, 없으면 0 이야. 직항 노선은 모두 몇 개일까? (방향이 다르면 다른 노선이야.)",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "성분 1 하나가 노선 하나.",
+            "1 의 개수를 세."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "학생 세 명의 국어, 수학 점수를 행렬 $\\begin{pmatrix} 85 & 90 \\\\ 78 & 95 \\\\ 92 & 88 \\end{pmatrix}$로 나타냈어. 1 열은 국어, 2 열은 수학이야. 세 학생의 수학 점수의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 273
+          },
+          "hints": [
+            "2 열의 성분을 더해."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "성분의 규칙 aᵢⱼ = (식) 이 주어지면 i, j 에 값을 넣어 성분을 구해. 두 행렬이 같으면 성분마다 방정식을 세워 연립해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "3 × 3 행렬 A 의 (i, j) 성분이 aᵢⱼ = i² − j 일 때, a₁₃ + a₃₁ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "a₁₃ = 1 − 3.",
+            "a₃₁ = 9 − 1."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "두 행렬 $\\begin{pmatrix} x + y & 2 \\\\ 1 & x - y \\end{pmatrix}$, $\\begin{pmatrix} 5 & 2 \\\\ 1 & 1 \\end{pmatrix}$가 서로 같을 때 xy 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "x + y = 5, x − y = 1.",
+            "x = 3, y = 2."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "2 × 3 행렬 A 의 (i, j) 성분이 i ≥ j 이면 aᵢⱼ = i + j, i < j 이면 aᵢⱼ = i − j 일 때, A 의 모든 성분의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "1 행: 2, −1, −2.",
+            "2 행: 3, 4, −1."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "두 행렬 $\\begin{pmatrix} x^2 & 1 \\\\ 2 & y \\end{pmatrix}$, $\\begin{pmatrix} 4 & 1 \\\\ 2 & x + 3 \\end{pmatrix}$가 서로 같고 x < 0 일 때 x + y 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "x² = 4 이고 x < 0.",
+            "y = x + 3."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "네 사람 사이의 친구 관계를 행렬 $\\begin{pmatrix} 0 & 1 & 1 & 0 \\\\ 1 & 0 & 1 & 1 \\\\ 1 & 1 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\end{pmatrix}$로 나타냈어. 두 사람이 서로 친구이면 (i, j) 성분과 (j, i) 성분이 모두 1 이야. 친구 관계는 모두 몇 쌍일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "1 의 개수는 8.",
+            "한 쌍이 두 번 나타나."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "hm-mat-double"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "성분 규칙에 (−1)ⁱ⁺ʲ 이나 '나누어떨어지면 1' 같은 조건이 있으면 표를 그려 성분을 하나씩 채워."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "3 × 3 행렬 A 의 (i, j) 성분이 aᵢⱼ = (−1)ⁱ⁺ʲ(i + j) 일 때, A 의 모든 성분의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "i + j 가 짝수면 +, 홀수면 −.",
+            "1 행: 2, −3, 4."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "4 × 4 행렬 A 의 (i, j) 성분이 i 가 j 의 약수이면 1, 아니면 0 일 때, A 의 모든 성분의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "j 열의 합은 j 의 약수의 개수.",
+            "1 + 2 + 2 + 3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **성분 읽기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "행렬 $\\begin{pmatrix} 3 & -2 & 7 \\\\ 0 & 5 & 1 \\end{pmatrix}$의 (1, 3) 성분과 (2, 2) 성분의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "(2, 2) 는 2 행 2 열.",
+              "(1, 3) 은 1 행 3 열.",
+              "7 과 5."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "7 + 5 = **12**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "2 × 3 행렬 A 의 (i, j) 성분이 aᵢⱼ = ij 일 때, A 의 모든 성분의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 18
+            },
+            "hints": [
+              "행마다 더해.",
+              "1 행 1, 2, 3.",
+              "2 행 2, 4, 6."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "1 행 합 6, 2 행 합 12 이라 **18**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "두 행렬 $\\begin{pmatrix} 2a & 3 \\\\ b & 1 \\end{pmatrix}$, $\\begin{pmatrix} 6 & 3 \\\\ -4 & 1 \\end{pmatrix}$가 서로 같을 때 a − b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "같은 자리끼리 같아야 해.",
+              "2a = 6, b = −4.",
+              "a = 3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a = 3, b = −4 라 a − b = **7**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **규칙으로 채우기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "3 × 3 행렬 A 의 (i, j) 성분이 aᵢⱼ = |i − j| 일 때, A 의 모든 성분의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "hints": [
+              "표를 그려.",
+              "대각선 성분은 0.",
+              "|1 − 2| = 1, |1 − 3| = 2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "1 행 0, 1, 2 / 2 행 1, 0, 1 / 3 행 2, 1, 0. 합 **8**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "두 행렬 $\\begin{pmatrix} x + 2y & xy \\\\ 1 & 0 \\end{pmatrix}$, $\\begin{pmatrix} 7 & 6 \\\\ 1 & 0 \\end{pmatrix}$가 서로 같을 때, x 가 y 보다 큰 정수이면 x − y 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "hints": [
+              "x + 2y = 7, xy = 6.",
+              "x = 7 − 2y 를 넣어.",
+              "(7 − 2y)y = 6.",
+              "2y² − 7y + 6 = 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(7 − 2y)y = 6 에서 2y² − 7y + 6 = 0, y = 2 또는 3/2. 정수 해 y = 2, x = 3 이라 x − y = **1**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "5 × 5 행렬 A 의 (i, j) 성분이 i + j 가 짝수이면 1, 홀수이면 0 일 때, A 의 모든 성분의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 13
+            },
+            "hints": [
+              "i, j 가 같은 홀짝이면 1.",
+              "체스판처럼 번갈아 놓여.",
+              "홀수는 1, 3, 5 의 3 개."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "i, j 가 모두 홀수(3 × 3 = 9 개)이거나 모두 짝수(2 × 2 = 4 개)일 때 1. 합 **13**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **행렬로 나타내기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "네 도시 사이의 일방통행 도로를 행렬 $\\begin{pmatrix} 0 & 1 & 0 & 1 \\\\ 0 & 0 & 1 & 1 \\\\ 1 & 0 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\end{pmatrix}$로 나타냈어. (i, j) 성분이 1 이면 i 도시에서 j 도시로 가는 도로가 있어. 3 도시로 들어오는 도로는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "들어오는 도로는 j = 3 인 열.",
+              "1 의 개수.",
+              "3 열은 0, 1, 0, 1 이야."
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "3 열의 성분 0, 1, 0, 1 의 합 **2**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "n × n 행렬 A 의 (i, j) 성분이 i = j 이면 2, i ≠ j 이면 1 이고, 모든 성분의 합이 30 일 때 n 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "비대각 성분 n² − n 개는 1.",
+              "대각 성분 n 개는 2.",
+              "모든 성분 1 에 대각선 n 개가 1 씩 더해져."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "합은 n² + n = 30 이라 n = **5**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "2 × 2 행렬 A 의 성분이 모두 0 또는 1 일 때, 모든 성분의 합이 2 인 행렬 A 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "성분이 4 개.",
+              "1 이 2 개.",
+              "4 자리 중 1 이 들어갈 2 자리를 골라."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "₄C₂ = **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "디지털 사진과 행렬",
+      "md": "흑백 사진은 화소마다 밝기 값을 적은 커다란 행렬이야. 사진을 밝게 하거나 대비를 바꾸는 일은 행렬의 성분을 계산하는 일이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "행렬로 그림 그리기",
+      "md": "5 × 5 행렬의 성분을 aᵢⱼ = 1 (i = j 또는 i + j = 6), 나머지 0 으로 채워 1 인 칸만 색칠해 봐. 어떤 모양이 나올까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-mat-rowcol",
+      "description": "행과 열을 바꿔 읽음",
+      "hint": "행은 가로줄, 열은 세로줄임을 손가락으로 짚어 보게 한다."
+    },
+    {
+      "id": "hm-mat-double",
+      "description": "대칭인 관계를 두 번 셈",
+      "hint": "(i, j) 와 (j, i) 가 같은 관계를 나타내는지 확인하게 한다."
+    }
+  ]
+}
