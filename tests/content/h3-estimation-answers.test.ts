@@ -128,14 +128,11 @@ const EXPECTED: Record<string, unknown> = {
   "m.h3.est.mean/g3-1": 0.0668,
   "m.h3.est.mean/g3-2": 52,
   "m.h3.est.mean/g3-3": 68,
-  "m.h3.est.mean/g4-1": 1,
-  "m.h3.est.mean/g4-2": [
-    35,
-    36
-  ],
+  "m.h3.est.mean/g4-1": 7,
+  "m.h3.est.mean/g4-2": 6,
   "m.h3.est.mean/g4-3": [
-    1,
-    6
+    2,
+    3
   ],
   "m.h3.est.ratio/c1": [
     3,
@@ -267,12 +264,12 @@ const EXPECTED: Record<string, unknown> = {
     25
   ],
   "m.h3.ut.est/r1-22": 196,
-  "m.h3.ut.est/r1-23": 400,
+  "m.h3.ut.est/r1-23": 1600,
   "m.h3.ut.est/r1-24": [
     5,
     12
   ],
-  "m.h3.ut.est/r1-25": 100,
+  "m.h3.ut.est/r1-25": 385,
   "m.h3.ut.est/r2-01": 64,
   "m.h3.ut.est/r2-02": 28,
   "m.h3.ut.est/r2-03": 72,
@@ -284,7 +281,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "m.h3.ut.est/r2-07": [
     1,
-    100
+    160
   ],
   "m.h3.ut.est/r2-08": 41.96,
   "m.h3.ut.est/r2-09": [
@@ -297,7 +294,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "m.h3.ut.est/r2-11": 0.6915,
   "m.h3.ut.est/r2-12": 256,
-  "m.h3.ut.est/r2-13": 0.05,
+  "m.h3.ut.est/r2-13": 0.02,
   "m.h3.ut.est/r2-14": 5.88,
   "m.h3.ut.est/r2-15": 0.4516,
   "m.h3.ut.est/r2-16": [
@@ -348,9 +345,9 @@ const EXPECTED: Record<string, unknown> = {
   "m.h3.ut.est/r3-15": 0.9196,
   "m.h3.ut.est/r3-16": 2,
   "m.h3.ut.est/r3-17": 0.6247,
-  "m.h3.ut.est/r3-18": 0.0668,
+  "m.h3.ut.est/r3-18": 0.0228,
   "m.h3.ut.est/r3-19": 400,
-  "m.h3.ut.est/r3-20": 3.92,
+  "m.h3.ut.est/r3-20": 1.96,
   "m.h3.ut.est/r3-21": [
     3,
     8

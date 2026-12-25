@@ -5,7 +5,7 @@
   "grade": "h3",
   "domain": "data-probability",
   "title": "표본평균의 분포",
-  "summary": "모집단의 평균을 모평균 m, 분산을 모분산 σ², 표준편차를 모표준편차 σ 라 한다. 이 모집단에서 크기가 n 인 표본을 임의추출할 때 표본의 평균 $\\overline{X}$ 를 표본평균이라 하고, $\\overline{X}$ 는 뽑힌 표본에 따라 값이 달라지는 확률변수이다. 이때 $E(\\overline{X}) = m$, $V(\\overline{X}) = \\dfrac{\\sigma^2}{n}$, $\\sigma(\\overline{X}) = \\dfrac{\\sigma}{\\sqrt{n}}$ 이다. 모집단이 정규분포 N(m, σ²) 을 따르면 $\\overline{X}$ 는 정규분포 $N\\left(m, \\dfrac{\\sigma^2}{n}\\right)$ 을 따르고, 모집단이 정규분포가 아니어도 n 이 충분히 크면 $\\overline{X}$ 는 근사적으로 이 정규분포를 따른다.",
+  "summary": "모집단의 평균을 모평균 m, 분산을 모분산 σ², 표준편차를 모표준편차 σ 라 한다. 이 모집단에서 크기가 n 인 표본을 임의추출할 때 표본의 평균 $\\overline{X}$ 를 표본평균이라 하고, $\\overline{X}$ 는 뽑힌 표본에 따라 값이 달라지는 확률변수이다. 복원추출하거나 모집단이 충분히 클 때 $E(\\overline{X}) = m$, $V(\\overline{X}) = \\dfrac{\\sigma^2}{n}$, $\\sigma(\\overline{X}) = \\dfrac{\\sigma}{\\sqrt{n}}$ 이다. 모집단이 정규분포 N(m, σ²) 을 따르면 $\\overline{X}$ 는 정규분포 $N\\left(m, \\dfrac{\\sigma^2}{n}\\right)$ 을 따르고, 모집단이 정규분포가 아니어도 n 이 충분히 크면 $\\overline{X}$ 는 근사적으로 이 정규분포를 따른다. 작은 모집단에서 비복원추출하면 표본평균의 분산은 σ²/n 보다 작아진다.",
   "prerequisites": [
     "m.h3.est.sample",
     "m.h3.dist.normal"
@@ -16,7 +16,7 @@
       "intro": [
         {
           "type": "text",
-          "md": "표본평균 $\\overline{X}$ 의 평균은 **모평균 m** 과 같고, 분산은 모분산을 **n 으로 나눈 값** 이야. 그래서 표준편차는 **σ/√n** 이야."
+          "md": "표본평균 $\\overline{X}$ 의 평균은 **모평균 m** 과 같고, 복원추출이면 분산은 모분산을 **n 으로 나눈 값** 이야. 그래서 표준편차는 **σ/√n** 이야."
         }
       ],
       "problems": [
@@ -224,12 +224,6 @@
             "σ($\\overline{X}$) = 8/4 = 2.",
             "Z = (64 − 60)/2 = 2.",
             "0.5 − 0.4772."
-          ],
-          "wrongAnswers": [
-            {
-              "value": 0.1587,
-              "misconception": "hm-sm-sd"
-            }
           ]
         },
         {
@@ -590,64 +584,60 @@
           {
             "id": "g4-1",
             "type": "number",
-            "prompt": "1, 2, 3, 4, 5 가 적힌 카드 5 장을 모집단으로 하여 복원추출로 크기가 2 인 표본을 뽑을 때 표본평균 $\\overline{X}$ 의 분산은 얼마일까?",
+            "prompt": "1 부터 N 까지의 번호가 적힌 카드 N 장을 모집단으로 하여 복원추출로 크기가 2 인 표본을 뽑을 때 표본평균 $\\overline{X}$ 의 분산이 2 였어. N 의 값은 얼마일까?",
             "answer": {
               "kind": "number",
-              "value": 1
+              "value": 7
             },
             "hints": [
-              "모평균 3.",
-              "모분산 (4 + 1 + 0 + 1 + 4)/5 = 2.",
-              "2 ÷ 2."
+              "1 부터 N 까지의 모분산은 (N² − 1)/12 야. N = 3, 4 로 확인해 봐.",
+              "표본평균의 분산은 (N² − 1)/24.",
+              "(N² − 1)/24 = 2 에서 N² = 49."
             ],
             "tags": [
               "variables"
             ],
-            "solution": "**1**."
+            "solution": "(N² − 1)/24 = 2 라 N = **7**."
           },
           {
             "id": "g4-2",
-            "type": "fraction",
-            "prompt": "주사위 하나를 3 번 던져 나온 눈의 평균을 $\\overline{X}$ 라 할 때 V($\\overline{X}$) 의 값은 얼마일까?",
+            "type": "number",
+            "prompt": "1 부터 N 까지의 번호가 적힌 카드 N 장에서 크기가 2 인 표본을 뽑을 때, 비복원추출로 뽑은 표본평균의 분산이 복원추출로 뽑은 표본평균의 분산의 4/5 배였어. N 의 값은 얼마일까?",
             "answer": {
-              "kind": "fraction",
-              "value": [
-                35,
-                36
-              ],
-              "acceptEquivalent": true
+              "kind": "number",
+              "value": 6
             },
             "hints": [
-              "주사위 한 번의 눈의 분산 35/12.",
-              "3 번 던지면 크기가 3 인 표본.",
-              "35/12 ÷ 3."
+              "N = 4 일 때 비복원 5/12, 복원 5/8 라 2/3 배.",
+              "N = 5 일 때 비복원 3/4, 복원 1 이라 3/4 배.",
+              "두 값의 비가 (N − 2)/(N − 1) 이 되는 규칙을 찾아."
             ],
             "tags": [
-              "variables"
+              "pattern"
             ],
-            "solution": "**35/36**."
+            "solution": "비가 (N − 2)/(N − 1) 이라 (N − 2)/(N − 1) = 4/5 에서 N = **6**. 실제로 N = 6 이면 비복원 7/6, 복원 35/24 야."
           },
           {
             "id": "g4-3",
             "type": "fraction",
-            "prompt": "주사위 하나를 2 번 던져 나온 눈의 평균을 $\\overline{X}$ 라 할 때 $\\overline{X}$ 가 모평균 3.5 와 같을 확률은 얼마일까?",
+            "prompt": "주사위 하나를 2 번 던져 나온 눈의 평균을 $\\overline{X}$ 라 할 때 $\\overline{X}$ 와 모평균 3.5 의 차가 1 이하일 확률은 얼마일까?",
             "answer": {
               "kind": "fraction",
               "value": [
-                1,
-                6
+                2,
+                3
               ],
               "acceptEquivalent": true
             },
             "hints": [
-              "$\\overline{X}$ = 3.5 이면 두 눈의 합이 7.",
-              "(1, 6), (2, 5), …, (6, 1) 6 가지.",
-              "6/36."
+              "|$\\overline{X}$ − 3.5| ≤ 1 이면 두 눈의 합이 5 이상 9 이하.",
+              "합 5, 6, 7, 8, 9 인 경우 4, 5, 6, 5, 4 가지.",
+              "24/36."
             ],
             "tags": [
               "variables"
             ],
-            "solution": "**1/6**."
+            "solution": "24/36 = **2/3**."
           }
         ],
         "pass": {
