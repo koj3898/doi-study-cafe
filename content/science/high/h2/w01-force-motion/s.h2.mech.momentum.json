@@ -1,0 +1,1483 @@
+{
+  "id": "s.h2.mech.momentum",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "motion-energy",
+  "title": "작용 반작용과 운동량 보존",
+  "summary": "물체 A가 B에 힘을 주면 B도 A에 크기가 같고 방향이 반대인 힘을 줘. 이 두 힘은 서로 다른 물체에 작용해서 상쇄되지 않아. 작용 반작용으로 두 물체가 주고받는 충격량이 크기는 같고 방향이 반대이므로, 외부 힘이 없으면 충돌이나 분리 전후 운동량의 합은 보존돼. 로켓, 총의 반동, 스케이트 밀기가 모두 이 원리야.",
+  "prerequisites": [
+    "s.h2.mech.accel",
+    "s.h1.mech.inertia"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**작용과 반작용**: 물체 A가 물체 B에 힘(작용)을 주면, B도 A에 **크기가 같고 방향이 반대**인 힘(반작용)을 동시에 줘. 두 힘은 **서로 다른 물체**에 작용하기 때문에 서로 상쇄되지 않아. 한 물체에 작용해 서로 비기는 평형의 두 힘과 구별해야 해. 무거운 트럭과 가벼운 승용차가 부딪쳐도 서로 주고받는 힘의 크기는 같아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "서로 미는 두 스케이트 선수. 미는 순간 두 사람에게 크기가 같고 방향이 반대인 힘이 작용하고, 이어서 두 사람이 반대쪽으로 밀려난다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 260,
+                "x2": 450,
+                "y2": 260,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 210,
+                "cy": 140,
+                "r": 16,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 156,
+                "w": 20,
+                "h": 70,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 270,
+                "cy": 140,
+                "r": 16,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 260,
+                "y": 156,
+                "w": 20,
+                "h": 70,
+                "fill": "water",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 235,
+                "y1": 180,
+                "x2": 160,
+                "y2": 180,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 245,
+                "y1": 200,
+                "x2": 320,
+                "y2": 200,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "서로 미는 힘: 크기 같고 방향 반대",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 110,
+                "cy": 140,
+                "r": 16,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 100,
+                "y": 156,
+                "w": 20,
+                "h": 70,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 370,
+                "cy": 140,
+                "r": 16,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 360,
+                "y": 156,
+                "w": 20,
+                "h": 70,
+                "fill": "water",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 95,
+                "y1": 120,
+                "x2": 45,
+                "y2": 120,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 385,
+                "y1": 120,
+                "x2": 435,
+                "y2": 120,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "둘 다 반대쪽으로 밀려난다",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "미는 순간",
+              "멀어짐"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "스케이트를 탄 두 사람이 서로 밀면 어떻게 될까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "둘 다 서로 반대 방향으로 밀려난다",
+              "민 사람만 그 자리에 있고 상대만 밀려난다",
+              "두 힘이 비겨 아무도 움직이지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "미는 사람도 힘을 받아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "mo-oneway"
+            },
+            {
+              "value": 2,
+              "misconception": "mo-pair-cancel"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "트럭과 승용차가 정면으로 부딪칠 때 서로 주고받는 힘의 크기는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "트럭이 주는 힘이 더 크다",
+              "같다",
+              "승용차가 주는 힘이 더 크다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "작용과 반작용의 크기"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mo-bigger"
+            },
+            {
+              "value": 2,
+              "misconception": "mo-bigger"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "지구가 책을 당기는 중력의 반작용은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "책상이 책을 떠받치는 힘",
+              "책이 책상을 누르는 힘",
+              "책이 지구를 당기는 힘"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "힘을 주고받는 두 물체가 바뀌어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mo-pair-cancel"
+            },
+            {
+              "value": 1,
+              "misconception": "mo-pair-cancel"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**운동량 보존 법칙**: 운동량 = 질량 × 속도야. 두 물체가 부딪치면 작용 반작용으로 서로 크기가 같고 방향이 반대인 힘을 **같은 시간** 동안 주고받아. 그래서 한쪽이 얻은 운동량만큼 다른 쪽이 잃어. 외부에서 알짜힘이 작용하지 않으면\n\n충돌 전 운동량의 합 = 충돌 뒤 운동량의 합\n\n이 돼. 방향이 반대인 운동량은 빼서 합을 구해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "수레의 충돌. 2킬로그램 수레가 3미터 매초로 정지한 1킬로그램 수레에 부딪쳐 한 덩어리가 되어 2미터 매초로 움직인다. 운동량의 합은 6으로 같다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 230,
+                "x2": 450,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 70,
+                "y": 180,
+                "w": 70,
+                "h": 50,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 105,
+                "y": 160,
+                "text": "2 kg, 3 m/s",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 145,
+                "y1": 205,
+                "x2": 200,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 180,
+                "w": 50,
+                "h": 50,
+                "fill": "water",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 325,
+                "y": 160,
+                "text": "1 kg, 정지",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 230,
+                "y": 180,
+                "w": 70,
+                "h": 50,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 180,
+                "w": 50,
+                "h": 50,
+                "fill": "water",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 355,
+                "y1": 205,
+                "x2": 420,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 290,
+                "y": 160,
+                "text": "3 kg, 2 m/s",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 275,
+                "text": "운동량의 합 6 kg·m/s",
+                "size": 20,
+                "bold": true
+              }
+            ],
+            "frames": [
+              "충돌 전",
+              "충돌 뒤"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "질량 2 kg, 속력 3 m/s로 움직이던 수레가 정지한 질량 1 kg 수레와 부딪쳐 한 덩어리로 움직이면 속력은 몇 m/s일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "충돌 전 운동량 2 × 3 = 6",
+            "6 ÷ 3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "mo-lost"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "정지해 있던 질량 60 kg인 사람과 40 kg인 사람이 서로 밀어 40 kg인 사람이 3 m/s로 움직였어. 60 kg인 사람은 몇 m/s로 움직일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "처음 운동량의 합은 0",
+            "40 × 3 = 60 × 속력"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "mo-bigger"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "정지해 있던 두 사람이 서로 밀어 멀어진 뒤에도 두 사람의 운동량 합이 0인 까닭을 작용 반작용으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "서로 주고받는 힘의 크기가 같고 방향이 반대라고 썼나요?",
+              "같은 시간 동안 작용해 운동량 변화가 반대라고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 로켓은 무엇을 밀까**: 로켓은 연료를 태워 생긴 가스를 아래로 세게 밀어내(작용). 그러면 가스가 로켓을 위로 밀어(반작용) 로켓이 올라가. 로켓은 공기를 미는 게 아니라 **자기가 뿜은 가스**를 밀기 때문에 공기가 없는 우주에서도 나아갈 수 있어. 중력과 공기 저항을 생각하지 않으면, 처음에 정지해 있던 로켓과 가스 운동량의 합은 0이므로, 가스가 아래로 운동량을 가지면 로켓은 같은 크기의 운동량을 위로 가져."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "로켓의 작용 반작용. 로켓이 가스를 아래로 밀어내고, 가스가 로켓을 위로 민다.",
+            "shapes": [
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    240,
+                    40
+                  ],
+                  [
+                    270,
+                    90
+                  ],
+                  [
+                    270,
+                    190
+                  ],
+                  [
+                    210,
+                    190
+                  ],
+                  [
+                    210,
+                    90
+                  ]
+                ],
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    215,
+                    190
+                  ],
+                  [
+                    265,
+                    190
+                  ],
+                  [
+                    240,
+                    260
+                  ]
+                ],
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 200,
+                "x2": 300,
+                "y2": 70,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 315,
+                "y": 95,
+                "text": "반작용:",
+                "size": 19,
+                "anchor": "start",
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 315,
+                "y": 125,
+                "text": "가스가 로켓을",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "text",
+                "x": 315,
+                "y": 155,
+                "text": "위로 민다",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 170,
+                "x2": 180,
+                "y2": 280,
+                "stroke": "heat",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 165,
+                "y": 185,
+                "text": "작용:",
+                "size": 19,
+                "anchor": "end",
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 165,
+                "y": 215,
+                "text": "로켓이 가스를",
+                "size": 19,
+                "anchor": "end"
+              },
+              {
+                "kind": "text",
+                "x": 165,
+                "y": 245,
+                "text": "아래로 민다",
+                "size": 19,
+                "anchor": "end"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "공기가 없는 우주 공간에서도 로켓이 나아갈 수 있는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "뿜어낸 가스가 로켓을 반대 방향으로 밀어서",
+              "로켓이 공기를 뒤로 밀어서",
+              "우주에는 중력이 전혀 없어서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "로켓이 미는 것은 무엇일까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "mo-vacuum"
+            },
+            {
+              "value": 2,
+              "misconception": "mo-vacuum"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "총을 쏘면 총이 뒤로 밀리는 반동이 생기는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "총알이 공기를 밀어서",
+              "쏘기 전 0이던 총알과 총의 운동량 합이 보존되어서",
+              "총알의 운동량이 쏘는 순간 사라져서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "쏘기 전 운동량의 합은?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mo-vacuum"
+            },
+            {
+              "value": 2,
+              "misconception": "mo-lost"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "수영 선수가 출발대나 벽을 발로 차고 앞으로 나아가는 원리와 가장 가까운 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "버스가 갑자기 서면 몸이 앞으로 쏠린다",
+              "높은 곳에서 공이 떨어진다",
+              "로켓이 가스를 뿜어 나아간다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "벽을 차면 벽이 나를 밀어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mo-oneway"
+            },
+            {
+              "value": 1,
+              "misconception": "mo-oneway"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 쏘고 부딪치고 뛰어내리기**: 운동량 보존을 쓸 때는\n\n1. 물체들을 한 묶음으로 보고 외부 힘이 없는지 확인해.\n2. 방향 하나를 +로 정해.\n3. 전후 운동량의 합을 같게 놓고 모르는 속도를 구해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "장난감 대포의 반동. 정지해 있던 대포가 공을 오른쪽으로 쏘면 대포는 왼쪽으로 밀려난다. 쏘기 전 운동량 0이 쏜 뒤에도 합 0이다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 250,
+                "x2": 450,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 170,
+                "w": 110,
+                "h": 50,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 195,
+                "cy": 232,
+                "r": 16,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 255,
+                "cy": 232,
+                "r": 16,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 330,
+                "cy": 195,
+                "r": 12,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 345,
+                "y1": 195,
+                "x2": 420,
+                "y2": 195,
+                "stroke": "heat",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 170,
+                "text": "공",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 165,
+                "y1": 140,
+                "x2": 95,
+                "y2": 140,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 115,
+                "text": "대포",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "쏘기 전 운동량 0 = 쏜 뒤 합 0",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "정지해 있던 질량 4 kg인 장난감 대포가 질량 0.1 kg인 공을 20 m/s로 쏘면 대포는 몇 m/s로 뒤로 밀려날까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.5
+          },
+          "hints": [
+            "공의 운동량 0.1 × 20 = 2",
+            "대포 4 × 속력 = 2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20,
+              "misconception": "mo-bigger"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "질량 0.2 kg인 당구공이 4 m/s로 굴러가 같은 질량의 정지한 공과 정면으로 부딪친 뒤 멈췄어. 부딪친 공의 속력은 몇 m/s일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "충돌 전 운동량 0.2 × 4",
+            "멈춘 공의 운동량이 모두 옮겨 가."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "mo-lost"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "오른쪽으로 3 m/s로 움직이는 질량 2 kg 수레와 왼쪽으로 1 m/s로 움직이는 질량 2 kg 수레가 부딪쳐 한 덩어리가 되었어. 한 덩어리의 속력은 몇 m/s일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "오른쪽을 +로 잡자.",
+            "(6 − 2) ÷ 4"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "mo-sign"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "물에 떠 있는 작은 보트에서 사람이 앞으로 뛰어내리면 보트는 어떻게 될까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "뒤로 밀려난다",
+              "사람을 따라 앞으로 간다",
+              "그대로 멈춰 있다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "사람과 보트의 운동량 합은 처음에 0"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "mo-oneway"
+            },
+            {
+              "value": 2,
+              "misconception": "mo-oneway"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "말이 수레를 끄는 힘과 수레가 말을 끄는 힘의 크기가 같은데도 수레가 앞으로 움직일 수 있는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "말이 끄는 힘이 조금 더 크기 때문",
+              "두 힘이 서로 다른 물체에 작용하기 때문",
+              "두 힘이 비겨 수레에 알짜힘이 0이기 때문"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "수레에 작용하는 힘만 따로 모아 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mo-bigger"
+            },
+            {
+              "value": 2,
+              "misconception": "mo-pair-cancel"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "풍선과 빨대, 실로 줄을 따라 움직이는 풍선 로켓을 설계하고, 더 멀리 가게 할 방법을 작용 반작용으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "풍선이 공기를 밀어내고 공기가 풍선을 민다고 썼나요?",
+              "바꿀 조건과 같게 할 조건을 나눴나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "우주 유영 중 안전줄이 끊어져 우주선에서 조금 떨어진 우주인이 돌아올 방법을 운동량 보존으로 제안해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "무언가를 반대쪽으로 던지는 생각을 넣었나요?",
+              "운동량의 합이 보존된다는 근거를 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 외부 힘이 없으면 충돌에서 **운동량의 합은 늘 보존**돼. 하지만 운동 에너지는 경우에 따라 달라. 공이 튕겨 나가는 충돌에서는 운동 에너지가 거의 그대로 남고, 두 물체가 붙어서 함께 움직이는 충돌에서는 운동 에너지 일부가 열과 소리, 찌그러짐으로 바뀌어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "충돌의 종류. 두 공이 부딪쳐 튕겨 나가는 경우와 두 상자가 붙어 함께 움직이는 경우가 나타나고, 두 경우 모두 운동량의 합은 보존된다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 230,
+                "x2": 450,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 150,
+                "cy": 195,
+                "r": 30,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 330,
+                "cy": 195,
+                "r": 30,
+                "fill": "water",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 400,
+                "y1": 160,
+                "x2": 450,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 70,
+                "text": "공이 튕겨 나감: 운동 에너지 거의 그대로",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 190,
+                "y": 170,
+                "w": 60,
+                "h": 60,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 250,
+                "y": 170,
+                "w": 60,
+                "h": 60,
+                "fill": "water",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 320,
+                "y1": 160,
+                "x2": 380,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 70,
+                "text": "붙어서 함께: 운동 에너지 일부가 열·소리로",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 280,
+                "text": "두 경우 모두 운동량의 합은 보존",
+                "size": 19,
+                "bold": true
+              }
+            ],
+            "frames": [
+              "튕겨 나감",
+              "붙어서 함께"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "두 물체가 부딪쳐 한 덩어리가 되는 충돌에서 외부 힘이 없을 때 늘 보존되는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "운동 에너지의 합",
+              "각 물체의 속력",
+              "운동량의 합"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "붙는 충돌에서는 열과 소리가 생겨."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mo-lost"
+            },
+            {
+              "value": 1,
+              "misconception": "mo-lost"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "질량 1 kg, 속력 4 m/s인 수레가 정지한 같은 질량 수레와 부딪쳐 2 m/s로 함께 움직였어. 충돌 전 운동 에너지 8 J 가운데 충돌 뒤 남은 운동 에너지는 몇 J일까? (운동 에너지 = ½ × 질량 × 속력²)",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "충돌 뒤 질량 2 kg, 속력 2 m/s",
+            "½ × 2 × 2 × 2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "mo-lost"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "로켓을 비웃은 신문의 사과",
+      "md": "미국의 로버트 고더드는 1926년 세계 최초로 액체 연료 로켓을 쏘아 올렸어. 그보다 앞선 1920년, 한 신문은 사설에서 '로켓은 밀어낼 공기가 없는 진공에서는 날 수 없다'며 그의 연구를 비웃었지. 49년 뒤인 1969년 7월, 아폴로 11호가 달로 가던 중에 그 신문은 '로켓이 진공에서도 작동한다는 것이 확인되었다'며 정정 기사를 실었어. 로켓은 공기가 아니라 자기가 뿜은 가스를 밀어 나아가.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "로켓 추진 기관 엔지니어",
+      "md": "로켓 추진 기관 엔지니어는 연료를 태운 가스를 얼마나 빠르게, 얼마나 많이 뿜어낼지 설계해. 가스가 뒤로 가져가는 운동량만큼 로켓이 앞으로 운동량을 얻기 때문이야. 우리나라의 누리호도 엔진 여러 개를 묶어 큰 추진력을 냈고, 엔지니어들은 연소 시험을 거듭하며 엔진의 성능과 안전을 확인했어.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mo-oneway",
+      "description": "힘을 주는 쪽은 힘을 받지 않는다고 생각함",
+      "hint": "벽을 미는 사람이 뒤로 밀리는 장면으로 힘은 늘 주고받는다는 것을 확인하게 한다."
+    },
+    {
+      "id": "mo-pair-cancel",
+      "description": "작용 반작용의 두 힘이 같은 물체에 작용해 상쇄된다고 생각함",
+      "hint": "두 힘이 각각 어느 물체에 작용하는지 화살표로 나눠 그리게 한다."
+    },
+    {
+      "id": "mo-bigger",
+      "description": "질량이 크거나 빠른 쪽이 더 큰 힘을 준다고 생각함",
+      "hint": "작용 반작용의 크기는 늘 같고, 질량에 따라 달라지는 것은 가속도라는 것을 확인하게 한다."
+    },
+    {
+      "id": "mo-lost",
+      "description": "충돌이나 분리에서 운동량이 사라지거나 생긴다고 생각함",
+      "hint": "충돌 전후 운동량의 합을 표로 계산해 같다는 것을 확인하게 한다."
+    },
+    {
+      "id": "mo-vacuum",
+      "description": "로켓이나 총알이 공기를 밀어서 나아간다고 생각함",
+      "hint": "공기가 없는 우주에서도 로켓이 나는 까닭을 가스와 로켓의 작용 반작용으로 설명하게 한다."
+    },
+    {
+      "id": "mo-sign",
+      "description": "방향이 반대인 운동량을 빼지 않고 더함",
+      "hint": "한 방향을 +로 정하고 반대 방향 운동량은 −로 쓰게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **운동량 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "질량 3 kg인 물체가 4 m/s로 움직일 때 운동량은 몇 kg·m/s일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "운동량 = 질량 × 속도",
+              "3 × 4",
+              "단위 kg·m/s"
+            ],
+            "solution": "3 × 4 = **12** kg·m/s야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "작용과 반작용에 대한 설명으로 옳은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "크기가 같고 방향이 반대이며 서로 다른 물체에 작용한다",
+                "같은 물체에 작용해 서로 상쇄된다",
+                "작용이 반작용보다 먼저 생긴다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "크기 같음",
+              "방향 반대",
+              "서로 다른 물체"
+            ],
+            "solution": "**크기가 같고 방향이 반대이며 서로 다른 물체에 작용해.**"
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "로켓이 위로 올라갈 때 가스가 로켓을 미는 힘의 방향은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "아래쪽",
+                "위쪽",
+                "옆쪽"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "로켓은 가스를 아래로",
+              "반작용은 반대 방향",
+              "위쪽"
+            ],
+            "solution": "가스가 로켓을 **위쪽**으로 밀어."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **보존 법칙 쓰기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "스케이트장에 정지해 있던 질량 50 kg인 학생이 질량 5 kg인 공을 앞으로 4 m/s로 던지면 학생은 몇 m/s로 뒤로 밀려날까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "처음 운동량 합 0",
+              "공 5 × 4 = 20",
+              "50 × 속력 = 20"
+            ],
+            "solution": "20 ÷ 50 = **0.4** m/s야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "질량 1 kg, 속력 6 m/s인 공이 정지한 질량 2 kg인 공과 부딪쳐 함께 움직이면 속력은 몇 m/s일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "충돌 전 1 × 6 = 6",
+              "함께 움직이는 질량 3 kg",
+              "6 ÷ 3"
+            ],
+            "solution": "6 ÷ 3 = **2** m/s야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "충돌 사고에서 가벼운 차에 탄 사람이 더 크게 다치기 쉬운 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "가벼운 차가 더 작은 힘을 받아서",
+                "무거운 차에는 힘이 작용하지 않아서",
+                "같은 크기의 힘을 받아도 가벼운 차는 속도가 더 크게 변해서"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "주고받는 힘은 같다",
+              "가속도 = 힘 ÷ 질량",
+              "가벼우면 속도 변화가 큼"
+            ],
+            "solution": "**같은 힘이라도 가벼운 차의 속도가 더 크게 변해서**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **방향과 분리**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "질량 2 kg인 물체가 오른쪽으로 5 m/s, 질량 3 kg인 물체가 왼쪽으로 4 m/s로 움직이다 부딪쳐 한 덩어리가 되었어. 한 덩어리의 속력은 몇 m/s일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "오른쪽 +: 2 × 5 = 10",
+              "왼쪽: 3 × 4 = 12",
+              "(10 − 12) ÷ 5"
+            ],
+            "solution": "−0.4, 왼쪽으로 **0.4** m/s야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "정지해 있던 질량 102 kg인 로켓 모형이 질량 2 kg의 가스를 한꺼번에 뒤로 150 m/s로 뿜으면 남은 로켓의 속력은 몇 m/s일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "가스 운동량 2 × 150 = 300",
+              "남은 질량 100 kg",
+              "300 ÷ 100"
+            ],
+            "solution": "300 ÷ 100 = **3** m/s야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "정지해 있던 두 사람이 서로 밀어 멀어지는 동안 두 사람 운동량의 합은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "처음과 같은 0이다",
+                "점점 커진다",
+                "무거운 사람 쪽으로 커진다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "처음 합 0",
+              "외부 힘 없음",
+              "보존"
+            ],
+            "solution": "**처음과 같은 0**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

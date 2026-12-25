@@ -193,3 +193,12 @@
 | 2 | s.h1.future.bigdata | 빅데이터와 과학기술사회 | 1, s.m3.future.data | 10통과2-03-02 |
 | 3 | s.h1.future.ai | 인공지능 로봇과 사물인터넷 (올림피아드 4층) | 2, s.m3.future.work | 10통과2-03-03 |
 | 4 | s.h1.future.ethics | 과학 관련 사회적 쟁점과 과학 윤리 | 3, s.m3.future.plan | 10통과2-03-04 |
+
+### 고2 1단원 힘의 평형과 운동 법칙 (T353)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h2.mech.equilibrium | 알짜힘과 돌림힘의 평형 | s.h1.future.ethics, s.h1.mech.inertia | 12물리01-01 |
+| 2 | s.h2.mech.newton | 뉴턴 운동 법칙과 가속도 | 1, s.h1.mech.gravity | 12물리01-02 |
+| 3 | s.h2.mech.accel | 등가속도 운동과 교통안전 (올림피아드 4층) | 2, s.h1.mech.impulse | 12물리01-02 |
+| 4 | s.h2.mech.momentum | 작용 반작용과 운동량 보존 | 3, s.h1.mech.inertia | 12물리01-03 |

@@ -1,0 +1,1524 @@
+{
+  "id": "s.h2.mech.accel",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "motion-energy",
+  "title": "등가속도 운동과 교통안전",
+  "summary": "가속도가 일정한 운동을 등가속도 운동이라고 해. 나중 속도 = 처음 속도 + 가속도 × 시간이고, 이동 거리는 속도-시간 그래프 아래 넓이로 구해. 자동차의 정지 거리는 운전자가 반응하는 동안 가는 공주 거리와 브레이크를 밟은 뒤 미끄러지는 제동 거리를 더한 것이고, 제동 거리는 속력의 제곱에 비례해.",
+  "prerequisites": [
+    "s.h2.mech.newton",
+    "s.h1.mech.impulse"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**등가속도 운동**: 알짜힘이 일정하면 가속도도 일정해서 속도가 1초마다 같은 양씩 변해. 이것이 **등가속도 운동**이야.\n\n나중 속도 = 처음 속도 + 가속도 × 시간\n\n속도-시간 그래프는 **기울어진 곧은 직선**이고, 기울기가 가속도야. 속도가 줄어드는 운동도 가속도의 방향이 운동과 반대인 등가속도 운동이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "속도-시간 그래프 세 가지. 속도가 일정한 수평선, 속도가 고르게 늘어나는 오른쪽 위로 기운 직선, 속도가 고르게 줄어드는 오른쪽 아래로 기운 직선이 차례로 나타난다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 250,
+                "x2": 70,
+                "y2": 30,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 150,
+                "x2": 420,
+                "y2": 150,
+                "stroke": "blue",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 220,
+                "x2": 420,
+                "y2": 60,
+                "stroke": "heat",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 60,
+                "x2": 420,
+                "y2": 230,
+                "stroke": "orange",
+                "width": 3,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 120,
+                "text": "속도 일정",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 80,
+                "text": "속도가 고르게 늘어남",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 140,
+                "text": "속도가 고르게 줄어듦",
+                "size": 19,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 440,
+                "y": 280,
+                "text": "시간",
+                "size": 19,
+                "anchor": "end"
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 25,
+                "text": "속도",
+                "size": 19,
+                "anchor": "start"
+              }
+            ],
+            "frames": [
+              "등속",
+              "가속",
+              "감속"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "처음 속력 4 m/s인 자전거가 2 m/s²으로 가속하면 3초 뒤 속력은 몇 m/s일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "1초마다 2 m/s씩 늘어.",
+            "4 + 2 × 3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "ua-formula"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "속도-시간 그래프가 오른쪽 위로 기울어진 곧은 직선이면 어떤 운동일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "속력이 일정한 운동",
+              "정지",
+              "가속도가 일정한 운동"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "기울기가 가속도야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ua-graph"
+            },
+            {
+              "value": 1,
+              "misconception": "ua-graph"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "속력 20 m/s로 달리던 자동차가 브레이크를 밟아 4초 만에 고르게 멈췄다면 가속도의 크기는 몇 m/s²일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "속도 변화 ÷ 시간",
+            "20 ÷ 4"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 80,
+              "misconception": "ua-formula"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**이동 거리 구하기**: 속도-시간 그래프 아래 넓이가 이동 거리야. 등가속도 운동에서는 넓이가 사다리꼴이라서\n\n- 이동 거리 = (처음 속도 + 나중 속도) ÷ 2 × 시간\n- 정지에서 출발하면 이동 거리 = ½ × 가속도 × 시간²\n- 시간을 모를 때: 나중 속도² − 처음 속도² = 2 × 가속도 × 이동 거리\n\n를 써."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "속도-시간 그래프의 넓이. 처음 속도 10미터 매초에서 2초 뒤 16미터 매초가 되는 직선 아래 사다리꼴 넓이가 이동 거리이다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 250,
+                "x2": 70,
+                "y2": 30,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    70,
+                    250
+                  ],
+                  [
+                    70,
+                    150
+                  ],
+                  [
+                    370,
+                    90
+                  ],
+                  [
+                    370,
+                    250
+                  ]
+                ],
+                "fill": "sky",
+                "stroke": "none"
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 150,
+                "x2": 370,
+                "y2": 90,
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 50,
+                "y": 150,
+                "text": "10",
+                "size": 19,
+                "anchor": "end"
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 90,
+                "text": "16",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 275,
+                "text": "2초",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 220,
+                "y": 200,
+                "text": "넓이 = 이동 거리",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 440,
+                "y": 280,
+                "text": "시간",
+                "size": 19,
+                "anchor": "end"
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 25,
+                "text": "속도 (m/s)",
+                "size": 19,
+                "anchor": "start"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "정지해 있던 자동차가 2 m/s²으로 5초 동안 가속하면 이동 거리는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "hints": [
+            "½ × 가속도 × 시간²",
+            "½ × 2 × 5 × 5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 50,
+              "misconception": "ua-formula"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "처음 속력 10 m/s인 물체가 3 m/s²으로 가속해 속력 16 m/s가 되었다면 그동안 이동 거리는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 26
+          },
+          "hints": [
+            "나중² − 처음² = 2 × 가속도 × 거리",
+            "(256 − 100) ÷ 6"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 52,
+              "misconception": "ua-formula"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "속도-시간 그래프 아래 넓이가 이동 거리가 되는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "짧은 시간 동안 이동 거리 = 속도 × 시간이라고 썼나요?",
+              "그 작은 넓이를 모두 더하면 그래프 아래 넓이가 된다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 자동차의 정지 거리**: 운전자가 위험을 보고 브레이크를 밟기까지 걸리는 시간을 **반응 시간**이라고 해. 정지 거리 = **공주 거리**(반응 시간 동안 처음 속력으로 간 거리) + **제동 거리**(브레이크를 밟은 뒤 미끄러진 거리)야. 아래는 반응 시간 1초, 감속 가속도 크기 5 m/s²으로 계산한 가상 자료야."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "속력에 따른 정지 거리",
+            "headers": [
+              "속력 (m/s)",
+              "공주 거리 (m)",
+              "제동 거리 (m)",
+              "정지 거리 (m)"
+            ],
+            "rows": [
+              [
+                "10",
+                "10",
+                "10",
+                "20"
+              ],
+              [
+                "20",
+                "20",
+                "40",
+                "60"
+              ],
+              [
+                "30",
+                "30",
+                "90",
+                "120"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "정지 거리 막대. 속력 10, 20, 30미터 매초에서 공주 거리는 10, 20, 30미터로 늘고, 제동 거리는 10, 40, 90미터로 훨씬 빠르게 는다.",
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 50,
+                "y": 72,
+                "text": "10 m/s",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 95,
+                "y": 60,
+                "w": 30,
+                "h": 25,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 125,
+                "y": 60,
+                "w": 30,
+                "h": 25,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 151,
+                "y": 108,
+                "text": "20 m",
+                "size": 19,
+                "anchor": "end"
+              },
+              {
+                "kind": "text",
+                "x": 50,
+                "y": 142,
+                "text": "20 m/s",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 95,
+                "y": 130,
+                "w": 60,
+                "h": 25,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 155,
+                "y": 130,
+                "w": 120,
+                "h": 25,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 271,
+                "y": 178,
+                "text": "60 m",
+                "size": 19,
+                "anchor": "end"
+              },
+              {
+                "kind": "text",
+                "x": 50,
+                "y": 212,
+                "text": "30 m/s",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 95,
+                "y": 200,
+                "w": 90,
+                "h": 25,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 185,
+                "y": 200,
+                "w": 270,
+                "h": 25,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 451,
+                "y": 248,
+                "text": "120 m",
+                "size": 19,
+                "anchor": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 100,
+                "y": 268,
+                "w": 20,
+                "h": 20,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 280,
+                "text": "공주 거리",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "rect",
+                "x": 270,
+                "y": 268,
+                "w": 20,
+                "h": 20,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 280,
+                "text": "제동 거리",
+                "size": 19,
+                "anchor": "start"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 속력이 2배가 되면 제동 거리는 몇 배가 될까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "4배",
+              "2배",
+              "같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "10 m/s와 20 m/s를 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ua-square"
+            },
+            {
+              "value": 2,
+              "misconception": "ua-square"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "속력 20 m/s로 달리던 운전자가 위험을 보고 1초 뒤에 브레이크를 밟았어. 공주 거리는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "반응 시간 동안은 처음 속력 그대로 가."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ua-react"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "졸음운전이나 운전 중 휴대 전화 사용이 정지 거리를 늘리는 주된 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "감속 가속도가 커져서",
+              "반응 시간이 길어져 공주 거리가 늘어서",
+              "자동차의 질량이 늘어서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "브레이크를 밟기까지의 시간"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ua-react"
+            },
+            {
+              "value": 2,
+              "misconception": "ua-react"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 미끄러진 거리로 속력 알아내기**: 브레이크를 밟은 자동차는 거의 일정한 가속도로 감속해. 처음 속력을 알면 멈출 때까지 미끄러지는 거리를, 거꾸로 미끄러진 거리를 알면 처음 속력을 구할 수 있어. 속력이 2배면 제동 거리는 4배가 된다는 점을 꼭 기억해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "브레이크를 밟은 자동차. 속력이 30미터 매초에서 15미터 매초, 0으로 줄어드는 동안 고르게 감속하고, 미끄러진 거리가 제동 거리이다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 20,
+                "y1": 250,
+                "x2": 460,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 200,
+                "w": 80,
+                "h": 36,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 38,
+                "cy": 240,
+                "r": 10,
+                "fill": "ink",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 82,
+                "cy": 240,
+                "r": 10,
+                "fill": "ink",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 170,
+                "text": "30 m/s",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 220,
+                "y": 200,
+                "w": 80,
+                "h": 36,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 238,
+                "cy": 240,
+                "r": 10,
+                "fill": "ink",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 282,
+                "cy": 240,
+                "r": 10,
+                "fill": "ink",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 170,
+                "text": "15 m/s",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 340,
+                "y": 200,
+                "w": 80,
+                "h": 36,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 358,
+                "cy": 240,
+                "r": 10,
+                "fill": "ink",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 402,
+                "cy": 240,
+                "r": 10,
+                "fill": "ink",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 170,
+                "text": "0 m/s",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 280,
+                "x2": 380,
+                "y2": 280,
+                "stroke": "line",
+                "width": 2,
+                "dashed": true,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 220,
+                "y": 290,
+                "text": "제동 거리",
+                "size": 19,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "브레이크를 밟는 동안 고르게 감속",
+                "size": 19
+              }
+            ],
+            "frames": [
+              "브레이크",
+              "감속 중",
+              "멈춤"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "속력 30 m/s로 달리던 자동차가 6 m/s²으로 고르게 감속하면 멈출 때까지 미끄러진 거리는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 75
+          },
+          "hints": [
+            "0² − 30² = 2 × (−6) × 거리",
+            "900 ÷ 12"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 150,
+              "misconception": "ua-formula"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "같은 도로에서 속력 15 m/s일 때 제동 거리가 18 m였다면 속력 30 m/s일 때 제동 거리는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 72
+          },
+          "hints": [
+            "속력이 2배",
+            "제동 거리는 속력의 제곱에 비례"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 36,
+              "misconception": "ua-square"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "속력 25 m/s로 달리던 운전자의 반응 시간이 0.8초라면 공주 거리는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "속력 × 반응 시간",
+            "25 × 0.8"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ua-react"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "정지해 있던 자동차가 고르게 가속해 10초 뒤 속력이 20 m/s가 되었어. 이 10초 동안 이동 거리는 몇 m일까?",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "평균 속력 = (0 + 20) ÷ 2",
+            "10 × 10"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 200,
+              "misconception": "ua-avg"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "어린이 보호 구역의 제한 속력을 낮게 정하는 까닭으로 가장 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "자동차 연료를 아끼려고",
+              "속력을 낮추면 공주 거리가 0이 되어서",
+              "제동 거리가 속력의 제곱에 비례해 속력을 낮추면 훨씬 짧은 거리에서 멈출 수 있어서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "속력과 제동 거리의 관계"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ua-square"
+            },
+            {
+              "value": 1,
+              "misconception": "ua-react"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "학교 앞 교통안전 캠페인 포스터에 넣을 문구와 그래프를 정지 거리 자료를 근거로 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "속력과 정지 거리의 관계를 근거로 썼나요?",
+              "공주 거리를 줄이는 행동도 넣었나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "비가 오거나 눈이 올 때 운전자가 안전거리를 어떻게 바꿔야 할지 근거를 들어 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "미끄러운 길에서 감속 가속도가 작아진다고 썼나요?",
+              "제동 거리가 늘어난다고 설명했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 감속할 때 가속도는 운동 방향과 반대라서, 운동 방향을 +로 잡으면 가속도를 −로 써. 앞차와 같은 속력으로 달리다 앞차가 급정거하면, 두 차의 제동 성능이 같을 때 내 차는 앞차보다 **공주 거리만큼** 더 가서 멈춰. 그래서 안전거리는 적어도 공주 거리보다 길어야 하고, 실제로는 훨씬 넉넉히 둬."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "앞차와 내 차 사이의 안전거리. 두 차가 같은 방향으로 달리고, 사이 간격이 안전거리로 표시되어 있다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 20,
+                "y1": 240,
+                "x2": 460,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 190,
+                "w": 80,
+                "h": 36,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 78,
+                "cy": 230,
+                "r": 10,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 122,
+                "cy": 230,
+                "r": 10,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 340,
+                "y": 190,
+                "w": 80,
+                "h": 36,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 358,
+                "cy": 230,
+                "r": 10,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 402,
+                "cy": 230,
+                "r": 10,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 145,
+                "y1": 170,
+                "x2": 335,
+                "y2": 170,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "both"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 145,
+                "text": "안전거리",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 280,
+                "text": "내 차",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 280,
+                "text": "앞차",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "속력 20 m/s에서 −4 m/s²의 가속도로 감속하는 자동차의 3초 뒤 속력은 몇 m/s일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "가속도가 −이면 속도가 줄어.",
+            "20 − 4 × 3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 32,
+              "misconception": "ua-sign"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "앞차와 같은 속력으로 달리다 앞차가 급정거했어. 두 차의 제동 성능이 같다면 내 차가 앞차보다 더 가는 거리는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "내 공주 거리만큼",
+              "앞차 제동 거리의 2배",
+              "더 가지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "앞차는 바로 브레이크를 밟았어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ua-react"
+            },
+            {
+              "value": 2,
+              "misconception": "ua-react"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "바퀴가 잠기지 않게 하는 브레이크",
+      "md": "급히 브레이크를 밟아 바퀴가 멈춘 채 미끄러지면 운전대를 돌려도 차가 방향을 바꾸지 못해. 잠김 방지 브레이크(ABS)는 바퀴가 잠기려 할 때 브레이크를 1초에 여러 번 풀었다 잡았다 해서 바퀴가 계속 굴러가게 해. 그래서 브레이크를 밟은 채로도 방향을 틀 수 있어. ABS를 쓰면 젖은 길에서는 바퀴가 잠길 때보다 제동 거리가 짧아지는 경우가 많지만, 눈길이나 자갈길에서는 오히려 길어질 수도 있어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "교통사고 조사 분석 전문가",
+      "md": "교통사고 조사 분석 전문가는 사고 현장에 남은 타이어 미끄럼 자국의 길이, 도로 상태, 차량 블랙박스 기록을 모아 사고 직전 속력과 운전자가 반응한 시점을 계산해. 미끄러진 거리와 감속 가속도로 처음 속력을 거꾸로 구하는 등가속도 운동 식이 기본 도구야. 분석 결과는 사고 원인을 밝히고 위험한 도로를 고치는 데 쓰여.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "ua-formula",
+      "description": "등가속도 식에서 시간을 곱하지 않거나 ½, 2를 빠뜨림",
+      "hint": "식마다 단위를 맞춰 보고 그래프 넓이로 다시 확인하게 한다."
+    },
+    {
+      "id": "ua-graph",
+      "description": "속도-시간 그래프의 기울기와 모양이 뜻하는 운동을 혼동함",
+      "hint": "기울기 = 가속도, 수평선 = 등속이라는 것을 세 그래프로 비교하게 한다."
+    },
+    {
+      "id": "ua-square",
+      "description": "제동 거리가 속력에 정비례한다고 생각함",
+      "hint": "정지 거리 표에서 속력 2배일 때 제동 거리가 4배인 것을 확인하게 한다."
+    },
+    {
+      "id": "ua-react",
+      "description": "반응 시간 동안 이동한 공주 거리를 빠뜨림",
+      "hint": "정지 거리 = 공주 거리 + 제동 거리 그림을 보게 한다."
+    },
+    {
+      "id": "ua-avg",
+      "description": "등가속도 운동의 이동 거리를 나중 속력 × 시간으로 구함",
+      "hint": "평균 속력 = (처음 + 나중) ÷ 2를 그래프 넓이로 확인하게 한다."
+    },
+    {
+      "id": "ua-sign",
+      "description": "감속할 때 가속도의 방향(부호)을 생각하지 않고 더함",
+      "hint": "운동 방향을 +로 잡고 감속 가속도는 −로 쓰게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **등가속도 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "정지해 있던 물체가 3 m/s²으로 가속하면 4초 뒤 속력은 몇 m/s일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "나중 속도 = 처음 + 가속도 × 시간",
+              "0 + 3 × 4",
+              "단위 m/s"
+            ],
+            "solution": "3 × 4 = **12** m/s야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "속력 12 m/s로 달리던 자전거가 3초 만에 고르게 멈췄다면 가속도의 크기는 몇 m/s²일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "속도 변화 12",
+              "12 ÷ 3",
+              "크기만"
+            ],
+            "solution": "12 ÷ 3 = **4** m/s²이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "자동차의 정지 거리를 이루는 두 거리는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "공주 거리와 안전거리",
+                "공주 거리와 제동 거리",
+                "제동 거리와 차의 길이"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "반응하는 동안",
+              "브레이크를 밟은 뒤",
+              "두 거리의 합"
+            ],
+            "solution": "**공주 거리와 제동 거리**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **식 골라 쓰기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "정지해 있던 물체가 고르게 가속해 4초 동안 32 m를 갔다면 가속도는 몇 m/s²일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "거리 = ½ × 가속도 × 시간²",
+              "32 = ½ × a × 16",
+              "a = 64 ÷ 16"
+            ],
+            "solution": "64 ÷ 16 = **4** m/s²이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "처음 속력 8 m/s인 물체가 2 m/s²으로 가속하며 20 m를 가면 속력은 몇 m/s가 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "나중² = 처음² + 2 × 가속도 × 거리",
+              "64 + 80 = 144",
+              "제곱근"
+            ],
+            "solution": "√144 = **12** m/s야."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "같은 도로에서 속력이 3배가 되면 제동 거리는 몇 배가 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "제동 거리 ∝ 속력²",
+              "3 × 3",
+              "배"
+            ],
+            "solution": "3² = **9**배야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **그래프와 비율**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "등가속도로 움직이는 물체의 속력이 2초에 6 m/s, 5초에 15 m/s였다면 가속도는 몇 m/s²일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "속도 변화 15 − 6 = 9",
+              "걸린 시간 5 − 2 = 3",
+              "9 ÷ 3"
+            ],
+            "solution": "9 ÷ 3 = **3** m/s²이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "정지 상태에서 등가속도 운동을 하는 물체가 처음 1초 동안 2 m를 갔다면 처음 3초 동안은 몇 m를 갈까?",
+            "answer": {
+              "kind": "number",
+              "value": 18
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "거리는 시간²에 비례",
+              "3초는 1초의 3배",
+              "2 × 9"
+            ],
+            "solution": "2 × 9 = **18** m야."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "반응 시간 1초, 감속 가속도 크기 5 m/s²인 자동차가 속력 15 m/s로 달릴 때 정지 거리는 몇 m일까?",
+            "answer": {
+              "kind": "number",
+              "value": 37.5
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "공주 거리 15 × 1 = 15",
+              "제동 거리 225 ÷ 10 = 22.5",
+              "15 + 22.5"
+            ],
+            "solution": "15 + 22.5 = **37.5** m야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 **올림피아드: 교통안전 분석**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "속력 20 m/s로 달리던 운전자가 앞 50 m에 멈춘 차를 보고 0.5초 뒤 브레이크를 밟았어. 부딪치지 않으려면 감속 가속도의 크기가 적어도 몇 m/s²이어야 할까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "공주 거리 20 × 0.5 = 10 m",
+              "남은 거리 40 m",
+              "a = 400 ÷ (2 × 40)"
+            ],
+            "solution": "400 ÷ 80 = **5** m/s²이야."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "감속 가속도 크기가 8 m/s²인 자동차의 운전자 반응 시간이 0.5초야. 정지 거리를 35 m 이내로 하려면 속력이 최대 몇 m/s여야 할까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "0.5 × v + v² ÷ 16 = 35",
+              "v² + 8v − 560 = 0",
+              "(v − 20)(v + 28) = 0"
+            ],
+            "solution": "v = **20** m/s야."
+          },
+          {
+            "id": "g4-3",
+            "type": "choice",
+            "prompt": "고속도로에서 속력을 시속 100 km에서 시속 120 km로 높이면 같은 조건에서 제동 거리는 어떻게 될까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "1.2배로 늘어난다",
+                "변하지 않는다",
+                "약 1.44배로 늘어난다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "제동 거리 ∝ 속력²",
+              "120 ÷ 100 = 1.2",
+              "1.2 × 1.2"
+            ],
+            "solution": "1.2² = **1.44**배로 늘어."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
