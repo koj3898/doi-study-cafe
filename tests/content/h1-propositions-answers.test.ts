@@ -116,7 +116,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.prop.condition/a4": 3,
   "m.h1.prop.condition/a5": -1,
   "m.h1.prop.condition/d1": [
-    "충분조건이지만 필요조건은 아니야"
+    "필요충분조건이야"
   ],
   "m.h1.prop.condition/d2": 2,
   "m.h1.prop.condition/g1-1": [
@@ -131,7 +131,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.prop.condition/g2-2": 3,
   "m.h1.prop.condition/g2-3": 3,
   "m.h1.prop.condition/g3-1": [
-    "필요조건이지만 충분조건은 아니야"
+    "필요충분조건이야"
   ],
   "m.h1.prop.condition/g3-2": 1,
   "m.h1.prop.condition/g3-3": 4,
@@ -166,7 +166,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.prop.absineq/g4-3": 18,
   "m.h1.ut.propositions/r1-01": 5,
   "m.h1.ut.propositions/r1-02": [
-    "x² ≠ 9 이면 x ≠ 3 이다"
+    "x 가 홀수이면 x 는 4 의 배수가 아니다"
   ],
   "m.h1.ut.propositions/r1-03": [
     "충분조건이지만 필요조건은 아니야"
@@ -176,22 +176,22 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.propositions/r1-06": [
     "어떤 실수 x 에 대하여 x² + 1 ≤ 0 이다"
   ],
-  "m.h1.ut.propositions/r1-07": 3,
+  "m.h1.ut.propositions/r1-07": 2,
   "m.h1.ut.propositions/r1-08": 4,
   "m.h1.ut.propositions/r1-09": 3,
   "m.h1.ut.propositions/r1-10": 3,
-  "m.h1.ut.propositions/r1-11": -5,
+  "m.h1.ut.propositions/r1-11": 3,
   "m.h1.ut.propositions/r1-12": 8,
   "m.h1.ut.propositions/r1-13": 16,
   "m.h1.ut.propositions/r1-14": 18,
   "m.h1.ut.propositions/r1-15": 1,
-  "m.h1.ut.propositions/r1-16": 7,
+  "m.h1.ut.propositions/r1-16": 10,
   "m.h1.ut.propositions/r1-17": 1,
   "m.h1.ut.propositions/r1-18": 9,
   "m.h1.ut.propositions/r1-19": 6,
   "m.h1.ut.propositions/r1-20": 16,
   "m.h1.ut.propositions/r1-21": 3,
-  "m.h1.ut.propositions/r1-22": 4,
+  "m.h1.ut.propositions/r1-22": 10,
   "m.h1.ut.propositions/r1-23": 3,
   "m.h1.ut.propositions/r1-24": 6,
   "m.h1.ut.propositions/r1-25": 1,
@@ -207,22 +207,22 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.propositions/r2-06": [
     "모든 자연수 n 에 대하여 n² ≠ 2n 이다"
   ],
-  "m.h1.ut.propositions/r2-07": 3,
+  "m.h1.ut.propositions/r2-07": 2,
   "m.h1.ut.propositions/r2-08": 5,
   "m.h1.ut.propositions/r2-09": 5,
   "m.h1.ut.propositions/r2-10": 3,
-  "m.h1.ut.propositions/r2-11": -2,
+  "m.h1.ut.propositions/r2-11": 4,
   "m.h1.ut.propositions/r2-12": 16,
   "m.h1.ut.propositions/r2-13": 25,
   "m.h1.ut.propositions/r2-14": 32,
   "m.h1.ut.propositions/r2-15": 2,
-  "m.h1.ut.propositions/r2-16": 9,
+  "m.h1.ut.propositions/r2-16": 12,
   "m.h1.ut.propositions/r2-17": 5,
   "m.h1.ut.propositions/r2-18": 16,
   "m.h1.ut.propositions/r2-19": 6,
   "m.h1.ut.propositions/r2-20": 16,
   "m.h1.ut.propositions/r2-21": 5,
-  "m.h1.ut.propositions/r2-22": 9,
+  "m.h1.ut.propositions/r2-22": 6,
   "m.h1.ut.propositions/r2-23": 8,
   "m.h1.ut.propositions/r2-24": 9,
   "m.h1.ut.propositions/r2-25": 4,
@@ -238,22 +238,22 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.propositions/r3-06": [
     "어떤 정수 n 에 대하여 n² < n 이다"
   ],
-  "m.h1.ut.propositions/r3-07": 5,
+  "m.h1.ut.propositions/r3-07": 4,
   "m.h1.ut.propositions/r3-08": -2,
   "m.h1.ut.propositions/r3-09": 5,
   "m.h1.ut.propositions/r3-10": 6,
-  "m.h1.ut.propositions/r3-11": -8,
+  "m.h1.ut.propositions/r3-11": 3,
   "m.h1.ut.propositions/r3-12": 27,
-  "m.h1.ut.propositions/r3-13": 25,
+  "m.h1.ut.propositions/r3-13": 36,
   "m.h1.ut.propositions/r3-14": 50,
   "m.h1.ut.propositions/r3-15": 2,
-  "m.h1.ut.propositions/r3-16": 12,
+  "m.h1.ut.propositions/r3-16": 15,
   "m.h1.ut.propositions/r3-17": -1,
   "m.h1.ut.propositions/r3-18": 25,
   "m.h1.ut.propositions/r3-19": 8,
   "m.h1.ut.propositions/r3-20": 128,
   "m.h1.ut.propositions/r3-21": 3,
-  "m.h1.ut.propositions/r3-22": 16,
+  "m.h1.ut.propositions/r3-22": 8,
   "m.h1.ut.propositions/r3-23": 15,
   "m.h1.ut.propositions/r3-24": [
     166,
