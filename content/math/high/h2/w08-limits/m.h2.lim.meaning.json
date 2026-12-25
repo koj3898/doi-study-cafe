@@ -1,0 +1,600 @@
+{
+  "id": "m.h2.lim.meaning",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "change-relation",
+  "title": "함수의 극한의 뜻",
+  "summary": "x 가 a 가 아니면서 a 에 한없이 가까워질 때 f(x) 의 값이 일정한 값 L 에 한없이 가까워지면 f(x) 는 L 에 수렴한다고 하고 $\\displaystyle\\lim_{x\\to a}$ f(x) = L 로 나타낸다. 이때 x = a 에서의 함숫값 f(a) 는 극한값과 다를 수도 있고, 정의되지 않아도 된다. x 가 a 보다 작으면서 a 에 가까워질 때의 극한을 좌극한, 크면서 가까워질 때의 극한을 우극한이라 하며, 극한값이 존재하려면 좌극한과 우극한이 모두 존재하고 서로 같아야 한다. f(x) 의 값이 한없이 커지면 양의 무한대로 발산한다고 한다.",
+  "prerequisites": [
+    "m.h1.ri.ratgraph",
+    "m.h1.func.meaning"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "x 가 a 에 **한없이 가까워질 때** f(x) 가 다가가는 값이 극한값이야. **왼쪽에서 다가가면 좌극한, 오른쪽에서 다가가면 우극한**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$\\displaystyle\\lim_{x\\to 2}$ (x² + 1) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "x 가 2 에 가까워지면 x² 은 4 에 가까워져."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "f(x) = x + 1 (x < 1), f(x) = 3 − 2x (x ≥ 1) 일 때 $\\displaystyle\\lim_{x\\to 1-}$ f(x) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "x 가 1 보다 작은 쪽에서 다가가.",
+            "그쪽 식은 x + 1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-lim-value"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$\\displaystyle\\lim_{x\\to \\infty}$ (2 + 1/x) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "x 가 한없이 커지면 1/x 은 0 에 가까워져."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "극한값은 **좌극한 = 우극한** 일 때만 있어. 극한값은 **함숫값과 상관없이** 정해져."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "f(x) = x + a (x < 2), f(x) = x² (x ≥ 2) 에 대하여 $\\displaystyle\\lim_{x\\to 2}$ f(x) 의 값이 존재할 때 상수 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "좌극한 2 + a.",
+            "우극한 4."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "f(x) = |x|/x 일 때 $\\displaystyle\\lim_{x\\to 0}$ f(x) 에 대해 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "존재하지 않는다",
+              "1",
+              "0"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "x > 0 이면 f(x) = 1.",
+            "x < 0 이면 f(x) = −1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-lim-side"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "f(x) = (x² − 1)/(x − 1) 은 x = 1 에서 정의되지 않지만 $\\displaystyle\\lim_{x\\to 1}$ f(x) = 2 인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "x ≠ 1 이면 f(x) = x + 1 이라고 했나요?",
+              "극한은 x = 1 에서의 값이 아니라 1 에 가까워질 때를 본다고 했나요?",
+              "그래서 x + 1 이 2 에 가까워진다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "시간이 한없이 흐를 때 다가가는 값, 기준 시각 바로 앞뒤의 요금처럼 생활 속 양도 극한으로 나타내."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "뜨거운 물을 방에 두면 t 분 뒤 온도가 T(t) = 20 + 60/(t + 1) (°C) 이야. $\\displaystyle\\lim_{t\\to \\infty}$ T(t) 는 몇 °C 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20,
+            "signed": true
+          },
+          "hints": [
+            "t 가 커지면 60/(t + 1) 은 0 에 가까워져."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "주차 요금이 1 시간 이하면 2000 원, 1 시간을 넘으면 3000 원이야. 주차 시간 t 시간의 요금 f(t) 에 대하여 $\\displaystyle\\lim_{t\\to 1+}$ f(t) 는 몇 원일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3000,
+            "signed": true
+          },
+          "hints": [
+            "1 시간보다 조금 더 주차했을 때를 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2000,
+              "misconception": "hm-lim-value"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "약을 먹고 t 시간 뒤 혈액 속 농도가 C(t) = 10t/(t² + 1) 일 때 $\\displaystyle\\lim_{t\\to \\infty}$ C(t) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0,
+            "signed": true
+          },
+          "hints": [
+            "분모와 분자를 t² 으로 나눠 봐."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "구간마다 식이 다르면 **다가가는 쪽의 식** 을 써. 절댓값은 **부호에 따라 나눠**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "f(x) = x² + 1 (x < 1), f(x) = 2x − 3 (x ≥ 1) 일 때 $\\displaystyle\\lim_{x\\to 1-}$ f(x) + $\\displaystyle\\lim_{x\\to 1+}$ f(x) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "좌극한 2.",
+            "우극한 −1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -2,
+              "misconception": "hm-lim-value"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$\\displaystyle\\lim_{x\\to 1-}$ (x² − x)/|x − 1| 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "x < 1 이면 |x − 1| = 1 − x.",
+            "x(x − 1)/(1 − x) = −x."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-lim-side"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "f(x) = x² − 2x (x ≠ 1), f(1) = 5 일 때 $\\displaystyle\\lim_{x\\to 1}$ f(x) + f(1) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "극한값은 x² − 2x 로 구해.",
+            "−1 + 5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "hm-lim-value"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "$\\displaystyle\\lim_{x\\to 0+}$ 1/x 에 대해 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "0 에 수렴한다",
+              "양의 무한대로 발산한다",
+              "1 에 수렴한다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "x = 0.1, 0.01, … 을 넣어 봐."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "f(x) = x + 1 (x ≤ 0), f(x) = x² + k (x > 0) 에 대하여 $\\displaystyle\\lim_{x\\to 0}$ f(x) 가 존재할 때 상수 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "좌극한 1.",
+            "우극한 k."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "좌극한과 우극한의 **차** 로 극한이 있는지 가늠하고, 여러 조건을 한꺼번에 풀어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$\\displaystyle\\lim_{x\\to 1+}$ (x² − 1)/|x − 1| − $\\displaystyle\\lim_{x\\to 1-}$ (x² − 1)/|x − 1| 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "오른쪽에서는 x + 1.",
+            "왼쪽에서는 −(x + 1)."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "f(x) = ax + 1 (x < 1), f(x) = x² + b (x ≥ 1) 이고 $\\displaystyle\\lim_{x\\to 1}$ f(x) = 3 일 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "a + 1 = 3.",
+            "1 + b = 3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **조건으로 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "양수 a 에 대하여 f(x) = x + 2 (x < a), f(x) = x² (x ≥ a) 이고 $\\displaystyle\\lim_{x\\to a}$ f(x) 가 존재할 때 a 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "좌극한 a + 2.",
+              "우극한 a².",
+              "a² = a + 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a + 2 = a² 에서 a = 2 또는 −1. 양수라 **2**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "f(x) = x + 3 (x < 0), f(x) = x − 1 (x ≥ 0) 일 때 $\\displaystyle\\lim_{t\\to 0+}$ f(−t) + $\\displaystyle\\lim_{t\\to 0-}$ f(t) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6,
+              "signed": true
+            },
+            "hints": [
+              "t → 0+ 이면 −t 는 0 보다 작은 쪽에서 다가가.",
+              "둘 다 x + 3 쪽.",
+              "3 + 3."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "−t 는 왼쪽에서 0 에 다가가 f(−t) → 3. t → 0− 도 f(t) → 3. 합 **6**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "f(x) = 1 − x (x < 1), f(x) = x − 1 (x ≥ 1) 일 때 $\\displaystyle\\lim_{x\\to 1+}$ f(f(x)) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "x → 1+ 이면 f(x) = x − 1 은 0 보다 큰 쪽에서 0 에 다가가.",
+              "f(0 근처) 는 1 − x 쪽.",
+              "1 − 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "안쪽 f(x) = x − 1 → 0+ 이고, 0 근처는 x < 1 이라 f 의 값이 1 − (0 에 가까운 수) → **1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **좌우를 나눠 보기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "f(x) = x (x < 0), f(x) = 1 (0 ≤ x < 2), f(x) = x − 1 (x ≥ 2) 일 때 $\\displaystyle\\lim_{x\\to a}$ f(x) 가 존재하지 않는 실수 a 의 개수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "식이 바뀌는 곳은 0 과 2.",
+              "x = 0 에서 좌극한 0, 우극한 1.",
+              "x = 2 에서 좌극한 1, 우극한 1."
+            ],
+            "tags": [
+              "classify"
+            ],
+            "solution": "x = 0 에서만 좌극한 0 ≠ 우극한 1. 나머지 점에서는 존재해 **1** 개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$\\displaystyle\\lim_{x\\to 0+}$ (x² + 2x)/|x| + $\\displaystyle\\lim_{x\\to 0-}$ (x² + 2x)/|x| 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0,
+              "signed": true
+            },
+            "hints": [
+              "x > 0 이면 x + 2.",
+              "x < 0 이면 −(x + 2).",
+              "2 + (−2)."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "오른쪽은 x + 2 → 2, 왼쪽은 −x − 2 → −2. 합 **0**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "$\\displaystyle\\lim_{x\\to 2-}$ (x² − 4)/|x − 2| 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -4,
+              "signed": true
+            },
+            "hints": [
+              "x < 2 이면 |x − 2| = 2 − x.",
+              "(x − 2)(x + 2)/(2 − x).",
+              "−(x + 2)."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "x < 2 에서 식은 −(x + 2) 라 **−4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **극한이 생기도록**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "f(x) = 1 (x < 0), f(x) = −1 (x ≥ 0) 일 때 $\\displaystyle\\lim_{x\\to 0}$ {f(x)}² 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "$\\displaystyle\\lim_{x\\to 0}$ f(x) 는 없어.",
+              "제곱하면 어느 쪽도 1.",
+              "좌우가 같아."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "x ≠ 0 근처에서 {f(x)}² = 1 이라 **1**. f(x) 의 극한이 없어도 제곱의 극한은 있을 수 있어."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "f(x) = |x|/x 일 때 $\\displaystyle\\lim_{x\\to 0}$ {f(x) + f(−x)} 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0,
+              "signed": true
+            },
+            "hints": [
+              "x > 0 이면 f(x) = 1, f(−x) = −1.",
+              "x < 0 이면 반대.",
+              "늘 0."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "x ≠ 0 이면 f(x) + f(−x) = 0 이라 **0**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "f(x) = 2 (x < 0), f(x) = 5 (x ≥ 0), g(x) = 1 (x < 0), g(x) = 0 (x ≥ 0) 일 때 $\\displaystyle\\lim_{x\\to 0}$ {f(x) + kg(x)} 가 존재하는 상수 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "좌극한 2 + k.",
+              "우극한 5.",
+              "같게 놓아."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2 + k = 5 라 k = **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "코시와 극한",
+      "md": "'한없이 가까워진다' 는 말을 수학자들이 정확하게 다듬은 것은 19세기였어. 프랑스의 코시는 극한을 바탕으로 수학의 여러 개념을 새로 세웠어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "닿지 않고 다가가기",
+      "md": "1/2, 2/3, 3/4, 4/5, … 은 어떤 수에 다가갈까? 그 수와 같은 항이 있을까? 극한값과 실제로 닿는 값의 차이를 생각해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-lim-value",
+      "description": "극한값 대신 x = a 에서의 함숫값 f(a) 를 씀",
+      "hint": "x = a 바로 옆의 값(예: 0.9, 0.99)을 넣어 보게 한다."
+    },
+    {
+      "id": "hm-lim-side",
+      "description": "좌극한과 우극한 중 한쪽만 보고 극한값을 정함",
+      "hint": "왼쪽과 오른쪽에서 각각 값을 넣어 비교하게 한다."
+    }
+  ]
+}
