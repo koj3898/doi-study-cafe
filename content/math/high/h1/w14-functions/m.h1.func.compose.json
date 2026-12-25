@@ -1,0 +1,590 @@
+{
+  "id": "m.h1.func.compose",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "change-relation",
+  "title": "합성함수",
+  "summary": "두 함수 f: X → Y, g: Y → Z 에 대하여 X 의 각 원소 x 에 Z 의 원소 g(f(x)) 를 대응시키는 함수를 f 와 g 의 합성함수라 하고 g∘f 로 나타낸다. 합성함수에서 교환법칙 g∘f = f∘g 는 일반적으로 성립하지 않지만 결합법칙 h∘(g∘f) = (h∘g)∘f 는 성립한다. 항등함수 I 에 대하여 f∘I = I∘f = f 이다.",
+  "prerequisites": [
+    "m.h1.func.meaning"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "(g∘f)(x) = g(f(x)). **f 를 먼저**, 그 결과를 g 에 넣어. 기호에서 오른쪽에 있는 함수가 먼저야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "f(x) = 2x + 1, g(x) = x² 일 때 (g∘f)(1) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "f(1) = 3.",
+            "g(3)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "hm-comp-order"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "f(x) = 2x + 1, g(x) = x² 일 때 (f∘g)(2) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "g(2) = 4.",
+            "f(4)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 25,
+              "misconception": "hm-comp-order"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "(g∘f)(x) 와 같은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "g(f(x))",
+              "f(g(x))",
+              "f(x)g(x)"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "오른쪽의 f 가 먼저."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-comp-order"
+            },
+            {
+              "value": 2,
+              "misconception": "hm-comp-sub"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "합성함수는 순서를 바꾸면 보통 달라져(**교환법칙 ×**). 하지만 세 함수를 합성할 때 어디부터 묶어도 같아(**결합법칙 ○**)."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "세 함수 f, g, h 에 대하여 항상 성립하는 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "g∘f = f∘g",
+              "h∘(g∘f) = (h∘g)∘f",
+              "f∘f = f"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "결합법칙.",
+            "f(x) = x + 1, g(x) = 2x 로 g∘f, f∘g 를 비교해 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-comp-order"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "f(x) = 3x − 2, g(x) = 2x + b 에 대하여 f∘g = g∘f 일 때 b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "(f∘g)(x) = 6x + 3b − 2.",
+            "(g∘f)(x) = 6x − 4 + b."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "합성함수에서 교환법칙이 성립하지 않는다는 것을 f(x) = x + 1, g(x) = x² 으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "(g∘f)(x) = (x + 1)² 이라고 했나요?",
+              "(f∘g)(x) = x² + 1 이라고 했나요?",
+              "두 식이 달라(x = 1 이면 4 와 2) 교환법칙이 성립하지 않는다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "여러 단계를 차례로 거치는 계산은 합성함수야. 어떤 단계를 먼저 하느냐에 따라 결과가 달라질 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "물건값 x 원에 10 % 할인하는 f(x) = 0.9x 를 먼저, 2000 원 쿠폰 g(x) = x − 2000 을 나중에 적용해. 30000 원짜리 물건의 값 (g∘f)(30000) 은 몇 원일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25000
+          },
+          "hints": [
+            "f(30000) = 27000.",
+            "g(27000)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 25200,
+              "misconception": "hm-comp-order"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "x 시간 걸은 거리는 f(x) = 4x (km), d km 를 걸을 때 쓰는 열량은 g(d) = 60d (kcal) 야. 2.5 시간 걸었을 때 쓴 열량 (g∘f)(2.5) 는 몇 kcal 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 600
+          },
+          "hints": [
+            "f(2.5) = 10.",
+            "g(10)."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "기계 A 는 넣은 수를 2 배로, 기계 B 는 3 을 더해 내보내. 5 를 A 에 넣고 나온 수를 B 에 넣으면 얼마가 나올까?",
+          "answer": {
+            "kind": "number",
+            "value": 13
+          },
+          "hints": [
+            "A 를 먼저.",
+            "5 × 2 + 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 16,
+              "misconception": "hm-comp-order"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "f 와 g∘f 가 주어지면 f(x) = t 로 놓고 g(t) 를 t 의 식으로 바꿔. 반복 합성은 값이 **되풀이되는 주기**를 찾아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "f(x) = 2x + 3, (f∘g)(x) = 4x − 1 일 때 g(2) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "f(g(2)) = 7.",
+            "2g(2) + 3 = 7."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "f(x) = x + 2, (g∘f)(x) = x² + 4x + 1 일 때 g(3) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "x + 2 = 3 이 되는 x = 1.",
+            "g(3) = (g∘f)(1)."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "함수 f(x) 가 x ≥ 3 일 때 x − 3, x < 3 일 때 x + 2 야. (f∘f)(4) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "f(4) = 1.",
+            "f(1) = 3."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "f(x) = −x + 3 에 대하여 f¹ = f, fⁿ⁺¹ = f∘fⁿ 일 때 f¹⁰¹(5) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "(f∘f)(x) = x.",
+            "홀수 번이면 f 한 번과 같아."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "X = {1, 2, 3} 에서 X 로의 함수 f 가 f(1) = 2, f(2) = 3, f(3) = 1 이야. f¹ = f, fⁿ⁺¹ = f∘fⁿ 일 때 f⁵⁰(1) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "3 번 합성하면 제자리.",
+            "50 = 3 × 16 + 2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "f(x) = ax + b 를 여러 번 합성하면 기울기는 곱해지고 상수항은 쌓여. 계수를 비교해 a, b 를 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "a > 0 인 일차함수 f(x) = ax + b 에 대하여 (f∘f)(x) = 9x + 8 일 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "(f∘f)(x) = a²x + ab + b.",
+            "a = 3, 4b = 8."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "f(x) = x² − 1, g(x) = 2x + 1 에 대하여 (f∘g)(a) = (g∘f)(a) 를 만족하는 모든 실수 a 의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "(2a + 1)² − 1 = 2(a² − 1) + 1.",
+            "2a² + 4a + 1 = 0."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **합성과 대입**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "f(2x − 1) = 4x² + 2 일 때 f(3) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 18
+            },
+            "hints": [
+              "2x − 1 = 3 이 되는 x 를 찾아.",
+              "x = 2.",
+              "4 × 4 + 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2x − 1 = 3 이면 x = 2. f(3) = 4 × 2² + 2 = **18**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "f(x) = x² − 2x 일 때 방정식 (f∘f)(x) = 0 의 서로 다른 실근은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "f(t) = 0 이면 t = 0 또는 2.",
+              "f(x) = 0 과 f(x) = 2 를 각각 풀어.",
+              "x² − 2x − 2 = 0 의 판별식."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "f(f(x)) = 0 이면 f(x) = 0 또는 2. f(x) = 0 에서 x = 0, 2, f(x) = 2 에서 x = 1 ± √3. 모두 **4**개."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "f(x) = |x − 1| 일 때 방정식 (f∘f)(x) = 1 의 서로 다른 실근은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "hints": [
+              "|t − 1| = 1 이면 t = 0 또는 2.",
+              "|x − 1| = 0, |x − 1| = 2 를 풀어.",
+              "x = 1, −1, 3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "f(x) = 0 또는 2. |x − 1| = 0 에서 x = 1, |x − 1| = 2 에서 x = −1, 3. **3**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **반복 합성**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "X = {1, 2, 3, 4} 에서 X 로의 함수 f 가 f(1) = 3, f(2) = 4, f(3) = 2, f(4) = 1 이야. f¹ = f, fⁿ⁺¹ = f∘fⁿ 일 때 f²⁰²⁷(1) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "1 → 3 → 2 → 4 → 1.",
+              "4 번마다 제자리.",
+              "2027 = 4 × 506 + 3."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "1 → 3 → 2 → 4 → 1 로 4 번마다 돌아와. 2027 을 4 로 나눈 나머지 3 이라 1 에서 세 번 가면 **4**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "자연수 x 에 대하여 f(x) 는 x 가 짝수이면 x/2, 홀수이면 x + 5 야. f¹ = f, fⁿ⁺¹ = f∘fⁿ 일 때 f¹⁰⁰(1) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "1 → 6 → 3 → 8 → 4 → 2 → 1.",
+              "6 번마다 제자리.",
+              "100 = 6 × 16 + 4."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "1 → 6 → 3 → 8 → 4 → 2 → 1 로 6 번마다 돌아와. 100 을 6 으로 나눈 나머지 4 라 네 번 가면 **4**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "0 ≤ x ≤ 1 에서 정의된 함수 f(x) 는 0 ≤ x ≤ 1/2 일 때 2x, 1/2 < x ≤ 1 일 때 2 − 2x 야. 방정식 (f∘f)(x) = x 를 만족하는 x 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "hints": [
+              "y = f(x) 는 0 에서 1 까지 올라갔다 내려오는 꺾은선.",
+              "y = (f∘f)(x) 는 그런 꺾은선이 두 번 되풀이돼.",
+              "직선 y = x 와 만나는 점을 세."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "y = (f∘f)(x) 의 그래프는 0 과 1 사이를 네 번 오르내리는 꺾은선이야. 각 선분이 직선 y = x 와 한 번씩 만나 **4**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **식으로 함수 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "f(x) = ax + b 에 대하여 (f∘f∘f)(x) = 8x + 21 일 때 f(1) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "hints": [
+              "세 번 합성하면 a³x + (a² + a + 1)b.",
+              "a³ = 8.",
+              "7b = 21."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a³ = 8 에서 a = 2, (4 + 2 + 1)b = 21 에서 b = 3. f(1) = **5**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "모든 실수 x 에 대하여 f(x) + 2f(1 − x) = 3x 일 때 f(2) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -4,
+              "signed": true
+            },
+            "hints": [
+              "x 대신 1 − x 를 넣어 봐.",
+              "f(1 − x) + 2f(x) = 3 − 3x.",
+              "두 식을 연립해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x 대신 1 − x 를 넣으면 f(1 − x) + 2f(x) = 3 − 3x. 두 식에서 f(1 − x) 를 지우면 3f(x) = 6 − 9x, f(x) = 2 − 3x. f(2) = **−4**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "X = {1, 2, 3} 에서 X 로의 함수 f 중 f∘f 가 상수함수인 것은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "hints": [
+              "f∘f 의 값이 모두 c 라 하자.",
+              "f(c) = c 이어야 해.",
+              "c 를 정하고 나머지 두 원소의 함숫값을 따져."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "f(f(x)) = c 가 모든 x 에서 성립하면 f(c) = c. 나머지 두 원소의 함숫값은 c 이거나, f 의 값이 c 인 원소여야 해. c 마다 3 개씩이라 모두 **9**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "두 번 미는 암호",
+      "md": "옛 로마의 카이사르는 글자를 몇 칸씩 밀어 암호를 만들었대. 3 칸 밀고 다시 5 칸 밀면 8 칸 민 것과 같아. 두 번의 밀기를 합성하면 한 번의 밀기가 돼.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "카드 섞기",
+      "md": "카드 4 장을 1, 2, 3, 4 순서로 놓고 '1 번째는 3 번째 자리로, 3 번째는 2 번째로, 2 번째는 4 번째로, 4 번째는 1 번째로' 섞어 봐. 몇 번 섞으면 처음 순서로 돌아올까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-comp-order",
+      "description": "합성 순서를 거꾸로 계산함",
+      "hint": "(g∘f)(x) = g(f(x)) 로 오른쪽 함수부터 계산하게 한다."
+    },
+    {
+      "id": "hm-comp-sub",
+      "description": "합성을 두 함수의 곱으로 보거나 대입을 일부만 함",
+      "hint": "f(x) 의 값을 g 의 x 자리에 통째로 넣게 한다."
+    }
+  ]
+}
