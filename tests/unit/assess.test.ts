@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ASSESS_CONFIG as C, levelRank, parseLevel } from "@/lib/assess/config";
 import { fill, goalText, levelUpText, pickNodeFeedback, type SessionAttempt } from "@/lib/assess/feedback";
 import { effectiveLevel, judgeLevel, levelChange, nextGoal } from "@/lib/assess/level";
-import { computeMetrics, masteredDay, misconceptionOf, type AssessAttempt, type Metrics } from "@/lib/assess/metrics";
+import { computeMetrics, masteredDay, misconceptionOf, SUBJECT_DOMAINS, type AssessAttempt, type Metrics } from "@/lib/assess/metrics";
 import { buildWeeklyReport, levelDropped } from "@/lib/assess/report";
 import { assessChild } from "@/lib/assess/summary";
 import { feedbackIssues, loadFeedbackText } from "@/lib/content/feedback";
@@ -132,11 +132,22 @@ describe("학습 레벨 판정", () => {
     expect(judgeLevel(m({ mastered: 4, learned: 4, deepOrTier1: 1 })).level).toBe("L2");
     expect(judgeLevel(m({ mastered: 4, learned: 4, deepOrTier1: 2 })).level).toBe("L3");
     expect(judgeLevel(m({ mastered: 4, learned: 4, deepOrTier1: 4, tier2: 2 })).level).toBe("L4");
-    expect(judgeLevel(m({ tier3: 3, challengesSolved: 0, tier2: 3 })).level).toBe("L4");
-    expect(judgeLevel(m({ tier3: 3, challengesSolved: 1 })).level).toBe("L5");
+    expect(judgeLevel(m({ mastered: 4, learned: 4, tier3: 3, challengesSolved: 0, tier2: 3 })).level).toBe("L4");
+    expect(judgeLevel(m({ mastered: 4, learned: 4, tier3: 3, challengesSolved: 1 })).level).toBe("L5");
+  });
+  it("익힌 개념이 3개보다 적으면 3단계 이상을 붙이지 않는다 (T411)", () => {
+    // 운영에서 본 사례: 익힌 개념 3개 중 도전 층 2개 → 경시였던 것은 그대로 4단계, 1개로 심화였던 것은 2단계
+    expect(judgeLevel(m({ mastered: 3, learned: 3, deepOrTier1: 3, tier2: 2 })).level).toBe("L4");
+    expect(judgeLevel(m({ mastered: 1, learned: 1, deepOrTier1: 1 }))).toMatchObject({ level: "L2", reason: expect.stringContaining("3개부터") });
+    expect(judgeLevel(m({ mastered: 2, learned: 2, deepOrTier1: 2, tier2: 2, tier3: 3, challengesSolved: 1 })).level).toBe("L2");
+    expect(nextGoal("L2", m({ mastered: 1, learned: 1 }))).toEqual({ key: "L2-more", n: 2 });
+  });
+  it("익힌 개념이 3개 이상이면 최근 문제가 적어도 알아보는 중으로 돌아가지 않는다 (T411)", () => {
+    expect(judgeLevel(m({ problems: 0, mastered: 3, learned: 3, deepOrTier1: 3 })).level).toBe("L3");
+    expect(judgeLevel(m({ problems: 0, mastered: 2, learned: 2 })).level).toBe("unknown");
   });
   it("보호자 지정이 이긴다", () => {
-    expect(effectiveLevel({ level: "L2", reason: "x" }, "L4")).toMatchObject({ level: "L4", overridden: true, reason: "보호자 지정 (판정: L2)" });
+    expect(effectiveLevel({ level: "L2", reason: "x" }, "L4")).toMatchObject({ level: "L4", overridden: true, reason: "보호자 지정 (판정: 2단계)" });
     expect(effectiveLevel({ level: "unknown", reason: "x" }, "L3").reason).toContain("알아보는 중");
     expect(effectiveLevel({ level: "L2", reason: "x" }, undefined)).toEqual({ level: "L2", reason: "x", overridden: false });
   });
@@ -167,8 +178,8 @@ describe("다음 목표", () => {
     expect(nextGoal("L5", base)).toEqual({ key: "L5" });
   });
   it("문장 채우기", () => {
-    expect(goalText(text, { key: "L2", n: 2 })).toBe("🧩 생각 넓히기나 🚀 심화 문제를 2개 더 통과하면 🔍 심화!");
-    expect(levelUpText(text, "L3")).toBe("🔍 심화 단계로 올라왔어!");
+    expect(goalText(text, { key: "L2", n: 2 })).toBe("심화나 🧩 생각 넓히기를 2개 더 통과하면 🧩 3단계 생각 넓히기!");
+    expect(levelUpText(text, "L3")).toBe("🧩 3단계 생각 넓히기에 올라왔어!");
     expect(fill("{a}와 {b}", { a: 1 })).toBe("1와 {b}");
   });
 });
@@ -216,6 +227,16 @@ describe("영역별 평가와 주간 리포트", () => {
     expect(r[0]).toMatchObject({ level: "L4", overridden: true });
     expect(r[1]).toMatchObject({ level: "L2", overridden: false, goal: { key: "L2-first" } });
     expect(r[2].domain).toBe("change-relation");
+  });
+
+  it("과목을 고르면 그 과목의 영역으로 판정한다: 과학에 수학 영역이 나오지 않는다 (T411)", () => {
+    const sci = nodes.filter((n) => n.subject === "science" && n.grade === "e5");
+    const r = assessChild({ attempts: many(12), progress: [prog()], nodes: sci, now: NOW, domains: ["all", ...SUBJECT_DOMAINS.science] });
+    expect(r[0].domain).toBe("all");
+    expect(r.slice(1).every((a) => (SUBJECT_DOMAINS.science as readonly string[]).includes(a.domain))).toBe(true);
+    // 수학 기록(약분)은 과학 전체에 들어가지 않는다
+    expect(r[0].metrics).toMatchObject({ problems: 0, learned: 0 });
+    expect(r[0].level).toBe("unknown");
   });
 
   it("리포트: 요약·추이·강점·보완·다음 주", () => {

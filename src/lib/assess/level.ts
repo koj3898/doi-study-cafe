@@ -1,4 +1,4 @@
-import { ASSESS_CONFIG as C, levelRank, type LearningLevel, type LevelOrUnknown } from "./config";
+import { ASSESS_CONFIG as C, levelRank, stepLabel, type LearningLevel, type LevelOrUnknown } from "./config";
 import type { Metrics } from "./metrics";
 
 export type LevelJudgement = {
@@ -12,7 +12,7 @@ const pct = (v: number) => `${Math.round(v * 100)}%`;
 
 /** 학습 레벨 판정 (T13 §2). 위에서부터 조건을 본다 */
 export function judgeLevel(m: Metrics): LevelJudgement {
-  if (m.problems < C.minProblems) return { level: "unknown", reason: `최근 30일 ${m.problems}문제: ${C.minProblems}문제 이상 풀면 판정합니다.` };
+  if (m.problems < C.minProblems && m.mastered < C.upperMinMastered) return { level: "unknown", reason: `최근 30일 ${m.problems}문제: ${C.minProblems}문제 이상 풀면 판정합니다.` };
   if (m.avgMastery !== null && m.avgMastery < C.l1MasteryBelow) {
     return { level: "L1", reason: `배운 개념 평균 숙달도 ${Math.round(m.avgMastery)}점 (${C.l1MasteryBelow}점 미만)` };
   }
@@ -21,6 +21,9 @@ export function judgeLevel(m: Metrics): LevelJudgement {
   }
   if (m.learned >= C.l1LearnedMin && m.mastered / m.learned < C.l1MasteredRatioBelow) {
     return { level: "L1", reason: `배운 개념 ${m.learned}개 중 익힘 ${m.mastered}개` };
+  }
+  if (m.mastered < C.upperMinMastered) {
+    return { level: "L2", reason: m.mastered > 0 ? `익힌 개념 ${m.mastered}개 (${C.upperMinMastered}개부터 3단계 이상을 판정)` : "교과 단계를 배우는 중" };
   }
   if (m.tier3 >= C.l5Tier3Nodes && m.challengesSolved >= C.l5Challenges) {
     return { level: "L5", reason: `🏔️ 영재 층 통과 ${m.tier3}개, 단원 도전 ${m.challengesSolved}문제 해결` };
@@ -36,7 +39,7 @@ export function judgeLevel(m: Metrics): LevelJudgement {
 
 /** 보호자가 지정한 레벨이 있으면 그것을 쓴다 */
 export function effectiveLevel(judged: LevelJudgement, override: LearningLevel | undefined): LevelJudgement & { overridden: boolean } {
-  return override ? { level: override, reason: `보호자 지정 (판정: ${judged.level === "unknown" ? "알아보는 중" : judged.level})`, overridden: true } : { ...judged, overridden: false };
+  return override ? { level: override, reason: `보호자 지정 (판정: ${stepLabel(judged.level)})`, overridden: true } : { ...judged, overridden: false };
 }
 
 export type GoalKey =
@@ -45,6 +48,7 @@ export type GoalKey =
   | "L1-review"
   | "L1-mastery"
   | "L2-first"
+  | "L2-more"
   | "L2"
   | "L3"
   | "L4-tier"
@@ -65,7 +69,9 @@ export function nextGoal(level: LevelOrUnknown, m: Metrics): Goal {
       return { key: "L1-mastery" };
     }
     case "L2":
-      return m.mastered === 0 ? { key: "L2-first" } : { key: "L2", n: Math.max(1, half(m.mastered) - m.deepOrTier1) };
+      if (m.mastered === 0) return { key: "L2-first" };
+      if (m.mastered < C.upperMinMastered) return { key: "L2-more", n: C.upperMinMastered - m.mastered };
+      return { key: "L2", n: Math.max(1, half(m.mastered) - m.deepOrTier1) };
     case "L3":
       return { key: "L3", n: Math.max(1, half(m.mastered) - m.tier2) };
     case "L4":

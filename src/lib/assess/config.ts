@@ -14,6 +14,9 @@ export const ASSESS_CONFIG = {
   l1MasteredRatioBelow: 0.5,
   /** L3·L4: 익힌 노드 중 이 비율 이상 */
   upperRatio: 0.5,
+  /** L3 이상: 그 범위에서 익힌 노드가 이만큼 이상일 때만 (개념 한두 개로 높은 단계가 붙지 않게, T411).
+   *  익힌 노드가 이만큼 있으면 최근 30일 문제가 적어도 알아보는 중으로 돌아가지 않는다 */
+  upperMinMastered: 3,
   /** L5: 🏔️ 3층 통과 노드 수와 단원 도전 해결 수 */
   l5Tier3Nodes: 3,
   l5Challenges: 1,
@@ -49,6 +52,9 @@ export const LEARNING_LEVELS: readonly LearningLevel[] = ["L1", "L2", "L3", "L4"
 
 /** 레벨 비교용 숫자. 알아보는 중 = 0 */
 export const levelRank = (l: LevelOrUnknown) => (l === "unknown" ? 0 : LEARNING_LEVELS.indexOf(l) + 1);
+
+/** 보호자 화면에 쓰는 단계 이름: "3단계", 알아보는 중 (T411: L1~L5 대신) */
+export const stepLabel = (l: LevelOrUnknown) => (l === "unknown" ? "알아보는 중" : `${levelRank(l)}단계`);
 
 export function parseLevel(raw: unknown): LearningLevel | undefined {
   return typeof raw === "string" && (LEARNING_LEVELS as readonly string[]).includes(raw) ? (raw as LearningLevel) : undefined;

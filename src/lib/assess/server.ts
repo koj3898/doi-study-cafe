@@ -4,7 +4,7 @@ import type { ConceptNode } from "@/lib/content/types";
 import { loadChallenges } from "@/lib/content/challenges";
 import { DAY_MS } from "@/lib/engine/config";
 import { loadProgress } from "@/lib/progress/supabase-store";
-import { parseLevel, type LevelOrUnknown } from "./config";
+import { parseLevel, stepLabel, type LevelOrUnknown } from "./config";
 import { adjustReason, newPerDay, reviewMultiplier } from "./adjust";
 import type { FeedbackText } from "./feedback";
 import { levelChange, type LevelChange } from "./level";
@@ -36,6 +36,14 @@ export function parseOverride(raw: unknown): LevelOverride {
   return out;
 }
 
+/** 학습 레벨 판정에 쓰는 기록 (최근 HISTORY_DAYS 일) */
+export async function loadAssessAttempts(client: SupabaseClient, childId: string, now = new Date()): Promise<AssessAttempt[]> {
+  const since = new Date(now.getTime() - HISTORY_DAYS * DAY_MS).toISOString();
+  return must<AssessAttempt[]>(
+    client.from("attempts").select("node_id, stage, problem_id, result, hint_level, created_at, response").eq("child_id", childId).gte("created_at", since),
+  );
+}
+
 export type ChildSettings = { autoAdjust: boolean; override: LevelOverride };
 
 /** client 는 아이 본인·그 보호자 로그인 클라이언트 또는 서비스 클라이언트 (RLS로 막힘) */
@@ -59,11 +67,8 @@ export type Adaptive = {
 
 /** 판정과 자동 조정 값을 한 번에 (T13 §2·§3) */
 export async function adaptiveFor(client: SupabaseClient, childId: string, nodes: ConceptNode[], now = new Date()): Promise<Adaptive> {
-  const since = new Date(now.getTime() - HISTORY_DAYS * DAY_MS).toISOString();
   const [attempts, progress, settings] = await Promise.all([
-    must<AssessAttempt[]>(
-      client.from("attempts").select("node_id, stage, problem_id, result, hint_level, created_at, response").eq("child_id", childId).gte("created_at", since),
-    ),
+    loadAssessAttempts(client, childId, now),
     loadProgress({ client, childId }),
     loadChildSettings(client, childId),
   ]);
@@ -132,7 +137,7 @@ export async function snapshotLevels(admin: SupabaseClient, childId: string, nod
   );
   // 자동 판정으로 레벨이 바뀌면 조정 기록에 남긴다 (보호자가 되돌리면 이전 레벨로 고정)
   if ((change === "up" || change === "down") && all && !all.overridden && prevLevel && prevLevel !== "unknown") {
-    await recordAdjustment(admin, childId, { kind: "level", nodeId: null, reason: adjustReason("level", "", `${prevLevel} → ${level} (${all.reason})`), undo: { level: prevLevel } }, now);
+    await recordAdjustment(admin, childId, { kind: "level", nodeId: null, reason: adjustReason("level", "", `${stepLabel(prevLevel)} → ${stepLabel(level)} (${all.reason})`), undo: { level: prevLevel } }, now);
   }
   return { ...adaptive, change };
 }
@@ -148,11 +153,8 @@ export type ReportData = { report: WeeklyReport; settings: ChildSettings; tables
 
 /** 보호자 주간 리포트. client = 보호자 로그인 클라이언트 (RLS로 자기 아이만) */
 export async function loadWeeklyReport(client: SupabaseClient, childId: string, nodes: ConceptNode[], text: FeedbackText, now = new Date()): Promise<ReportData> {
-  const since = new Date(now.getTime() - HISTORY_DAYS * DAY_MS).toISOString();
   const [attempts, progress, settings] = await Promise.all([
-    must<AssessAttempt[]>(
-      client.from("attempts").select("node_id, stage, problem_id, result, hint_level, created_at, response").eq("child_id", childId).gte("created_at", since),
-    ),
+    loadAssessAttempts(client, childId, now),
     loadProgress({ client, childId }),
     loadChildSettings(client, childId),
   ]);
