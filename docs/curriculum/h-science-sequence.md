@@ -121,3 +121,12 @@
 | 2 | s.h1.earth.cycle | 물질 순환과 에너지 흐름 (올림피아드 4층) | 1, s.m3.ocean.hydro | 10통과1-03-01 |
 | 3 | s.h1.earth.plate | 판구조론과 판의 경계 | 2, s.m2.crust.plate | 10통과1-03-02 |
 | 4 | s.h1.earth.impact | 지권의 변화와 지구시스템 | 3 | 10통과1-03-02 |
+
+### 고1 5단원 중력과 충격량 (T345)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h1.mech.gravity | 중력과 자유 낙하 | s.h1.earth.impact, s.m3.motion.fall | 10통과1-03-03 |
+| 2 | s.h1.mech.projectile | 던진 물체와 지구 주위의 운동 | 1 | 10통과1-03-03 |
+| 3 | s.h1.mech.inertia | 관성과 운동량 | 2, s.m1.force.friction | 10통과1-03-04 |
+| 4 | s.h1.mech.impulse | 충격량과 안전장치 (올림피아드 4층) | 3 | 10통과1-03-04 |

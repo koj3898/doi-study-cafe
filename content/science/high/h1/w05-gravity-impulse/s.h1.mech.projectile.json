@@ -1,0 +1,1752 @@
+{
+  "id": "s.h1.mech.projectile",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h1",
+  "domain": "motion-energy",
+  "title": "던진 물체와 지구 주위의 운동",
+  "summary": "수평으로 던진 물체는 수평 방향으로는 힘을 받지 않아 같은 속력으로 나아가고, 연직 방향으로는 중력을 받아 자유 낙하해. 그래서 같은 높이에서 수평으로 던진 물체와 그냥 떨어뜨린 물체는 동시에 바닥에 닿아. 더 빠르게 던질수록 멀리 떨어지고, 아주 빠르면 지구 둘레를 계속 떨어지며 도는데 이것이 인공위성과 달의 운동이야.",
+  "prerequisites": [
+    "s.h1.mech.gravity"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**수평으로 던진 물체**: 수평으로 던진 공의 운동을 두 방향으로 나눠 봐.\n\n- **수평 방향**: 힘이 없어 처음 속력 그대로 **등속 운동**\n- **연직 방향**: 중력을 받아 **자유 낙하**\n\n그래서 같은 높이에서 수평으로 던진 공과 그냥 떨어뜨린 공은 **동시에** 바닥에 닿아. 수평으로 간 거리 = 수평 속력 × 떨어지는 시간이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "수평으로 던진 공과 떨어뜨린 공. 절벽에서 수평으로 던진 공은 같은 간격으로 오른쪽으로 가며 점점 더 많이 떨어지고, 오른쪽 끝에서 그냥 떨어뜨린 공은 같은 시각에 같은 높이에 있다.",
+            "caption": "연직 방향 위치는 두 공이 언제나 같아.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 60,
+                "w": 60,
+                "h": 220,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 280,
+                "x2": 470,
+                "y2": 280,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 80,
+                "cy": 60,
+                "r": 10,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 170,
+                "cy": 74,
+                "r": 10,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 60,
+                "x2": 170,
+                "y2": 280,
+                "stroke": "line",
+                "width": 1,
+                "dashed": true
+              },
+              {
+                "kind": "circle",
+                "cx": 260,
+                "cy": 115,
+                "r": 10,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 260,
+                "y1": 60,
+                "x2": 260,
+                "y2": 280,
+                "stroke": "line",
+                "width": 1,
+                "dashed": true
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 184,
+                "r": 10,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 350,
+                "y1": 60,
+                "x2": 350,
+                "y2": 280,
+                "stroke": "line",
+                "width": 1,
+                "dashed": true
+              },
+              {
+                "kind": "circle",
+                "cx": 440,
+                "cy": 280,
+                "r": 10,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 440,
+                "y1": 60,
+                "x2": 440,
+                "y2": 280,
+                "stroke": "line",
+                "width": 1,
+                "dashed": true
+              },
+              {
+                "kind": "circle",
+                "cx": 80,
+                "cy": 60,
+                "r": 10,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 40,
+                "x2": 150,
+                "y2": 40,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 115,
+                "y": 25,
+                "text": "수평 속력 일정",
+                "size": 19,
+                "color": "blue"
+              },
+              {
+                "kind": "circle",
+                "cx": 470,
+                "cy": 60,
+                "r": 8,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 470,
+                "cy": 74,
+                "r": 8,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 470,
+                "cy": 115,
+                "r": 8,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 470,
+                "cy": 184,
+                "r": 8,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 470,
+                "cy": 280,
+                "r": 8,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 445,
+                "y": 30,
+                "text": "그냥 떨어뜨림",
+                "size": 19,
+                "anchor": "end"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "같은 높이에서 공 하나는 수평으로 던지고 하나는 그냥 떨어뜨리면 어느 공이 먼저 바닥에 닿을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "던진 공이 먼저",
+              "동시에 닿는다",
+              "떨어뜨린 공이 먼저"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "연직 방향 운동은 둘 다 자유 낙하야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sm-throw-time"
+            },
+            {
+              "value": 2,
+              "misconception": "sm-throw-time"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "수평으로 던진 물체의 수평 방향 운동은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "점점 빨라지는 운동",
+              "점점 느려지는 운동",
+              "속력이 일정한 운동"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "수평 방향으로 힘이 있을까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sm-horizontal"
+            },
+            {
+              "value": 1,
+              "misconception": "sm-horizontal"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "수평으로 던진 물체가 그리는 길의 모양은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "아래로 휘어지는 곡선",
+              "곧은 수평선",
+              "곧은 연직선"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "앞으로 가면서 떨어져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sm-path"
+            },
+            {
+              "value": 2,
+              "misconception": "sm-path"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**수평 거리 계산**: 높이 19.6 m에서 수평으로 던지면 떨어지는 시간은 2초야(4.9 × 2 × 2 = 19.6). 이때 수평 속력이 10 m/s면 수평 거리 = 10 × 2 = **20 m**, 15 m/s면 30 m야. 떨어지는 시간은 높이로만 정해지고, 수평 거리는 수평 속력에 비례해."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "높이 19.6 m에서 수평으로 던질 때",
+            "headers": [
+              "수평 속력 (m/s)",
+              "떨어지는 시간 (초)",
+              "수평 거리 (m)"
+            ],
+            "rows": [
+              [
+                "5",
+                "2",
+                "10"
+              ],
+              [
+                "10",
+                "2",
+                "20"
+              ],
+              [
+                "15",
+                "2",
+                "30"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "높이 19.6미터에서 수평 속력 5, 10, 15미터 매초로 던진 공. 모두 2초 뒤 바닥에 닿고 떨어진 곳은 10, 20, 30미터이다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 60,
+                "w": 60,
+                "h": 220,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 280,
+                "x2": 470,
+                "y2": 280,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 120,
+                "text": "높이 19.6 m",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 60,
+                "x2": 111,
+                "y2": 74,
+                "stroke": "sky",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 111,
+                "y1": 74,
+                "x2": 142,
+                "y2": 115,
+                "stroke": "sky",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 142,
+                "y1": 115,
+                "x2": 174,
+                "y2": 184,
+                "stroke": "sky",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 174,
+                "y1": 184,
+                "x2": 205,
+                "y2": 280,
+                "stroke": "sky",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 205,
+                "y": 292,
+                "text": "10 m",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 60,
+                "x2": 142,
+                "y2": 74,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 142,
+                "y1": 74,
+                "x2": 205,
+                "y2": 115,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 205,
+                "y1": 115,
+                "x2": 268,
+                "y2": 184,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 268,
+                "y1": 184,
+                "x2": 330,
+                "y2": 280,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 292,
+                "text": "20 m",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 60,
+                "x2": 174,
+                "y2": 74,
+                "stroke": "leaf",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 174,
+                "y1": 74,
+                "x2": 268,
+                "y2": 115,
+                "stroke": "leaf",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 268,
+                "y1": 115,
+                "x2": 361,
+                "y2": 184,
+                "stroke": "leaf",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 361,
+                "y1": 184,
+                "x2": 455,
+                "y2": 280,
+                "stroke": "leaf",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 455,
+                "y": 292,
+                "text": "30 m",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 40,
+                "text": "떨어지는 시간은 모두 2초",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "높이 19.6 m에서 수평으로 20 m/s로 던지면 수평으로 몇 m 날아갈까? (떨어지는 시간 2초)",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "hints": [
+            "수평 거리 = 수평 속력 × 시간",
+            "20 × 2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20,
+              "misconception": "sm-range"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "같은 높이에서 수평 속력을 2배로 던지면 떨어지는 시간은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "2배가 된다",
+              "같다",
+              "절반이 된다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "떨어지는 시간은 높이로 정해져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sm-throw-time"
+            },
+            {
+              "value": 2,
+              "misconception": "sm-throw-time"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "같은 높이에서 수평 속력만 2배로 하면 수평 거리가 2배가 되는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "떨어지는 시간이 같다고 썼나요?",
+              "수평 거리 = 수평 속력 × 시간이라고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 뉴턴의 대포**: 뉴턴은 높은 산 위에서 대포알을 점점 빠르게 쏘는 상상을 했어. 느리면 가까이 떨어지고, 빠를수록 멀리 떨어지다가, 아주 빠르면 지구 표면이 휘어진 만큼 계속 떨어져 지구를 한 바퀴 돌게 돼. **인공위성**과 **달**은 지구 쪽으로 계속 떨어지면서 앞으로 나아가 지구 둘레를 도는 거야. 지구 표면 가까이에서는 약 8 km/s가 필요해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "뉴턴의 대포. 산 위 대포에서 쏜 포탄이 느리면 가까이 떨어지고, 빠르면 더 멀리 떨어지며, 충분히 빠르면 점선처럼 지구 둘레를 돈다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 230,
+                "r": 120,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    235,
+                    110
+                  ],
+                  [
+                    245,
+                    110
+                  ],
+                  [
+                    240,
+                    95
+                  ]
+                ],
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 95,
+                "x2": 330,
+                "y2": 95,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 95,
+                "x2": 280,
+                "y2": 100,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 280,
+                "y1": 100,
+                "x2": 310,
+                "y2": 118,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 95,
+                "x2": 300,
+                "y2": 100,
+                "stroke": "orange",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 100,
+                "x2": 350,
+                "y2": 130,
+                "stroke": "orange",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 350,
+                "y1": 130,
+                "x2": 370,
+                "y2": 170,
+                "stroke": "orange",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 230,
+                "r": 150,
+                "fill": "none",
+                "stroke": "blue",
+                "width": 3,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 60,
+                "text": "충분히 빠르면",
+                "size": 19,
+                "bold": true,
+                "color": "blue"
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 90,
+                "text": "지구를 돈다",
+                "size": 19,
+                "bold": true,
+                "color": "blue"
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 60,
+                "text": "느리면 가까이 떨어짐",
+                "size": 19,
+                "color": "heat"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "인공위성이 땅으로 떨어지지 않고 지구를 도는 까닭으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "우주에는 중력이 없어서",
+              "인공위성이 아주 가벼워서",
+              "지구 쪽으로 떨어지면서도 빠르게 앞으로 나아가 표면이 휘어진 만큼 계속 떨어져서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "뉴턴의 대포"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sm-orbit"
+            },
+            {
+              "value": 1,
+              "misconception": "sm-orbit"
+            }
+          ],
+          "tags": [
+            "observe"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "달이 지구 둘레를 도는 운동에 대한 설명으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "지구의 중력 때문에 지구 쪽으로 계속 떨어지며 돈다",
+              "달에는 중력이 작용하지 않는다",
+              "달은 멈춰 있다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "달도 인공위성과 같아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sm-orbit"
+            },
+            {
+              "value": 2,
+              "misconception": "sm-orbit"
+            }
+          ],
+          "tags": [
+            "observe"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "국제 우주 정거장 안의 우주 비행사가 떠 있는 것처럼 보이는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "그곳에 중력이 전혀 없어서",
+              "우주 정거장과 함께 지구 쪽으로 계속 떨어지고 있어서",
+              "우주복이 가벼워서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "정거장과 사람이 함께 떨어져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sm-no-gravity"
+            },
+            {
+              "value": 2,
+              "misconception": "sm-no-gravity"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 두 방향을 따로 계산하기**: 수평으로 던진 물체 문제는 시간을 먼저 구해. 높이 → 떨어지는 시간(4.9 × t × t = 높이) → 수평 거리(수평 속력 × t). 높이 44.1 m면 3초, 78.4 m면 4초야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "절벽에서 수평으로 던진 공. 높이 44.1미터 절벽에서 공을 수평으로 12미터 매초로 던져 3초 뒤 땅에 닿는다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 60,
+                "w": 80,
+                "h": 220,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 280,
+                "x2": 470,
+                "y2": 280,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 100,
+                "cy": 60,
+                "r": 9,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 136,
+                "cy": 84,
+                "r": 9,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 172,
+                "cy": 158,
+                "r": 9,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 208,
+                "cy": 280,
+                "r": 9,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 40,
+                "x2": 160,
+                "y2": 40,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 40,
+                "text": "12 m/s",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 150,
+                "text": "높이 44.1 m",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 250,
+                "text": "3초 뒤 땅에 닿음",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "높이 44.1 m 절벽에서 공을 수평으로 12 m/s로 던졌어. 떨어지는 데 3초 걸린다면 수평으로 몇 m 날아갈까?",
+          "answer": {
+            "kind": "number",
+            "value": 36
+          },
+          "hints": [
+            "12 × 3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 12,
+              "misconception": "sm-range"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "높이 78.4 m에서 수평으로 던진 물체가 바닥에 닿을 때까지 몇 초 걸릴까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "4.9 × t × t = 78.4"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 16,
+              "misconception": "sm-fall-formula2"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "높이 78.4 m에서 수평으로 25 m/s로 던지면 수평으로 몇 m 날아갈까?",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "떨어지는 시간 4초",
+            "25 × 4"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 25,
+              "misconception": "sm-range"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "높이를 4배로 높여 같은 수평 속력으로 던지면 수평 거리는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "4배가 된다",
+              "같다",
+              "2배가 된다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "떨어지는 시간은 높이의 제곱근에 비례해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sm-range"
+            },
+            {
+              "value": 1,
+              "misconception": "sm-throw-time"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "높이 4.9 m 책상 높이 실험대에서 공을 수평으로 3 m/s로 굴려 떨어뜨렸어. 바닥에 닿을 때까지 수평으로 몇 m 갈까? (떨어지는 시간 = 1초)",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "3 × 1"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4.9,
+              "misconception": "sm-range"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "책상 끝에서 구슬을 굴려 떨어지는 곳을 미리 맞히는 게임을 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "떨어지는 시간을 높이로 구하는 방법을 넣었나요?",
+              "구슬의 수평 속력을 재는 방법을 넣었나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "인공위성이 하는 일 세 가지와, 그 일에 인공위성이 필요한 까닭을 정리해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "통신·위치·관측 같은 예를 들었나요?",
+              "높은 곳에서 넓게 본다는 장점을 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 비스듬히 위로 던진 공도 수평 방향은 등속, 연직 방향은 중력에 의한 운동으로 나눠 생각할 수 있어. 공기 저항이 없을 때 같은 속력으로 던지면 45°로 던질 때 가장 멀리 가."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "비스듬히 던진 공의 길. 30도, 45도, 60도로 같은 속력으로 던진 공의 길 가운데 45도가 가장 멀리 간다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 260,
+                "x2": 460,
+                "y2": 260,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 260,
+                "x2": 73,
+                "y2": 213,
+                "stroke": "sky",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 73,
+                "y1": 213,
+                "x2": 106,
+                "y2": 177,
+                "stroke": "sky",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 106,
+                "y1": 177,
+                "x2": 139,
+                "y2": 151,
+                "stroke": "sky",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 139,
+                "y1": 151,
+                "x2": 172,
+                "y2": 135,
+                "stroke": "sky",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 172,
+                "y1": 135,
+                "x2": 205,
+                "y2": 130,
+                "stroke": "sky",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 205,
+                "y1": 130,
+                "x2": 238,
+                "y2": 135,
+                "stroke": "sky",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 238,
+                "y1": 135,
+                "x2": 271,
+                "y2": 151,
+                "stroke": "sky",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 271,
+                "y1": 151,
+                "x2": 304,
+                "y2": 177,
+                "stroke": "sky",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 304,
+                "y1": 177,
+                "x2": 338,
+                "y2": 213,
+                "stroke": "sky",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 338,
+                "y1": 213,
+                "x2": 371,
+                "y2": 260,
+                "stroke": "sky",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 260,
+                "x2": 78,
+                "y2": 194,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 78,
+                "y1": 194,
+                "x2": 116,
+                "y2": 142,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 116,
+                "y1": 142,
+                "x2": 154,
+                "y2": 106,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 154,
+                "y1": 106,
+                "x2": 192,
+                "y2": 84,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 192,
+                "y1": 84,
+                "x2": 230,
+                "y2": 76,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 230,
+                "y1": 76,
+                "x2": 268,
+                "y2": 84,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 268,
+                "y1": 84,
+                "x2": 306,
+                "y2": 106,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 306,
+                "y1": 106,
+                "x2": 344,
+                "y2": 142,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 344,
+                "y1": 142,
+                "x2": 382,
+                "y2": 194,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 382,
+                "y1": 194,
+                "x2": 420,
+                "y2": 260,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 260,
+                "x2": 73,
+                "y2": 179,
+                "stroke": "leaf",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 73,
+                "y1": 179,
+                "x2": 106,
+                "y2": 116,
+                "stroke": "leaf",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 106,
+                "y1": 116,
+                "x2": 139,
+                "y2": 71,
+                "stroke": "leaf",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 139,
+                "y1": 71,
+                "x2": 172,
+                "y2": 44,
+                "stroke": "leaf",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 172,
+                "y1": 44,
+                "x2": 205,
+                "y2": 35,
+                "stroke": "leaf",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 205,
+                "y1": 35,
+                "x2": 238,
+                "y2": 44,
+                "stroke": "leaf",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 238,
+                "y1": 44,
+                "x2": 271,
+                "y2": 71,
+                "stroke": "leaf",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 271,
+                "y1": 71,
+                "x2": 304,
+                "y2": 116,
+                "stroke": "leaf",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 304,
+                "y1": 116,
+                "x2": 338,
+                "y2": 179,
+                "stroke": "leaf",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 338,
+                "y1": 179,
+                "x2": 371,
+                "y2": 260,
+                "stroke": "leaf",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 240,
+                "text": "45°",
+                "size": 19,
+                "bold": true,
+                "color": "heat"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "공기 저항이 없으면 45°가 가장 멀리",
+                "size": 19,
+                "color": "ink-soft"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "공기 저항이 없을 때 같은 속력으로 던져 가장 멀리 보내려면 몇 도로 던져야 할까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "45°",
+              "30°",
+              "90°"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "그림에서 가장 먼 곡선"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sm-angle"
+            },
+            {
+              "value": 2,
+              "misconception": "sm-angle"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "비스듬히 던진 공이 가장 높은 곳에 있을 때의 운동으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "속력이 완전히 0이다",
+              "연직 속력은 0이고 수평 속력은 그대로이다",
+              "수평 속력도 0이다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "수평 방향은 등속이야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sm-horizontal"
+            },
+            {
+              "value": 2,
+              "misconception": "sm-horizontal"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "떨어지는 사과와 달을 하나로 본 뉴턴",
+      "md": "아이작 뉴턴은 1643년 영국에서 태어났어. 그는 사과를 땅으로 떨어뜨리는 힘과 달을 지구 둘레에 붙잡아 두는 힘이 같은 중력이라고 생각했어. 1687년 펴낸 책 『프린키피아』에서 만유인력과 운동 법칙을 발표해 땅 위의 운동과 하늘의 운동을 같은 법칙으로 설명했지.",
+      "sources": [
+        "https://www.britannica.com/biography/Isaac-Newton"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "인공위성의 길을 설계하는 궤도 엔지니어",
+      "md": "궤도 엔지니어는 인공위성이 원하는 높이와 길로 지구를 돌도록 발사 속력과 방향을 계산하고, 연료를 아껴 궤도를 고치는 방법을 설계해. 우리나라의 누리호와 다누리 달 탐사선도 이런 계산으로 목표 궤도에 도착했어.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "sm-throw-time",
+      "description": "수평으로 던진 물체가 그냥 떨어뜨린 물체보다 늦게(또는 먼저) 떨어진다고 생각함",
+      "hint": "연직 방향 운동은 둘 다 자유 낙하라 떨어지는 시간이 같다는 것을 그림으로 확인하게 한다."
+    },
+    {
+      "id": "sm-horizontal",
+      "description": "수평 방향 속력도 변한다고 생각함",
+      "hint": "공기 저항이 없으면 수평 방향으로는 힘이 없어 속력이 일정하다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "sm-path",
+      "description": "던진 물체의 길을 직선으로 생각함",
+      "hint": "앞으로 나아가면서 점점 더 빨리 떨어져 아래로 휜 곡선이 된다는 것을 그림으로 확인하게 한다."
+    },
+    {
+      "id": "sm-range",
+      "description": "수평 거리를 계산할 때 시간을 곱하지 않거나 높이를 씀",
+      "hint": "수평 거리 = 수평 속력 × 떨어지는 시간임을 확인하게 한다."
+    },
+    {
+      "id": "sm-orbit",
+      "description": "인공위성과 달이 중력을 받지 않아 떠 있다고 생각함",
+      "hint": "지구 쪽으로 계속 떨어지면서 빠르게 앞으로 나아가 지구를 돈다는 것을 뉴턴의 대포로 확인하게 한다."
+    },
+    {
+      "id": "sm-no-gravity",
+      "description": "우주 정거장 안에는 중력이 전혀 없다고 생각함",
+      "hint": "정거장과 사람이 함께 지구 쪽으로 떨어지고 있어 떠 보인다는 것을 떠올리게 한다."
+    },
+    {
+      "id": "sm-fall-formula2",
+      "description": "떨어지는 시간을 구할 때 t × t 값을 그대로 답함",
+      "hint": "4.9 × t × t = 높이에서 t × t를 구한 뒤 어떤 수의 제곱인지 찾게 한다."
+    },
+    {
+      "id": "sm-angle",
+      "description": "가장 멀리 가는 각도를 90°나 30°로 생각함",
+      "hint": "공기 저항이 없을 때 같은 속력이면 45°에서 가장 멀리 간다는 것을 그림으로 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **거리 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "높이 19.6 m에서 수평으로 8 m/s로 던지면 수평으로 몇 m 날아갈까? (떨어지는 시간 2초)",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "수평 거리 = 속력 × 시간",
+              "8 × 2",
+              "16"
+            ],
+            "solution": "8 × 2 = **16** m야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "수평으로 던진 물체의 연직 방향 운동은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "등속 운동",
+                "정지",
+                "자유 낙하"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "연직 방향은 중력만",
+              "중력만 받는 운동",
+              "자유 낙하"
+            ],
+            "solution": "**자유 낙하**야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "높이 4.9 m에서 수평으로 던진 물체가 바닥에 닿을 때까지 몇 초 걸릴까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "4.9 × t × t = 4.9",
+              "t × t = 1",
+              "t = 1"
+            ],
+            "solution": "**1**초야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **시간 먼저 구하기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "높이 122.5 m에서 수평으로 10 m/s로 던지면 수평으로 몇 m 날아갈까?",
+            "answer": {
+              "kind": "number",
+              "value": 50
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "122.5 ÷ 4.9 = 25",
+              "t = 5초",
+              "10 × 5"
+            ],
+            "solution": "10 × 5 = **50** m야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "높이 44.1 m에서 수평으로 던진 공이 수평으로 60 m 날아갔다면 던진 수평 속력은 몇 m/s일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "44.1 m → 3초",
+              "속력 = 거리 ÷ 시간",
+              "60 ÷ 3"
+            ],
+            "solution": "60 ÷ 3 = **20** m/s야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "같은 속력으로 수평으로 던질 때, 높이가 9배가 되면 수평 거리는 몇 배가 될까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "3배",
+                "9배",
+                "같다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "시간은 높이의 제곱근에 비례",
+              "높이 9배 → 시간 3배",
+              "거리도 3배"
+            ],
+            "solution": "시간이 3배라 거리도 **3배**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **궤도 추론**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "지구 표면 가까이에서 인공위성이 지구를 돌려면 약 8 km/s가 필요해. 이보다 훨씬 느리게 수평으로 쏘면?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "그래도 지구를 돈다",
+                "지구 둘레를 돌지 못하고 땅에 떨어진다",
+                "우주로 날아가 버린다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "8 km/s보다 느리면",
+              "표면이 휜 만큼 못 가.",
+              "땅에 떨어져."
+            ],
+            "solution": "**지구를 돌지 못하고 땅에 떨어져.**"
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "인공위성이 8 km/s로 움직인다면 1분(60초) 동안 몇 km 갈까?",
+            "answer": {
+              "kind": "number",
+              "value": 480
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "8 km/s × 60 s",
+              "480",
+              "km"
+            ],
+            "solution": "8 × 60 = **480** km야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "달이 지구 쪽으로 계속 끌리는데도 지구에 부딪히지 않는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "달에는 중력이 작용하지 않아서",
+                "달이 지구를 밀어내서",
+                "옆으로 빠르게 움직여 떨어지는 만큼 지구 표면에서 비켜 가서"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "달은 옆으로 빠르게 움직여.",
+              "떨어지는 만큼 비켜 가.",
+              "그래서 계속 돌아."
+            ],
+            "solution": "**옆으로 빠르게 움직여 떨어지는 만큼 비켜 가서**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
