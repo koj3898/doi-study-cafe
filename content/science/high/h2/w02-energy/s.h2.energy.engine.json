@@ -1,0 +1,1407 @@
+{
+  "id": "s.h2.energy.engine",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "motion-energy",
+  "title": "열기관과 열효율",
+  "summary": "열기관은 고열원에서 열을 받아 일부를 일로 바꾸고 나머지를 저열원으로 버려. 받은 열 = 한 일 + 버린 열이고, 열효율 = 한 일 ÷ 받은 열 × 100(%)이야. 열을 모두 일로 바꾸는 열효율 100 % 열기관은 없고, 에너지를 받지 않고 일을 하거나 열을 모두 일로 바꾼다는 영구기관은 만들 수 없어.",
+  "prerequisites": [
+    "s.h2.energy.heat",
+    "s.h1.power.efficiency"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**열기관**: 증기 기관, 자동차 엔진, 화력 발전소 터빈처럼 **열을 일로 바꾸는 장치**가 열기관이야. 열기관은 온도가 높은 **고열원**에서 열을 받아 그 일부로 일을 하고, 나머지 열을 온도가 낮은 **저열원**으로 버려.\n\n받은 열 = 한 일 + 버린 열\n\n열효율 (%) = 한 일 ÷ 받은 열 × 100"
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "열기관의 에너지 흐름. 고열원에서 받은 열이 열기관으로 들어가 일부는 일이 되고 나머지는 저열원으로 버려진다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 20,
+                "w": 140,
+                "h": 50,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 45,
+                "text": "고열원",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 150,
+                "r": 45,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 150,
+                "text": "열기관",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 230,
+                "w": 140,
+                "h": 50,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 255,
+                "text": "저열원",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 70,
+                "x2": 240,
+                "y2": 103,
+                "stroke": "heat",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 255,
+                "y": 88,
+                "text": "받은 열",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 196,
+                "x2": 240,
+                "y2": 228,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 255,
+                "y": 212,
+                "text": "버린 열",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "line",
+                "x1": 287,
+                "y1": 150,
+                "x2": 400,
+                "y2": 150,
+                "stroke": "orange",
+                "width": 5,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 345,
+                "y": 125,
+                "text": "한 일",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "열기관이 고열원에서 1000 J의 열을 받아 300 J의 일을 했다면 저열원으로 버린 열은 몇 J일까?",
+          "answer": {
+            "kind": "number",
+            "value": 700
+          },
+          "hints": [
+            "받은 열 = 한 일 + 버린 열",
+            "1000 − 300"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1300,
+              "misconception": "en-balance"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "열기관이 열 500 J를 받아 150 J의 일을 했다면 열효율은 몇 %일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "한 일 ÷ 받은 열 × 100",
+            "150 ÷ 500 × 100"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 70,
+              "misconception": "en-eff"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "자동차 엔진이 연료를 태워 얻은 열을 모두 일로 바꾸지 못하는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "연료가 덜 타서 생기는 문제라 연료만 바꾸면 되어서",
+              "열의 일부가 반드시 배기가스와 냉각수로 빠져나가서",
+              "엔진 크기가 작아 열을 담을 자리가 모자라서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "저열원으로 버리는 열"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "en-hundred"
+            },
+            {
+              "value": 2,
+              "misconception": "en-hundred"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**열효율 100 %는 없다**: 열은 저절로 높은 온도에서 낮은 온도로 흘러. 열기관은 이 흐름 일부를 일로 바꾸는 것이라서 **반드시 저열원으로 열을 버려야** 해. 그래서 받은 열을 모두 일로 바꾸는 열기관은 없어. 이것을 열의 방향성이라고 해. 외부에서 에너지를 받지 않고 계속 일을 한다는 기계(에너지 보존에 어긋남)나, 열을 모두 일로 바꾼다는 기계(열의 방향성에 어긋남) 같은 **영구기관**은 만들 수 없어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "엔진별 열효율 막대. 엔진 가는 25퍼센트, 나는 35퍼센트, 다는 50퍼센트이다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 260,
+                "x2": 440,
+                "y2": 260,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 110,
+                "y": 160,
+                "w": 60,
+                "h": 100,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 140,
+                "y": 285,
+                "text": "엔진 가",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 140,
+                "y": 145,
+                "text": "25 %",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 230,
+                "y": 120,
+                "w": 60,
+                "h": 140,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 285,
+                "text": "엔진 나",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 105,
+                "text": "35 %",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 350,
+                "y": 60,
+                "w": 60,
+                "h": 200,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 285,
+                "text": "엔진 다",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 45,
+                "text": "50 %",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "열효율 25 %인 열기관이 열 800 J를 받으면 하는 일은 몇 J일까?",
+          "answer": {
+            "kind": "number",
+            "value": 200
+          },
+          "hints": [
+            "800의 25 %",
+            "800 × 0.25"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 600,
+              "misconception": "en-eff"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "외부에서 에너지를 받지 않고 계속 일을 한다는 기계가 불가능한 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "재료가 비싸서",
+              "마찰이 없어서",
+              "에너지 보존 법칙에 어긋나서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "일을 하려면 에너지가 필요해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "en-perpetual"
+            },
+            {
+              "value": 1,
+              "misconception": "en-perpetual"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "열효율이 100 %인 열기관을 만들 수 없는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "열기관이 저열원으로 열을 버려야 한다고 썼나요?",
+              "열을 모두 일로 바꿀 수 없다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 세 엔진 비교**: 세 엔진이 받은 열과 한 일을 비교했어(가상 자료). 많은 일을 하는 엔진과 효율이 높은 엔진은 다를 수 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "세 엔진",
+            "headers": [
+              "엔진",
+              "받은 열 (J)",
+              "한 일 (J)"
+            ],
+            "rows": [
+              [
+                "A",
+                "2000",
+                "600"
+              ],
+              [
+                "B",
+                "2000",
+                "800"
+              ],
+              [
+                "C",
+                "1000",
+                "450"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "발전소 냉각탑. 냉각탑 위로 수증기가 피어오르며 열기관이 버리는 열을 내보낸다.",
+            "shapes": [
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    150,
+                    270
+                  ],
+                  [
+                    330,
+                    270
+                  ],
+                  [
+                    300,
+                    160
+                  ],
+                  [
+                    320,
+                    60
+                  ],
+                  [
+                    160,
+                    60
+                  ],
+                  [
+                    180,
+                    160
+                  ]
+                ],
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 220,
+                "cy": 40,
+                "rx": 40,
+                "ry": 18,
+                "fill": "white",
+                "stroke": "line"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 270,
+                "cy": 30,
+                "rx": 40,
+                "ry": 18,
+                "fill": "white",
+                "stroke": "line"
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 120,
+                "text": "버리는 열",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 290,
+                "text": "발전소 냉각탑",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 열효율이 가장 높은 엔진은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "엔진 C",
+              "엔진 B",
+              "엔진 A"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "한 일 ÷ 받은 열을 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "en-eff"
+            },
+            {
+              "value": 2,
+              "misconception": "en-eff"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "받은 열 2000 J, 한 일 600 J인 엔진 A가 버린 열은 몇 J일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1400
+          },
+          "hints": [
+            "받은 열 − 한 일"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2600,
+              "misconception": "en-balance"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "발전소에서 냉각탑으로 열을 내보내는 것에 대한 설명으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "설계를 잘하면 버리는 열이 없게 만들 수 있다",
+              "열기관이 일을 하려면 저열원으로 열을 버려야 한다",
+              "냉각탑은 열효율을 0으로 만든다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "저열원의 역할"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "en-hundred"
+            },
+            {
+              "value": 2,
+              "misconception": "en-hundred"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 영구기관 판정하기**: 영구기관이라는 주장을 들으면 두 가지를 따져 봐.\n\n1. 들어온 에너지 없이 일이나 에너지가 나오는가? → 에너지 보존에 어긋나.\n2. 열을 받아 버리는 열 없이 모두 일로 바꾸는가? → 열의 방향성에 어긋나."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "추가 달린 바퀴. 바퀴 둘레에 추가 여러 개 달려 있고, 추만으로 영원히 돈다고 주장하는 장치이다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 150,
+                "r": 110,
+                "fill": "none",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 150,
+                "r": 8,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 150,
+                "x2": 350,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 150,
+                "r": 10,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 150,
+                "x2": 318,
+                "y2": 228,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 318,
+                "cy": 228,
+                "r": 10,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 150,
+                "x2": 240,
+                "y2": 260,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 260,
+                "r": 10,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 150,
+                "x2": 162,
+                "y2": 228,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 162,
+                "cy": 228,
+                "r": 10,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 150,
+                "x2": 130,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 130,
+                "cy": 150,
+                "r": 10,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 150,
+                "x2": 162,
+                "y2": 72,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 162,
+                "cy": 72,
+                "r": 10,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 150,
+                "x2": 240,
+                "y2": 40,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 40,
+                "r": 10,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 150,
+                "x2": 318,
+                "y2": 72,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 318,
+                "cy": 72,
+                "r": 10,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "추만으로 영원히 돈다는 바퀴?",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "열효율 40 %인 엔진이 600 J의 일을 하려면 열을 몇 J 받아야 할까?",
+          "answer": {
+            "kind": "number",
+            "value": 1500
+          },
+          "hints": [
+            "받은 열 × 0.4 = 600",
+            "600 ÷ 0.4"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 240,
+              "misconception": "en-eff"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "열기관이 1초에 열 5000 J를 받아 저열원으로 3500 J를 버린다면 열효율은 몇 %일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "한 일 5000 − 3500 = 1500",
+            "1500 ÷ 5000 × 100"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 70,
+              "misconception": "en-eff"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "에너지를 받지 않고 바퀴에 달린 추만으로 영원히 돈다는 바퀴에 대한 판단으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "추의 위치를 잘 맞추면 영원히 돈다",
+              "무거운 추를 쓰면 영원히 돈다",
+              "마찰로 에너지를 잃어 결국 멈춘다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "들어오는 에너지가 없어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "en-perpetual"
+            },
+            {
+              "value": 1,
+              "misconception": "en-perpetual"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "차가운 쪽 없이 바닷물의 열만 받아 그 열을 모두 일로 바꿔 배를 움직인다는 엔진이 불가능한 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "열기관은 저열원으로 열을 버려야 해서 열을 모두 일로 바꿀 수 없기 때문",
+              "바닷물이 짜기 때문",
+              "에너지 보존 법칙에 어긋나기 때문"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "에너지 보존에는 맞는지 먼저 따져 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "en-perpetual"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "열효율 30 %인 자동차 엔진에 1초에 연료 에너지 200000 J가 공급될 때 1초에 열로 버려지는 에너지는 몇 J일까?",
+          "answer": {
+            "kind": "number",
+            "value": 140000
+          },
+          "hints": [
+            "일로 쓰이는 것은 30 %",
+            "나머지 70 %가 버려져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 60000,
+              "misconception": "en-balance"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "자동차나 발전소에서 버려지는 열을 쓸모 있게 다시 쓰는 방법을 두 가지 이상 제안해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "버려지는 열이 생기는 곳을 짚었나요?",
+              "난방이나 온수처럼 열을 쓰는 곳과 연결했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "인터넷에서 '전기 없이 영원히 돈다'는 장치 영상을 봤어. 이 주장이 왜 믿기 어려운지 친구에게 설명하는 글을 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "에너지 보존 법칙을 근거로 썼나요?",
+              "마찰로 잃는 에너지를 언급했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 이상적인 열기관도 열효율에 한계가 있어. 절대 온도(켈빈, K = 섭씨 온도 + 273)로 잰 고열원과 저열원 온도로\n\n최대 열효율 = (1 − 저열원 온도 ÷ 고열원 온도) × 100 (%)\n\n이야. 고열원 온도를 높이고 저열원 온도를 낮출수록 최대 열효율이 커지지만 100 %에는 닿을 수 없어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "고열원과 저열원 온도. 600켈빈 고열원에서 300켈빈 저열원으로 열이 흐르고, 고열원이 뜨겁고 저열원이 차가울수록 최대 열효율이 커진다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 60,
+                "w": 140,
+                "h": 60,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 90,
+                "text": "600 K",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 190,
+                "w": 140,
+                "h": 60,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 220,
+                "text": "300 K",
+                "size": 20,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 130,
+                "y1": 120,
+                "x2": 130,
+                "y2": 188,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 340,
+                "y": 120,
+                "text": "고열원이 뜨겁고",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 340,
+                "y": 150,
+                "text": "저열원이 차가울수록",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 340,
+                "y": 180,
+                "text": "최대 열효율이 커진다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "이상적인 열기관의 최대 열효율을 높이는 방법으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "저열원 온도를 고열원 온도에 가깝게 높인다",
+              "고열원 온도를 높이거나 저열원 온도를 낮춘다",
+              "엔진의 마찰을 일부러 늘린다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "최대 열효율 식을 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "en-eff"
+            },
+            {
+              "value": 2,
+              "misconception": "en-eff"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "고열원 600 K, 저열원 300 K 사이에서 작동하는 이상적인 열기관의 최대 열효율은 몇 %일까? (최대 열효율 = (1 − 저열원 온도 ÷ 고열원 온도) × 100)",
+          "answer": {
+            "kind": "number",
+            "value": 50
+          },
+          "hints": [
+            "300 ÷ 600 = 0.5",
+            "(1 − 0.5) × 100"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 100,
+              "misconception": "en-hundred"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "열기관의 한계를 밝힌 사디 카르노",
+      "md": "사디 카르노는 1796년 프랑스에서 태어난 공학자야. 증기 기관이 널리 쓰이던 1824년, 그는 열기관이 일을 하려면 높은 온도와 낮은 온도 사이로 열이 흘러야 하고, 효율에는 두 온도로 정해지는 한계가 있다는 생각을 책으로 펴냈어. 그는 36살에 세상을 떠났지만 그의 생각은 뒤에 열역학의 바탕이 되었어.",
+      "sources": [
+        "https://www.britannica.com/biography/Sadi-Carnot"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "story",
+      "title": "영원히 돈다던 베슬러의 바퀴",
+      "md": "1712년 무렵 독일의 요한 베슬러는 저절로 영원히 도는 바퀴를 만들었다고 주장하며 여러 귀족 앞에서 시연했어. 바퀴는 몇 주 동안 돌았다고 전해지지만 그는 속을 끝내 보여 주지 않았지. 뒤에 그의 집에서 일하던 사람이 옆방에서 사람이 몰래 바퀴를 돌렸다고 증언했다는 기록이 남아 있어. 에너지 보존 법칙 때문에 에너지를 받지 않고 영원히 일하는 기계는 원리상 만들 수 없어.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "en-balance",
+      "description": "받은 열, 한 일, 버린 열의 관계를 더하기·빼기로 잘못 씀",
+      "hint": "받은 열 = 한 일 + 버린 열을 에너지 흐름 그림으로 확인하게 한다."
+    },
+    {
+      "id": "en-eff",
+      "description": "열효율을 버린 열이나 받은 열 ÷ 한 일로 계산함",
+      "hint": "열효율 = 한 일 ÷ 받은 열 × 100을 단계별로 쓰게 한다."
+    },
+    {
+      "id": "en-hundred",
+      "description": "마찰만 없애면 열을 모두 일로 바꿀 수 있다고 생각함",
+      "hint": "열기관은 저열원으로 열을 버려야 일을 할 수 있다는 것을 열의 흐름으로 설명하게 한다."
+    },
+    {
+      "id": "en-perpetual",
+      "description": "영구기관이 원리상 가능하다고 생각하거나 불가능한 까닭을 혼동함",
+      "hint": "에너지 보존과 열의 방향성 두 기준으로 영구기관 주장을 따지게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **열효율 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "열 2000 J를 받아 500 J의 일을 하는 열기관의 열효율은 몇 %일까?",
+            "answer": {
+              "kind": "number",
+              "value": 25
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "한 일 ÷ 받은 열 × 100",
+              "500 ÷ 2000",
+              "× 100"
+            ],
+            "solution": "500 ÷ 2000 × 100 = **25** %야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "열 1200 J를 받아 900 J를 버리는 열기관이 한 일은 몇 J일까?",
+            "answer": {
+              "kind": "number",
+              "value": 300
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "받은 열 = 한 일 + 버린 열",
+              "1200 − 900",
+              "단위 J"
+            ],
+            "solution": "1200 − 900 = **300** J이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "다음 가운데 열기관이 아닌 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "증기 기관",
+                "자동차 가솔린 엔진",
+                "전동기(모터)"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "열을 일로 바꾸는가?",
+              "모터는 전기를 일로",
+              "열기관 아님"
+            ],
+            "solution": "**전동기(모터)**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **효율로 비교하기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "열효율 20 %인 열기관이 일 400 J를 했다면 버린 열은 몇 J일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1600
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "받은 열 = 400 ÷ 0.2 = 2000 J",
+              "버린 열 = 받은 열 − 한 일",
+              "2000 − 400"
+            ],
+            "solution": "2000 − 400 = **1600** J이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "열효율이 25 %에서 40 %로 좋아진 엔진이 같은 일 1000 J를 하는 데 필요한 열은 몇 J 줄어들까?",
+            "answer": {
+              "kind": "number",
+              "value": 1500
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "효율 25 %: 1000 ÷ 0.25 = 4000 J",
+              "효율 40 %: 1000 ÷ 0.4 = 2500 J",
+              "4000 − 2500"
+            ],
+            "solution": "4000 − 2500 = **1500** J 줄어."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "영구기관을 만들었다는 주장이 받아들여지지 않는 근본 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "에너지 보존과 열의 방향성 같은 자연 법칙에 어긋나서",
+                "특허 비용이 비싸서",
+                "모양이 너무 복잡해서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "에너지 없이 일하기",
+              "열을 모두 일로",
+              "자연 법칙"
+            ],
+            "solution": "**에너지 보존과 열의 방향성 같은 자연 법칙에 어긋나서**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **한계 효율**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "고열원 500 K, 저열원 300 K 사이 이상적인 열기관의 최대 열효율은 몇 %일까? (최대 열효율 = (1 − 저열원 온도 ÷ 고열원 온도) × 100)",
+            "answer": {
+              "kind": "number",
+              "value": 40
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "300 ÷ 500 = 0.6",
+              "1 − 0.6 = 0.4",
+              "× 100"
+            ],
+            "solution": "최대 열효율 **40** %야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "열효율 35 %인 발전소가 1초에 전기 에너지 700 MJ(1 MJ는 백만 J)를 만들 때 1초에 냉각수로 버리는 열은 몇 MJ일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1300
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "받은 열 700 ÷ 0.35 = 2000 MJ",
+              "버린 열 = 2000 − 700",
+              "단위 MJ"
+            ],
+            "solution": "2000 − 700 = **1300** MJ이야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "발전소가 버리는 열로 주변 건물을 난방하는 열병합 발전의 장점은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "열효율이 100 %를 넘는다",
+                "버려지던 열까지 써서 연료 에너지를 더 많이 활용한다",
+                "연료가 필요 없다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "버리던 열을 난방에",
+              "전체 이용률",
+              "효율 100 %는 아님"
+            ],
+            "solution": "**버려지던 열까지 써서 연료 에너지를 더 많이 활용해.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 **올림피아드: 열기관 연결과 주장 검증**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "열효율 30 %인 열기관 A가 버린 열을 모두 받아 열효율 20 %인 열기관 B가 일을 해. A가 열 1000 J를 받으면 A와 B가 한 일의 합은 몇 J일까?",
+            "answer": {
+              "kind": "number",
+              "value": 440
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "A의 일 1000 × 0.3 = 300 J",
+              "A가 버린 열 700 J",
+              "B의 일 700 × 0.2 = 140 J"
+            ],
+            "solution": "300 + 140 = **440** J이야."
+          },
+          {
+            "id": "g4-2",
+            "type": "choice",
+            "prompt": "어떤 발명가가 '저열원 없이 고열원의 열 1000 J를 받아 일 1000 J를 하는 엔진'을 만들었다고 해. 이 주장에 대한 판단으로 옳은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "에너지 보존에 어긋나 불가능하다",
+                "가능하다",
+                "에너지 보존에는 맞지만 열을 모두 일로 바꿀 수 없다는 법칙에 어긋나 불가능하다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "받은 열 1000 = 한 일 1000",
+              "에너지 보존은 맞음",
+              "버린 열이 0"
+            ],
+            "solution": "**에너지 보존에는 맞지만 열을 모두 일로 바꿀 수 없어 불가능해.**"
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "고열원 400 K, 저열원 300 K 사이에서 작동한다는 엔진이 열 2000 J를 받아 일 600 J를 한다고 주장해. 이상적인 열기관이 할 수 있는 최대 일보다 몇 J 많다고 주장하는 것일까? (최대 열효율 = (1 − 저열원 온도 ÷ 고열원 온도) × 100)",
+            "answer": {
+              "kind": "number",
+              "value": 100
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "최대 열효율 (1 − 300 ÷ 400) × 100 = 25 %",
+              "최대 일 2000 × 0.25 = 500 J",
+              "600 − 500"
+            ],
+            "solution": "600 − 500 = **100** J 많다고 주장하는 거야. 불가능한 주장이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

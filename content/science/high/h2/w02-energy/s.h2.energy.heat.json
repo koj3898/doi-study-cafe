@@ -1,0 +1,1275 @@
+{
+  "id": "s.h2.energy.heat",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "motion-energy",
+  "title": "역학적 에너지와 열",
+  "summary": "마찰이나 공기 저항이 있으면 역학적 에너지 일부가 열에너지로 바뀌어 역학적 에너지는 줄어들어. 하지만 줄어든 역학적 에너지만큼 열에너지가 생겨 전체 에너지의 양은 변하지 않아. 줄의 실험은 일이 열로 바뀔 때 일정한 비율이 있다는 것을 보여 줬어.",
+  "prerequisites": [
+    "s.h2.energy.mechanical",
+    "s.m1.heat.specific"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**역학적 에너지가 열로**: 마찰이 있는 바닥에서 미끄러지던 상자는 결국 멈춰. 운동 에너지가 사라진 게 아니라 마찰로 상자와 바닥의 **열에너지**로 바뀐 거야. 손바닥을 비비면 따뜻해지고, 자전거 브레이크가 뜨거워지는 것도 같아. 이때\n\n줄어든 역학적 에너지 = 생긴 열에너지"
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "미끄러지는 상자. 빠르게 출발한 상자가 느려지다 멈추고, 그 자리에 열이 생긴다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 230,
+                "x2": 450,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 180,
+                "w": 70,
+                "h": 50,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 95,
+                "y": 155,
+                "text": "빠르게 출발",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 180,
+                "w": 70,
+                "h": 50,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 235,
+                "y": 155,
+                "text": "느려짐",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 330,
+                "y": 180,
+                "w": 70,
+                "h": 50,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 365,
+                "y": 155,
+                "text": "멈춤",
+                "size": 19,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "icon",
+                "x": 365,
+                "y": 130,
+                "char": "🔥",
+                "size": 30,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 280,
+                "text": "운동 에너지 → 열에너지",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  2
+                ]
+              }
+            ],
+            "frames": [
+              "출발",
+              "느려짐",
+              "멈춤"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "마찰이 있는 바닥에서 미끄러지던 상자가 멈췄을 때 상자의 운동 에너지는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "열에너지 등으로 바뀌었다",
+              "완전히 사라졌다",
+              "위치 에너지로 저장되었다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "사라지는 에너지는 없어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ht-vanish"
+            },
+            {
+              "value": 2,
+              "misconception": "ht-vanish"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "미끄럼틀 꼭대기에서 위치 에너지 600 J를 가진 아이가 바닥에서 운동 에너지 450 J를 가졌다면 마찰로 생긴 열에너지는 몇 J일까?",
+          "answer": {
+            "kind": "number",
+            "value": 150
+          },
+          "hints": [
+            "줄어든 역학적 에너지",
+            "600 − 450"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1050,
+              "misconception": "ht-sum"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "손바닥을 비비면 따뜻해지는 것과 같은 에너지 전환은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "열에너지 → 운동 에너지",
+              "운동 에너지 → 열에너지",
+              "빛에너지 → 열에너지"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "비비는 움직임이 무엇으로 바뀌었을까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ht-direction"
+            },
+            {
+              "value": 2,
+              "misconception": "ht-direction"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**에너지 보존 법칙**: 에너지는 운동 에너지, 위치 에너지, 열에너지, 전기 에너지처럼 형태가 바뀌어도 **전체 양은 일정**해. 마찰이 있으면 역학적 에너지는 보존되지 않지만, 줄어든 만큼 열에너지가 생기므로 전체 에너지는 보존돼. 물 1 kg의 온도를 1 °C 올리는 데는 약 4200 J의 열이 필요해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "줄의 실험 장치. 추가 내려가며 줄이 감긴 날개를 돌려 물을 젓고, 온도계로 물의 온도가 오르는 것을 잰다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 150,
+                "y": 170,
+                "w": 140,
+                "h": 100,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 220,
+                "y1": 120,
+                "x2": 220,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 195,
+                "y": 225,
+                "w": 50,
+                "h": 10,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 330,
+                "cy": 80,
+                "r": 14,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 220,
+                "y1": 120,
+                "x2": 220,
+                "y2": 66,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 220,
+                "y1": 66,
+                "x2": 330,
+                "y2": 66,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 344,
+                "y1": 80,
+                "x2": 344,
+                "y2": 170,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 329,
+                "y": 170,
+                "w": 30,
+                "h": 30,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 380,
+                "y1": 150,
+                "x2": 380,
+                "y2": 220,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 185,
+                "text": "추",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 110,
+                "y": 120,
+                "w": 10,
+                "h": 120,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 110,
+                "y": 190,
+                "w": 10,
+                "h": 50,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 110,
+                "text": "온도계",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 220,
+                "y": 290,
+                "text": "날개가 물을 저어 온도가 오른다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "줄의 실험에서 질량 10 kg인 추가 2 m 내려가며 날개를 돌렸어. 추의 위치 에너지가 모두 물의 열이 되었다면 물이 얻은 열에너지는 몇 J일까? (중력 가속도 10 m/s²)",
+          "answer": {
+            "kind": "number",
+            "value": 200
+          },
+          "hints": [
+            "줄어든 위치 에너지 = 생긴 열",
+            "10 × 10 × 2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20,
+              "misconception": "ht-sum"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "물 1 kg의 온도를 1 °C 올리는 데 4200 J가 필요하다면, 물 2 kg의 온도를 3 °C 올리는 데는 몇 J가 필요할까?",
+          "answer": {
+            "kind": "number",
+            "value": 25200
+          },
+          "hints": [
+            "질량과 온도 변화를 모두 곱해.",
+            "4200 × 2 × 3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8400,
+              "misconception": "ht-heatcalc"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "마찰 때문에 역학적 에너지가 줄어들어도 에너지 보존 법칙이 성립한다고 할 수 있는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "줄어든 역학적 에너지만큼 열에너지가 생긴다고 썼나요?",
+              "전체 에너지의 합은 일정하다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 줄의 실험 따라 하기**: 단열된 통 속 물을 날개로 젓고, 추를 같은 높이에서 떨어뜨린 횟수에 따라 물의 온도 상승을 쟀어(가상 자료)."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "추를 떨어뜨린 횟수와 온도 상승",
+            "headers": [
+              "횟수",
+              "온도 상승 (°C)"
+            ],
+            "rows": [
+              [
+                "1",
+                "0.5"
+              ],
+              [
+                "2",
+                "1.0"
+              ],
+              [
+                "4",
+                "2.0"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "추를 떨어뜨린 횟수와 물의 온도 상승 막대. 1번에 0.5도, 2번에 1도, 4번에 2도 올라간다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 110,
+                "y": 205,
+                "w": 60,
+                "h": 45,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 140,
+                "y": 275,
+                "text": "1번",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 140,
+                "y": 193,
+                "text": "0.5 °C",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 230,
+                "y": 160,
+                "w": 60,
+                "h": 90,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 275,
+                "text": "2번",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 148,
+                "text": "1 °C",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 350,
+                "y": 70,
+                "w": 60,
+                "h": 180,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 275,
+                "text": "4번",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 58,
+                "text": "2 °C",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 추를 떨어뜨린 횟수가 2배가 되면 물의 온도 상승은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "4배가 된다",
+              "변하지 않는다",
+              "2배가 된다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "1번과 2번을 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ht-sum"
+            },
+            {
+              "value": 1,
+              "misconception": "ht-vanish"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "줄의 실험이 밝힌 사실로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "일이 열로 바뀔 때 일정한 비율로 바뀐다",
+              "열은 무게를 가진 물질이다",
+              "열은 일로 바뀔 수 없다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "추가 한 일과 물의 온도"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ht-vanish"
+            },
+            {
+              "value": 2,
+              "misconception": "ht-direction"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "날개를 돌려 물 0.5 kg에 8400 J의 일을 했어. 일이 모두 물의 열이 되었다면 물의 온도는 몇 °C 올라갈까? (물 1 kg의 온도를 1 °C 올리는 데 4200 J)",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "물 0.5 kg을 1 °C 올리는 데 2100 J",
+            "8400 ÷ 2100"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "ht-heatcalc"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 사라진 에너지를 찾아라**: 처음 역학적 에너지와 나중 역학적 에너지를 비교하면 마찰이나 충돌로 **열과 소리로 바뀐 에너지**를 알 수 있어. 자동차가 브레이크로 멈추면 운동 에너지 대부분이 브레이크와 타이어의 열이 돼."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "자동차 브레이크 원판. 브레이크 패드가 원판을 눌러 마찰로 운동 에너지가 열로 바뀐다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 160,
+                "r": 90,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 160,
+                "r": 30,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 270,
+                "y": 120,
+                "w": 40,
+                "h": 80,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 120,
+                "text": "브레이크 패드",
+                "size": 19
+              },
+              {
+                "kind": "icon",
+                "x": 330,
+                "y": 70,
+                "char": "🔥",
+                "size": 30
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 280,
+                "text": "마찰로 운동 에너지가 열로",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "질량 1000 kg인 자동차가 20 m/s에서 브레이크를 밟아 멈추면 브레이크와 타이어 등에서 생기는 열에너지는 모두 몇 J일까?",
+          "answer": {
+            "kind": "number",
+            "value": 200000
+          },
+          "hints": [
+            "처음 운동 에너지가 모두 열로",
+            "½ × 1000 × 20 × 20"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20000,
+              "misconception": "ht-sum"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "질량 50 kg인 아이가 높이 4 m 미끄럼틀 꼭대기에서 정지 상태로 출발해 바닥에서 6 m/s가 되었어. 마찰로 생긴 열에너지는 몇 J일까? (중력 가속도 10 m/s²)",
+          "answer": {
+            "kind": "number",
+            "value": 1100
+          },
+          "hints": [
+            "처음 위치 에너지 2000 J",
+            "나중 운동 에너지 900 J"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2900,
+              "misconception": "ht-sum"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "유성이 대기권에 들어오면 밝게 빛나는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "유성이 원래 스스로 빛나는 물질이라서",
+              "빠르게 공기를 밀고 지나며 운동 에너지가 열과 빛으로 바뀌어서",
+              "대기권에 들어오면 위치 에너지가 커져서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "운동 에너지는 어디로 갈까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "ht-direction"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "물 2 kg이 든 단열 통에서 날개를 돌려 10500 J의 일을 해 주었어. 일이 모두 물의 열이 되었다면 물의 온도는 몇 °C 올라갈까? (물 1 kg의 온도를 1 °C 올리는 데 4200 J)",
+          "answer": {
+            "kind": "number",
+            "value": 1.25
+          },
+          "hints": [
+            "물 2 kg을 1 °C 올리는 데 8400 J",
+            "10500 ÷ 8400"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2.5,
+              "misconception": "ht-heatcalc"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "공을 떨어뜨렸더니 튀어 오를 때마다 높이가 낮아졌어. 이에 대한 설명으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "에너지가 조금씩 사라진다",
+              "공의 위치 에너지가 점점 늘어난다",
+              "역학적 에너지 일부가 열과 소리로 바뀌었지만 전체 에너지는 보존된다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "낮아진 만큼의 에너지는 어디로?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ht-vanish"
+            },
+            {
+              "value": 1,
+              "misconception": "ht-sum"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "자동차가 브레이크를 밟을 때 열로 버려지는 에너지를 다시 쓸 수 있는 방법을 상상해 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "운동 에너지를 다른 형태로 저장하는 생각을 넣었나요?",
+              "에너지 보존 법칙을 근거로 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "운동장에서 공을 이용해 '역학적 에너지가 열과 소리로 바뀐다'는 것을 보여 주는 실험을 계획해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "튀어 오른 높이를 재는 방법을 넣었나요?",
+              "줄어든 에너지를 계산하는 방법을 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 공이 바닥에서 멈추면 역학적 에너지가 바닥과 공의 열로 흩어져. 거꾸로 바닥의 열이 저절로 모여 공을 튀어 오르게 하는 일은 에너지 보존에는 어긋나지 않지만 실제로 일어나지 않아. 열이 흩어지는 쪽으로만 저절로 일어나는 것을 **에너지 전환의 방향성**이라고 해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "공이 튀어 오른 높이. 2미터에서 떨어진 공이 1.5미터까지만 튀어 오르고, 나머지 에너지는 열과 소리가 된다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 260,
+                "x2": 450,
+                "y2": 260,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 80,
+                "cy": 60,
+                "r": 14,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 75,
+                "x2": 80,
+                "y2": 245,
+                "stroke": "line",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 120,
+                "r": 14,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 135,
+                "x2": 300,
+                "y2": 245,
+                "stroke": "line",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 60,
+                "text": "2 m",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 120,
+                "text": "1.5 m",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "icon",
+                "x": 190,
+                "y": 240,
+                "char": "🔊",
+                "size": 28
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 290,
+                "text": "열과 소리로 바뀐 만큼 낮아진다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "바닥에서 멈춘 공이 바닥의 열을 모아 저절로 튀어 오르지 않는 까닭으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "흩어진 열이 저절로 모여 역학적 에너지로 바뀌는 일은 일어나지 않아서",
+              "에너지 보존 법칙에 어긋나서",
+              "공에는 열에너지가 전혀 없어서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "보존 법칙과 방향성을 나눠 생각해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ht-direction"
+            },
+            {
+              "value": 2,
+              "misconception": "ht-direction"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "높이 2 m에서 떨어진 질량 0.5 kg 공이 튀어 올라 1.5 m까지 올라갔어. 열과 소리로 바뀐 에너지는 몇 J일까? (중력 가속도 10 m/s²)",
+          "answer": {
+            "kind": "number",
+            "value": 2.5
+          },
+          "hints": [
+            "줄어든 높이 0.5 m",
+            "0.5 × 10 × 0.5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 7.5,
+              "misconception": "ht-sum"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "대포 구멍과 끝없는 열",
+      "md": "1797년 무렵 럼퍼드 백작은 바이에른의 뮌헨에 있는 무기 공장에서 대포의 포신에 구멍을 뚫는 작업을 지켜보다 이상한 점을 발견했어. 무딘 드릴로 쇠를 깎는 동안 물이 끓을 만큼 열이 끝없이 생겼지. 당시에는 열이 물질 속에 든 '열소'라는 물질이라고 믿었는데, 럼퍼드는 마찰하는 움직임이 계속되는 한 열도 계속 생기는 것을 보고 열이 운동과 관련된 것이라고 주장해 1798년에 발표했어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "브레이크를 만드는 엔지니어",
+      "md": "브레이크 개발 엔지니어는 달리는 차의 운동 에너지를 짧은 시간에 열로 바꾸면서도 브레이크가 지나치게 뜨거워지지 않게 설계해. 원판에 바람구멍을 내 열을 빨리 식히고, 높은 온도에서도 마찰이 줄지 않는 재료를 시험해. 전기차는 브레이크를 밟을 때 운동 에너지 일부를 전기로 바꿔 다시 쓰기도 해.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "ht-vanish",
+      "description": "마찰로 줄어든 역학적 에너지가 사라진다고 생각함",
+      "hint": "줄어든 역학적 에너지만큼 열이 생긴다는 것을 계산해 확인하게 한다."
+    },
+    {
+      "id": "ht-sum",
+      "description": "처음과 나중 에너지를 빼야 할 때 더하거나 열로 바뀐 양을 잘못 구함",
+      "hint": "처음 역학적 에너지 − 나중 역학적 에너지 = 열에너지를 표로 쓰게 한다."
+    },
+    {
+      "id": "ht-direction",
+      "description": "에너지 전환의 방향을 거꾸로 생각함",
+      "hint": "무엇이 무엇으로 바뀌었는지 처음과 나중을 나눠 쓰게 한다."
+    },
+    {
+      "id": "ht-heatcalc",
+      "description": "열량 계산에서 물의 질량이나 온도 변화를 빠뜨림",
+      "hint": "필요한 열 = 4200 × 질량 × 온도 변화를 대입하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **열로 바뀐 에너지**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "위치 에너지 300 J인 물체가 마찰이 있는 비탈을 내려와 바닥에서 운동 에너지 220 J가 되었어. 열로 바뀐 에너지는 몇 J일까?",
+            "answer": {
+              "kind": "number",
+              "value": 80
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "처음 역학적 에너지 300 J",
+              "나중 220 J",
+              "300 − 220"
+            ],
+            "solution": "300 − 220 = **80** J이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "자전거 브레이크를 오래 잡고 내리막을 내려오면 브레이크가 뜨거워지는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "햇빛을 받아서",
+                "운동 에너지가 마찰로 열에너지가 되어서",
+                "브레이크에 전기가 흘러서"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "브레이크 패드와 바퀴의 마찰",
+              "운동 에너지 감소",
+              "열에너지 증가"
+            ],
+            "solution": "**운동 에너지가 마찰로 열에너지가 되어서**야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "물 1 kg의 온도를 1 °C 올리는 데 4200 J가 든다면 물 0.5 kg의 온도를 4 °C 올리는 데 필요한 열은 몇 J일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8400
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "4200 × 질량 × 온도 변화",
+              "4200 × 0.5 × 4",
+              "단위 J"
+            ],
+            "solution": "4200 × 0.5 × 4 = **8400** J이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **일과 열**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "질량 2 kg인 상자가 6 m/s로 미끄러지다 마찰로 멈췄어. 생긴 열에너지는 몇 J일까?",
+            "answer": {
+              "kind": "number",
+              "value": 36
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "처음 운동 에너지 ½ × 2 × 36",
+              "모두 열로",
+              "단위 J"
+            ],
+            "solution": "½ × 2 × 36 = **36** J이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "줄의 실험에서 질량 20 kg인 추가 1.5 m씩 10번 내려가며 물을 저었어. 추의 위치 에너지가 모두 열이 되었다면 물이 얻은 열은 몇 J일까? (중력 가속도 10 m/s²)",
+            "answer": {
+              "kind": "number",
+              "value": 3000
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "한 번에 20 × 10 × 1.5 = 300 J",
+              "10번",
+              "300 × 10"
+            ],
+            "solution": "300 × 10 = **3000** J이야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "에너지 보존 법칙에 대한 설명으로 옳은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "역학적 에너지는 언제나 일정하다",
+                "열에너지는 다른 에너지로 바뀌지 않는다",
+                "에너지는 형태가 바뀌어도 전체 양은 일정하다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "형태는 바뀜",
+              "전체 양은 그대로",
+              "역학적 에너지만은 아님"
+            ],
+            "solution": "**전체 양은 일정해.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **온도로 따지기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "질량 1 kg인 쇠구슬을 높이 4.2 m에서 떨어뜨렸더니 바닥에서 멈추며 역학적 에너지가 모두 구슬의 열이 되었어. 쇠구슬 1 kg의 온도를 1 °C 올리는 데 420 J가 든다면 구슬의 온도는 몇 °C 올라갈까? (중력 가속도 10 m/s²)",
+            "answer": {
+              "kind": "number",
+              "value": 0.1
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "위치 에너지 1 × 10 × 4.2 = 42 J",
+              "구슬 1 kg을 1 °C 올리는 데 420 J",
+              "42 ÷ 420"
+            ],
+            "solution": "42 ÷ 420 = **0.1** °C야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "높이 50 m인 폭포에서 떨어지는 물의 위치 에너지가 모두 물의 열이 된다면 물의 온도는 몇 °C 오를까? (물 1 kg의 온도를 1 °C 올리는 데 4200 J, 소수 셋째 자리에서 반올림) (중력 가속도 10 m/s²)",
+            "answer": {
+              "kind": "number",
+              "value": 0.12
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "물 1 kg당 위치 에너지 10 × 50 = 500 J",
+              "500 ÷ 4200 ≈ 0.119",
+              "소수 둘째 자리까지"
+            ],
+            "solution": "약 **0.12** °C야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "같은 높이에서 떨어뜨린 같은 질량의 찰흙 공과 고무공 가운데 바닥에서 열로 바뀌는 에너지가 더 큰 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "튀어 오르지 않는 찰흙 공",
+                "높이 튀는 고무공",
+                "둘이 같다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "튀어 오르면 역학적 에너지가 남음",
+              "찰흙 공은 튀지 않음",
+              "모두 열과 소리로"
+            ],
+            "solution": "**찰흙 공**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
