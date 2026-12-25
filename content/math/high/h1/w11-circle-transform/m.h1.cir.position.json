@@ -1,0 +1,714 @@
+{
+  "id": "m.h1.cir.position",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "geometry-measurement",
+  "title": "원과 직선의 위치 관계",
+  "summary": "원의 중심과 직선 사이의 거리를 d, 원의 반지름을 r 이라 할 때 d < r 이면 서로 다른 두 점에서 만나고, d = r 이면 한 점에서 만나며(접한다), d > r 이면 만나지 않는다. 직선의 방정식을 원의 방정식에 대입한 이차방정식의 판별식 D 의 부호로도 판단할 수 있다.",
+  "prerequisites": [
+    "m.h1.cir.equation",
+    "m.h1.qf.line"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "원의 중심에서 직선까지 거리 d 와 반지름 r 을 비교해. **d < r** 이면 두 점에서 만나고, **d = r** 이면 접하고(한 점), **d > r** 이면 만나지 않아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "원 $x^2 + y^2 = 9$ 와 직선 $4x + 3y - 15 = 0$의 위치 관계를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "접해",
+              "두 점에서 만나",
+              "만나지 않아"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "중심 (0, 0) 에서 직선까지 거리 15 ÷ 5 = 3.",
+            "반지름도 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-cir-tangent"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "원 $x^2 + y^2 = 4$ 와 직선 $3x + 4y - 15 = 0$의 위치 관계를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "두 점에서 만나",
+              "만나지 않아",
+              "접해"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "중심에서 직선까지 거리 3.",
+            "반지름 2 와 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-cir-dvsr"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "원 x² + y² = 8 과 직선 y = x + k 가 접하고 k > 0 일 때 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "x − y + k = 0 까지 거리 |k| ÷ √2.",
+            "|k| ÷ √2 = 2√2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "hm-cir-dvsr"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "직선의 식을 원의 식에 넣으면 x 에 대한 이차방정식이 돼. 그 판별식 D 가 **D > 0** 이면 두 점, **D = 0** 이면 접함, **D < 0** 이면 만나지 않아. 거리 방법과 같은 결과야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "원 x² + y² = 5 와 직선 y = 2x + k 가 접하고 k > 0 일 때 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "x² + (2x + k)² = 5 → 5x² + 4kx + k² − 5 = 0.",
+            "D/4 = 4k² − 5(k² − 5) = 0."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 25,
+              "misconception": "hm-cir-dvsr"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "원 x² + y² = 9 와 직선 y = x + k 가 서로 다른 두 점에서 만나게 하는 정수 k 는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9,
+            "signed": true
+          },
+          "hints": [
+            "|k| ÷ √2 < 3.",
+            "|k| < 3√2 ≈ 4.2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 7,
+              "misconception": "hm-cir-tangent"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "원과 직선의 위치 관계를 판별식으로 판단한 결과와 중심에서 직선까지의 거리로 판단한 결과가 같은 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "판별식은 원과 직선의 교점의 개수를 알려 준다고 했나요?",
+              "거리 d 가 r 보다 작으면 직선이 원 안을 지나 교점이 두 개라고 했나요?",
+              "두 방법 모두 교점의 개수를 따지는 것이라 결과가 같다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "레이더의 탐지 범위, 원형 호수와 도로처럼 원과 직선이 만나는지 판단하는 일이 많아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "원형 호수의 가장자리가 원 $x^2 + y^2 = 25$ 이고 곧은 도로가 직선 $3x - 4y + 30 = 0$이야. 한 칸이 100 m 일 때 호수 가장자리에서 도로까지 가장 가까운 거리는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 100,
+            "signed": true
+          },
+          "hints": [
+            "중심에서 도로까지 거리 30 ÷ 5 = 6.",
+            "6 − 5 = 1 칸."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 600,
+              "misconception": "hm-cir-dvsr"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "레이더가 원점을 중심으로 반지름 10 km 인 원 안을 살펴. 배가 직선 $3x + 4y - 40 = 0$을 따라 지나갈 때, 배의 항로가 레이더 범위의 경계(원)와 만나는 점은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "중심에서 항로까지 거리 8.",
+            "8 < 10."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-cir-tangent"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "원 모양 트랙 $(x - 2)^2 + (y - 1)^2 = 25$와 곧은 길 y = 1 이 만나는 두 점 사이의 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10,
+            "signed": true
+          },
+          "hints": [
+            "직선 y = 1 은 중심 (2, 1) 을 지나.",
+            "그러면 두 점 사이 거리는 지름."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "원과 직선이 만나 생긴 **현의 길이**는 $2\\sqrt{r^2 - d^2}$ 이야. 원 밖의 점 P 에서 그은 **접선의 길이**는 $\\sqrt{(P\\text{와 중심 사이 거리})^2 - r^2}$ 이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "원 $x^2 + y^2 = 25$ 와 직선 $3x + 4y - 15 = 0$이 만나서 생기는 현의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "d = 15 ÷ 5 = 3.",
+            "2√(25 − 9)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 44,
+              "misconception": "hm-cir-dvsr"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "원 x² + y² = 10 위의 점 (1, 3) 에서의 접선의 y절편은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              10,
+              3
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "원 x² + y² = r² 위의 점 (x₁, y₁) 에서의 접선은 x₁x + y₁y = r².",
+            "x + 3y = 10."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "점 P(5, 0) 에서 원 x² + y² = 9 에 그은 접선의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "P 와 중심 사이 거리 5.",
+            "√(25 − 9)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 16,
+              "misconception": "hm-cir-dvsr"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "기울기가 2 이고 원 x² + y² = 5 에 접하는 두 직선의 y절편의 곱은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -25,
+            "signed": true
+          },
+          "hints": [
+            "y = 2x + k 에서 |k| ÷ √5 = √5.",
+            "k = 5 또는 −5."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "원 $(x - 1)^2 + (y - 2)^2 = 4$와 직선 y = k 가 만나지 않게 하는 자연수 k 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "중심에서 y = k 까지 거리 |k − 2|.",
+            "|k − 2| > 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "hm-cir-tangent"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "원 위의 점에서 직선까지 거리는 중심에서의 거리 d 를 기준으로 **d − r** 이 최소, **d + r** 이 최대야(d > r 일 때)."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "원 $x^2 + y^2 = 4$ 위의 점과 직선 $3x + 4y - 25 = 0$ 사이의 거리의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "중심에서 직선까지 거리 5.",
+            "5 − 2."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "원 $(x - 1)^2 + (y - 1)^2 = 9$ 위의 점과 직선 $4x + 3y + 8 = 0$ 사이의 거리의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "중심에서 직선까지 |4 + 3 + 8| ÷ 5 = 3.",
+            "3 + 3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **접할 조건**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "원 x² + y² = 16 과 직선 x = k 가 접하고 k > 0 일 때 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "직선 x = k 는 y축에 평행해.",
+              "중심에서 x = k 까지 거리 |k|.",
+              "반지름 4."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "중심에서 직선 x = k 까지 거리 |k| = 4 이고 k > 0 이라 **4**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "원 x² + y² = 13 위의 점 (2, −3) 에서의 접선의 기울기는 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                2,
+                3
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "원 위의 점 (x₁, y₁) 에서의 접선은 x₁x + y₁y = r².",
+              "2x − 3y = 13.",
+              "2x − 3y = 13 을 y 에 대해 풀어."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "접선 2x − 3y = 13, 곧 y = (2/3)x − 13/3. 기울기 **2/3**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "원 x² + y² = 20 과 직선 x + 2y − 5 = 0 이 만나서 생기는 현의 길이의 제곱은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 60,
+              "signed": true
+            },
+            "hints": [
+              "중심에서 직선까지 거리 d 부터.",
+              "현의 길이 2√(r² − d²).",
+              "d = √5."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "d = 5 ÷ √5 = √5. 현의 길이 2√(20 − 5) = 2√15, 제곱 **60**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **접선과 거리**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "원 x² + y² = 4 와 직선 y = mx + 4 가 접할 때 m² 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "접하면 중심에서 직선까지 거리 = r.",
+              "mx − y + 4 = 0 까지 거리 4 ÷ √(m² + 1).",
+              "4 ÷ √(m² + 1) = 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "중심에서 mx − y + 4 = 0 까지 거리 4 ÷ √(m² + 1) = 2 에서 m² + 1 = 4, m² = **3**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "점 (3, 4) 에서 원 x² + y² = 5 에 그은 접선의 길이의 제곱은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20,
+              "signed": true
+            },
+            "hints": [
+              "접선의 길이는 √(중심까지 거리² − r²).",
+              "(3, 4) 와 원점 사이 거리의 제곱 25.",
+              "25 − 5."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "(3, 4) 와 중심 사이 거리의 제곱 25 에서 r² = 5 를 빼면 **20**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "원 $(x - 2)^2 + (y - 3)^2 = r^2$ 이 x축과 y축에 모두 만나게 하는 자연수 r 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "중심에서 각 축까지 거리를 구해.",
+              "x축까지 3, y축까지 2.",
+              "x축과 만나려면 r ≥ 3."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "중심에서 x축까지 거리 3, y축까지 거리 2. 두 축과 모두 만나려면 r ≥ 3 이라 최솟값 **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **원 위의 점과 직선**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "원 $x^2 + y^2 = 9$ 위의 점과 직선 $4x - 3y + 25 = 0$ 사이의 거리의 최댓값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8,
+              "signed": true
+            },
+            "hints": [
+              "최댓값은 d + r.",
+              "중심에서 직선까지 거리 25 ÷ 5 = 5.",
+              "5 + 3."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "중심에서 직선까지 거리 25 ÷ 5 = 5. 최댓값 5 + 3 = **8**."
+          },
+          {
+            "id": "g3-2",
+            "type": "fraction",
+            "prompt": "원 $x^2 + y^2 - 6x + 5 = 0$과 직선 y = mx 가 접할 때 m² 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                4,
+                5
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "원을 표준형으로 바꿔.",
+              "(x − 3)² + y² = 4.",
+              "|3m| ÷ √(m² + 1) = 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(x − 3)² + y² = 4. 중심 (3, 0) 에서 mx − y = 0 까지 거리 |3m| ÷ √(m² + 1) = 2 에서 5m² = 4, m² = **4/5**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "원 x² + y² = 25 와 직선 3x + 4y = k 가 만나서 생기는 현의 길이가 8 이고 k > 0 일 때 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 15,
+              "signed": true
+            },
+            "hints": [
+              "현의 길이로 d 를 구해.",
+              "2√(25 − d²) = 8.",
+              "d = 3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2√(25 − d²) = 8 에서 d = 3. |k| ÷ 5 = 3 이고 k > 0 이라 k = **15**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "원 x² + y² = 25 위의 점 중에서 x좌표와 y좌표가 모두 정수이고, 직선 3x + 4y = 0 까지의 거리도 정수인 점은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8,
+              "signed": true
+            },
+            "hints": [
+              "원 위의 정수 좌표 점은 (±5, 0), (0, ±5), (±3, ±4), (±4, ±3) 의 12 개.",
+              "거리는 |3x + 4y| ÷ 5.",
+              "|3x + 4y| 가 5 의 배수인 점을 세."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "정수 좌표 점 12 개 중 |3x + 4y| 가 5 의 배수인 점은 (±5, 0), (0, ±5), (3, 4), (−3, −4), (4, −3), (−4, 3) 의 **8**개."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "점 (4, 2) 에서 원 x² + y² = 10 에 그은 두 접선의 기울기의 곱은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "접선을 y − 2 = m(x − 4) 로 둬.",
+              "중심에서 접선까지 거리 |2 − 4m| ÷ √(m² + 1) = √10.",
+              "6m² − 16m − 6 = 0 의 두 근의 곱."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "|2 − 4m| = √10 · √(m² + 1) 의 양변을 제곱하면 6m² − 16m − 6 = 0. 두 기울기는 이 방정식의 두 근이라 곱은 −6 ÷ 6 = **−1**. (두 접선이 서로 수직이야.)"
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "원 x² + y² = 1 위의 점 P(a, b) 에 대하여 a + 2b 의 최댓값을 M 이라 할 때 M² 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5,
+              "signed": true
+            },
+            "hints": [
+              "a + 2b = k 로 두면 직선 x + 2y = k 가 원과 만나야 해.",
+              "중심에서 직선까지 거리 |k| ÷ √5 ≤ 1.",
+              "k 가 가장 클 때는 직선이 원에 접할 때."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "직선 x + 2y = k 가 원과 만나려면 |k| ÷ √5 ≤ 1, 곧 −√5 ≤ k ≤ √5. M = √5 라 M² = **5**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "자동차 전조등과 접선",
+      "md": "굽은 길에서 전조등 빛이 가장자리에 닿는 순간, 빛줄기는 길의 곡선에 접하는 직선처럼 움직여. 원과 직선의 위치 관계가 운전 설계에도 쓰여.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "동전 굴리기",
+      "md": "자 위에 동전을 올려 굴리면 동전과 자는 늘 한 점에서만 닿아. 동전의 중심과 자 사이의 거리는 늘 얼마일까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-cir-dvsr",
+      "description": "중심과 직선 사이 거리 d 를 반지름 r 이 아닌 r² 과 비교하거나, 현·접선 길이에서 제곱근을 빠뜨림",
+      "hint": "d 와 r 을 같은 단위(길이)로 비교하고, 피타고라스 정리로 길이를 구하게 한다."
+    },
+    {
+      "id": "hm-cir-tangent",
+      "description": "접하는 경우(한 점)를 두 점에서 만나는 경우와 섞음",
+      "hint": "d = r 일 때 교점이 하나뿐임을 그림으로 확인하게 한다."
+    }
+  ]
+}
