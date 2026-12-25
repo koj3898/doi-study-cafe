@@ -5,7 +5,7 @@
   "grade": "h2",
   "domain": "change-relation",
   "title": "지수함수와 로그함수의 그래프",
-  "summary": "a > 0, a ≠ 1 일 때 y = aˣ 을 지수함수, y = log_a x 를 로그함수라 한다. y = aˣ 의 정의역은 실수 전체, 치역은 양수 전체이고 점 (0, 1) 을 지나며 x축이 점근선이다. y = log_a x 는 y = aˣ 의 역함수로, 정의역은 양수 전체이고 점 (1, 0) 을 지나며 y축이 점근선이다. 두 함수 모두 a > 1 이면 증가하고 0 < a < 1 이면 감소하며, 두 그래프는 직선 y = x 에 대하여 대칭이다.",
+  "summary": "a > 0, a ≠ 1 일 때 y = aˣ 을 지수함수, y = $\\log_{a} x$ 를 로그함수라 한다. y = aˣ 의 정의역은 실수 전체, 치역은 양수 전체이고 점 (0, 1) 을 지나며 x축이 점근선이다. y = $\\log_{a} x$ 는 y = aˣ 의 역함수로, 정의역은 양수 전체이고 점 (1, 0) 을 지나며 y축이 점근선이다. 두 함수 모두 a > 1 이면 증가하고 0 < a < 1 이면 감소하며, 두 그래프는 직선 y = x 에 대하여 대칭이다.",
   "prerequisites": [
     "m.h2.exp.log",
     "m.h1.func.inverse"
@@ -16,7 +16,7 @@
       "intro": [
         {
           "type": "text",
-          "md": "y = aˣ 은 **(0, 1)** 을 지나고 **x축이 점근선**, y = log_a x 는 **(1, 0)** 을 지나고 **y축이 점근선**이야. a > 1 이면 증가, 0 < a < 1 이면 감소해."
+          "md": "y = aˣ 은 **(0, 1)** 을 지나고 **x축이 점근선**, y = $\\log_{a} x$ 는 **(1, 0)** 을 지나고 **y축이 점근선**이야. a > 1 이면 증가, 0 < a < 1 이면 감소해."
         }
       ],
       "problems": [
@@ -36,7 +36,7 @@
           "wrongAnswers": [
             {
               "value": 0,
-              "misconception": "hm-expg-asym"
+              "misconception": "hm-expg-shift"
             }
           ]
         },
@@ -95,14 +95,14 @@
       "intro": [
         {
           "type": "text",
-          "md": "y = a^(x − p) + q, y = log_a (x − p) + q 는 기본 그래프를 **x축 방향 p, y축 방향 q** 만큼 옮긴 거야. y = aˣ 과 y = log_a x 는 **역함수**라 y = x 에 대하여 대칭이야."
+          "md": "y = $a^{x - p}$ + q, y = $\\log_{a}$ (x − p) + q 는 기본 그래프를 **x축 방향 p, y축 방향 q** 만큼 옮긴 거야. y = aˣ 과 y = $\\log_{a} x$ 는 **역함수**라 y = x 에 대하여 대칭이야."
         }
       ],
       "problems": [
         {
           "id": "p1",
           "type": "number",
-          "prompt": "y = 2^(x − 1) + 3 의 그래프가 점 (1, b) 를 지날 때 b 의 값은 얼마일까?",
+          "prompt": "y = $2^{x - 1}$ + 3 의 그래프가 점 (1, b) 를 지날 때 b 의 값은 얼마일까?",
           "answer": {
             "kind": "number",
             "value": 4,
@@ -128,7 +128,7 @@
           ],
           "wrongAnswers": [
             {
-              "value": 6,
+              "value": -4,
               "misconception": "hm-expg-shift"
             }
           ]
@@ -163,7 +163,7 @@
         {
           "id": "r1",
           "type": "number",
-          "prompt": "세균 수가 f(t) = 100 × 2^(t/3) 마리 (t 는 시간) 일 때 9 시간 뒤 세균은 몇 마리일까?",
+          "prompt": "세균 수가 f(t) = 100 × $2^{\\frac{t}{3}}$ 마리 (t 는 시간) 일 때 9 시간 뒤 세균은 몇 마리일까?",
           "answer": {
             "kind": "number",
             "value": 800,
@@ -176,7 +176,7 @@
         {
           "id": "r2",
           "type": "number",
-          "prompt": "방사성 물질의 양이 m(t) = 64 × (1/2)^(t/5) g (t 는 년) 일 때 15 년 뒤에는 몇 g 이 남을까?",
+          "prompt": "방사성 물질의 양이 m(t) = 64 × $\\left(\\frac{1}{2}\\right)^{\\frac{t}{5}}$ g (t 는 년) 일 때 15 년 뒤에는 몇 g 이 남을까?",
           "answer": {
             "kind": "number",
             "value": 8,
@@ -189,7 +189,7 @@
         {
           "id": "r3",
           "type": "number",
-          "prompt": "원금 1000 만 원이 S(t) = 1000 × 2^(t/10) 만 원 (t 는 년) 으로 불어날 때 30 년 뒤에는 몇 만 원일까?",
+          "prompt": "원금 1000 만 원이 S(t) = 1000 × $2^{\\frac{t}{10}}$ 만 원 (t 는 년) 으로 불어날 때 30 년 뒤에는 몇 만 원일까?",
           "answer": {
             "kind": "number",
             "value": 8000,
@@ -248,7 +248,7 @@
         {
           "id": "a3",
           "type": "fraction",
-          "prompt": "함수 y = 3^(x² − 2x) 의 최솟값은 얼마일까?",
+          "prompt": "함수 y = $3^{x^{2} - 2x}$ 의 최솟값은 얼마일까?",
           "answer": {
             "kind": "fraction",
             "value": [
@@ -280,7 +280,7 @@
         {
           "id": "a5",
           "type": "choice",
-          "prompt": "세 수 √2, ³√3, log₂ 3 중 가장 큰 수를 골라 봐.",
+          "prompt": "세 수 √2, $\\sqrt[3]{3}$, log₂ 3 중 가장 큰 수를 골라 봐.",
           "answer": {
             "kind": "choice",
             "options": [
@@ -293,9 +293,9 @@
             ]
           },
           "hints": [
-            "√2 와 ³√3 은 6제곱해서 비교: 8 < 9.",
+            "√2 와 $\\sqrt[3]{3}$ 은 6제곱해서 비교: 8 < 9.",
             "log₂ 3 > log₂ 2√2 = 3/2.",
-            "³√3 < 3/2 인지 확인해 봐."
+            "$\\sqrt[3]{3}$ < 3/2 인지 확인해 봐."
           ]
         }
       ],
@@ -308,7 +308,7 @@
       "intro": [
         {
           "type": "text",
-          "md": "y = aˣ 위의 점 (p, q) 와 y = log_a x 위의 점 (q, p) 는 서로 대칭이야. 대칭이동·평행이동을 차례로 식에 반영해."
+          "md": "y = aˣ 위의 점 (p, q) 와 y = $\\log_{a} x$ 위의 점 (q, p) 는 서로 대칭이야. 대칭이동·평행이동을 차례로 식에 반영해."
         }
       ],
       "problems": [
@@ -435,7 +435,7 @@
           {
             "id": "g2-1",
             "type": "number",
-            "prompt": "0 ≤ x ≤ 2 에서 y = 4ˣ − 2^(x + 2) + 5 의 최댓값과 최솟값의 합은 얼마일까?",
+            "prompt": "0 ≤ x ≤ 2 에서 y = 4ˣ − $2^{x + 2}$ + 5 의 최댓값과 최솟값의 합은 얼마일까?",
             "answer": {
               "kind": "number",
               "value": 6,
@@ -473,14 +473,14 @@
           {
             "id": "g2-3",
             "type": "number",
-            "prompt": "x > 1 일 때 log₂ x + log_x 16 의 최솟값은 얼마일까?",
+            "prompt": "x > 1 일 때 log₂ x + $\\log_{x} 16$ 의 최솟값은 얼마일까?",
             "answer": {
               "kind": "number",
               "value": 4,
               "signed": true
             },
             "hints": [
-              "log_x 16 = 4/log₂ x.",
+              "$\\log_{x} 16$ = 4/log₂ x.",
               "log₂ x = s > 0.",
               "s + 4/s ≥ 4."
             ],
@@ -526,7 +526,7 @@
           {
             "id": "g3-2",
             "type": "number",
-            "prompt": "y = (√2)ˣ 과 y = log_√2 x 의 그래프의 교점은 모두 직선 y = x 위에 있어. 교점들의 x좌표의 합은 얼마일까?",
+            "prompt": "y = (√2)ˣ 과 y = $\\log_{\\sqrt{2}}$ x 의 그래프의 교점은 모두 직선 y = x 위에 있어. 교점들의 x좌표의 합은 얼마일까?",
             "answer": {
               "kind": "number",
               "value": 6,
@@ -589,7 +589,7 @@
     {
       "id": "hm-expg-asym",
       "description": "지수함수 그래프의 점근선이나 지나는 점을 로그함수와 섞음",
-      "hint": "y = aˣ 은 (0, 1), x축이 점근선이고 y = log_a x 는 (1, 0), y축이 점근선임을 비교하게 한다."
+      "hint": "y = aˣ 은 (0, 1), x축이 점근선이고 y = $\\log_{a} x$ 는 (1, 0), y축이 점근선임을 비교하게 한다."
     },
     {
       "id": "hm-expg-shift",
