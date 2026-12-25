@@ -1,0 +1,692 @@
+{
+  "id": "m.h2.law.area",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "geometry-measurement",
+  "title": "삼각형의 넓이와 활용",
+  "summary": "삼각형 ABC 의 넓이 S 는 두 변과 그 끼인각으로 S = (1/2)bc sin A = (1/2)ca sin B = (1/2)ab sin C 이다. 세 변만 알 때는 코사인법칙으로 한 각의 cos 를 구한 뒤 sin 을 구해 넓이를 낸다. 이웃한 두 변이 a, b 이고 끼인각이 θ 인 평행사변형의 넓이는 ab sin θ, 두 대각선의 길이가 p, q 이고 끼인각이 θ 인 사각형의 넓이는 (1/2)pq sin θ 이다. 내접원의 반지름 r 에 대하여 S = (1/2)r(a + b + c), 외접원의 반지름 R 에 대하여 S = abc/(4R) 이다.",
+  "prerequisites": [
+    "m.h2.law.cosine"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 변과 **끼인각** 을 알면 **S = (1/2)bc sin A**. 평행사변형은 삼각형 두 개라 (1/2) 이 없어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "삼각형 ABC 에서 b = 6, c = 8, A = 30° 일 때 넓이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12,
+            "signed": true
+          },
+          "hints": [
+            "S = (1/2)bc sin A.",
+            "(1/2) × 48 × (1/2)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 24,
+              "misconception": "hm-ar-half"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "삼각형 ABC 에서 a = 4, b = 5, C = 150° 일 때 넓이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "sin 150° = 1/2.",
+            "(1/2) × 20 × (1/2)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "hm-ar-half"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "이웃하는 두 변의 길이가 6, 10 이고 끼인각이 30° 인 평행사변형의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30,
+            "signed": true
+          },
+          "hints": [
+            "대각선으로 나누면 같은 삼각형 두 개.",
+            "6 × 10 × sin 30°."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 15,
+              "misconception": "hm-ar-half"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "세 변만 알면 **코사인법칙 → cos → sin → 넓이** 순서로 구해. 넓이를 알면 거꾸로 sin 을 구할 수도 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "삼각형 ABC 의 넓이가 9 이고 b = c = 6 일 때 sin A 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "9 = (1/2) × 6 × 6 × sin A."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "세 변의 길이가 5, 7, 8 인 삼각형의 넓이의 제곱은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 300,
+            "signed": true
+          },
+          "hints": [
+            "7 의 맞은편 각의 cos = 1/2.",
+            "sin = $\\frac{\\sqrt{3}}{2}$.",
+            "넓이 = (1/2) × 5 × 8 × $\\frac{\\sqrt{3}}{2}$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1200,
+              "misconception": "hm-ar-half"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "삼각형 ABC 의 넓이가 (1/2)bc sin A 인 까닭을 A 가 예각인 경우로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "C 에서 변 AB 에 수선 CH 를 그었나요?",
+              "CH = b sin A 라고 했나요?",
+              "넓이 = (1/2) × c × CH = (1/2)bc sin A 라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "땅, 돛, 지붕처럼 삼각형 모양의 넓이는 두 변과 끼인각만 재도 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "두 변의 길이가 20 m, 30 m 이고 끼인각이 150° 인 삼각형 모양 밭의 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 150,
+            "signed": true
+          },
+          "hints": [
+            "sin 150° = 1/2.",
+            "(1/2) × 600 × (1/2)."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "두 대각선의 길이가 12 m, 10 m 이고 대각선이 이루는 각이 30° 인 사각형 모양 땅의 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30,
+            "signed": true
+          },
+          "hints": [
+            "S = (1/2)pq sin θ.",
+            "(1/2) × 120 × (1/2)."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "두 변의 길이가 모두 4 m 이고 끼인각이 30° 인 삼각형 돛의 넓이는 몇 m² 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "(1/2) × 4 × 4 × (1/2)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이는 여러 방법으로 나타낼 수 있어. **S = (1/2)r(a + b + c) = abc/(4R)** 를 써서 내접원·외접원의 반지름도 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "삼각형 ABC 에서 b = 4, c = 6, A = 120° 일 때 넓이의 제곱은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 108,
+            "signed": true
+          },
+          "hints": [
+            "sin 120° = $\\frac{\\sqrt{3}}{2}$.",
+            "넓이 = 6√3."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "세 변의 길이의 곱이 abc = 60 이고 외접원의 반지름이 3 인 삼각형의 넓이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "S = abc/(4R).",
+            "60 ÷ 12."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "세 변의 길이가 5, 7, 8 인 삼각형의 내접원의 반지름의 제곱은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "넓이 10√3.",
+            "S = (1/2)r × 20.",
+            "r = √3."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "두 변의 길이가 6, 8 이고 넓이가 12 인 삼각형에서 두 변의 끼인각이 둔각일 때 그 크기는 몇 도일까?",
+          "answer": {
+            "kind": "number",
+            "value": 150,
+            "signed": true
+          },
+          "hints": [
+            "12 = (1/2) × 48 × sin θ.",
+            "sin θ = 1/2.",
+            "둔각."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 30,
+              "misconception": "hm-ar-angle"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "삼각형의 두 변의 길이를 각각 2 배, 3 배로 늘이고 끼인각은 그대로 두면 넓이는 몇 배가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "S = (1/2)bc sin A.",
+            "b → 2b, c → 3c."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이가 같다는 조건이나 정다각형처럼 각을 아는 도형에도 넓이 공식을 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "두 변 4, 9 와 끼인각 30° 인 삼각형과, 두 변 6, x 와 끼인각 150° 인 삼각형의 넓이가 같을 때 x 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "(1/2) × 4 × 9 × (1/2) = 9.",
+            "(1/2) × 6 × x × (1/2) = 9."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "넓이가 16√3 인 정삼각형의 한 변의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "S = (1/2)a² sin 60° = ($\\frac{\\sqrt{3}}{4}$)a².",
+            "a² = 64."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **넓이에서 각과 변**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "삼각형 ABC 의 넓이가 15√3 이고 b = 5, c = 12, A 가 예각일 때 A 의 크기는 몇 도일까?",
+            "answer": {
+              "kind": "number",
+              "value": 60,
+              "signed": true
+            },
+            "hints": [
+              "15√3 = (1/2) × 60 × sin A.",
+              "sin A = $\\frac{\\sqrt{3}}{2}$.",
+              "예각."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "(1/2) × 5 × 12 × sin A = 15√3 에서 sin A = $\\frac{\\sqrt{3}}{2}$, 예각이라 A = **60**°."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "세 변의 길이가 3, 5, 7 인 삼각형의 넓이의 제곱은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                675,
+                16
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "7 의 맞은편 각 120°.",
+              "넓이 = (1/2) × 3 × 5 × $\\frac{\\sqrt{3}}{2}$.",
+              "= 15$\\frac{\\sqrt{3}}{4}$."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "cos = (9 + 25 − 49)/30 = −1/2 이라 끼인각 120°. 넓이 15$\\frac{\\sqrt{3}}{4}$, 제곱 **675/16**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "이웃하는 두 변의 길이가 4, 6 이고 넓이가 12 인 평행사변형에서 예각인 내각의 크기는 몇 도일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30,
+              "signed": true
+            },
+            "hints": [
+              "넓이 = 4 × 6 × sin θ.",
+              "sin θ = 1/2.",
+              "예각."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "24 sin θ = 12 에서 sin θ = 1/2, 예각은 **30**°."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **내접원과 외접원**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "fraction",
+            "prompt": "세 변의 길이가 3, 5, 7 인 삼각형의 내접원의 반지름의 제곱은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                4
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "넓이 15$\\frac{\\sqrt{3}}{4}$.",
+              "S = (1/2)r × 15.",
+              "r = $\\frac{\\sqrt{3}}{2}$."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "넓이 15$\\frac{\\sqrt{3}}{4}$ = (1/2) × r × 15 에서 r = $\\frac{\\sqrt{3}}{2}$, r² = **3/4**."
+          },
+          {
+            "id": "g2-2",
+            "type": "fraction",
+            "prompt": "세 변의 길이가 7, 8, 13 인 삼각형의 외접원의 반지름의 제곱은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                169,
+                3
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "13 의 맞은편 각의 cos = −1/2.",
+              "13/sin 120° = 2R.",
+              "R = 13/√3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "cos = (49 + 64 − 169)/112 = −1/2 이라 그 각은 120°. 2R = 13 ÷ ($\\frac{\\sqrt{3}}{2}$), R² = **169/3**."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "삼각형 ABC 에서 AB = 6, AC = 4, ∠A = 120° 일 때 A 에서 BC 에 내린 수선의 길이의 제곱은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                108,
+                19
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "BC² = 36 + 16 + 24 = 76.",
+              "넓이 = 6√3.",
+              "넓이 = (1/2) × BC × h."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "넓이 6√3 = (1/2) × √76 × h 에서 h = 12√3/√76, h² = 432/76 = **108/19**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **넓이의 비와 최대**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "fraction",
+            "prompt": "삼각형 ABC 의 변 AB 위에 AP : PB = 1 : 2 인 점 P, 변 AC 위에 AQ : QC = 3 : 1 인 점 Q 를 잡으면 삼각형 APQ 의 넓이는 삼각형 ABC 의 넓이의 몇 배일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                4
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "두 삼각형은 각 A 를 함께 가져.",
+              "AP = (1/3)AB, AQ = (3/4)AC.",
+              "넓이의 비 = (1/3) × (3/4)."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "넓이는 (1/2) × AP × AQ × sin A 라 (1/3) × (3/4) = **1/4** 배."
+          },
+          {
+            "id": "g3-2",
+            "type": "fraction",
+            "prompt": "두 변의 길이의 합이 10 이고 끼인각이 30° 인 삼각형의 넓이의 최댓값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                25,
+                4
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "넓이 = (1/4)xy.",
+              "x + y = 10 이면 xy ≤ 25.",
+              "x = y = 5."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "넓이 = (1/2)xy sin 30° = xy/4 이고 x + y = 10 에서 xy ≤ 25 (x = y = 5). 최댓값 **25/4**."
+          },
+          {
+            "id": "g3-3",
+            "type": "fraction",
+            "prompt": "삼각형 ABC 의 세 높이의 비가 h_a : h_b : h_c = 2 : 3 : 4 일 때 가장 큰 각의 cos 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                -11,
+                24
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "a h_a = b h_b = c h_c = 2S.",
+              "a : b : c = 1/2 : 1/3 : 1/4 = 6 : 4 : 3.",
+              "가장 긴 변 6 의 맞은편 각."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a : b : c = 6 : 4 : 3 이라 가장 큰 각은 a 의 맞은편. cos A = (16 + 9 − 36)/24 = **−11/24**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "삼각형 ABC 에서 a = 7, b + c = 8, A = 120° 일 때 bc 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 15,
+              "signed": true
+            },
+            "hints": [
+              "a² = b² + c² + bc.",
+              "b² + c² = (b + c)² − 2bc.",
+              "49 = 64 − bc."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "코사인법칙 49 = b² + c² + bc = (b + c)² − bc = 64 − bc 에서 bc = **15**."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "세 변의 길이가 13, 14, 15 인 삼각형의 넓이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 84,
+              "signed": true
+            },
+            "hints": [
+              "14 의 맞은편 각 B 의 cos 를 구해.",
+              "cos B = 33/65, sin B = 56/65.",
+              "넓이 = (1/2) × 13 × 15 × sin B."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "cos B = (169 + 225 − 196)/390 = 33/65 이라 sin B = 56/65. 넓이 = (1/2) × 13 × 15 × 56/65 = **84**."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "두 변의 길이의 합이 10 이고 끼인각이 120° 인 삼각형에서 셋째 변의 길이의 제곱의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 75,
+              "signed": true
+            },
+            "hints": [
+              "셋째 변² = x² + y² + xy.",
+              "= (x + y)² − xy = 100 − xy.",
+              "xy 가 가장 클 때."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "z² = x² + y² + xy = 100 − xy 이고 x + y = 10 에서 xy ≤ 25 (x = y = 5). 최솟값 100 − 25 = **75**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "헤론의 넓이 공식",
+      "md": "1세기 알렉산드리아의 헤론은 세 변의 길이만으로 삼각형의 넓이를 구하는 공식을 책에 남겼어. 코사인법칙으로 sin 을 구해 넓이를 내면 같은 결과가 나와.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "넓이가 가장 큰 삼각형",
+      "md": "길이 6 인 막대 두 개를 한 끝에서 이어 붙여 벌릴 때, 사이 각을 얼마로 해야 삼각형의 넓이가 가장 클까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-ar-half",
+      "description": "삼각형 넓이 공식의 1/2 을 빠뜨리거나 평행사변형에 1/2 을 붙임",
+      "hint": "삼각형은 평행사변형의 절반임을 그림으로 확인하게 한다."
+    },
+    {
+      "id": "hm-ar-angle",
+      "description": "sin 값으로 각을 구할 때 둔각과 예각 중 하나만 생각함",
+      "hint": "sin θ = sin (180° − θ) 임을 떠올려 둘 다 적고 조건으로 고르게 한다."
+    }
+  ]
+}

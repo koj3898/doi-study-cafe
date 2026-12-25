@@ -1,0 +1,639 @@
+{
+  "id": "m.h2.law.cosine",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "geometry-measurement",
+  "title": "코사인법칙",
+  "summary": "삼각형 ABC 에서 a² = b² + c² − 2bc cos A, b² = c² + a² − 2ca cos B, c² = a² + b² − 2ab cos C 가 성립한다. 이를 코사인법칙이라 하며, 두 변과 그 끼인각을 알 때 나머지 변을, 세 변을 알 때 cos A = (b² + c² − a²)/(2bc) 로 각을 구할 수 있다. A = 90° 이면 피타고라스 정리가 되고, cos A 의 부호로 A 가 예각·직각·둔각인지 알 수 있다.",
+  "prerequisites": [
+    "m.h2.law.sine",
+    "m.h2.trig.relation"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 변 b, c 와 **끼인각 A** 를 알면 **a² = b² + c² − 2bc cos A**. A 가 둔각이면 cos A < 0 이라 뺄셈이 덧셈이 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "삼각형 ABC 에서 b = 3, c = 5, A = 120° 일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "a² = 9 + 25 − 2 × 3 × 5 × cos 120°.",
+            "cos 120° = −1/2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 49,
+              "misconception": "hm-cl-root"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "삼각형 ABC 에서 b = 5, c = 8, A = 60° 일 때 a² 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 49,
+            "signed": true
+          },
+          "hints": [
+            "a² = 25 + 64 − 2 × 5 × 8 × 1/2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 129,
+              "misconception": "hm-cl-sign"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "fraction",
+          "prompt": "삼각형 ABC 에서 a = 7, b = 3, c = 5 일 때 cos A 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              -1,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "cos A = (b² + c² − a²)/(2bc).",
+            "(9 + 25 − 49)/30."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                2
+              ],
+              "misconception": "hm-cl-sign"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "세 변을 알면 **cos A = (b² + c² − a²)/(2bc)**. 가장 긴 변의 제곱이 나머지 두 변의 제곱의 합보다 크면 둔각삼각형이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "삼각형 ABC 에서 a = 5, b = 6, c = 7 일 때 cos C 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              5
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "cos C = (a² + b² − c²)/(2ab).",
+            "(25 + 36 − 49)/60."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "세 변의 길이가 4, 5, 6 인 삼각형은 어떤 삼각형일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "직각삼각형",
+              "둔각삼각형",
+              "예각삼각형"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "가장 긴 변 6 의 맞은편 각을 봐.",
+            "6² 과 4² + 5² 을 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-cl-sign"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "코사인법칙에서 A = 90° 이면 피타고라스 정리가 되는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "a² = b² + c² − 2bc cos A 에 A = 90° 를 넣었나요?",
+              "cos 90° = 0 이라고 했나요?",
+              "그래서 a² = b² + c² 이 된다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "갈라지는 두 길, 두 배 사이의 거리처럼 두 거리와 사이 각을 알면 코사인법칙으로 남은 거리를 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "갈림길에서 두 길이 120° 를 이루며 갈라져. 한쪽으로 3 km, 다른 쪽으로 5 km 간 두 지점 사이의 직선 거리는 몇 km 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "끼인각 120°.",
+            "9 + 25 + 15."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "항구에서 배 A 는 7 km, 배 B 는 15 km 떨어져 있고 ∠APB = 60° 야(P 는 항구). 두 배 사이의 거리는 몇 km 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 13,
+            "signed": true
+          },
+          "hints": [
+            "49 + 225 − 105.",
+            "= 169."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "세 변의 길이가 5 m, 7 m, 8 m 인 삼각형 모양 화단에서 길이 7 m 인 변의 맞은편 각은 몇 도일까?",
+          "answer": {
+            "kind": "number",
+            "value": 60,
+            "signed": true
+          },
+          "hints": [
+            "cos = (25 + 64 − 49)/80.",
+            "= 1/2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**a² = b² + c² ± bc** 꼴의 식이 보이면 cos A = ∓1/2 로 각을 알 수 있어. 평행사변형의 대각선도 코사인법칙으로 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "삼각형 ABC 에서 a = 13, b = 7, c = 8 일 때 A 의 크기는 몇 도일까?",
+          "answer": {
+            "kind": "number",
+            "value": 120,
+            "signed": true
+          },
+          "hints": [
+            "cos A = (49 + 64 − 169)/112.",
+            "= −1/2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 60,
+              "misconception": "hm-cl-sign"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "삼각형 ABC 에서 b = 2, c = 3, cos A = 1/3 일 때 a² 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9,
+            "signed": true
+          },
+          "hints": [
+            "a² = 4 + 9 − 2 × 2 × 3 × 1/3."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "삼각형 ABC 에서 a² = b² + c² + bc 일 때 A 의 크기는 몇 도일까?",
+          "answer": {
+            "kind": "number",
+            "value": 120,
+            "signed": true
+          },
+          "hints": [
+            "코사인법칙과 비교하면 −2bc cos A = bc.",
+            "cos A = −1/2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 60,
+              "misconception": "hm-cl-sign"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "이웃하는 두 변의 길이가 5, 8 이고 끼인각이 60° 인 평행사변형의 긴 대각선의 길이의 제곱은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 129,
+            "signed": true
+          },
+          "hints": [
+            "긴 대각선은 120° 의 맞은편.",
+            "25 + 64 + 40."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 49,
+              "misconception": "hm-cl-sign"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "fraction",
+          "prompt": "삼각형 ABC 에서 a = 4, b = 5, c = 6 일 때 cos A × cos C 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              32
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "cos A = (25 + 36 − 16)/60 = 3/4.",
+            "cos C = (16 + 25 − 36)/40 = 1/8."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "변 사이의 관계식을 코사인법칙 꼴로 바꾸면 각을 알 수 있어. cos 를 변으로 바꿔 넣으면 삼각형의 모양도 판단할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "삼각형 ABC 에서 (a + b + c)(b + c − a) = 3bc 일 때 A 의 크기는 몇 도일까?",
+          "answer": {
+            "kind": "number",
+            "value": 60,
+            "signed": true
+          },
+          "hints": [
+            "(b + c)² − a² = 3bc.",
+            "b² + c² − a² = bc.",
+            "cos A = 1/2."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "a cos B = b cos A 를 만족하는 삼각형 ABC 는 어떤 삼각형일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "a = b 인 이등변삼각형",
+              "C = 90° 인 직각삼각형",
+              "A = 90° 인 직각삼각형"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "cos B, cos A 를 변으로 바꿔.",
+            "a(a² + c² − b²)/(2ac) = b(b² + c² − a²)/(2bc).",
+            "정리하면 a² = b²."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **각과 길이**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "세 변의 길이가 3, 5, 7 인 삼각형에서 가장 큰 각의 크기는 몇 도일까?",
+            "answer": {
+              "kind": "number",
+              "value": 120,
+              "signed": true
+            },
+            "hints": [
+              "가장 큰 각은 가장 긴 변 7 의 맞은편.",
+              "cos = (9 + 25 − 49)/30.",
+              "= −1/2."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "가장 긴 변 7 의 맞은편 각의 cos 는 (9 + 25 − 49)/30 = −1/2 이라 **120**°."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "삼각형 ABC 에서 AB = 5, AC = 8, ∠A = 60° 이고 BC 의 중점이 M 일 때 AM² 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                129,
+                4
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "BC² = 25 + 64 − 40 = 49.",
+              "cos B 를 구해 삼각형 ABM 에 코사인법칙.",
+              "또는 AM² = (2AB² + 2AC² − BC²)/4."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "BC = 7, cos B = (25 + 49 − 64)/70 = 1/7. 삼각형 ABM 에서 AM² = 25 + 49/4 − 2 × 5 × 7/2 × 1/7 = 25 + 49/4 − 5 = **129/4**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "삼각형 ABC 에서 b = 2, c = 4, cos A = 1/4 일 때 a² 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16,
+              "signed": true
+            },
+            "hints": [
+              "a² = 4 + 16 − 2 × 2 × 4 × 1/4.",
+              "= 20 − 4.",
+              "a = 4."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "a² = 4 + 16 − 4 = **16**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **비와 조건**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "삼각형 ABC 에서 sin A : sin B : sin C = 5 : 7 : 8 일 때 B 의 크기는 몇 도일까?",
+            "answer": {
+              "kind": "number",
+              "value": 60,
+              "signed": true
+            },
+            "hints": [
+              "a : b : c = 5 : 7 : 8.",
+              "a = 5k, b = 7k, c = 8k.",
+              "cos B = (25 + 64 − 49)/80."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "사인법칙으로 a : b : c = 5 : 7 : 8. cos B = (25k² + 64k² − 49k²)/(80k²) = 1/2 이라 B = **60**°."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "삼각형 ABC 에서 a = 2, b = 3 이고 C 가 둔각일 때 c 가 될 수 있는 자연수는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "둔각이면 c² > a² + b² = 13.",
+              "삼각형이 되려면 c < a + b = 5.",
+              "c = 4."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "C 가 둔각이면 cos C < 0 이라 c² > 13, 삼각형 조건 c < 5. c = 4 의 **1**개."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "삼각형 ABC 에서 a = 6, b = 5, c = 4 일 때 cos A + cos C 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                7,
+                8
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "cos A = (25 + 16 − 36)/40.",
+              "cos C = (36 + 25 − 16)/60.",
+              "1/8 + 3/4."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "cos A = 5/40 = 1/8, cos C = 45/60 = 3/4 이라 합 **7/8**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **도형에 쓰기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "평행사변형 ABCD 에서 AB = 3, AD = 5, 대각선 BD = 7 일 때 다른 대각선 AC 의 길이의 제곱은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 19,
+              "signed": true
+            },
+            "hints": [
+              "삼각형 ABD 에서 cos A 를 구해.",
+              "cos A = (9 + 25 − 49)/30 = −1/2.",
+              "B = 180° − A = 60°."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "삼각형 ABD 에서 cos A = −1/2 이라 A = 120°, B = 60°. 삼각형 ABC 에서 AC² = 9 + 25 − 2 × 3 × 5 × 1/2 = **19**."
+          },
+          {
+            "id": "g3-2",
+            "type": "fraction",
+            "prompt": "삼각형 ABC 에서 AB = 8, AC = 5, ∠A = 60° 이고 ∠A 의 이등분선이 BC 와 만나는 점이 D 일 때 BD 의 길이는 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                56,
+                13
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "BC² = 64 + 25 − 40 = 49.",
+              "BD : DC = AB : AC = 8 : 5.",
+              "BD = 7 × 8/13."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "BC = 7 이고 각의 이등분선의 성질로 BD : DC = 8 : 5. BD = 7 × 8/13 = **56/13**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "세 변의 길이가 x, x + 1, x + 2 인 삼각형이 둔각삼각형이 되도록 하는 자연수 x 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "삼각형 조건 x + (x + 1) > x + 2.",
+              "둔각 조건 (x + 2)² > x² + (x + 1)².",
+              "x² − 2x − 3 < 0."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "삼각형 조건에서 x > 1, 둔각 조건에서 x² − 2x − 3 < 0, −1 < x < 3. x = 2 의 **1**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "유클리드의 원론 속 코사인법칙",
+      "md": "코사인이라는 말이 생기기 훨씬 전, 유클리드의 『원론』 2권에는 둔각삼각형과 예각삼각형의 변 사이의 관계가 넓이 그림으로 적혀 있어. 오늘날의 코사인법칙과 같은 내용이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "세 막대로 만드는 삼각형",
+      "md": "길이 4, 5, 6 인 막대로 삼각형을 만들면 예각삼각형일까 둔각삼각형일까? 가장 긴 막대를 7, 8 로 바꾸면 어떻게 될까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-cl-sign",
+      "description": "코사인법칙에서 cos 값의 부호나 −2bc cos A 의 부호를 거꾸로 씀",
+      "hint": "A 가 둔각이면 a² 이 b² + c² 보다 커야 함을 그림으로 확인하게 한다."
+    },
+    {
+      "id": "hm-cl-root",
+      "description": "a² 을 구한 뒤 제곱근을 구하지 않고 a 로 답함",
+      "hint": "구한 값이 a² 인지 a 인지 마지막에 확인하게 한다."
+    }
+  ]
+}
