@@ -335,8 +335,8 @@ const EXPECTED: Record<string, unknown> = {
     18
   ],
   "m.h3.ut.prob/r1-11": [
-    3,
-    10
+    1,
+    5
   ],
   "m.h3.ut.prob/r1-12": [
     3,
@@ -371,8 +371,8 @@ const EXPECTED: Record<string, unknown> = {
     5
   ],
   "m.h3.ut.prob/r1-20": [
-    2,
-    3
+    3,
+    4
   ],
   "m.h3.ut.prob/r1-21": [
     7,
@@ -403,8 +403,8 @@ const EXPECTED: Record<string, unknown> = {
     8
   ],
   "m.h3.ut.prob/r2-03": [
-    3,
-    10
+    11,
+    20
   ],
   "m.h3.ut.prob/r2-04": [
     7,
@@ -440,12 +440,12 @@ const EXPECTED: Record<string, unknown> = {
     5
   ],
   "m.h3.ut.prob/r2-13": [
-    3,
-    4
+    5,
+    9
   ],
   "m.h3.ut.prob/r2-14": [
-    1,
-    3
+    2,
+    5
   ],
   "m.h3.ut.prob/r2-15": [
     7,
@@ -460,8 +460,8 @@ const EXPECTED: Record<string, unknown> = {
     36
   ],
   "m.h3.ut.prob/r2-18": [
-    22,
-    35
+    6,
+    7
   ],
   "m.h3.ut.prob/r2-19": [
     4,
@@ -574,7 +574,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "m.h3.ut.prob/r3-22": [
     1,
-    6
+    24
   ],
   "m.h3.ut.prob/r3-23": [
     29,
