@@ -1,0 +1,596 @@
+{
+  "id": "m.h2.dg.mvt",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "change-relation",
+  "title": "롤의 정리와 평균값 정리",
+  "summary": "함수 f(x) 가 닫힌구간 [a, b] 에서 연속이고 열린구간 (a, b) 에서 미분가능할 때, f(a) = f(b) 이면 f′(c) = 0 인 c 가 열린구간 (a, b) 에 적어도 하나 있다(롤의 정리). 또 f(a), f(b) 에 관계없이 {f(b) − f(a)}/(b − a) = f′(c) 인 c 가 열린구간 (a, b) 에 적어도 하나 있다(평균값 정리). 평균값 정리는 두 끝점을 잇는 직선과 기울기가 같은 접선이 구간 안에 있다는 뜻이다.",
+  "prerequisites": [
+    "m.h2.dg.tangent",
+    "m.h2.cont.ivt"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "끝점의 높이가 같으면 **기울기 0 인 곳**, 그렇지 않아도 **두 끝점을 잇는 직선과 기울기가 같은 곳** 이 구간 안에 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "f(x) = x² − 4x 에 대하여 닫힌구간 [0, 4] 에서 롤의 정리를 만족하는 c 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "f(0) = f(4) = 0.",
+            "f′(c) = 2c − 4 = 0."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "f(x) = x² 에 대하여 닫힌구간 [1, 3] 에서 평균값 정리를 만족하는 c 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "(9 − 1)/(3 − 1) = 4.",
+            "2c = 4."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "평균값 정리가 그래프에서 뜻하는 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "기울기가 0 인 접선이 반드시 있다",
+              "두 끝점을 잇는 직선과 기울기가 같은 접선이 구간 안에 있다",
+              "함숫값이 같은 두 점이 반드시 있다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "{f(b) − f(a)}/(b − a) 가 무엇의 기울기인지 생각해 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-mv-cond"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 정리 모두 **닫힌구간에서 연속, 열린구간에서 미분가능** 해야 써. c 는 **하나 이상** 있을 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "f(x) = x³ − x 에 대하여 닫힌구간 [−1, 1] 에서 롤의 정리를 만족하는 c 는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "f(−1) = f(1) = 0.",
+            "3c² − 1 = 0 에서 c² = 1/3.",
+            "c 는 양수와 음수 두 개이고 모두 (−1, 1) 안."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-mv-cond"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "f(x) = |x| 는 f(−1) = f(1) 이지만 열린구간 (−1, 1) 에서 f′(c) = 0 인 c 가 없어. 그 까닭을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "닫힌구간 [−1, 1] 에서 연속이 아니라서",
+              "f(−1) 과 f(1) 이 달라서",
+              "x = 0 에서 미분가능하지 않아서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "|x| 는 어디서나 연속이야.",
+            "x = 0 에서 그래프가 꺾여."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-mv-cond"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "평균값 정리에서 {f(b) − f(a)}/(b − a) = f′(c) 가 그래프에서 무엇을 뜻하는지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "왼쪽이 두 점 (a, f(a)), (b, f(b)) 를 잇는 직선의 기울기라고 했나요?",
+              "오른쪽이 x = c 인 점에서의 접선의 기울기라고 했나요?",
+              "그래서 그 직선과 평행한 접선이 (a, b) 안에 있다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "평균 속도가 v 이면 **그 속도로 달린 순간이 적어도 한 번** 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "자동차가 2 시간 동안 180 km 를 달렸어. 평균값 정리로 속력이 시속 몇 km 인 순간이 반드시 있을까?",
+          "answer": {
+            "kind": "number",
+            "value": 90,
+            "signed": true
+          },
+          "hints": [
+            "평균 속력 180 ÷ 2."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "구간 단속 10 km 를 6 분 만에 지났어. 평균값 정리로 속력이 시속 몇 km 인 순간이 반드시 있을까?",
+          "answer": {
+            "kind": "number",
+            "value": 100,
+            "signed": true
+          },
+          "hints": [
+            "6 분은 0.1 시간.",
+            "10 ÷ 0.1."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "공을 위로 던져 t 초 뒤 높이가 h(t) = 20t − 5t² (m) 이고 4 초 뒤 다시 땅에 닿았어. 롤의 정리로 순간 속도가 0 인 t 는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "h(0) = h(4) = 0.",
+            "h′(t) = 20 − 10t = 0."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "c 를 구한 뒤에는 **열린구간 (a, b) 안에 있는지** 꼭 확인해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "f(x) = x³ 에 대하여 닫힌구간 [−1, 2] 에서 평균값 정리를 만족하는 c 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "(8 + 1)/3 = 3.",
+            "3c² = 3.",
+            "c = ±1 중 (−1, 2) 안의 것."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -1,
+              "misconception": "hm-mv-cond"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "f(x) = x² + 2x 에 대하여 닫힌구간 [a, a + 4] 에서 평균값 정리를 만족하는 c 가 5 일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "이차함수는 c 가 구간의 한가운데.",
+            "a + 2 = 5."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "f(x) = x³ − 3x² 에 대하여 닫힌구간 [0, 3] 에서 롤의 정리를 만족하는 c 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "f(0) = f(3) = 0.",
+            "3c² − 6c = 0.",
+            "c = 0 은 구간 끝."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-mv-cond"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "미분가능한 함수 f(x) 가 f(1) = 2, f(4) = 11 을 만족할 때 평균값 정리로 열린구간 (1, 4) 에 반드시 있는 f′(c) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "(11 − 2)/(4 − 1)."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "모든 실수 x 에 대하여 f′(x) ≤ 2 이고 f(0) = 1 일 때 f(3) 의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "{f(3) − f(0)}/3 = f′(c) ≤ 2.",
+            "f(3) ≤ 1 + 6."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**도함수의 범위** 를 알면 평균값 정리로 **함숫값의 범위** 를 정할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "모든 실수 x 에 대하여 1 ≤ f′(x) ≤ 3 이고 f(1) = 5 일 때 f(3) 이 될 수 있는 값의 최댓값과 최솟값의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18,
+            "signed": true
+          },
+          "hints": [
+            "{f(3) − f(1)}/2 = f′(c).",
+            "2 ≤ f(3) − 5 ≤ 6.",
+            "7 ≤ f(3) ≤ 11."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "f(x) = x² 에 대하여 닫힌구간 [1, b] 에서 평균값 정리를 만족하는 c 가 3 일 때 b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "(b² − 1)/(b − 1) = b + 1.",
+            "2c = b + 1."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **c 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "f(x) = x⁴ − 2x² 에 대하여 닫힌구간 [−2, 2] 에서 롤의 정리를 만족하는 c 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "f(−2) = f(2) = 8.",
+              "f′(c) = 4c³ − 4c = 0.",
+              "c = 0, ±1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "4c(c − 1)(c + 1) = 0 에서 c = −1, 0, 1 모두 (−2, 2) 안이라 **3** 개."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "f(x) = x³ 에 대하여 닫힌구간 [−2, 4] 에서 평균값 정리를 만족하는 c 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "(64 + 8)/6 = 12.",
+              "3c² = 12.",
+              "c = −2 는 구간 끝."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "c = ±2 인데 −2 는 끝점이라 c = **2**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "모든 실수에서 미분가능한 함수 f(x) 가 f(0) = 0 이고 x > 0 에서 f′(x) ≥ 3 일 때 f(2) 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6,
+              "signed": true
+            },
+            "hints": [
+              "평균값 정리.",
+              "{f(2) − f(0)}/2 ≥ 3.",
+              "f(2) ≥ 6."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "{f(2) − 0}/2 = f′(c) ≥ 3 이라 f(2) ≥ 6. 최솟값 **6** (f(x) = 3x 일 때)."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **근의 개수**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "다항함수 f(x) 가 f(1) = f(3) = f(5) = 0 을 만족할 때 방정식 f′(x) = 0 은 열린구간 (1, 5) 에서 적어도 몇 개의 실근을 가질까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "[1, 3] 에서 롤의 정리.",
+              "[3, 5] 에서 롤의 정리.",
+              "서로 다른 구간."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(1, 3) 과 (3, 5) 에 하나씩 적어도 **2** 개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "다항함수 f(x) 에 대하여 방정식 f′(x) = 0 의 실근이 없을 때 방정식 f(x) = 0 의 서로 다른 실근은 많아야 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "실근이 두 개라고 해 봐.",
+              "그 사이에 롤의 정리.",
+              "모순."
+            ],
+            "tags": [
+              "proof"
+            ],
+            "solution": "서로 다른 두 실근이 있으면 롤의 정리로 그 사이에 f′(c) = 0 인 c 가 생겨. 그래서 많아야 **1** 개."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "f(x) = x² − 6x + 1 에 대하여 닫힌구간 [a, 5] 에서 평균값 정리를 만족하는 c 가 4 일 때 a 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "평균변화율 {f(5) − f(a)}/(5 − a) = a − 1.",
+              "f′(c) = 2c − 6 과 같게 놓아.",
+              "c = (a + 5)/2 = 4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "이차함수에서 c = (a + 5)/2 = 4 라 a = **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **범위 정하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "모든 실수 x 에 대하여 |f′(x)| ≤ 2 이고 f(1) = 3 일 때 f(4) 가 될 수 있는 정수는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 13,
+              "signed": true
+            },
+            "hints": [
+              "|f(4) − f(1)| ≤ 2 × 3.",
+              "−3 ≤ f(4) ≤ 9.",
+              "정수를 세어."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "−3 ≤ f(4) ≤ 9 이고 이 사이의 값은 모두 될 수 있어 정수 **13** 개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "정지 상태에서 출발한 자동차가 3 시간 동안 240 km 를 달린 뒤 정지했어. 속력이 끊김 없이 바뀐다면 속력이 시속 80 km 인 순간은 적어도 몇 번 있을까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "평균 속력은 시속 80 km.",
+              "처음과 끝 속력은 0.",
+              "늘 80 이하면 평균이 80 이 안 돼."
+            ],
+            "tags": [
+              "infer"
+            ],
+            "solution": "속력이 늘 80 이하이면서 평균이 80 이려면 늘 80 이어야 하는데 처음이 0 이라 안 돼. 그래서 80 보다 빠른 순간이 있고, 0 → (80 초과) → 0 사이에서 사잇값 정리로 80 을 두 번 지나. 적어도 **2** 번."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "f(x) = x³ + bx 에 대하여 닫힌구간 [0, 3] 에서 평균값 정리를 만족하는 c 에 대하여 c² 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "(27 + 3b)/3 = 9 + b.",
+              "3c² + b = 9 + b.",
+              "b 가 지워져."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "3c² + b = 9 + b 라 c² = **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "롤과 라그랑주",
+      "md": "롤의 정리는 17세기 프랑스의 롤이, 평균값 정리는 18세기 라그랑주가 지금의 꼴로 정리했어. 그래서 평균값 정리를 라그랑주의 정리라고도 해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "구간 단속 카메라",
+      "md": "고속도로의 구간 단속은 두 지점을 지난 시각만 재. 그런데도 과속한 순간이 있었다고 할 수 있는 까닭은 무엇일까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-mv-cond",
+      "description": "롤·평균값 정리의 조건(연속·미분가능)을 놓치거나, c 를 구간 밖이나 끝점까지 세거나 하나만 셈",
+      "hint": "조건을 확인하고 구한 c 가 열린구간 안에 있는지 표시하게 한다."
+    }
+  ]
+}

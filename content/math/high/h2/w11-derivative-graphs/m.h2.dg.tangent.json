@@ -1,0 +1,588 @@
+{
+  "id": "m.h2.dg.tangent",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "change-relation",
+  "title": "접선의 방정식",
+  "summary": "곡선 y = f(x) 위의 점 (a, f(a)) 에서의 접선의 기울기는 f′(a) 이므로 접선의 방정식은 y − f(a) = f′(a)(x − a) 이다. 기울기가 주어지면 f′(t) = (기울기) 인 접점 t 를 먼저 구하고, 곡선 밖의 점에서 그은 접선은 접점을 (t, f(t)) 로 놓고 그 점을 지나는 조건으로 t 를 구한다.",
+  "prerequisites": [
+    "m.h2.der.rules"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "접선은 **접점 (a, f(a))** 을 지나고 **기울기가 f′(a)** 인 직선이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "곡선 y = x² 위의 점 (1, 1) 에서의 접선의 기울기는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "y′ = 2x."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "곡선 y = x² 위의 점 (2, 4) 에서의 접선의 y 절편은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -4,
+            "signed": true
+          },
+          "hints": [
+            "기울기 4.",
+            "y − 4 = 4(x − 2)."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "곡선 y = x³ − x 위의 x = 1 인 점에서의 접선의 기울기는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "y′ = 3x² − 1."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**접점의 좌표 → 기울기 f′(a) → y − f(a) = f′(a)(x − a)** 순서로 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "곡선 y = x² − 3x 위의 x = 2 인 점에서의 접선의 방정식을 y = ax + b 로 나타낼 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          },
+          "hints": [
+            "f(2) = −2, f′(2) = 1.",
+            "y + 2 = x − 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-tg-point"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "곡선 y = f(x) 위의 x = a 인 점에서의 접선의 방정식을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "y − f(a) = f′(a)(x − a)",
+              "y − f′(a) = f(a)(x − a)",
+              "y = f′(a)x"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "접점은 (a, f(a)).",
+            "기울기는 f′(a)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-tg-point"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "곡선 y = f(x) 위의 x = a 인 점에서의 접선의 방정식이 y − f(a) = f′(a)(x − a) 인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "접선이 점 (a, f(a)) 를 지난다고 했나요?",
+              "접선의 기울기가 미분계수 f′(a) 라고 했나요?",
+              "한 점과 기울기로 직선의 방정식을 썼다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "곡선을 따라 움직이는 물체가 그 순간 나아가는 방향이 접선 방향이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "공이 y = −x² + 4x (m) 의 곡선을 그리며 날아갈 때, x = 1 인 지점에서 나아가는 방향의 기울기는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "y′ = −2x + 4."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "산의 능선이 y = −x² + 6x 일 때 x = 2 인 지점에서의 접선이 y 축과 만나는 점의 y 좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "f(2) = 8, f′(2) = 2.",
+            "y = 2x + 4."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "거울면이 y = x² 모양일 때 x = 3 인 점에서 거울면에 접하는 직선의 기울기는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "y′ = 2x."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "기울기가 주어지면 **f′(t) = 기울기**, 곡선 밖의 점이면 **접점을 t 로 놓고** 그 점을 대입해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "곡선 y = x² 에 접하고 기울기가 6 인 직선의 y 절편은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -9,
+            "signed": true
+          },
+          "hints": [
+            "2t = 6.",
+            "접점 (3, 9).",
+            "y = 6x − 9."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "점 (0, −1) 에서 곡선 y = x² 에 그은 접선 중 기울기가 양수인 것의 기울기는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "접점 (t, t²) 의 접선 y = 2tx − t².",
+            "(0, −1) 을 넣으면 t² = 1.",
+            "t = 1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-tg-point"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "곡선 y = x³ − 3x 의 접선 중 기울기가 9 인 접선의 접점의 x 좌표를 모두 더하면 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0,
+            "signed": true
+          },
+          "hints": [
+            "3t² − 3 = 9.",
+            "t = ±2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "hm-tg-slope"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "곡선 y = x² + ax + b 가 점 (1, 2) 에서 직선 y = 3x − 1 에 접할 때 a + b 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "f(1) = 2.",
+            "f′(1) = 3.",
+            "a = 1, b = 0."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "곡선 y = x³ 위의 점 (1, 1) 에서의 접선이 곡선과 다시 만나는 점의 x 좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "접선 y = 3x − 2.",
+            "x³ − 3x + 2 = (x − 1)²(x + 2)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 곡선이 한 점에서 같은 접선을 가지려면 **함숫값도 같고 미분계수도 같아야** 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "두 곡선 y = x² 과 y = −x² + 4x − 2 는 x = 1 인 점에서 같은 접선을 가져. 이 접선의 y 절편은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "두 곡선 모두 (1, 1) 을 지나.",
+            "기울기는 모두 2.",
+            "y = 2x − 1."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "곡선 y = x² 위의 x = 1 인 점에서의 접선과 x = 3 인 점에서의 접선의 교점의 y 좌표는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "y = 2x − 1.",
+            "y = 6x − 9.",
+            "x = 2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **기울기로 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "곡선 y = x³ − 3x² + 2 의 접선 중 기울기가 가장 작은 접선의 y 절편은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "y′ = 3x² − 6x = 3(x − 1)² − 3.",
+              "x = 1 에서 기울기 −3.",
+              "f(1) = 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "기울기는 x = 1 에서 최소 −3, 접점 (1, 0) 이라 y = −3x + 3. y 절편 **3**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "점 (1, −3) 에서 곡선 y = x² 에 그은 두 접선의 기울기의 곱은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -12,
+              "signed": true
+            },
+            "hints": [
+              "접선 y = 2tx − t².",
+              "−3 = 2t − t².",
+              "t = 3, −1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "t² − 2t − 3 = 0 에서 t = 3, −1. 기울기 6, −2 의 곱 **−12**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "두 곡선 y = x² 과 y = −(x − 4)² 에 동시에 접하는 직선 중 기울기가 양수인 것의 기울기는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8,
+              "signed": true
+            },
+            "hints": [
+              "y = mx + c 가 y = x² 에 접하면 c = −m²/4.",
+              "y = −(x − 4)² 과 연립해 판별식 = 0.",
+              "2m² − 16m = 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "y = x² 에서 c = −m²/4. 두 번째 곡선과 연립한 x² + (m − 8)x + c + 16 = 0 의 판별식이 0 이라 (m − 8)² = 64 − m². m = 0, 8 이라 **8**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **지나는 점으로 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "곡선 y = x³ 위의 x = t 인 점에서의 접선이 점 (0, 2) 를 지날 때 t 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "접선 y = 3t²x − 2t³.",
+              "x = 0 이면 −2t³ = 2.",
+              "t³ = −1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "y = 3t²(x − t) + t³ 에 (0, 2) 를 넣으면 −2t³ = 2, t = **−1**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "곡선 y = x² − 2x + 3 과 직선 y = 2x + k 가 접할 때 상수 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "접점에서 기울기 2x − 2 = 2.",
+              "x = 2, y = 3.",
+              "3 = 4 + k."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "접점은 x = 2, (2, 3) 이라 k = 3 − 4 = **−1**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "곡선 y = x³ − x 위의 x = 1 인 점에서의 접선과 x 축, y 축으로 둘러싸인 삼각형의 넓이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "f(1) = 0, f′(1) = 2.",
+              "y = 2x − 2.",
+              "절편 1 과 −2."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "접선 y = 2x − 2 의 x 절편 1, y 절편 −2 라 넓이 1 × 2 ÷ 2 = **1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **접선의 개수**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "곡선 y = x² 위의 점 P 와 직선 y = 2x − 5 사이의 거리가 가장 짧을 때 P 의 x 좌표는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "P 에서의 접선이 직선과 평행할 때.",
+              "2x = 2.",
+              "x = 1."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "가장 가까운 점에서의 접선은 직선과 평행해 기울기 2 라 x = **1**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "원점에서 곡선 y = x³ − 6x² + 9x 에 그은 접선은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "접점 (t, f(t)) 의 접선이 원점을 지나면 f(t) = tf′(t).",
+              "2t³ − 6t² = 0.",
+              "t = 0, 3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "f(t) = tf′(t) 에서 2t³ − 6t² = 0, t = 0 또는 3. 기울기 9, 0 인 두 접선이라 **2** 개."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "원점에서 곡선 y = x² + 1 에 그은 두 접선의 기울기의 곱은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -4,
+              "signed": true
+            },
+            "hints": [
+              "접선 y = 2tx − t² + 1.",
+              "원점을 지나면 t² = 1.",
+              "기울기 ±2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "t² = 1 에서 기울기 2, −2 의 곱 **−4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "접선을 찾는 오래된 문제",
+      "md": "고대 그리스부터 사람들은 곡선의 접선을 긋는 방법을 찾았어. 페르마는 미분이 나오기 전에 접선과 최댓값을 구하는 방법을 생각해 냈어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "접선은 몇 개?",
+      "md": "곡선 y = x² 아래쪽의 한 점에서는 접선을 두 개 그을 수 있어. 곡선 위쪽의 점에서는 몇 개를 그을 수 있을까? 곡선 위의 점에서는?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-tg-point",
+      "description": "접선의 방정식에서 접점과 기울기를 바꾸거나 곡선 밖의 점을 접점으로 봄",
+      "hint": "접점 (a, f(a)) 와 기울기 f′(a) 를 따로 적게 한다."
+    },
+    {
+      "id": "hm-tg-slope",
+      "description": "기울기 조건을 만족하는 접점을 하나만 구함",
+      "hint": "f′(t) = (기울기) 의 해를 모두 구하게 한다."
+    }
+  ]
+}
