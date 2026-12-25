@@ -38,13 +38,13 @@
           "id": "r1-03",
           "level": "basic",
           "type": "choice",
-          "prompt": "f(x) = |x + 1| 은 x = −1 에서 어떨까?",
+          "prompt": "f(x) = |x + 1| 에 대해 옳은 것을 골라 봐.",
           "answer": {
             "kind": "choice",
             "options": [
-              "연속이지만 미분가능하지 않다",
-              "미분가능하다",
-              "연속이 아니다"
+              "x = −1 에서 좌미분계수와 우미분계수가 달라 미분가능하지 않다",
+              "x = −1 에서 연속이 아니라서 미분가능하지 않다",
+              "x = −1 에서 미분가능하다"
             ],
             "correct": [
               0
@@ -187,13 +187,13 @@
           "id": "r1-16",
           "level": "composite",
           "type": "number",
-          "prompt": "f′(2) = 3 일 때 $\\displaystyle\\lim_{h\\to 0}$ {f(2 + 2h) − f(2 − h)}/h 의 값은 얼마일까?",
+          "prompt": "f′(2) = 3 일 때 $\\displaystyle\\lim_{h\\to 0}$ {f(2 + h) − f(2)}/(h² + 3h) 의 값은 얼마일까?",
           "answer": {
             "kind": "number",
-            "value": 9,
+            "value": 1,
             "signed": true
           },
-          "solution": "f(2) 를 빼고 더하면 {f(2 + 2h) − f(2)}/h + {f(2) − f(2 − h)}/h → 2f′(2) + f′(2) = **9**."
+          "solution": "h² + 3h = h(h + 3) 이라 [{f(2 + h) − f(2)}/h] × 1/(h + 3) → 3 × 1/3 = **1**."
         },
         {
           "id": "r1-17",
@@ -301,7 +301,7 @@
             "value": 7,
             "signed": true
           },
-          "solution": "f(1) = f′(1) = 0 이라 f(x) = (x − 1)²(2x + c). f(0) = c = 3. f(2) = 1 × 7 = **7**."
+          "solution": "f(1) = 0 이라 f(x) = (x − 1)g(x) 이고, f′(x) = g(x) + (x − 1)g′(x) 에서 f′(1) = g(1) = 0 이라 g(x) 도 x − 1 로 나누어떨어져. f(x) = (x − 1)²(2x + c), f(0) = c = 3. f(2) = 1 × 7 = **7**."
         }
       ]
     },
@@ -312,10 +312,10 @@
           "id": "r2-01",
           "level": "basic",
           "type": "number",
-          "prompt": "f(x) = 3x² 에서 x 의 값이 1 에서 3 까지 변할 때의 평균변화율은 얼마일까?",
+          "prompt": "f(x) = x² + 4x 에서 x 의 값이 −1 에서 1 까지 변할 때의 평균변화율은 얼마일까?",
           "answer": {
             "kind": "number",
-            "value": 12,
+            "value": 4,
             "signed": true
           }
         },
@@ -334,13 +334,13 @@
           "id": "r2-03",
           "level": "basic",
           "type": "choice",
-          "prompt": "'x = a 에서 연속인 함수는 x = a 에서 미분가능하다' 에 대해 옳은 것을 골라 봐.",
+          "prompt": "함수의 연속과 미분가능에 대해 옳은 것을 골라 봐.",
           "answer": {
             "kind": "choice",
             "options": [
-              "항상 옳다",
-              "항상 옳다고 할 수 없다",
-              "항상 틀리다"
+              "연속인 함수는 모두 미분가능하다",
+              "연속이지만 미분가능하지 않은 함수가 있다",
+              "연속인 함수는 모두 미분가능하지 않다"
             ],
             "correct": [
               1
@@ -428,10 +428,10 @@
           "id": "r2-11",
           "level": "apply",
           "type": "number",
-          "prompt": "f(x) = x² + ax (x < 1), f(x) = 3x + b (x ≥ 1) 이 x = 1 에서 미분가능할 때 ab 의 값은 얼마일까?",
+          "prompt": "f(x) = 2x² + a (x < 1), f(x) = bx (x ≥ 1) 이 x = 1 에서 미분가능할 때 ab 의 값은 얼마일까?",
           "answer": {
             "kind": "number",
-            "value": -1,
+            "value": 8,
             "signed": true
           }
         },
@@ -519,13 +519,13 @@
           "id": "r2-19",
           "level": "composite",
           "type": "number",
-          "prompt": "$\\displaystyle\\lim_{x\\to 1}$ (x⁵ − x³)/(x − 1) 의 값은 얼마일까?",
+          "prompt": "$\\displaystyle\\lim_{x\\to 3}$ (x³ − 3x² + x − 3)/(x − 3) 의 값은 얼마일까?",
           "answer": {
             "kind": "number",
-            "value": 2,
+            "value": 10,
             "signed": true
           },
-          "solution": "f(x) = x⁵ − x³ 이면 f(1) = 0 이라 극한은 f′(1) = 5 − 3 = **2**."
+          "solution": "f(x) = x³ − 3x² + x 로 놓으면 f(3) = 3 이라 극한은 f′(3) = 27 − 18 + 1 = **10**."
         },
         {
           "id": "r2-20",
@@ -567,25 +567,25 @@
           "id": "r2-23",
           "level": "gifted",
           "type": "number",
-          "prompt": "f(x) = x³ (x < 1), f(x) = ax² + bx (x ≥ 1) 이 x = 1 에서 미분가능할 때 f(2) 의 값은 얼마일까?",
+          "prompt": "f(x) = ax² + bx (x < 1), f(x) = 2x + 1 (x ≥ 1) 이 x = 1 에서 미분가능할 때 f(−1) 의 값은 얼마일까?",
           "answer": {
             "kind": "number",
-            "value": 6,
+            "value": -5,
             "signed": true
           },
-          "solution": "연속: a + b = 1, 미분계수: 2a + b = 3 이라 a = 2, b = −1. f(2) = 8 − 2 = **6**."
+          "solution": "연속: a + b = 3, 미분계수: 2a + b = 2 라 a = −1, b = 4. f(−1) = −1 − 4 = **−5**."
         },
         {
           "id": "r2-24",
           "level": "olympiad",
           "type": "number",
-          "prompt": "f(x) = x(x + 1)(x + 2)(x + 3)(x + 4) 일 때 f′(0) 의 값은 얼마일까?",
+          "prompt": "f(x) = (1 + x)(1 + 2x)(1 + 3x)(1 + 4x) 일 때 f′(0) 의 값은 얼마일까?",
           "answer": {
             "kind": "number",
-            "value": 24,
+            "value": 10,
             "signed": true
           },
-          "solution": "x = 0 에서 x 가 들어 있는 항은 0 이 되어 첫 인수를 미분한 항만 남아. f′(0) = 1 × 2 × 3 × 4 = **24**."
+          "solution": "곱의 미분법을 네 인수로 넓히면 한 인수씩 미분한 네 항의 합. x = 0 이면 나머지 인수는 모두 1 이라 f′(0) = 1 + 2 + 3 + 4 = **10**."
         },
         {
           "id": "r2-25",
@@ -597,7 +597,7 @@
             "value": 1,
             "signed": true
           },
-          "solution": "f(x) = (x − 2)²(x + c) 이고 f(0) = 4c = −8, c = −2. f(x) = (x − 2)³ 이라 f(3) = **1**."
+          "solution": "f(2) = 0 이라 f(x) = (x − 2)g(x), f′(2) = g(2) = 0 이라 g(x) 도 x − 2 로 나누어떨어져 f(x) = (x − 2)²(x + c). f(0) = 4c = −8, c = −2. f(x) = (x − 2)³ 이라 f(3) = **1**."
         }
       ]
     },
@@ -629,18 +629,12 @@
         {
           "id": "r3-03",
           "level": "basic",
-          "type": "choice",
-          "prompt": "f(x) = x² (x < 0), f(x) = x (x ≥ 0) 은 x = 0 에서 어떨까?",
+          "type": "number",
+          "prompt": "f(x) = x² (x < 0), f(x) = x (x ≥ 0) 의 x = 0 에서의 좌미분계수와 우미분계수의 합은 얼마일까?",
           "answer": {
-            "kind": "choice",
-            "options": [
-              "미분가능하다",
-              "연속이 아니다",
-              "연속이지만 미분가능하지 않다"
-            ],
-            "correct": [
-              2
-            ]
+            "kind": "number",
+            "value": 1,
+            "signed": true
           }
         },
         {
@@ -695,10 +689,10 @@
           "id": "r3-08",
           "level": "basic",
           "type": "number",
-          "prompt": "f(x) = (2x + 1)(x − 2) 일 때 f′(1) 의 값은 얼마일까?",
+          "prompt": "f(x) = (2x + 1)(x − 2) 일 때 f′(0) 의 값은 얼마일까?",
           "answer": {
             "kind": "number",
-            "value": 1,
+            "value": -3,
             "signed": true
           }
         },
@@ -728,10 +722,10 @@
           "id": "r3-11",
           "level": "apply",
           "type": "number",
-          "prompt": "f(x) = ax³ (x < 1), f(x) = 6x + b (x ≥ 1) 이 x = 1 에서 미분가능할 때 a − b 의 값은 얼마일까?",
+          "prompt": "f(x) = x² + 1 (x < 2), f(x) = ax + b (x ≥ 2) 가 x = 2 에서 미분가능할 때 a − b 의 값은 얼마일까?",
           "answer": {
             "kind": "number",
-            "value": 6,
+            "value": 7,
             "signed": true
           }
         },
@@ -750,10 +744,10 @@
           "id": "r3-13",
           "level": "apply",
           "type": "number",
-          "prompt": "f(x) = (x³ + 1)(x − 2) 일 때 f′(1) 의 값은 얼마일까?",
+          "prompt": "f(x) = (x³ + 1)(x − 2) 일 때 f′(2) 의 값은 얼마일까?",
           "answer": {
             "kind": "number",
-            "value": -1,
+            "value": 9,
             "signed": true
           }
         },
@@ -883,13 +877,13 @@
           "id": "r3-24",
           "level": "olympiad",
           "type": "number",
-          "prompt": "f(x) = (x − 1)(x − 2)(x − 3)(x − 4)(x − 5)(x − 6) 일 때 f′(1) 의 값은 얼마일까?",
+          "prompt": "f(x) = (1 + x)(1 + x²)(1 + x⁴) 일 때 f′(1) 의 값은 얼마일까?",
           "answer": {
             "kind": "number",
-            "value": -120,
+            "value": 28,
             "signed": true
           },
-          "solution": "x = 1 에서 첫 인수를 미분한 항만 남아 f′(1) = (−1)(−2)(−3)(−4)(−5) = **−120**."
+          "solution": "전개하면 f(x) = 1 + x + x² + … + x⁷ 이라 f′(1) = 1 + 2 + … + 7 = **28**."
         },
         {
           "id": "r3-25",
@@ -901,7 +895,7 @@
             "value": 27,
             "signed": true
           },
-          "solution": "f(x) = (x + 1)²(x + c) 이고 f(1) = 4(1 + c) = 8, c = 1. f(x) = (x + 1)³ 이라 f(2) = **27**."
+          "solution": "f(−1) = 0 이라 f(x) = (x + 1)g(x), f′(−1) = g(−1) = 0 이라 g(x) 도 x + 1 로 나누어떨어져 f(x) = (x + 1)²(x + c). f(1) = 4(1 + c) = 8, c = 1. f(x) = (x + 1)³ 이라 f(2) = **27**."
         }
       ]
     }

@@ -104,7 +104,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.derivatives/r1-01": 2,
   "m.h2.ut.derivatives/r1-02": 5,
   "m.h2.ut.derivatives/r1-03": [
-    "연속이지만 미분가능하지 않다"
+    "x = −1 에서 좌미분계수와 우미분계수가 달라 미분가능하지 않다"
   ],
   "m.h2.ut.derivatives/r1-04": 32,
   "m.h2.ut.derivatives/r1-05": 5,
@@ -118,7 +118,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.derivatives/r1-13": 8,
   "m.h2.ut.derivatives/r1-14": 12,
   "m.h2.ut.derivatives/r1-15": 2,
-  "m.h2.ut.derivatives/r1-16": 9,
+  "m.h2.ut.derivatives/r1-16": 1,
   "m.h2.ut.derivatives/r1-17": 7,
   "m.h2.ut.derivatives/r1-18": 2,
   "m.h2.ut.derivatives/r1-19": 30,
@@ -128,10 +128,10 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.derivatives/r1-23": 0,
   "m.h2.ut.derivatives/r1-24": 45,
   "m.h2.ut.derivatives/r1-25": 7,
-  "m.h2.ut.derivatives/r2-01": 12,
+  "m.h2.ut.derivatives/r2-01": 4,
   "m.h2.ut.derivatives/r2-02": 5,
   "m.h2.ut.derivatives/r2-03": [
-    "항상 옳다고 할 수 없다"
+    "연속이지만 미분가능하지 않은 함수가 있다"
   ],
   "m.h2.ut.derivatives/r2-04": 6,
   "m.h2.ut.derivatives/r2-05": -4,
@@ -140,7 +140,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.derivatives/r2-08": 4,
   "m.h2.ut.derivatives/r2-09": 3,
   "m.h2.ut.derivatives/r2-10": 3,
-  "m.h2.ut.derivatives/r2-11": -1,
+  "m.h2.ut.derivatives/r2-11": 8,
   "m.h2.ut.derivatives/r2-12": 7,
   "m.h2.ut.derivatives/r2-13": 10,
   "m.h2.ut.derivatives/r2-14": 6,
@@ -148,18 +148,16 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.derivatives/r2-16": 4,
   "m.h2.ut.derivatives/r2-17": 2,
   "m.h2.ut.derivatives/r2-18": 5,
-  "m.h2.ut.derivatives/r2-19": 2,
+  "m.h2.ut.derivatives/r2-19": 10,
   "m.h2.ut.derivatives/r2-20": 36,
   "m.h2.ut.derivatives/r2-21": 1,
   "m.h2.ut.derivatives/r2-22": 4,
-  "m.h2.ut.derivatives/r2-23": 6,
-  "m.h2.ut.derivatives/r2-24": 24,
+  "m.h2.ut.derivatives/r2-23": -5,
+  "m.h2.ut.derivatives/r2-24": 10,
   "m.h2.ut.derivatives/r2-25": 1,
   "m.h2.ut.derivatives/r3-01": 2,
   "m.h2.ut.derivatives/r3-02": -2,
-  "m.h2.ut.derivatives/r3-03": [
-    "연속이지만 미분가능하지 않다"
-  ],
+  "m.h2.ut.derivatives/r3-03": 1,
   "m.h2.ut.derivatives/r3-04": 12,
   "m.h2.ut.derivatives/r3-05": -2,
   "m.h2.ut.derivatives/r3-06": [
@@ -167,12 +165,12 @@ const EXPECTED: Record<string, unknown> = {
     2
   ],
   "m.h2.ut.derivatives/r3-07": 2,
-  "m.h2.ut.derivatives/r3-08": 1,
+  "m.h2.ut.derivatives/r3-08": -3,
   "m.h2.ut.derivatives/r3-09": 2,
   "m.h2.ut.derivatives/r3-10": -2,
-  "m.h2.ut.derivatives/r3-11": 6,
+  "m.h2.ut.derivatives/r3-11": 7,
   "m.h2.ut.derivatives/r3-12": 3,
-  "m.h2.ut.derivatives/r3-13": -1,
+  "m.h2.ut.derivatives/r3-13": 9,
   "m.h2.ut.derivatives/r3-14": 32,
   "m.h2.ut.derivatives/r3-15": -12,
   "m.h2.ut.derivatives/r3-16": [
@@ -186,7 +184,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.derivatives/r3-21": 8,
   "m.h2.ut.derivatives/r3-22": -6,
   "m.h2.ut.derivatives/r3-23": -3,
-  "m.h2.ut.derivatives/r3-24": -120,
+  "m.h2.ut.derivatives/r3-24": 28,
   "m.h2.ut.derivatives/r3-25": 27
 };
 
