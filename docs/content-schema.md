@@ -130,8 +130,8 @@ ID는 한 번 정하면 바꾸지 않는다(학습 기록이 ID에 묶인다).
 | `fraction-set` | `{ "kind": "fraction-set", "values": [[4,6],[6,9]], "exact": true }` | 아이 답의 집합 = 정답 집합 (여러 답 찾기) |
 | `rule` | `{ "kind": "rule", "rule": "equivalent-fraction", "params": { "to": [3,4], "notEqual": true } }` | 규칙 함수로 판정 (문제 만들기·열린 문제) |
 | `self-check` | `{ "kind": "self-check", "rubric": ["...", "..."] }` | 자동 채점 안 함. 아이가 기준표로 스스로 확인, 2단계부터 튜터 피드백 |
-| `order` | `{ "kind": "order", "items": ["굳는다", "쌓인다", "누른다"], "correct": [1, 2, 0] }` | 순서 맞추기(T113). 아이가 카드를 차례대로 놓은 순서 = `correct`(items 번호). `items` 는 정답 순서와 다르게 섞어 쓴다. 3~6개 |
-| `match` | `{ "kind": "match", "left": ["진흙", "모래"], "right": ["사암", "이암"], "correct": [1, 0] }` | 짝 맞추기(T113). `left[i]` 의 짝이 `right[correct[i]]`. 모두 맞아야 정답, 안 고른 칸이 있으면 입력 안내 |
+| `order` | `{ "kind": "order", "items": ["굳는다", "쌓인다", "누른다"], "correct": [1, 2, 0] }` | 순서 맞추기(T113). 아이가 카드를 차례대로 놓은 순서 = `correct`(items 번호). `items` 는 정답 순서와 다르게 섞어 쓴다. 화면은 카드를 다시 섞어 보인다(T337, 같은 문제는 늘 같은 차례, 정답 순서 그대로는 보이지 않음). 3~6개 |
+| `match` | `{ "kind": "match", "left": ["진흙", "모래"], "right": ["사암", "이암"], "correct": [1, 0] }` | 짝 맞추기(T113). `left[i]` 의 짝이 `right[correct[i]]`. 모두 맞아야 정답, 안 고른 칸이 있으면 입력 안내. 화면은 `right` 보기를 섞어 보인다(T337) |
 
 | `text` | `{ "kind": "text", "accept": ["용돈 기입장", "용돈기입장"] }` | 짧은 답(T155). 앞뒤 공백·띄어쓰기·끝 문장 부호를 빼고 `accept` 중 하나와 같으면 정답. 빈칸은 입력 안내 |
 | `highlight` | `{ "kind": "highlight", "sentences": ["...", "..."], "correct": [2] }` | 근거 고르기(T155). 문장 카드를 눌러 칠한 묶음 = `correct`. 2~8문장 |

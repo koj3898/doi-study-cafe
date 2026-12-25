@@ -136,7 +136,14 @@ export type SelfCheckAnswer = { kind: "self-check"; rubric: string[] };
 export type NumberSetAnswer = { kind: "number-set"; values: number[]; exact?: boolean };
 /** 순서 맞추기 (T113): items 를 correct 순서(items 의 번호)로 늘어놓는다.
  * sentence 면 영어 문장 만들기(T200): 단어 카드를 한 줄로 이어 놓고 만든 문장을 보여 준다 */
-export type OrderAnswer = { kind: "order"; items: string[]; correct: number[]; sentence?: boolean };
+export type OrderAnswer = {
+  kind: "order";
+  items: string[];
+  correct: number[];
+  sentence?: boolean;
+  /** 화면에 카드를 놓을 차례(items 번호, T337). 콘텐츠에는 쓰지 않는다. 단원 평가처럼 정답을 빼고 보낼 때 서버가 채운다 */
+  shown?: number[];
+};
 /** 짝 맞추기 (T113): left[i] 의 짝은 right[correct[i]] */
 export type MatchAnswer = { kind: "match"; left: string[]; right: string[]; correct: number[] };
 /** 짧은 답 (T155): 띄어쓰기·앞뒤 공백·끝 문장 부호를 빼고 accept 중 하나와 같으면 정답.
