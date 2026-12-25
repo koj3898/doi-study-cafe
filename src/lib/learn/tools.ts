@@ -241,6 +241,15 @@ export function buildConceptMap(progress: NodeProgress[], nodes: ConceptNode[], 
   return groups;
 }
 
+/** 개념 지도에서 id 로 개념 칸을 찾는다. 고른 학교급이 바뀌어 없으면 null */
+export function findMapNode(groups: MapGroup[], nodeId: string): MapNode | null {
+  for (const g of groups) {
+    const n = g.nodes.find((x) => x.nodeId === nodeId);
+    if (n) return n;
+  }
+  return null;
+}
+
 /** 노드 시트의 큰 버튼: 상태에 따라 어디로 갈지 */
 export function nodeAction(n: Pick<MapNode, "status" | "currentStage" | "due" | "nodeId">): { label: string; href: string } | null {
   if (n.status === "locked") return null;

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { FreshOnPush } from "@/components/nav/FreshOnPush";
 import { LearnWithStore } from "@/components/learn/LearnWithStore";
 import { loadFeedbackText } from "@/lib/content/feedback";
 import { loadLearnableNodes, loadNode } from "@/lib/content/loader";
@@ -28,7 +29,9 @@ export default async function LearnPage({ params }: PageProps<"/learn/[nodeId]">
   }
   return (
     <Suspense fallback={<main className="flex flex-1 items-center justify-center text-2xl">불러오는 중…</main>}>
-      <LearnWithStore node={node} feedbackText={loadFeedbackText()} catalog={loadLearnableNodes().map((n) => ({ id: n.id, title: n.title }))} />
+      <FreshOnPush>
+        <LearnWithStore node={node} feedbackText={loadFeedbackText()} catalog={loadLearnableNodes().map((n) => ({ id: n.id, title: n.title }))} />
+      </FreshOnPush>
     </Suspense>
   );
 }
