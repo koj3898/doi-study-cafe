@@ -1,0 +1,659 @@
+{
+  "id": "m.h3.comb.hsol",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h3",
+  "domain": "data-probability",
+  "title": "중복조합의 활용",
+  "summary": "방정식 x₁ + x₂ + ⋯ + xₙ = r 를 만족하는 음이 아닌 정수 x₁, x₂, …, xₙ 의 순서쌍의 개수는 n 개의 변수에서 중복을 허락하여 r 개를 택하는 것과 같으므로 ${}_{n}\\mathrm{H}_{r}$ 이다. 양의 정수해는 각 변수에 먼저 1 씩 주고 남은 (r − n) 을 나누면 되므로 ${}_{n}\\mathrm{H}_{r-n}$ 이다 (r ≥ n). 또 원소가 작은 것부터 x₁, x₂, …, xₖ 인 집합 X 에서 원소가 n 개인 집합 Y 로의 함수 f 중 f(x₁) ≤ f(x₂) ≤ ⋯ ≤ f(xₖ) 를 만족하는 함수의 개수는 Y 의 원소 n 개에서 중복을 허락하여 k 개를 택하는 수 ${}_{n}\\mathrm{H}_{k}$ 이다.",
+  "prerequisites": [
+    "m.h3.comb.hcomb"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "변수 하나를 **한 종류**, 수 1 을 **물건 하나** 로 보면 방정식의 음이 아닌 정수해가 중복조합이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "방정식 x + y + z = 4 를 만족하는 음이 아닌 정수 x, y, z 의 순서쌍 (x, y, z) 의 개수는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15,
+            "signed": true
+          },
+          "hints": [
+            "세 변수에 1 을 4 개 나눠 줘.",
+            "${}_{3}\\mathrm{H}_{4}$."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "방정식 x + y = 6 을 만족하는 음이 아닌 정수 x, y 의 순서쌍 (x, y) 의 개수는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "x 가 0 부터 6 까지.",
+            "${}_{2}\\mathrm{H}_{6}$."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "방정식 x + y + z = 6 을 만족하는 양의 정수 x, y, z 의 순서쌍 (x, y, z) 의 개수는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10,
+            "signed": true
+          },
+          "hints": [
+            "변수마다 1 씩 먼저 줘.",
+            "남은 3 을 나눠: ${}_{3}\\mathrm{H}_{3}$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 28,
+              "misconception": "hm-hs-pos"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "양의 정수해는 **1 씩 먼저 주고** 남은 수를 나눠. x ≥ k 같은 조건도 k 를 먼저 주면 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "방정식 a + b + c + d = 5 를 만족하는 음이 아닌 정수 a, b, c, d 의 순서쌍의 개수는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 56,
+            "signed": true
+          },
+          "hints": [
+            "${}_{4}\\mathrm{H}_{5}$.",
+            "${}_{8}\\mathrm{C}_{5}$."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "방정식 a + b + c = 7 을 만족하는 양의 정수 a, b, c 의 순서쌍의 개수는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15,
+            "signed": true
+          },
+          "hints": [
+            "1 씩 먼저 주면 4 가 남아.",
+            "${}_{3}\\mathrm{H}_{4}$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 36,
+              "misconception": "hm-hs-pos"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "방정식 x + y + z = r 를 만족하는 양의 정수해의 개수가 ${}_{3}\\mathrm{H}_{r-3}$ 인 까닭을 설명해 봐. (r ≥ 3)",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "x = x′ + 1, y = y′ + 1, z = z′ + 1 처럼 1 씩 먼저 뺐나요?",
+              "x′ + y′ + z′ = r − 3 의 음이 아닌 정수해와 하나씩 짝지어진다고 했나요?",
+              "남은 (r − 3) 을 세 변수에 나누는 중복조합의 수와 같다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "돈 나누기, 표 세기처럼 **합이 정해진 수 몇 개** 를 정하는 상황이 방정식의 정수해야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "100 원짜리 동전 5 개를 세 사람에게 모두 나눠 주는 방법의 수는 몇 가지일까? (못 받는 사람이 있어도 돼.)",
+          "answer": {
+            "kind": "number",
+            "value": 21,
+            "signed": true
+          },
+          "hints": [
+            "세 사람이 받는 개수의 합이 5.",
+            "${}_{3}\\mathrm{H}_{5}$."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "세 사람이 100 원 단위로 돈을 모아 1000 원을 만들었어. 세 사람 모두 100 원 이상 냈다면 각자 낸 금액의 경우는 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 36,
+            "signed": true
+          },
+          "hints": [
+            "100 원을 1 로 보면 x + y + z = 10 의 양의 정수해.",
+            "1 씩 먼저 주면 7 이 남아.",
+            "${}_{3}\\mathrm{H}_{7}$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 66,
+              "misconception": "hm-hs-pos"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "후보 3 명이 받은 표의 합이 6 표일 때 후보별 득표 수의 경우는 몇 가지일까? (0 표를 받은 후보가 있어도 돼.)",
+          "answer": {
+            "kind": "number",
+            "value": 28,
+            "signed": true
+          },
+          "hints": [
+            "득표 수의 합이 6 인 음이 아닌 정수해.",
+            "${}_{3}\\mathrm{H}_{6}$."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "x ≥ k 는 **k 를 먼저 빼고**, f(1) ≤ f(2) ≤ f(3) 꼴은 **함숫값을 중복조합으로 골라 작은 것부터** 넣어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "방정식 x + y + z = 10 을 만족하는 정수 x, y, z 중 x ≥ 3, y ≥ 2, z ≥ 0 인 순서쌍의 개수는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 21,
+            "signed": true
+          },
+          "hints": [
+            "x 에서 3, y 에서 2 를 먼저 빼.",
+            "남은 5 를 세 변수에: ${}_{3}\\mathrm{H}_{5}$."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "집합 X = {1, 2, 3} 에서 Y = {1, 2, 3, 4} 로의 함수 f 중 f(1) ≤ f(2) ≤ f(3) 인 것은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20,
+            "signed": true
+          },
+          "hints": [
+            "Y 에서 중복을 허락해 3 개를 골라.",
+            "작은 것부터 f(1), f(2), f(3) 에 넣어.",
+            "${}_{4}\\mathrm{H}_{3}$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "hm-hs-mono"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "집합 X = {1, 2, 3} 에서 Y = {1, 2, 3, 4, 5} 로의 함수 f 중 f(1) < f(2) < f(3) 인 것은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10,
+            "signed": true
+          },
+          "hints": [
+            "서로 다른 세 값을 골라.",
+            "${}_{5}\\mathrm{C}_{3}$."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "방정식 x + y + z + w = 8 을 만족하는 음이 아닌 짝수 x, y, z, w 의 순서쌍의 개수는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 35,
+            "signed": true
+          },
+          "hints": [
+            "x = 2x′ 처럼 놓아.",
+            "x′ + y′ + z′ + w′ = 4.",
+            "${}_{4}\\mathrm{H}_{4}$."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "방정식 2x + y + z = 6 을 만족하는 음이 아닌 정수 x, y, z 의 순서쌍의 개수는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 16,
+            "signed": true
+          },
+          "hints": [
+            "x = 0, 1, 2, 3 으로 나눠.",
+            "y + z = 6, 4, 2, 0.",
+            "7 + 5 + 3 + 1."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "부등식 x + y + z ≤ r 은 **남는 양을 새 변수 w** 로 두면 등식 x + y + z + w = r 이 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "부등식 x + y + z ≤ 4 를 만족하는 음이 아닌 정수 x, y, z 의 순서쌍의 개수는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 35,
+            "signed": true
+          },
+          "hints": [
+            "w = 4 − (x + y + z) 로 놓아.",
+            "x + y + z + w = 4 의 음이 아닌 정수해.",
+            "${}_{4}\\mathrm{H}_{4}$."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "집합 X = {1, 2, 3, 4} 에서 Y = {1, 2, 3} 으로의 함수 f 중 f(1) ≤ f(2) ≤ f(3) ≤ f(4) 이고 f(2) = 2 인 것은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "f(1) 은 1 또는 2.",
+            "f(3) ≤ f(4) 는 {2, 3} 에서 중복을 허락해 2 개: ${}_{2}\\mathrm{H}_{2}$.",
+            "2 × 3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **범위가 있는 해**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "방정식 x + y + z = 12 를 만족하는 정수 x, y, z 중 1 ≤ x, y, z ≤ 5 인 순서쌍의 개수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10,
+              "signed": true
+            },
+            "hints": [
+              "x = x′ + 1 등으로 놓으면 x′ + y′ + z′ = 9, 각각 4 이하.",
+              "전체 ${}_{3}\\mathrm{H}_{9}$ = 55.",
+              "하나가 5 이상: 3 × ${}_{3}\\mathrm{H}_{4}$ = 45."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "55 − 45 = **10**. 두 변수가 5 이상이면 x′ + y′ + z′ 이 10 이상이 되어 9 를 넘으니 불가능해."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "방정식 x + y + z = 7 을 만족하는 양의 홀수 x, y, z 의 순서쌍의 개수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6,
+              "signed": true
+            },
+            "hints": [
+              "x = 2p + 1 꼴로 놓아.",
+              "2(p + q + r) + 3 = 7.",
+              "p + q + r = 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "p + q + r = 2 의 음이 아닌 정수해 ${}_{3}\\mathrm{H}_{2}$ = **6**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "방정식 x + y + z + w = 10 을 만족하는 음이 아닌 정수해 중 x + y = 4 인 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 35,
+              "signed": true
+            },
+            "hints": [
+              "x + y = 4: 5 가지.",
+              "z + w = 6: 7 가지.",
+              "곱해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "5 × 7 = **35**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **작은 것부터 넣는 함수**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "집합 X = {1, 2, 3, 4} 에서 Y = {1, 2, 3, 4, 5} 로의 함수 f 중 f(1) ≤ f(2) ≤ f(3) ≤ f(4) ≤ 3 인 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 15,
+              "signed": true
+            },
+            "hints": [
+              "함숫값은 1, 2, 3 중에서.",
+              "중복을 허락해 4 개 고르기.",
+              "${}_{3}\\mathrm{H}_{4}$."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "${}_{3}\\mathrm{H}_{4}$ = **15**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "집합 X = {1, 2, 3, 4, 5} 에서 Y = {1, 2, 3} 으로의 함수 f 중 f(1) ≤ f(2) ≤ ⋯ ≤ f(5) 이고 치역이 Y 인 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6,
+              "signed": true
+            },
+            "hints": [
+              "1, 2, 3 을 모두 한 번 이상 써.",
+              "하나씩 먼저 쓰면 2 개가 남아.",
+              "${}_{3}\\mathrm{H}_{2}$."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "1, 2, 3 을 하나씩 쓰고 남은 2 개를 ${}_{3}\\mathrm{H}_{2}$ = **6** 가지로 골라."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "집합 X = {1, 2, 3} 에서 Y = {1, 2, 3, 4, 5, 6} 으로의 함수 f 중 f(1) ≤ f(2) < f(3) 인 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 35,
+              "signed": true
+            },
+            "hints": [
+              "f(2) = k 로 나눠.",
+              "f(1) 은 k 가지, f(3) 은 (6 − k) 가지.",
+              "k = 1 부터 5 까지 더해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "5 + 8 + 9 + 8 + 5 = **35**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **부등식과 차수**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "부등식 x + y + z ≤ 6 을 만족하는 양의 정수 x, y, z 의 순서쌍의 개수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20,
+              "signed": true
+            },
+            "hints": [
+              "1 씩 빼면 x′ + y′ + z′ ≤ 3.",
+              "남는 양 w 를 더해 등식으로.",
+              "${}_{4}\\mathrm{H}_{3}$."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x′ + y′ + z′ + w = 3 의 음이 아닌 정수해 ${}_{4}\\mathrm{H}_{3}$ = **20**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "1 ≤ a ≤ b ≤ c ≤ 5 를 만족하는 자연수 a, b, c 의 순서쌍 (a, b, c) 의 개수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 35,
+              "signed": true
+            },
+            "hints": [
+              "1 부터 5 까지에서 중복을 허락해 3 개를 골라.",
+              "작은 것부터 a, b, c.",
+              "${}_{5}\\mathrm{H}_{3}$."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "${}_{5}\\mathrm{H}_{3}$ = ${}_{7}\\mathrm{C}_{3}$ = **35**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "(x + y + z)⁵ 을 전개했을 때 x 의 지수가 2 인 서로 다른 항의 개수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "x² 을 빼면 y, z 의 지수의 합이 3.",
+              "y 의 지수 0 ~ 3.",
+              "${}_{2}\\mathrm{H}_{3}$."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "y, z 지수의 합이 3 인 경우 ${}_{2}\\mathrm{H}_{3}$ = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "방정식 x + y + z = 15 를 만족하는 정수 x, y, z 중 0 ≤ x, y, z ≤ 7 인 순서쌍의 개수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 28,
+              "signed": true
+            },
+            "hints": [
+              "전체 ${}_{3}\\mathrm{H}_{15}$ = 136.",
+              "하나가 8 이상: 3 × ${}_{3}\\mathrm{H}_{7}$ = 108.",
+              "두 개가 8 이상은 불가능."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "136 − 108 = **28**."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "집합 X = {1, 2, 3, 4} 에서 X 로의 함수 f 중 f(1) ≤ f(2) ≤ f(3) ≤ f(4) 이고 f(1) + f(4) = 5 인 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 13,
+              "signed": true
+            },
+            "hints": [
+              "(f(1), f(4)) 는 (1, 4), (2, 3).",
+              "(1, 4) 이면 f(2) ≤ f(3) 을 1 ~ 4 에서: ${}_{4}\\mathrm{H}_{2}$ = 10.",
+              "(2, 3) 이면 2 ~ 3 에서: ${}_{2}\\mathrm{H}_{2}$ = 3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "10 + 3 = **13**. f(1) ≤ f(4) 라 (3, 2), (4, 1) 은 안 돼."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "방정식 x + 2y + 3z = 12 를 만족하는 음이 아닌 정수 x, y, z 의 순서쌍의 개수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 19,
+              "signed": true
+            },
+            "hints": [
+              "z = 0, 1, 2, 3, 4 로 나눠.",
+              "x + 2y = 12 − 3z 의 해는 y 를 고르면 정해져.",
+              "7 + 5 + 4 + 2 + 1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "z 마다 y 가 0 부터 ⌊(12 − 3z)/2⌋ 까지라 7 + 5 + 4 + 2 + 1 = **19**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "동전 나누기",
+      "md": "같은 동전을 여러 사람에게 나누는 문제는 사람 수만큼의 칸에 동전을 넣는 문제와 같아. 방정식의 해를 세는 것과도 같아서 한 가지 생각으로 세 문제를 함께 풀 수 있어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "합이 10 인 세 수",
+      "md": "1 이상인 자연수 세 개를 차례로 적어 합이 10 이 되게 하는 방법은 몇 가지일까? 1 + 1 + 8 과 8 + 1 + 1 은 다른 것으로 세.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-hs-pos",
+      "description": "양의 정수해를 구할 때 각 변수에 1 씩 먼저 주지 않고 음이 아닌 정수해로 셈",
+      "hint": "0 이 되는 변수가 있는 해를 하나 찾아 조건에 맞는지 보게 한다."
+    },
+    {
+      "id": "hm-hs-mono",
+      "description": "같은 값을 허용하는 f(1) ≤ f(2) 꼴인데 서로 다른 값만 고르는 조합으로 셈",
+      "hint": "f(1) = f(2) 인 함수도 조건에 맞는지 확인하게 한다."
+    }
+  ]
+}
