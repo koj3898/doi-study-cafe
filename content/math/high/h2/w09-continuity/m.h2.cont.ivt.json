@@ -1,0 +1,672 @@
+{
+  "id": "m.h2.cont.ivt",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "change-relation",
+  "title": "최대·최소 정리와 사잇값 정리",
+  "summary": "함수 f(x) 가 닫힌구간 [a, b] 에서 연속이면 f(x) 는 이 구간에서 반드시 최댓값과 최솟값을 가진다(최대·최소 정리). 또 f(a) ≠ f(b) 이면 f(a) 와 f(b) 사이의 모든 값 k 에 대하여 f(c) = k 인 c 가 열린구간 (a, b) 에 적어도 하나 있다(사잇값 정리). 특히 f(a)f(b) < 0 이면 방정식 f(x) = 0 은 열린구간 (a, b) 에서 적어도 하나의 실근을 가진다. 연속이 아니면 두 정리가 성립하지 않을 수 있다.",
+  "prerequisites": [
+    "m.h2.cont.props"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "닫힌구간에서 연속이면 **최댓값·최솟값이 꼭 있고**, 양 끝 값 **사이의 값은 모두 지나**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "f(x) = x² 의 닫힌구간 [−1, 2] 에서의 최댓값과 최솟값의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "최댓값은 x = 2 에서 4.",
+            "최솟값은 x = 0 에서 0."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "hm-ct-maxmin"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "연속함수 f(x) 가 f(1) = −1, f(2) = 7, f(3) = 9 를 만족할 때 f(x) = 0 의 실근이 반드시 있는 구간을 (n, n + 1) 로 나타내면 정수 n 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "부호가 바뀌는 곳을 찾아.",
+            "f(1) < 0 < f(2)."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "닫힌구간 [a, b] 에서 연속인 함수에 대해 반드시 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "최댓값만 가진다",
+              "f(a) 와 f(b) 중 하나가 최댓값이다",
+              "최댓값과 최솟값을 모두 가진다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "최대·최소 정리를 떠올려 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-ct-maxmin"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "사잇값 정리는 **있다** 는 것만 알려 줘. 몇 개인지, 어디인지는 따로 따져야 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "닫힌구간 [0, 3] 에서 연속인 함수 f(x) 가 f(0) = −2, f(1) = 3, f(2) = −1, f(3) = 4 를 만족할 때 f(x) = 0 은 열린구간 (0, 3) 에서 적어도 몇 개의 실근을 가질까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "부호가 바뀌는 구간마다 하나씩.",
+            "(0, 1), (1, 2), (2, 3)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-ct-ivt"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "f(x) = 1/x 은 f(−1) = −1 < 0, f(1) = 1 > 0 이지만 f(x) = 0 인 x 가 없어. 그 까닭으로 알맞은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "닫힌구간 [−1, 1] 에서 연속이 아니라서",
+              "f(−1)f(1) > 0 이라서",
+              "사잇값 정리가 틀려서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "x = 0 에서 정의되지 않아.",
+            "사잇값 정리는 연속일 때만 써."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "hm-ct-ivt"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "f(x) 가 [a, b] 에서 연속이고 f(a) < 0 < f(b) 이면 f(x) = 0 의 실근이 (a, b) 에 있는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "0 이 f(a) 와 f(b) 사이의 값이라고 했나요?",
+              "연속이라 사잇값 정리를 쓸 수 있다고 했나요?",
+              "그래서 f(c) = 0 인 c 가 (a, b) 에 있다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "기온, 키, 속력처럼 끊김 없이 바뀌는 양은 처음과 끝 사이의 값을 반드시 거쳐."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "기온이 끊김 없이 바뀌어 오전 6 시에 5 °C, 정오에 15 °C 였어. 그 사이에 반드시 거친 정수 온도 중 5 °C 보다 높고 15 °C 보다 낮은 것은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9,
+            "signed": true
+          },
+          "hints": [
+            "6, 7, …, 14 °C."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "10 살에 140 cm, 12 살에 152 cm 였던 사람이 그 사이에 키가 반드시 정확히 거친 정수 cm 중 140 cm 초과 152 cm 미만인 것은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 11,
+            "signed": true
+          },
+          "hints": [
+            "141 부터 151 까지."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "정지해 있던 자동차가 10 분 뒤 시속 60 km 가 되었어. 속력이 끊김 없이 바뀐다면 그 사이 시속 45 km 인 순간은 적어도 몇 번 있을까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "45 는 0 과 60 사이의 값.",
+            "사잇값 정리."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "최댓값·최솟값은 **꼭짓점과 양 끝** 을 모두 비교하고, 실근은 **부호가 바뀌는 구간** 을 찾아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "f(x) = x³ − 3x + 1 에 대하여 f(x) = 0 이 열린구간 (n, n + 1) 에서 실근을 가짐을 사잇값 정리로 보일 수 있는 정수 n (−3 ≤ n ≤ 2) 의 개수는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "f(−3), f(−2), …, f(3) 의 부호를 봐.",
+            "−17, −1, 3, 1, −1, 3, 19.",
+            "부호가 바뀌는 곳 세 군데."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "f(x) = x² − 2x 의 닫힌구간 [0, 3] 에서의 최댓값과 최솟값의 차는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "꼭짓점 x = 1 에서 −1.",
+            "x = 3 에서 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "hm-ct-maxmin"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "f(x) = x² + ax − 4 에 대하여 f(1)f(2) < 0 이 되어 f(x) = 0 이 열린구간 (1, 2) 에서 실근을 가짐을 사잇값 정리로 보일 수 있는 정수 a 의 개수는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "f(1) = a − 3, f(2) = 2a.",
+            "(a − 3)(2a) < 0.",
+            "0 < a < 3."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "연속함수 f(x) 가 f(1) = 3, f(4) = −3 을 만족할 때 f(x) = k 의 실근이 열린구간 (1, 4) 에 반드시 있는 정수 k 의 개수는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "−3 < k < 3.",
+            "−2, −1, 0, 1, 2."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "f(x) = |x − 1| 의 닫힌구간 [−1, 2] 에서의 최댓값과 최솟값의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "x = −1 에서 2.",
+            "x = 1 에서 0."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "구간을 반씩 줄여 가면 근이 있는 곳을 점점 좁힐 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "f(x) = x³ + x² − 1 의 실근이 있는 구간을 (k/2, (k + 1)/2) 로 나타낼 때 정수 k 의 값은 얼마일까? (단, 0 ≤ k ≤ 1)",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "f(0) = −1, f(1) = 1.",
+            "f(1/2) = 1/8 + 1/4 − 1 < 0.",
+            "(1/2, 1)."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "닫힌구간 [0, 2] 에서 연속인 f(x) 가 f(0) = f(2) 를 만족하고 g(x) = f(x + 1) − f(x) 일 때 g(0) + g(1) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0,
+            "signed": true
+          },
+          "hints": [
+            "g(0) = f(1) − f(0).",
+            "g(1) = f(2) − f(1).",
+            "더하면 f(2) − f(0)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **실근 세기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "삼차방정식 x³ − 6x² + 9x − 1 = 0 의 서로 다른 실근의 개수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "f(0) = −1, f(1) = 3, f(2) = 1, f(3) = −1, f(4) = 3.",
+              "부호가 세 번 바뀌어.",
+              "삼차방정식의 실근은 많아야 3 개."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "(0, 1), (2, 3), (3, 4) 에서 부호가 바뀌어 실근이 적어도 3 개. 삼차라 많아야 3 개라 **3** 개."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "닫힌구간 [0, 4] 에서 연속인 f(x) 가 f(0) = 1, f(1) = −1, f(2) = 2, f(3) = −2, f(4) = 1 을 만족할 때 f(x) = 0 은 열린구간 (0, 4) 에서 적어도 몇 개의 실근을 가질까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "이웃한 값의 부호를 봐.",
+              "네 번 모두 바뀌어.",
+              "구간마다 하나씩."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "(0, 1), (1, 2), (2, 3), (3, 4) 마다 하나씩 적어도 **4** 개."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "닫힌구간 [1, 3] 에서 연속인 f(x) 의 최댓값이 5, 최솟값이 −2 일 때 f(x) = k 가 [1, 3] 에서 실근을 갖는 정수 k 의 개수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8,
+              "signed": true
+            },
+            "hints": [
+              "최댓값·최솟값을 갖는 점 사이에서 사잇값 정리.",
+              "−2 ≤ k ≤ 5.",
+              "8 개."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "최솟값과 최댓값을 갖는 두 점 사이에서 −2 부터 5 까지 모든 값을 지나 정수 k 는 **8** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **조건으로 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "f(x) = x(x − 2)(x − 4) + k 에 대하여 f(1)f(3) < 0 이 되는 정수 k 의 개수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5,
+              "signed": true
+            },
+            "hints": [
+              "f(1) = 3 + k.",
+              "f(3) = −3 + k.",
+              "−3 < k < 3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(3 + k)(k − 3) < 0 에서 −3 < k < 3 이라 **5** 개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "모든 실수에서 연속인 f(x) 가 {f(x)}² = x² 을 만족하고 f(1) = −1 일 때 f(2) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -2,
+              "signed": true
+            },
+            "hints": [
+              "x > 0 에서 f(x) = x 또는 −x.",
+              "x > 0 에서 f(x) 는 0 이 아니라 부호가 바뀌지 않아.",
+              "f(1) < 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x > 0 에서 f(x) ≠ 0 이고 연속이라 부호가 그대로야. f(1) = −1 이라 x > 0 에서 f(x) = −x, f(2) = **−2**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "방정식 x³ + x − 1 = 0 의 실근의 개수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "x³ 과 x 는 모두 x 가 커지면 커져.",
+              "f(0) = −1 < 0 < f(1) = 1.",
+              "커지기만 하는 함수는 0 을 한 번만 지나."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "x 가 커질수록 x³ + x − 1 도 커지기만 해서 0 을 한 번만 지나고, f(0)f(1) < 0 이라 실근은 **1** 개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **최대·최소**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "닫힌구간 [0, 1] 에서 연속인 f(x), g(x) 가 f(0) = 0, f(1) = 3, g(0) = 2, g(1) = 1 을 만족하고 h(x) = f(x) − g(x) 일 때 h(0)h(1) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -4,
+              "signed": true
+            },
+            "hints": [
+              "h(0) = −2.",
+              "h(1) = 2.",
+              "곱해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "h(0) = −2, h(1) = 2 라 **−4**. 그래서 f(x) = g(x) 인 x 가 (0, 1) 에 있어."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "f(x) = (x² − 1)/(x − 1) (x ≠ 1), f(1) = 2 일 때 닫힌구간 [0, 3] 에서 f(x) 의 최댓값과 최솟값의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5,
+              "signed": true
+            },
+            "hints": [
+              "f(x) = x + 1 이고 연속.",
+              "최댓값 4.",
+              "최솟값 1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "f(x) = x + 1 로 연속이라 최댓값 4, 최솟값 1, 합 **5**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "f(x) = x² − 2ax + 4 의 닫힌구간 [0, 3] 에서의 최솟값이 0 일 때 양수 a 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "꼭짓점 x = a.",
+              "0 < a ≤ 3 이면 최솟값 4 − a².",
+              "a > 3 이면 최솟값 f(3) = 13 − 6a."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "0 < a ≤ 3 이면 4 − a² = 0 에서 a = 2. a > 3 이면 13 − 6a = 0 에서 a = 13/6 인데 3 보다 작아 안 돼. a = **2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "f(x) = x³ − 3x + k 에 대하여 f(−2), f(−1), f(1), f(2) 의 부호만으로 f(x) = 0 이 열린구간 (−2, 2) 에서 세 실근을 가짐을 보일 수 있는 정수 k 의 개수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "f(−2) = k − 2, f(−1) = k + 2, f(1) = k − 2, f(2) = k + 2.",
+              "f(−2) < 0 < f(−1), f(1) < 0 < f(2) 가 필요해.",
+              "−2 < k < 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "f(−2) = f(1) = k − 2 < 0, f(−1) = f(2) = k + 2 > 0 이면 (−2, −1), (−1, 1), (1, 2) 에서 부호가 바뀌어. −2 < k < 2 라 k = −1, 0, 1 로 **3** 개."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "모든 실수에서 연속인 f(x) 가 {f(x)}² = x² + 9 를 만족하고 f(0) = −3 일 때 f(4) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -5,
+              "signed": true
+            },
+            "hints": [
+              "f(x) 는 0 이 되는 일이 없어.",
+              "연속이라 부호가 바뀌지 않아.",
+              "f(0) < 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x² + 9 > 0 이라 f(x) ≠ 0. 부호가 바뀌면 사잇값 정리로 0 을 지나야 하니 f(x) 는 늘 음수. f(4) = −√25 = **−5**."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "f(x) = |x² − 4| 의 닫힌구간 [−1, 3] 에서의 최댓값과 최솟값의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5,
+              "signed": true
+            },
+            "hints": [
+              "x = 2 에서 0.",
+              "x = 0 에서 4, x = −1 에서 3.",
+              "x = 3 에서 5."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "f(2) = 0 이 최솟값이고, f(0) = 4, f(−1) = 3, f(3) = 5 중 가장 큰 5 가 최댓값. 합 **5**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "볼차노의 정리",
+      "md": "사잇값 정리를 처음 정확하게 증명한 사람은 19세기 체코의 볼차노야. 그래서 '볼차노의 정리' 라고도 불러.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "산을 오르내리는 두 날",
+      "md": "아침 6 시에 산 아래서 출발해 저녁에 정상에 닿고, 다음 날 아침 6 시에 같은 길로 내려왔어. 두 날 같은 시각에 같은 곳에 있었던 때가 반드시 있을까? 두 날의 높이를 한 그래프에 그려 생각해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-ct-ivt",
+      "description": "사잇값 정리를 연속 조건 없이 쓰거나 실근이 정확히 하나라고 단정함",
+      "hint": "연속인지 먼저 확인하고, 부호가 바뀌는 구간을 모두 세게 한다."
+    },
+    {
+      "id": "hm-ct-maxmin",
+      "description": "최댓값·최솟값을 구간의 양 끝에서만 찾음",
+      "hint": "꼭짓점처럼 구간 안의 값도 함께 비교하게 한다."
+    }
+  ]
+}

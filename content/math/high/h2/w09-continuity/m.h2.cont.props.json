@@ -1,0 +1,579 @@
+{
+  "id": "m.h2.cont.props",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "change-relation",
+  "title": "연속함수의 성질",
+  "summary": "두 함수 f(x), g(x) 가 x = a 에서 연속이면 cf(x), f(x) ± g(x), f(x)g(x) 도 x = a 에서 연속이고, g(a) ≠ 0 이면 f(x)/g(x) 도 x = a 에서 연속이다. 그래서 다항함수는 모든 실수에서 연속이고, 유리함수는 분모가 0 이 되지 않는 모든 실수에서 연속이며, 무리함수는 정의역에서 연속이다.",
+  "prerequisites": [
+    "m.h2.cont.meaning"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "연속인 함수끼리 **더하고 빼고 곱해도 연속**, 나누면 **분모가 0 인 곳만 빼고** 연속."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "f(x), g(x) 가 x = 2 에서 연속이고 f(2) = 3, g(2) = −1 일 때 $\\displaystyle\\lim_{x\\to 2}$ {f(x) + 2g(x)} 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "연속이라 극한값은 함숫값.",
+            "3 + 2 × (−1)."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "f(x) = 1/(x − 3) 이 불연속인 x 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "분모가 0 이 되는 x."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "f(x) = $\\sqrt{x-2}$ 가 연속인 구간을 [a, ∞) 로 나타낼 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "근호 안이 0 이상.",
+            "x − 2 ≥ 0."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "다항함수는 x 와 상수의 **합과 곱** 으로 만들어져서 어디서나 연속이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "f(x) = (x + 1)/(x² − 5x + 6) 이 불연속인 모든 x 의 값의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "분모 = (x − 2)(x − 3).",
+            "2 + 3."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "f(x), g(x) 가 모든 실수에서 연속일 때 반드시 모든 실수에서 연속인 함수를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "f(x)/g(x)",
+              "1/f(x)",
+              "f(x) − 3g(x)"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "나눗셈은 분모가 0 인 곳이 문제야.",
+            "g(x) = 0 인 x 가 있을 수 있어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-ct-quot"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "다항함수가 모든 실수에서 연속인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "y = x 와 상수함수가 모든 실수에서 연속이라고 했나요?",
+              "연속함수끼리 곱하면 연속이라 xⁿ 과 cxⁿ 이 연속이라고 했나요?",
+              "연속함수끼리 더하면 연속이라 다항함수가 연속이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "끊김 없이 바뀌는 두 양을 더하거나 곱해서 만든 양도 끊김 없이 바뀌어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "두 물탱크의 수위 f(t), g(t) (m) 가 연속이고 f(3) = 5, g(3) = 2 일 때 두 수위의 합의 극한 $\\displaystyle\\lim_{t\\to 3}$ {f(t) + g(t)} 는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "연속이라 함숫값을 넣어."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "물건을 x 개 만들 때 한 개당 평균 비용 C(x) = (x² + 100)/x 는 x = a 에서만 정의되지 않아. a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0,
+            "signed": true
+          },
+          "hints": [
+            "분모가 0 인 곳."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "공장의 시간당 생산량 f(t) 와 불량률 g(t) 가 연속이고 f(2) = 50, g(2) = 0.04 일 때 시간당 불량품 수 f(t)g(t) 의 극한 $\\displaystyle\\lim_{t\\to 2}$ f(t)g(t) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "곱도 연속.",
+            "50 × 0.04."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "분수식은 **분모 = 0 인 실수가 없는지**, 근호는 **근호 안 ≥ 0** 인지 살펴."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "1/(x² + ax + 4) 가 모든 실수에서 연속이 되는 정수 a 의 개수는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "분모가 0 이 되는 실수가 없어야 해.",
+            "판별식 a² − 16 < 0.",
+            "−4 < a < 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9,
+              "misconception": "hm-ct-quot"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "f(x) = (x² − 1)/(x − 1) 이 불연속인 x 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "x = 1 에서 정의되지 않아."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "f(x) = x + a (x < 1), f(x) = 2x (x ≥ 1), g(x) = x − 1 일 때 $\\displaystyle\\lim_{x\\to 1}$ f(x)g(x) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0,
+            "signed": true
+          },
+          "hints": [
+            "g(x) → 0.",
+            "f(x) 는 어느 쪽에서도 유한한 값으로 가."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "f(x) = $\\sqrt{4-x^{2}}$ 가 연속인 구간을 [a, b] 로 나타낼 때 b − a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "4 − x² ≥ 0.",
+            "−2 ≤ x ≤ 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "hm-ct-domain"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "f(x) = x² − 3x + 2 일 때 1/f(x) 가 불연속인 모든 x 의 값의 곱은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "f(x) = (x − 1)(x − 2).",
+            "1 × 2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "불연속인 함수도 **다른 함수와 합성하거나 곱하면** 연속이 될 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "f(x) = x − 1 (x < 2), f(x) = x² − 2 (x ≥ 2), g(x) = x² + ax 일 때 f(x)g(x) 가 x = 2 에서 연속이 되는 상수 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "좌극한 1 × (4 + 2a).",
+            "우극한·함숫값 2 × (4 + 2a).",
+            "4 + 2a = 0."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "f(x) = 1 (x < 1), f(x) = 2 (x ≥ 1), g(x) = x² − 2x + 2 일 때 $\\displaystyle\\lim_{x\\to 1}$ f(g(x)) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "g(x) = (x − 1)² + 1 ≥ 1.",
+            "f(g(x)) 는 늘 2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **분모가 0 이 되는 곳**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "f(x) = (x + 2)/(x² + ax + b) 가 x = 1 과 x = 3 에서만 불연속일 때 a + b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "분모 = (x − 1)(x − 3).",
+              "x² − 4x + 3.",
+              "−4 + 3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "분모가 (x − 1)(x − 3) = x² − 4x + 3 이라 a + b = **−1**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "1/(x² − 2ax + a + 6) 이 모든 실수에서 연속이 되는 정수 a 의 개수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "판별식 < 0.",
+              "a² − a − 6 < 0.",
+              "−2 < a < 3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(a − 3)(a + 2) < 0 에서 a = −1, 0, 1, 2 로 **4** 개."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "f(x) = x² + ax + b 일 때 f(x)/(x² − 1) 을 x = 1 과 x = −1 에서 각각 알맞은 값으로 정해 모든 실수에서 연속인 함수로 만들 수 있어. a − b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "x = ±1 에서 분자도 0.",
+              "f(x) = (x − 1)(x + 1).",
+              "a = 0, b = −1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "분자가 x = 1, −1 에서 0 이라 f(x) = x² − 1. a − b = 0 − (−1) = **1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **불연속을 지우기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "f(x) = 2 (x < 0), f(x) = −1 (x ≥ 0) 일 때 {f(x)}² + kf(x) 가 x = 0 에서 연속이 되는 상수 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -1,
+              "signed": true
+            },
+            "hints": [
+              "좌극한 4 + 2k.",
+              "우극한 1 − k.",
+              "같게 놓아."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "4 + 2k = 1 − k 에서 k = **−1**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "f(x) = x + 1 (x < 1), f(x) = x² − 2x + a (x ≥ 1) 이 모든 실수에서 연속이고 f(x)/(x² + b) 도 모든 실수에서 연속일 때, a + b 의 최솟값은 얼마일까? (단, b 는 정수)",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "x = 1 에서 2 = a − 1.",
+              "x² + b 가 0 이 안 되려면 b > 0.",
+              "가장 작은 정수 b 는 1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a = 3. x² + b = 0 인 실수가 없으려면 b > 0 이라 b 의 최솟값 1. a + b 의 최솟값 **4**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "f(x) = x² − 4x + 3 일 때 1/f(x + k) 가 x = −1 과 x = 1 에서만 불연속인 상수 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "1/f(x) 는 x = 1, 3 에서 불연속.",
+              "x + k = 1, 3.",
+              "−1 + k = 1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "f(x + k) = 0 은 x + k = 1, 3 에서. x = −1, 1 이 되려면 k = **2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **여러 조건**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "f(x) = x² (x ≤ 1), f(x) = ax + b (x > 1) 이 모든 실수에서 연속이고 f(3) = 7 일 때 ab 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -6,
+              "signed": true
+            },
+            "hints": [
+              "x = 1 에서 a + b = 1.",
+              "3a + b = 7.",
+              "a = 3, b = −2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a + b = 1, 3a + b = 7 에서 a = 3, b = −2. ab = **−6**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "f(x) = (x³ + ax)/(x − 2) (x ≠ 2) 가 x = 2 에서 함숫값을 알맞게 정하면 연속이 돼. 그때의 f(2) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8,
+              "signed": true
+            },
+            "hints": [
+              "8 + 2a = 0 이라 a = −4.",
+              "x(x² − 4)/(x − 2) = x(x + 2).",
+              "2 × 4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a = −4 이고 x(x + 2) → **8**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "f(x) = 1/(x² − 4) 일 때 f(x − 1) 이 불연속인 모든 x 의 값의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "(x − 1)² = 4.",
+              "x − 1 = ±2.",
+              "x = 3, −1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x − 1 = ±2 에서 x = 3, −1. 합 **2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "연속함수의 이름",
+      "md": "다항함수, 유리함수, 무리함수, 지수함수, 로그함수, 삼각함수는 정의된 곳에서 모두 연속이야. 그래서 이 함수들의 극한은 대개 값을 넣어 바로 구할 수 있어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "나눗셈의 함정",
+      "md": "f(x) 와 g(x) 가 모두 연속인데 f(x)/g(x) 가 끊기는 예를 만들어 봐. 어떤 x 에서 끊길까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-ct-quot",
+      "description": "몫의 연속에서 분모가 0 이 되는 점을 빠뜨림",
+      "hint": "분모 = 0 의 해가 있는지 판별식으로 확인하게 한다."
+    },
+    {
+      "id": "hm-ct-domain",
+      "description": "근호 안이 0 이상인 범위를 한쪽만 잡음",
+      "hint": "근호 안의 부등식을 끝까지 풀어 범위를 그려 보게 한다."
+    }
+  ]
+}
