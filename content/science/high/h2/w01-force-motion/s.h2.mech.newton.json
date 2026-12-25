@@ -1,0 +1,1285 @@
+{
+  "id": "s.h2.mech.newton",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "motion-energy",
+  "title": "뉴턴 운동 법칙과 가속도",
+  "summary": "알짜힘이 0이 아니면 물체는 알짜힘 방향으로 가속돼. 가속도는 알짜힘에 비례하고 질량에 반비례해서, 가속도 = 알짜힘 ÷ 질량(알짜힘 = 질량 × 가속도)이야. 함께 움직이는 여러 물체는 전체 질량으로 계산하고, 무게는 질량 × 중력 가속도로 구해.",
+  "prerequisites": [
+    "s.h2.mech.equilibrium",
+    "s.h1.mech.gravity"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**가속도의 법칙**: 1초 동안 속도가 변하는 정도를 **가속도**(단위 m/s²)라고 해. 수레를 밀어 보면\n\n- 같은 수레를 **2배 힘**으로 밀면 가속도가 **2배**\n- 같은 힘으로 **질량이 2배**인 수레를 밀면 가속도가 **절반**\n\n이 돼. 힘이 사라지면 가속도도 0이 되어 그때 속도 그대로 움직여. 힘은 속도를 만드는 게 아니라 **속도를 바꿔**."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "수레 밀기. 힘이 2배가 되면 가속도가 2배가 되고, 같은 힘으로 질량이 2배인 수레를 밀면 가속도가 절반이 된다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 254,
+                "x2": 440,
+                "y2": 254,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 170,
+                "w": 120,
+                "h": 60,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 195,
+                "cy": 240,
+                "r": 14,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 265,
+                "cy": 240,
+                "r": 14,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 110,
+                "w": 120,
+                "h": 60,
+                "fill": "sand",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 90,
+                "y1": 200,
+                "x2": 168,
+                "y2": 200,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end",
+                "frames": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 175,
+                "text": "힘",
+                "size": 19,
+                "frames": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 190,
+                "x2": 168,
+                "y2": 190,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 212,
+                "x2": 168,
+                "y2": 212,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 165,
+                "text": "힘 2배",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 80,
+                "text": "가속도 1배",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 80,
+                "text": "가속도 2배",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 80,
+                "text": "가속도 절반",
+                "size": 20,
+                "bold": true,
+                "frames": [
+                  2
+                ]
+              }
+            ],
+            "frames": [
+              "기본",
+              "힘 2배",
+              "질량 2배"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "같은 힘으로 밀 때 질량이 큰 수레의 가속도는 질량이 작은 수레와 비교해 어떨까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "크다",
+              "같다",
+              "작다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "질량이 크면 속도를 바꾸기 어려워."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "nw-mass-accel"
+            },
+            {
+              "value": 1,
+              "misconception": "nw-mass-accel"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "질량 2 kg인 물체에 알짜힘 10 N이 작용하면 가속도는 몇 m/s²일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "가속도 = 알짜힘 ÷ 질량",
+            "10 ÷ 2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20,
+              "misconception": "nw-mass-accel"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "얼음판에서 밀어 준 퍽이 손을 떠난 뒤 미끄러지는 동안 운동 방향으로 작용하는 힘은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "없다",
+              "미는 힘이 계속 작용한다",
+              "점점 커지는 힘이 작용한다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "손이 퍽에서 떨어졌어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "nw-force-velocity"
+            },
+            {
+              "value": 2,
+              "misconception": "nw-force-velocity"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**알짜힘 = 질량 × 가속도**: 가속도는 알짜힘에 비례하고 질량에 반비례해. 식으로 쓰면\n\n알짜힘 (N) = 질량 (kg) × 가속도 (m/s²)\n\n이야. 1 N은 질량 1 kg인 물체를 1 m/s²으로 가속하는 힘이야. 여러 힘이 작용하면 반드시 **알짜힘**을 먼저 구해. 지구가 물체를 당기는 힘인 **무게**는 질량 × 중력 가속도(9.8 m/s²)로 구하고, 단위는 kg이 아니라 N이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "가속도와 알짜힘 그래프. 질량 1킬로그램 직선이 2킬로그램 직선보다 가파르다. 같은 힘에서 질량이 작을수록 가속도가 크다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 250,
+                "x2": 70,
+                "y2": 30,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 250,
+                "x2": 330,
+                "y2": 50,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 250,
+                "x2": 430,
+                "y2": 110,
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 45,
+                "text": "1 kg",
+                "size": 19,
+                "color": "heat",
+                "anchor": "start"
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 135,
+                "text": "2 kg",
+                "size": 19,
+                "color": "blue"
+              },
+              {
+                "kind": "text",
+                "x": 440,
+                "y": 280,
+                "text": "알짜힘",
+                "size": 19,
+                "anchor": "end"
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 25,
+                "text": "가속도",
+                "size": 19,
+                "anchor": "start"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "질량 4 kg인 물체가 3 m/s²으로 가속되고 있다면 물체에 작용하는 알짜힘은 몇 N일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "알짜힘 = 질량 × 가속도",
+            "4 × 3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 7,
+              "misconception": "nw-formula"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "질량 5 kg인 물체를 오른쪽으로 30 N, 왼쪽으로 10 N의 힘으로 당기면 가속도는 몇 m/s²일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "먼저 알짜힘을 구해.",
+            "(30 − 10) ÷ 5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "nw-net"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "같은 힘으로 밀었을 때 빈 수레가 짐을 실은 수레보다 빨리 속력이 붙는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "질량이 작으면 가속도가 크다고 썼나요?",
+              "가속도 = 알짜힘 ÷ 질량을 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 용수철저울로 수레 당기기**: 마찰이 작은 책상 위 수레를 용수철저울 눈금이 4 N으로 일정하게 유지되도록 당기고, 수레에 벽돌을 실어 질량만 바꿔 가속도를 쟀어(가상 자료)."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "같은 힘으로 당긴 수레",
+            "headers": [
+              "수레 질량 (kg)",
+              "가속도 (m/s²)"
+            ],
+            "rows": [
+              [
+                "1",
+                "4"
+              ],
+              [
+                "2",
+                "2"
+              ],
+              [
+                "4",
+                "1"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "용수철저울로 수레 당기기. 책상 위 수레를 용수철저울로 4뉴턴의 일정한 힘으로 당기고, 수레가 오른쪽으로 가속한다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 150,
+                "w": 400,
+                "h": 20,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 120,
+                "y": 110,
+                "w": 90,
+                "h": 40,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 210,
+                "y1": 130,
+                "x2": 270,
+                "y2": 130,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 270,
+                "y": 118,
+                "w": 90,
+                "h": 24,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 360,
+                "y1": 130,
+                "x2": 400,
+                "y2": 130,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 315,
+                "y": 95,
+                "text": "용수철저울 4 N",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 165,
+                "y": 90,
+                "text": "수레",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 230,
+                "y1": 200,
+                "x2": 330,
+                "y2": 200,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 280,
+                "y": 230,
+                "text": "가속",
+                "size": 19,
+                "color": "blue"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 같은 힘으로 당길 때 수레의 질량이 2배가 되면 가속도는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "2배가 된다",
+              "절반이 된다",
+              "변하지 않는다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "1 kg → 2 kg일 때 가속도를 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "nw-mass-accel"
+            },
+            {
+              "value": 2,
+              "misconception": "nw-mass-accel"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표에서 질량 1 kg인 수레가 4 m/s²으로 가속되었다면 수레를 당긴 알짜힘은 몇 N일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "알짜힘 = 질량 × 가속도"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.25,
+              "misconception": "nw-formula"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "질량 60 kg인 사람의 무게로 알맞은 것은? (중력 가속도 9.8 m/s²)",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "60 N",
+              "60 kg",
+              "588 N"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "무게 = 질량 × 중력 가속도"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "nw-weight-mass"
+            },
+            {
+              "value": 1,
+              "misconception": "nw-weight-mass"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 붙어서 함께 움직이는 물체**: 두 상자를 붙여 밀면 둘은 같은 가속도로 움직여. 이럴 때는 두 상자를 **한 덩어리**로 보고 전체 질량으로 가속도를 구한 다음, 상자 하나하나에 작용하는 알짜힘을 그 질량 × 가속도로 구하면 돼."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "붙어 있는 두 상자. 3킬로그램 상자와 2킬로그램 상자를 20뉴턴으로 민다. 두 상자를 5킬로그램 한 덩어리로 본다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 230,
+                "x2": 440,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 150,
+                "y": 160,
+                "w": 90,
+                "h": 70,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 240,
+                "y": 170,
+                "w": 60,
+                "h": 60,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 195,
+                "y": 195,
+                "text": "3 kg",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 270,
+                "y": 200,
+                "text": "2 kg",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 195,
+                "x2": 148,
+                "y2": 195,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 170,
+                "text": "20 N",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 280,
+                "text": "두 상자를 한 덩어리 5 kg으로 보자",
+                "size": 19,
+                "color": "ink-soft"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "질량 3 kg과 2 kg인 두 상자를 붙여 놓고 3 kg 상자 쪽에서 20 N으로 밀었어. 마찰이 없을 때 두 상자의 가속도는 몇 m/s²일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "한 덩어리 5 kg",
+            "20 ÷ 5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "nw-system"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "질량 3 kg과 2 kg인 두 상자를 붙여 놓고 3 kg 상자를 20 N으로 밀었더니 함께 4 m/s²으로 가속되었어. 앞쪽 2 kg 상자가 받는 알짜힘은 몇 N일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "2 kg 상자만 보자.",
+            "2 × 4"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20,
+              "misconception": "nw-system"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "질량 10 kg인 상자를 50 N으로 끌었는데 마찰력이 20 N이었어. 상자의 가속도는 몇 m/s²일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "마찰력은 반대 방향이야.",
+            "(50 − 20) ÷ 10"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "nw-net"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "정지해 있던 질량 1000 kg인 자동차에 알짜힘 2000 N이 작용하면 5초 뒤 속력은 몇 m/s일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "가속도 2000 ÷ 1000 = 2",
+            "1초마다 2 m/s씩 빨라져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "nw-force-velocity"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "달리던 자동차가 브레이크를 밟아 속력이 줄어드는 동안 알짜힘의 방향은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "운동 방향과 반대",
+              "운동 방향",
+              "알짜힘이 0"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "속도가 줄어드는 쪽으로 가속돼."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "nw-force-velocity"
+            },
+            {
+              "value": 2,
+              "misconception": "nw-force-velocity"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "빈 페트병 수레와 고무줄로 '질량이 커지면 가속도가 작아지는지' 알아보는 실험을 설계해 봐. 같게 할 것과 바꿀 것을 나눠 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "당기는 힘을 같게 하는 방법을 썼나요?",
+              "질량만 바꾸고 가속도를 비교하는 방법을 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "무게를 느끼기 어려운 우주 정거장에서 우주인의 질량을 잴 방법을 상상해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "힘과 가속도로 질량을 구하는 생각을 넣었나요?",
+              "저울을 그대로 쓸 수 없는 까닭을 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 엘리베이터가 위로 가속할 때 몸이 무겁게 느껴지는 까닭도 운동 법칙으로 설명돼. 체중계가 사람을 떠받치는 힘에서 무게를 뺀 알짜힘이 위쪽 가속도를 만들어야 하니까, 떠받치는 힘이 무게보다 커져. 일정한 속력으로 움직일 때는 알짜힘이 0이라 멈춰 있을 때와 눈금이 같아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "엘리베이터 속 체중계. 엘리베이터가 위로 가속하는 동안 사람이 체중계 위에 서 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 30,
+                "w": 140,
+                "h": 250,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 190,
+                "y": 90,
+                "w": 100,
+                "h": 150,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 130,
+                "r": 15,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 230,
+                "y": 145,
+                "w": 20,
+                "h": 55,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 212,
+                "y": 200,
+                "w": 56,
+                "h": 10,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 350,
+                "y1": 210,
+                "x2": 350,
+                "y2": 110,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 160,
+                "text": "위로 가속",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 265,
+                "text": "체중계",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "질량 50 kg인 사람이 2 m/s²으로 위로 가속되는 엘리베이터 안 체중계 위에 서 있어. 체중계가 사람을 떠받치는 힘은 몇 N일까? (중력 가속도 10 m/s²)",
+          "answer": {
+            "kind": "number",
+            "value": 600
+          },
+          "hints": [
+            "떠받치는 힘 − 무게 = 질량 × 가속도",
+            "50 × (10 + 2)"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 500,
+              "misconception": "nw-weight-mass"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "엘리베이터가 일정한 속력으로 올라가는 동안 체중계 눈금은 멈춰 있을 때와 비교해 어떨까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "더 크다",
+              "같다",
+              "더 작다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "속도가 일정하면 알짜힘은?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "nw-force-velocity"
+            },
+            {
+              "value": 2,
+              "misconception": "nw-force-velocity"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "운동 법칙을 정리한 뉴턴",
+      "md": "아이작 뉴턴은 1642년(지금 쓰는 달력으로는 1643년) 영국에서 태어났어. 1687년 펴낸 책 『프린키피아』에서 관성 법칙, 가속도 법칙, 작용 반작용 법칙을 정리하고, 같은 법칙으로 땅 위에서 떨어지는 물체와 달의 운동을 함께 설명했어. 힘의 단위 N(뉴턴)은 그의 이름에서 따왔어.",
+      "sources": [
+        "https://www.britannica.com/biography/Isaac-Newton"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "자동차 안전 시험 연구원",
+      "md": "자동차 안전 시험 연구원은 사람 몸을 본뜬 인형(더미)을 태운 차를 벽에 부딪쳐, 몸에 생기는 가속도와 힘을 센서로 재. 같은 충돌에서도 몸의 속도가 천천히 줄어들수록 받는 힘이 작아지기 때문에, 안전띠와 에어백, 차체 구조를 바꿔 가며 몸이 받는 힘을 줄이는 방법을 찾아.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "nw-mass-accel",
+      "description": "질량이 클수록 가속도가 크다고 생각하거나 질량을 곱함",
+      "hint": "같은 힘에서 질량이 2배면 가속도가 절반인 표를 보게 한다."
+    },
+    {
+      "id": "nw-force-velocity",
+      "description": "힘이 속도를 만든다고 생각해 운동 방향에 늘 힘이 있다고 봄",
+      "hint": "힘이 사라진 퍽이 같은 속도로 미끄러지는 장면으로 힘은 속도를 바꾼다는 것을 확인하게 한다."
+    },
+    {
+      "id": "nw-formula",
+      "description": "알짜힘 = 질량 × 가속도를 더하기나 나누기로 잘못 씀",
+      "hint": "단위(N = kg·m/s²)를 따라 식을 세우게 한다."
+    },
+    {
+      "id": "nw-net",
+      "description": "여러 힘 가운데 한 힘만 써서 가속도를 구함",
+      "hint": "먼저 알짜힘을 구한 뒤 질량으로 나누게 한다."
+    },
+    {
+      "id": "nw-weight-mass",
+      "description": "질량과 무게를 같은 것으로 보거나 무게 단위를 kg으로 씀",
+      "hint": "무게 = 질량 × 중력 가속도, 단위 N이라는 것을 확인하게 한다."
+    },
+    {
+      "id": "nw-system",
+      "description": "함께 움직이는 여러 물체를 계산할 때 전체 질량을 쓰지 않음",
+      "hint": "붙어 움직이는 물체를 한 덩어리로 보고 전체 질량으로 가속도를 구하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **가속도 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "질량 8 kg인 물체에 알짜힘 24 N이 작용하면 가속도는 몇 m/s²일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "가속도 = 알짜힘 ÷ 질량",
+              "24 ÷ 8",
+              "단위 m/s²"
+            ],
+            "solution": "24 ÷ 8 = **3** m/s²이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "질량 0.5 kg인 공을 6 m/s²으로 가속하려면 알짜힘이 몇 N 필요할까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "알짜힘 = 질량 × 가속도",
+              "0.5 × 6",
+              "단위 N"
+            ],
+            "solution": "0.5 × 6 = **3** N이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "1 N과 같은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "1 kg·m/s",
+                "1 kg",
+                "1 kg·m/s²"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "N = kg × m/s²",
+              "질량 × 가속도",
+              "1 kg·m/s²"
+            ],
+            "solution": "**1 kg·m/s²**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **알짜힘 먼저**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "질량 2 kg인 물체에 동쪽으로 9 N, 서쪽으로 3 N의 힘이 작용하면 가속도는 몇 m/s²일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "알짜힘 9 − 3 = 6",
+              "6 ÷ 2",
+              "방향은 동쪽"
+            ],
+            "solution": "6 ÷ 2 = **3** m/s²이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "같은 알짜힘으로 질량 3 kg인 수레가 6 m/s²으로 가속되었다면 질량 9 kg인 수레의 가속도는 몇 m/s²일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "알짜힘 3 × 6 = 18",
+              "18 ÷ 9",
+              "질량 3배면 가속도 1/3"
+            ],
+            "solution": "18 ÷ 9 = **2** m/s²이야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "지구에서 질량 6 kg인 물체를 달에 가져가면 어떻게 될까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "질량은 6 kg 그대로이고 무게는 줄어든다",
+                "질량과 무게가 모두 줄어든다",
+                "질량은 줄고 무게는 그대로다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "질량은 물질의 양",
+              "무게는 중력의 크기",
+              "달의 중력은 작아"
+            ],
+            "solution": "**질량은 그대로, 무게는 줄어**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **연결된 물체와 시간**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "마찰 없는 수평 책상 위 질량 3 kg 수레를 도르래에 걸친 줄로 질량 1 kg 추와 이어 놓았어. 추가 떨어지며 둘이 함께 움직일 때 가속도는 몇 m/s²일까? (중력 가속도 10 m/s²)",
+            "answer": {
+              "kind": "number",
+              "value": 2.5
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "추의 무게 1 × 10 = 10 N",
+              "함께 움직이는 질량 4 kg",
+              "10 ÷ 4"
+            ],
+            "solution": "10 ÷ 4 = **2.5** m/s²이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "정지해 있던 질량 2 kg인 물체에 알짜힘 8 N이 3초 동안 작용했다가 사라졌어. 힘이 사라진 뒤 물체의 속력은 몇 m/s일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "가속도 8 ÷ 2 = 4",
+              "3초 동안 4 × 3",
+              "힘이 사라지면 그 속력 유지"
+            ],
+            "solution": "4 × 3 = **12** m/s야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "로켓이 같은 크기의 추진력으로 연료를 태우며 날아갈 때 가속도가 점점 커지는 주된 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "중력이 점점 커지기 때문",
+                "연료를 써서 로켓의 질량이 줄어들기 때문",
+                "추진력이 0이 되기 때문"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "가속도 = 알짜힘 ÷ 질량",
+              "연료가 줄어든다",
+              "질량 감소"
+            ],
+            "solution": "**연료를 써서 질량이 줄어들기 때문**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
