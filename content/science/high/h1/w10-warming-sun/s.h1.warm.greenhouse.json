@@ -1,0 +1,1541 @@
+{
+  "id": "s.h1.warm.greenhouse",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h1",
+  "domain": "earth-space",
+  "title": "온실 효과와 지구 온난화",
+  "summary": "지구는 태양 복사 에너지를 흡수한 만큼 지구 복사 에너지로 내보내 평균 기온이 일정하게 유지되는데, 이를 복사 평형이라고 해. 대기 속 이산화 탄소, 메테인, 수증기 같은 온실 기체는 지표가 내보내는 적외선을 흡수했다가 다시 지표 쪽으로 내보내 지구를 따뜻하게 하는데, 이것이 온실 효과야. 화석 연료 사용과 삼림 파괴로 온실 기체가 늘어 온실 효과가 강해지면서 지구의 평균 기온이 오르는 것을 지구 온난화라고 해. 지구 온난화는 해수면 상승, 극한 기상, 생태계 변화를 일으켜.",
+  "prerequisites": [
+    "s.h1.eco.balance",
+    "s.m3.weather.atmos"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**온실 효과**: 태양 복사 에너지는 대부분 대기를 통과해 지표를 데워. 데워진 지표는 적외선 형태로 에너지를 내보내는데, 대기 속 **온실 기체**(이산화 탄소, 메테인, 수증기, 산화 이질소 등)가 이 적외선을 흡수했다가 다시 지표 쪽으로 내보내. 그래서 지구는 대기가 없을 때보다 따뜻해. 대기가 없다면 지구 평균 기온은 약 −18 °C였을 것으로 계산되지만, 온실 효과 덕분에 실제로는 약 15 °C야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "온실 효과. 태양에서 온 빛이 대기를 지나 지표에 닿고, 지표에서 나온 복사가 대기 속 온실 기체에 흡수되었다가 다시 지표 쪽으로 돌아온다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 230,
+                "w": 480,
+                "h": 70,
+                "fill": "soil",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 90,
+                "w": 480,
+                "h": 140,
+                "fill": "air",
+                "stroke": "none"
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 110,
+                "text": "대기",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 50,
+                "cy": 40,
+                "r": 26,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 75,
+                "y1": 55,
+                "x2": 170,
+                "y2": 228,
+                "stroke": "light",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 95,
+                "y": 150,
+                "text": "태양 복사",
+                "size": 19,
+                "anchor": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 200,
+                "y1": 228,
+                "x2": 250,
+                "y2": 120,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 250,
+                "y1": 120,
+                "x2": 290,
+                "y2": 228,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end",
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 320,
+                "y": 155,
+                "text": "흡수한 뒤",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "text",
+                "x": 320,
+                "y": 180,
+                "text": "다시 지표로",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "circle",
+                "cx": 250,
+                "cy": 110,
+                "r": 7,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 130,
+                "r": 7,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 125,
+                "r": 7,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 115,
+                "r": 7,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 150,
+                "cy": 135,
+                "r": 7,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "온실 기체: 이산화 탄소, 메테인, 수증기",
+                "size": 19,
+                "bold": true,
+                "color": "white"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "지표에서 방출되는 적외선을 흡수했다가 다시 방출해 지구를 따뜻하게 하는 기체는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "온실 기체",
+              "질소",
+              "산소"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "대기의 대부분인 질소와 산소는 적외선을 거의 흡수하지 않아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "gw-gas"
+            },
+            {
+              "value": 2,
+              "misconception": "gw-gas"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "온실 효과에 대한 설명으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "사람이 만든 해로운 현상일 뿐이다",
+              "지구를 생물이 살기 알맞은 온도로 유지하는 자연스러운 현상이다",
+              "지구를 차갑게 만드는 현상이다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "온실 효과가 없다면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "gw-bad"
+            },
+            {
+              "value": 2,
+              "misconception": "gw-bad"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "다음 가운데 온실 기체가 아닌 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "메테인",
+              "이산화 탄소",
+              "질소"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "대기의 약 78 %를 차지하는 기체"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "gw-gas"
+            },
+            {
+              "value": 1,
+              "misconception": "gw-gas"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**복사 평형과 지구 온난화**: 지구는 흡수한 태양 복사 에너지만큼 지구 복사 에너지를 우주로 내보내 평균 기온이 일정하게 유지돼. 이것을 **복사 평형**이라고 해. 그런데 화석 연료를 태우고 숲을 없애면 대기 속 온실 기체가 늘어. 그러면 지표로 되돌아오는 에너지가 많아져 **더 높은 온도에서** 새로운 복사 평형을 이루게 돼. 이렇게 온실 효과가 강해져 지구의 평균 기온이 오르는 현상이 **지구 온난화**야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "지구의 복사 평형. 지구에 들어오는 태양 복사 에너지를 100으로 볼 때 30은 반사되고 70은 흡수되며, 지구는 흡수한 70만큼 다시 우주로 방출한다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 220,
+                "w": 480,
+                "h": 80,
+                "fill": "water",
+                "stroke": "none"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "지구",
+                "size": 20,
+                "bold": true,
+                "color": "white"
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 20,
+                "x2": 60,
+                "y2": 210,
+                "stroke": "light",
+                "width": 6,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 40,
+                "text": "들어옴 100",
+                "size": 19,
+                "bold": true,
+                "anchor": "start"
+              },
+              {
+                "kind": "line",
+                "x1": 190,
+                "y1": 210,
+                "x2": 190,
+                "y2": 30,
+                "stroke": "sky",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 60,
+                "text": "반사 30",
+                "size": 19,
+                "bold": true,
+                "anchor": "start"
+              },
+              {
+                "kind": "line",
+                "x1": 290,
+                "y1": 20,
+                "x2": 290,
+                "y2": 210,
+                "stroke": "heat",
+                "width": 5,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 120,
+                "text": "흡수 70",
+                "size": 19,
+                "bold": true,
+                "anchor": "start"
+              },
+              {
+                "kind": "line",
+                "x1": 380,
+                "y1": 210,
+                "x2": 380,
+                "y2": 30,
+                "stroke": "heat",
+                "width": 5,
+                "arrow": "end",
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 120,
+                "text": "방출 70",
+                "size": 19,
+                "bold": true,
+                "anchor": "start"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "지구의 평균 기온이 일정하게 유지되는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "흡수하는 태양 복사 에너지와 방출하는 지구 복사 에너지의 양이 같아서",
+              "지구가 태양 복사 에너지를 흡수하지 않아서",
+              "지구가 에너지를 방출하지 않아서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "들어온 만큼 나간다면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "gw-balance"
+            },
+            {
+              "value": 2,
+              "misconception": "gw-balance"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "지구 온난화의 주된 원인으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "태양이 갑자기 사라진 것",
+              "화석 연료 사용 등으로 온실 기체가 늘어 온실 효과가 강해진 것",
+              "대기 중 산소가 늘어난 것"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "늘어난 기체가 무엇인지"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "gw-cause"
+            },
+            {
+              "value": 2,
+              "misconception": "gw-cause"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "온실 기체가 늘어나면 지구의 평균 기온이 오르는 까닭을 복사 평형으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "지표로 되돌아오는 에너지가 늘어난다고 썼나요?",
+              "더 높은 온도에서 다시 평형을 이룬다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 대기 중 이산화 탄소 농도의 변화**: 하와이 마우나로아 관측소에서 잰 대기 중 이산화 탄소 농도를 20년 간격으로 정리했어(어림한 값). 산업 혁명 이전에는 약 280 ppm이었다고 알려져 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "대기 중 이산화 탄소 농도 (ppm, 어림한 값)",
+            "headers": [
+              "해",
+              "농도"
+            ],
+            "rows": [
+              [
+                "1960",
+                "317"
+              ],
+              [
+                "1980",
+                "339"
+              ],
+              [
+                "2000",
+                "370"
+              ],
+              [
+                "2020",
+                "414"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "이산화 탄소 농도 그래프. 1960년 317, 1980년 339, 2000년 370, 2020년 414 ppm으로 점점 가파르게 오른다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 250,
+                "x2": 450,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 250,
+                "x2": 70,
+                "y2": 30,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 75,
+                "y": 25,
+                "text": "이산화 탄소 농도 (ppm)",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "line",
+                "x1": 90,
+                "y1": 222.8,
+                "x2": 200,
+                "y2": 187.6,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 200,
+                "y1": 187.6,
+                "x2": 310,
+                "y2": 138.0,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 310,
+                "y1": 138.0,
+                "x2": 420,
+                "y2": 67.6,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 90,
+                "cy": 222.8,
+                "r": 6,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 187.6,
+                "r": 6,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 310,
+                "cy": 138.0,
+                "r": 6,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 420,
+                "cy": 67.6,
+                "r": 6,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 275,
+                "text": "1960",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 275,
+                "text": "1980",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 310,
+                "y": 275,
+                "text": "2000",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 275,
+                "text": "2020",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 208.8,
+                "text": "317",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 173.6,
+                "text": "339",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 310,
+                "y": 124.0,
+                "text": "370",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 53.599999999999994,
+                "text": "414",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "표에서 1960년의 317 ppm이 2020년에 414 ppm이 되었다면 60년 동안 몇 ppm 늘었을까?",
+          "answer": {
+            "kind": "number",
+            "value": 97
+          },
+          "hints": [
+            "414 − 317"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 731,
+              "misconception": "gw-graph"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "산업 혁명 이전 약 280 ppm이던 이산화 탄소 농도가 420 ppm이 되었다면 몇 % 늘었을까?",
+          "answer": {
+            "kind": "number",
+            "value": 50
+          },
+          "hints": [
+            "늘어난 양 140 ppm",
+            "140 ÷ 280 × 100"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 140,
+              "misconception": "gw-rate"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "표에서 20년마다 늘어난 양을 비교하면 어떤 경향이 보일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "늘어나는 양이 점점 작아진다",
+              "늘어나는 양이 일정하다",
+              "늘어나는 양이 점점 커진다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "22, 31, 44 ppm"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "gw-graph"
+            },
+            {
+              "value": 1,
+              "misconception": "gw-graph"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 지구 온난화의 영향**: 기온이 오르면 바닷물이 데워져 부피가 늘고(열팽창) 육지의 빙하가 녹아 **해수면이 높아져**. 폭염, 가뭄, 집중 호우 같은 **극한 기상**이 잦아지고, 생물의 분포와 개화 시기가 바뀌며, 농작물 재배지도 달라져. 해수면이 오르면 낮은 해안 지역과 섬나라가 물에 잠길 위험이 커져."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "해수면 상승. 해안 마을 옆 바다의 높이가 지금, 해수면 상승, 더 높이 상승 순서로 올라온다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 0,
+                "w": 480,
+                "h": 300,
+                "fill": "sky",
+                "stroke": "none"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    0,
+                    160
+                  ],
+                  [
+                    140,
+                    160
+                  ],
+                  [
+                    220,
+                    120
+                  ],
+                  [
+                    300,
+                    120
+                  ],
+                  [
+                    300,
+                    300
+                  ],
+                  [
+                    0,
+                    300
+                  ]
+                ],
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 200,
+                "w": 180,
+                "h": 100,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 188,
+                "text": "지금",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 180,
+                "w": 180,
+                "h": 120,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 168,
+                "text": "해수면 상승",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 160,
+                "w": 180,
+                "h": 140,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 148,
+                "text": "더 높이 상승",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 140,
+                "text": "해안 마을",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 100,
+                "y": 165,
+                "w": 40,
+                "h": 30,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    95,
+                    165
+                  ],
+                  [
+                    120,
+                    148
+                  ],
+                  [
+                    145,
+                    165
+                  ]
+                ],
+                "fill": "heat",
+                "stroke": "ink"
+              }
+            ],
+            "frames": [
+              "지금",
+              "해수면 상승",
+              "더 높이 상승"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "지구 온난화로 해수면이 높아지는 까닭으로 알맞은 것을 모두 담은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "바닷물의 열팽창과 육지 빙하의 융해",
+              "바닷물의 증발 증가",
+              "바다 얼음의 증가"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "바닷물의 부피와 더해지는 물"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "gw-sea"
+            },
+            {
+              "value": 2,
+              "misconception": "gw-sea"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "바다에 떠 있는 얼음보다 육지의 빙하가 녹는 것이 해수면 상승에 더 큰 영향을 주는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "바다 얼음은 녹지 않아서",
+              "육지의 빙하는 녹으면 바다로 새 물이 더해져서",
+              "육지 빙하는 더 차가워서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "이미 바다에 떠 있는 얼음은?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "gw-sea"
+            },
+            {
+              "value": 2,
+              "misconception": "gw-sea"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "지구에 들어오는 태양 복사 에너지를 100으로 볼 때 지구가 30을 반사한다면 흡수하는 양은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 70
+          },
+          "hints": [
+            "들어온 양 − 반사한 양"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 30,
+              "misconception": "gw-balance"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "지구에 들어오는 태양 복사 에너지를 100으로 볼 때 지구가 70을 흡수하고 복사 평형 상태라면 지구가 우주로 방출하는 지구 복사 에너지는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 70
+          },
+          "hints": [
+            "흡수한 만큼 방출"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 100,
+              "misconception": "gw-balance"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "지구 온난화를 줄이기 위한 방법으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "화석 연료 사용을 늘린다",
+              "숲을 개간해 농지로 만든다",
+              "재생에너지를 늘리고 숲을 보호한다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "온실 기체를 줄이는 방법"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "gw-cause"
+            },
+            {
+              "value": 1,
+              "misconception": "gw-cause"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "우리 학교에서 온실 기체 배출을 줄일 수 있는 방법을 세 가지 정하고, 효과를 확인할 방법도 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "에너지·교통·쓰레기 가운데 여러 분야를 생각했나요?",
+              "효과를 수치로 확인할 방법을 넣었나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "해수면이 높아질 때를 대비해 해안 도시가 할 수 있는 일을 시민 안내문으로 만들어 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "줄이는 대책과 적응하는 대책을 함께 넣었나요?",
+              "누구나 이해할 수 있게 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 지구 온난화에 대처하는 방법은 두 가지야. 온실 기체 배출을 줄이는 **완화**(재생에너지, 에너지 효율 향상, 숲 보호)와 이미 일어나는 변화에 대비하는 **적응**(방파제, 더위에 강한 작물, 폭염 대책)이야. 2015년 파리 협정에서 세계 여러 나라는 지구 평균 기온 상승을 산업화 이전보다 2 °C보다 훨씬 낮게, 가능하면 1.5 °C 이내로 억제하도록 노력하기로 했어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "완화와 적응. 왼쪽에는 태양 전지판과 나무, 오른쪽에는 바닷가의 방파제가 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 230,
+                "w": 480,
+                "h": 70,
+                "fill": "leaf",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 150,
+                "w": 90,
+                "h": 50,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 85,
+                "y1": 200,
+                "x2": 85,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 160,
+                "y": 170,
+                "w": 8,
+                "h": 60,
+                "fill": "soil",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 164,
+                "cy": 160,
+                "r": 22,
+                "fill": "plant",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 270,
+                "text": "완화: 배출 줄이기",
+                "size": 19,
+                "bold": true,
+                "color": "white"
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 200,
+                "w": 180,
+                "h": 30,
+                "fill": "water",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 170,
+                "w": 20,
+                "h": 60,
+                "fill": "rock",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 270,
+                "text": "적응: 방파제",
+                "size": 19,
+                "bold": true,
+                "color": "white"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "이미 일어나는 기후 변화에 대비하는 '적응' 대책은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "더위에 강한 작물을 개발한다",
+              "화석 연료 사용을 줄인다",
+              "재생에너지를 늘린다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "줄이기와 대비하기"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "gw-adapt"
+            },
+            {
+              "value": 2,
+              "misconception": "gw-adapt"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "파리 협정에서 세계 여러 나라가 정한 목표로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "지구 평균 기온을 10 °C 낮추기",
+              "지구 평균 기온 상승을 2 °C보다 훨씬 낮게, 가능하면 1.5 °C 이내로 억제",
+              "온실 효과를 완전히 없애기"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "기온 상승 억제"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "gw-adapt"
+            },
+            {
+              "value": 2,
+              "misconception": "gw-bad"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "apply",
+      "type": "story",
+      "title": "킬링 곡선",
+      "md": "미국의 과학자 찰스 데이비드 킬링은 1958년부터 하와이 마우나로아에서 대기 중 이산화 탄소 농도를 꾸준히 쟀어. 그 기록을 그래프로 그리면 해마다 오르내리면서도 전체적으로 계속 올라가는 톱니 모양이 나타나는데, 이를 킬링 곡선이라고 불러. 톱니가 생기는 까닭은 북반구 식물이 여름에 광합성을 많이 해 이산화 탄소를 흡수하고, 겨울에는 호흡과 분해로 내놓는 양이 더 많아지기 때문이야.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "gw-gas",
+      "description": "온실 기체의 종류를 모르거나 질소·산소도 온실 기체라고 생각함",
+      "hint": "대기의 대부분인 질소와 산소는 적외선을 거의 흡수하지 않는다는 것을 확인하게 한다."
+    },
+    {
+      "id": "gw-bad",
+      "description": "온실 효과 자체가 나쁜 현상이라고 생각함",
+      "hint": "온실 효과가 없으면 지구 평균 기온이 약 −18 °C라는 것을 비교하게 한다."
+    },
+    {
+      "id": "gw-balance",
+      "description": "복사 평형의 뜻이나 흡수·반사·방출을 혼동함",
+      "hint": "들어온 양 = 반사 + 흡수, 흡수 = 방출임을 그림으로 확인하게 한다."
+    },
+    {
+      "id": "gw-cause",
+      "description": "지구 온난화의 원인이나 대책을 혼동함",
+      "hint": "온실 기체를 늘리는 활동과 줄이는 활동을 분류하게 한다."
+    },
+    {
+      "id": "gw-graph",
+      "description": "그래프나 표에서 변화량을 잘못 읽음",
+      "hint": "나중 값에서 처음 값을 빼서 변화량을 구하게 한다."
+    },
+    {
+      "id": "gw-rate",
+      "description": "변화율을 구할 때 처음 값으로 나누지 않음",
+      "hint": "변화율(%) = 변화량 ÷ 처음 값 × 100을 확인하게 한다."
+    },
+    {
+      "id": "gw-sea",
+      "description": "해수면 상승의 원인을 혼동함",
+      "hint": "바닷물의 열팽창과 육지 빙하의 융해가 원인이고, 떠 있는 바다 얼음은 녹아도 해수면을 거의 바꾸지 않는다는 것을 확인하게 한다."
+    },
+    {
+      "id": "gw-adapt",
+      "description": "완화와 적응 대책을 구별하지 못함",
+      "hint": "배출을 줄이는 것은 완화, 변화에 대비하는 것은 적응임을 분류하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **온실 효과**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "대기가 없다고 가정할 때 계산되는 지구 평균 기온에 가장 가까운 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "약 15 °C",
+                "약 40 °C",
+                "약 −18 °C"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "대기가 없으면 온실 효과도 없음",
+              "실제 15 °C보다 훨씬 낮음",
+              "약 −18 °C"
+            ],
+            "solution": "약 **−18 °C**로 계산돼."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "지구에 들어오는 태양 복사 에너지를 100으로 볼 때 지구가 흡수하는 70 가운데 대기가 20, 지표가 50을 흡수한다면 지표는 대기의 몇 배를 흡수할까?",
+            "answer": {
+              "kind": "number",
+              "value": 2.5
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "지표 50, 대기 20",
+              "50 ÷ 20",
+              "2.5"
+            ],
+            "solution": "50 ÷ 20 = **2.5**배야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "수증기도 온실 기체인지에 대한 설명으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "수증기도 적외선을 흡수하는 온실 기체다",
+                "수증기는 기체가 아니다",
+                "수증기는 지구를 차갑게만 한다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "수증기도 적외선을 흡수함",
+              "가장 많은 온실 기체 가운데 하나",
+              "온실 기체"
+            ],
+            "solution": "**수증기도 온실 기체**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **온난화 해석**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "표에서 1960년 317 ppm이 1980년 339 ppm이 되었다면 한 해에 평균 몇 ppm씩 늘었을까?",
+            "answer": {
+              "kind": "number",
+              "value": 1.1
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "339 − 317 = 22",
+              "20년 동안",
+              "22 ÷ 20"
+            ],
+            "solution": "22 ÷ 20 = **1.1** ppm이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "북극의 눈과 얼음이 녹으면 온난화가 더 빨라질 수 있는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "얼음이 녹으면 온실 기체가 사라져서",
+                "햇빛을 잘 반사하던 흰 표면이 줄어 흡수하는 에너지가 늘어서",
+                "바다가 햇빛을 모두 반사해서"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "흰 눈과 얼음은 햇빛을 잘 반사함",
+              "녹으면 어두운 땅과 바다가 드러남",
+              "흡수 증가"
+            ],
+            "solution": "**반사하던 흰 표면이 줄어 흡수가 늘기** 때문이야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "같은 기간에 대기 중 이산화 탄소 농도와 지구 평균 기온이 함께 오른 자료만으로 말할 수 있는 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "다른 원인은 전혀 없다는 것",
+                "기온이 이산화 탄소를 만든다는 것",
+                "두 값이 함께 변했다는 것"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "함께 변한 것과 원인은 다름",
+              "다른 원인도 따져야 해",
+              "함께 변했다"
+            ],
+            "solution": "자료만으로는 **두 값이 함께 변했다**는 것까지 말할 수 있어."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **복사 평형 심화**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "지구에 들어오는 태양 복사 에너지를 100으로 볼 때 지구가 31을 반사하고 대기가 20을 흡수한다면 지표가 직접 흡수하는 양은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 49
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "100 − 31 = 69",
+              "대기가 20 흡수",
+              "69 − 20"
+            ],
+            "solution": "69 − 20 = **49**야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "온실 기체가 늘어 새로운 복사 평형에 이르렀을 때의 설명으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "지구는 다시 흡수한 만큼 방출하지만 평균 기온은 전보다 높다",
+                "지구가 에너지를 방출하지 않는다",
+                "평균 기온이 전보다 낮아진다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "새 평형에서도 흡수 = 방출",
+              "평형 온도가 올라감",
+              "더 높은 기온"
+            ],
+            "solution": "**흡수한 만큼 방출하지만 평균 기온은 전보다 높아.**"
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "같은 양이 늘어날 때 온난화 효과가 이산화 탄소보다 큰 것으로 알려진 기체는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "질소",
+                "메테인",
+                "아르곤"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "같은 양일 때 적외선 흡수 능력",
+              "메테인",
+              "이산화 탄소보다 큼"
+            ],
+            "solution": "**메테인**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
