@@ -1,0 +1,648 @@
+{
+  "id": "m.h2.ef.equation",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "change-relation",
+  "title": "지수·로그 방정식과 부등식",
+  "summary": "a > 0, a ≠ 1 일 때 a^f(x) = a^g(x) 이면 f(x) = g(x) 이고, log_a f(x) = log_a g(x) 이면 f(x) = g(x) (f(x) > 0, g(x) > 0) 이다. 부등식은 a > 1 이면 부등호 방향이 그대로, 0 < a < 1 이면 반대가 된다. aˣ = t (t > 0), $\\log_{a} x$ = t 로 치환하면 이차방정식·부등식으로 풀 수 있고, 로그는 진수 조건을 꼭 확인한다.",
+  "prerequisites": [
+    "m.h2.ef.graph",
+    "m.h1.ineq.quad"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**밑을 같게** 만들면 지수끼리, 진수끼리 비교할 수 있어. 부등식에서 **밑이 1 보다 작으면 부등호 방향이 바뀌어**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "방정식 $2^{x + 1}$ = 16 의 해는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "16 = 2⁴.",
+            "x + 1 = 4."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "방정식 log₃ (x − 1) = 2 의 해는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10,
+            "signed": true
+          },
+          "hints": [
+            "x − 1 = 3².",
+            "진수 조건 x > 1 도 확인."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "부등식 (1/2)ˣ > 8 의 해를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "x < −3",
+              "x > −3",
+              "x > 3"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "8 = (1/2)⁻³.",
+            "밑이 1 보다 작아 방향이 바뀌어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-expeq-dir"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "aˣ = t 로 놓으면 **t > 0**, 로그방정식은 풀고 나서 **진수 > 0** 인지 확인해. 조건을 어기는 근은 버려."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "방정식 4ˣ − 3 × 2ˣ − 4 = 0 의 해는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "2ˣ = t (t > 0).",
+            "t² − 3t − 4 = 0, t = 4."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "방정식 log₂ x + log₂ (x − 2) = 3 의 해는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "x(x − 2) = 8.",
+            "x = 4 또는 −2, 진수 조건 x > 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -2,
+              "misconception": "hm-expeq-domain"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "로그방정식을 푼 뒤 진수 조건을 확인해야 하는 까닭을 log₂ x + log₂ (x − 2) = 3 으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "log₂ x(x − 2) = 3 으로 바꾸면 x = −2 도 나온다고 했나요?",
+              "x = −2 이면 log₂ x 가 정의되지 않는다고 했나요?",
+              "그래서 처음 식의 진수가 양수인지 확인해야 한다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "목표치에 이르는 시간은 지수방정식으로 구해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "세균 수가 1000 × 2ᵗ (t 는 시간) 일 때 32000 마리가 되는 것은 몇 시간 뒤일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "2ᵗ = 32."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "약물의 양이 100 × $\\left(\\frac{1}{2}\\right)^{\\frac{t}{4}}$ mg (t 는 시간) 일 때 12.5 mg 이 되는 것은 몇 시간 뒤일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12,
+            "signed": true
+          },
+          "hints": [
+            "$\\left(\\frac{1}{2}\\right)^{\\frac{t}{4}}$ = 1/8.",
+            "t/4 = 3."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "pH 는 수소 이온 농도의 상용로그에 −1 을 곱한 값이야. pH 3 인 용액의 수소 이온 농도는 pH 5 인 용액의 몇 배일까?",
+          "answer": {
+            "kind": "number",
+            "value": 100,
+            "signed": true
+          },
+          "hints": [
+            "10⁻³ ÷ 10⁻⁵."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "치환해서 나온 이차방정식·부등식의 해를 **t > 0** 또는 **진수 조건**과 함께 원래 변수로 되돌려."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "방정식 9ˣ − 4 × 3ˣ + 3 = 0 의 모든 해의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "3ˣ = t, t² − 4t + 3 = 0.",
+            "t = 1, 3 에서 x = 0, 1."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "부등식 log₂ (x + 2) < 3 을 만족하는 정수 x 는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "진수 조건 x > −2.",
+            "x + 2 < 8."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "부등식 (1/3)ˣ ≤ 27 을 만족하는 x 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -3,
+            "signed": true
+          },
+          "hints": [
+            "27 = (1/3)⁻³.",
+            "밑이 1 보다 작아 x ≥ −3."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "방정식 (log₂ x)² − 3 log₂ x + 2 = 0 의 두 해의 곱은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "log₂ x = 1, 2.",
+            "x = 2, 4."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "부등식 4ˣ − 6 × 2ˣ + 8 < 0 의 해가 α < x < β 일 때 α + β 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "2 < 2ˣ < 4.",
+            "1 < x < 2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "지수에 log 가 있으면 양변에 로그를 취해. 밑이 1 보다 작은 로그부등식은 진수 조건과 방향 바뀜을 함께 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "방정식 $x^{\\log_{2} x}$ = 16 (x > 0) 의 두 해의 곱은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "양변에 log₂ 를 취해.",
+            "(log₂ x)² = 4.",
+            "x = 4, 1/4."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "부등식 $\\log_{\\frac{1}{2}}$ (x − 1) > −2 를 만족하는 정수 x 는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "진수 조건 x > 1.",
+            "x − 1 < 4.",
+            "x = 2, 3, 4."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **방정식**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "방정식 2ˣ + $2^{2 - x}$ = 5 의 모든 해의 합은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "2ˣ = t 로 놓으면 t + 4/t = 5.",
+              "t² − 5t + 4 = 0.",
+              "t = 1, 4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "t + 4/t = 5 에서 t = 1, 4, x = 0, 2. 합 **2**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "방정식 log₂ (x − 1) = log₄ (x + 5) 의 해는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "log₄ (x + 5) = (1/2) log₂ (x + 5).",
+              "(x − 1)² = x + 5.",
+              "x > 1 인 근만."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2 log₂ (x − 1) = log₂ (x + 5) 에서 (x − 1)² = x + 5, x² − 3x − 4 = 0. x > 1 이라 x = **4**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "2ˣ × 4ʸ = 32, log₃ x + log₃ y = 1 을 만족하는 자연수 x, y 에 대하여 x + y 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "x + 2y = 5.",
+              "xy = 3.",
+              "자연수 해를 찾아."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x + 2y = 5, xy = 3. 자연수로는 x = 3, y = 1 뿐이라 x + y = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **부등식**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "부등식 log₂ x ≤ log₄ (x + 6) 을 만족하는 정수 x 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "진수 조건 x > 0.",
+              "log₄ (x + 6) = (1/2) log₂ (x + 6).",
+              "x² ≤ x + 6."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2 log₂ x ≤ log₂ (x + 6) 에서 x² ≤ x + 6, −2 ≤ x ≤ 3. 진수 조건 x > 0 과 함께 0 < x ≤ 3, 정수 **3**개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "부등식 $\\left(\\frac{1}{2}\\right)^{x^{2} - 2x}$ > (1/2)³ 을 만족하는 정수 x 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "밑이 1 보다 작아 방향이 바뀌어.",
+              "x² − 2x < 3.",
+              "−1 < x < 3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x² − 2x < 3 에서 −1 < x < 3, 정수 0, 1, 2 의 **3**개."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "부등식 $2^{x + 1}$ + $2^{1 - x}$ ≤ 5 를 만족하는 정수 x 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "2ˣ = t 로 놓으면 2t + 2/t ≤ 5.",
+              "2t² − 5t + 2 ≤ 0.",
+              "1/2 ≤ t ≤ 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "t > 0 이라 양변에 t 를 곱해 2t² − 5t + 2 ≤ 0, 1/2 ≤ 2ˣ ≤ 2. −1 ≤ x ≤ 1 이라 정수 **3**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **조건을 만족하는 k**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "방정식 9ˣ − 6 × 3ˣ + k = 0 이 실근을 갖도록 하는 실수 k 의 최댓값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9,
+              "signed": true
+            },
+            "hints": [
+              "3ˣ = t (t > 0).",
+              "t² − 6t + k = 0 이 양수 근을 가져야 해.",
+              "판별식 ≥ 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "k = −t² + 6t = −(t − 3)² + 9 (t > 0) 의 값이 될 수 있어야 해. 그 최댓값이 9 라 k 의 최댓값 **9** (이때 t = 3, x = 1)."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "방정식 log₂ x + log₂ (k − x) = 2 가 실근을 갖도록 하는 실수 k 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "진수 조건 0 < x < k.",
+              "x(k − x) = 4.",
+              "x² − kx + 4 = 0 이 0 과 k 사이의 근을 가져야 해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x(k − x) = 4 에서 x² − kx + 4 = 0. 두 근의 합 k, 곱 4 > 0 이라 실근이 있으면 둘 다 0 과 k 사이에 있어. 판별식 k² − 16 ≥ 0, k > 0 에서 k ≥ 4, 최솟값 **4**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "방정식 $x^{\\log x}$ = 100x (x > 0) 의 두 해의 곱은 얼마일까? (log 는 상용로그야.)",
+            "answer": {
+              "kind": "number",
+              "value": 10,
+              "signed": true
+            },
+            "hints": [
+              "양변에 상용로그.",
+              "(log x)² = 2 + log x.",
+              "log x = 2, −1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(log x)² − log x − 2 = 0 에서 log x = 2, −1, x = 100, 1/10. 곱 **10**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "방정식 log₂ x = 3 − x 의 해는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "왼쪽은 증가, 오른쪽은 감소하는 함수.",
+              "해는 많아야 하나.",
+              "x = 2 를 넣어 봐."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "y = log₂ x 는 증가하고 y = 3 − x 는 감소해서 많아야 한 점에서 만나. x = 2 이면 양쪽 모두 1 이라 해는 **2**."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "방정식 log₃ x + $\\log_{x} 3$ = 10/3 의 두 해 중 큰 것은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 27,
+              "signed": true
+            },
+            "hints": [
+              "log₃ x = s 로 놓으면 s + 1/s = 10/3.",
+              "3s² − 10s + 3 = 0.",
+              "s = 3, 1/3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "s + 1/s = 10/3 에서 s = 3 또는 1/3, x = 27 또는 $\\sqrt[3]{3}$. 큰 해 **27**."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "방정식 4ˣ − (k + 1)2ˣ + k = 0 이 서로 다른 두 실근 α, β 를 갖고 α + β = 3 일 때 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8,
+              "signed": true
+            },
+            "hints": [
+              "2ˣ = t 로 놓으면 (t − 1)(t − k) = 0.",
+              "x = 0 과 x = log₂ k.",
+              "log₂ k = 3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "t² − (k + 1)t + k = (t − 1)(t − k) = 0 에서 x = 0, log₂ k. 합이 3 이라 log₂ k = 3, k = **8** (서로 다른 두 근 조건 k ≠ 1, k > 0 도 만족)."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "방사성 탄소 연대 측정",
+      "md": "생물이 죽으면 몸속 탄소-14 가 약 5730 년마다 절반으로 줄어. 남은 양을 재서 지수방정식을 풀면 화석이 몇 년 전 것인지 알 수 있어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "2 배가 되는 72 의 법칙",
+      "md": "해마다 r % 씩 늘면 약 72 ÷ r 년 뒤에 2 배가 된다는 어림법이 있어. r = 2 이면 몇 년일까? 상용로그로 계산한 값과 비교해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-expeq-dir",
+      "description": "밑이 1 보다 작은 지수·로그부등식에서 부등호 방향을 그대로 둠",
+      "hint": "y = (1/2)ˣ 이 감소함을 그래프로 보고 방향이 바뀜을 확인하게 한다."
+    },
+    {
+      "id": "hm-expeq-domain",
+      "description": "로그방정식에서 진수 조건을 확인하지 않고 모든 근을 답으로 씀",
+      "hint": "처음 식의 진수가 모두 양수인지 근마다 대입하게 한다."
+    }
+  ]
+}
