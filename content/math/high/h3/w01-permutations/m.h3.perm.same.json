@@ -1,0 +1,564 @@
+{
+  "id": "m.h3.perm.same",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h3",
+  "domain": "data-probability",
+  "title": "같은 것이 있는 순열",
+  "summary": "n 개 가운데 서로 같은 것이 각각 p 개, q 개, …, r 개씩 있을 때 (p + q + ⋯ + r = n), 이들을 모두 일렬로 나열하는 순열의 수는 $\\dfrac{n!}{p!\\,q!\\,\\cdots\\,r!}$ 이다. 같은 것끼리 자리를 바꾸어도 같은 나열이 되므로, 모두 다르다고 보고 센 n! 을 같은 것끼리 나열하는 수로 나눈다.",
+  "prerequisites": [
+    "m.h1.cnt.perm"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "같은 것끼리 자리를 바꿔도 **같은 모양** 이야. 그래서 모두 다르다고 본 n! 을 **같은 것끼리의 나열 수로 나눠**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "a, a, b 를 일렬로 나열하는 방법의 수는 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "aab, aba, baa 를 적어 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "hm-ps-div"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "1, 1, 2, 2, 3 을 모두 일렬로 나열하는 방법의 수는 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "5! 을 1 끼리의 2! 과 2 끼리의 2! 로 나눠."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 120,
+              "misconception": "hm-ps-div"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "영어 단어 APPLE 의 문자를 모두 일렬로 나열하는 방법의 수는 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "P 가 2 개.",
+            "5!/2!."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 120,
+              "misconception": "hm-ps-div"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "같은 것이 p 개면 그것끼리 바꾸는 p! 가지가 **한 가지로 겹쳐** 보여. 그래서 n! 을 p! 로 나눠."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "a, a, a, b, b 를 일렬로 나열하는 방법의 수는 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "5!/(3! × 2!)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 120,
+              "misconception": "hm-ps-div"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "a, a, b, c 를 일렬로 나열하는 방법의 수를 4!/2! 로 구하는 까닭으로 알맞은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "두 a 를 서로 바꾼 나열이 같은 것으로 보이기 때문",
+              "b 와 c 를 서로 바꿀 수 없기 때문",
+              "a 가 맨 앞에 와야 하기 때문"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "두 a 에 번호를 붙였다가 떼어 봐."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "1, 1, 2 를 일렬로 나열하는 방법의 수를 3!/2! 로 구할 수 있는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "두 1 에 번호를 붙여 서로 다르다고 보고 3! = 6 가지를 셌나요?",
+              "번호 붙인 두 1 만 서로 바꾼 두 나열은 번호를 떼면 같은 모양이라고 했나요?",
+              "그래서 6 을 2! 로 나눠 3 가지라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "같은 색 깃발, 같은 글자처럼 **구별되지 않는 것** 을 늘어놓을 때 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "빨간 깃발 4 개와 파란 깃발 2 개를 한 줄로 꽂는 방법의 수는 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "6!/(4! × 2!)."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "영어 단어 BANANA 의 문자를 모두 일렬로 나열하는 방법의 수는 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "A 가 3 개, N 이 2 개.",
+            "6!/(3! × 2!)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 720,
+              "misconception": "hm-ps-div"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "흰 바둑돌 2 개, 검은 바둑돌 3 개, 노란 구슬 2 개를 한 줄로 늘어놓는 방법의 수는 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 210
+          },
+          "hints": [
+            "모두 7 개.",
+            "7!/(2! × 3! × 2!)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "조건이 있으면 **조건에 맞게 먼저 자리를 잡고**, 남은 것을 같은 것이 있는 순열로 세."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "1, 1, 2, 2, 3 을 모두 써서 만든 다섯 자리 자연수 중 홀수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "일의 자리가 1 또는 3.",
+            "일의 자리 1: 1, 2, 2, 3 나열 12 가지.",
+            "일의 자리 3: 1, 1, 2, 2 나열 6 가지."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "영어 단어 SCHOOL 의 문자를 모두 나열할 때 S 가 맨 앞에 오는 것은 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "S 를 맨 앞에 두고 C, H, O, O, L 을 나열.",
+            "5!/2!."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "a, a, b, b, c, c 를 모두 나열할 때 양 끝에 a 가 오는 것은 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "양 끝을 a 로 채워.",
+            "가운데 b, b, c, c 를 나열."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "0, 1, 1, 2, 2 를 모두 써서 만든 다섯 자리 자연수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "전체 나열 5!/(2! × 2!) = 30.",
+            "맨 앞이 0 인 것: 1, 1, 2, 2 나열 6 가지.",
+            "빼."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "영어 단어 LETTER 의 문자를 모두 나열할 때 두 T 가 이웃하는 것은 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "두 T 를 한 덩어리로 묶어.",
+            "L, E, E, R, (TT) 다섯 개 나열.",
+            "5!/2!."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**순서가 정해진 것** 은 같은 것으로 보고 나열한 뒤, 그 자리에 정해진 순서대로 넣으면 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "a, b, c, d, e 를 일렬로 나열할 때 a 가 b 보다 앞에 오는 것은 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "a, b 를 같은 문자 X 로 봐.",
+            "X, X, c, d, e 나열 5!/2!.",
+            "앞의 X 에 a, 뒤의 X 에 b."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "1, 2, 3, 4, 5, 6 을 일렬로 나열할 때 1, 2, 3 이 이 순서대로 나오는 것은 몇 가지일까? (사이에 다른 수가 있어도 돼.)",
+          "answer": {
+            "kind": "number",
+            "value": 120
+          },
+          "hints": [
+            "1, 2, 3 을 같은 것으로 봐.",
+            "6!/3!."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **같은 것 세기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "영어 단어 MISSISSIPPI 의 문자를 모두 일렬로 나열하는 방법의 수는 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 34650
+            },
+            "hints": [
+              "I 4 개, S 4 개, P 2 개, M 1 개.",
+              "11! 을 4!, 4!, 2! 로 나눠.",
+              "39916800/(24 × 24 × 2)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "11!/(4! × 4! × 2!) = **34650**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "1, 1, 2, 2, 2, 3 을 모두 써서 만든 여섯 자리 자연수 중 두 1 이 이웃하지 않는 것은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 40
+            },
+            "hints": [
+              "전체 6!/(2! × 3!) = 60.",
+              "두 1 을 묶으면 (11), 2, 2, 2, 3 나열 20 가지.",
+              "빼."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "60 − 20 = **40**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "a, a, b, b, c 를 모두 나열할 때 같은 문자끼리 이웃하지 않는 것은 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12
+            },
+            "hints": [
+              "전체 30.",
+              "a 끼리 이웃 12, b 끼리 이웃 12.",
+              "둘 다 이웃 3! = 6 을 더해 줘."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "30 − 12 − 12 + 6 = **12**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **순서가 정해진 나열**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "1 부터 7 까지의 자연수를 일렬로 나열할 때 1, 2, 3 은 이 순서대로, 4, 5 는 이 순서대로 나오는 것은 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 420
+            },
+            "hints": [
+              "1, 2, 3 을 X, 4, 5 를 Y 로 봐.",
+              "X, X, X, Y, Y, 6, 7 나열.",
+              "7!/(3! × 2!)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "7!/(3! × 2!) = **420**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "a, b, c, d, e, f 를 일렬로 나열할 때 a 가 b 보다, b 가 c 보다 앞에 오고 d 가 맨 끝에 오는 것은 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "d 를 맨 끝에 둬.",
+              "남은 5 자리에 a, b, c, e, f.",
+              "a, b, c 를 같은 것으로 봐: 5!/3!."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "5!/3! = **20**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "1, 2, 3, 4, 5, 6 을 일렬로 나열할 때 홀수는 작은 것부터, 짝수는 큰 것부터 차례로 나오는 것은 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "hints": [
+              "홀수 셋을 X, 짝수 셋을 Y 로 봐.",
+              "X, X, X, Y, Y, Y 나열.",
+              "6!/(3! × 3!)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "홀수 자리와 짝수 자리만 정하면 순서는 정해져. 6!/(3! × 3!) = **20**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **숫자 만들기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "1, 1, 2, 2, 3, 3 을 모두 써서 만든 여섯 자리 자연수 중 짝수는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "일의 자리가 2.",
+              "남은 1, 1, 2, 3, 3 을 나열.",
+              "5!/(2! × 2!)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "5!/(2! × 2!) = **30**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "0, 0, 1, 1, 2 를 모두 써서 만든 다섯 자리 자연수는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 18
+            },
+            "hints": [
+              "전체 나열 30.",
+              "맨 앞이 0 인 것: 0, 1, 1, 2 나열 12.",
+              "빼."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "30 − 12 = **18**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "1, 2, 2, 3, 3, 3 을 모두 써서 만든 여섯 자리 자연수 중 양 끝 숫자가 같은 것은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "양 끝이 2 또는 3.",
+              "양 끝 2: 가운데 1, 3, 3, 3 나열 4.",
+              "양 끝 3: 가운데 1, 2, 2, 3 나열 12."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "4 + 12 = **16**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "글자 바꾸기 놀이",
+      "md": "단어의 글자 순서를 바꿔 다른 단어를 만드는 놀이를 애너그램이라고 해. 같은 글자가 많을수록 만들 수 있는 배열의 수가 줄어들어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "구슬 한 줄",
+      "md": "빨간 구슬 2 개와 파란 구슬 2 개를 한 줄로 늘어놓으면 몇 가지일까? 네 구슬이 모두 다른 색이었다면 24 가지였을 텐데, 왜 줄어들었을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-ps-div",
+      "description": "같은 것이 있는데 모두 다른 것처럼 n! 그대로 셈",
+      "hint": "같은 것에 번호를 붙였다 떼어 보며 겹치는 나열을 찾게 한다."
+    }
+  ]
+}
