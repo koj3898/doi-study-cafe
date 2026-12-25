@@ -114,7 +114,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ser.induct/g3-1": 5,
   "m.h2.ser.induct/g3-2": 56,
   "m.h2.ser.induct/g3-3": 400,
-  "m.h2.ser.induct/g4-1": 39366,
+  "m.h2.ser.induct/g4-1": 1525,
   "m.h2.ser.induct/g4-2": -1,
   "m.h2.ser.induct/g4-3": 512,
   "m.h2.ut.series/r1-01": 57,
@@ -142,15 +142,18 @@ const EXPECTED: Record<string, unknown> = {
     -1,
     2
   ],
-  "m.h2.ut.series/r1-15": 2,
+  "m.h2.ut.series/r1-15": 3,
   "m.h2.ut.series/r1-16": 1330,
   "m.h2.ut.series/r1-17": 1368,
-  "m.h2.ut.series/r1-18": 125,
+  "m.h2.ut.series/r1-18": [
+    33,
+    16
+  ],
   "m.h2.ut.series/r1-19": 32,
   "m.h2.ut.series/r1-20": 4,
   "m.h2.ut.series/r1-21": 258,
   "m.h2.ut.series/r1-22": 180,
-  "m.h2.ut.series/r1-23": 2036,
+  "m.h2.ut.series/r1-23": 111,
   "m.h2.ut.series/r1-24": 5050,
   "m.h2.ut.series/r1-25": [
     1805,
@@ -217,7 +220,7 @@ const EXPECTED: Record<string, unknown> = {
     21,
     22
   ],
-  "m.h2.ut.series/r3-11": 4,
+  "m.h2.ut.series/r3-11": 128,
   "m.h2.ut.series/r3-12": 15,
   "m.h2.ut.series/r3-13": [
     1,
