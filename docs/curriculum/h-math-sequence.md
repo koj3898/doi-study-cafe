@@ -76,3 +76,11 @@
 | 1 | m.h1.cplx.meaning | 복소수의 뜻과 서로 같을 조건 | m.h1.poly.factor, m.m3.root.real | 10공수1-02-01 |
 | 2 | m.h1.cplx.calc | 복소수의 사칙연산 (올림피아드 4층) | 1, m.h1.poly.multiply | 10공수1-02-01 |
 | 3 | m.h1.cplx.negroot | 음수의 제곱근 | 2, m.m3.root.calc | 10공수1-02-01 |
+
+### 고1 4단원 이차방정식 (T306)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | m.h1.qeq.discriminant | 이차방정식의 판별식 | m.h1.cplx.negroot, m.m3.quad.solve | 10공수1-02-02 |
+| 2 | m.h1.qeq.vieta | 근과 계수의 관계 | 1, m.h1.poly.multiply | 10공수1-02-03 |
+| 3 | m.h1.qeq.build | 두 수를 근으로 하는 이차방정식 (올림피아드 4층) | 2 | 10공수1-02-03 |
