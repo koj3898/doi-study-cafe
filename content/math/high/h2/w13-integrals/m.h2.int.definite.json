@@ -1,0 +1,666 @@
+{
+  "id": "m.h2.int.definite",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "change-relation",
+  "title": "정적분",
+  "summary": "닫힌구간 [a, b] 에서 연속인 함수 f(x) 의 한 부정적분을 F(x) 라 할 때 F(b) − F(a) 를 f(x) 의 a 에서 b 까지의 정적분이라 하고 $\\displaystyle\\int_{a}^{b} f(x)\\,dx$ 로 나타낸다. 이 값은 어떤 부정적분을 골라도 같고, 구간에서 f(x) ≥ 0 이면 곡선 y = f(x) 와 x 축 및 두 직선 x = a, x = b 로 둘러싸인 도형의 넓이와 같다. 정적분은 실수배·합·차로 나누어 계산할 수 있고 $\\displaystyle\\int_{a}^{c} f(x)\\,dx$ + $\\displaystyle\\int_{c}^{b} f(x)\\,dx$ = $\\displaystyle\\int_{a}^{b} f(x)\\,dx$ 이며, $\\displaystyle\\int_{a}^{a} f(x)\\,dx$ = 0, $\\displaystyle\\int_{b}^{a} f(x)\\,dx$ = −$\\displaystyle\\int_{a}^{b} f(x)\\,dx$ 로 정한다. 또 f(t) 가 연속일 때 $\\dfrac{d}{dx}\\displaystyle\\int_{a}^{x} f(t)\\,dt = f(x)$ 이다.",
+  "prerequisites": [
+    "m.h2.int.indef"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "정적분은 **부정적분 F(x) 에 위끝을 넣은 값에서 아래끝을 넣은 값을 뺀 것**, F(b) − F(a) 야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$\\displaystyle\\int_{0}^{2} 3x^{2}\\,dx$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "3x² 의 부정적분은 x³.",
+            "2³ − 0³."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -8,
+              "misconception": "hm-in-ord"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$\\displaystyle\\int_{1}^{3} 2x\\,dx$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "2x 의 부정적분은 x².",
+            "3² − 1²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -8,
+              "misconception": "hm-in-ord"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$\\displaystyle\\int_{0}^{3} 2\\,dx$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "2 의 부정적분은 2x.",
+            "가로 3, 세로 2 인 직사각형의 넓이와 같아."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "정적분은 **실수배·합·차로 나누어** 계산하고, 구간을 **이어 붙이거나 쪼갤** 수 있어. 위끝과 아래끝을 바꾸면 부호가 바뀌어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$\\displaystyle\\int_{0}^{1} (x^{2} + 1)\\,dx$ + $\\displaystyle\\int_{1}^{3} (x^{2} + 1)\\,dx$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12,
+            "signed": true
+          },
+          "hints": [
+            "두 구간을 이으면 [0, 3].",
+            "x³/3 + x 에 3 을 넣어."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "$\\displaystyle\\int_{1}^{2} f(x)\\,dx$ = 5 일 때 $\\displaystyle\\int_{2}^{1} f(x)\\,dx$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -5,
+            "signed": true
+          },
+          "hints": [
+            "위끝과 아래끝이 바뀌었어."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "정적분 $\\displaystyle\\int_{a}^{b} f(x)\\,dx$ 의 값이 어떤 부정적분을 골라 계산해도 같은 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "두 부정적분은 상수만큼만 다르다고 했나요?",
+              "G(x) = F(x) + C 로 놓고 G(b) − G(a) 를 계산했나요?",
+              "C 가 지워져 F(b) − F(a) 와 같다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "변화율을 정적분하면 **그 구간 동안의 총 변화량** 이 나와."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "물탱크에 t 분일 때 분당 3t² L 의 빠르기로 물이 들어와. 1 분부터 3 분까지 들어온 물은 몇 L 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 26,
+            "signed": true
+          },
+          "hints": [
+            "$\\displaystyle\\int_{1}^{3} 3t^{2}\\,dt$.",
+            "27 − 1."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "어떤 마을의 인구가 t 년일 때 한 해에 (40t + 100) 명의 빠르기로 늘어. 0 년부터 5 년까지 늘어난 인구는 몇 명일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1000,
+            "signed": true
+          },
+          "hints": [
+            "$\\displaystyle\\int_{0}^{5} (40t + 100)\\,dt$.",
+            "20t² + 100t 에 5 를 넣어."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "기름 탱크에서 t 시간일 때 시간당 (12 − 2t) L 의 빠르기로 기름이 빠져나가. 0 시간부터 6 시간까지 빠져나간 기름은 몇 L 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 36,
+            "signed": true
+          },
+          "hints": [
+            "$\\displaystyle\\int_{0}^{6} (12 - 2t)\\,dt$.",
+            "72 − 36."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "|x − a| 나 구간마다 식이 다른 함수는 **식이 바뀌는 점에서 구간을 나눠** 적분해. $\\displaystyle\\int_{a}^{x} f(t)\\,dt$ 를 x 로 미분하면 f(x) 야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "$\\displaystyle\\int_{0}^{3} |x - 1|\\,dx$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              5,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "x = 1 에서 나눠.",
+            "[0, 1] 에서는 1 − x, [1, 3] 에서는 x − 1.",
+            "1/2 + 2."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "f(x) = x (x < 1), f(x) = x² (x ≥ 1) 일 때 $\\displaystyle\\int_{0}^{2} f(x)\\,dx$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              17,
+              6
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "x = 1 에서 구간을 나눠.",
+            "$\\displaystyle\\int_{0}^{1} x\\,dx$ = 1/2.",
+            "$\\displaystyle\\int_{1}^{2} x^{2}\\,dx$ = 7/3."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "다항함수 f(x) 가 $\\displaystyle\\int_{1}^{x} f(t)\\,dt$ = x² + ax − 4 를 만족할 때 f(3) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9,
+            "signed": true
+          },
+          "hints": [
+            "x = 1 을 넣으면 0 = 1 + a − 4.",
+            "양변을 x 로 미분하면 f(x) = 2x + a.",
+            "a = 3."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "$\\displaystyle\\int_{-1}^{1} (x^{3} + 3x^{2} + x)\\,dx$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "항마다 적분해.",
+            "x³ 과 x 의 부정적분은 −1 과 1 을 넣은 값이 같아 지워져.",
+            "$\\displaystyle\\int_{-1}^{1} 3x^{2}\\,dx$ 만 남아."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "f(x) = $\\displaystyle\\int_{0}^{x} (t^{2} - 4t + 3)\\,dt$ 가 극대가 되는 x 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "f′(x) = x² − 4x + 3.",
+            "(x − 1)(x − 3) = 0.",
+            "f′ 의 부호가 + 에서 − 로 바뀌는 곳."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "$\\displaystyle\\int_{a}^{b} f(t)\\,dt$ 는 **상수** 야. 상수 k 로 놓고 식을 세우면 f(x) 를 찾을 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "f(x) = 6x − $\\displaystyle\\int_{0}^{2} f(t)\\,dt$ 일 때 f(1) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "$\\displaystyle\\int_{0}^{2} f(t)\\,dt$ = k 로 놓으면 f(x) = 6x − k.",
+            "k = $\\displaystyle\\int_{0}^{2} (6t - k)\\,dt$ = 12 − 2k.",
+            "k = 4."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$\\displaystyle\\int_{0}^{2} |x^{2} - 1|\\,dx$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "x = 1 에서 나눠.",
+            "[0, 1] 에서 1 − x², [1, 2] 에서 x² − 1.",
+            "2/3 + 4/3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **정적분으로 정의된 함수**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "다항함수 f(x) 가 $\\displaystyle\\int_{2}^{x} f(t)\\,dt$ = x³ − ax² + 4 를 만족할 때 f(1) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -3,
+              "signed": true
+            },
+            "hints": [
+              "x = 2 를 넣으면 0 = 8 − 4a + 4.",
+              "a = 3.",
+              "미분하면 f(x) = 3x² − 6x."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x = 2 에서 a = 3, 양변을 미분하면 f(x) = 3x² − 6x 라 f(1) = **−3**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "f(x) = $\\displaystyle\\int_{0}^{x} (t - 2)(t - 4)\\,dt$ 의 극솟값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                16,
+                3
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "f′(x) = (x − 2)(x − 4).",
+              "극소는 x = 4.",
+              "$\\displaystyle\\int_{0}^{4} (t^{2} - 6t + 8)\\,dt$."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "f′ 의 부호가 − 에서 + 로 바뀌는 x = 4 에서 극소. f(4) = 64/3 − 48 + 32 = **16/3**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$\\displaystyle\\lim_{x\\to 1}$ {$\\displaystyle\\int_{1}^{x} (t^{3} + 2t)\\,dt$}/(x − 1) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "F(x) = $\\displaystyle\\int_{1}^{x} (t^{3} + 2t)\\,dt$ 로 놓으면 F(1) = 0.",
+              "극한은 F′(1).",
+              "F′(x) = x³ + 2x."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "F(x) = $\\displaystyle\\int_{1}^{x} (t^{3} + 2t)\\,dt$ 이면 극한은 {F(x) − F(1)}/(x − 1) → F′(1) = 1 + 2 = **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **상수로 놓기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "f(x) = 3x² + x$\\displaystyle\\int_{0}^{1} f(t)\\,dt$ 일 때 f(2) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16,
+              "signed": true
+            },
+            "hints": [
+              "$\\displaystyle\\int_{0}^{1} f(t)\\,dt$ = k 로 놓아.",
+              "k = $\\displaystyle\\int_{0}^{1} (3t^{2} + kt)\\,dt$ = 1 + k/2.",
+              "k = 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "k = 1 + k/2 에서 k = 2 라 f(x) = 3x² + 2x, f(2) = **16**."
+          },
+          {
+            "id": "g2-2",
+            "type": "fraction",
+            "prompt": "f(x) = 2x + $\\displaystyle\\int_{0}^{2} tf(t)\\,dt$ 일 때 f(1) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                -10,
+                3
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "$\\displaystyle\\int_{0}^{2} tf(t)\\,dt$ = k 로 놓아.",
+              "k = $\\displaystyle\\int_{0}^{2} t(2t + k)\\,dt$ = 16/3 + 2k.",
+              "k = −16/3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "k = 16/3 + 2k 에서 k = −16/3 이라 f(1) = 2 − 16/3 = **−10/3**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "다항함수 f(x) 가 $\\displaystyle\\int_{0}^{x} (x - t)f(t)\\,dt$ = x⁴ + x² 을 만족할 때 f(1) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 14,
+              "signed": true
+            },
+            "hints": [
+              "좌변을 x$\\displaystyle\\int_{0}^{x} f(t)\\,dt$ − $\\displaystyle\\int_{0}^{x} tf(t)\\,dt$ 로 나눠.",
+              "미분하면 $\\displaystyle\\int_{0}^{x} f(t)\\,dt$ = 4x³ + 2x.",
+              "한 번 더 미분해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "한 번 미분하면 $\\displaystyle\\int_{0}^{x} f(t)\\,dt$ = 4x³ + 2x, 또 미분하면 f(x) = 12x² + 2 라 f(1) = **14**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **성질로 줄이기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "fraction",
+            "prompt": "$\\displaystyle\\int_{-2}^{2} (x^{5} - 3x^{3} + 2x^{2} + x)\\,dx$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                32,
+                3
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "홀수 차수 항의 부정적분은 −2 와 2 를 넣은 값이 같아.",
+              "그 항들은 지워져.",
+              "$\\displaystyle\\int_{-2}^{2} 2x^{2}\\,dx$ 만 남아."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "홀수 차수 항의 부정적분은 짝수 차수라 F(2) − F(−2) = 0. 2x² 만 남아 2 × 16/3 = **32/3**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "모든 실수 x 에 대하여 f(x + 2) = f(x) 인 연속함수 f(x) 가 $\\displaystyle\\int_{0}^{2} f(x)\\,dx$ = 3 을 만족할 때 $\\displaystyle\\int_{1}^{7} f(x)\\,dx$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9,
+              "signed": true
+            },
+            "hints": [
+              "그래프가 2 마다 되풀이돼.",
+              "길이가 2 인 어느 구간에서도 정적분은 3.",
+              "[1, 7] 은 길이 2 인 구간 3 개."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "되풀이되는 함수라 길이 2 인 구간마다 정적분이 3 이야. [1, 7] = [1, 3] + [3, 5] + [5, 7] 이라 **9**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "$\\displaystyle\\int_{0}^{a} (2x - 4)\\,dx$ = 0 을 만족하는 양수 a 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "부정적분 x² − 4x.",
+              "a² − 4a = 0.",
+              "a > 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a² − 4a = 0 에서 a > 0 이라 a = **4**. x 축 위아래 넓이가 같아지는 곳이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "다항함수 f(x) 가 모든 실수 x 에 대하여 xf(x) = 2x³ + $\\displaystyle\\int_{1}^{x} f(t)\\,dt$ 를 만족할 때 f(3) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 26,
+              "signed": true
+            },
+            "hints": [
+              "양변을 미분하면 f(x) + xf′(x) = 6x² + f(x).",
+              "f′(x) = 6x.",
+              "x = 1 을 넣으면 f(1) = 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "미분하면 f′(x) = 6x 라 f(x) = 3x² + c. x = 1 을 넣으면 f(1) = 2 라 c = −1. f(3) = 27 − 1 = **26**."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "f(x) = $\\displaystyle\\int_{-1}^{x} (t^{2} - 2t - 3)\\,dt$ 일 때 방정식 f(x) = 0 의 서로 다른 실근의 개수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "f′(x) = (x − 3)(x + 1).",
+              "f(−1) = 0 이 극댓값.",
+              "극솟값 f(3) 은 음수."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "f(x) 는 x = −1 에서 극댓값 0, x = 3 에서 음수인 극솟값을 가져. 그래프가 x = −1 에서 x 축에 접하고 x > 3 에서 한 번 더 만나 **2** 개."
+          },
+          {
+            "id": "g4-3",
+            "type": "fraction",
+            "prompt": "f(x) = $\\displaystyle\\int_{x}^{x+1} |t|\\,dt$ 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                4
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "x 가 −1 과 0 사이일 때 구간이 0 을 품어.",
+              "그때 f(x) = x²/2 + (x + 1)²/2.",
+              "x = −1/2 에서 가장 작아."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "−1 ≤ x ≤ 0 이면 f(x) = x²/2 + (x + 1)²/2 이고 x = −1/2 에서 1/8 + 1/8 = **1/4**. 다른 범위에서는 f(x) 가 이보다 커."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "미분과 적분의 만남",
+      "md": "넓이를 구하는 적분과 접선을 구하는 미분은 처음엔 따로 연구됐어. 두 계산이 서로 거꾸로라는 사실, 곧 미적분의 기본정리가 밝혀지면서 넓이를 부정적분으로 쉽게 구할 수 있게 됐어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "0 이 된 정적분",
+      "md": "$\\displaystyle\\int_{-1}^{1} x\\,dx$ 는 0 이야. 그런데 y = x 의 그래프와 x 축 사이에는 분명히 작은 삼각형 두 개가 있어. 삼각형이 있는데 왜 0 이 나왔을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-in-ord",
+      "description": "정적분을 F(a) − F(b) 로 아래끝 값에서 위끝 값을 뺌",
+      "hint": "위끝을 넣은 값에서 아래끝을 넣은 값을 빼는 순서를 말로 말하게 한다."
+    }
+  ]
+}

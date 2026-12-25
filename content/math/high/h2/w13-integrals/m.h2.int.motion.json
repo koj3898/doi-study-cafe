@@ -1,0 +1,611 @@
+{
+  "id": "m.h2.int.motion",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "change-relation",
+  "title": "속도와 거리",
+  "summary": "수직선 위를 움직이는 점 P 의 시각 t 에서의 속도가 v(t) 이고 시각 t = a 에서의 위치가 x₀ 일 때, 시각 t 에서의 위치는 x₀ + $\\displaystyle\\int_{a}^{t} v(s)\\,ds$ 이다. 시각 t = a 에서 t = b 까지 점 P 의 위치의 변화량은 $\\displaystyle\\int_{a}^{b} v(t)\\,dt$ 이고, 움직인 거리는 $\\displaystyle\\int_{a}^{b} |v(t)|\\,dt$ 이다. 속도의 부호가 바뀌면 운동 방향이 바뀌므로, 움직인 거리는 속도가 0 이 되는 시각에서 구간을 나누어 구한다.",
+  "prerequisites": [
+    "m.h2.int.definite",
+    "m.h2.da.motion"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "속도 v(t) 를 적분하면 **위치의 변화량**, 속도의 절댓값 |v(t)| 를 적분하면 **움직인 거리** 야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "수직선 위를 움직이는 점의 시각 t 에서의 속도가 v(t) = 2t 일 때 t = 0 부터 t = 3 까지 위치의 변화량은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9,
+            "signed": true
+          },
+          "hints": [
+            "$\\displaystyle\\int_{0}^{3} 2t\\,dt$.",
+            "3² − 0²."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "원점을 출발해 수직선 위를 움직이는 점의 시각 t 에서의 속도가 v(t) = 3t² 일 때 t = 2 에서의 위치는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "처음 위치 0 에 $\\displaystyle\\int_{0}^{2} 3t^{2}\\,dt$ 를 더해."
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "수직선 위를 움직이는 점의 속도가 v(t) = 4 − 2t 일 때 t = 0 부터 t = 4 까지 움직인 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "t = 2 에서 속도가 0 이 되고 방향이 바뀌어.",
+            "[0, 2] 에서 4, [2, 4] 에서 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-in-dist"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "속도가 **음수이면 거꾸로** 움직여. 그래서 거리는 방향이 바뀌는 순간마다 구간을 나눠 더해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "수직선 위를 움직이는 점의 속도가 v(t) = t − 2 일 때 t = 0 부터 t = 3 까지 움직인 거리는 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              5,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "t = 2 에서 방향이 바뀌어.",
+            "[0, 2] 에서 2, [2, 3] 에서 1/2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                -3,
+                2
+              ],
+              "misconception": "hm-in-dist"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "점의 위치의 변화량과 움직인 거리가 같을 조건으로 알맞은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "그 시간 동안 속도가 0 이상이다",
+              "그 시간 동안 가속도가 0 이상이다",
+              "출발할 때 속도가 0 이다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "거리는 |v(t)| 를, 변화량은 v(t) 를 적분해.",
+            "두 값이 같으려면 |v(t)| = v(t)."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "속도 그래프와 t 축 사이의 넓이가 움직인 거리가 되는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "아주 짧은 시간 동안 움직인 거리는 (속력) × (시간) 이라고 했나요?",
+              "그것이 그래프 아래 가느다란 직사각형의 넓이와 같다고 했나요?",
+              "t 축 아래 부분도 거리로는 양수라 넓이로 더한다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "자동차의 속도 기록만 있어도 **적분으로 움직인 거리** 를 알 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "자동차가 브레이크를 밟은 뒤 t 초일 때 속도가 v(t) = 20 − 5t (m/s) 야. 멈출 때까지 움직인 거리는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 40,
+            "signed": true
+          },
+          "hints": [
+            "t = 4 에서 멈춰.",
+            "$\\displaystyle\\int_{0}^{4} (20 - 5t)\\,dt$."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "엘리베이터가 t 초일 때 속도 v(t) = 6t − t² (m/s) (0 ≤ t ≤ 6) 으로 올라가. 6 초 동안 올라간 높이는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 36,
+            "signed": true
+          },
+          "hints": [
+            "0 ≤ t ≤ 6 에서 속도는 0 이상.",
+            "$\\displaystyle\\int_{0}^{6} (6t - t^{2})\\,dt$."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "공을 위로 던지면 t 초 뒤 속도가 v(t) = 20 − 10t (m/s) 야. 던진 뒤 3 초 동안 공이 움직인 거리는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25,
+            "signed": true
+          },
+          "hints": [
+            "t = 2 에서 가장 높이 올라가 방향이 바뀌어.",
+            "올라간 거리 20, 내려온 거리 5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 15,
+              "misconception": "hm-in-dist"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "위치를 물으면 **처음 위치 + 정적분**, 거리를 물으면 **|v(t)| 를 구간별로** 적분해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "t = 0 일 때 위치가 3 인 점의 속도가 v(t) = 3t² − 4t 일 때 t = 2 에서의 위치는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "3 + $\\displaystyle\\int_{0}^{2} (3t^{2} - 4t)\\,dt$.",
+            "8 − 8 = 0."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "수직선 위를 움직이는 점의 속도가 v(t) = t² − 4t + 3 일 때 t = 0 부터 t = 3 까지 움직인 거리는 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              8,
+              3
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "t = 1 에서 방향이 바뀌어.",
+            "[0, 1] 에서 4/3.",
+            "[1, 3] 에서 4/3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                0,
+                1
+              ],
+              "misconception": "hm-in-dist"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "원점을 출발한 점의 속도가 v(t) = 6 − 2t 일 때 점이 다시 원점에 오는 시각 t (t > 0) 은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "위치는 6t − t².",
+            "6t − t² = 0."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "수직선 위를 움직이는 점의 속도가 v(t) = 3t² − 12 일 때 t = 0 부터 처음으로 운동 방향을 바꿀 때까지 움직인 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 16,
+            "signed": true
+          },
+          "hints": [
+            "t = 2 에서 방향이 바뀌어.",
+            "−$\\displaystyle\\int_{0}^{2} (3t^{2} - 12)\\,dt$."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "두 점 P, Q 가 원점에서 동시에 출발해 수직선 위를 움직여. P 의 속도는 2t + 2, Q 의 속도는 3t² 일 때 출발 뒤 두 점이 다시 만나는 시각은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "P 의 위치 t² + 2t.",
+            "Q 의 위치 t³.",
+            "t³ − t² − 2t = 0."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "속도 그래프의 **넓이와 부호** 만으로도 위치와 거리를 비교할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "수직선 위를 움직이는 점의 속도가 v(t) = 3t² − 6t 일 때 t = 0 부터 t = k 까지 위치의 변화량이 0 인 양수 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "$\\displaystyle\\int_{0}^{k} (3t^{2} - 6t)\\,dt$ = k³ − 3k².",
+            "k³ − 3k² = 0."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "수직선 위를 움직이는 점의 속도가 v(t) = |t − 2| − 1 일 때 t = 0 부터 t = 4 까지 움직인 거리는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "속도 그래프는 V 자 모양.",
+            "t = 1, 3 에서 속도가 0.",
+            "삼각형 세 개의 넓이 1/2, 1, 1/2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **위치와 거리**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "t = 0 일 때 위치가 −2 인 점의 속도가 v(t) = 3t² − 6t + 2 일 때 t = 3 에서의 위치는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "위치는 −2 + $\\displaystyle\\int_{0}^{3} v(t)\\,dt$.",
+              "t³ − 3t² + 2t 에 3 을 넣어.",
+              "27 − 27 + 6."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "−2 + (27 − 27 + 6) = **4**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "수직선 위를 움직이는 점의 속도가 v(t) = t³ − 4t 일 때 t = 0 부터 t = 3 까지 움직인 거리는 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                41,
+                4
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "t = 2 에서 방향이 바뀌어.",
+              "[0, 2] 에서 4.",
+              "[2, 3] 에서 25/4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "−$\\displaystyle\\int_{0}^{2} (t^{3} - 4t)\\,dt$ = 4, $\\displaystyle\\int_{2}^{3} (t^{3} - 4t)\\,dt$ = 25/4 라 합 **41/4**."
+          },
+          {
+            "id": "g1-3",
+            "type": "fraction",
+            "prompt": "원점을 출발한 점의 속도가 v(t) = t² − 6t + 8 일 때 처음으로 운동 방향을 바꾸는 순간의 위치는 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                20,
+                3
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "속도가 0 이 되는 시각은 t = 2, 4.",
+              "처음은 t = 2.",
+              "$\\displaystyle\\int_{0}^{2} (t^{2} - 6t + 8)\\,dt$."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "t = 2 에서 처음 방향이 바뀌고 위치는 8/3 − 12 + 16 = **20/3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **두 점의 운동**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "두 점 P, Q 가 원점에서 동시에 출발해 수직선 위를 움직여. P 의 속도는 3t² − 4t, Q 의 속도는 2t 일 때 출발 뒤 두 점이 다시 만나는 시각은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "P 의 위치 t³ − 2t².",
+              "Q 의 위치 t².",
+              "t³ − 3t² = 0."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "t³ − 2t² = t² 에서 t²(t − 3) = 0, t > 0 이라 t = **3**."
+          },
+          {
+            "id": "g2-2",
+            "type": "fraction",
+            "prompt": "두 점 P, Q 가 원점에서 동시에 출발해 수직선 위를 움직여. P 의 속도는 6 − 2t, Q 의 속도는 2t 일 때 0 ≤ t ≤ 3 에서 두 점 사이의 거리의 최댓값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                9,
+                2
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "P 의 위치 6t − t², Q 의 위치 t².",
+              "거리는 6t − 2t².",
+              "t = 3/2 에서 가장 커."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "0 ≤ t ≤ 3 에서 6t − 2t² ≥ 0 이고 t = 3/2 에서 최댓값 9 − 9/2 = **9/2**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "두 기차 A, B 가 같은 곳에서 동시에 출발해 같은 방향으로 달려. A 의 속도는 2t (m/s), B 의 속도는 12 (m/s) 일 때 A 가 B 를 따라잡는 시각은 출발 뒤 몇 초일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12,
+              "signed": true
+            },
+            "hints": [
+              "A 가 달린 거리 t².",
+              "B 가 달린 거리 12t.",
+              "t² = 12t."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "t² = 12t 에서 t > 0 이라 **12** 초."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **조건으로 읽는 운동**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "수직선 위를 움직이는 점의 속도가 v(t) = t(t − 2)(t − 4) 일 때 t = 0 부터 t = 4 까지 움직인 거리는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8,
+              "signed": true
+            },
+            "hints": [
+              "t = 2 에서 방향이 바뀌어.",
+              "두 부분은 넓이가 같아.",
+              "2$\\displaystyle\\int_{0}^{2} (t^{3} - 6t^{2} + 8t)\\,dt$."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "속도 그래프가 점 (2, 0) 에 대해 대칭이라 거리는 2$\\displaystyle\\int_{0}^{2} (t^{3} - 6t^{2} + 8t)\\,dt$ = 2 × 4 = **8**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "수직선 위를 움직이는 점의 속도가 v(t) = 2t − k 이고 t = 0 부터 t = 6 까지 위치의 변화량이 0 일 때 이 동안 움직인 거리는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 18,
+              "signed": true
+            },
+            "hints": [
+              "36 − 6k = 0.",
+              "k = 6.",
+              "$\\displaystyle\\int_{0}^{6} |2t - 6|\\,dt$."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "k = 6 이라 거리는 $\\displaystyle\\int_{0}^{3} (6 - 2t)\\,dt$ + $\\displaystyle\\int_{3}^{6} (2t - 6)\\,dt$ = 9 + 9 = **18**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "수직선 위를 움직이는 점의 속도가 v(t) = pt² + qt 이고 t = 3 에서 운동 방향을 바꾸며 t = 0 부터 t = 3 까지 위치의 변화량이 9 일 때 p + q 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "v(3) = 9p + 3q = 0.",
+              "$\\displaystyle\\int_{0}^{3} v(t)\\,dt$ = 9p + 9q/2 = 9.",
+              "q = −3p."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "q = −3p 를 넣으면 9p − 27p/2 = −9p/2 = 9 에서 p = −2, q = 6. p + q = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "자동차 주행 거리계",
+      "md": "자동차는 바퀴가 도는 빠르기로 속도를 재고, 그 속도를 시간에 따라 계속 더해 달린 거리를 보여 줘. 속도를 적분해 거리를 구하는 셈이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "제자리로 돌아온 산책",
+      "md": "강아지가 앞뒤로 뛰어다니다가 처음 자리로 돌아왔어. 위치의 변화량은 0 이지만 강아지가 뛴 거리는 0 이 아니야. 두 값이 같아지려면 강아지가 어떻게 움직여야 할까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-in-dist",
+      "description": "움직인 거리를 구할 때 속도의 부호가 바뀌는 시각에서 구간을 나누지 않아 위치의 변화량을 거리로 씀",
+      "hint": "속도가 0 이 되는 시각을 먼저 찾게 한다."
+    }
+  ]
+}
