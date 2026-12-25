@@ -22,7 +22,7 @@ describe("과목·학교급 선택", () => {
     expect(scopeFromCookie(undefined)).toBeUndefined();
   });
 
-  it("탭: 수학·과학·영어·국어를 누를 수 있고, 수학 학교급은 초등·중등만 (고등은 준비 중)", () => {
+  it("탭: 수학·과학·영어·국어를 누를 수 있고, 수학 학교급은 초등·중등·고등 (T303 고등 수학 첫 단원)", () => {
     const t = scopeTabs(nodes, { subject: "math", school: "middle" });
     expect(t.subjects.filter((s) => s.enabled).map((s) => s.id)).toEqual(["math", "science", "english", "korean"]);
     // 영어 탭은 첫 영어 단원(T202 초5 1단원)이 들어오면 눌린다
@@ -35,11 +35,11 @@ describe("과목·학교급 선택", () => {
     expect(t.schools.map((s) => [s.label, s.enabled])).toEqual([
       ["초등", true],
       ["중등", true],
-      ["고등", false],
+      ["고등", true],
     ]);
   });
 
-  it("T278: 영어는 고등 영어 단원이 들어오면 고등 탭이 열리고, 다른 과목의 고등 탭은 그대로 준비 중", () => {
+  it("T278·T303: 영어·수학은 고등 단원이 들어오면 고등 탭이 열리고, 과학·국어의 고등 탭은 그대로 준비 중", () => {
     const t = scopeTabs(nodes, { subject: "english", school: "high" });
     expect(t.schools.map((s) => [s.label, s.enabled])).toEqual([
       ["초등", true],
@@ -48,13 +48,16 @@ describe("과목·학교급 선택", () => {
     ]);
     const auto = () => ({ subject: "math" as const, school: "elementary" as const });
     expect(resolveScope(nodes, [{ subject: "english", school: "high" }], auto)).toEqual({ subject: "english", school: "high" });
-    for (const subject of ["math", "science", "korean"] as const) {
+    for (const subject of ["science", "korean"] as const) {
       expect(scopeTabs(nodes, { subject, school: "elementary" }).schools.find((s) => s.id === "high")?.enabled, subject).toBe(false);
     }
+    expect(scopeTabs(nodes, { subject: "math", school: "elementary" }).schools.find((s) => s.id === "high")?.enabled).toBe(true);
     // 고등 영어는 중3 영어 마지막 단원 테마를 선수로 두어, 처음 시작한 아이에게는 모두 잠겨 있다 (en-high-sequence.md)
     const start = unlockReady([], nodes).filter((p) => p.status === "learning").map((p) => p.nodeId);
     expect(start.length).toBeGreaterThan(0);
     expect(start.some((id) => id.startsWith("en.h"))).toBe(false);
+    // 고등 수학도 중3 노드를 선수로 두어 처음에는 잠겨 있다 (h-math-sequence.md)
+    expect(start.some((id) => id.startsWith("m.h"))).toBe(false);
   });
 
   it("고른 적이 없으면: 새로 시작한 아이는 초등, 초등을 다 익히면 중등", () => {
@@ -70,7 +73,7 @@ describe("과목·학교급 선택", () => {
   it("주소 → 쿠키 → 지금 배우는 곳 순서. 콘텐츠 없는 학교급은 건너뛴다", () => {
     const auto = () => ({ subject: "math" as const, school: "elementary" as const });
     expect(resolveScope(nodes, [undefined, { subject: "math", school: "middle" }], auto).school).toBe("middle");
-    expect(resolveScope(nodes, [{ subject: "math", school: "high" }, undefined], auto).school).toBe("elementary");
+    expect(resolveScope(nodes, [{ subject: "science", school: "high" }, undefined], auto).school).toBe("elementary");
     expect(resolveScope(nodes, [{ subject: "english", school: "elementary" }], auto)).toEqual({ subject: "english", school: "elementary" });
     expect(resolveScope(nodes, [{ subject: "english", school: "middle" }], auto)).toEqual({ subject: "english", school: "middle" });
     expect(resolveScope(nodes, [{ subject: "science", school: "elementary" }], auto)).toEqual({ subject: "science", school: "elementary" });

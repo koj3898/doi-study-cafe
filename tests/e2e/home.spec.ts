@@ -73,7 +73,8 @@ test("T112 과목 탭 → 학교급: 중등을 고르면 중등 기준으로 보
   await expect(subjects.getByRole("button", { name: "영어", exact: true })).toBeEnabled();
   const schools = page.getByRole("navigation", { name: "학교급" });
   await expect(schools.getByRole("button", { name: "초등" })).toHaveAttribute("aria-pressed", "true");
-  await expect(schools.getByRole("button", { name: "고등: 준비 중" })).toBeDisabled();
+  // T303: 고등 수학 첫 단원이 들어와서 수학의 고등 탭도 누를 수 있다
+  await expect(schools.getByRole("button", { name: "고등", exact: true })).toBeEnabled();
   await schools.getByRole("button", { name: "중등" }).click();
   await expect(page).toHaveURL(/\?subject=math&school=middle$/);
   await expect(page.getByRole("navigation", { name: "학교급" }).getByRole("button", { name: "중등" })).toHaveAttribute("aria-pressed", "true");

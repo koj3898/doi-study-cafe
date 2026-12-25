@@ -1,0 +1,602 @@
+{
+  "id": "m.h1.poly.multiply",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h1",
+  "domain": "change-relation",
+  "title": "다항식의 곱셈과 곱셈 공식의 변형",
+  "summary": "다항식의 곱셈은 분배법칙으로 전개해 동류항을 정리한다. (a + b + c)², (a ± b)³, (a ± b)(a² ∓ ab + b²) 같은 곱셈 공식을 쓰고, a² + b² = (a + b)² − 2ab, a³ + b³ = (a + b)³ − 3ab(a + b) 처럼 변형해 값을 구한다.",
+  "prerequisites": [
+    "m.h1.poly.arrange",
+    "m.m3.poly.identities"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "곱셈 공식: $(a + b + c)^2 = a^2 + b^2 + c^2 + 2ab + 2bc + 2ca$, $(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$, $(a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3$, $(a + b)(a^2 - ab + b^2) = a^3 + b^3$, $(a - b)(a^2 + ab + b^2) = a^3 - b^3$."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$(x + 2)(x^2 - 3x + 1)$을 전개한 식에서 $x^2$의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "x × (−3x) 와 2 × x² 이 x² 항이야."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$(x + 2)^3$을 전개한 식에서 x의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "$3ab^2$ 꼴: 3 × x × 2².",
+            "3을 빠뜨리지 마."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "hm-poly-cube-coef"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "$(x - 1)(x^2 + x + 1)$을 전개한 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$x^3 - 1$",
+              "$x^3 + 1$",
+              "$x^3 - 3x^2 + 3x - 1$"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "$(a - b)(a^2 + ab + b^2) = a^3 - b^3$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "hm-poly-cube-confuse"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**곱셈 공식의 변형**: $a^2 + b^2 = (a + b)^2 - 2ab$, $a^3 + b^3 = (a + b)^3 - 3ab(a + b)$. 두 수의 합과 곱만 알아도 제곱의 합, 세제곱의 합을 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "a + b = 5, ab = 3 일 때 $a^2 + b^2$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 19
+          },
+          "hints": [
+            "(a + b)² − 2ab.",
+            "25 − 6."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 25,
+              "misconception": "hm-poly-square-no-middle"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "a + b = 3, ab = 1 일 때 $a^3 + b^3$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "(a + b)³ − 3ab(a + b).",
+            "27 − 9."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 24,
+              "misconception": "hm-poly-cube-transform"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "$(a + b + c)^2$을 전개하면 $a^2 + b^2 + c^2 + 2ab + 2bc + 2ca$가 되는 까닭을 정사각형 넓이 그림으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "한 변이 a + b + c 인 정사각형을 9조각으로 나눴나요?",
+              "ab, bc, ca 조각이 두 개씩 있다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "넓이와 부피는 곱으로 구하니까 곱셈 공식이 그대로 쓰여. 합과 곱을 알면 대각선이나 겉넓이도 구할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "한 모서리의 길이가 x + 1 인 정육면체의 부피를 전개한 식에서 $x^2$의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "(x + 1)³ = x³ + 3x² + 3x + 1."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "가로와 세로의 합이 10, 넓이가 21인 직사각형이 있어. 대각선 길이의 제곱은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 58
+          },
+          "hints": [
+            "가로 a, 세로 b 라 하면 대각선² = a² + b².",
+            "(a + b)² − 2ab."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 100,
+              "misconception": "hm-poly-square-no-middle"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "모든 모서리 길이의 합이 36이고 대각선의 길이가 $\\sqrt{41}$인 직육면체의 겉넓이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "hints": [
+            "세 모서리를 a, b, c 라 하면 4(a + b + c) = 36.",
+            "a² + b² + c² = 41, 겉넓이 = 2(ab + bc + ca).",
+            "(a + b + c)² = a² + b² + c² + 2(ab + bc + ca)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "구하는 식을 합과 곱으로 바꿔 쓰는 것이 열쇠야. $x + \\frac{1}{x}$ 꼴은 x 와 $\\frac{1}{x}$의 곱이 1 이라는 점을 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$(x^2 + x + 1)(x^2 - x + 1)$을 전개한 식에서 $x^2$의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "(x² + 1 + x)(x² + 1 − x) = (x² + 1)² − x²."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$(2x - y)^3$을 전개한 식에서 $xy^2$의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "$3ab^2$ 꼴에서 a = 2x, b = y.",
+            "3 × 2x × y²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "hm-poly-cube-coef"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$x + \\frac{1}{x} = 3$일 때 $x^3 + \\frac{1}{x^3}$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "$(x + \\frac{1}{x})^3 - 3(x + \\frac{1}{x})$.",
+            "27 − 9."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 24,
+              "misconception": "hm-poly-cube-transform"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "a − b = 2, ab = 4 일 때 $a^3 - b^3$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 32
+          },
+          "hints": [
+            "a³ − b³ = (a − b)³ + 3ab(a − b).",
+            "8 + 24."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "a + b + c = 6, ab + bc + ca = 11 일 때 $a^2 + b^2 + c^2$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 14
+          },
+          "hints": [
+            "(a + b + c)² − 2(ab + bc + ca).",
+            "36 − 22."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 25,
+              "misconception": "hm-poly-three-square"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "같은 모양의 괄호를 짝지어 곱하면 공식이 연달아 쓰여."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$(x + 1)(x + 2)(x + 3)(x + 4)$를 전개한 식에서 $x^2$의 계수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 35
+          },
+          "hints": [
+            "(x + 1)(x + 4) = x² + 5x + 4, (x + 2)(x + 3) = x² + 5x + 6.",
+            "x² + 5x 를 한 덩어리로 봐."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "$(2 + 1)(2^2 + 1)(2^4 + 1)(2^8 + 1)$의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 65535
+          },
+          "hints": [
+            "앞에 (2 − 1)을 곱해도 값은 같아.",
+            "(2 − 1)(2 + 1) = 2² − 1 이 연달아 생겨."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **곱셈 공식 쓰기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$(x + y - 1)^2$을 전개한 식에서 xy의 계수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "hints": [
+              "(a + b + c)² 의 2ab.",
+              "c = −1 이라 생각하면 ab 항은 xy 항이야.",
+              "2 × x × y."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "2 × x × y 이므로 **2**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$(x - 2)^3$을 전개한 식의 상수항은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": -8,
+              "signed": true
+            },
+            "hints": [
+              "(−2)³.",
+              "$(a - b)^3$의 마지막 항은 $-b^3$.",
+              "b = 2."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "(−2)³ = **−8**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "곱셈 공식을 이용해 $101^3$을 계산한 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1030301
+            },
+            "hints": [
+              "(100 + 1)³.",
+              "100³ + 3·100²·1 + 3·100·1 + 1.",
+              "1000000 + 30000 + 300 + 1."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "1000000 + 30000 + 300 + 1 = **1030301**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **합과 곱으로 바꾸기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "a + b = 4, ab = 2 일 때 $a^4 + b^4$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 136
+            },
+            "hints": [
+              "a² + b² = 12.",
+              "a⁴ + b⁴ = (a² + b²)² − 2(ab)².",
+              "(ab)² = 4."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "12² − 2 × 4 = **136**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$x - \\frac{1}{x} = 2$일 때 $x^3 - \\frac{1}{x^3}$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 14
+            },
+            "hints": [
+              "$(x - \\frac{1}{x})^3 + 3(x - \\frac{1}{x})$.",
+              "8 + 6.",
+              "$x^3 - \\frac{1}{x^3} = (x - \\frac{1}{x})^3 + 3(x - \\frac{1}{x})$을 전개로 확인해."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "**14**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "a + b + c = 0, abc = 2 일 때 $a^3 + b^3 + c^3$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "a³ + b³ + c³ − 3abc = (a + b + c)(⋯).",
+              "a + b + c = 0 이면 a³ + b³ + c³ = 3abc.",
+              "abc = 2 를 넣어."
+            ],
+            "tags": [
+              "proof"
+            ],
+            "solution": "3 × 2 = **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **이어지는 공식**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$(1 + x)(1 + x^2)(1 + x^4)(1 + x^8)$을 전개하면 항은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16
+            },
+            "hints": [
+              "각 괄호에서 1 또는 x의 거듭제곱을 하나씩 골라 곱해.",
+              "지수의 합이 겹치지 않아: 0부터 15까지.",
+              "곱한 결과는 $(1 - x^{16}) \\div (1 - x)$와 같아."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "$x^0$부터 $x^{15}$까지 계수가 1인 항이 하나씩, 모두 **16**개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$(x^2 + x + 1)^3$을 전개한 식에서 $x^3$의 계수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7
+            },
+            "hints": [
+              "세 괄호에서 지수 합이 3이 되게 골라.",
+              "x·x·x 한 가지, x²·x·1 은 순서 6가지.",
+              "x² 을 쓰는 경우와 쓰지 않는 경우로 나눠 세어."
+            ],
+            "tags": [
+              "combinatorics"
+            ],
+            "solution": "1 + 6 = **7**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "a + b = 3, ab = 1 일 때 $a^5 + b^5$의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 123
+            },
+            "hints": [
+              "$a^n + b^n$ = (a + b)($a^{n-1} + b^{n-1}$) − ab($a^{n-2} + b^{n-2}$).",
+              "2, 3, 7, 18, 47, …",
+              "a⁵ + b⁵ = 3 × 47 − 1 × 18."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "a² + b² = 7, a³ + b³ = 18, a⁴ + b⁴ = 3 × 18 − 7 = 47, a⁵ + b⁵ = 3 × 47 − 18 = **123**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "field",
+      "title": "블록으로 만드는 세제곱",
+      "md": "한 변이 a + b 인 정육면체를 잘라 보면 a³, b³ 조각 하나씩과 a²b, ab² 조각이 세 개씩 나와. 그래서 (a + b)³ 에 3이 붙어. 쌓기 나무로 직접 만들어 세어 봐.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "암산 마술",
+      "md": "99² 은 (100 − 1)², 1001 × 999 는 (1000 + 1)(1000 − 1) 로 바꾸면 암산이 돼. 102³ 은 어떤 공식으로 암산할 수 있을까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-poly-cube-coef",
+      "description": "세제곱 공식의 계수 3 을 빠뜨림",
+      "hint": "정육면체 쌓기 그림에서 a²b 조각이 세 개임을 세게 한다."
+    },
+    {
+      "id": "hm-poly-cube-confuse",
+      "description": "(a − b)(a² + ab + b²) 와 (a − b)³ 을 혼동함",
+      "hint": "두 식을 각각 전개해 비교하게 한다."
+    },
+    {
+      "id": "hm-poly-square-no-middle",
+      "description": "(a + b)² 을 a² + b² 으로 생각해 2ab 를 빼지 않음",
+      "hint": "한 변이 a + b 인 정사각형 넓이 그림에서 ab 조각 두 개를 보게 한다."
+    },
+    {
+      "id": "hm-poly-cube-transform",
+      "description": "a³ + b³ = (a + b)³ − 3ab 처럼 (a + b) 를 곱하지 않음",
+      "hint": "3a²b + 3ab² = 3ab(a + b) 로 묶이는 과정을 쓰게 한다."
+    },
+    {
+      "id": "hm-poly-three-square",
+      "description": "a² + b² + c² 을 구할 때 ab + bc + ca 에 2 를 곱하지 않음",
+      "hint": "(a + b + c)² 전개식을 다시 쓰고 2 가 어디 붙는지 표시하게 한다."
+    }
+  ]
+}

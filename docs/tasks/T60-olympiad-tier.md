@@ -87,8 +87,10 @@ T11 의 3층 위에 4층을 하나 더 둔다.
 | 중3 | 6 원의 성질 | m.m3.circle.apply |
 | 중3 | 7 대푯값과 산포도 | m.m3.stat.standard |
 | 중3 | 8 상관관계 | m.m3.corr.interpret |
+| 고1 | 1 다항식의 연산 | m.h1.poly.divide |
 
 - 중2·중3 17개 단원은 T260(2026-12-17)에서 같은 방식으로 추가했다.
+- 고등 수학 단원(T303~, `docs/curriculum/h-math-sequence.md`)도 단원마다 한 노드에 4층을 두고 이 표에 한 줄씩 더한다.
 
 ## 4. 완료 기준
 
