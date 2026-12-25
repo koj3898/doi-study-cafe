@@ -1,0 +1,578 @@
+{
+  "id": "m.h2.seq.arith",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "change-relation",
+  "title": "수열과 등차수열",
+  "summary": "차례로 나열된 수의 열을 수열이라 하고, 각 수를 항, n 번째 항을 일반항 $a_{n}$ 이라 한다. 수열은 자연수 n 에 $a_{n}$ 을 대응시키는 함수로 볼 수 있다. 첫째항부터 차례로 일정한 수 d 를 더하여 만든 수열을 등차수열, d 를 공차라 하며 일반항은 $a_{n}$ = a + (n − 1)d 이다. 세 수 a, b, c 가 이 순서로 등차수열을 이루면 b 를 a 와 c 의 등차중항이라 하고 2b = a + c 이다.",
+  "prerequisites": [
+    "m.h1.func.meaning",
+    "m.m2.func.meaning"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "수열은 **n 번째 자리에 $a_{n}$** 을 정하는 규칙이야. 같은 수 d 를 계속 더하면 **등차수열**, 일반항은 **$a_{n}$ = a + (n − 1)d**."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "수열 1, 4, 7, 10, … 의 제 10 항은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 28,
+            "signed": true
+          },
+          "hints": [
+            "공차 3.",
+            "1 + 9 × 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 31,
+              "misconception": "hm-ar-n1"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "첫째항이 20 이고 공차가 −3 인 등차수열의 제 5 항은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "20 + 4 × (−3)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "hm-ar-n1"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "세 수 3, x, 11 이 이 순서로 등차수열을 이룰 때 x 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "2x = 3 + 11."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "두 항을 알면 **항 번호의 차 × 공차 = 두 항의 차** 로 공차를 구해. 등차중항은 양옆 수의 평균이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$a_{3}$ = 7, $a_{7}$ = 19 인 등차수열의 공차는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "$a_{7}$ − $a_{3}$ = 4d.",
+            "12 = 4d."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -3,
+              "misconception": "hm-ar-diff"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "일반항이 $a_{n}$ = 5n − 2 인 수열의 공차는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "$a_{n+1}$ − $a_{n}$ 을 계산해."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "세 수 a, b, c 가 이 순서로 등차수열이면 2b = a + c 인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "공차를 d 라 하면 b − a = d, c − b = d 라고 했나요?",
+              "그래서 b − a = c − b 라고 했나요?",
+              "정리하면 2b = a + c 라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "일정하게 늘거나 줄어드는 좌석 수, 저금, 기온은 등차수열로 나타나."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "공연장 좌석이 첫째 줄 12 석이고 줄마다 3 석씩 늘어. 15 번째 줄은 몇 석일까?",
+          "answer": {
+            "kind": "number",
+            "value": 54,
+            "signed": true
+          },
+          "hints": [
+            "12 + 14 × 3."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "처음 20000 원이 있는 저금통에 매달 5000 원씩 넣으면 몇 달 뒤 처음으로 80000 원 이상이 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 12,
+            "signed": true
+          },
+          "hints": [
+            "n 달 뒤 20000 + 5000n.",
+            "≥ 80000."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "지면의 기온이 18 °C 이고 100 m 올라갈 때마다 0.6 °C 씩 내려가. 높이 1500 m 의 기온은 몇 °C 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9,
+            "signed": true
+          },
+          "hints": [
+            "15 번 내려가.",
+            "18 − 15 × 0.6."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "공차와 첫째항을 먼저 정하면 일반항이 나와. **$a_{n}$ > 100** 처럼 조건이 있으면 일반항으로 부등식을 세워."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "제 5 항이 13, 제 12 항이 34 인 등차수열에서 처음으로 100 보다 커지는 항은 제 몇 항일까?",
+          "answer": {
+            "kind": "number",
+            "value": 35,
+            "signed": true
+          },
+          "hints": [
+            "7d = 21, d = 3.",
+            "$a_{1}$ = 1, $a_{n}$ = 3n − 2.",
+            "3n − 2 > 100."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "세 수 x − 2, 2x, x + 10 이 이 순서로 등차수열을 이룰 때 x 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "2 × 2x = (x − 2) + (x + 10)."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "등차수열 $a_{n}$ 에서 $a_{2}$ + $a_{8}$ = 30 일 때 $a_{5}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15,
+            "signed": true
+          },
+          "hints": [
+            "$a_{2}$ + $a_{8}$ = 2$a_{5}$.",
+            "$a_{5}$ 는 $a_{2}$ 와 $a_{8}$ 의 한가운데."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "두 수 2 와 30 사이에 6 개의 수를 넣어 전체가 등차수열이 되게 할 때 공차는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "모두 8 개의 항.",
+            "30 = 2 + 7d."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "첫째항이 50 이고 공차가 −4 인 등차수열에서 처음으로 음수가 되는 항은 제 몇 항일까?",
+          "answer": {
+            "kind": "number",
+            "value": 14,
+            "signed": true
+          },
+          "hints": [
+            "50 − 4(n − 1) < 0.",
+            "n > 13.5."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 13,
+              "misconception": "hm-ar-n1"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "등차수열은 **일차함수의 그래프 위의 점**처럼 늘어서. 두 등차수열을 더해도 등차수열이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "삼각형의 세 각의 크기가 등차수열을 이루고 가장 작은 각이 30° 일 때 가장 큰 각은 몇 도일까?",
+          "answer": {
+            "kind": "number",
+            "value": 90,
+            "signed": true
+          },
+          "hints": [
+            "가운데 각은 180 ÷ 3.",
+            "30, 60, 90."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "공차가 3 인 등차수열 $a_{n}$ 과 공차가 −5 인 등차수열 $b_{n}$ 에 대하여 수열 $a_{n}$ + $b_{n}$ 의 공차는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "($a_{n+1}$ + $b_{n+1}$) − ($a_{n}$ + $b_{n}$).",
+            "3 + (−5)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **일반항 다루기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$a_{4}$ = 11, $a_{10}$ = 29 인 등차수열에서 $a_{1}$ + $a_{20}$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 61,
+              "signed": true
+            },
+            "hints": [
+              "6d = 18.",
+              "$a_{1}$ = 2.",
+              "$a_{20}$ = 2 + 19 × 3."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "6d = 18 에서 d = 3, $a_{1}$ = 11 − 9 = 2, $a_{20}$ = 59. 합 **61**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "직각삼각형의 세 변의 길이가 공차 2 인 등차수열을 이룰 때 이 삼각형의 넓이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24,
+              "signed": true
+            },
+            "hints": [
+              "세 변 a, a + 2, a + 4.",
+              "a² + (a + 2)² = (a + 4)².",
+              "a = 6."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "a² + (a + 2)² = (a + 4)² 에서 a² − 4a − 12 = 0, a = 6. 세 변 6, 8, 10 이라 넓이 **24**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "두 등차수열 3, 7, 11, … 과 5, 8, 11, … 에 공통으로 들어 있는 수 중 100 이하인 것은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8,
+              "signed": true
+            },
+            "hints": [
+              "4 로 나누어 나머지 3, 3 으로 나누어 나머지 2.",
+              "11 부터 12 씩 커져.",
+              "11, 23, …, 95."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "공통인 수는 11 부터 공차 12 인 등차수열 11, 23, …, 95 라 **8**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **등차중항과 방정식**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "등차수열을 이루는 세 수의 합이 15, 곱이 80 일 때 가장 큰 수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8,
+              "signed": true
+            },
+            "hints": [
+              "세 수를 a − d, a, a + d 로 놓아.",
+              "3a = 15.",
+              "5(25 − d²) = 80."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a = 5, 5(25 − d²) = 80 에서 d² = 9. 세 수 2, 5, 8 이라 가장 큰 수 **8**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "이차방정식 x² − 12x + k = 0 의 두 근 α, β (α < β) 에 대하여 3, α, β 가 이 순서로 등차수열을 이룰 때 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 35,
+              "signed": true
+            },
+            "hints": [
+              "2α = 3 + β.",
+              "α + β = 12.",
+              "αβ = k."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2α = 3 + β 와 α + β = 12 에서 α = 5, β = 7. k = αβ = **35**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "$a_{n}$ = 2n + 1, $b_{n}$ = 3n − 1 일 때 수열 $a_{b_n}$ 의 공차는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6,
+              "signed": true
+            },
+            "hints": [
+              "$a_{b_n}$ = 2$b_{n}$ + 1.",
+              "= 2(3n − 1) + 1.",
+              "= 6n − 1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "$a_{b_n}$ = 2(3n − 1) + 1 = 6n − 1 이라 공차 **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **조건에서 찾기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$a_{3}$ = 7, $a_{7}$ = 3 인 등차수열에서 $a_{10}$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0,
+              "signed": true
+            },
+            "hints": [
+              "4d = −4.",
+              "d = −1.",
+              "$a_{10}$ = $a_{7}$ + 3d."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "4d = 3 − 7 에서 d = −1, $a_{10}$ = 3 − 3 = **0**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "100 이하의 자연수 중 3 으로 나누면 나머지가 2 이고 5 로 나누면 나머지가 3 인 수는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7,
+              "signed": true
+            },
+            "hints": [
+              "조건을 모두 만족하는 가장 작은 수는 8.",
+              "15 씩 커져.",
+              "8, 23, …, 98."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "조건을 만족하는 수는 8 부터 공차 15 인 등차수열 8, 23, 38, 53, 68, 83, 98 로 **7**개."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "등차수열 $a_{n}$ 에서 $a_{1}$ + $a_{2}$ + $a_{3}$ = 12, $a_{4}$ + $a_{5}$ + $a_{6}$ = 39 일 때 공차는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "두 식을 빼.",
+              "$a_{4}$ − $a_{1}$ = 3d.",
+              "9d = 27."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "($a_{4}$ + $a_{5}$ + $a_{6}$) − ($a_{1}$ + $a_{2}$ + $a_{3}$) = 9d = 27 이라 d = **3**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "가우스의 덧셈",
+      "md": "어린 가우스가 1 부터 100 까지 더하라는 숙제를 순식간에 끝냈다는 이야기가 전해져. 처음과 끝을 짝지으면 101 이 50 쌍 생긴다는 것을 알아챈 거야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "계단 쌓기",
+      "md": "블록으로 계단을 쌓는데 1 층에 1 개, 2 층에 3 개, 3 층에 5 개처럼 2 개씩 늘려. 10 층은 몇 개일까? 100 층은?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-ar-n1",
+      "description": "일반항에서 (n − 1)d 대신 nd 를 쓰거나 항의 개수를 하나 잘못 셈",
+      "hint": "제 1 항에는 d 를 한 번도 더하지 않았음을 표로 확인하게 한다."
+    },
+    {
+      "id": "hm-ar-diff",
+      "description": "공차를 뒤 항에서 앞 항을 빼지 않고 거꾸로 뺌",
+      "hint": "공차는 늘 $a_{n+1}$ − $a_{n}$ 임을 두 항으로 확인하게 한다."
+    }
+  ]
+}
