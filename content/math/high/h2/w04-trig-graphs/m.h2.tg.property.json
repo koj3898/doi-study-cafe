@@ -1,0 +1,646 @@
+{
+  "id": "m.h2.tg.property",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "change-relation",
+  "title": "삼각함수의 성질",
+  "summary": "삼각함수의 그래프와 단위원에서 다음 성질이 성립한다. sin (2nπ + θ) = sin θ, cos (2nπ + θ) = cos θ, tan (nπ + θ) = tan θ. sin (−θ) = −sin θ, cos (−θ) = cos θ, tan (−θ) = −tan θ. sin (π ± θ) = ∓sin θ, cos (π ± θ) = −cos θ, tan (π ± θ) = ±tan θ. sin ($\\frac{\\pi}{2}$ ± θ) = cos θ, cos ($\\frac{\\pi}{2}$ ± θ) = ∓sin θ, tan ($\\frac{\\pi}{2}$ − θ) = 1/tan θ. 이를 이용하면 모든 각의 삼각함수 값을 0 이상 $\\frac{\\pi}{2}$ 이하의 각으로 바꿔 구할 수 있다.",
+  "prerequisites": [
+    "m.h2.tg.graph",
+    "m.h2.trig.relation"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**−θ** 는 x축 대칭이라 sin 과 tan 만 부호가 바뀌어. **π ± θ**, **$\\frac{\\pi}{2}$ ± θ** 는 동경이 어느 사분면에 가는지 보고 부호를 정해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "sin (−$\\frac{\\pi}{6}$) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              -1,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "sin (−θ) = −sin θ.",
+            "sin ($\\frac{\\pi}{6}$) = 1/2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                2
+              ],
+              "misconception": "hm-tp-sign"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "모든 θ 에 대하여 cos (π + θ) = k cos θ 일 때 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "동경이 원점에 대하여 대칭.",
+            "x좌표의 부호가 바뀌어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-tp-sign"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "sin ($\\frac{\\pi}{2}$ + θ) 와 늘 같은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "cos θ",
+              "sin θ",
+              "−cos θ"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "$\\frac{\\pi}{2}$ + θ 는 θ 를 90° 돌린 각.",
+            "θ 가 예각이면 $\\frac{\\pi}{2}$ + θ 는 제2사분면의 각이라 sin 은 양수."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-tp-swap"
+            },
+            {
+              "value": 2,
+              "misconception": "hm-tp-sign"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "큰 각은 **2π 의 배수를 빼고**, 다시 **π ± θ 나 $\\frac{\\pi}{2}$ ± θ** 꼴로 바꿔. 부호는 원래 각의 사분면으로 정해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "tan ($\\frac{5\\pi}{4}$) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "$\\frac{5\\pi}{4}$ = π + $\\frac{\\pi}{4}$.",
+            "tan (π + θ) = tan θ."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -1,
+              "misconception": "hm-tp-sign"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "fraction",
+          "prompt": "sin ($\\frac{2\\pi}{3}$) × cos ($\\frac{5\\pi}{6}$) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              -3,
+              4
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "sin ($\\frac{2\\pi}{3}$) = sin ($\\frac{\\pi}{3}$).",
+            "cos ($\\frac{5\\pi}{6}$) = −cos ($\\frac{\\pi}{6}$)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                3,
+                4
+              ],
+              "misconception": "hm-tp-sign"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "sin (−θ) = −sin θ 가 성립하는 까닭을 단위원으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "각 θ 와 −θ 를 나타내는 동경이 x축에 대하여 대칭이라고 했나요?",
+              "두 점의 y좌표는 부호만 다르다고 했나요?",
+              "sin 은 y좌표라 sin (−θ) = −sin θ 라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "되풀이되는 현상에서 다른 시각의 값을 성질로 바로 비교할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "놀이기구의 높이가 h(t) = 10 + 8 sin (πt/30) (m, t 는 초) 일 때 10 초 뒤 높이와 20 초 뒤 높이의 차는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0,
+            "signed": true
+          },
+          "hints": [
+            "$\\frac{\\pi}{3}$ 과 $\\frac{2\\pi}{3}$.",
+            "sin (π − θ) = sin θ."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "어느 날 기온이 T(t) = 15 − 6 cos (πt/12) (°C, t 는 시각) 일 때 오후 4 시 (t = 16) 의 기온은 몇 °C 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18,
+            "signed": true
+          },
+          "hints": [
+            "cos ($\\frac{4\\pi}{3}$) = −cos ($\\frac{\\pi}{3}$) = −1/2.",
+            "15 + 3."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "바닷물 높이가 h(t) = 4 + 2 sin (πt/6) (m) 일 때 t = 7 의 높이는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "sin ($\\frac{7\\pi}{6}$) = −sin ($\\frac{\\pi}{6}$).",
+            "4 − 1."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**$\\frac{\\pi}{2}$ − θ** 꼴이 짝지어지면 sin 과 cos 이 바뀌어서 **sin² + cos² = 1** 이 쓰여. 여러 값을 더할 땐 서로 지워지는 짝을 찾아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "sin (−$\\frac{5\\pi}{6}$) × tan ($\\frac{3\\pi}{4}$) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "sin (−$\\frac{5\\pi}{6}$) = −1/2.",
+            "tan ($\\frac{3\\pi}{4}$) = −1."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "sin² 10° + sin² 20° + … + sin² 80° 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "sin 80° = cos 10°.",
+            "sin² 10° + sin² 80° = 1.",
+            "짝이 네 개."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "cos ($\\frac{\\pi}{5}$) + cos ($\\frac{2\\pi}{5}$) + cos ($\\frac{3\\pi}{5}$) + cos ($\\frac{4\\pi}{5}$) 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0,
+            "signed": true
+          },
+          "hints": [
+            "cos ($\\frac{4\\pi}{5}$) = −cos ($\\frac{\\pi}{5}$).",
+            "cos ($\\frac{3\\pi}{5}$) = −cos ($\\frac{2\\pi}{5}$)."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "sin (π + θ) + sin (π − θ) + cos ($\\frac{\\pi}{2}$ − θ) 를 간단히 하면 k sin θ 야. k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1,
+            "signed": true
+          },
+          "hints": [
+            "sin (π + θ) = −sin θ.",
+            "sin (π − θ) = sin θ.",
+            "cos ($\\frac{\\pi}{2}$ − θ) = sin θ."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "hm-tp-sign"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "θ = $\\frac{\\pi}{8}$ 일 때 sin ($\\frac{\\pi}{2}$ − θ)/cos θ + tan (π + θ)/tan θ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "sin ($\\frac{\\pi}{2}$ − θ) = cos θ.",
+            "tan (π + θ) = tan θ."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "1° 부터 89° 까지처럼 많은 값을 더할 땐 **θ 와 90° − θ** 짝을 지어. 가운데 45° 가 남는지 확인해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "fraction",
+          "prompt": "cos² 1° + cos² 2° + … + cos² 89° 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              89,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "cos² θ + cos² (90° − θ) = 1.",
+            "1° ~ 44° 와 46° ~ 89° 가 짝.",
+            "cos² 45° = 1/2 이 남아."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "sin ($\\frac{\\pi}{2}$ + θ) cos (π − θ) + cos ($\\frac{\\pi}{2}$ + θ) sin (π − θ) 를 간단히 한 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -1,
+            "signed": true
+          },
+          "hints": [
+            "cos θ × (−cos θ).",
+            "(−sin θ) × sin θ.",
+            "−(cos² θ + sin² θ)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **값 바꾸기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "sin ($\\frac{13\\pi}{6}$) + cos (−$\\frac{11\\pi}{3}$) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "$\\frac{13\\pi}{6}$ = 2π + $\\frac{\\pi}{6}$.",
+              "cos (−$\\frac{11\\pi}{3}$) = cos ($\\frac{11\\pi}{3}$).",
+              "$\\frac{11\\pi}{3}$ = 4π − $\\frac{\\pi}{3}$."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "sin ($\\frac{13\\pi}{6}$) = sin ($\\frac{\\pi}{6}$) = 1/2, cos (−$\\frac{11\\pi}{3}$) = cos ($\\frac{\\pi}{3}$) = 1/2. 합 **1**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "tan (−$\\frac{7\\pi}{4}$) + tan ($\\frac{5\\pi}{6}$) × tan ($\\frac{\\pi}{3}$) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0,
+              "signed": true
+            },
+            "hints": [
+              "tan (−$\\frac{7\\pi}{4}$) = tan ($\\frac{\\pi}{4}$).",
+              "tan ($\\frac{5\\pi}{6}$) = −tan ($\\frac{\\pi}{6}$).",
+              "tan ($\\frac{\\pi}{6}$) × tan ($\\frac{\\pi}{3}$) = 1."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "tan (−$\\frac{7\\pi}{4}$) = tan (−$\\frac{7\\pi}{4}$ + 2π) = tan ($\\frac{\\pi}{4}$) = 1, tan ($\\frac{5\\pi}{6}$) × tan ($\\frac{\\pi}{3}$) = −(1/√3) × √3 = −1. 합 **0**."
+          },
+          {
+            "id": "g1-3",
+            "type": "fraction",
+            "prompt": "cos ($\\frac{100\\pi}{3}$) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                -1,
+                2
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "$\\frac{100\\pi}{3}$ = 32π + $\\frac{4\\pi}{3}$.",
+              "cos ($\\frac{4\\pi}{3}$) = cos (π + $\\frac{\\pi}{3}$).",
+              "−cos ($\\frac{\\pi}{3}$)."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "$\\frac{100\\pi}{3}$ = 2π × 16 + $\\frac{4\\pi}{3}$ 이라 cos ($\\frac{4\\pi}{3}$) = −cos ($\\frac{\\pi}{3}$) = **−1/2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **짝지어 더하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "fraction",
+            "prompt": "sin² ($\\frac{\\pi}{12}$) + sin² ($\\frac{3\\pi}{12}$) + sin² ($\\frac{5\\pi}{12}$) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                2
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "$\\frac{5\\pi}{12}$ = $\\frac{\\pi}{2}$ − $\\frac{\\pi}{12}$.",
+              "sin² ($\\frac{\\pi}{12}$) + cos² ($\\frac{\\pi}{12}$) = 1.",
+              "sin² ($\\frac{\\pi}{4}$) = 1/2."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "sin ($\\frac{5\\pi}{12}$) = cos ($\\frac{\\pi}{12}$) 라 첫째와 셋째의 합이 1, 가운데 sin² ($\\frac{\\pi}{4}$) = 1/2. 합 **3/2**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "tan 10° × tan 20° × tan 30° × … × tan 80° 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "tan (90° − θ) = 1/tan θ.",
+              "tan 10° × tan 80° = 1.",
+              "짝이 네 개."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "tan 10° tan 80° = tan 20° tan 70° = tan 30° tan 60° = tan 40° tan 50° = 1 이라 곱 **1**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "θ = $\\frac{\\pi}{10}$ 일 때 sin θ + sin 2θ + sin 3θ + sin 4θ − cos θ − cos 2θ − cos 3θ − cos 4θ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0,
+              "signed": true
+            },
+            "hints": [
+              "4θ = $\\frac{\\pi}{2}$ − θ.",
+              "cos 4θ = sin θ.",
+              "cos 3θ = sin 2θ."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "θ + 4θ = 2θ + 3θ = $\\frac{\\pi}{2}$ 라 cos 4θ = sin θ, cos 3θ = sin 2θ, cos 2θ = sin 3θ, cos θ = sin 4θ. 모두 지워져 **0**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **성질로 식 세우기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "fraction",
+            "prompt": "모든 실수 x 에 대하여 cos (x + a) = sin x 가 성립하는 a 중 0 < a < 2π 인 것이 kπ 야. k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                2
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "cos (x + a) 가 sin x 가 되려면 그래프를 옮겨 맞춰.",
+              "cos (x − $\\frac{\\pi}{2}$) = sin x.",
+              "−$\\frac{\\pi}{2}$ 와 같은 동경의 각."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "cos (x − $\\frac{\\pi}{2}$) = sin x 이고, a 는 −$\\frac{\\pi}{2}$ 와 동경이 같아야 하므로 0 < a < 2π 에서 a = $\\frac{3\\pi}{2}$. k = **3/2**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "f(x) = 3 sin (πx/4) + 2 에 대하여 f(1) + f(3) + f(5) + f(7) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8,
+              "signed": true
+            },
+            "hints": [
+              "sin ($\\frac{5\\pi}{4}$) = −sin ($\\frac{\\pi}{4}$).",
+              "sin ($\\frac{7\\pi}{4}$) = −sin ($\\frac{3\\pi}{4}$).",
+              "sin 값의 합은 0."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "sin ($\\frac{\\pi}{4}$) + sin ($\\frac{3\\pi}{4}$) + sin ($\\frac{5\\pi}{4}$) + sin ($\\frac{7\\pi}{4}$) = 0 이라 합 3 × 0 + 2 × 4 = **8**."
+          },
+          {
+            "id": "g3-3",
+            "type": "fraction",
+            "prompt": "삼각형 ABC 에서 cos ((A + B)/2) = 4/5 일 때 sin (C/2) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                4,
+                5
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "A + B + C = π.",
+              "C/2 = $\\frac{\\pi}{2}$ − (A + B)/2.",
+              "sin ($\\frac{\\pi}{2}$ − θ) = cos θ."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "C/2 = $\\frac{\\pi}{2}$ − (A + B)/2 라 sin (C/2) = cos ((A + B)/2) = **4/5**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "삼각함수표의 비밀",
+      "md": "옛 삼각함수표는 0° 부터 45° 까지만 적어도 충분했어. sin (90° − θ) = cos θ 같은 성질로 나머지 각의 값을 모두 구할 수 있었거든.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "1° 부터 89° 까지",
+      "md": "sin² 1° + sin² 2° + … + sin² 89° 를 계산기 없이 구할 수 있을까? 어떤 짝을 지으면 될지 생각해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-tp-sign",
+      "description": "각을 바꾼 뒤 동경의 사분면으로 부호를 정하지 않음",
+      "hint": "θ 를 예각으로 보고 바뀐 각의 동경이 어느 사분면인지 그려 보게 한다."
+    },
+    {
+      "id": "hm-tp-swap",
+      "description": "$\\frac{\\pi}{2}$ ± θ 꼴에서 sin 과 cos 을 바꾸지 않음",
+      "hint": "$\\frac{\\pi}{2}$ 만큼 돌리면 x좌표와 y좌표가 서로 바뀜을 단위원에서 확인하게 한다."
+    }
+  ]
+}

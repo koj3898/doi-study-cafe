@@ -1,0 +1,626 @@
+{
+  "id": "m.h2.tg.graph",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "change-relation",
+  "title": "삼각함수의 그래프",
+  "summary": "y = sin x, y = cos x 는 정의역이 실수 전체, 치역이 {y | −1 ≤ y ≤ 1} 이고 주기가 2π 인 주기함수이다. y = tan x 는 x = nπ + $\\frac{\\pi}{2}$ (n 은 정수) 에서 정의되지 않고 이 직선들이 점근선이며 주기는 π 이다. y = a sin (bx + c) + d, y = a cos (bx + c) + d 의 최댓값은 |a| + d, 최솟값은 −|a| + d, 주기는 2π/|b| 이고, y = a tan (bx + c) + d 의 주기는 π/|b| 이다.",
+  "prerequisites": [
+    "m.h2.trig.define"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "y = sin x, y = cos x 는 **−1 과 1 사이**를 오가며 **2π 마다** 같은 모양이 되풀이돼. y = tan x 는 **π 마다** 되풀이되고 점근선이 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "함수 y = 2 cos x + 1 의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "cos x 의 최댓값은 1.",
+            "2 × 1 + 1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "hm-tg-amp"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "fraction",
+          "prompt": "함수 y = sin 3x 의 주기가 aπ 일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              3
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "주기 = 2π ÷ 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                6,
+                1
+              ],
+              "misconception": "hm-tg-period"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "fraction",
+          "prompt": "함수 y = tan 2x 의 주기가 aπ 일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "tan 의 주기는 π.",
+            "π ÷ 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                1
+              ],
+              "misconception": "hm-tg-period"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "y = a sin (bx + c) + d 에서 **|a| 는 진폭**, **d 는 위아래 이동**, **2π/|b| 는 주기** 야. a 가 음수여도 최댓값은 |a| + d."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "함수 y = −3 sin 2x + 1 의 최솟값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "진폭 |−3| = 3.",
+            "최솟값 = −3 + 1."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "hm-tg-amp"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "함수 y = cos (x/2) 의 주기가 aπ 일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "주기 = 2π ÷ (1/2)."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "hm-tg-period"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "y = sin x 의 그래프가 2π 마다 같은 모양으로 되풀이되는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "x 와 x + 2π 를 나타내는 동경이 같다고 했나요?",
+              "그래서 sin (x + 2π) = sin x 라고 했나요?",
+              "모든 x 에서 성립하니 2π 마다 되풀이된다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "밀물과 썰물, 관람차 높이, 하루 기온처럼 일정하게 되풀이되는 양은 삼각함수로 나타내."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "어느 바닷가의 바닷물 높이가 h(t) = 2 sin (πt/6) + 5 (m, t 는 시각) 일 때 가장 높을 때의 높이는 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "sin 의 최댓값 1.",
+            "2 + 5."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "바닷물 높이 h(t) = 2 sin (πt/6) + 5 (m, t 는 시각) 의 주기는 몇 시간일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12,
+            "signed": true
+          },
+          "hints": [
+            "주기 = 2π ÷ ($\\frac{\\pi}{6}$)."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "관람차의 한 칸의 높이가 h(t) = 30 − 25 cos (πt/10) (m, t 는 분) 일 때 가장 높은 곳은 몇 m 일까?",
+          "answer": {
+            "kind": "number",
+            "value": 55,
+            "signed": true
+          },
+          "hints": [
+            "cos 가 −1 일 때 가장 높아.",
+            "30 + 25."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "구간이 정해지면 **괄호 안의 범위**를 먼저 구해. 삼각함수가 제곱으로 들어 있으면 **sin x = t 로 치환**해 이차함수로 바꿔(−1 ≤ t ≤ 1)."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "함수 y = a sin bx + c (a > 0, b > 0) 의 최댓값이 5, 최솟값이 −1, 주기가 π 일 때 a + b + c 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "a + c = 5, −a + c = −1.",
+            "2π/b = π.",
+            "a = 3, c = 2, b = 2."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "함수 y = 2 tan (x − $\\frac{\\pi}{4}$) 의 그래프의 점근선 중 0 < x < π 인 것이 직선 x = aπ 일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              4
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "x − $\\frac{\\pi}{4}$ = $\\frac{\\pi}{2}$ 일 때 정의되지 않아.",
+            "x = $\\frac{3\\pi}{4}$."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "함수 y = |sin 2x| 의 주기가 aπ 일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "y = sin 2x 의 주기는 π.",
+            "절댓값으로 아래쪽이 위로 접혀 반으로 줄어."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "0 ≤ x ≤ $\\frac{\\pi}{2}$ 에서 함수 y = 2 sin (x + $\\frac{\\pi}{6}$) 의 최댓값과 최솟값의 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "x + $\\frac{\\pi}{6}$ 는 $\\frac{\\pi}{6}$ 부터 $\\frac{2\\pi}{3}$ 까지.",
+            "sin 은 1/2 부터 1 까지.",
+            "1 + 2."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "함수 y = cos² x − 2 cos x + 3 의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "cos x = t (−1 ≤ t ≤ 1).",
+            "y = (t − 1)² + 2.",
+            "t = −1 일 때."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**주기를 알면 같은 값이 몇 번 나오는지** 셀 수 있어. 주기 2π/b 를 거꾸로 써서 b 를 구하기도 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "0 ≤ x ≤ 10 에서 함수 y = 3 sin (πx/2) 의 그래프와 직선 y = 3 이 만나는 점은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "sin (πx/2) = 1.",
+            "x = 1 + 4n.",
+            "x = 1, 5, 9."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "fraction",
+          "prompt": "함수 f(x) = sin ax (a > 0) 의 주기가 4 일 때 a = kπ 야. k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "2π/a = 4.",
+            "a = $\\frac{\\pi}{2}$."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **주기·최대·최소 정하기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "fraction",
+            "prompt": "함수 y = a cos bx + c (a > 0, b > 0) 의 최댓값이 4, 최솟값이 −2, 주기가 4π 일 때 abc 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                2
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "a + c = 4, −a + c = −2.",
+              "2π/b = 4π.",
+              "a = 3, c = 1, b = 1/2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a + c = 4, −a + c = −2 에서 a = 3, c = 1. 2π/b = 4π 에서 b = 1/2. abc = **3/2**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "f(x) = 2 sin (πx/3) + 1 에 대하여 f(1) + f(2) + … + f(6) 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6,
+              "signed": true
+            },
+            "hints": [
+              "sin (πx/3) 의 주기는 6.",
+              "한 주기 동안 sin 값의 합은 0.",
+              "1 을 여섯 번 더해."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "sin ($\\frac{\\pi}{3}$), sin ($\\frac{2\\pi}{3}$), …, sin (2π) 의 합은 0 이라 2 × 0 + 6 = **6**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "함수 y = tan (πx/4) 의 주기를 p, 함수 y = sin (πx/4) 의 주기를 q 라 할 때 p + q 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12,
+              "signed": true
+            },
+            "hints": [
+              "p = π ÷ ($\\frac{\\pi}{4}$).",
+              "q = 2π ÷ ($\\frac{\\pi}{4}$).",
+              "4 + 8."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "p = π ÷ ($\\frac{\\pi}{4}$) = 4, q = 2π ÷ ($\\frac{\\pi}{4}$) = 8 이라 p + q = **12**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **치환으로 최대·최소**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "함수 y = sin² x + 4 cos x 의 최댓값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "sin² x = 1 − cos² x.",
+              "cos x = t 로 놓으면 y = −t² + 4t + 1.",
+              "−1 ≤ t ≤ 1 에서 늘어나."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "y = −t² + 4t + 1 = −(t − 2)² + 5 (−1 ≤ t ≤ 1) 은 t 가 커질수록 커져서 t = 1 일 때 최댓값 **4**."
+          },
+          {
+            "id": "g2-2",
+            "type": "fraction",
+            "prompt": "함수 y = 2 sin² x − 2 sin x + 1 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                2
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "sin x = t (−1 ≤ t ≤ 1).",
+              "y = 2(t − 1/2)² + 1/2.",
+              "t = 1/2 일 때."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "y = 2(t − 1/2)² + 1/2 이고 t = 1/2 이 범위 안이라 최솟값 **1/2**."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "함수 y = (sin x + 2)/(sin x + 3) 의 최댓값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                3,
+                4
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "1 − 1/(sin x + 3) 으로 바꿔.",
+              "sin x 가 클수록 커져.",
+              "sin x = 1."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "y = 1 − 1/(sin x + 3) 은 sin x 가 클수록 커져. sin x = 1 일 때 3/4 이라 최댓값 **3/4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **그래프와 직선**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "0 ≤ x < 2π 에서 함수 y = 2 sin 3x 의 그래프와 직선 y = 1 이 만나는 점은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6,
+              "signed": true
+            },
+            "hints": [
+              "주기는 $\\frac{2\\pi}{3}$.",
+              "0 ≤ x < 2π 에 세 주기가 들어가.",
+              "한 주기에 두 번 만나."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "sin 3x = 1/2 이고 y = 2 sin 3x 는 0 ≤ x < 2π 에서 세 주기를 그려. 한 주기에 두 번씩 만나서 **6**개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "0 ≤ x ≤ 4π 에서 함수 y = sin x 의 그래프와 직선 y = 1/3 이 만나는 점들의 x좌표의 합이 kπ 일 때 k 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6,
+              "signed": true
+            },
+            "hints": [
+              "교점의 x좌표를 α, π − α, 2π + α, 3π − α 로 써.",
+              "α 는 몰라도 돼.",
+              "더하면 α 가 없어져."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "그래프가 직선 x = $\\frac{\\pi}{2}$, $\\frac{5\\pi}{2}$ 에 대하여 대칭이라 교점은 α, π − α, 2π + α, 3π − α. 합 6π 라 k = **6**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "0 ≤ x ≤ 2π 에서 함수 y = |sin x| 의 그래프와 직선 y = k 가 서로 다른 네 점에서 만나도록 하는 k 의 범위가 a < k < b 일 때 a + b 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "y = |sin x| 는 0 과 1 사이에서 두 번 솟아.",
+              "k = 0 이면 세 점, k = 1 이면 두 점.",
+              "0 < k < 1."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "y = |sin x| 는 [0, π], [π, 2π] 에서 0 에서 1 로 올랐다 내려와. 0 < k < 1 이면 네 점에서 만나서 a + b = **1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "푸리에와 물결 소리",
+      "md": "19세기 프랑스의 푸리에는 아주 복잡한 파동도 여러 사인 곡선을 더해서 나타낼 수 있다는 생각을 내놓았어. 오늘날 음악 파일과 사진을 압축하는 기술에도 이 생각이 쓰여.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "밀물이 다시 오는 시각",
+      "md": "밀물이 오전 6 시에 가장 높고 12 시간마다 되풀이된다면, 다음으로 가장 낮은 때는 몇 시일까? 그래프를 그려서 찾아봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-tg-period",
+      "description": "주기를 2π/b 대신 2πb 나 2π 로 계산함",
+      "hint": "b 가 클수록 그래프가 촘촘해져 주기가 짧아짐을 그래프로 확인하게 한다."
+    },
+    {
+      "id": "hm-tg-amp",
+      "description": "최댓값·최솟값에서 진폭의 부호나 위아래 이동을 빠뜨림",
+      "hint": "sin, cos 가 1 과 −1 일 때를 각각 넣어 보게 한다."
+    }
+  ]
+}
