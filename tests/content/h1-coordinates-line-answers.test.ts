@@ -75,7 +75,9 @@ const EXPECTED: Record<string, unknown> = {
     1,
     2
   ],
-  "m.h1.crd.line/c2": 1,
+  "m.h1.crd.line/c2": [
+    "$x = 3$"
+  ],
   "m.h1.crd.line/c3": 3,
   "m.h1.crd.line/p1": [
     -1,
@@ -144,15 +146,12 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.coordinates-line/r1-14": -6,
   "m.h1.ut.coordinates-line/r1-15": 13000,
   "m.h1.ut.coordinates-line/r1-16": 5,
-  "m.h1.ut.coordinates-line/r1-17": 4,
+  "m.h1.ut.coordinates-line/r1-17": 10,
   "m.h1.ut.coordinates-line/r1-18": 8,
   "m.h1.ut.coordinates-line/r1-19": 9,
   "m.h1.ut.coordinates-line/r1-20": 13,
   "m.h1.ut.coordinates-line/r1-21": 29,
-  "m.h1.ut.coordinates-line/r1-22": [
-    7,
-    2
-  ],
+  "m.h1.ut.coordinates-line/r1-22": 2,
   "m.h1.ut.coordinates-line/r1-23": 9,
   "m.h1.ut.coordinates-line/r1-24": 8,
   "m.h1.ut.coordinates-line/r1-25": [
@@ -173,20 +172,17 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.coordinates-line/r2-09": 1,
   "m.h1.ut.coordinates-line/r2-10": 25,
   "m.h1.ut.coordinates-line/r2-11": 2,
-  "m.h1.ut.coordinates-line/r2-12": 2,
+  "m.h1.ut.coordinates-line/r2-12": 5,
   "m.h1.ut.coordinates-line/r2-13": 3,
   "m.h1.ut.coordinates-line/r2-14": 6,
   "m.h1.ut.coordinates-line/r2-15": 14000,
   "m.h1.ut.coordinates-line/r2-16": 10,
-  "m.h1.ut.coordinates-line/r2-17": 6,
-  "m.h1.ut.coordinates-line/r2-18": -8,
+  "m.h1.ut.coordinates-line/r2-17": 20,
+  "m.h1.ut.coordinates-line/r2-18": -5,
   "m.h1.ut.coordinates-line/r2-19": 4,
   "m.h1.ut.coordinates-line/r2-20": 29,
   "m.h1.ut.coordinates-line/r2-21": 28,
-  "m.h1.ut.coordinates-line/r2-22": [
-    10,
-    3
-  ],
+  "m.h1.ut.coordinates-line/r2-22": 4,
   "m.h1.ut.coordinates-line/r2-23": 12,
   "m.h1.ut.coordinates-line/r2-24": 7,
   "m.h1.ut.coordinates-line/r2-25": 4,
@@ -212,7 +208,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h1.ut.coordinates-line/r3-14": 2,
   "m.h1.ut.coordinates-line/r3-15": 15800,
   "m.h1.ut.coordinates-line/r3-16": 13,
-  "m.h1.ut.coordinates-line/r3-17": 8,
+  "m.h1.ut.coordinates-line/r3-17": 34,
   "m.h1.ut.coordinates-line/r3-18": 2,
   "m.h1.ut.coordinates-line/r3-19": [
     8,
@@ -220,7 +216,10 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "m.h1.ut.coordinates-line/r3-20": 58,
   "m.h1.ut.coordinates-line/r3-21": 46,
-  "m.h1.ut.coordinates-line/r3-22": 4,
+  "m.h1.ut.coordinates-line/r3-22": [
+    8,
+    3
+  ],
   "m.h1.ut.coordinates-line/r3-23": 10,
   "m.h1.ut.coordinates-line/r3-24": 5,
   "m.h1.ut.coordinates-line/r3-25": -2
