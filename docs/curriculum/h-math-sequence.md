@@ -190,3 +190,11 @@
 | 1 | m.h2.ef.common | 상용로그 | m.h2.exp.log | 12대수01-05 |
 | 2 | m.h2.ef.graph | 지수함수와 로그함수의 그래프 | m.h2.exp.log, m.h1.func.inverse | 12대수01-06, 12대수01-07 |
 | 3 | m.h2.ef.equation | 지수·로그 방정식과 부등식 (올림피아드 4층) | 2, m.h1.ineq.quad | 12대수01-08 |
+
+### 고2 3단원 삼각함수 (T320)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | m.h2.trig.radian | 일반각과 호도법 | m.m3.trig.meaning, m.m1.circle.sector | 12대수02-01 |
+| 2 | m.h2.trig.define | 삼각함수의 뜻 | 1, m.m3.trig.values, m.h1.cir.equation | 12대수02-01 |
+| 3 | m.h2.trig.relation | 삼각함수 사이의 관계 (올림피아드 4층) | 2, m.h1.qeq.vieta | 12대수02-01 |

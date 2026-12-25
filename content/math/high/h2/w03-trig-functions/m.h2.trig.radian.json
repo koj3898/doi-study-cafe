@@ -1,0 +1,642 @@
+{
+  "id": "m.h2.trig.radian",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "geometry-measurement",
+  "title": "일반각과 호도법",
+  "summary": "시초선 OX 에서 동경 OP 가 회전한 양을 각으로 보면, 시계 반대 방향은 양의 각, 시계 방향은 음의 각이다. 동경 OP 가 나타내는 한 각을 α 라 하면 동경이 나타내는 모든 각은 360° × n + α (n 은 정수) 로 쓰고 이를 일반각이라 한다. 반지름과 길이가 같은 호에 대한 중심각을 1 라디안이라 하며, 180° = π 라디안이다. 반지름 r, 중심각 θ(라디안) 인 부채꼴의 호의 길이는 l = rθ, 넓이는 S = (1/2)r²θ = (1/2)rl 이다.",
+  "prerequisites": [
+    "m.m3.trig.meaning",
+    "m.m1.circle.sector"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**180° = π 라디안** 이라 도에 $\\frac{\\pi}{180}$ 을 곱하면 라디안이 돼. 동경이 같은 각은 **360° × n + α** 로 한꺼번에 나타내."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "60° 를 호도법으로 나타내면 aπ 라디안이야. a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              3
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "180° = π.",
+            "60° 는 180° 의 1/3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                6
+              ],
+              "misconception": "hm-rad-conv"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$\\frac{3\\pi}{4}$ 라디안은 몇 도일까?",
+          "answer": {
+            "kind": "number",
+            "value": 135,
+            "signed": true
+          },
+          "hints": [
+            "π = 180°.",
+            "180° × 3/4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 270,
+              "misconception": "hm-rad-conv"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "1000° 를 360° × n + α (n 은 정수, 0° ≤ α < 360°) 로 나타낼 때 α 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 280,
+            "signed": true
+          },
+          "hints": [
+            "1000 = 360 × 2 + 280.",
+            "α 는 0° 이상 360° 미만."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -80,
+              "misconception": "hm-gen-quad"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "호도법을 쓰면 부채꼴의 **호의 길이 l = rθ**, **넓이 S = (1/2)r²θ = (1/2)rl** 로 간단해져."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "반지름이 6 이고 중심각이 $\\frac{\\pi}{3}$ 인 부채꼴의 호의 길이가 aπ 일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "l = rθ.",
+            "6 × $\\frac{\\pi}{3}$."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "반지름이 4 이고 중심각이 $\\frac{3\\pi}{4}$ 인 부채꼴의 넓이가 aπ 일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "S = (1/2)r²θ.",
+            "(1/2) × 16 × $\\frac{3\\pi}{4}$."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "hm-sector-area"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "−390° 를 나타내는 동경이 제4사분면에 있는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "−390° = 360° × (−2) + 330° 로 나타냈나요?",
+              "330° 는 270° 보다 크고 360° 보다 작다고 했나요?",
+              "그래서 동경이 제4사분면에 있다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "돌아가는 바퀴, 시계 바늘, 부채처럼 도는 것은 라디안으로 재면 길이 계산이 쉬워."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "fraction",
+          "prompt": "시계의 분침이 20 분 동안 돈 각의 크기가 aπ 라디안일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              3
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "60 분에 2π.",
+            "20 분은 그 1/3."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "반지름이 30 cm 인 바퀴가 미끄러지지 않고 4π 라디안만큼 굴러갔어. 바퀴 중심이 움직인 거리가 aπ cm 일 때 a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 120,
+            "signed": true
+          },
+          "hints": [
+            "굴러간 거리 = 호의 길이.",
+            "30 × 4π."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "fraction",
+          "prompt": "반지름이 20 cm 이고 호의 길이가 30 cm 인 부채의 중심각은 몇 라디안일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "θ = l ÷ r."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "일반각은 **360° 의 배수를 빼서** 0° 이상 360° 미만으로 바꾸고 사분면을 읽어. 두 동경의 위치 관계는 **두 각의 차나 합**으로 식을 세워."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "다음 중 제3사분면의 각을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "480°",
+              "−120°",
+              "−300°"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "360° 의 배수를 더하거나 빼.",
+            "−120° + 360° = 240°."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "hm-gen-quad"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "둘레의 길이가 20 인 부채꼴의 넓이의 최댓값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25,
+            "signed": true
+          },
+          "hints": [
+            "2r + l = 20.",
+            "S = (1/2)r(20 − 2r) = r(10 − r).",
+            "r = 5 일 때."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "각 θ 를 나타내는 동경과 각 5θ 를 나타내는 동경이 일치할 때, 0 < θ < 2π 인 θ 는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "5θ − θ = 2nπ.",
+            "θ = $\\frac{n\\pi}{2}$.",
+            "0 < θ < 2π."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "중심각이 2 라디안이고 넓이가 16 인 부채꼴의 호의 길이는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "(1/2)r² × 2 = 16.",
+            "r = 4.",
+            "l = rθ."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "θ 가 제2사분면의 각일 때 θ/2 를 나타내는 동경이 있을 수 있는 사분면을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "제1사분면 또는 제2사분면",
+              "제2사분면 또는 제4사분면",
+              "제1사분면 또는 제3사분면"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "θ = 2nπ + α ($\\frac{\\pi}{2}$ < α < π).",
+            "θ/2 = nπ + α/2.",
+            "$\\frac{\\pi}{4}$ < α/2 < $\\frac{\\pi}{2}$ 에 nπ 를 더해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-gen-quad"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**1 라디안 = 180°/π ≈ 57°**. 두 동경이 x축이나 원점에 대하여 대칭이면 두 각의 **합 또는 차**가 2nπ, π + 2nπ 꼴이 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "π = 3.14 로 계산할 때 1 라디안은 몇 도에 가장 가까운 자연수일까?",
+          "answer": {
+            "kind": "number",
+            "value": 57,
+            "signed": true
+          },
+          "hints": [
+            "1 라디안 = 180°/π.",
+            "180 ÷ 3.14 = 57.3…."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "fraction",
+          "prompt": "각 θ 와 각 3θ 를 나타내는 두 동경이 x축에 대하여 대칭일 때, 0 < θ < π 인 θ 의 값이 aπ 야. a 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "x축 대칭이면 3θ + θ = 2nπ.",
+            "θ = $\\frac{n\\pi}{2}$.",
+            "0 < θ < π."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **부채꼴의 넓이와 길이**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "반지름이 3 인 원에서 길이가 2π 인 호에 대한 중심각은 몇 도일까?",
+            "answer": {
+              "kind": "number",
+              "value": 120,
+              "signed": true
+            },
+            "hints": [
+              "θ = l ÷ r.",
+              "$\\frac{2\\pi}{3}$ 라디안.",
+              "도로 바꿔."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "θ = 2π ÷ 3 = $\\frac{2\\pi}{3}$ 라디안 = **120**°."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "넓이가 6π 이고 호의 길이가 3π 인 부채꼴의 반지름의 길이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "S = (1/2)rl.",
+              "6π = (1/2) × r × 3π.",
+              "r 을 구해."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "S = (1/2)rl 에서 6π = ($\\frac{3\\pi}{2}$)r, r = **4**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "중심각이 $\\frac{\\pi}{6}$ 이고 넓이가 3π 인 부채꼴의 반지름의 길이는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6,
+              "signed": true
+            },
+            "hints": [
+              "(1/2)r² × $\\frac{\\pi}{6}$ = 3π.",
+              "r² = 36.",
+              "r > 0."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "(1/2)r²($\\frac{\\pi}{6}$) = 3π 에서 r² = 36, r = **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **동경의 위치**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "각 θ 를 나타내는 동경과 각 7θ 를 나타내는 동경이 원점에 대하여 대칭일 때, 0 < θ < π 인 θ 는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "원점 대칭이면 7θ − θ = π + 2nπ.",
+              "θ = (2n + 1)$\\frac{\\pi}{6}$.",
+              "$\\frac{\\pi}{6}$, $\\frac{\\pi}{2}$, $\\frac{5\\pi}{6}$."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "6θ = (2n + 1)π 에서 θ = $\\frac{\\pi}{6}$, $\\frac{\\pi}{2}$, $\\frac{5\\pi}{6}$ 의 **3**개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "−1560° 를 나타내는 동경은 제 몇 사분면에 있을까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "360° × 5 = 1800°.",
+              "−1560° + 1800° = 240°.",
+              "180° < 240° < 270°."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "−1560° = 360° × (−5) + 240° 이고 240° 는 제3사분면이라 **3**."
+          },
+          {
+            "id": "g2-3",
+            "type": "fraction",
+            "prompt": "각 θ 와 각 4θ 를 나타내는 두 동경이 직선 y = x 에 대하여 대칭일 때, 0 < θ < $\\frac{\\pi}{2}$ 인 θ 의 값이 aπ 야. a 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                10
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "y = x 대칭이면 두 각의 합이 $\\frac{\\pi}{2}$ + 2nπ.",
+              "5θ = $\\frac{\\pi}{2}$ + 2nπ.",
+              "θ = $\\frac{\\pi}{10}$ + $\\frac{2n\\pi}{5}$."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "θ + 4θ = $\\frac{\\pi}{2}$ + 2nπ 에서 θ = $\\frac{\\pi}{10}$ + $\\frac{2n\\pi}{5}$. 0 < θ < $\\frac{\\pi}{2}$ 인 것은 n = 0 일 때 $\\frac{\\pi}{10}$ 뿐이라 a = **1/10**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **돌고 펼치기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "둘레의 길이가 24 인 부채꼴의 넓이가 가장 클 때 중심각은 몇 라디안일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "2r + l = 24.",
+              "S = r(12 − r).",
+              "r = 6, l = 12."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "S = (1/2)r(24 − 2r) = r(12 − r) 은 r = 6 에서 가장 커. l = 12, θ = l ÷ r = **2**."
+          },
+          {
+            "id": "g3-2",
+            "type": "fraction",
+            "prompt": "밑면의 반지름이 2 이고 모선의 길이가 6 인 원뿔의 옆면을 펼친 부채꼴의 중심각이 aπ 일 때 a 의 값은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                2,
+                3
+              ],
+              "acceptEquivalent": true,
+              "signed": true
+            },
+            "hints": [
+              "부채꼴의 호 = 밑면 둘레 4π.",
+              "반지름은 모선 6.",
+              "θ = 4π ÷ 6."
+            ],
+            "tags": [
+              "geometry"
+            ],
+            "solution": "호의 길이 4π, 반지름 6 이라 θ = $\\frac{4\\pi}{6}$ = $\\frac{2\\pi}{3}$, a = **2/3**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "반지름이 1 인 원 위의 점 P 가 (1, 0) 에서 출발해 1 초에 $\\frac{\\pi}{6}$ 라디안씩 시계 반대 방향으로 돈다. 100 초 뒤 동경 OP 는 제 몇 사분면에 있을까?",
+            "answer": {
+              "kind": "number",
+              "value": 2,
+              "signed": true
+            },
+            "hints": [
+              "100 × $\\frac{\\pi}{6}$ = $\\frac{50\\pi}{3}$.",
+              "$\\frac{50\\pi}{3}$ = 16π + $\\frac{2\\pi}{3}$.",
+              "$\\frac{\\pi}{2}$ < $\\frac{2\\pi}{3}$ < π."
+            ],
+            "tags": [
+              "model"
+            ],
+            "solution": "$\\frac{50\\pi}{3}$ = 2π × 8 + $\\frac{2\\pi}{3}$ 이고 $\\frac{2\\pi}{3}$ 은 제2사분면의 각이라 **2**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "라디안이라는 이름",
+      "md": "반지름과 같은 길이의 호로 각을 재는 생각은 18세기부터 쓰였지만, ‘라디안’ 이라는 이름은 19세기 후반 영국의 수학자들이 시험 문제에 쓰면서 퍼졌어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "피자 한 조각은 몇 라디안?",
+      "md": "피자를 똑같이 8 조각으로 나누면 한 조각의 중심각은 몇 라디안일까? 반지름이 16 cm 이면 한 조각의 겉 테두리 길이는 얼마일까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-rad-conv",
+      "description": "도와 라디안을 바꿀 때 180° 대신 360° 를 π 로 둠",
+      "hint": "반원 한 바퀴의 절반이 180° = π 임을 단위원으로 확인하게 한다."
+    },
+    {
+      "id": "hm-gen-quad",
+      "description": "일반각에서 360° 의 배수를 잘못 빼거나 사분면을 잘못 읽음",
+      "hint": "0° 이상 360° 미만이 될 때까지 360° 를 더하거나 빼서 확인하게 한다."
+    },
+    {
+      "id": "hm-sector-area",
+      "description": "부채꼴의 넓이를 rθ 로 계산함",
+      "hint": "S = (1/2)r²θ 를 원의 넓이 πr² 의 θ/2π 배로 다시 끌어내게 한다."
+    }
+  ]
+}
