@@ -1,0 +1,3651 @@
+{
+  "id": "s.h2.light.matter",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "motion-energy",
+  "title": "물질파와 전자 현미경",
+  "summary": "드브로이는 빛이 입자성을 가지듯 전자 같은 입자도 파동성을 가진다고 보고, 물질파의 파장은 플랑크 상수 ÷ 운동량(질량 × 속력)이라고 했어. 운동량이 클수록 파장이 짧아서 공처럼 무거운 물체의 파동성은 드러나지 않아. 전자가 결정을 지나 간섭 무늬를 만드는 실험으로 물질파가 확인되었고, 전자 현미경은 빛보다 훨씬 짧은 전자의 물질파를 이용해 바이러스처럼 작은 것을 또렷하게 봐. 빛과 물질의 이중성은 영상 정보 저장과 분석 기술에도 쓰여.",
+  "prerequisites": [
+    "s.h2.light.photon",
+    "s.h2.mech.momentum"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**물질파**: 1924년 드브로이는 빛이 입자성을 가진다면 전자 같은 입자도 파동성을 가질 것이라고 생각했어. 입자의 물질파 파장은\n\n물질파 파장 = 플랑크 상수 ÷ 운동량(질량 × 속력)\n\n이야. 플랑크 상수는 아주 작은 값이라 질량이 큰 물체는 파장이 너무 짧아 파동성이 드러나지 않고, 질량이 아주 작은 전자는 파동성이 뚜렷해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "물질파 파장 막대. 느린 전자, 2배 빠른 전자, 4배 빠른 전자 순으로 막대가 절반씩 짧아진다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 90,
+                "y": 70,
+                "w": 70,
+                "h": 180,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 125,
+                "y": 275,
+                "text": "느림",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 210,
+                "y": 160,
+                "w": 70,
+                "h": 90,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 245,
+                "y": 275,
+                "text": "2배 빠름",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 330,
+                "y": 205,
+                "w": 70,
+                "h": 45,
+                "fill": "water",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 365,
+                "y": 275,
+                "text": "4배 빠름",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "물질파 파장: 빠를수록 짧다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "전자의 속력이 2배가 되면 물질파 파장은 처음의 몇 배가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.5
+          },
+          "hints": [
+            "파장은 운동량에 반비례"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "mw-inverse"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "같은 속력으로 날아가는 야구공과 전자 가운데 물질파 파장이 더 긴 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "야구공",
+              "전자",
+              "둘이 같다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "질량이 작을수록"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mw-inverse"
+            },
+            {
+              "value": 2,
+              "misconception": "mw-inverse"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "날아가는 야구공에서 파동성을 관찰할 수 없는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "야구공은 물질파를 전혀 갖지 않는 물체이기 때문",
+              "야구공의 물질파 파장이 너무 길어 보이지 않기 때문",
+              "운동량이 커서 물질파 파장이 너무 짧기 때문"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "파장 = 플랑크 상수 ÷ 운동량"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mw-all"
+            },
+            {
+              "value": 1,
+              "misconception": "mw-inverse"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**전자의 간섭과 전자 현미경**: 1927년 데이비슨과 저머는 전자를 결정에 쏘아 특정 방향으로만 강하게 튀어 나오는 회절·간섭 현상을 관찰해 물질파를 확인했어. 전압 V로 가속한 전자의 물질파 파장은 대략\n\n파장 (nm) ≈ 1.23 ÷ √전압 (V)\n\n이야(전자에만 쓰는 어림식). 같은 해 톰슨은 얇은 금속막을 지난 전자로 고리 모양의 간섭 무늬를 얻었어. 빛 현미경은 빛의 파장(약 400~700 nm) 때문에 약 200 nm보다 작은 것은 구별하기 어렵지만, 전자 현미경은 파장이 훨씬 짧은 전자를 써서 바이러스나 원자 배열까지 볼 수 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "전자 회절. 전자총에서 나온 전자가 얇은 결정을 지나 스크린에 동심원 고리 무늬를 만든다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 140,
+                "w": 60,
+                "h": 20,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 150,
+                "x2": 200,
+                "y2": 150,
+                "stroke": "water",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 110,
+                "w": 20,
+                "h": 80,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 360,
+                "cy": 150,
+                "r": 25,
+                "fill": "none",
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 360,
+                "cy": 150,
+                "r": 55,
+                "fill": "none",
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 360,
+                "cy": 150,
+                "r": 85,
+                "fill": "none",
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 360,
+                "cy": 150,
+                "r": 6,
+                "fill": "blue",
+                "stroke": "blue"
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 120,
+                "text": "전자총",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 210,
+                "y": 215,
+                "text": "얇은 결정",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 270,
+                "text": "간섭 무늬(고리)",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "100 V로 가속한 전자의 물질파 파장은 약 몇 nm일까? (파장 ≈ 1.23 ÷ √전압)",
+          "answer": {
+            "kind": "number",
+            "value": 0.123
+          },
+          "hints": [
+            "√100 = 10",
+            "1.23 ÷ 10"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.0123,
+              "misconception": "mw-sqrt"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "전자가 결정을 지나 고리 모양의 간섭 무늬를 만든다는 것이 알려 주는 사실은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전자가 파동성을 가진다",
+              "전자는 입자성만 가진다",
+              "결정이 스스로 빛을 낸다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "간섭은 파동의 성질"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "mw-all"
+            },
+            {
+              "value": 2,
+              "misconception": "mw-all"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "전자 현미경이 빛 현미경보다 훨씬 작은 것을 또렷하게 볼 수 있는 까닭을 파장으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "전자의 물질파 파장이 빛의 파장보다 훨씬 짧다고 썼나요?",
+              "파장이 짧을수록 작은 것을 구별할 수 있다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 전압과 물질파 파장**: 전자를 가속하는 전압을 바꾸며 물질파 파장을 어림했어(파장 ≈ 1.23 ÷ √전압)."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "전압과 파장",
+            "headers": [
+              "가속 전압 (V)",
+              "파장 (nm)"
+            ],
+            "rows": [
+              [
+                "100",
+                "0.123"
+              ],
+              [
+                "400",
+                "0.0615"
+              ],
+              [
+                "10000",
+                "0.0123"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "빛 현미경과 전자 현미경 비교. 약 100나노미터 바이러스가 빛 현미경에서는 흐릿하고 전자 현미경에서는 표면 돌기까지 또렷하다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 60,
+                "w": 180,
+                "h": 160,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 130,
+                "cy": 140,
+                "r": 40,
+                "fill": "sand",
+                "stroke": "none"
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 245,
+                "text": "빛 현미경: 흐릿함",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 260,
+                "y": 60,
+                "w": 180,
+                "h": 160,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 140,
+                "r": 40,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 320,
+                "cy": 120,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 375,
+                "cy": 115,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 380,
+                "cy": 155,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 330,
+                "cy": 168,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 102,
+                "r": 6,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 245,
+                "text": "전자 현미경: 또렷함",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "약 100 nm 바이러스",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 가속 전압을 4배로 하면 물질파 파장은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "4분의 1이 된다",
+              "절반이 된다",
+              "4배가 된다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "100 V와 400 V를 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mw-sqrt"
+            },
+            {
+              "value": 2,
+              "misconception": "mw-inverse"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표의 규칙대로라면 가속 전압 2500 V에서 물질파 파장은 약 몇 nm일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.0246
+          },
+          "hints": [
+            "√2500 = 50",
+            "1.23 ÷ 50"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.000492,
+              "misconception": "mw-sqrt"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "약 100 nm 크기의 바이러스 모양을 자세히 보려면 어떤 현미경이 알맞을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "돋보기",
+              "보통 빛 현미경",
+              "전자 현미경"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "빛 현미경이 구별할 수 있는 크기는 약 200 nm까지"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mw-scope"
+            },
+            {
+              "value": 1,
+              "misconception": "mw-scope"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 이중성의 활용**: 전자 현미경은 전자의 물질파를, 블루레이 디스크는 파장이 짧은 레이저 빛을 이용해. 블루레이는 405 nm 파란 레이저로 DVD(650 nm 빨간 레이저)보다 더 작은 점을 읽고 써서 같은 크기 원판에 훨씬 많은 영상을 저장해. 전자 현미경의 렌즈는 유리가 아니라 전자를 휘게 하는 코일(자기장)이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "전자 현미경 구조. 위쪽 전자총에서 나온 전자가 코일로 된 자기 렌즈를 지나 아래쪽 시료에 모인다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 20,
+                "w": 80,
+                "h": 40,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 40,
+                "text": "전자총",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 60,
+                "x2": 240,
+                "y2": 230,
+                "stroke": "water",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 100,
+                "rx": 60,
+                "ry": 12,
+                "fill": "none",
+                "stroke": "orange",
+                "width": 4
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 160,
+                "rx": 60,
+                "ry": 12,
+                "fill": "none",
+                "stroke": "orange",
+                "width": 4
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 130,
+                "text": "자기 렌즈(코일)",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "rect",
+                "x": 180,
+                "y": 230,
+                "w": 120,
+                "h": 16,
+                "fill": "sand",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 238,
+                "text": "시료",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "자기장으로 전자를 모은다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "4900 V로 가속한 전자의 물질파 파장은 약 몇 nm일까? (파장 ≈ 1.23 ÷ √전압, 소수 다섯째 자리에서 반올림)",
+          "answer": {
+            "kind": "number",
+            "value": 0.0176
+          },
+          "hints": [
+            "√4900 = 70",
+            "1.23 ÷ 70"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.0003,
+              "misconception": "mw-sqrt"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "질량이 같은 두 입자 가운데 A의 속력이 B의 3배라면 A의 물질파 파장은 B의 몇 분의 1일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "운동량 3배"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9,
+              "misconception": "mw-inverse"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "블루레이 디스크가 DVD보다 더 많은 정보를 저장할 수 있는 주된 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "파장이 더 짧은 레이저로 더 작은 점을 읽고 쓸 수 있어서",
+              "블루레이 원판이 DVD 원판보다 훨씬 커서",
+              "파란 레이저가 빨간 레이저보다 훨씬 밝아서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "파장과 점의 크기"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "mw-scope"
+            },
+            {
+              "value": 2,
+              "misconception": "mw-bright"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "속력이 같을 때 양성자의 질량이 전자의 약 1840배라면 양성자의 물질파 파장은 전자의 몇 분의 1일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1840
+          },
+          "hints": [
+            "질량이 1840배면 운동량도 1840배"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 42.9,
+              "misconception": "mw-inverse"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "전자 현미경에서 전자 빔을 모으는 렌즈로 쓰이는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "아주 두껍고 투명한 유리 볼록 렌즈",
+              "전자의 진행 방향을 휘게 하는 코일의 자기장",
+              "빛을 한 점에 모으는 오목 거울"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "전자는 전하를 띤 입자"
+          ],
+          "tags": [
+            "classify"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "전자 현미경으로 꼭 관찰해 보고 싶은 대상을 정하고, 그 대상을 관찰해서 해결할 수 있는 문제를 제안해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "대상의 크기가 빛 현미경으로 보기 어려운 정도인지 생각했나요?",
+              "관찰 결과를 어디에 쓸지 구체적으로 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "빛의 파동성과 입자성, 물질파를 한 장의 그림이나 표로 비교해 친구에게 설명하는 자료를 만들어 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "각 성질을 보여 주는 실험을 하나씩 넣었나요?",
+              "공통점과 차이점을 정리했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 전자를 하나씩 이중 슬릿에 보내면 스크린에는 점이 하나씩 찍혀 입자처럼 보여. 그런데 아주 많이 쌓이면 밝고 어두운 간섭 무늬가 나타나. 전자 하나하나가 파동처럼 두 슬릿을 함께 지나며 간섭한다는 뜻이야. 빛과 물질 모두 파동성과 입자성을 함께 가진다는 생각이 양자 역학의 바탕이 되었어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "전자를 하나씩 보낸 이중 슬릿 실험. 처음에는 점 몇 개가 흩어져 있다가, 많이 쌓이면 세로 줄무늬가 보인다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 120,
+                "y": 30,
+                "w": 240,
+                "h": 230,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 248,
+                "cy": 117,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 170,
+                "cy": 162,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 251,
+                "cy": 53,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 230,
+                "cy": 103,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 305,
+                "cy": 187,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 184,
+                "cy": 161,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 246,
+                "cy": 224,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 290,
+                "cy": 100,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 346,
+                "cy": 65,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 298,
+                "cy": 160,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 315,
+                "cy": 238,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 234,
+                "cy": 179,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 311,
+                "cy": 100,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 135,
+                "cy": 137,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 167,
+                "cy": 65,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 251,
+                "cy": 226,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 310,
+                "cy": 221,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 191,
+                "cy": 127,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 169,
+                "cy": 89,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 181,
+                "cy": 142,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 131,
+                "cy": 128,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 243,
+                "cy": 170,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 176,
+                "cy": 74,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 130,
+                "cy": 72,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 185,
+                "cy": 113,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 233,
+                "cy": 142,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 312,
+                "cy": 74,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 246,
+                "cy": 71,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 249,
+                "cy": 46,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 246,
+                "cy": 245,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 187,
+                "cy": 117,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 167,
+                "cy": 202,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 247,
+                "cy": 204,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 309,
+                "cy": 247,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 310,
+                "cy": 195,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 180,
+                "cy": 149,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 208,
+                "cy": 46,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 191,
+                "cy": 94,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 228,
+                "cy": 237,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 347,
+                "cy": 241,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 180,
+                "cy": 81,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 175,
+                "cy": 171,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 235,
+                "cy": 177,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 306,
+                "cy": 58,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 302,
+                "cy": 198,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 235,
+                "cy": 77,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 304,
+                "cy": 110,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 306,
+                "cy": 244,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 167,
+                "cy": 67,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 307,
+                "cy": 71,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 312,
+                "cy": 246,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 251,
+                "cy": 68,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 133,
+                "cy": 244,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 176,
+                "cy": 93,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 194,
+                "cy": 91,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 231,
+                "cy": 163,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 247,
+                "cy": 150,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 134,
+                "cy": 132,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 170,
+                "cy": 41,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 306,
+                "cy": 76,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 234,
+                "cy": 192,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 252,
+                "cy": 108,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 244,
+                "cy": 157,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 303,
+                "cy": 62,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 253,
+                "cy": 92,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 191,
+                "cy": 202,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 242,
+                "cy": 158,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 297,
+                "cy": 232,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 228,
+                "cy": 169,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 241,
+                "cy": 148,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 247,
+                "cy": 140,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 187,
+                "cy": 157,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 227,
+                "cy": 55,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 183,
+                "cy": 55,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 288,
+                "cy": 179,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 237,
+                "cy": 248,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 313,
+                "cy": 74,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 134,
+                "cy": 156,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 227,
+                "cy": 44,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 243,
+                "cy": 54,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 347,
+                "cy": 206,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 188,
+                "cy": 48,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 301,
+                "cy": 97,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 187,
+                "cy": 71,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 306,
+                "cy": 58,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 182,
+                "cy": 63,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 166,
+                "cy": 51,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 174,
+                "cy": 106,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 194,
+                "cy": 145,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 169,
+                "cy": 113,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 134,
+                "cy": 93,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 133,
+                "cy": 194,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 251,
+                "cy": 80,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 234,
+                "cy": 236,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 225,
+                "cy": 144,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 314,
+                "cy": 123,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 241,
+                "cy": 184,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 346,
+                "cy": 112,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 313,
+                "cy": 188,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 293,
+                "cy": 94,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 166,
+                "cy": 58,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 183,
+                "cy": 102,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 231,
+                "cy": 73,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 228,
+                "cy": 95,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 250,
+                "cy": 91,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 208,
+                "cy": 120,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 234,
+                "cy": 146,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 174,
+                "cy": 146,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 131,
+                "cy": 95,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 139,
+                "cy": 104,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 181,
+                "cy": 163,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 246,
+                "cy": 198,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 314,
+                "cy": 227,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 309,
+                "cy": 69,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 245,
+                "cy": 146,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 314,
+                "cy": 209,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 312,
+                "cy": 163,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 314,
+                "cy": 157,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 131,
+                "cy": 208,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 295,
+                "cy": 146,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 248,
+                "cy": 178,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 185,
+                "cy": 56,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 188,
+                "cy": 193,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 175,
+                "cy": 195,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 186,
+                "cy": 196,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 133,
+                "cy": 53,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 189,
+                "cy": 181,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 194,
+                "cy": 148,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 232,
+                "cy": 138,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 174,
+                "cy": 245,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 336,
+                "cy": 136,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 310,
+                "cy": 243,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 229,
+                "cy": 96,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 176,
+                "cy": 239,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 176,
+                "cy": 162,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 310,
+                "cy": 147,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 181,
+                "cy": 229,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 237,
+                "cy": 45,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 131,
+                "cy": 143,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 229,
+                "cy": 103,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 130,
+                "cy": 198,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 315,
+                "cy": 65,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 164,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 191,
+                "cy": 50,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 193,
+                "cy": 236,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 185,
+                "cy": 96,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 242,
+                "cy": 80,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 288,
+                "cy": 50,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 291,
+                "cy": 135,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 296,
+                "cy": 175,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 193,
+                "cy": 50,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 234,
+                "cy": 112,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 253,
+                "cy": 123,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 167,
+                "cy": 74,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 176,
+                "cy": 230,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 239,
+                "cy": 86,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 229,
+                "cy": 69,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 172,
+                "cy": 59,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 183,
+                "cy": 94,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 295,
+                "cy": 127,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 241,
+                "cy": 172,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 190,
+                "cy": 92,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 322,
+                "cy": 47,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 286,
+                "cy": 228,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 234,
+                "cy": 163,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 130,
+                "cy": 122,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 185,
+                "cy": 63,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 289,
+                "cy": 176,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 298,
+                "cy": 136,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 251,
+                "cy": 48,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 302,
+                "cy": 89,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 185,
+                "cy": 174,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 179,
+                "cy": 166,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 132,
+                "cy": 103,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 231,
+                "cy": 241,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 235,
+                "cy": 89,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 184,
+                "cy": 242,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 285,
+                "cy": 105,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 135,
+                "cy": 145,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 187,
+                "cy": 180,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 174,
+                "cy": 207,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 293,
+                "cy": 146,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 175,
+                "cy": 244,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 181,
+                "cy": 87,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 297,
+                "cy": 102,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 171,
+                "cy": 87,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 349,
+                "cy": 236,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 131,
+                "cy": 99,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 176,
+                "cy": 115,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 311,
+                "cy": 213,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 225,
+                "cy": 50,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 234,
+                "cy": 118,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 309,
+                "cy": 201,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 187,
+                "cy": 197,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 190,
+                "cy": 241,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 288,
+                "cy": 106,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 191,
+                "cy": 41,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 296,
+                "cy": 232,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 235,
+                "cy": 241,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 185,
+                "cy": 130,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 239,
+                "cy": 235,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 170,
+                "cy": 209,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 292,
+                "cy": 213,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 168,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 296,
+                "cy": 92,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 252,
+                "cy": 108,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 346,
+                "cy": 226,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 347,
+                "cy": 96,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 189,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 228,
+                "cy": 89,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 195,
+                "cy": 159,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 174,
+                "cy": 92,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 184,
+                "cy": 72,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 348,
+                "cy": 147,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 181,
+                "cy": 210,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 310,
+                "cy": 217,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 195,
+                "cy": 65,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 172,
+                "cy": 244,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 229,
+                "cy": 95,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 301,
+                "cy": 239,
+                "r": 3,
+                "fill": "water",
+                "stroke": "none",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "처음엔 점, 쌓이면 간섭 무늬",
+                "size": 19
+              }
+            ],
+            "frames": [
+              "처음",
+              "많이 쌓인 뒤"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "전자를 하나씩 이중 슬릿에 보내 오래 쌓으면 스크린에 나타나는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "슬릿 모양 그대로의 두 줄",
+              "아무것도 남지 않는다",
+              "밝고 어두운 간섭 무늬"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "하나씩 보내도 파동성은 그대로야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mw-all"
+            },
+            {
+              "value": 1,
+              "misconception": "mw-all"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "어떤 전자의 물질파 파장이 0.2 nm야. 이 전자의 운동량이 4배가 되면 파장은 몇 nm가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.05
+          },
+          "hints": [
+            "파장은 운동량에 반비례",
+            "0.2 ÷ 4"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.8,
+              "misconception": "mw-inverse"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "입자도 파동이라고 생각한 드브로이",
+      "md": "루이 드브로이는 1892년 프랑스에서 태어나 처음에는 역사를 공부했어. 1924년 박사 논문에서 전자 같은 입자도 파동성을 가진다는 물질파 생각을 내놓았고, 몇 년 뒤 전자의 간섭 실험으로 확인되었어. 이 공로로 1929년 노벨 물리학상을 받았어.",
+      "sources": [
+        "https://www.britannica.com/biography/Louis-de-Broglie"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "전자 현미경 분석 연구원",
+      "md": "전자 현미경 분석 연구원은 반도체 회로, 신소재, 바이러스 같은 아주 작은 시료를 전자 현미경으로 관찰해. 시료를 얇게 자르고 진공 속에 넣어 전자 빔으로 찍은 영상을 해석하고, 회로에 생긴 결함이나 물질의 원자 배열을 찾아내. 백신과 배터리 연구에도 꼭 필요한 일이야.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mw-inverse",
+      "description": "물질파 파장과 질량, 속력, 운동량의 관계를 비례로 생각함",
+      "hint": "파장 = 플랑크 상수 ÷ 운동량으로 운동량이 클수록 파장이 짧다는 것을 표로 확인하게 한다."
+    },
+    {
+      "id": "mw-all",
+      "description": "물질파가 일부 입자에만 있거나 입자는 간섭하지 않는다고 생각함",
+      "hint": "전자 간섭 실험과 야구공의 파장 크기를 비교해 모든 물체에 물질파가 있음을 확인하게 한다."
+    },
+    {
+      "id": "mw-sqrt",
+      "description": "가속 전압과 물질파 파장의 관계에서 제곱근을 빠뜨림",
+      "hint": "파장 ≈ 1.23 ÷ √전압에서 전압 4배일 때 파장이 절반이 됨을 계산하게 한다."
+    },
+    {
+      "id": "mw-scope",
+      "description": "현미경이 볼 수 있는 크기가 확대 배율만으로 정해진다고 생각함",
+      "hint": "파장이 짧을수록 작은 것을 구별할 수 있다는 것을 빛과 전자의 파장으로 비교하게 한다."
+    },
+    {
+      "id": "mw-bright",
+      "description": "빛의 밝기와 파장, 저장 능력을 혼동함",
+      "hint": "파장이 짧을수록 작은 점을 만들 수 있다는 것을 DVD와 블루레이로 비교하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **물질파의 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "물질파를 처음 제안한 과학자는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "드브로이",
+                "외르스테드",
+                "쿨롱"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "1924년",
+              "물질파",
+              "프랑스 과학자"
+            ],
+            "solution": "**드브로이**야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "전자의 속력을 4배로 하면 물질파 파장은 처음의 몇 분의 1이 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "속력 4배면 운동량 4배",
+              "파장은 반비례",
+              "4분의 1"
+            ],
+            "solution": "**4**분의 1이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "물질파 파장이 가장 긴 것은? (속력은 모두 같다)",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "양성자",
+                "전자",
+                "야구공"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "속력이 같으면 질량이 작을수록 파장이 길다",
+              "가장 가벼운 것",
+              "전자"
+            ],
+            "solution": "**전자**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **전자 현미경**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "900 V로 가속한 전자의 물질파 파장은 약 몇 nm일까? (파장 ≈ 1.23 ÷ √전압)",
+            "answer": {
+              "kind": "number",
+              "value": 0.041
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "√900 = 30",
+              "1.23 ÷ 30",
+              "단위 nm"
+            ],
+            "solution": "1.23 ÷ 30 = **0.041** nm야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "전자 현미경의 가속 전압을 높이면 대체로 더 작은 것을 볼 수 있는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "전자의 수가 줄어서",
+                "시료가 커져서",
+                "전자의 물질파 파장이 짧아져서"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "전압이 높으면 전자가 빨라진다",
+              "운동량이 커져 파장이 짧아진다",
+              "더 작은 것"
+            ],
+            "solution": "**전자의 물질파 파장이 짧아져서**야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "전자 현미경 안을 진공으로 만드는 까닭으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "전자가 공기 분자와 부딪혀 흩어지지 않게 하려고",
+                "시료를 아주 차갑게 얼려 두려고",
+                "바깥 빛이 안으로 들어오지 않게 하려고"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "전자는 공기와 부딪히면 흩어진다",
+              "빔이 퍼진다",
+              "진공"
+            ],
+            "solution": "**전자가 공기 분자와 부딪혀 흩어지지 않게 하려고**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **이중성 종합**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "물질파 파장이 0.1 nm인 전자와 같은 파장을 가지려면 질량이 전자의 2000배인 입자는 전자 속력의 몇 분의 1로 움직여야 할까?",
+            "answer": {
+              "kind": "number",
+              "value": 2000
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "같은 파장 = 같은 운동량",
+              "질량 2000배면 속력은 2000분의 1",
+              "반비례"
+            ],
+            "solution": "**2000**분의 1이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "빛과 전자 모두에서 간섭 무늬가 관찰된다는 사실이 보여 주는 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "빛과 전자는 같은 입자다",
+                "빛과 물질 모두 파동성을 가진다",
+                "간섭은 입자만의 성질이다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "간섭은 파동의 성질",
+              "빛과 전자 모두",
+              "파동성"
+            ],
+            "solution": "**빛과 물질 모두 파동성을 가져.**"
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "가속 전압 1600 V인 전자의 물질파 파장은 400 V일 때의 몇 배일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.5
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전압 4배",
+              "파장은 √전압에 반비례",
+              "√4 = 2"
+            ],
+            "solution": "**0.5**배야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1301 @@
+{
+  "id": "s.h2.light.interference",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "motion-energy",
+  "title": "빛의 간섭과 파동성",
+  "summary": "두 파동이 만나면 변위가 더해지는 중첩이 일어나. 마루와 마루가 만나면 보강 간섭으로 세지고, 마루와 골이 만나면 상쇄 간섭으로 약해져. 두 길의 차이(경로차)가 파장의 정수배이면 보강, 반파장의 홀수배이면 상쇄야. 빛이 두 슬릿을 지나 밝고 어두운 무늬를 만드는 것은 빛이 파동이라는 증거이고, 비눗방울 색, 안경 반사 방지 막, CD 무지개 색도 빛의 간섭으로 생겨.",
+  "prerequisites": [
+    "s.h2.mag.induction",
+    "s.m2.wave.color"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**중첩과 간섭**: 두 파동이 한 곳에서 만나면 각 파동의 변위가 더해져. 이것을 **중첩**이라고 해.\n\n- **보강 간섭**: 마루와 마루(골과 골)가 만나 진폭이 커진다.\n- **상쇄 간섭**: 마루와 골이 만나 진폭이 작아지거나 0이 된다.\n\n만난 뒤에는 각 파동이 원래 모습 그대로 제 갈 길을 가."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "두 파동의 중첩. 마루와 마루가 만나면 진폭이 두 배인 파동이 되고, 마루와 골이 만나면 평평해진다.",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 40 60 L 50 54 L 60 48 L 70 44 L 80 41 L 90 40 L 100 41 L 110 44 L 120 48 L 130 54 L 140 60 L 150 66 L 160 72 L 170 76 L 180 79 L 190 80 L 200 79 L 210 76 L 220 72 L 230 66 L 240 60 L 250 54 L 260 48 L 270 44 L 280 41 L 290 40 L 300 41 L 310 44 L 320 48 L 330 54 L 340 60 L 350 66 L 360 72 L 370 76 L 380 79 L 390 80 L 400 79 L 410 76 L 420 72 L 430 66 L 440 60",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M 40 130 L 50 124 L 60 118 L 70 114 L 80 111 L 90 110 L 100 111 L 110 114 L 120 118 L 130 124 L 140 130 L 150 136 L 160 142 L 170 146 L 180 149 L 190 150 L 200 149 L 210 146 L 220 142 L 230 136 L 240 130 L 250 124 L 260 118 L 270 114 L 280 111 L 290 110 L 300 111 L 310 114 L 320 118 L 330 124 L 340 130 L 350 136 L 360 142 L 370 146 L 380 149 L 390 150 L 400 149 L 410 146 L 420 142 L 430 136 L 440 130",
+                "fill": "none",
+                "stroke": "orange",
+                "width": 2,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M 40 130 L 50 136 L 60 142 L 70 146 L 80 149 L 90 150 L 100 149 L 110 146 L 120 142 L 130 136 L 140 130 L 150 124 L 160 118 L 170 114 L 180 111 L 190 110 L 200 111 L 210 114 L 220 118 L 230 124 L 240 130 L 250 136 L 260 142 L 270 146 L 280 149 L 290 150 L 300 149 L 310 146 L 320 142 L 330 136 L 340 130 L 350 124 L 360 118 L 370 114 L 380 111 L 390 110 L 400 111 L 410 114 L 420 118 L 430 124 L 440 130",
+                "fill": "none",
+                "stroke": "orange",
+                "width": 2,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M 40 220 L 50 208 L 60 196 L 70 188 L 80 182 L 90 180 L 100 182 L 110 188 L 120 196 L 130 208 L 140 220 L 150 232 L 160 244 L 170 252 L 180 258 L 190 260 L 200 258 L 210 252 L 220 244 L 230 232 L 240 220 L 250 208 L 260 196 L 270 188 L 280 182 L 290 180 L 300 182 L 310 188 L 320 196 L 330 208 L 340 220 L 350 232 L 360 244 L 370 252 L 380 258 L 390 260 L 400 258 L 410 252 L 420 244 L 430 232 L 440 220",
+                "fill": "none",
+                "stroke": "heat",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 220,
+                "x2": 440,
+                "y2": 220,
+                "stroke": "heat",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "마루와 마루가 만나 세진다",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "마루와 골이 만나 사라진다",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "보강",
+              "상쇄"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "진폭이 같은 두 파동이 마루와 골로 만나면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "상쇄 간섭으로 진폭이 0이 된다",
+              "보강 간섭으로 진폭이 2배가 된다",
+              "두 파동이 서로 튕겨 나간다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "마루는 위, 골은 아래"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "li-type"
+            },
+            {
+              "value": 2,
+              "misconception": "li-pass"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "진폭 3 cm인 두 파동이 마루와 마루로 만나면 합성파의 진폭은 몇 cm일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "변위가 더해져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "li-type"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "중첩된 두 파동이 서로 지나간 뒤 각 파동은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "합쳐진 하나의 파동이 된다",
+              "원래 모습 그대로 진행한다",
+              "둘 다 사라진다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "파동은 독립적으로 진행해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "li-pass"
+            },
+            {
+              "value": 2,
+              "misconception": "li-pass"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**경로차와 이중 슬릿**: 두 파원에서 한 점까지 거리의 차이를 **경로차**라고 해.\n\n- 경로차가 파장의 **정수배**(0, 1, 2, …배)이면 보강 간섭 → 밝은 무늬\n- 경로차가 반파장의 **홀수배**(½, 1½, …배)이면 상쇄 간섭 → 어두운 무늬\n\n1801년 무렵 영은 빛을 두 슬릿에 통과시켜 스크린에 밝고 어두운 줄무늬가 번갈아 생기는 것을 보여 주었어. 빛이 **파동**이라는 강력한 증거야. 파동이 좁은 틈을 지나 퍼져 나가는 현상을 **회절**이라고 하는데, 두 슬릿에서 퍼진 빛이 겹쳐 간섭하는 거야. 무늬 간격은 파장과 스크린까지 거리에 비례하고 슬릿 간격에 반비례해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "이중 슬릿 실험. 빛이 두 슬릿을 지나 스크린에 밝은 무늬가 일정한 간격으로 늘어선다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 150,
+                "x2": 140,
+                "y2": 150,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 150,
+                "y": 30,
+                "w": 12,
+                "h": 90,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 150,
+                "y": 130,
+                "w": 12,
+                "h": 40,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 150,
+                "y": 180,
+                "w": 12,
+                "h": 90,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 400,
+                "y": 30,
+                "w": 14,
+                "h": 240,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 400,
+                "y": 55,
+                "w": 14,
+                "h": 12,
+                "fill": "heat",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 400,
+                "y": 85,
+                "w": 14,
+                "h": 12,
+                "fill": "heat",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 400,
+                "y": 115,
+                "w": 14,
+                "h": 12,
+                "fill": "heat",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 400,
+                "y": 145,
+                "w": 14,
+                "h": 12,
+                "fill": "heat",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 400,
+                "y": 175,
+                "w": 14,
+                "h": 12,
+                "fill": "heat",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 400,
+                "y": 205,
+                "w": 14,
+                "h": 12,
+                "fill": "heat",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 400,
+                "y": 235,
+                "w": 14,
+                "h": 12,
+                "fill": "heat",
+                "stroke": "none"
+              },
+              {
+                "kind": "path",
+                "d": "M 162 125 Q 280 100 400 85",
+                "fill": "none",
+                "stroke": "line",
+                "width": 1,
+                "dashed": true
+              },
+              {
+                "kind": "path",
+                "d": "M 162 175 Q 280 200 400 215",
+                "fill": "none",
+                "stroke": "line",
+                "width": 1,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 156,
+                "y": 288,
+                "text": "두 슬릿",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 407,
+                "y": 288,
+                "text": "스크린",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 280,
+                "y": 150,
+                "text": "간섭",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "두 슬릿에서 스크린의 한 점까지 경로차가 1500 nm이고 빛의 파장이 500 nm야. 이 점에 생기는 무늬는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "어두운 무늬",
+              "무늬가 생기지 않는다",
+              "밝은 무늬"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "경로차는 파장의 몇 배?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "li-path"
+            },
+            {
+              "value": 1,
+              "misconception": "li-path"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "이중 슬릿 실험에서 슬릿 간격만 절반으로 줄이면 무늬 간격은 몇 배가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "슬릿 간격에 반비례"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.5,
+              "misconception": "li-spacing"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "이중 슬릿 실험의 줄무늬가 빛이 파동이라는 증거가 되는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "두 슬릿을 지난 빛이 간섭한다고 썼나요?",
+              "입자라면 슬릿 모양대로 두 줄만 생긴다고 비교했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 색에 따른 무늬 간격**: 같은 이중 슬릿과 스크린으로 색이 다른 레이저를 비추어 무늬 간격을 쟀어(가상 자료)."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "파장과 무늬 간격",
+            "headers": [
+              "빛",
+              "파장 (nm)",
+              "무늬 간격 (mm)"
+            ],
+            "rows": [
+              [
+                "빨강",
+                "650",
+                "3.9"
+              ],
+              [
+                "초록",
+                "520",
+                "3.12"
+              ],
+              [
+                "파랑",
+                "450",
+                "2.7"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "비눗방울 표면. 얇은 막의 두께에 따라 빨강, 주황, 파랑 띠가 번갈아 보인다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 140,
+                "r": 100,
+                "fill": "light",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M 130 90 Q 200 40 270 90",
+                "fill": "none",
+                "stroke": "heat",
+                "width": 6
+              },
+              {
+                "kind": "path",
+                "d": "M 120 140 Q 200 100 280 140",
+                "fill": "none",
+                "stroke": "orange",
+                "width": 6
+              },
+              {
+                "kind": "path",
+                "d": "M 125 190 Q 200 160 275 190",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 6
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 100,
+                "text": "얇은 막",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 140,
+                "text": "위아래 면의",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 180,
+                "text": "반사광 간섭",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "두께에 따라 다른 색이 세진다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 파장과 무늬 간격의 관계는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "파장이 길수록 간격이 넓다",
+              "파장이 짧을수록 간격이 넓다",
+              "파장과 관계없다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "빨강과 파랑을 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "li-spacing"
+            },
+            {
+              "value": 2,
+              "misconception": "li-spacing"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표의 규칙대로라면 파장 400 nm인 보라 빛의 무늬 간격은 몇 mm일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2.4
+          },
+          "hints": [
+            "간격은 파장에 비례",
+            "650 nm일 때 3.9 mm"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4.875,
+              "misconception": "li-spacing"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "비눗방울에 무지갯빛 띠가 생기는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "비눗물 속에 여러 색의 물감이 골고루 섞여 있어서",
+              "막의 두께에 따라 위아래 면에서 반사한 빛이 간섭해 다른 색이 세져서",
+              "비눗방울이 햇빛을 받아 스스로 여러 색의 빛을 내서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "얇은 막의 두 면"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "li-film"
+            },
+            {
+              "value": 2,
+              "misconception": "li-film"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 간섭을 이용하는 기술**: 안경이나 카메라 렌즈에는 아주 얇은 막을 입혀, 막의 위아래 면에서 반사한 빛이 상쇄되게 해 반사를 줄여(반사 방지 막). 소음 제거 이어폰은 소리를 거꾸로 만든 파동으로 상쇄 간섭을 일으키고, 공작 깃털의 빛나는 색도 미세한 구조에서 일어나는 빛의 간섭으로 생겨."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "반사 방지 막을 입힌 안경. 렌즈 표면에서 반사되는 빛이 약해진다.",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 150,
+                "cy": 160,
+                "rx": 70,
+                "ry": 50,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 330,
+                "cy": 160,
+                "rx": 70,
+                "ry": 50,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 220,
+                "y1": 160,
+                "x2": 260,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 60,
+                "x2": 130,
+                "y2": 130,
+                "stroke": "orange",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 140,
+                "y1": 120,
+                "x2": 90,
+                "y2": 50,
+                "stroke": "orange",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 30,
+                "text": "반사광 약하게",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "얇은 막으로 반사광을 상쇄",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "두 파원에서 한 점까지 경로차가 1200 nm이고 빛의 파장이 600 nm야. 경로차는 파장의 몇 배일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "1200 ÷ 600"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.5,
+              "misconception": "li-path"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "경로차가 750 nm이고 파장이 500 nm라면 그 점에 생기는 무늬는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "밝은 무늬",
+              "가장 밝은 무늬",
+              "어두운 무늬"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "750 ÷ 500 = 1.5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "li-path"
+            },
+            {
+              "value": 1,
+              "misconception": "li-path"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "이중 슬릿 실험에서 무늬 간격이 3 mm였어. 스크린까지 거리를 2배로 하고 슬릿 간격도 3배로 하면 무늬 간격은 몇 mm가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "거리에 비례, 슬릿 간격에 반비례",
+            "3 × 2 ÷ 3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 18,
+              "misconception": "li-spacing"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "안경 렌즈에 입힌 반사 방지 막의 원리는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "막의 위아래 면에서 반사한 빛이 상쇄 간섭하게 한다",
+              "막이 들어오는 빛을 모두 흡수해 열로 바꾸어 버린다",
+              "막이 렌즈 속 빛의 속력을 0으로 만들어 멈춘다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "반사광끼리 무엇이 일어나야 반사가 줄까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "li-film"
+            },
+            {
+              "value": 2,
+              "misconception": "li-film"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "소음 제거 이어폰이 바깥 소음을 줄이는 원리로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "소음과 똑같은 소리를 더 크게 내어 보강 간섭시킨다",
+              "소음과 마루, 골이 반대인 소리를 내어 상쇄 간섭시킨다",
+              "이어폰 속 두꺼운 솜으로 모든 소리를 흡수한다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "상쇄 간섭의 조건"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "li-type"
+            },
+            {
+              "value": 2,
+              "misconception": "li-type"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "집에 있는 물건(레이저 포인터, 머리카락, 알루미늄 호일 등)으로 빛의 간섭이나 회절 무늬를 관찰하는 실험을 안전하게 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "레이저를 눈에 비추지 않는 안전 수칙을 넣었나요?",
+              "무늬 간격을 바꾸는 변인을 정했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "빛의 간섭을 이용해 위조하기 어려운 지폐나 카드의 보안 표시를 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "보는 각도에 따라 색이 바뀌는 원리를 썼나요?",
+              "얇은 막이나 미세한 구조를 이용했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: CD나 DVD 뒷면에는 아주 촘촘한 홈이 줄지어 있어. 각 홈에서 반사한 빛이 서로 간섭해, 보는 방향마다 보강되는 파장(색)이 달라져 무지갯빛이 보여. 이렇게 많은 틈이나 홈으로 빛을 나누는 장치를 **회절 격자**라고 하고, 빛의 파장을 정밀하게 재는 데 써."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "CD 뒷면의 무지갯빛. 둥근 원판 표면에 빨강, 주황, 초록, 파랑 띠가 보는 방향에 따라 나타난다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 145,
+                "r": 115,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 145,
+                "r": 25,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M 100 145 Q 200 -55 300 145",
+                "fill": "none",
+                "stroke": "heat",
+                "width": 6
+              },
+              {
+                "kind": "path",
+                "d": "M 115 145 Q 200 -25 285 145",
+                "fill": "none",
+                "stroke": "orange",
+                "width": 6
+              },
+              {
+                "kind": "path",
+                "d": "M 130 145 Q 200 5 270 145",
+                "fill": "none",
+                "stroke": "green",
+                "width": 6
+              },
+              {
+                "kind": "path",
+                "d": "M 145 145 Q 200 35 255 145",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 6
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 110,
+                "text": "촘촘한 홈",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 150,
+                "text": "반사광 간섭",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 288,
+                "text": "방향마다 다른 색이 보인다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "CD 뒷면에서 무지갯빛이 보이는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "CD 표면에 여러 색의 물감을 얇게 칠해 두어서",
+              "CD가 햇빛을 받아 스스로 여러 색의 빛을 내서",
+              "촘촘한 홈에서 반사한 빛이 간섭해 방향마다 보강되는 색이 달라서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "많은 홈 = 많은 파원"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "li-film"
+            },
+            {
+              "value": 1,
+              "misconception": "li-film"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "어떤 점의 경로차가 1000 nm이고 이것이 파장의 2.5배라면 빛의 파장은 몇 nm일까?",
+          "answer": {
+            "kind": "number",
+            "value": 400
+          },
+          "hints": [
+            "파장 = 경로차 ÷ 2.5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2500,
+              "misconception": "li-path"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "이중 슬릿으로 빛의 파동성을 보인 영",
+      "md": "토머스 영은 1773년 영국에서 태어난 의사이자 물리학자야. 1801년 무렵 빛을 두 틈에 통과시켜 밝고 어두운 줄무늬가 생기는 간섭 실험으로 빛이 파동이라는 것을 보였어. 눈이 세 가지 색에 반응한다는 생각과 이집트 상형 문자 해독에도 이바지했어.",
+      "sources": [
+        "https://www.britannica.com/biography/Thomas-Young"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "story",
+      "title": "공작 깃털은 왜 반짝일까",
+      "md": "공작 깃털의 파랑과 초록은 색소가 아니라 깃털 속 아주 작은 구조에서 반사한 빛이 간섭해 생긴 색이야. 그래서 보는 각도가 바뀌면 색도 달라져. 모르포나비 날개 색도 같은 원리이고, 이런 색을 **구조색**이라고 해. 비눗방울처럼 빛의 간섭으로 생긴 색이야.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "li-type",
+      "description": "보강 간섭과 상쇄 간섭의 조건을 혼동함",
+      "hint": "마루와 마루, 마루와 골이 만나는 그림을 그려 합성파를 그리게 한다."
+    },
+    {
+      "id": "li-pass",
+      "description": "중첩된 파동이 합쳐지거나 튕겨 나간다고 생각함",
+      "hint": "두 펄스가 만난 뒤 원래 모습으로 지나가는 그림을 보게 한다."
+    },
+    {
+      "id": "li-path",
+      "description": "경로차와 파장의 관계로 밝고 어두운 무늬를 판단하지 못함",
+      "hint": "경로차 ÷ 파장을 계산해 정수인지 0.5가 붙는지 확인하게 한다."
+    },
+    {
+      "id": "li-spacing",
+      "description": "무늬 간격이 파장, 거리, 슬릿 간격과 어떤 관계인지 혼동함",
+      "hint": "파장·거리에 비례, 슬릿 간격에 반비례하는 표를 만들게 한다."
+    },
+    {
+      "id": "li-film",
+      "description": "얇은 막이나 홈에서 생기는 색을 색소나 스스로 내는 빛으로 생각함",
+      "hint": "두 면에서 반사한 빛이 만나 간섭하는 그림을 그리게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **간섭의 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "두 파동이 만나 변위가 더해지는 현상은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "중첩",
+                "굴절",
+                "반사"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "변위가 더해진다",
+              "겹친다는 뜻",
+              "중첩"
+            ],
+            "solution": "**중첩**이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "진폭 4 cm와 1 cm인 두 파동이 마루와 골로 만나면 합성파의 진폭은 몇 cm일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "마루와 골은 서로 빼진다",
+              "4 − 1",
+              "단위 cm"
+            ],
+            "solution": "4 − 1 = **3** cm야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "경로차가 0인 점에서 일어나는 간섭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "상쇄 간섭",
+                "보강 간섭",
+                "간섭이 없다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "경로차 0 = 파장의 0배",
+              "정수배",
+              "보강"
+            ],
+            "solution": "**보강 간섭**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **무늬 해석**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "파장 500 nm인 빛에서 경로차가 2000 nm인 점은 파장의 몇 배 경로차를 가질까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "경로차 ÷ 파장",
+              "2000 ÷ 500",
+              "정수배면 밝다"
+            ],
+            "solution": "2000 ÷ 500 = **4**배야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "같은 장치에서 빨간 빛을 파란 빛으로 바꾸면 무늬 간격은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "넓어진다",
+                "변하지 않는다",
+                "좁아진다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "파란 빛은 파장이 짧다",
+              "간격은 파장에 비례",
+              "좁아진다"
+            ],
+            "solution": "**좁아져.**"
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "무늬 간격이 2 mm인 이중 슬릿 실험에서 파장을 1.5배로 늘리면 무늬 간격은 몇 mm일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "간격은 파장에 비례",
+              "2 × 1.5",
+              "단위 mm"
+            ],
+            "solution": "2 × 1.5 = **3** mm야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **간섭과 기술**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "물 위에 뜬 얇은 기름막이 무지갯빛으로 보이는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "기름막의 위아래 면에서 반사한 빛이 간섭해서",
+                "기름이 햇빛을 받아 스스로 빛을 내서",
+                "물이 빛을 모두 흡수해서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "얇은 막의 두 면",
+              "반사한 빛끼리 간섭",
+              "두께마다 다른 색"
+            ],
+            "solution": "**기름막의 위아래 면에서 반사한 빛이 간섭해서**야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "파장 600 nm인 빛에서 첫 번째 어두운 무늬가 생기는 점의 경로차는 몇 nm일까?",
+            "answer": {
+              "kind": "number",
+              "value": 300
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "첫 어두운 무늬 = 반파장",
+              "600 ÷ 2",
+              "단위 nm"
+            ],
+            "solution": "600 ÷ 2 = **300** nm야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "이중 슬릿의 한쪽 슬릿을 막으면 스크린의 줄무늬는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "줄무늬 간격이 2배로 넓어진다",
+                "두 빛의 간섭이 없어져 줄무늬가 거의 사라진다",
+                "줄무늬가 더 또렷해진다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "간섭에는 두 파원이 필요",
+              "한쪽을 막으면",
+              "줄무늬가 사라진다"
+            ],
+            "solution": "**간섭이 없어져 줄무늬가 거의 사라져.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
