@@ -78,6 +78,14 @@ Claude 가 단원(작업 명세)을 하나 끝낼 때마다 갱신한다. 마지
 - 단원을 넣으면 `python3 /mnt/project-files/gen/standards_map.py <repo> <원문 폴더>` 로 연결표를 다시 만들고, `curriculum-audit.test.ts` 과학 고등 칸과 합계, 순서 문서 단원 노드 표, 명세, 아래 진행 표를 고친다.
 - 오개념 id 는 `sh-` 로 시작한다(전역 피드백 키가 겹치지 않게).
 
+### 고등 국어 (2026-12-25~, T420~T444)
+
+- 보호자 요청(2026-12-25 "고등 국어 과정 작업도 시작하자.", "24단원, 자동 병합")으로 고등 국어 24단원을 만든다. 순서·노드·성취기준은 `docs/curriculum/k-high-sequence.md`(T420). 고1 공통국어1·2(8단원, T421~T428), 고2 화법과 언어 5·독서와 작문 3(T429~T436), 고3 독서와 작문 3·문학 5(T437~T444).
+- 병합: 단원마다 CI 통과 + 리뷰 지적 없음이면 Claude 가 병합한다. Codex 한도가 차 있으면 별도 Claude 리뷰어로 대신하고, 한도가 풀리면 Codex 재검토를 받는다.
+- 형식은 중학교 국어와 같다(개념 노드 3개 + 생각 테마 1개, 6단계 3·3·3·5·2·2, 영재 3층 + 단원마다 4층 한 노드, 흥미 카드 2장, 단원 평가 3회 × 25문항). 생성기는 `/mnt/project-files/gen/kh/`(도우미 `khlib.py`: 노드·테마·영재 층·평가 틀, 고르기 정답 자리 돌리기, 오개념 피드백 추가. 단원 생성기 `units/<학년>_<폴더>.py`, 점검 `check.py <repo> <학년> <폴더> <평가 id>`, 계획 `plan.py`, 성취기준 원문 `ko_high_std.txt`). 정답 테스트는 `/mnt/project-files/gen/en_answers_test.py` 로 만든다.
+- 단원을 넣으면 `python3 /mnt/project-files/gen/standards_map.py <repo> <원문 폴더>` 로 연결표를 다시 만들고, `curriculum-audit.test.ts` 국어 고등 칸과 합계, 명세, 아래 진행 표를 고친다. 오개념 id 는 `k-h<약어>-` 로 시작한다.
+- 같은 저장소에서 고등 과학 세션이 T340~T406 을 진행 중이라 `curriculum-audit.test.ts` 합계·`curriculum-standards.json`·이 문서가 자주 겹친다. PR 마다 `origin/main` 으로 다시 시작하고 합계를 다시 맞춘다.
+
 ### 학교급 안 잠금 풀기 (2026-12-25, T337)
 
 - 보호자 요청(2026-12-24)으로 국어·수학·영어·과학 모두 단원이 초등·중등·고등 각 과정 안에서만 차례로 열린다. 다른 학교급의 선수 노드는 잠금에 쓰지 않는다(`src/lib/engine/mastery.ts` 의 `unlockPrerequisites`). 콘텐츠의 `prerequisites` 는 그대로 두고, 학습 순서와 막혔을 때 "먼저 볼 개념" 안내에는 계속 쓴다. 새 단원의 첫 노드가 앞 학교급 노드를 선수로 둬도 그 과정 안에서는 열린다. 명세 `docs/tasks/T337-school-scoped-unlock.md`.
@@ -401,5 +409,7 @@ npm run build && npx playwright test --trace off   # 화면 코드를 바꿨을 
 | 2026-12-25 | T344 고1 과학 4단원 지구시스템과 지권의 변화 (`h1/w04-earth-system`, 생성기 sh/units/h1_w04_earth_system.py) | 병합 (#365) |
 | 2026-12-25 | T345 고1 과학 5단원 중력과 충격량 (`h1/w05-gravity-impulse`, 생성기 sh/units/h1_w05_gravity_impulse.py) | 병합 (#366) |
 | 2026-12-25 | T346 고1 과학 6단원 생명 시스템 (`h1/w06-life-system`, 생성기 sh/units/h1_w06_life_system.py) | PR 올림 |
+| 2026-12-25 | T420 고등 국어 학습 순서·연결표·검사 (`docs/curriculum/k-high-sequence.md`, 24단원) | PR 올림 |
+| 2026-12-25 | T421 고1 국어 1단원 대화와 토론 (`h1/w01-dialogue`, 생성기 kh/units/h1_w01_dialogue.py) | PR 올림 |
 
 > 2026-12-15부터 GitHub Actions 사용량이 다 되어 1월 1일까지 CI 가 돌지 않는다. 보호자 결정("직접 돌려서 병합해")으로 그동안은 Claude 가 lint·typecheck·test:coverage·validate:content·build 를 직접 돌려 통과하면 병합한다(E2E 는 작업 환경에서 브라우저를 받을 수 없어 생략).
