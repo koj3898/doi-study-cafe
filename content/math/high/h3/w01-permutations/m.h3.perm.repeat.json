@@ -1,0 +1,579 @@
+{
+  "id": "m.h3.perm.repeat",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h3",
+  "domain": "data-probability",
+  "title": "중복순열",
+  "summary": "서로 다른 n 개에서 중복을 허락하여 r 개를 택해 일렬로 나열하는 것을 n 개에서 r 개를 택하는 중복순열이라 하고, 그 수를 ${}_{n}\\Pi_{r}$ 로 나타낸다. 자리마다 n 가지씩 고를 수 있으므로 곱의 법칙에 의해 ${}_{n}\\Pi_{r}$ = $n^{r}$ 이다. 중복을 허락하므로 r 이 n 보다 커도 된다.",
+  "prerequisites": [
+    "m.h1.cnt.perm"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "같은 것을 **여러 번 골라도 되는** 나열이 중복순열이야. 자리 r 개마다 n 가지씩이라 **n 을 r 번 곱한** 수야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "${}_{3}\\Pi_{2}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9
+          },
+          "hints": [
+            "3 가지 중에서 중복을 허락해 2 자리를 채워.",
+            "3 × 3."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 8,
+              "misconception": "hm-pr-rev"
+            },
+            {
+              "value": 6,
+              "misconception": "hm-pr-perm"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "숫자 1, 2, 3, 4 를 중복을 허락하여 만들 수 있는 두 자리 자연수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 16
+          },
+          "hints": [
+            "십의 자리 4 가지, 일의 자리 4 가지."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 12,
+              "misconception": "hm-pr-perm"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "${}_{2}\\Pi_{5}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 32
+          },
+          "hints": [
+            "2 를 5 번 곱해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 25,
+              "misconception": "hm-pr-rev"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "자리 r 개가 **각각 n 가지** 를 고르니까 곱의 법칙으로 n × n × ⋯ × n 이야. 무엇이 자리이고 무엇이 고르는 대상인지부터 정해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "서로 다른 편지 3 통을 서로 다른 우체통 4 개에 넣는 방법의 수는 몇 가지일까? (빈 우체통이 있어도 돼.)",
+          "answer": {
+            "kind": "number",
+            "value": 64
+          },
+          "hints": [
+            "편지마다 우체통을 하나씩 골라.",
+            "편지 3 통이 자리, 우체통 4 개가 고르는 대상.",
+            "4 × 4 × 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 81,
+              "misconception": "hm-pr-rev"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "${}_{n}\\Pi_{r}$ 에 대해 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "r 은 n 보다 클 수 없다",
+              "r 이 n 보다 커도 된다",
+              "언제나 ${}_{n}\\Pi_{r}$ 와 ${}_{n}\\mathrm{P}_{r}$ 는 같다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "중복을 허락하면 같은 것을 또 고를 수 있어."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "서로 다른 n 개에서 중복을 허락하여 r 개를 나열하는 방법이 n 을 r 번 곱한 수만큼인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "첫째 자리부터 r 째 자리까지 자리마다 고를 수 있는 것이 n 가지라고 했나요?",
+              "앞에서 무엇을 골랐든 다음 자리도 n 가지라고 했나요?",
+              "그래서 곱의 법칙으로 n × n × ⋯ × n 이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "비밀번호, 깃발 신호, 선물 나눠 주기처럼 **같은 것을 또 써도 되는** 상황이 많아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "0 부터 9 까지의 숫자로 네 자리 비밀번호를 만들 때 만들 수 있는 비밀번호는 몇 가지일까? (0 으로 시작해도 돼.)",
+          "answer": {
+            "kind": "number",
+            "value": 10000
+          },
+          "hints": [
+            "자리마다 10 가지.",
+            "10 을 4 번 곱해."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "빨강, 노랑, 파랑 깃발 중 하나를 드는 일을 4 번 되풀이해 신호를 만들 때 만들 수 있는 신호는 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 81
+          },
+          "hints": [
+            "4 번의 차례마다 3 가지.",
+            "3 을 4 번 곱해."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "서로 다른 사탕 5 개를 아이 3 명에게 모두 나눠 줄 때 나눠 주는 방법은 몇 가지일까? (사탕을 못 받는 아이가 있어도 돼.)",
+          "answer": {
+            "kind": "number",
+            "value": 243
+          },
+          "hints": [
+            "사탕마다 받을 아이를 골라.",
+            "사탕 5 개가 자리, 아이 3 명이 고르는 대상."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 125,
+              "misconception": "hm-pr-rev"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**자리가 몇 개, 고르는 대상이 몇 가지** 인지 먼저 정해. 맨 앞자리 0 같은 조건은 그 자리만 따로 세."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "숫자 0, 1, 2, 3 을 중복을 허락하여 만들 수 있는 세 자리 자연수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 48
+          },
+          "hints": [
+            "백의 자리에는 0 이 올 수 없어: 3 가지.",
+            "십, 일의 자리는 4 가지씩."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "숫자 1, 2, 3, 4, 5 를 중복을 허락하여 만든 세 자리 자연수 중 홀수는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 75
+          },
+          "hints": [
+            "일의 자리가 1, 3, 5.",
+            "나머지 두 자리는 5 가지씩."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "집합 X = {1, 2, 3} 에서 집합 Y = {a, b} 로의 함수의 개수는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "X 의 원소마다 Y 의 원소 하나를 골라.",
+            "2 × 2 × 2."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 9,
+              "misconception": "hm-pr-rev"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "숫자 1, 2, 3 을 중복을 허락하여 만든 네 자리 자연수 중 1 이 적어도 하나 들어 있는 것은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 65
+          },
+          "hints": [
+            "전체는 3 을 4 번 곱한 81.",
+            "1 이 하나도 없는 것은 2 를 4 번 곱한 16."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "숫자 1, 2, 3, 4 를 중복을 허락하여 만든 세 자리 자연수 중 300 보다 큰 것은 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 32
+          },
+          "hints": [
+            "백의 자리가 3 또는 4.",
+            "나머지 두 자리는 4 가지씩."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**적어도** 나 **빈 곳 없이** 가 나오면 전체에서 반대 경우를 빼. 자리마다 조건이 다르면 자리별로 곱해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "서로 다른 공 4 개를 서로 다른 상자 3 개에 빈 상자가 없도록 넣는 방법의 수는 몇 가지일까?",
+          "answer": {
+            "kind": "number",
+            "value": 36
+          },
+          "hints": [
+            "전체 81.",
+            "한 상자가 비는 것: 3 × (2 를 4 번 곱한 수 − 2).",
+            "두 상자가 비는 것: 3."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "집합 X = {1, 2, 3, 4} 에서 Y = {1, 2, 3} 으로의 함수 f 중 f(1) ≠ 1 인 것은 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 54
+          },
+          "hints": [
+            "f(1) 은 2 또는 3.",
+            "나머지 f(2), f(3), f(4) 는 3 가지씩."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **자리마다 고르기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "숫자 0, 1, 2 를 중복을 허락하여 만든 네 자리 자연수 중 짝수는 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 36
+            },
+            "hints": [
+              "천의 자리는 1 또는 2.",
+              "일의 자리는 0 또는 2.",
+              "가운데 두 자리는 3 가지씩."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2 × 3 × 3 × 2 = **36**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "숫자 1, 2, 3 을 중복을 허락하여 만든 다섯 자리 자연수 중 각 자리 숫자의 합이 홀수인 것은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 122
+            },
+            "hints": [
+              "홀수인 숫자 1, 3 이 몇 번 나오는지에 따라 합의 홀짝이 정해져.",
+              "합이 홀수 ⇔ 홀수 숫자가 홀수 번.",
+              "홀수 숫자가 1 번, 3 번, 5 번 나오는 경우로 나눠 세고 더해."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "홀수 숫자가 k 번 나오는 수는 ${}_{5}\\mathrm{C}_{k}$ × 2 를 k 번 곱한 수. k = 1, 3, 5 를 더하면 10 + 80 + 32 = **122**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "점(·)과 선(−)을 1 개 이상 4 개 이하로 나열해 만들 수 있는 신호는 모두 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "길이 1 인 신호 2 가지.",
+              "길이 k 인 신호는 2 를 k 번 곱한 수.",
+              "길이 1 부터 4 까지 더해."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2 + 4 + 8 + 16 = **30**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **함수의 개수**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "집합 X = {1, 2, 3, 4} 에서 X 로의 함수 f 중 f(1) + f(2) = 5 인 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 64
+            },
+            "hints": [
+              "(f(1), f(2)) 는 (1, 4), (2, 3), (3, 2), (4, 1).",
+              "f(3), f(4) 는 4 가지씩.",
+              "4 × 16."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(f(1), f(2)) 가 4 가지, f(3), f(4) 가 4 × 4 가지라 **64**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "집합 X = {1, 2, 3} 에서 Y = {1, 2, 3, 4} 로의 함수 중 치역의 원소가 2 개인 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 36
+            },
+            "hints": [
+              "치역이 될 두 원소를 골라: ${}_{4}\\mathrm{C}_{2}$ = 6.",
+              "그 두 원소로의 함수 8 개 중 한 원소만 쓰는 2 개를 빼.",
+              "6 × 6."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "두 값 고르기 6 가지 × 두 값을 모두 쓰는 함수 (8 − 2) 가지 = **36**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "집합 X = {1, 2, 3, 4} 에서 Y = {0, 1} 로의 함수 f 중 f(1) + f(2) + f(3) + f(4) = 2 인 것은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "hints": [
+              "함숫값 중 1 이 정확히 두 개.",
+              "1 이 될 두 원소를 골라.",
+              "${}_{4}\\mathrm{C}_{2}$."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "네 함숫값에 1 이 두 번, 0 이 두 번 나오는 나열이라 **6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **적어도와 빈 곳**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "서로 다른 사탕 5 개를 두 사람에게 모두 나눠 줄 때 두 사람 모두 1 개 이상 받는 방법은 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "hints": [
+              "전체는 2 를 5 번 곱한 32.",
+              "한 사람이 모두 받는 경우를 빼.",
+              "그런 경우는 2 가지."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "32 − 2 = **30**."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "숫자 1, 2, 3, 4 를 중복을 허락하여 만든 세 자리 자연수 중 같은 숫자가 두 번 이상 나오는 것은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 40
+            },
+            "hints": [
+              "전체 64.",
+              "세 숫자가 모두 다른 것은 ${}_{4}\\mathrm{P}_{3}$ = 24.",
+              "빼."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "64 − 24 = **40**."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "서로 다른 공 4 개를 서로 다른 상자 3 개에 넣을 때 정확히 한 상자만 비는 방법은 몇 가지일까?",
+            "answer": {
+              "kind": "number",
+              "value": 42
+            },
+            "hints": [
+              "빌 상자를 골라: 3 가지.",
+              "남은 두 상자에 빈 곳 없이 넣기.",
+              "16 − 2 = 14."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "3 × (16 − 2) = **42**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "자물쇠 번호",
+      "md": "숫자 자물쇠가 세 칸이면 000 부터 999 까지 1000 가지야. 칸이 하나 늘 때마다 경우가 10 배씩 늘어. 그래서 비밀번호가 길수록 맞히기 어려워.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "전구 스위치",
+      "md": "전구 6 개가 한 줄로 있고 각각 켜거나 끌 수 있어. 모두 꺼진 것까지 세면 몇 가지 모양을 만들 수 있을까? 전구가 하나 늘면 몇 배가 될까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-pr-rev",
+      "description": "중복순열의 수를 셀 때 자리 수와 고르는 대상의 수를 바꿔 곱함",
+      "hint": "무엇이 자리이고 무엇이 자리마다 고르는 대상인지 먼저 적게 한다."
+    },
+    {
+      "id": "hm-pr-perm",
+      "description": "중복을 허락하는데 서로 다른 것만 고르는 순열로 셈",
+      "hint": "같은 것을 또 고를 수 있는지 문제에서 확인하게 한다."
+    }
+  ]
+}
