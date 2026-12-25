@@ -106,7 +106,7 @@ function TextAnswer({ english = false, disabled, onChange }: { english?: boolean
 }
 
 /** 영어 문장 만들기 (T200): 단어 카드를 차례로 누르면 한 줄로 이어져 문장이 된다. 놓인 카드를 누르면 빠진다. 놓은 단어는 소리로 읽는다 (T262).
- * 남은 카드는 섞인 차례(shown, T337)로 보이고, 답은 원래 카드 번호로 보낸다 */
+ * 남은 카드는 섞인 차례(shown, T338)로 보이고, 답은 원래 카드 번호로 보낸다 */
 function SentenceAnswer({ words, shown, readAloud, disabled, onChange }: { words: string[]; shown: number[]; readAloud: boolean; disabled: boolean; onChange: (r: Response) => void }) {
   const [sequence, setSequence] = useState<number[]>([]);
   const say = useSpeakEnglish(readAloud);
@@ -257,7 +257,7 @@ function EssayAnswer({
 }
 
 /** 순서 맞추기 (T113): 카드를 차례대로 누르면 위 줄에 번호와 함께 놓인다. 놓인 카드를 누르면 빠진다.
- * 남은 카드는 섞인 차례(shown, T337)로 보이고, 답은 원래 카드 번호로 보낸다 */
+ * 남은 카드는 섞인 차례(shown, T338)로 보이고, 답은 원래 카드 번호로 보낸다 */
 function OrderAnswer({ items, shown, readAloud, disabled, onChange }: { items: string[]; shown: number[]; readAloud: boolean; disabled: boolean; onChange: (r: Response) => void }) {
   const say = useSpeakEnglish(readAloud);
   const [sequence, setSequence] = useState<number[]>([]);
@@ -309,7 +309,7 @@ function OrderAnswer({ items, shown, readAloud, disabled, onChange }: { items: s
 }
 
 /** 짝 맞추기 (T113): 왼쪽 항목마다 알맞은 짝을 하나씩 고른다.
- * 오른쪽 보기는 섞인 차례(shown, T337)로 보이고, 답은 원래 보기 번호로 보낸다 */
+ * 오른쪽 보기는 섞인 차례(shown, T338)로 보이고, 답은 원래 보기 번호로 보낸다 */
 function MatchAnswer({ left, right, shown, disabled, onChange }: { left: string[]; right: string[]; shown: number[]; disabled: boolean; onChange: (r: Response) => void }) {
   const [pairs, setPairs] = useState<number[]>(left.map(() => -1));
   const pick = (i: number, j: number) => {

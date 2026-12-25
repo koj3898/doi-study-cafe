@@ -177,7 +177,7 @@ describe("T200 받아쓰기·문장 만들기·따라 말하기 채점", () => {
 
   it("단원 평가: 받아쓰기 정답은 보내지 않고 lang·문장 만들기 표시는 남긴다. 따라 말하기는 평가에 넣을 수 없다", () => {
     expect(publicAnswer(dictation.answer)).toEqual({ kind: "text", accept: [], lang: "en" });
-    // 화면에 놓을 차례(shown, T337)만 함께 보내고, 그 차례는 정답 문장 그대로가 아니다
+    // 화면에 놓을 차례(shown, T338)만 함께 보내고, 그 차례는 정답 문장 그대로가 아니다
     const pubSentence = publicAnswer(sentence.answer);
     expect(pubSentence).toMatchObject({ kind: "order", items: ["school", "I", "at eight.", "go to"], correct: [], sentence: true });
     if (pubSentence.kind !== "order" || sentence.answer.kind !== "order") throw new Error("order");

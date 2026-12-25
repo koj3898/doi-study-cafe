@@ -141,7 +141,7 @@ export type OrderAnswer = {
   items: string[];
   correct: number[];
   sentence?: boolean;
-  /** 화면에 카드를 놓을 차례(items 번호, T337). 콘텐츠에는 쓰지 않는다. 단원 평가처럼 정답을 빼고 보낼 때 서버가 채운다 */
+  /** 화면에 카드를 놓을 차례(items 번호, T338). 콘텐츠에는 쓰지 않는다. 단원 평가처럼 정답을 빼고 보낼 때 서버가 채운다 */
   shown?: number[];
 };
 /** 짝 맞추기 (T113): left[i] 의 짝은 right[correct[i]] */

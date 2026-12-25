@@ -41,7 +41,7 @@ const topShare = (patterns: string[]) => {
 const isPerm = (p: number[], n: number) => [...p].sort((x, y) => x - y).every((v, i) => v === i) && p.length === n;
 const prob = (answer: OrderAnswer | MatchAnswer) => ({ id: "x", type: answer.kind, prompt: "", answer }) as Problem;
 
-describe("보기 섞기 도구 (T337)", () => {
+describe("보기 섞기 도구 (T338)", () => {
   it("같은 씨앗이면 언제나 같은 차례, 0..n-1 을 하나씩 모두 담는다", () => {
     const a = seededPermutation(6, "씨앗");
     expect(seededPermutation(6, "씨앗")).toEqual(a);
@@ -71,7 +71,7 @@ describe("보기 섞기 도구 (T337)", () => {
   });
 });
 
-describe("저장소 순서·짝 맞추기 문제를 화면에서 섞기 (T337)", () => {
+describe("저장소 순서·짝 맞추기 문제를 화면에서 섞기 (T338)", () => {
   it("문제를 모두 찾았다. 콘텐츠에는 화면 차례(shown)를 쓰지 않는다", () => {
     expect(orders.length).toBeGreaterThan(1000);
     expect(matches.length).toBeGreaterThan(1500);

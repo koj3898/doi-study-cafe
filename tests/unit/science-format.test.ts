@@ -125,7 +125,7 @@ describe("T113 순서·짝 맞추기 채점", () => {
   });
 
   it("단원 평가: 아이 화면에는 정답 순서를 보내지 않고, 결과 화면에 정답을 글로 보여 준다", () => {
-    // 정답 순서는 빼고, 화면에 놓을 차례(shown, T337)만 함께 보낸다
+    // 정답 순서는 빼고, 화면에 놓을 차례(shown, T338)만 함께 보낸다
     const pubOrder = publicAnswer(order.answer);
     expect(pubOrder).toEqual({ kind: "order", items: (order.answer as { items: string[] }).items, correct: [], shown: orderDisplay(order.answer as OrderAnswer) });
     expect(publicAnswer(match.answer)).toMatchObject({ kind: "match", correct: [] });

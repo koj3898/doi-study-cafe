@@ -72,7 +72,7 @@ export function publicAnswer(a: Answer): Answer {
       return { kind: "fraction-set", values: [] };
     // 순서·짝 맞추기 (T113): 보기는 보내고 정답 순서는 뺀다
     case "order":
-      // 화면에 놓을 차례(T337)는 정답을 아는 여기서 구해, 정답 순서 그대로 보이지 않게 한다
+      // 화면에 놓을 차례(T338)는 정답을 아는 여기서 구해, 정답 순서 그대로 보이지 않게 한다
       return { kind: "order", items: a.items, correct: [], ...(a.sentence ? { sentence: true } : {}), shown: orderDisplay(a) };
     case "match":
       return { kind: "match", left: a.left, right: a.right, correct: [] };
