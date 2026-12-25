@@ -1,0 +1,651 @@
+{
+  "id": "m.h3.prob.meaning",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h3",
+  "domain": "data-probability",
+  "title": "확률의 뜻",
+  "summary": "어떤 시행에서 일어날 수 있는 모든 결과의 집합을 표본공간, 표본공간의 부분집합을 사건이라 한다. 표본공간 S 의 근원사건이 일어날 가능성이 모두 같을 때 사건 A 가 일어날 확률은 P(A) = n(A)/n(S) 이고, 이를 수학적 확률이라 한다. 같은 시행을 n 번 되풀이하여 사건 A 가 r 번 일어날 때 n 이 커짐에 따라 상대도수 r/n 이 가까워지는 일정한 값을 사건 A 의 통계적 확률이라 한다. 어떤 사건 A 에 대해서도 0 ≤ P(A) ≤ 1 이고, P(S) = 1, P(∅) = 0 이다.",
+  "prerequisites": [
+    "m.h3.perm.same"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "확률은 **(사건 A 가 일어나는 경우의 수) ÷ (모든 경우의 수)** 야. 단, 모든 경우가 **똑같이 일어날 법해야** 해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "fraction",
+          "prompt": "주사위 하나를 던질 때 3 의 배수의 눈이 나올 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              3
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "3 의 배수 눈은 3, 6.",
+            "2/6."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "fraction",
+          "prompt": "동전 3 개를 동시에 던질 때 앞면이 2 개 나올 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              8
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "모든 경우는 2 × 2 × 2 = 8.",
+            "앞앞뒤, 앞뒤앞, 뒤앞앞."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                4
+              ],
+              "misconception": "hm-pb-eq"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "주사위 하나를 던질 때 7 이하의 눈이 나올 확률은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "모든 눈이 7 이하야.",
+            "반드시 일어나는 사건."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "결과를 **같은 가능성으로 나눠** 세야 해. 주사위 두 개의 눈의 합은 2 부터 12 까지 11 가지지만, 그 11 가지가 똑같이 나오지는 않아."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "fraction",
+          "prompt": "주사위 2 개를 동시에 던질 때 나온 눈의 합이 7 일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              6
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "두 주사위를 구별하면 모든 경우 36.",
+            "(1, 6), (2, 5), …, (6, 1) 6 가지."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                1,
+                11
+              ],
+              "misconception": "hm-pb-eq"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "확률에 대한 설명으로 옳은 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "어떤 사건의 확률도 0 이상 1 이하이다",
+              "두 사건의 확률을 더하면 늘 1 이다",
+              "일어날 수 없는 사건의 확률은 1 이다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "P(A) = n(A)/n(S) 에서 0 ≤ n(A) ≤ n(S)."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "동전 2 개를 던질 때 앞면이 1 개 나올 확률이 1/3 이 아니라 1/2 인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "결과를 '앞 2, 앞 1, 앞 0' 세 가지로 보면 가능성이 같지 않다고 했나요?",
+              "두 동전을 구별해 앞앞, 앞뒤, 뒤앞, 뒤뒤 네 가지가 같은 가능성이라고 했나요?",
+              "그중 앞면이 1 개인 것은 앞뒤, 뒤앞 두 가지라 2/4 = 1/2 이라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "실험을 여러 번 되풀이해 얻은 **상대도수** 로 확률을 어림하기도 해. 이것이 통계적 확률이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "fraction",
+          "prompt": "어떤 압정을 1000 번 던졌더니 바늘이 위를 향한 것이 620 번이었어. 이 압정을 던질 때 바늘이 위를 향할 통계적 확률을 분수로 나타내면 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              31,
+              50
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "상대도수 620/1000.",
+            "약분해."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "fraction",
+          "prompt": "1 부터 20 까지의 번호가 적힌 카드 20 장 중 한 장을 뽑을 때 소수가 적힌 카드가 나올 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              5
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "20 이하 소수는 2, 3, 5, 7, 11, 13, 17, 19.",
+            "8/20."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "fraction",
+          "prompt": "남학생 3 명과 여학생 2 명 중에서 대표 2 명을 뽑을 때 두 명 모두 여학생일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              10
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "모든 경우 ${}_{5}\\mathrm{C}_{2}$ = 10.",
+            "여학생 2 명을 모두 뽑는 경우 1."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "모든 경우와 사건의 경우를 **같은 방법(순서 있게 또는 없게)** 으로 세. 순열·조합을 쓰면 편해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "fraction",
+          "prompt": "a, b, c, d, e 를 일렬로 나열할 때 a 와 b 가 이웃할 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              5
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "모든 경우 5! = 120.",
+            "a, b 를 묶으면 4! × 2 = 48."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "fraction",
+          "prompt": "흰 공 4 개와 검은 공 3 개가 든 주머니에서 공 3 개를 동시에 꺼낼 때 흰 공 2 개, 검은 공 1 개일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              18,
+              35
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "모든 경우 ${}_{7}\\mathrm{C}_{3}$ = 35.",
+            "${}_{4}\\mathrm{C}_{2}$ × ${}_{3}\\mathrm{C}_{1}$ = 18."
+          ],
+          "wrongAnswers": [
+            {
+              "value": [
+                3,
+                35
+              ],
+              "misconception": "hm-pb-ord"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "주사위 2 개를 동시에 던질 때 나온 두 눈의 곱이 홀수일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              4
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "곱이 홀수이려면 두 눈 모두 홀수.",
+            "3 × 3 = 9 가지."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "fraction",
+          "prompt": "1, 2, 3, 4, 5 중 서로 다른 세 숫자로 세 자리 자연수를 만들 때 짝수일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              5
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "일의 자리가 2 또는 4.",
+            "일의 자리만 보면 5 가지 중 2 가지."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "fraction",
+          "prompt": "동전 4 개를 동시에 던질 때 앞면이 3 개 이상 나올 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              5,
+              16
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "앞면 3 개: ${}_{4}\\mathrm{C}_{3}$ = 4.",
+            "앞면 4 개: 1.",
+            "모든 경우 16."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "경우가 여러 갈래면 **나누어 세고 더해**. 표본공간을 직접 적어 보면 실수가 줄어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "fraction",
+          "prompt": "세 사람이 가위바위보를 한 번 할 때 승부가 나지 않을 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              1,
+              3
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "모든 경우 3 × 3 × 3 = 27.",
+            "모두 같은 것을 낸 경우 3.",
+            "세 가지가 모두 나온 경우 3! = 6."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "fraction",
+          "prompt": "주사위를 3 번 던져 나온 눈을 차례로 a, b, c 라 할 때 a < b < c 일 확률은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              5,
+              54
+            ],
+            "acceptEquivalent": true
+          },
+          "hints": [
+            "모든 경우 216.",
+            "서로 다른 세 눈을 고르면 크기 순서는 하나: ${}_{6}\\mathrm{C}_{3}$ = 20."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **같은 가능성으로 세기**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "fraction",
+            "prompt": "주사위 2 개를 동시에 던질 때 나온 두 눈의 차가 2 이상일 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                5,
+                9
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "차가 0 인 경우 6.",
+              "차가 1 인 경우 10.",
+              "36 에서 빼."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "차가 0 또는 1 인 16 가지를 빼면 20 가지라 20/36 = **5/9**."
+          },
+          {
+            "id": "g1-2",
+            "type": "fraction",
+            "prompt": "영어 단어 MATH 의 네 문자를 일렬로 나열할 때 A 와 H 사이에 문자가 정확히 하나 있을 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                3
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "A, H 의 자리가 (1, 3), (2, 4) 또는 그 반대.",
+              "자리 고르기 4 가지 × 나머지 2!.",
+              "8/24."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "A, H 자리 4 가지, 나머지 두 문자 2 가지라 8/24 = **1/3**."
+          },
+          {
+            "id": "g1-3",
+            "type": "fraction",
+            "prompt": "흰 공 3 개와 검은 공 3 개를 한 줄로 늘어놓을 때 양 끝이 모두 흰 공일 확률은 얼마일까? (같은 색 공은 구별하지 않아.)",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                5
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "모든 나열 6!/(3! × 3!) = 20.",
+              "양 끝을 흰 공으로 두면 가운데 흰 1, 검 3 나열 4.",
+              "4/20."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "4/20 = **1/5**. 공을 모두 구별해 세어도 같은 값이 나와."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **통계적 확률**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "어떤 씨앗 500 개를 심었더니 410 개가 싹이 났어. 같은 씨앗 1200 개를 심으면 싹이 날 것으로 기대되는 씨앗은 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 984
+            },
+            "hints": [
+              "싹이 날 통계적 확률 410/500.",
+              "1200 × 410/500.",
+              "0.82 × 1200."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "1200 × 0.82 = **984** 개."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "윷짝 하나를 던졌을 때 평평한 면이 나올 통계적 확률이 0.6 이었어. 윷짝 하나를 2000 번 던지면 평평한 면은 몇 번쯤 나올 것으로 기대될까?",
+            "answer": {
+              "kind": "number",
+              "value": 1200
+            },
+            "hints": [
+              "기대되는 횟수 = 던진 횟수 × 확률.",
+              "0.6 은 10 번 중 6 번 꼴.",
+              "2000 × 0.6."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2000 × 0.6 = **1200** 번."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "통계적 확률에 대한 설명으로 옳은 것을 골라 봐.",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "시행 횟수가 적어도 언제나 수학적 확률과 같다",
+                "시행 횟수를 늘릴수록 상대도수가 일정한 값에 가까워진다",
+                "상대도수는 시행할 때마다 늘 같다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "hints": [
+              "주사위를 10 번 던질 때와 1000 번 던질 때를 생각해 봐.",
+              "적게 던지면 상대도수가 들쭉날쭉해.",
+              "많이 던질수록 일정한 값에 다가가."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "상대도수는 시행마다 달라질 수 있지만 시행 횟수를 늘리면 **일정한 값에 가까워진다**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **조건 있는 배열**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "fraction",
+            "prompt": "1 부터 5 까지의 번호가 적힌 카드 5 장을 섞어 일렬로 놓을 때 k 번째 자리에 k 번 카드가 하나도 오지 않을 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                11,
+                30
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "포함과 배제로 세.",
+              "120 − 5 × 24 + 10 × 6 − 10 × 2 + 5 × 1 − 1 = 44.",
+              "44/120."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "그런 나열은 44 가지라 44/120 = **11/30**."
+          },
+          {
+            "id": "g3-2",
+            "type": "fraction",
+            "prompt": "주사위를 4 번 던질 때 나온 눈이 모두 다를 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                5,
+                18
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "모든 경우 6 을 4 번 곱한 1296.",
+              "모두 다른 경우 6 × 5 × 4 × 3 = 360.",
+              "약분."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "360/1296 = **5/18**."
+          },
+          {
+            "id": "g3-3",
+            "type": "fraction",
+            "prompt": "영어 단어 SEOUL 의 문자를 일렬로 나열할 때 모음 E, O, U 가 이 순서대로 나올 확률은 얼마일까?",
+            "answer": {
+              "kind": "fraction",
+              "value": [
+                1,
+                6
+              ],
+              "acceptEquivalent": true
+            },
+            "hints": [
+              "S, L 은 상관없이 세 모음끼리의 순서만 봐.",
+              "세 모음의 순서 3! 가지가 같은 가능성.",
+              "그중 E, O, U 순서는 1 가지."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "세 모음끼리의 순서 6 가지가 같은 가능성이라 **1/6**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "파스칼과 페르마의 편지",
+      "md": "17세기 프랑스의 파스칼과 페르마는 중단된 놀이의 판돈을 어떻게 나눌지 편지로 의논하다가 확률을 수학으로 다루는 길을 열었어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "합이 9 와 10",
+      "md": "주사위 세 개를 던질 때 합이 9 가 되는 조합과 합이 10 이 되는 조합은 둘 다 6 가지야. 그런데 실제로 던져 보면 합이 10 인 경우가 조금 더 자주 나와. 왜 그럴까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-pb-eq",
+      "description": "가능성이 같지 않은 결과들을 같은 가능성으로 보고 확률을 셈",
+      "hint": "주사위나 동전을 구별해 모든 경우를 적어 보게 한다."
+    },
+    {
+      "id": "hm-pb-ord",
+      "description": "모든 경우와 사건의 경우 중 한쪽만 순서를 생각해 셈",
+      "hint": "분모와 분자를 같은 방법(순열 또는 조합)으로 셌는지 확인하게 한다."
+    }
+  ]
+}
