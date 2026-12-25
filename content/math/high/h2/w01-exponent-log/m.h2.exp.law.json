@@ -1,0 +1,587 @@
+{
+  "id": "m.h2.exp.law",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "number-operation",
+  "title": "지수의 확장과 지수법칙",
+  "summary": "a ≠ 0 이고 n 이 자연수일 때 a⁰ = 1, a⁻ⁿ = 1/aⁿ 으로 정하면 지수가 정수일 때도 지수법칙이 성립한다. a > 0 이고 m 이 정수, n 이 2 이상인 자연수일 때 a^(m/n) = ⁿ√(aᵐ) 으로 정하여 지수를 유리수로, 다시 실수로 확장한다. a > 0, b > 0 이고 x, y 가 실수일 때 aˣaʸ = aˣ⁺ʸ, aˣ ÷ aʸ = aˣ⁻ʸ, (aˣ)ʸ = aˣʸ, (ab)ˣ = aˣbˣ 가 성립한다.",
+  "prerequisites": [
+    "m.h2.exp.root"
+  ],
+  "estimatedMinutes": 40,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "a ≠ 0 이면 **a⁰ = 1**, **a⁻ⁿ = 1/aⁿ**, a > 0 이면 **a^(m/n) = ⁿ√(aᵐ)** 이야. 분수 지수의 분모는 근호의 지수, 분자는 거듭제곱의 지수야. 2^√2 처럼 무리수 지수는 2^1.4, 2^1.41, 2^1.414, … 가 가까워지는 값으로 정해서 지수를 실수까지 넓혀."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$2^{-3} \\times 2^{5}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4,
+            "signed": true
+          },
+          "hints": [
+            "지수끼리 더해.",
+            "2²."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$27^{\\frac{2}{3}}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9,
+            "signed": true
+          },
+          "hints": [
+            "³√(27²).",
+            "(³√27)² = 3²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 18,
+              "misconception": "hm-exp-frac"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "fraction",
+          "prompt": "$5^{0} + 2^{-1}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "5⁰ = 1.",
+            "2⁻¹ = 1/2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "밑이 같으면 곱셈은 지수의 **덧셈**, 나눗셈은 **뺄셈**, 거듭제곱의 거듭제곱은 지수의 **곱셈**이야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$(3^{2})^{3} \\div 3^{4}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9,
+            "signed": true
+          },
+          "hints": [
+            "(3²)³ = 3⁶.",
+            "3⁶ ÷ 3⁴ = 3²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "hm-exp-law"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "$9^{\\frac{3}{2}} \\div 3^{2}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "9^(3/2) = 3³.",
+            "3³ ÷ 3²."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "a⁰ = 1, a⁻ⁿ = 1/aⁿ 으로 정하는 까닭을 지수법칙 aᵐ ÷ aⁿ = aᵐ⁻ⁿ 이 계속 성립하도록 하는 것과 연결해 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "aⁿ ÷ aⁿ = 1 인데 지수법칙으로는 a⁰ 이라 a⁰ = 1 이라고 했나요?",
+              "a⁰ ÷ aⁿ = 1/aⁿ 인데 지수법칙으로는 a⁻ⁿ 이라고 했나요?",
+              "그래서 법칙이 깨지지 않게 이렇게 정한다고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "일정한 비율로 늘거나 줄어드는 양은 거듭제곱으로 나타나. 반감기처럼 반씩 줄면 (1/2)ⁿ, 시간의 일부만 지나면 분수 지수가 돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "세균 수가 1 시간마다 2 배가 돼. 지금 100 마리이면 5 시간 뒤에는 몇 마리일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3200,
+            "signed": true
+          },
+          "hints": [
+            "100 × 2⁵."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "반감기가 10 년인 물질 80 g 은 30 년 뒤 몇 g 이 남을까?",
+          "answer": {
+            "kind": "number",
+            "value": 10,
+            "signed": true
+          },
+          "hints": [
+            "30 년은 반감기 3 번.",
+            "80 × (1/2)³."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "끊임없이 같은 비율로 자라서 1 년 뒤 처음의 4 배가 되는 양이 있어. 1 년 6 개월 뒤에는 처음의 몇 배일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "4^(3/2).",
+            "(√4)³."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "a^(1/2) + a^(−1/2) 처럼 서로 역수인 꼴은 **제곱해서** a + a⁻¹ 과 이어. 밑을 같은 수로 바꾸면 지수법칙으로 한 번에 계산할 수 있어."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "a > 0 이고 $a^{\\frac{1}{2}} + a^{-\\frac{1}{2}} = 3$ 일 때 $a + a^{-1}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 7,
+            "signed": true
+          },
+          "hints": [
+            "양변을 제곱해.",
+            "a + 2 + a⁻¹ = 9."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$2^{x} = 3$ 일 때 $4^{x} + 8^{\\frac{x}{3}}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12,
+            "signed": true
+          },
+          "hints": [
+            "4ˣ = (2ˣ)².",
+            "8^(x/3) = 2ˣ."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "fraction",
+          "prompt": "a > 0 일 때 $\\sqrt{a\\sqrt[3]{a}} = a^{k}$ 를 만족하는 k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              2,
+              3
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "a × a^(1/3) = a^(4/3).",
+            "(a^(4/3))^(1/2)."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "x = 6 일 때 $(\\sqrt{2})^{x} + (\\sqrt[3]{4})^{x}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 24,
+            "signed": true
+          },
+          "hints": [
+            "√2 = 2^(1/2), ³√4 = 2^(2/3).",
+            "2³ + 2⁴."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "$\\left(\\frac{1}{4}\\right)^{-\\frac{3}{2}}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 8,
+            "signed": true
+          },
+          "hints": [
+            "(1/4)⁻¹ = 4.",
+            "4^(3/2)."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "a³ˣ + a⁻³ˣ 은 (aˣ + a⁻ˣ)(a²ˣ − 1 + a⁻²ˣ) 로 인수분해돼. 크기 비교는 지수를 같게 만들어 밑끼리 비교해."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "fraction",
+          "prompt": "a > 0 이고 $a^{2x} = 3$ 일 때 $\\frac{a^{3x} + a^{-3x}}{a^{x} + a^{-x}}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              7,
+              3
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "분자를 인수분해해.",
+            "a²ˣ − 1 + a⁻²ˣ.",
+            "3 − 1 + 1/3."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "세 수 $2^{30}$, $3^{20}$, $5^{10}$ 중 가장 큰 수를 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "$3^{20}$",
+              "$2^{30}$",
+              "$5^{10}$"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "모두 (□)¹⁰ 꼴로.",
+            "8¹⁰, 9¹⁰, 5¹⁰."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **지수 계산**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$x = 2^{\\frac{1}{3}} - 2^{-\\frac{1}{3}}$ 일 때 2x³ + 6x 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "a = 2^(1/3), b = 2^(−1/3) 로 놓아.",
+              "ab = 1, a³ − b³ = 3/2.",
+              "(a − b)³ = a³ − b³ − 3ab(a − b)."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "x³ = 2 − 1/2 − 3x 라 2x³ = 3 − 6x. 2x³ + 6x = **3**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "a > 0 이고 a + a⁻¹ = 7 일 때 $a^{\\frac{1}{2}} + a^{-\\frac{1}{2}}$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "구하는 값을 제곱해 봐.",
+              "a + 2 + a⁻¹ = 9.",
+              "양수라 3."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(a^(1/2) + a^(−1/2))² = a + 2 + a⁻¹ = 9 이고 양수라 **3**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$3^{a} = 4$, $3^{b} = 5$ 일 때 $9^{a + b}$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 400,
+              "signed": true
+            },
+            "hints": [
+              "9^(a+b) = (3^(a+b))².",
+              "3^(a+b) = 3ᵃ × 3ᵇ = 20.",
+              "20²."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "3^(a+b) = 4 × 5 = 20 이라 9^(a+b) = 20² = **400**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **지수법칙과 식**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "0 이 아닌 실수 x, y, z 가 $2^{x} = 3^{y} = 6^{z}$ 를 만족할 때 $\\frac{1}{x} + \\frac{1}{y} - \\frac{1}{z}$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0,
+              "signed": true
+            },
+            "hints": [
+              "공통값을 k 로 놓아.",
+              "2 = k^(1/x), 3 = k^(1/y), 6 = k^(1/z).",
+              "2 × 3 = 6."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "2ˣ = 3ʸ = 6ᶻ = k 이면 2 = k^(1/x), 3 = k^(1/y), 6 = k^(1/z). 2 × 3 = 6 에서 1/x + 1/y = 1/z 라 값은 **0**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "a > 0 이고 a³ˣ = 8 일 때 a²ˣ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "aˣ = t 로 놓아.",
+              "t³ = 8.",
+              "t² = 4."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "aˣ = 2 라 a²ˣ = 2² = **4**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "$4^{x} + 4^{-x} = 23$ 일 때 $2^{x} + 2^{-x}$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5,
+              "signed": true
+            },
+            "hints": [
+              "구하는 값을 제곱해.",
+              "4ˣ + 2 + 4⁻ˣ = 25.",
+              "양수라 5."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "(2ˣ + 2⁻ˣ)² = 4ˣ + 2 + 4⁻ˣ = 25 이고 양수라 **5**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **크기와 자연수 조건**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$(2^{\\frac{1}{3}})^{n}$ 이 자연수가 되는 두 자리 자연수 n 은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30,
+              "signed": true
+            },
+            "hints": [
+              "2^(n/3).",
+              "n 이 3 의 배수.",
+              "12 부터 99 까지."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "2^(n/3) 이 자연수이려면 n 이 3 의 배수. 두 자리 3 의 배수는 12, 15, …, 99 의 **30**개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$\\left(\\sqrt[3]{2^{12}}\\right)^{\\frac{1}{n}}$ 이 자연수가 되는 자연수 n 은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3,
+              "signed": true
+            },
+            "hints": [
+              "³√(2¹²) = 2⁴.",
+              "(2⁴)^(1/n) = 2^(4/n).",
+              "n 이 4 의 약수."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "2^(4/n) 이 자연수이려면 n 이 4 의 약수 1, 2, 4. **3**개."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "$5^{\\frac{1}{3}}$, $3^{\\frac{1}{2}}$, $2^{\\frac{2}{3}}$ 중 가장 큰 수를 a 라 할 때 a⁶ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 27,
+              "signed": true
+            },
+            "hints": [
+              "모두 6제곱해.",
+              "25, 27, 16.",
+              "가장 큰 것은 3^(1/2)."
+            ],
+            "tags": [
+              "observe"
+            ],
+            "solution": "6제곱하면 5² = 25, 3³ = 27, 2⁴ = 16 이라 a⁶ = **27**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "지수를 넓힌 사람들",
+      "md": "14세기 오렘은 분수 지수를 처음 생각했고, 17세기 뉴턴은 음수와 분수 지수를 자유롭게 썼어. 법칙이 깨지지 않게 뜻을 넓혀 가는 것이 수학의 큰 힘이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "체스판 위의 쌀",
+      "md": "체스판 첫 칸에 쌀 1 톨, 다음 칸마다 2 배씩 놓으면 64 번째 칸에는 2⁶³ 톨이야. 2¹⁰ ≈ 1000 으로 어림하면 대략 몇 톨일까?",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-exp-frac",
+      "description": "분수 지수 a^(m/n) 을 a × m/n 처럼 곱셈으로 계산함",
+      "hint": "a^(m/n) = ⁿ√(aᵐ) 으로 근호와 거듭제곱을 함께 쓰게 한다."
+    },
+    {
+      "id": "hm-exp-law",
+      "description": "(aᵐ)ⁿ 을 aᵐ⁺ⁿ 으로 계산하는 등 지수법칙을 섞어 씀",
+      "hint": "곱셈은 지수의 합, 거듭제곱의 거듭제곱은 지수의 곱임을 하나씩 확인하게 한다."
+    }
+  ]
+}

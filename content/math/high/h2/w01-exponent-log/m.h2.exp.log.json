@@ -1,0 +1,669 @@
+{
+  "id": "m.h2.exp.log",
+  "version": "0.1",
+  "subject": "math",
+  "grade": "h2",
+  "domain": "number-operation",
+  "title": "로그의 뜻과 성질",
+  "summary": "a > 0, a ≠ 1, N > 0 일 때 aˣ = N 을 만족하는 실수 x 를 a 를 밑으로 하는 N 의 로그라 하고 log_a N 으로 나타낸다. 이때 N 을 진수라 한다. log_a MN = log_a M + log_a N, log_a (M/N) = log_a M − log_a N, log_a Mᵏ = k log_a M 이 성립하고, 밑을 바꾸면 log_a b = log_c b / log_c a (c > 0, c ≠ 1) 이다.",
+  "prerequisites": [
+    "m.h2.exp.law"
+  ],
+  "estimatedMinutes": 45,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**aˣ = N ⟺ x = log_a N** 이야. 밑 a 는 1 이 아닌 양수, 진수 N 은 양수여야 로그가 정의돼."
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "$\\log_{2} 32$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5,
+            "signed": true
+          },
+          "hints": [
+            "2 를 몇 번 곱하면 32.",
+            "2⁵ = 32."
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "$\\log_{3} \\frac{1}{9}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": -2,
+            "signed": true
+          },
+          "hints": [
+            "3ˣ = 1/9.",
+            "1/9 = 3⁻²."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "hm-log-def"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "$\\log_{x-1}(5 - x)$ 가 정의되는 정수 x 는 모두 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "밑 x − 1 > 0, x − 1 ≠ 1.",
+            "진수 5 − x > 0.",
+            "x = 3, 4."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "hm-log-cond"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "곱의 로그는 로그의 **합**, 몫의 로그는 **차**, 거듭제곱의 로그는 **곱**이야. 밑이 다르면 **밑 변환** log_a b = log_c b / log_c a 를 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "$\\log_{6} 4 + \\log_{6} 9$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2,
+            "signed": true
+          },
+          "hints": [
+            "log₆ (4 × 9).",
+            "log₆ 36."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "a > 0, a ≠ 1, M > 0, N > 0 일 때 항상 성립하는 것을 골라 봐.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "log_a (M + N) = log_a M + log_a N",
+              "log_a MN = log_a M + log_a N",
+              "log_a M × log_a N = log_a MN"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "aᵖ = M, aᵠ = N 으로 놓아 봐.",
+            "MN = aᵖ⁺ᵠ."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "hm-log-law"
+            },
+            {
+              "value": 2,
+              "misconception": "hm-log-law"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "밑 변환 공식 log_a b = log_c b / log_c a 가 성립하는 까닭을 x = log_a b 로 놓고 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "x = log_a b 이면 aˣ = b 라고 했나요?",
+              "양변에 log_c 를 취해 x log_c a = log_c b 라고 했나요?",
+              "그래서 x = log_c b / log_c a 라고 했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "소리의 세기(dB), 산성도(pH)처럼 아주 크거나 작은 수의 크기를 다룰 때 로그를 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "소리의 크기는 L = 10 log₁₀(I/I₀) 데시벨이야. 소리의 세기 I 가 1000 배가 되면 몇 데시벨 커질까?",
+          "answer": {
+            "kind": "number",
+            "value": 30,
+            "signed": true
+          },
+          "hints": [
+            "10 log₁₀ 1000.",
+            "log₁₀ 1000 = 3."
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "pH = −log₁₀[H⁺] 야. [H⁺] = 10⁻³ 인 용액의 pH 는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "log₁₀ 10⁻³ = −3."
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "1 년에 2 배로 늘어나는 양이 처음의 64 배가 되는 데 몇 년이 걸릴까?",
+          "answer": {
+            "kind": "number",
+            "value": 6,
+            "signed": true
+          },
+          "hints": [
+            "2ⁿ = 64.",
+            "n = log₂ 64."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "밑 변환으로 log_a b × log_b c = log_a c 처럼 이어 붙여. a^(log_a N) = N 도 자주 써."
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "$\\log_{2} 3 \\times \\log_{3} 8$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "log₂ 3 × log₃ 8 = log₂ 8."
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "$\\log_{2} 5 = a$ 일 때 $\\log_{2} 40 = a + k$ 이야. k 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "40 = 5 × 8.",
+            "log₂ 8 = 3."
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "$2^{x} = 5$, $5^{y} = 8$ 일 때 xy 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3,
+            "signed": true
+          },
+          "hints": [
+            "x = log₂ 5, y = log₅ 8.",
+            "xy = log₂ 8."
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "fraction",
+          "prompt": "$\\log_{9} 27$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "9ˣ = 27.",
+            "3²ˣ = 3³."
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "$3^{\\log_{3} 4 + 1}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12,
+            "signed": true
+          },
+          "hints": [
+            "3^(log₃ 4) × 3.",
+            "4 × 3."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "로그가 겹치면 바깥쪽부터 '거듭제곱'으로 풀어. log_a b 와 log_b a 는 서로 역수야."
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "$\\log_{2}(\\log_{3} x) = 1$ 일 때 x 의 값은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 9,
+            "signed": true
+          },
+          "hints": [
+            "log₃ x = 2¹.",
+            "x = 3²."
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "fraction",
+          "prompt": "$\\log_{a} b = 2$ 일 때 $\\log_{b} a^{3}$ 의 값은 얼마일까?",
+          "answer": {
+            "kind": "fraction",
+            "value": [
+              3,
+              2
+            ],
+            "acceptEquivalent": true,
+            "signed": true
+          },
+          "hints": [
+            "log_b a = 1/2.",
+            "3 × 1/2."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **로그 계산**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "$\\log_{2} \\frac{2}{1} + \\log_{2} \\frac{3}{2} + \\log_{2} \\frac{4}{3} + \\cdots + \\log_{2} \\frac{64}{63}$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6,
+              "signed": true
+            },
+            "hints": [
+              "로그의 합은 곱의 로그.",
+              "곱하면 가운데가 약분돼.",
+              "log₂ 64."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "합은 log₂ (2/1 × 3/2 × … × 64/63) = log₂ 64 = **6**."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "$2^{a} = 5^{b} = 100$ 일 때 $\\frac{2}{a} + \\frac{2}{b}$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "1/a = log₁₀₀ 2.",
+              "1/b = log₁₀₀ 5.",
+              "2(log₁₀₀ 2 + log₁₀₀ 5) = 2 log₁₀₀ 10."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "a = log₂ 100, b = log₅ 100 이라 1/a + 1/b = log₁₀₀ 10 = 1/2. 2/a + 2/b = **1**."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "$\\log_{3} 2 = a$, $\\log_{3} 5 = b$ 일 때 $\\log_{3} 100 = pa + qb$ 이야. p + q 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "100 = 2² × 5².",
+              "log₃ 100 = 2a + 2b.",
+              "p = 2, q = 2."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "log₃ 100 = log₃ (2² × 5²) = 2a + 2b 라 p + q = **4**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **밑 변환**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "$\\frac{1}{\\log_{2} 30} + \\frac{1}{\\log_{3} 30} + \\frac{1}{\\log_{5} 30}$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "1/log_a b = log_b a.",
+              "log₃₀ 2 + log₃₀ 3 + log₃₀ 5.",
+              "log₃₀ 30."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "1/log_a 30 = log₃₀ a 라 합은 log₃₀ (2 × 3 × 5) = **1**."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "$(\\log_{2} 9 + \\log_{4} 3)(\\log_{3} 2 + \\log_{9} 4)$ 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5,
+              "signed": true
+            },
+            "hints": [
+              "log₂ 3 = t 로 놓아.",
+              "앞 괄호 2t + t/2.",
+              "뒤 괄호 2/t."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "log₂ 3 = t 면 앞 괄호는 2t + t/2 = 5t/2, 뒤 괄호는 1/t + 1/t = 2/t. 곱은 **5**."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "1 이 아닌 서로 다른 두 양수 a, b 가 $\\log_{a} b = \\log_{b} a$ 를 만족할 때 ab 의 값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1,
+              "signed": true
+            },
+            "hints": [
+              "log_b a = 1/log_a b.",
+              "(log_a b)² = 1.",
+              "a ≠ b 라 log_a b = −1."
+            ],
+            "tags": [
+              "logic"
+            ],
+            "solution": "log_a b = 1/log_a b 에서 log_a b = ±1. a ≠ b 라 −1, b = 1/a. ab = **1**."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **로그와 자연수**."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "$\\log_{2} n$ 이 정수가 되는 1000 이하의 자연수 n 은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10,
+              "signed": true
+            },
+            "hints": [
+              "n = 2ᵏ.",
+              "2⁹ = 512, 2¹⁰ = 1024.",
+              "k = 0, 1, …, 9."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "n = 2ᵏ (k = 0, 1, …, 9) 의 **10**개."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "$\\log_{n} 64$ 가 자연수가 되는 2 이상의 자연수 n 은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4,
+              "signed": true
+            },
+            "hints": [
+              "nᵏ = 64 = 2⁶.",
+              "k 는 6 의 약수.",
+              "n = 64, 8, 4, 2."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "nᵏ = 2⁶ 이고 k 가 6 의 약수 1, 2, 3, 6 일 때 n = 64, 8, 4, 2 의 **4**개."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "2 이상 100 이하의 자연수 n 중 $\\log_{2}(n^{2} - 1) - \\log_{2}(n - 1)$ 이 자연수인 것은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5,
+              "signed": true
+            },
+            "hints": [
+              "로그의 차는 몫의 로그.",
+              "(n² − 1)/(n − 1) = n + 1.",
+              "n + 1 이 2 의 거듭제곱."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "식은 log₂ (n + 1). n + 1 이 4, 8, 16, 32, 64 일 때 자연수라 n = 3, 7, 15, 31, 63 의 **5**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "🌟 올림피아드 층이야. 수학 경시대회에서 나오는 수준의 문제야. 한 문제라도 끝까지 생각해 보면 통과! 막히면 힌트를 하나씩 열어 봐."
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "$\\log_{2} 3 \\times \\log_{3} 4 \\times \\log_{4} 5 \\times \\cdots \\times \\log_{n} (n + 1) = 10$ 을 만족하는 자연수 n 은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1023,
+              "signed": true
+            },
+            "hints": [
+              "밑 변환으로 이어 붙여.",
+              "곱은 log₂ (n + 1).",
+              "n + 1 = 2¹⁰."
+            ],
+            "tags": [
+              "pattern"
+            ],
+            "solution": "log_a b × log_b c = log_a c 를 되풀이하면 곱은 log₂ (n + 1) = 10. n + 1 = 1024, n = **1023**."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "양수 a, b 가 $\\log_{2} a + \\log_{2} b = 4$ 를 만족할 때 a + 4b 의 최솟값은 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 16,
+              "signed": true
+            },
+            "hints": [
+              "ab = 2⁴ = 16.",
+              "a + 4b ≥ 2√(4ab).",
+              "등호는 a = 4b 일 때."
+            ],
+            "tags": [
+              "variables"
+            ],
+            "solution": "ab = 16. 산술평균과 기하평균의 관계로 a + 4b ≥ 2√(4ab) = 2√64 = 16, 등호는 a = 8, b = 2 일 때. 최솟값 **16**."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "$\\log_{4} n$ 이 유리수가 되는 100 이하의 자연수 n 은 모두 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 7,
+              "signed": true
+            },
+            "hints": [
+              "log₄ n = p/q 이면 n^q = 4^p.",
+              "n 은 2 의 거듭제곱이어야 해.",
+              "1, 2, 4, …, 64."
+            ],
+            "tags": [
+              "number-theory"
+            ],
+            "solution": "log₄ n = p/q (q 는 자연수) 이면 n^q = 2^(2p) 라 n 은 2 의 거듭제곱. 2ᵏ ≤ 100 인 k = 0, …, 6 의 **7**개."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "네이피어의 로그표",
+      "md": "17세기 네이피어는 곱셈을 덧셈으로 바꾸는 로그를 만들었어. 천문학자들은 로그표 덕분에 긴 계산 시간을 크게 줄였다고 해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "puzzle",
+      "title": "자릿수 어림하기",
+      "md": "2¹⁰ = 1024 를 이용하면 2¹⁰⁰ 이 대략 몇 자리 수인지 어림할 수 있어. 2¹⁰ ≈ 10³ 으로 생각해 봐.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hm-log-def",
+      "description": "log_a N 의 값을 aˣ = N 이 아닌 다른 관계로 구해 부호나 값을 틀림",
+      "hint": "로그를 지수 꼴 aˣ = N 으로 바꿔 x 를 구하게 한다."
+    },
+    {
+      "id": "hm-log-cond",
+      "description": "밑이 1 이 아니어야 한다는 조건이나 진수 조건을 빠뜨림",
+      "hint": "밑 > 0, 밑 ≠ 1, 진수 > 0 세 조건을 모두 확인하게 한다."
+    },
+    {
+      "id": "hm-log-law",
+      "description": "log_a (M + N) = log_a M + log_a N 처럼 로그의 성질을 잘못 씀",
+      "hint": "로그의 성질은 곱·몫·거듭제곱에 대한 것임을 지수법칙에서 다시 이끌게 한다."
+    }
+  ]
+}
