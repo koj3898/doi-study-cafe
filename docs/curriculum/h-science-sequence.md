@@ -139,3 +139,12 @@
 | 2 | s.h1.life.membrane | 세포막과 물질 출입 | 1, s.m2.animal.breathe | 10통과1-03-05 |
 | 3 | s.h1.life.enzyme | 물질대사와 효소 (올림피아드 4층) | 2, s.m2.animal.digest | 10통과1-03-05 |
 | 4 | s.h1.life.gene | 유전자와 단백질 합성 | 3, s.h1.bonding.unit | 10통과1-03-06 |
+
+### 고1 7단원 지질시대와 생물의 진화 (T347)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h1.evol.fossil | 화석과 지질시대 | s.h1.life.gene, s.m2.crust.rock | 10통과2-01-01 |
+| 2 | s.h1.evol.extinct | 환경 변화와 대멸종 | 1, s.h1.earth.impact | 10통과2-01-01 |
+| 3 | s.h1.evol.select | 변이와 자연선택 (올림피아드 4층) | 2, s.m3.gene.meiosis | 10통과2-01-02 |
+| 4 | s.h1.evol.diversity | 생물다양성과 종 분화 | 3, s.m1.bio.conserve | 10통과2-01-02 |

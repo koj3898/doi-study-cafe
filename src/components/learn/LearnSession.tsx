@@ -281,9 +281,9 @@ function LearnSessionInner({ node, store = localProgressStore, afterSave, startS
                 )}
               </div>
             )}
-            <div className="sticky bottom-0 -mx-6 -mb-6 mt-auto flex items-center justify-end gap-3 rounded-b-[var(--radius-card)] border-t border-line bg-white/95 px-6 py-4 backdrop-blur">
+            <div className="sticky bottom-0 -mx-6 -mb-6 mt-auto flex flex-wrap items-center justify-end gap-3 rounded-b-[var(--radius-card)] border-t border-line bg-white/95 px-6 py-4 backdrop-blur">
               {!pState.solved && pState.attempts >= HINT_EMPHASIS_AFTER && (
-                <button type="button" onClick={next} className="min-h-12 rounded-full px-5 text-lg text-ink-soft underline">
+                <button type="button" onClick={next} className="min-h-12 whitespace-nowrap break-keep rounded-full px-5 text-lg text-ink-soft underline">
                   다음 문제로 넘어가기
                 </button>
               )}
@@ -350,8 +350,8 @@ function LearnSessionInner({ node, store = localProgressStore, afterSave, startS
             {adjustOn && feedbackText && applyAllFirstTry(node, sessionAttempts) ? feedbackText.adjust["fast-track"] : deepenOffer(node.subject, node.kind).title}
           </h2>
           <p className="text-xl">어려울 수 있지만, 건너뛰어도 괜찮아.</p>
-          <div className="flex items-center gap-4">
-            <button type="button" onClick={() => dispatch({ type: "skip-deepen" })} className="min-h-12 rounded-full px-6 text-lg text-ink-soft underline">
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <button type="button" onClick={() => dispatch({ type: "skip-deepen" })} className="min-h-12 whitespace-nowrap break-keep rounded-full px-6 text-lg text-ink-soft underline">
               다음에 할래
             </button>
             <BigButton icon={deepenOffer(node.subject, node.kind).icon} onClick={() => { dispatch({ type: "accept-deepen" }); resetInput(); }}>
