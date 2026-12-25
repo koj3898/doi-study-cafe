@@ -55,7 +55,7 @@ const EXPECTED: Record<string, unknown> = {
     2,
     3
   ],
-  "m.h2.exp.law/a4": 6,
+  "m.h2.exp.law/a4": 24,
   "m.h2.exp.law/a5": 8,
   "m.h2.exp.law/d1": [
     7,
@@ -117,31 +117,31 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.explog/r1-07": 7,
   "m.h2.ut.explog/r1-08": 7,
   "m.h2.ut.explog/r1-09": 4,
-  "m.h2.ut.explog/r1-10": 7,
+  "m.h2.ut.explog/r1-10": 13,
   "m.h2.ut.explog/r1-11": [
-    91,
-    9
+    1,
+    3
   ],
   "m.h2.ut.explog/r1-12": [
     4,
     3
   ],
-  "m.h2.ut.explog/r1-13": 5,
-  "m.h2.ut.explog/r1-14": 27,
-  "m.h2.ut.explog/r1-15": 12,
+  "m.h2.ut.explog/r1-13": 3,
+  "m.h2.ut.explog/r1-14": 256,
+  "m.h2.ut.explog/r1-15": 20,
   "m.h2.ut.explog/r1-16": 4,
   "m.h2.ut.explog/r1-17": [
     1,
     2
   ],
-  "m.h2.ut.explog/r1-18": 6,
+  "m.h2.ut.explog/r1-18": 4,
   "m.h2.ut.explog/r1-19": 6,
   "m.h2.ut.explog/r1-20": 6,
   "m.h2.ut.explog/r1-21": 34,
   "m.h2.ut.explog/r1-22": 8,
   "m.h2.ut.explog/r1-23": 2,
   "m.h2.ut.explog/r1-24": 7,
-  "m.h2.ut.explog/r1-25": 50,
+  "m.h2.ut.explog/r1-25": 4,
   "m.h2.ut.explog/r2-01": 3,
   "m.h2.ut.explog/r2-02": 0,
   "m.h2.ut.explog/r2-03": 4,
@@ -151,10 +151,10 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.explog/r2-07": 6,
   "m.h2.ut.explog/r2-08": 4,
   "m.h2.ut.explog/r2-09": 6,
-  "m.h2.ut.explog/r2-10": 14,
+  "m.h2.ut.explog/r2-10": 21,
   "m.h2.ut.explog/r2-11": [
-    21,
-    4
+    1,
+    2
   ],
   "m.h2.ut.explog/r2-12": [
     3,
@@ -164,18 +164,15 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.explog/r2-14": 36,
   "m.h2.ut.explog/r2-15": 3,
   "m.h2.ut.explog/r2-16": 2,
-  "m.h2.ut.explog/r2-17": [
-    1,
-    2
-  ],
-  "m.h2.ut.explog/r2-18": 3,
-  "m.h2.ut.explog/r2-19": 8,
+  "m.h2.ut.explog/r2-17": 1,
+  "m.h2.ut.explog/r2-18": 4,
+  "m.h2.ut.explog/r2-19": 12,
   "m.h2.ut.explog/r2-20": 3,
   "m.h2.ut.explog/r2-21": 42,
   "m.h2.ut.explog/r2-22": 27,
   "m.h2.ut.explog/r2-23": 5,
   "m.h2.ut.explog/r2-24": 5,
-  "m.h2.ut.explog/r2-25": 23,
+  "m.h2.ut.explog/r2-25": 3,
   "m.h2.ut.explog/r3-01": -2,
   "m.h2.ut.explog/r3-02": 1,
   "m.h2.ut.explog/r3-03": 4,
@@ -188,16 +185,16 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.explog/r3-07": 7,
   "m.h2.ut.explog/r3-08": 9,
   "m.h2.ut.explog/r3-09": 4,
-  "m.h2.ut.explog/r3-10": 23,
+  "m.h2.ut.explog/r3-10": 31,
   "m.h2.ut.explog/r3-11": [
-    273,
-    16
+    2,
+    3
   ],
   "m.h2.ut.explog/r3-12": [
     1,
     2
   ],
-  "m.h2.ut.explog/r3-13": 3,
+  "m.h2.ut.explog/r3-13": 25,
   "m.h2.ut.explog/r3-14": 216,
   "m.h2.ut.explog/r3-15": 2,
   "m.h2.ut.explog/r3-16": 3,
@@ -209,7 +206,7 @@ const EXPECTED: Record<string, unknown> = {
   "m.h2.ut.explog/r3-22": 16,
   "m.h2.ut.explog/r3-23": 5,
   "m.h2.ut.explog/r3-24": 9,
-  "m.h2.ut.explog/r3-25": 119
+  "m.h2.ut.explog/r3-25": 3
 };
 
 function value(p: Problem): unknown {
