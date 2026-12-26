@@ -1,0 +1,1240 @@
+{
+  "id": "s.h2.equil.constant",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "matter",
+  "title": "평형 상수",
+  "summary": "aA + bB ⇌ cC + dD 반응이 평형일 때 생성물 농도의 곱을 반응물 농도의 곱으로 나눈 값 K = [C]ᶜ[D]ᵈ/([A]ᵃ[B]ᵇ)은 처음 농도와 상관없이 온도가 같으면 일정해. 이것을 평형 상수라고 하고, 계수는 농도의 지수가 돼. 고체나 순수한 액체는 식에 넣지 않아. K가 크면 평형에서 생성물이 많고, 작으면 반응물이 많아.",
+  "prerequisites": [
+    "s.h2.equil.reversible",
+    "s.h2.mole.mole"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**평형 상수**: 반응 aA + bB ⇌ cC + dD가 평형일 때\n\nK = [C]ᶜ[D]ᵈ / ([A]ᵃ[B]ᵇ)\n\n- [ ]는 평형에서의 몰 농도(mol/L)야.\n- 생성물은 분자에, 반응물은 분모에 넣고, 계수는 농도의 **지수**가 돼.\n- 온도가 같으면 처음에 얼마를 넣었든 K는 같은 값이 나와. 온도가 바뀌면 K도 바뀌어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "평형 상수식. K = 다음에 분자 [C]ᶜ[D]ᵈ(생성물), 분모 [A]ᵃ[B]ᵇ(반응물)가 있고 아래에 aA + bB ⇌ cC + dD가 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 140,
+                "text": "K =",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 270,
+                "y": 105,
+                "text": "[C]ᶜ [D]ᵈ",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 140,
+                "x2": 360,
+                "y2": 140,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 270,
+                "y": 175,
+                "text": "[A]ᵃ [B]ᵇ",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 250,
+                "text": "aA + bB ⇌ cC + dD",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 105,
+                "text": "생성물",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 175,
+                "text": "반응물",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "평형 상수 값이 달라지는 경우는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "온도가 달라질 때",
+              "처음 넣은 반응물의 양이 달라질 때",
+              "같은 온도에서 용기 속 생성물을 더 넣을 때"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "K는 무엇에만 따라 정해질까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "kc-depend"
+            },
+            {
+              "value": 2,
+              "misconception": "kc-depend"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "A ⇌ B 반응이 평형일 때 [A] = 0.2 mol/L, [B] = 0.6 mol/L이야. 평형 상수 K는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "생성물 ÷ 반응물"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.33,
+              "misconception": "kc-invert"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "평형 상수 K가 매우 큰 반응에 대한 설명으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "평형에서 반응물이 생성물보다 훨씬 많다",
+              "평형에서 생성물이 반응물보다 훨씬 많다",
+              "평형에 이르는 데 걸리는 시간이 매우 길다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "K식의 분자가 크다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "kc-size"
+            },
+            {
+              "value": 2,
+              "misconception": "kc-size"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**계수와 지수**: H₂ + I₂ ⇌ 2HI에서는 HI의 계수가 2이므로\n\nK = [HI]² / ([H₂][I₂])\n\n- N₂O₄ ⇌ 2NO₂: K = [NO₂]² / [N₂O₄]\n- 계수를 농도 앞에 곱하는 것이 아니라 지수로 올린다는 점을 기억해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "HI 반응의 평형 상수식. K = 분자 [HI]², 분모 [H₂][I₂]이고, 아래에 '계수 2가 [HI]의 지수가 된다'고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 120,
+                "text": "K =",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 90,
+                "text": "[HI]²",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 120,
+                "x2": 330,
+                "y2": 120,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 150,
+                "text": "[H₂] [I₂]",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 230,
+                "text": "H₂ + I₂ ⇌ 2HI",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "계수 2가 [HI]의 지수가 된다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "N₂O₄ ⇌ 2NO₂ 반응의 평형 상수식은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "[NO₂] / [N₂O₄]",
+              "[N₂O₄] / [NO₂]²",
+              "[NO₂]² / [N₂O₄]"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "계수는 지수, 생성물은 분자"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "kc-coef"
+            },
+            {
+              "value": 1,
+              "misconception": "kc-invert"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "N₂O₄ ⇌ 2NO₂ 반응이 평형일 때 [N₂O₄] = 0.05 mol/L, [NO₂] = 0.10 mol/L이야. K는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.2
+          },
+          "hints": [
+            "[NO₂]를 제곱해.",
+            "0.10 × 0.10 ÷ 0.05"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "kc-coef"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "같은 온도에서 처음 넣은 양을 바꾸어 실험해도 평형 상수가 같게 나오는 것이 무엇을 뜻하는지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "K가 처음 농도와 상관없다고 썼나요?",
+              "K가 온도에 따라 정해진다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 처음 농도가 다른 세 실험**: 어떤 온도에서 H₂ + I₂ ⇌ 2HI 반응을 처음 농도를 바꾸어 세 번 실험하고 평형 농도를 측정했어."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "평형 농도 (mol/L)",
+            "headers": [
+              "실험",
+              "[H₂]",
+              "[I₂]",
+              "[HI]"
+            ],
+            "rows": [
+              [
+                "1",
+                "0.10",
+                "0.10",
+                "0.70"
+              ],
+              [
+                "2",
+                "0.20",
+                "0.05",
+                "0.70"
+              ],
+              [
+                "3",
+                "0.40",
+                "0.10",
+                "1.40"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "세 실험 용기. 같은 온도에서 처음 넣은 양을 다르게 한 실험 1, 2, 3의 용기가 나란히 놓여 있고 각각 K = ?라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 25,
+                "text": "같은 온도, 처음 넣은 양만 다르게",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 92,
+                "y": 70,
+                "w": 36,
+                "h": 40,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 110,
+                "cy": 160,
+                "r": 55,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 160,
+                "text": "K = ?",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 245,
+                "text": "실험 1",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 232,
+                "y": 70,
+                "w": 36,
+                "h": 40,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 250,
+                "cy": 160,
+                "r": 55,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 160,
+                "text": "K = ?",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 245,
+                "text": "실험 2",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 372,
+                "y": 70,
+                "w": 36,
+                "h": 40,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 390,
+                "cy": 160,
+                "r": 55,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 160,
+                "text": "K = ?",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 245,
+                "text": "실험 3",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "표의 실험 1에서 평형 상수 K는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 49
+          },
+          "hints": [
+            "[HI]를 제곱해 [H₂]와 [I₂]의 곱으로 나눠.",
+            "0.49 ÷ 0.01"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 7,
+              "misconception": "kc-coef"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "표의 세 실험에서 구한 평형 상수를 비교하면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "세 값이 모두 같다",
+              "처음 농도가 클수록 값이 크다",
+              "실험마다 값이 제각각이다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "실험 2, 3도 계산해 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "kc-depend"
+            },
+            {
+              "value": 2,
+              "misconception": "kc-depend"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "표와 같은 온도(K = 49)에서 평형일 때 [H₂] = 0.10 mol/L, [I₂] = 0.90 mol/L이라면 [HI]는 몇 mol/L일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2.1
+          },
+          "hints": [
+            "[HI]² = K × [H₂] × [I₂]",
+            "4.41의 제곱근"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4.41,
+              "misconception": "kc-coef"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 평형 상수식 세우기**\n\n- 고체와 순수한 액체는 농도가 거의 변하지 않으므로 식에 넣지 않아. CaCO₃(s) ⇌ CaO(s) + CO₂(g)의 K = [CO₂]야.\n- K가 아주 크면(예: 100000) 거의 끝까지 진행하고, 아주 작으면(예: 0.00001) 거의 진행하지 않아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "탄산 칼슘의 분해 평형. 용기 바닥에 고체 CaCO₃와 CaO가 있고 위 공간에 CO₂ 기체 입자가 있으며, 'K = [CO₂]'라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 160,
+                "y": 60,
+                "w": 160,
+                "h": 200,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "rect",
+                "x": 175,
+                "y": 210,
+                "w": 130,
+                "h": 45,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 233,
+                "text": "CaCO₃, CaO (고체)",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 110,
+                "r": 8,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 260,
+                "cy": 90,
+                "r": 8,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 280,
+                "cy": 150,
+                "r": 8,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 220,
+                "cy": 170,
+                "r": 8,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 120,
+                "text": "CO₂ 기체",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 290,
+                "text": "K = [CO₂]",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "A + B ⇌ C 반응이 평형일 때 [A] = 0.5 mol/L, [B] = 0.4 mol/L, [C] = 1.0 mol/L이야. K는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "반응물 농도를 곱해 분모에"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.2,
+              "misconception": "kc-invert"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "2SO₂ + O₂ ⇌ 2SO₃ 반응의 평형 상수식은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "2[SO₃] / (2[SO₂][O₂])",
+              "[SO₃]² / ([SO₂]²[O₂])",
+              "[SO₂]²[O₂] / [SO₃]²"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "계수는 지수"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "kc-coef"
+            },
+            {
+              "value": 2,
+              "misconception": "kc-invert"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "CaCO₃(s) ⇌ CaO(s) + CO₂(g) 반응의 평형 상수식은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "K = [CaO][CO₂] / [CaCO₃]",
+              "K = [CaCO₃] / [CaO]",
+              "K = [CO₂]"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "고체는 식에 넣지 않아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "kc-solid"
+            },
+            {
+              "value": 1,
+              "misconception": "kc-solid"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "2A ⇌ B 반응이 평형일 때 [A] = 0.2 mol/L, [B] = 0.08 mol/L이야. K는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "[A]를 제곱해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.4,
+              "misconception": "kc-coef"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "같은 온도에서 반응 가의 K는 0.00001, 반응 나의 K는 100000이야. 평형에서 생성물의 비율이 더 큰 반응과 그 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "반응 나, K가 커서 평형이 생성물 쪽에 치우쳐 있다",
+              "반응 가, K가 작아서 반응이 더 빨리 끝난다",
+              "두 반응이 같다, K는 생성물의 비율과 관계없다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "K가 크면 분자가 크다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "kc-size"
+            },
+            {
+              "value": 2,
+              "misconception": "kc-size"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "평형 상수식을 처음 배우는 친구에게 분자·분모·지수를 헷갈리지 않게 설명하는 카드 한 장을 만들어 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "생성물과 반응물의 자리를 설명했나요?",
+              "계수가 지수가 된다는 점을 예로 보였나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "K가 매우 큰 반응과 매우 작은 반응을 하나씩 상상해, 평형에서 용기 속이 어떻게 보일지 그림과 글로 나타내 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "반응물과 생성물의 양 차이를 나타냈나요?",
+              "K의 크기와 연결했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 반응식을 뒤집으면 평형 상수는 역수가 되고, 반응식의 계수를 모두 2배로 하면 평형 상수는 제곱이 돼.\n\n- A ⇌ B의 K가 4이면 B ⇌ A의 K는 1/4 = 0.25\n- A ⇌ B의 K가 3이면 2A ⇌ 2B의 K는 3² = 9"
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "K의 크기 비교. 왼쪽 'K가 매우 크다'에서는 생성물 막대가 높고, 오른쪽 'K가 매우 작다'에서는 반응물 막대가 높다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 70,
+                "y": 230,
+                "w": 60,
+                "h": 20,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 145,
+                "y": 80,
+                "w": 60,
+                "h": 170,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 275,
+                "text": "반응물",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 175,
+                "y": 275,
+                "text": "생성물",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 138,
+                "y": 40,
+                "text": "K가 매우 크다",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 280,
+                "y": 80,
+                "w": 60,
+                "h": 170,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 355,
+                "y": 230,
+                "w": 60,
+                "h": 20,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 310,
+                "y": 275,
+                "text": "반응물",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 385,
+                "y": 275,
+                "text": "생성물",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 348,
+                "y": 40,
+                "text": "K가 매우 작다",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "A ⇌ B의 평형 상수가 5라면, 같은 온도에서 B ⇌ A의 평형 상수는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.2
+          },
+          "hints": [
+            "반응식을 뒤집으면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "kc-invert"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "A ⇌ B의 K가 1.5이면 2A ⇌ 2B의 K는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2.25
+          },
+          "hints": [
+            "계수가 2배면 K는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "kc-coef"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "질량 작용의 법칙을 세운 굴드베르그",
+      "md": "카토 굴드베르그는 1836년에 태어난 노르웨이의 화학자이자 수학자야. 동료이자 훗날 매제가 된 페테르 보게와 함께 1864년에 반응물의 농도와 반응의 관계를 정리한 질량 작용의 법칙을 발표했고, 이것이 오늘날 평형 상수식의 바탕이 되었어.",
+      "sources": [
+        "https://www.britannica.com/biography/Cato-Maximilian-Guldberg"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "story",
+      "title": "동굴 속 종유석이 자라는 까닭",
+      "md": "석회 동굴의 물에는 이산화 탄소와 함께 탄산수소 칼슘이 녹아 있어. 물방울이 천장에 매달리면 이산화 탄소가 빠져나가면서 탄산 칼슘이 녹는 쪽과 석출되는 쪽의 평형이 석출 쪽으로 기울고, 아주 조금씩 쌓인 탄산 칼슘이 오랜 세월에 걸쳐 종유석이 돼.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "kc-depend",
+      "description": "평형 상수가 처음 농도나 넣은 양에 따라 달라진다고 생각함",
+      "hint": "처음 농도가 다른 실험 자료로 K를 각각 계산해 비교하게 한다."
+    },
+    {
+      "id": "kc-invert",
+      "description": "평형 상수식에서 생성물과 반응물의 자리를 바꾸어 씀",
+      "hint": "생성물은 분자, 반응물은 분모라는 것을 반응식 아래에 적게 한다."
+    },
+    {
+      "id": "kc-coef",
+      "description": "계수를 지수로 쓰지 않거나 농도 앞에 곱함",
+      "hint": "계수가 2인 물질의 농도를 제곱하는 과정을 한 단계씩 쓰게 한다."
+    },
+    {
+      "id": "kc-size",
+      "description": "평형 상수의 크기가 뜻하는 바를 모름",
+      "hint": "K가 큰 반응과 작은 반응의 평형 농도를 막대로 비교하게 한다."
+    },
+    {
+      "id": "kc-solid",
+      "description": "고체나 순수한 액체를 평형 상수식에 넣음",
+      "hint": "CaCO₃ 분해 반응에서 기체만 식에 남기는 과정을 보여 준다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **평형 상수의 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "A ⇌ B 반응이 평형일 때 [A] = 0.1 mol/L, [B] = 0.4 mol/L이야. K는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "생성물 ÷ 반응물",
+              "[B] ÷ [A]",
+              "단위는 쓰지 않아."
+            ],
+            "solution": "0.4 ÷ 0.1 = **4**야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "평형 상수식의 분모에 들어가는 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "생성물의 농도",
+                "반응물의 농도",
+                "촉매의 농도"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "분자는 생성물",
+              "분모는?",
+              "촉매는 식에 들어가지 않는다"
+            ],
+            "solution": "**반응물의 농도**야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "온도가 일정할 때 평형 상수는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "처음 농도가 클수록 커진다",
+                "시간이 지날수록 커진다",
+                "일정하다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "K를 바꾸는 것은 온도뿐",
+              "처음 농도는 영향이 없다",
+              "시간이 지나도?"
+            ],
+            "solution": "**일정해.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **평형 상수 구하기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "A + B ⇌ C 반응이 평형일 때 세 물질의 농도가 모두 0.2 mol/L야. K는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "K = [C] ÷ ([A][B])",
+              "분모는 0.2 × 0.2",
+              "평형 농도를 식에 넣어 계산해 봐."
+            ],
+            "solution": "0.2 ÷ 0.04 = **5**야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "CO₂(g) + C(s) ⇌ 2CO(g) 반응의 평형 상수식은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "[CO]² / [CO₂]",
+                "[CO]² / ([CO₂][C])",
+                "2[CO] / [CO₂]"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "고체는 식에 넣지 않는다",
+              "CO의 계수 2는 지수",
+              "남은 물질은 CO와 CO₂"
+            ],
+            "solution": "**[CO]² / [CO₂]**야."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "B ⇌ A의 평형 상수가 0.5라면 같은 온도에서 A ⇌ B의 평형 상수는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "반응식을 뒤집으면 K는?",
+              "역수",
+              "주어진 K의 역수를 구해."
+            ],
+            "solution": "1 ÷ 0.5 = **2**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **평형 상수의 응용**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "H₂ + I₂ ⇌ 2HI 반응의 K = 49야. 평형에서 [H₂] = [I₂] = 0.2 mol/L이면 [HI]는 몇 mol/L일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1.4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "[HI]² = K × [H₂] × [I₂]",
+              "제곱근을 씌우면 [HI] = √K × 0.2",
+              "√49는?"
+            ],
+            "solution": "7 × 0.2 = **1.4** mol/L야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "N₂ + 3H₂ ⇌ 2NH₃ 반응의 평형 상수식은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "2[NH₃] / ([N₂] × 3[H₂])",
+                "[NH₃]² / ([N₂][H₂]³)",
+                "[N₂][H₂]³ / [NH₃]²"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "생성물 NH₃의 계수 2",
+              "H₂의 계수 3도 지수로",
+              "반응물은 분모"
+            ],
+            "solution": "**[NH₃]² / ([N₂][H₂]³)**야."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "A ⇌ 2B의 K = 0.5일 때 같은 온도에서 4B ⇌ 2A의 K는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "A ⇌ 2B를 뒤집으면 2B ⇌ A, K는 역수",
+              "2B ⇌ A의 계수를 2배로 하면 4B ⇌ 2A",
+              "계수를 2배로 하면 K는 제곱"
+            ],
+            "solution": "(1 ÷ 0.5)² = **4**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

@@ -274,3 +274,12 @@
 | 2 | s.h2.shape.vsepr | 전자쌍 반발 이론과 분자 모양 | 1, s.h2.bond.covalent | 12화학02-03 |
 | 3 | s.h2.shape.polar | 분자의 극성 | 2, s.h2.bond.polarity | 12화학02-04 |
 | 4 | s.h2.shape.property | 분자 구조와 물질의 성질 (올림피아드 4층) | 3, s.m1.state.change | 12화학02-04 |
+
+### 고2 10단원 화학 평형과 평형 상수 (T362)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h2.equil.reversible | 가역 반응과 동적 평형 | s.h2.shape.property, s.h2.mole.equation | 12화학03-01 |
+| 2 | s.h2.equil.constant | 평형 상수 | 1, s.h2.mole.mole | 12화학03-02 |
+| 3 | s.h2.equil.quotient | 반응 지수와 반응의 진행 방향 | 2 | 12화학03-03 |
+| 4 | s.h2.equil.ice | 평형 농도 구하기 (올림피아드 4층) | 3, s.h2.mole.stoich | 12화학03-02 |
