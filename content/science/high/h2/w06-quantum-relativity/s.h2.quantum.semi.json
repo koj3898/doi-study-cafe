@@ -1,0 +1,2000 @@
+{
+  "id": "s.h2.quantum.semi",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "motion-energy",
+  "title": "반도체 소자의 원리",
+  "summary": "순수한 규소에 15족 원소(인)를 조금 넣으면 남는 전자가 전류를 나르는 n형 반도체, 13족 원소(붕소)를 넣으면 양공이 전류를 나르는 p형 반도체가 돼. p형과 n형을 붙인 p-n 접합 다이오드는 순방향으로는 전류가 잘 흐르고 역방향으로는 거의 흐르지 않아. 발광 다이오드(LED)는 전자와 양공이 만나며 띠 간격만큼의 에너지를 빛으로 내고, 태양 전지는 빛이 만든 전자와 양공을 p-n 접합으로 나누어 전류를 만들어. 트랜지스터는 작은 신호로 큰 전류를 켜고 끄는 소자야.",
+  "prerequisites": [
+    "s.h2.quantum.band",
+    "s.h2.light.photon"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**n형과 p형 반도체**: 순수한 반도체는 전기가 잘 통하지 않아. 그래서 불순물을 아주 조금 넣어(도핑) 전기 전도성을 조절해.\n\n- **n형 반도체**: 규소(14족)에 **인**(15족)을 넣으면 전자 하나가 남아 자유 전자가 전류를 주로 날라.\n- **p형 반도체**: 규소에 **붕소**(13족)를 넣으면 전자가 하나 모자라 생긴 양공이 전류를 주로 날라."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "도핑. 규소 원자들 사이에 인 원자가 들어가 남는 전자가 생기고, 붕소 원자가 들어가면 전자가 빈 양공이 생긴다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 70,
+                "r": 18,
+                "fill": "light",
+                "stroke": "ink",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 70,
+                "r": 18,
+                "fill": "light",
+                "stroke": "ink",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 280,
+                "cy": 70,
+                "r": 18,
+                "fill": "light",
+                "stroke": "ink",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 360,
+                "cy": 70,
+                "r": 18,
+                "fill": "light",
+                "stroke": "ink",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 140,
+                "r": 18,
+                "fill": "light",
+                "stroke": "ink",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 280,
+                "cy": 140,
+                "r": 18,
+                "fill": "light",
+                "stroke": "ink",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 360,
+                "cy": 140,
+                "r": 18,
+                "fill": "light",
+                "stroke": "ink",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 210,
+                "r": 18,
+                "fill": "light",
+                "stroke": "ink",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 210,
+                "r": 18,
+                "fill": "light",
+                "stroke": "ink",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 280,
+                "cy": 210,
+                "r": 18,
+                "fill": "light",
+                "stroke": "ink",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 360,
+                "cy": 210,
+                "r": 18,
+                "fill": "light",
+                "stroke": "ink",
+                "frames": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 140,
+                "r": 18,
+                "fill": "orange",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 140,
+                "text": "P",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 235,
+                "cy": 115,
+                "r": 7,
+                "fill": "ink",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "n형: 남는 전자",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 140,
+                "r": 18,
+                "fill": "sky",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 140,
+                "text": "B",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 235,
+                "cy": 115,
+                "r": 7,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "p형: 전자가 빈 자리(양공)",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "n형",
+              "p형"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "규소에 인(15족)을 조금 넣어 만든 반도체는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "p형 반도체",
+              "n형 반도체",
+              "부도체"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "남는 것이 전자야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sc-dope"
+            },
+            {
+              "value": 2,
+              "misconception": "sc-dope"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "p형 반도체에서 전류를 주로 나르는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "자유 전자",
+              "중성자",
+              "양공"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "p는 양(+)을 뜻해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sc-carrier"
+            },
+            {
+              "value": 1,
+              "misconception": "sc-carrier"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "순수한 규소에 불순물을 아주 조금 넣는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전기 전도성을 원하는 대로 조절하려고",
+              "규소를 더 단단하고 무겁게 만들려고",
+              "규소의 겉 색깔을 바꾸려고"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "도핑의 목적"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sc-dope"
+            },
+            {
+              "value": 2,
+              "misconception": "sc-dope"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**다이오드와 LED**: p형과 n형을 붙인 **p-n 접합 다이오드**는\n\n- **순방향**(p형에 +, n형에 −): 전자와 양공이 접합으로 모여 전류가 잘 흘러.\n- **역방향**: 전자와 양공이 접합에서 멀어져 전류가 거의 흐르지 않아.\n\n그래서 교류를 한 방향 전류로 바꾸는 정류에 써. **발광 다이오드(LED)**에서는 순방향으로 흐른 전자가 양공과 만나 낮은 에너지로 떨어지며 띠 간격만큼의 에너지를 빛으로 내. 띠 간격이 클수록 파장이 짧은 빛이 나와."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "다이오드 회로. 전지를 순방향으로 이으면 전구가 켜지고, 역방향으로 이으면 전구가 꺼진다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 60,
+                "w": 360,
+                "h": 170,
+                "fill": "none",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 50,
+                "y": 125,
+                "w": 20,
+                "h": 40,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    220,
+                    45
+                  ],
+                  [
+                    220,
+                    75
+                  ],
+                  [
+                    250,
+                    60
+                  ]
+                ],
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 252,
+                "y1": 45,
+                "x2": 252,
+                "y2": 75,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 330,
+                "cy": 230,
+                "r": 22,
+                "fill": "orange",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 330,
+                "cy": 230,
+                "r": 22,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 85,
+                "y": 145,
+                "text": "+",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 85,
+                "y": 145,
+                "text": "-",
+                "size": 22,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 235,
+                "y": 285,
+                "text": "순방향: 전구가 켜진다",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 235,
+                "y": 285,
+                "text": "역방향: 전류가 거의 없다",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "순방향",
+              "역방향"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "다이오드에 순방향 전압을 걸면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전류가 거의 흐르지 않는다",
+              "전류가 잘 흐른다",
+              "다이오드가 빛을 흡수한다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "p형에 +"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sc-diode"
+            },
+            {
+              "value": 2,
+              "misconception": "sc-diode"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "띠 간격이 2 eV인 LED에서 나오는 빛의 파장은 약 몇 nm일까? (파장 = 1240 ÷ 에너지)",
+          "answer": {
+            "kind": "number",
+            "value": 620
+          },
+          "hints": [
+            "1240 ÷ 2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2480,
+              "misconception": "sc-led"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "다이오드로 교류를 한쪽 방향으로만 흐르는 전류로 바꿀 수 있는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "교류는 방향이 번갈아 바뀐다고 썼나요?",
+              "다이오드가 역방향일 때 전류를 막는다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: LED 색과 띠 간격**: LED의 색은 반도체 물질의 띠 간격으로 정해져(대략적인 값)."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "LED 색과 띠 간격",
+            "headers": [
+              "LED 색",
+              "띠 간격 (eV)"
+            ],
+            "rows": [
+              [
+                "빨강",
+                "1.9"
+              ],
+              [
+                "초록",
+                "2.3"
+              ],
+              [
+                "파랑",
+                "2.7"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "빨강, 초록, 파랑 LED. 각각 띠 간격 1.9, 2.3, 2.7 전자볼트가 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 100,
+                "cy": 110,
+                "rx": 30,
+                "ry": 40,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 70,
+                "y": 145,
+                "w": 60,
+                "h": 15,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 88,
+                "y1": 160,
+                "x2": 88,
+                "y2": 220,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 112,
+                "y1": 160,
+                "x2": 112,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 250,
+                "text": "빨강 1.9 eV",
+                "size": 19
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 110,
+                "rx": 30,
+                "ry": 40,
+                "fill": "green",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 210,
+                "y": 145,
+                "w": 60,
+                "h": 15,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 228,
+                "y1": 160,
+                "x2": 228,
+                "y2": 220,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 252,
+                "y1": 160,
+                "x2": 252,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 250,
+                "text": "초록 2.3 eV",
+                "size": 19
+              },
+              {
+                "kind": "ellipse",
+                "cx": 380,
+                "cy": 110,
+                "rx": 30,
+                "ry": 40,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 350,
+                "y": 145,
+                "w": 60,
+                "h": 15,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 368,
+                "y1": 160,
+                "x2": 368,
+                "y2": 220,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 392,
+                "y1": 160,
+                "x2": 392,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 250,
+                "text": "파랑 2.7 eV",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 띠 간격과 LED 빛의 파장 관계는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "띠 간격이 클수록 파장이 길다",
+              "띠 간격과 파장은 관계없다",
+              "띠 간격이 클수록 파장이 짧다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "파랑이 가장 짧은 파장"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sc-led"
+            },
+            {
+              "value": 1,
+              "misconception": "sc-led"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표의 파란 LED 빛의 파장은 약 몇 nm일까? (파장 = 1240 ÷ 에너지, 소수 첫째 자리에서 반올림)",
+          "answer": {
+            "kind": "number",
+            "value": 459
+          },
+          "hints": [
+            "1240 ÷ 2.7",
+            "약 459.3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3348,
+              "misconception": "sc-led"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "백색 LED 조명이 흰빛을 내는 흔한 방법은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "파란 LED 빛의 일부를 형광 물질이 노란빛으로 바꿔 섞는다",
+              "빨간 LED 하나를 아주 밝게 켜서 흰빛을 낸다",
+              "LED 겉에 흰 물감을 칠해 흰빛이 나게 한다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "파랑 + 노랑"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sc-led"
+            },
+            {
+              "value": 2,
+              "misconception": "sc-led"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 태양 전지와 트랜지스터**: 태양 전지는 넓은 p-n 접합에 빛을 받아. 광자가 전자와 양공을 만들면 접합의 전기장이 전자는 n형 쪽으로, 양공은 p형 쪽으로 밀어 전류가 흘러. 광자 에너지가 띠 간격보다 작은 빛으로는 전기를 만들지 못해. **트랜지스터**는 반도체를 여러 겹으로 붙여(예를 들어 n-p-n처럼 세 겹으로) 작은 신호로 큰 전류를 켜고 끄거나(스위치) 키우는(증폭) 소자로, 컴퓨터 칩에는 수십억 개가 들어 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "태양 전지의 p-n 접합. 햇빛을 받아 생긴 전자는 위쪽 n형으로, 양공은 아래쪽 p형으로 나뉜다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 100,
+                "y": 90,
+                "w": 280,
+                "h": 50,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 115,
+                "text": "n형",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 100,
+                "y": 140,
+                "w": 280,
+                "h": 70,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 185,
+                "text": "p형",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "icon",
+                "x": 60,
+                "y": 40,
+                "char": "☀️",
+                "size": 30
+              },
+              {
+                "kind": "line",
+                "x1": 90,
+                "y1": 55,
+                "x2": 150,
+                "y2": 100,
+                "stroke": "orange",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 125,
+                "r": 8,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 160,
+                "r": 8,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 115,
+                "x2": 300,
+                "y2": 85,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 172,
+                "x2": 300,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 260,
+                "text": "전자와 양공이 반대쪽으로 나뉜다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "태양 전지에서 빛이 만든 전자와 양공을 반대쪽으로 나누어 전류가 흐르게 하는 구조는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전도띠 하나",
+              "p-n 접합",
+              "원자가 띠 하나"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "n형과 p형이 맞닿은 곳"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sc-solar"
+            },
+            {
+              "value": 2,
+              "misconception": "sc-solar"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "다이오드와 전구를 전지에 이은 회로에서 전지의 방향을 바꾸었더니 전구가 꺼졌어. 그 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전지를 뒤집으면 전지의 전압이 0이 되어서",
+              "전구가 갑자기 반도체로 바뀌어 버려서",
+              "다이오드에 역방향 전압이 걸려 전류가 거의 흐르지 않아서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "다이오드의 방향"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sc-diode"
+            },
+            {
+              "value": 1,
+              "misconception": "sc-diode"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "트랜지스터가 컴퓨터 칩 속에서 주로 하는 일은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "작은 신호로 전류를 켜고 끄는 스위치 역할",
+              "빛을 내어 화면을 밝히는 전구 역할",
+              "전기를 오래 저장해 두는 전지 역할"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "0과 1을 만든다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sc-tr"
+            },
+            {
+              "value": 2,
+              "misconception": "sc-tr"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "파장 539 nm인 초록 빛을 내는 LED의 띠 간격은 약 몇 eV일까? (에너지 = 1240 ÷ 파장, 소수 둘째 자리에서 반올림)",
+          "answer": {
+            "kind": "number",
+            "value": 2.3
+          },
+          "hints": [
+            "1240 ÷ 539",
+            "표의 초록 LED와 비교해 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4.3,
+              "misconception": "sc-led"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "규소 태양 전지가 파장 1500 nm인 적외선으로는 전기를 거의 만들지 못하는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "적외선은 가시광선보다 속력이 느려 늦게 도착해서",
+              "적외선 광자 하나의 에너지가 규소의 띠 간격보다 작아서",
+              "적외선은 반도체 표면에서 하나도 남김없이 반사되어서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "1240 ÷ 1500"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sc-solar"
+            },
+            {
+              "value": 2,
+              "misconception": "sc-solar"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "LED 신호등이 전구 신호등보다 좋은 점을 반도체 원리로 찾고, 우리 동네에 맞는 신호등 개선 제안서를 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "에너지 효율이나 수명 같은 장점을 근거와 함께 썼나요?",
+              "색을 띠 간격과 연결했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "전지를 거꾸로 넣어도 장난감 회로가 망가지지 않도록 다이오드를 넣은 회로를 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "다이오드가 역방향 전류를 막는다는 점을 이용했나요?",
+              "다이오드를 회로 어디에 넣을지 정했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 빨강·초록 LED는 일찍 나왔지만 밝은 파란 LED는 띠 간격이 큰 질화 갈륨을 다루기 어려워 1990년대에야 만들어졌어. 파란 LED 덕분에 흰빛 LED 조명과 LED 화면이 가능해졌고, 이 공로로 아카사키, 아마노, 나카무라가 2014년 노벨 물리학상을 받았어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "반도체 칩. 회색 칩 안에 작은 사각형 트랜지스터들이 바둑판처럼 배열되어 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 60,
+                "w": 200,
+                "h": 160,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 50,
+                "x2": 150,
+                "y2": 60,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 220,
+                "x2": 150,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 186,
+                "y1": 50,
+                "x2": 186,
+                "y2": 60,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 186,
+                "y1": 220,
+                "x2": 186,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 222,
+                "y1": 50,
+                "x2": 222,
+                "y2": 60,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 222,
+                "y1": 220,
+                "x2": 222,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 258,
+                "y1": 50,
+                "x2": 258,
+                "y2": 60,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 258,
+                "y1": 220,
+                "x2": 258,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 294,
+                "y1": 50,
+                "x2": 294,
+                "y2": 60,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 294,
+                "y1": 220,
+                "x2": 294,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 50,
+                "x2": 330,
+                "y2": 60,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 220,
+                "x2": 330,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "rect",
+                "x": 155,
+                "y": 75,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 181,
+                "y": 75,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 207,
+                "y": 75,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 233,
+                "y": 75,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 259,
+                "y": 75,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 285,
+                "y": 75,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 311,
+                "y": 75,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 155,
+                "y": 103,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 181,
+                "y": 103,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 207,
+                "y": 103,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 233,
+                "y": 103,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 259,
+                "y": 103,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 285,
+                "y": 103,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 311,
+                "y": 103,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 155,
+                "y": 131,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 181,
+                "y": 131,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 207,
+                "y": 131,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 233,
+                "y": 131,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 259,
+                "y": 131,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 285,
+                "y": 131,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 311,
+                "y": 131,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 155,
+                "y": 159,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 181,
+                "y": 159,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 207,
+                "y": 159,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 233,
+                "y": 159,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 259,
+                "y": 159,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 285,
+                "y": 159,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 311,
+                "y": 159,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 155,
+                "y": 187,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 181,
+                "y": 187,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 207,
+                "y": 187,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 233,
+                "y": 187,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 259,
+                "y": 187,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 285,
+                "y": 187,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 311,
+                "y": 187,
+                "w": 18,
+                "h": 18,
+                "fill": "light",
+                "stroke": "none"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "칩 속의 수많은 트랜지스터",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "파란 LED의 발명이 특히 중요했던 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "파란빛이 모든 빛 가운데 가장 밝은 빛이라서",
+              "파란 LED는 전기 없이도 스스로 빛을 내서",
+              "빨강·초록과 함께 흰빛 LED 조명과 화면을 만들 수 있게 되어서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "빛의 삼원색"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sc-led"
+            },
+            {
+              "value": 1,
+              "misconception": "sc-led"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "어떤 LED에 2 V를 걸었더니 0.02 A가 흘렀어. 이 LED의 소비 전력은 몇 W일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.04
+          },
+          "hints": [
+            "전압 × 전류"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 100,
+              "misconception": "sc-led"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "흰빛 LED의 비밀",
+      "md": "집에서 쓰는 흰빛 LED 전구 속을 보면 노란 물질이 칠해진 작은 칩이 있어. 칩에서는 파란빛이 나오고, 노란 형광 물질이 파란빛 일부를 노란빛으로 바꿔. 파란빛과 노란빛이 섞여 우리 눈에는 흰빛으로 보여. 같은 밝기의 백열전구보다 전기를 훨씬 적게 써.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "태양광 모듈 공정 엔지니어",
+      "md": "태양광 모듈 공정 엔지니어는 태양 전지 셀을 이어 붙이고 유리와 보호 필름으로 감싸 오래 쓰는 발전판을 만들어. 셀마다 빛을 받아 만든 전류가 고르게 흐르도록 연결 상태를 검사하고, 빛을 비춰 결함을 찾는 검사 장비로 품질을 관리해. p-n 접합과 띠 간격을 이해하면 효율을 높이는 방법도 찾을 수 있어.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "sc-dope",
+      "description": "n형과 p형 반도체를 만드는 불순물을 혼동함",
+      "hint": "15족과 13족 원소를 넣을 때 남는 전자와 양공을 그림으로 비교하게 한다."
+    },
+    {
+      "id": "sc-carrier",
+      "description": "n형과 p형에서 전류를 주로 나르는 것을 혼동함",
+      "hint": "n형은 전자(음), p형은 양공(양)을 짝지어 정리하게 한다."
+    },
+    {
+      "id": "sc-diode",
+      "description": "다이오드의 순방향과 역방향 특성을 혼동함",
+      "hint": "p형에 +를 연결할 때와 반대일 때를 회로로 비교하게 한다."
+    },
+    {
+      "id": "sc-led",
+      "description": "LED의 색과 띠 간격, 파장의 관계를 거꾸로 생각함",
+      "hint": "띠 간격이 클수록 광자 에너지가 크고 파장이 짧다는 것을 계산으로 확인하게 한다."
+    },
+    {
+      "id": "sc-solar",
+      "description": "태양 전지가 전기를 만드는 조건과 구조를 모름",
+      "hint": "광자 에너지와 띠 간격, p-n 접합의 역할을 단계별로 쓰게 한다."
+    },
+    {
+      "id": "sc-tr",
+      "description": "트랜지스터의 역할을 다른 소자와 혼동함",
+      "hint": "다이오드, LED, 트랜지스터, 태양 전지의 역할을 표로 비교하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **소자의 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "LED의 우리말 이름은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "발광 다이오드",
+                "광센서 축전기",
+                "태양 전지"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "Light Emitting Diode",
+              "빛을 내는 다이오드",
+              "발광"
+            ],
+            "solution": "**발광 다이오드**야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "n형 반도체에 많은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "양공",
+                "자유 전자",
+                "양성자"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "n = negative",
+              "음전하",
+              "자유 전자"
+            ],
+            "solution": "**자유 전자**야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "띠 간격 1.24 eV인 LED가 내는 빛의 파장은 몇 nm일까? (파장 = 1240 ÷ 에너지)",
+            "answer": {
+              "kind": "number",
+              "value": 1000
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "1240 ÷ 1.24",
+              "1000",
+              "적외선"
+            ],
+            "solution": "1240 ÷ 1.24 = **1000** nm야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **다이오드와 태양 전지**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "파장 465 nm인 파란 빛을 내는 LED의 띠 간격은 약 몇 eV일까? (에너지 = 1240 ÷ 파장, 소수 둘째 자리에서 반올림)",
+            "answer": {
+              "kind": "number",
+              "value": 2.7
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "1240 ÷ 465",
+              "약 2.67",
+              "반올림"
+            ],
+            "solution": "약 **2.7** eV야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "다이오드와 저항을 직렬로 교류 전원에 연결하면 저항에 흐르는 전류는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "양쪽 방향으로 더 세게 흐른다",
+                "전혀 흐르지 않는다",
+                "한쪽 방향으로만 흐르는 전류가 된다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "교류는 방향이 바뀐다",
+              "다이오드는 한 방향만 통과",
+              "한쪽 방향 전류"
+            ],
+            "solution": "**한쪽 방향으로만 흐르는 전류가 돼.**"
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "태양 전지판에 그늘이 지면 전류가 줄어드는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "전자와 양공을 만드는 광자 수가 줄어서",
+                "그늘에서 판의 띠 간격이 커져서",
+                "그늘이 판 속 전자를 모두 없애서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "전류는 광자가 만든 전자와 양공",
+              "그늘이면 광자가 적다",
+              "전류 감소"
+            ],
+            "solution": "**전자와 양공을 만드는 광자 수가 줄어서**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **반도체 기술**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "효율이 20 %인 태양 전지판에 1초에 1000 J의 빛 에너지가 들어오면 1초에 전기 에너지로 바뀌는 것은 몇 J일까?",
+            "answer": {
+              "kind": "number",
+              "value": 200
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "1000 J의 20 %",
+              "1000 × 20 ÷ 100",
+              "단위 J"
+            ],
+            "solution": "**200** J이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "LED 조명이 백열전구보다 효율이 높은 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "LED가 전기를 저장했다가 한꺼번에 써서",
+                "전기 에너지가 주로 빛으로 바뀌고 열로 잃는 에너지가 적어서",
+                "LED는 전기 없이도 빛을 내서"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "백열전구는 대부분 열로 잃는다",
+              "LED는 띠 간격만큼 빛으로",
+              "효율"
+            ],
+            "solution": "**전기 에너지가 주로 빛으로 바뀌고 열 손실이 적어서**야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "트랜지스터를 아주 작게 만들수록 좋은 점은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "전류가 훨씬 더 많이 필요해진다",
+                "칩이 더 크고 무거워진다",
+                "칩 하나에 더 많은 소자를 넣어 계산을 빠르게 할 수 있다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "작으면 더 많이 넣을 수 있다",
+              "신호가 빨리 오간다",
+              "계산 속도"
+            ],
+            "solution": "**칩 하나에 더 많은 소자를 넣어 계산을 빠르게 할 수 있어.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 **올림피아드: 반도체 소자 설계**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "띠 간격 1.4 eV인 태양 전지에 광자 에너지 2.4 eV인 빛이 들어오면 띠 간격을 넘는 에너지는 열로 사라져. 광자 하나의 에너지 가운데 열로 사라지는 비율은 약 몇 %일까? (소수 첫째 자리에서 반올림)",
+            "answer": {
+              "kind": "number",
+              "value": 42
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "남는 에너지 2.4 − 1.4 = 1.0 eV",
+              "1.0 ÷ 2.4",
+              "약 41.7 %"
+            ],
+            "solution": "약 **42** %야."
+          },
+          {
+            "id": "g4-2",
+            "type": "choice",
+            "prompt": "다이오드 4개로 교류의 양쪽 방향 전류를 모두 한 방향으로 바꾸는 회로를 무엇이라고 할까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "브리지 정류 회로",
+                "직렬 저항 회로",
+                "축전기 충전 회로"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "다이오드 4개를 마름모꼴로",
+              "양쪽 반주기를 모두 이용",
+              "브리지"
+            ],
+            "solution": "**브리지 정류 회로**야."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "빨강(1.9 eV), 초록(2.3 eV), 파랑(2.7 eV) LED에 각각 띠 간격과 같은 크기의 전압을 걸고 같은 전류 0.01 A를 흘리면 세 LED의 소비 전력 합은 몇 W일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.069
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전력 = 전압 × 전류",
+              "(1.9 + 2.3 + 2.7) × 0.01",
+              "6.9 × 0.01"
+            ],
+            "solution": "**0.069** W야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
