@@ -1,0 +1,1449 @@
+{
+  "id": "s.h2.bio.atp",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "life",
+  "title": "물질대사와 에너지",
+  "summary": "물질대사는 작은 분자로 큰 분자를 합성하며 에너지를 흡수하는 동화 작용과, 큰 분자를 작은 분자로 분해하며 에너지를 방출하는 이화 작용으로 나뉘어. 세포 호흡은 마이토콘드리아에서 포도당을 산소로 분해해 에너지를 얻는 이화 작용이고, 이 에너지의 일부는 ATP에 저장되고 나머지는 열로 방출돼. ATP가 ADP와 인산으로 분해될 때 나오는 에너지는 근육 수축, 물질 합성, 능동 수송, 발광 같은 생명 활동에 쓰여.",
+  "prerequisites": [
+    "s.h2.bio.levels",
+    "s.h1.life.enzyme",
+    "s.m2.plant.respire"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**동화 작용과 이화 작용**\n\n- **동화 작용**: 작은 분자 → 큰 분자. 에너지를 **흡수**해(흡열 반응). 예: 광합성, 단백질 합성\n- **이화 작용**: 큰 분자 → 작은 분자. 에너지를 **방출**해(발열 반응). 예: 세포 호흡, 소화\n- 두 작용 모두 효소가 관여하고, 한 생물 안에서 동시에 일어나."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "동화 작용과 이화 작용. 동화 작용은 작은 분자가 큰 분자가 되며 에너지를 흡수하고, 이화 작용은 큰 분자가 작은 분자가 되며 에너지를 방출한다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 60,
+                "w": 200,
+                "h": 190,
+                "fill": "leaf",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 90,
+                "text": "동화 작용",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 130,
+                "text": "작은 분자 → 큰 분자",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 170,
+                "text": "에너지 흡수",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 210,
+                "text": "예: 광합성",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 260,
+                "y": 60,
+                "w": 200,
+                "h": 190,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 90,
+                "text": "이화 작용",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 130,
+                "text": "큰 분자 → 작은 분자",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 170,
+                "text": "에너지 방출",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 210,
+                "text": "예: 세포 호흡",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "아미노산으로 단백질을 합성하는 반응은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "이화 작용",
+              "확산",
+              "동화 작용"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "작은 분자로 큰 분자를"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ap-anab"
+            },
+            {
+              "value": 1,
+              "misconception": "ap-anab"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "이화 작용에서 에너지의 출입은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "에너지가 방출된다",
+              "에너지가 흡수된다",
+              "에너지 출입이 없다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "큰 분자를 분해할 때"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ap-energy"
+            },
+            {
+              "value": 2,
+              "misconception": "ap-energy"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "세포 호흡으로 나온 에너지의 일부를 저장하는 물질은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "포도당",
+              "ATP",
+              "이산화 탄소"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "생명 활동에 바로 쓰이는 에너지 물질"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ap-atp"
+            },
+            {
+              "value": 2,
+              "misconception": "ap-atp"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**세포 호흡과 ATP**\n\n포도당 + 산소 → 이산화 탄소 + 물 + 에너지\n\n- 세포 호흡으로 나온 에너지의 일부는 **ATP**에 저장되고, 나머지는 **열**로 방출돼 체온 유지에 쓰여.\n- **ATP**(아데노신 삼인산) = 아데닌 + 리보스 + 인산 3개. 인산끼리의 결합에 많은 에너지가 저장되어 있어.\n- ATP → ADP + 인산(Pi) + 에너지 (1 mol당 약 30 kJ)\n- 세포 안 조건에서는 ATP 1 mol을 합성하는 데 약 40~50 kJ가 들어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "ATP의 구조. 아데닌과 리보스에 인산 세 개가 이어져 있고, 인산 사이의 결합이 고에너지 인산 결합으로 표시되어 있다.",
+            "shapes": [
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    22,
+                    125
+                  ],
+                  [
+                    75,
+                    92
+                  ],
+                  [
+                    125,
+                    128
+                  ],
+                  [
+                    105,
+                    180
+                  ],
+                  [
+                    42,
+                    180
+                  ]
+                ],
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 74,
+                "y": 143,
+                "text": "아데닌",
+                "size": 19
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    140,
+                    130
+                  ],
+                  [
+                    190,
+                    115
+                  ],
+                  [
+                    210,
+                    155
+                  ],
+                  [
+                    175,
+                    185
+                  ],
+                  [
+                    135,
+                    170
+                  ]
+                ],
+                "fill": "yellow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 172,
+                "y": 152,
+                "text": "리보스",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 124,
+                "y1": 140,
+                "x2": 138,
+                "y2": 145,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 250,
+                "cy": 150,
+                "r": 24,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 150,
+                "text": "P",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 210,
+                "y1": 150,
+                "x2": 226,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 320,
+                "cy": 150,
+                "r": 24,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 320,
+                "y": 150,
+                "text": "P",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 274,
+                "y1": 150,
+                "x2": 296,
+                "y2": 150,
+                "stroke": "heat",
+                "width": 4
+              },
+              {
+                "kind": "circle",
+                "cx": 390,
+                "cy": 150,
+                "r": 24,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 150,
+                "text": "P",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 344,
+                "y1": 150,
+                "x2": 366,
+                "y2": 150,
+                "stroke": "heat",
+                "width": 4
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 240,
+                "text": "ATP: 아데노신 + 인산 3개",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 355,
+                "y": 100,
+                "text": "고에너지 인산 결합",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "ATP를 이루는 성분이 아닌 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "아데닌",
+              "인산",
+              "포도당"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "아데닌 + 리보스 + 인산 3개"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ap-atp"
+            },
+            {
+              "value": 1,
+              "misconception": "ap-atp"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "ATP 5 mol이 ADP와 인산으로 분해될 때 나오는 에너지는 몇 kJ일까? (ATP 1 mol당 30 kJ)",
+          "answer": {
+            "kind": "number",
+            "value": 150
+          },
+          "hints": [
+            "1 mol당 에너지 × 몰수"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 35,
+              "misconception": "ap-atp"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "세포 호흡에서 나온 에너지가 모두 ATP에 저장되지 않는다는 것을 체온과 관련지어 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "에너지의 일부는 열로 방출된다고 썼나요?",
+              "그 열이 체온 유지에 쓰인다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 포도당 1 mol의 에너지 쓰임** (교과서마다 수치가 조금씩 달라. 여기서는 계산하기 쉬운 값을 썼어.)"
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "포도당 1 mol을 세포 호흡으로 분해할 때",
+            "headers": [
+              "항목",
+              "에너지 (kJ)"
+            ],
+            "rows": [
+              [
+                "포도당 1 mol이 가진 화학 에너지",
+                "2800"
+              ],
+              [
+                "ATP에 저장된 에너지",
+                "1120"
+              ],
+              [
+                "열로 방출된 에너지",
+                "?"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "에너지 쓰임 원그래프. 포도당의 에너지 가운데 작은 부분은 ATP, 큰 부분은 열로 표시되어 있다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 170,
+                "cy": 160,
+                "r": 100,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M 170 160 L 170 60 Q 243 60 265 129 Q 288 198 229 241 L 170 160",
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 215,
+                "y": 120,
+                "text": "ATP",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 140,
+                "y": 200,
+                "text": "열",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 120,
+                "text": "포도당의 에너지",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 160,
+                "text": "일부만 ATP에",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 200,
+                "text": "나머지는 열로",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "표에서 열로 방출된 에너지는 몇 kJ일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1680
+          },
+          "hints": [
+            "전체 − ATP에 저장된 에너지"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1120,
+              "misconception": "ap-heat"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표에서 포도당의 에너지 가운데 ATP에 저장된 비율은 몇 %일까?",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "hints": [
+            "ATP 에너지 ÷ 전체 에너지"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 60,
+              "misconception": "ap-heat"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "표의 결과로 알 수 있는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "세포 호흡으로 얻은 에너지의 절반 이상이 열로 방출된다",
+              "포도당의 에너지는 모두 ATP에 저장된다",
+              "ATP에 저장되는 에너지가 열보다 많다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "두 값을 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ap-heat"
+            },
+            {
+              "value": 2,
+              "misconception": "ap-heat"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 생명 활동에 쓰이는 에너지**: ATP가 분해될 때 나온 에너지는 여러 형태로 바뀌어 쓰여.\n\n- 기계적 에너지: 근육 수축\n- 화학 에너지: 단백질 같은 물질 합성\n- 능동 수송: 농도가 낮은 쪽에서 높은 쪽으로 물질 이동\n- 전기 에너지: 신경 세포의 흥분 전도\n- 빛에너지: 반딧불이의 발광\n\n쓰고 남은 ADP는 세포 호흡의 에너지로 다시 ATP가 돼."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "ATP와 ADP의 순환. ATP가 ADP와 인산으로 분해되며 에너지를 내고, 세포 호흡의 에너지로 다시 ATP가 합성된다. 아래에 근육 수축, 물질 합성, 능동 수송이 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 60,
+                "w": 120,
+                "h": 70,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 95,
+                "text": "ATP",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 60,
+                "w": 120,
+                "h": 70,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 95,
+                "text": "ADP + Pi",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "path",
+                "d": "M 180 80 Q 240 40 300 80",
+                "fill": "none",
+                "stroke": "heat",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 292,
+                "y1": 76,
+                "x2": 302,
+                "y2": 82,
+                "stroke": "heat",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 35,
+                "text": "분해: 에너지 방출",
+                "size": 19
+              },
+              {
+                "kind": "path",
+                "d": "M 300 115 Q 240 160 180 115",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 188,
+                "y1": 120,
+                "x2": 178,
+                "y2": 113,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 175,
+                "text": "합성: 세포 호흡 에너지",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 250,
+                "text": "근육 수축 · 물질 합성 · 능동 수송",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 60,
+                "x2": 240,
+                "y2": 50,
+                "stroke": "none"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "반딧불이가 빛을 낼 때 ATP의 화학 에너지는 어떤 에너지로 바뀔까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "소리 에너지",
+              "빛에너지",
+              "위치 에너지"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "눈에 보이는 에너지"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ap-use"
+            },
+            {
+              "value": 2,
+              "misconception": "ap-use"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "달리기를 할 때 근육 세포에서 많이 일어나는 반응은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "광합성으로 포도당이 합성된다",
+              "ATP가 쓰이지 않고 쌓인다",
+              "세포 호흡으로 ATP가 합성되고 분해된다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "근육 수축에는 ATP가 필요하다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ap-use"
+            },
+            {
+              "value": 1,
+              "misconception": "ap-mito"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "어떤 사람의 몸에 있는 ATP는 50 g인데 하루에 쓰는 ATP는 40 kg이야. ATP는 하루에 평균 몇 번 재생되는 셈일까?",
+          "answer": {
+            "kind": "number",
+            "value": 800
+          },
+          "hints": [
+            "단위를 g으로 맞춰."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.8,
+              "misconception": "ap-atp"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "운동을 하면 몸이 더워지는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "세포 호흡이 활발해져 열이 많이 나기 때문이다",
+              "ATP가 합성될 때 열을 흡수하기 때문이다",
+              "근육이 광합성을 하기 때문이다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "세포 호흡 에너지의 일부는 열"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ap-heat"
+            },
+            {
+              "value": 2,
+              "misconception": "ap-energy"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "광합성과 세포 호흡을 바르게 짝지은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "둘 다 동화 작용이다",
+              "광합성은 동화 작용, 세포 호흡은 이화 작용이다",
+              "광합성은 이화 작용, 세포 호흡은 동화 작용이다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "합성인지 분해인지"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ap-anab"
+            },
+            {
+              "value": 2,
+              "misconception": "ap-anab"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "ATP를 '세포의 충전식 건전지'에 빗대어 설명하는 그림책 한 쪽을 만들어 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "충전과 방전이 무엇에 해당하는지 담았나요?",
+              "ATP와 ADP의 관계를 담았나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "하루 동안 내가 한 활동에서 ATP가 쓰인 곳을 찾아 에너지 전환 일기를 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "활동마다 바뀐 에너지 형태를 썼나요?",
+              "열이 나는 경우도 찾았나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 다람쥐나 박쥐처럼 겨울잠을 자는 동물은 체온과 심장 박동을 크게 낮춰 물질대사를 느리게 해. 그러면 쓰는 ATP가 줄어 저장해 둔 지방으로 긴 겨울을 버틸 수 있어. 반대로 체온이 일정한 포유류와 조류는 같은 크기의 변온 동물보다 세포 호흡을 훨씬 많이 해서 열을 만들어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "에너지 쓰임 원그래프. 포도당의 에너지 가운데 일부는 ATP, 나머지는 열로 표시되어 있다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 170,
+                "cy": 160,
+                "r": 100,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M 170 160 L 170 60 Q 243 60 265 129 Q 288 198 229 241 L 170 160",
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 215,
+                "y": 120,
+                "text": "ATP",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 140,
+                "y": 200,
+                "text": "열",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 120,
+                "text": "포도당의 에너지",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 160,
+                "text": "일부만 ATP에",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 200,
+                "text": "나머지는 열로",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "겨울잠을 자는 다람쥐의 산소 소비량은 깨어 있을 때와 비교해 어떻게 될까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "크게 늘어난다",
+              "변하지 않는다",
+              "크게 줄어든다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "물질대사가 느려지면 세포 호흡은?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ap-use"
+            },
+            {
+              "value": 1,
+              "misconception": "ap-use"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "추운 겨울에 체온이 일정한 새가 먹이를 더 많이 찾아 먹는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "체온을 유지하려고 세포 호흡을 더 많이 하기 때문이다",
+              "겨울에는 ATP가 필요 없기 때문이다",
+              "추우면 광합성을 할 수 없기 때문이다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "체온을 유지하는 데 드는 열"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ap-heat"
+            },
+            {
+              "value": 2,
+              "misconception": "ap-heat"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "ATP의 에너지 결합을 밝힌 리프만",
+      "md": "프리츠 리프만은 1899년에 태어난 독일 출신 미국의 생화학자야. 1941년에 ATP의 인산 결합에 많은 에너지가 저장되어 있고, 이 에너지가 세포의 여러 일에 쓰인다는 생각을 정리했어. 1953년 조효소 A를 발견한 공로로 노벨 생리·의학상을 받았어.",
+      "sources": [
+        "https://www.britannica.com/biography/Fritz-Albert-Lipmann"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "운동 생리학자",
+      "md": "운동 생리학자는 운동할 때 몸에서 산소와 에너지가 어떻게 쓰이는지 측정해. 숨에서 나오는 산소와 이산화 탄소의 양을 분석해 선수의 체력을 평가하고, 알맞은 훈련 계획을 세워.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "ap-anab",
+      "description": "동화 작용과 이화 작용을 혼동함",
+      "hint": "반응 전후 분자 크기를 그림으로 비교하게 한다."
+    },
+    {
+      "id": "ap-energy",
+      "description": "동화·이화 작용의 에너지 출입을 거꾸로 앎",
+      "hint": "합성과 분해의 에너지 그래프를 그리게 한다."
+    },
+    {
+      "id": "ap-mito",
+      "description": "세포 호흡이 일어나는 곳을 잘못 앎",
+      "hint": "엽록체와 마이토콘드리아의 기능을 비교하게 한다."
+    },
+    {
+      "id": "ap-atp",
+      "description": "ATP의 구성이나 ATP와 ADP의 관계를 잘못 앎",
+      "hint": "ATP 모형에서 인산 하나를 떼어 ADP를 만들게 한다."
+    },
+    {
+      "id": "ap-heat",
+      "description": "세포 호흡 에너지가 모두 ATP에 저장된다고 생각함",
+      "hint": "에너지 원그래프에서 ATP와 열의 비율을 비교하게 한다."
+    },
+    {
+      "id": "ap-use",
+      "description": "ATP 에너지가 쓰이는 생명 활동과 전환되는 에너지 형태를 연결하지 못함",
+      "hint": "생명 활동과 에너지 형태를 짝짓는 표를 만들게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **물질대사 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "녹말이 소화되어 포도당이 되는 반응은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "동화 작용",
+                "이화 작용",
+                "광합성"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "녹말은 큰 분자",
+              "포도당은 작은 분자",
+              "합성일까 분해일까?"
+            ],
+            "solution": "**이화 작용**이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "ATP가 분해되어 생기는 물질은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "포도당과 산소",
+                "아미노산과 물",
+                "ADP와 인산"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "ATP는 인산 3개",
+              "인산 하나가 떨어진다",
+              "남는 것은?"
+            ],
+            "solution": "**ADP와 인산**이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "세포 호흡에 필요한 기체는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "산소",
+                "이산화 탄소",
+                "질소"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "포도당 + ? → 이산화 탄소 + 물",
+              "숨 쉴 때 들이마시는 기체",
+              "어떤 기체일까?"
+            ],
+            "solution": "**산소**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **에너지 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "ATP 12 mol이 분해될 때 나오는 에너지는 몇 kJ일까? (ATP 1 mol당 30 kJ)",
+            "answer": {
+              "kind": "number",
+              "value": 360
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "1 mol당 30 kJ",
+              "몰수를 곱해.",
+              "단위는 kJ"
+            ],
+            "solution": "12 × 30 = **360** kJ야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "포도당 1 mol의 에너지 2800 kJ 가운데 35%가 ATP에 저장된다면 ATP에 저장된 에너지는 몇 kJ일까?",
+            "answer": {
+              "kind": "number",
+              "value": 980
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전체 에너지 × 비율",
+              "35% = 0.35",
+              "단위는 kJ"
+            ],
+            "solution": "2800 × 0.35 = **980** kJ야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "능동 수송에 쓰이는 에너지를 직접 공급하는 물질은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "포도당",
+                "ATP",
+                "산소"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "농도를 거슬러 이동",
+              "에너지가 필요",
+              "세포가 바로 쓰는 에너지 물질"
+            ],
+            "solution": "**ATP**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **에너지 전환 응용**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "포도당 1 mol을 분해해 얻은 에너지 2800 kJ 가운데 ATP에 1120 kJ가 저장되었어. ATP 1 mol을 합성하는 데 40 kJ가 든다면 ATP는 몇 mol 합성되었을까?",
+            "answer": {
+              "kind": "number",
+              "value": 28
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "ATP에 저장된 에너지",
+              "ATP 1 mol에 드는 에너지",
+              "나누어 봐."
+            ],
+            "solution": "1120 ÷ 40 = **28** mol이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "갓 태어난 아기의 등과 목 둘레에 많은 갈색 지방 세포는 마이토콘드리아에서 ATP를 거의 만들지 않고 열을 많이 내. 이 세포가 하는 일로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "근육 수축",
+                "단백질 합성",
+                "체온 유지"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "ATP 대신 열",
+              "갓난아기는 체온을 잃기 쉽다",
+              "열이 하는 일은?"
+            ],
+            "solution": "**체온 유지**야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "같은 무게의 쥐와 도마뱀을 같은 온도에 두고 산소 소비량을 쟀을 때 예상되는 결과는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "쥐가 더 많다",
+                "도마뱀이 더 많다",
+                "둘이 같다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "체온이 일정한 동물",
+              "열을 만들려면 세포 호흡",
+              "산소를 더 쓰는 쪽은?"
+            ],
+            "solution": "**쥐가 더 많아.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 **올림피아드: 물질대사 종합**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "근육 세포가 1분 동안 ATP 0.6 mol을 쓴다고 하자. 포도당 1 mol을 세포 호흡으로 분해할 때 ATP 30 mol이 합성된다면, 10분 동안 필요한 포도당은 몇 mol일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "10분 동안 쓰는 ATP를 먼저 구해.",
+              "포도당 1 mol → ATP 30 mol",
+              "포도당 1 mol이 ATP를 몇 mol 만드는지 이용해."
+            ],
+            "solution": "6 mol ÷ 30 = **0.2** mol이야."
+          },
+          {
+            "id": "g4-2",
+            "type": "choice",
+            "prompt": "광합성으로 포도당을 만들 때와 세포 호흡으로 포도당을 분해할 때를 비교한 것으로 옳은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "둘 다 에너지를 방출한다",
+                "광합성은 빛에너지를 흡수하고, 세포 호흡은 에너지를 방출한다",
+                "광합성은 에너지를 방출하고, 세포 호흡은 흡수한다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "광합성은 합성",
+              "세포 호흡은 분해",
+              "에너지 출입은?"
+            ],
+            "solution": "**광합성은 빛에너지를 흡수하고, 세포 호흡은 에너지를 방출해.**"
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "포도당 1 mol을 분해할 때 2800 kJ가 나오고 그 가운데 ATP에 저장되는 비율이 40%야. 하루에 ATP로 4480 kJ가 필요하다면 포도당은 몇 mol을 분해해야 할까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "포도당 1 mol에서 ATP에 저장되는 에너지를 먼저",
+              "2800 × 0.4",
+              "필요한 에너지와 비교해 봐."
+            ],
+            "solution": "4480 ÷ 1120 = **4** mol이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
