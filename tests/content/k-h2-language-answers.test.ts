@@ -227,7 +227,8 @@ const EXPECTED: Record<string, unknown> = {
     "7",
     "7개",
     "일곱",
-    "일곱 개"
+    "일곱 개",
+    "칠"
   ],
   "k.h2.language.pronounce/p1": [
     "우리의 [우리에]",
@@ -275,7 +276,9 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h2.language.pronounce/a5": [
     "조아",
-    "조:아"
+    "조:아",
+    "[조아]",
+    "[조:아]"
   ],
   "k.h2.language.pronounce/d1": [
     "공적인 자리에서 정확히 소통하려고"
@@ -301,7 +304,8 @@ const EXPECTED: Record<string, unknown> = {
     "[의사]"
   ],
   "k.h2.language.pronounce/g1-3": [
-    "여덜"
+    "여덜",
+    "[여덜]"
   ],
   "k.h2.language.pronounce/g2-1": [
     "[일꼬]"
@@ -343,7 +347,8 @@ const EXPECTED: Record<string, unknown> = {
     "높임 표현",
     "높임말",
     "존댓말",
-    "경어"
+    "경어",
+    "높임법"
   ],
   "k.h2.language.theme/p1": [
     "모두가 외국어를 배워야 할까?"
@@ -374,7 +379,8 @@ const EXPECTED: Record<string, unknown> = {
     "7개"
   ],
   "k.h2.ut.language/r1-04": [
-    "히망"
+    "히망",
+    "[히망]"
   ],
   "k.h2.ut.language/r1-05": [
     "[닥]"
@@ -388,7 +394,8 @@ const EXPECTED: Record<string, unknown> = {
   "k.h2.ut.language/r1-08": [
     "ㄴ",
     "니은",
-    "ㄴ 소리"
+    "ㄴ 소리",
+    "[ㄴ]"
   ],
   "k.h2.ut.language/r1-09": [
     "무늬",
@@ -409,7 +416,8 @@ const EXPECTED: Record<string, unknown> = {
     "의문사 '누구'가 있는 설명 의문문이다"
   ],
   "k.h2.ut.language/r1-14": [
-    "말께"
+    "말께",
+    "[말께]"
   ],
   "k.h2.ut.language/r1-15": [
     "우리말에 쌀과 관련된 말이 자세하다"
@@ -466,7 +474,8 @@ const EXPECTED: Record<string, unknown> = {
     "한문 원문에 우리말 토를 달았다"
   ],
   "k.h2.ut.language/r2-03": [
-    "흑"
+    "흑",
+    "[흑]"
   ],
   "k.h2.ut.language/r2-04": [
     "실제 발음을 따르되 전통성·합리성을 고려한다"
@@ -487,7 +496,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h2.ut.language/r2-09": [
     "여덟 [여덜]",
-    "밟다 [밥따]"
+    "밟다 [밥:따]"
   ],
   "k.h2.ut.language/r2-10": [
     "[허두슴]"
@@ -510,12 +519,13 @@ const EXPECTED: Record<string, unknown> = {
     "\"너 밥 먹었니?\""
   ],
   "k.h2.ut.language/r2-13": [
-    "글자 그대로 '색연필'을 본다",
-    "'연' 앞에 [ㄴ]이 덧나 [색년필]이 된다",
-    "'ㄱ'이 'ㄴ' 앞에서 [ㅇ]으로 바뀌어 [생년필]이 된다"
+    "글자 그대로 '늑막염'을 본다",
+    "'염' 앞에 [ㄴ]이 덧나 [늑막념]이 된다",
+    "'ㄱ'이 'ㄴ, ㅁ' 앞에서 [ㅇ]으로 바뀌어 [능망념]이 된다"
   ],
   "k.h2.ut.language/r2-14": [
-    "혀비"
+    "혀비",
+    "[혀비]"
   ],
   "k.h2.ut.language/r2-15": [
     "북한은 두음 법칙 없이 '녀자'라고 쓴다"
@@ -571,7 +581,8 @@ const EXPECTED: Record<string, unknown> = {
     "근대 국어"
   ],
   "k.h2.ut.language/r3-03": [
-    "갑"
+    "갑",
+    "[갑]"
   ],
   "k.h2.ut.language/r3-04": [
     "우리말 어순에 조사·어미를 한자로 적었다"
@@ -580,7 +591,8 @@ const EXPECTED: Record<string, unknown> = {
     "얼굴을 이마, 볼, 턱으로 나눠 부른다"
   ],
   "k.h2.ut.language/r3-06": [
-    "구지"
+    "구지",
+    "[구지]"
   ],
   "k.h2.ut.language/r3-07": [
     "불휘"
@@ -589,7 +601,7 @@ const EXPECTED: Record<string, unknown> = {
     "소리의 길이"
   ],
   "k.h2.ut.language/r3-09": [
-    "'얼굴'의 뜻이 몸 전체에서 낯으로 좁아졌다",
+    "'얼굴'이 '모습'에서 '낯'으로 뜻이 좁아졌다",
     "'누리 소통망' 같은 말이 새로 생겼다"
   ],
   "k.h2.ut.language/r3-10": [
