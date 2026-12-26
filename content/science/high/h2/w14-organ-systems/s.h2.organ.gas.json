@@ -1,0 +1,1411 @@
+{
+  "id": "s.h2.organ.gas",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "life",
+  "title": "순환계와 호흡계의 협력",
+  "summary": "폐포에서는 산소가 분압이 높은 폐포에서 분압이 낮은 혈액으로, 이산화 탄소는 반대로 혈액에서 폐포로 확산해. 조직에서는 산소가 혈액에서 조직 세포로, 이산화 탄소가 세포에서 혈액으로 이동해. 순환계는 폐순환으로 산소를 받아 체순환으로 온몸에 나르고, 운동할 때는 심장 박동 수와 호흡 수가 함께 늘어 세포에 산소와 영양소를 더 많이 공급해.",
+  "prerequisites": [
+    "s.h2.organ.nutrient",
+    "s.m2.animal.circulate",
+    "s.m2.animal.breathe"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**폐와 조직에서의 기체 교환**: 기체는 분압(기체가 차지하는 압력)이 높은 곳에서 낮은 곳으로 **확산**해.\n\n- 폐포: O₂ 분압 폐포 > 혈액 → O₂가 혈액으로 / CO₂ 분압 혈액 > 폐포 → CO₂가 폐포로\n- 조직: O₂ 분압 혈액 > 조직 세포 → O₂가 세포로 / CO₂ 분압 세포 > 혈액 → CO₂가 혈액으로\n- 산소는 주로 적혈구의 **헤모글로빈**과 결합해 운반돼."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "폐포와 모세 혈관 사이의 기체 교환. 산소는 폐포에서 혈액으로, 이산화 탄소는 혈액에서 폐포로 이동하고 분압 관계가 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 140,
+                "r": 70,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 140,
+                "text": "폐포",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 240,
+                "y": 60,
+                "w": 40,
+                "h": 170,
+                "fill": "blood",
+                "stroke": "ink",
+                "rx": 18
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 260,
+                "text": "모세 혈관",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 190,
+                "y1": 110,
+                "x2": 238,
+                "y2": 110,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 215,
+                "y": 90,
+                "text": "O₂",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 238,
+                "y1": 170,
+                "x2": 190,
+                "y2": 170,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 215,
+                "y": 200,
+                "text": "CO₂",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 385,
+                "y": 60,
+                "text": "분압 비교",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 385,
+                "y": 110,
+                "text": "O₂: 폐포 > 혈액",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 385,
+                "y": 180,
+                "text": "CO₂: 혈액 > 폐포",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "폐포에서 산소가 혈액으로 이동하는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "혈액의 산소 분압이 폐포보다 높아서",
+              "폐포의 산소 분압이 혈액보다 높아서",
+              "심장이 산소를 끌어당겨서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "기체는 분압이 높은 곳에서 낮은 곳으로"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "gs-pressure"
+            },
+            {
+              "value": 2,
+              "misconception": "gs-pressure"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "조직 세포에서 혈액으로 이동하는 기체는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "산소",
+              "질소",
+              "이산화 탄소"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "세포 호흡으로 생긴 기체"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "gs-pressure"
+            },
+            {
+              "value": 1,
+              "misconception": "gs-pressure"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "혈액에서 산소를 주로 운반하는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "적혈구의 헤모글로빈",
+              "백혈구",
+              "혈소판"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "붉은색 색소 단백질"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "gs-hb"
+            },
+            {
+              "value": 2,
+              "misconception": "gs-hb"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**폐순환과 체순환**\n\n- **폐순환**: 우심실 → 폐동맥 → 폐 → 폐정맥 → 좌심방. 이산화 탄소를 내보내고 산소를 받아.\n- **체순환**: 좌심실 → 대동맥 → 온몸 → 대정맥 → 우심방. 조직에 산소와 영양소를 주고 노폐물을 받아.\n- 폐정맥에는 산소가 많은 동맥혈이, 폐동맥에는 산소가 적은 정맥혈이 흘러."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "폐순환과 체순환. 심장에서 폐로 갔다 오는 폐순환과 온몸의 조직으로 갔다 오는 체순환이 화살표로 그려져 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 120,
+                "w": 80,
+                "h": 80,
+                "fill": "blood",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 160,
+                "text": "심장",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 40,
+                "rx": 70,
+                "ry": 25,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 40,
+                "text": "폐",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 270,
+                "rx": 110,
+                "ry": 25,
+                "fill": "skin",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "온몸의 조직",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 220,
+                "y1": 118,
+                "x2": 220,
+                "y2": 66,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 260,
+                "y1": 66,
+                "x2": 260,
+                "y2": 118,
+                "stroke": "blood",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 260,
+                "y1": 202,
+                "x2": 260,
+                "y2": 244,
+                "stroke": "blood",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 220,
+                "y1": 244,
+                "x2": 220,
+                "y2": 202,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 90,
+                "text": "폐순환",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 225,
+                "text": "체순환",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "산소가 많은 혈액이 흐르는 혈관끼리 묶은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "폐동맥, 대정맥",
+              "폐정맥, 대동맥",
+              "폐동맥, 대동맥"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "폐에서 산소를 받은 혈액이 지나는 길"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "gs-loop"
+            },
+            {
+              "value": 2,
+              "misconception": "gs-loop"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "체순환이 시작되는 심장의 방은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "우심실",
+              "좌심방",
+              "좌심실"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "온몸으로 혈액을 내보내는 방"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "gs-loop"
+            },
+            {
+              "value": 1,
+              "misconception": "gs-loop"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "폐동맥에는 동맥이라는 이름이 붙었는데도 정맥혈이 흐르는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "동맥은 심장에서 나가는 혈관이라고 썼나요?",
+              "폐동맥은 온몸을 돌고 온 혈액을 폐로 보낸다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 기체의 분압** (단위 mmHg, 대략의 값)"
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "폐포, 혈액, 조직의 기체 분압",
+            "headers": [
+              "장소",
+              "O₂ 분압",
+              "CO₂ 분압"
+            ],
+            "rows": [
+              [
+                "폐포",
+                "100",
+                "40"
+              ],
+              [
+                "폐정맥 혈액",
+                "100",
+                "40"
+              ],
+              [
+                "조직 세포",
+                "40",
+                "46"
+              ],
+              [
+                "대정맥 혈액",
+                "40",
+                "46"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "폐포와 모세 혈관. 산소와 이산화 탄소가 서로 반대 방향으로 이동한다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 140,
+                "r": 70,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 140,
+                "text": "폐포",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 240,
+                "y": 60,
+                "w": 40,
+                "h": 170,
+                "fill": "blood",
+                "stroke": "ink",
+                "rx": 18
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 260,
+                "text": "모세 혈관",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 190,
+                "y1": 110,
+                "x2": 238,
+                "y2": 110,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 215,
+                "y": 90,
+                "text": "O₂",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 238,
+                "y1": 170,
+                "x2": 190,
+                "y2": 170,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 215,
+                "y": 200,
+                "text": "CO₂",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 385,
+                "y": 60,
+                "text": "분압 비교",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 385,
+                "y": 110,
+                "text": "O₂: 폐포 > 혈액",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 385,
+                "y": 180,
+                "text": "CO₂: 혈액 > 폐포",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "표에서 폐정맥 혈액과 조직 세포의 O₂ 분압 차이는 몇 mmHg일까?",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "두 값의 차이"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 140,
+              "misconception": "gs-pressure"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "표에서 CO₂가 혈액으로 들어가는 장소는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "조직 세포",
+              "폐포",
+              "폐정맥"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "CO₂ 분압이 혈액보다 높은 곳"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "gs-pressure"
+            },
+            {
+              "value": 2,
+              "misconception": "gs-pressure"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "표의 대정맥 혈액이 폐포에 이르면 일어나는 일은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "O₂는 폐포로, CO₂는 혈액으로 이동한다",
+              "O₂는 혈액으로, CO₂는 폐포로 이동한다",
+              "두 기체 모두 이동하지 않는다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "분압을 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "gs-pressure"
+            },
+            {
+              "value": 2,
+              "misconception": "gs-pressure"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 운동할 때의 변화**: 운동하면 근육 세포의 세포 호흡이 활발해져 산소가 많이 필요하고 이산화 탄소가 많이 생겨. 그래서 호흡 수와 심장 박동 수가 함께 늘어나. 심장이 1분 동안 내보내는 혈액량은 1회 박출량 × 심장 박동 수야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "운동 전후 그래프. 운동하는 동안 심장 박동 수와 호흡 수가 함께 높아졌다가 운동이 끝나면 내려간다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 60,
+                "y2": 40,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 285,
+                "text": "시간",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 30,
+                "text": "상댓값",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 40,
+                "w": 130,
+                "h": 210,
+                "fill": "light-soft",
+                "stroke": "none"
+              },
+              {
+                "kind": "text",
+                "x": 235,
+                "y": 60,
+                "text": "운동",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "path",
+                "d": "M 60 200 L 170 200 L 200 110 L 300 110 L 340 190 L 440 200",
+                "fill": "none",
+                "stroke": "blood",
+                "width": 4
+              },
+              {
+                "kind": "path",
+                "d": "M 60 220 L 170 220 L 200 140 L 300 140 L 340 210 L 440 220",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 4
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 130,
+                "text": "심장 박동 수",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 160,
+                "text": "호흡 수",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "1회 박출량이 70 mL이고 1분에 심장이 72번 뛰면 1분 동안 내보내는 혈액은 몇 mL일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5040
+          },
+          "hints": [
+            "1회 박출량 × 심장 박동 수"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 142,
+              "misconception": "gs-output"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "운동할 때 1회 박출량이 100 mL, 심장 박동 수가 1분에 150번이 되었어. 1분 동안 내보내는 혈액은 몇 L일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "먼저 mL로 구해.",
+            "1 L = 1000 mL"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 15000,
+              "misconception": "gs-output"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "운동할 때 호흡 수가 늘어나는 직접적인 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "혈액 속 포도당이 줄어서",
+              "체온이 내려가서",
+              "혈액 속 이산화 탄소가 늘어나서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "세포 호흡이 활발해지면 무엇이 늘까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "gs-exercise"
+            },
+            {
+              "value": 1,
+              "misconception": "gs-exercise"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "높은 산에 오래 머무른 사람의 혈액에서 늘어나는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "적혈구 수",
+              "혈소판의 크기",
+              "혈장 속 요소"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "산소가 적은 곳에서 산소 운반을 늘리려면"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "gs-hb"
+            },
+            {
+              "value": 2,
+              "misconception": "gs-hb"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "운동을 마친 뒤 한동안 숨이 가쁜 까닭으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "혈액 속 포도당을 내보내려고",
+              "쌓인 이산화 탄소를 내보내고 부족한 산소를 보충하려고",
+              "폐가 스스로 수축하려고"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "운동 중에 생긴 변화"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "gs-exercise"
+            },
+            {
+              "value": 2,
+              "misconception": "gs-exercise"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "산소 분자 하나가 코로 들어와 다리 근육 세포에 도착하기까지 지나는 길을 지도로 그려 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "호흡계와 순환계의 기관을 순서대로 담았나요?",
+              "기체 교환이 일어나는 곳을 표시했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "운동 전, 운동 중, 운동 뒤의 심장 박동 수를 재는 실험을 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "측정 시간과 방법을 정했나요?",
+              "결과를 정리할 표나 그래프를 설계했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 헤모글로빈은 산소 분압이 높은 폐에서는 산소와 잘 결합하고, 산소 분압이 낮은 조직에서는 산소를 잘 내놓아. 운동하는 근육처럼 이산화 탄소가 많고 온도가 높은 곳에서는 산소를 더 잘 내놓아서, 일을 많이 하는 세포에 산소가 더 많이 전달돼."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "폐순환과 체순환. 심장을 가운데 두고 폐와 온몸의 조직으로 혈액이 돈다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 120,
+                "w": 80,
+                "h": 80,
+                "fill": "blood",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 160,
+                "text": "심장",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 40,
+                "rx": 70,
+                "ry": 25,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 40,
+                "text": "폐",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 270,
+                "rx": 110,
+                "ry": 25,
+                "fill": "skin",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "온몸의 조직",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 220,
+                "y1": 118,
+                "x2": 220,
+                "y2": 66,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 260,
+                "y1": 66,
+                "x2": 260,
+                "y2": 118,
+                "stroke": "blood",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 260,
+                "y1": 202,
+                "x2": 260,
+                "y2": 244,
+                "stroke": "blood",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 220,
+                "y1": 244,
+                "x2": 220,
+                "y2": 202,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 90,
+                "text": "폐순환",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 225,
+                "text": "체순환",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "열이 나서 체온이 높아진 사람의 조직에서 헤모글로빈이 산소를 내놓는 정도는 평소와 비교해 어떨까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "덜 내놓는다",
+              "같다",
+              "더 잘 내놓는다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "온도가 높은 곳에서의 성질"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "gs-hb"
+            },
+            {
+              "value": 1,
+              "misconception": "gs-hb"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "운동하는 근육을 지나온 혈액은 쉬는 근육을 지나온 혈액과 비교해 산소가 어떠할까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "더 적다",
+              "더 많다",
+              "같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "어느 근육에서 산소를 더 많이 내놓을까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "gs-hb"
+            },
+            {
+              "value": 2,
+              "misconception": "gs-exercise"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "혈액 순환을 밝힌 하비",
+      "md": "윌리엄 하비는 1578년에 태어난 영국의 의사야. 심장이 한 번에 내보내는 혈액량과 심장 박동 수를 계산해 보니 몸에서 만들어질 수 있는 양보다 훨씬 많다는 것을 알고, 혈액이 몸을 돌아 다시 심장으로 돌아온다는 혈액 순환을 1628년에 발표했어.",
+      "sources": [
+        "https://www.britannica.com/biography/William-Harvey"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "심폐 기능 검사 기사",
+      "md": "심폐 기능 검사 기사는 병원에서 환자가 숨을 얼마나 깊고 빠르게 쉴 수 있는지, 운동할 때 심장과 폐가 어떻게 반응하는지 기계로 측정해. 이 결과는 천식이나 심장병을 진단하고 치료 효과를 확인하는 데 쓰여.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "gs-pressure",
+      "description": "기체 교환의 방향을 분압 차로 설명하지 못함",
+      "hint": "폐포와 조직의 분압 표를 보고 화살표 방향을 그리게 한다."
+    },
+    {
+      "id": "gs-hb",
+      "description": "산소 운반 방식이나 헤모글로빈의 성질을 모름",
+      "hint": "헤모글로빈이 폐와 조직에서 하는 일을 비교하게 한다."
+    },
+    {
+      "id": "gs-loop",
+      "description": "폐순환과 체순환의 경로나 동맥혈·정맥혈을 혼동함",
+      "hint": "심장 그림에 두 순환의 경로를 색으로 그리게 한다."
+    },
+    {
+      "id": "gs-output",
+      "description": "심장이 내보내는 혈액량을 계산하지 못하거나 단위를 바꾸지 않음",
+      "hint": "1회 박출량 × 박동 수를 쓰고 단위를 바꾸게 한다."
+    },
+    {
+      "id": "gs-exercise",
+      "description": "운동할 때 심장 박동과 호흡이 늘어나는 까닭을 모름",
+      "hint": "운동 중 세포에서 필요한 것과 생기는 것을 정리하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **기체 교환 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "폐에서 기체 교환이 일어나는 작은 주머니는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "기관지",
+                "폐포",
+                "세뇨관"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "폐 속 작은 주머니",
+              "모세 혈관이 둘러싼다",
+              "이름은?"
+            ],
+            "solution": "**폐포**야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "폐순환에서 폐로 혈액을 보내는 심장의 방은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "좌심실",
+                "우심방",
+                "우심실"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "폐로 혈액을 보내는 방",
+              "폐동맥과 이어진 방",
+              "심실 가운데 어느 쪽일까?"
+            ],
+            "solution": "**우심실**이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "1회 박출량이 60 mL이고 1분에 심장이 80번 뛰면 1분 동안 내보내는 혈액은 몇 mL일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4800
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "1회 박출량 × 박동 수",
+              "60 × 80",
+              "단위는 mL"
+            ],
+            "solution": "**4800** mL야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **순환과 호흡의 협력**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "대정맥과 폐정맥의 혈액을 비교한 것으로 옳은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "폐정맥 혈액의 산소가 더 많다",
+                "대정맥 혈액의 산소가 더 많다",
+                "두 혈액의 산소량이 같다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "폐정맥은 폐에서 오는 혈액",
+              "대정맥은 온몸에서 오는 혈액",
+              "산소를 막 받은 쪽은?"
+            ],
+            "solution": "**폐정맥 혈액의 산소가 더 많아.**"
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "1분에 4.9 L의 혈액을 내보내는 심장이 1분에 70번 뛰면 1회 박출량은 몇 mL일까?",
+            "answer": {
+              "kind": "number",
+              "value": 70
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "1분에 내보내는 양 ÷ 박동 수",
+              "4.9 L = 4900 mL",
+              "나누어 봐."
+            ],
+            "solution": "4900 ÷ 70 = **70** mL야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "조직에서 산소가 혈액에서 세포로 이동하는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "세포의 산소 분압이 혈액보다 높아서",
+                "혈액의 산소 분압이 세포보다 높아서",
+                "적혈구가 세포 속으로 들어가서"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "조직에서의 O₂ 분압",
+              "혈액이 더 높다",
+              "기체는 높은 곳에서 낮은 곳으로"
+            ],
+            "solution": "**혈액의 산소 분압이 세포보다 높기** 때문이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **운동과 적응**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "운동 전 심장이 1분에 4.8 L를 내보내다가 운동 중 1분에 14.4 L를 내보냈어. 운동 중 내보내는 혈액량은 운동 전의 몇 배일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "운동 중 ÷ 운동 전",
+              "14.4 ÷ 4.8",
+              "몇 배일까?"
+            ],
+            "solution": "**3**배야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "꾸준히 오래 달리기를 한 선수가 쉬고 있을 때 일반인보다 심장 박동 수가 적은 까닭으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "선수는 세포 호흡을 하지 않아서",
+                "선수의 혈액에는 산소가 필요 없어서",
+                "1회 박출량이 커서 적게 뛰어도 충분한 혈액을 보내서"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "1분에 내보내는 양은 비슷하다",
+              "1회 박출량이 크면?",
+              "박동 수는?"
+            ],
+            "solution": "**1회 박출량이 커서** 적게 뛰어도 충분해."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "일산화 탄소가 산소보다 헤모글로빈과 훨씬 잘 결합할 때 일산화 탄소 중독이 위험한 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "헤모글로빈이 산소를 운반하지 못하게 되어서",
+                "적혈구 수가 갑자기 늘어나서",
+                "폐포가 이산화 탄소를 내보내지 못해서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "헤모글로빈의 자리를 일산화 탄소가 차지한다",
+              "산소가 결합할 자리는?",
+              "세포에 산소가 가지 못하면?"
+            ],
+            "solution": "**헤모글로빈이 산소를 운반하지 못하게** 되기 때문이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
