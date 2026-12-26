@@ -1,0 +1,1217 @@
+{
+  "id": "s.h2.acid.molar",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "matter",
+  "title": "몰 농도와 용액 만들기",
+  "summary": "몰 농도는 용액 1 L 속에 녹아 있는 용질의 몰수(mol/L, M)야. 정확한 몰 농도의 용액을 만들려면 필요한 용질의 질량을 계산해 녹인 뒤, 부피 플라스크에 옮겨 용액 전체의 부피를 눈금선에 맞춰. 용액을 묽혀도 용질의 몰수는 변하지 않으므로 M₁V₁ = M₂V₂가 성립해.",
+  "prerequisites": [
+    "s.h2.acid.water",
+    "s.h2.mole.mole"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**몰 농도**: 용액 1 L 속에 녹아 있는 용질의 몰수야.\n\n몰 농도(M) = 용질의 몰수(mol) ÷ 용액의 부피(L)\n\n- 0.2 mol을 녹여 용액 0.5 L를 만들면 0.4 M\n- 용질의 몰수 = 몰 농도 × 용액의 부피\n- 부피는 용매(물)가 아니라 **용액 전체**의 부피야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "부피 플라스크. 목에 빨간 눈금선이 있고 용액이 눈금선까지 차 있으며 '용액 전체 부피를 눈금선에 맞춘다'고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 215,
+                "y": 40,
+                "w": 50,
+                "h": 110,
+                "fill": "glass",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 200,
+                "r": 70,
+                "fill": "glass",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 219,
+                "y": 150,
+                "w": 42,
+                "h": 30,
+                "fill": "glass",
+                "stroke": "none"
+              },
+              {
+                "kind": "line",
+                "x1": 205,
+                "y1": 80,
+                "x2": 275,
+                "y2": 80,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 80,
+                "text": "눈금선",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 222,
+                "y": 82,
+                "w": 36,
+                "h": 66,
+                "fill": "water",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 200,
+                "r": 66,
+                "fill": "water",
+                "stroke": "none"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 290,
+                "text": "용액 전체 부피를 눈금선에 맞춘다",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "NaOH 0.3 mol을 녹여 용액 0.6 L를 만들었어. 몰 농도는 몇 M일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.5
+          },
+          "hints": [
+            "몰수 ÷ 부피(L)"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.18,
+              "misconception": "mc-def"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "몰 농도의 뜻으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "용매 1 L 속에 녹아 있는 용질의 몰수",
+              "용액 100 g 속에 녹아 있는 용질의 질량",
+              "용액 1 L 속에 녹아 있는 용질의 몰수"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "용액 전체의 부피"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mc-vol"
+            },
+            {
+              "value": 1,
+              "misconception": "mc-def"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "0.1 M 용액 2 L 속에 녹아 있는 용질은 몇 mol일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.2
+          },
+          "hints": [
+            "몰 농도 × 부피"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.05,
+              "misconception": "mc-def"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**정해진 몰 농도의 용액 만들기** (예: 0.1 M NaOH 250 mL, NaOH 40 g/mol)\n\n1. 필요한 몰수: 0.1 mol/L × 0.25 L = 0.025 mol\n2. 필요한 질량: 0.025 mol × 40 g/mol = 1 g\n3. 비커에서 적은 양의 물에 녹인다.\n4. 250 mL 부피 플라스크에 옮기고, 비커를 헹군 물도 넣는다.\n5. 눈금선까지 물을 채우고 마개를 막아 흔든다."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "부피 플라스크. 용액이 눈금선까지 차 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 215,
+                "y": 40,
+                "w": 50,
+                "h": 110,
+                "fill": "glass",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 200,
+                "r": 70,
+                "fill": "glass",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 219,
+                "y": 150,
+                "w": 42,
+                "h": 30,
+                "fill": "glass",
+                "stroke": "none"
+              },
+              {
+                "kind": "line",
+                "x1": 205,
+                "y1": 80,
+                "x2": 275,
+                "y2": 80,
+                "stroke": "heat",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 80,
+                "text": "눈금선",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 222,
+                "y": 82,
+                "w": 36,
+                "h": 66,
+                "fill": "water",
+                "stroke": "none"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 200,
+                "r": 66,
+                "fill": "water",
+                "stroke": "none"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 290,
+                "text": "용액 전체 부피를 눈금선에 맞춘다",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "0.2 M NaCl 용액 500 mL를 만들려면 NaCl은 몇 g이 필요할까? (NaCl 58.5 g/mol)",
+          "answer": {
+            "kind": "number",
+            "value": 5.85
+          },
+          "hints": [
+            "몰수 = 0.2 × 0.5",
+            "몰수 × 몰 질량"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 58.5,
+              "misconception": "mc-mass"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "정확히 1 M인 용액 100 mL를 만드는 방법으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "용질 0.1 mol을 녹여 100 mL 부피 플라스크의 눈금선까지 물을 채운다",
+              "용질 0.1 mol을 비커에 든 물 100 mL에 넣어 완전히 녹인다",
+              "용질 1 mol을 녹여 100 mL 부피 플라스크의 눈금선까지 물을 채운다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "부피는 용액 전체"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "mc-vol"
+            },
+            {
+              "value": 2,
+              "misconception": "mc-def"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "용질을 물 100 mL에 녹이는 것과 녹인 뒤 용액 전체를 100 mL로 맞추는 것이 어떻게 다른지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "용질을 녹이면 부피가 달라진다고 썼나요?",
+              "몰 농도는 용액 전체의 부피로 정한다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 세 학생의 용액 만들기**: 세 학생이 NaCl(58.5 g/mol)로 용액을 만들었어."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "NaCl 용액 만들기",
+            "headers": [
+              "학생",
+              "넣은 NaCl",
+              "만든 방법"
+            ],
+            "rows": [
+              [
+                "가",
+                "5.85 g",
+                "녹인 뒤 100 mL 부피 플라스크의 눈금선까지 물을 채움"
+              ],
+              [
+                "나",
+                "5.85 g",
+                "물 100 mL가 든 비커에 넣어 녹임"
+              ],
+              [
+                "다",
+                "11.7 g",
+                "녹인 뒤 500 mL 부피 플라스크의 눈금선까지 물을 채움"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "묽힘 그림. 진한 용액에 물을 더해 묽은 용액을 만들고 '용질의 몰수는 그대로: M₁V₁ = M₂V₂'라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 50,
+                "y": 120,
+                "w": 100,
+                "h": 130,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "rect",
+                "x": 54,
+                "y": 160,
+                "w": 92,
+                "h": 88,
+                "fill": "blue",
+                "stroke": "none"
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 100,
+                "text": "진한 용액",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 160,
+                "y1": 185,
+                "x2": 250,
+                "y2": 185,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 205,
+                "y": 165,
+                "text": "물 추가",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 270,
+                "y": 70,
+                "w": 160,
+                "h": 180,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "rect",
+                "x": 274,
+                "y": 110,
+                "w": 152,
+                "h": 138,
+                "fill": "sky",
+                "stroke": "none"
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 50,
+                "text": "묽은 용액",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "용질의 몰수는 그대로: M₁V₁ = M₂V₂",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "표에서 학생 가가 만든 용액의 몰 농도는 몇 M일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "5.85 g은 몇 mol?",
+            "몰수 ÷ 0.1 L"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.1,
+              "misconception": "mc-def"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "표에서 학생 나의 용액이 1 M보다 묽은 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "NaCl의 양이 학생 가보다 적어서",
+              "용질을 녹인 뒤 용액 전체의 부피가 100 mL보다 커져서",
+              "비커를 써서 NaCl이 녹지 않아서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "용매 100 mL와 용액 100 mL"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mc-vol"
+            },
+            {
+              "value": 2,
+              "misconception": "mc-vol"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "표에서 학생 다가 만든 용액의 몰 농도는 몇 M일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.4
+          },
+          "hints": [
+            "11.7 g은 몇 mol인지 구해.",
+            "몰수 ÷ 부피(L)"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.2,
+              "misconception": "mc-def"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 묽히기**: 물을 더해 용액을 묽혀도 용질의 몰수는 그대로야.\n\nM₁V₁ = M₂V₂ (처음 몰 농도 × 처음 부피 = 나중 몰 농도 × 나중 부피)\n\n진한 산을 묽힐 때는 많은 열이 나므로 **물에 산을 조금씩** 넣으며 저어야 해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "묽힘 그림. 진한 용액에 물을 더해 묽은 용액이 된다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 50,
+                "y": 120,
+                "w": 100,
+                "h": 130,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "rect",
+                "x": 54,
+                "y": 160,
+                "w": 92,
+                "h": 88,
+                "fill": "blue",
+                "stroke": "none"
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 100,
+                "text": "진한 용액",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 160,
+                "y1": 185,
+                "x2": 250,
+                "y2": 185,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 205,
+                "y": 165,
+                "text": "물 추가",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 270,
+                "y": 70,
+                "w": 160,
+                "h": 180,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "rect",
+                "x": 274,
+                "y": 110,
+                "w": 152,
+                "h": 138,
+                "fill": "sky",
+                "stroke": "none"
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 50,
+                "text": "묽은 용액",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "용질의 몰수는 그대로: M₁V₁ = M₂V₂",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "1 M 염산 50 mL에 물을 넣어 0.2 M로 만들면 용액의 부피는 몇 mL가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 250
+          },
+          "hints": [
+            "M₁V₁ = M₂V₂"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "mc-dilute"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "2 M 용액 100 mL에 물을 넣어 전체 부피를 500 mL로 만들면 몰 농도는 몇 M일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.4
+          },
+          "hints": [
+            "몰수는 그대로"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "mc-dilute"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "포도당 9 g을 녹여 용액 500 mL를 만들었어. 몰 농도는 몇 M일까? (포도당 180 g/mol)",
+          "answer": {
+            "kind": "number",
+            "value": 0.1
+          },
+          "hints": [
+            "9 g은 몇 mol?",
+            "부피를 L로 바꿔."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.05,
+              "misconception": "mc-vol"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "진한 황산을 묽힐 때의 안전한 방법은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "진한 황산에 물을 한꺼번에 붓는다",
+              "진한 황산과 물을 동시에 빠르게 붓는다",
+              "물에 진한 황산을 조금씩 넣으며 저어 준다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "많은 열이 난다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mc-safe"
+            },
+            {
+              "value": 1,
+              "misconception": "mc-safe"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "0.5 M NaCl 용액 400 mL 속에 녹아 있는 NaCl은 몇 g일까? (NaCl 58.5 g/mol)",
+          "answer": {
+            "kind": "number",
+            "value": 11.7
+          },
+          "hints": [
+            "몰수 = 몰 농도 × 부피(L)",
+            "몰수 × 58.5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 58.5,
+              "misconception": "mc-mass"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "설탕물로 0.1 M 용액을 만드는 실험 안내서를 써 봐. 필요한 도구와 순서를 포함해.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "필요한 질량을 계산했나요?",
+              "부피 플라스크를 쓰는 단계를 넣었나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "운동 음료의 당 농도를 몰 농도로 바꾸어 비교하는 조사 계획을 세워 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "영양 정보에서 무엇을 읽을지 정했나요?",
+              "몰 농도로 바꾸는 계산 방법을 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 같은 용질의 두 용액을 섞으면 몰 농도는 (전체 용질의 몰수) ÷ (전체 용액의 부피)야. 1 M 100 mL와 0.5 M 100 mL를 섞으면 0.1 + 0.05 = 0.15 mol이 0.2 L에 있어 0.75 M이 돼."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "두 용액 섞기. 1 M 용액과 0.5 M 용액을 한 비커에 섞고 '전체 몰수 ÷ 전체 부피'라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 110,
+                "w": 100,
+                "h": 120,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "rect",
+                "x": 44,
+                "y": 150,
+                "w": 92,
+                "h": 78,
+                "fill": "blue",
+                "stroke": "none"
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 90,
+                "text": "1 M",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 110,
+                "w": 100,
+                "h": 120,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "rect",
+                "x": 174,
+                "y": 150,
+                "w": 92,
+                "h": 78,
+                "fill": "sky",
+                "stroke": "none"
+              },
+              {
+                "kind": "text",
+                "x": 220,
+                "y": 90,
+                "text": "0.5 M",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 280,
+                "y1": 170,
+                "x2": 320,
+                "y2": 170,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 330,
+                "y": 80,
+                "w": 120,
+                "h": 150,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "rect",
+                "x": 334,
+                "y": 120,
+                "w": 112,
+                "h": 108,
+                "fill": "light-soft",
+                "stroke": "none"
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 60,
+                "text": "섞은 용액",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 280,
+                "text": "전체 몰수 ÷ 전체 부피",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "2 M 용액 100 mL와 1 M 용액 300 mL를 섞으면 몰 농도는 몇 M일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1.25
+          },
+          "hints": [
+            "전체 몰수는 0.2 + 0.3",
+            "전체 부피는 0.4 L"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1.5,
+              "misconception": "mc-dilute"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "0.1 M 염산 10 mL에 물을 넣어 1000 mL로 만들면 pH는 얼마일까? (25 °C)",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "묽힌 뒤 몰 농도를 먼저 구해.",
+            "몇 배로 묽혔는지 보고 [H₃O⁺]를 구해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "mc-dilute"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "수액의 농도가 정해져 있는 까닭",
+      "md": "병원에서 맞는 수액 가운데 생리 식염수는 소금물의 농도가 혈액과 비슷하게 맞추어져 있어. 농도가 너무 진하거나 묽으면 적혈구가 쪼그라들거나 부풀어 터질 수 있기 때문에, 약을 만드는 곳에서는 몰 농도를 정확히 계산하고 측정해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "제약 품질 관리 연구원",
+      "md": "제약 품질 관리 연구원은 공장에서 만든 약과 주사액이 정해진 농도대로 만들어졌는지 검사해. 표준 용액을 정확한 몰 농도로 만들고 기기로 측정해, 성분이 조금이라도 모자라거나 넘치지 않는지 확인해.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mc-def",
+      "description": "몰 농도를 몰수와 부피로 계산하지 못하거나 몰수와 몰 농도를 혼동함",
+      "hint": "몰 농도 = 몰수 ÷ 부피(L) 식에 단위를 붙여 쓰게 한다."
+    },
+    {
+      "id": "mc-vol",
+      "description": "용매의 부피와 용액의 부피를 혼동하거나 mL를 L로 바꾸지 않음",
+      "hint": "녹이기 전후 부피를 비교하는 실험 사진을 보여 주고 단위를 바꾸게 한다."
+    },
+    {
+      "id": "mc-mass",
+      "description": "몰수를 질량으로 바꾸는 단계를 빠뜨림",
+      "hint": "몰수 × 몰 질량 = 질량 단계를 따로 쓰게 한다."
+    },
+    {
+      "id": "mc-dilute",
+      "description": "묽히거나 섞을 때 용질의 몰수가 그대로임을 쓰지 못함",
+      "hint": "묽히기 전후 몰수를 각각 계산해 같음을 확인하게 한다."
+    },
+    {
+      "id": "mc-safe",
+      "description": "진한 산을 묽히는 안전한 순서를 모름",
+      "hint": "산을 물에 넣는 순서를 안전 수칙 카드로 정리하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **몰 농도의 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "KCl 0.5 mol을 녹여 용액 2 L를 만들었어. 몰 농도는 몇 M일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.25
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "몰수 ÷ 부피(L)",
+              "몰수와 부피를 확인해.",
+              "단위는 M"
+            ],
+            "solution": "**0.25** M이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "정확한 부피의 용액을 만들 때 쓰는 기구는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "부피 플라스크",
+                "비커",
+                "시험관"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "목에 눈금선이 있는 기구",
+              "정확한 부피",
+              "용액 만들기 전용"
+            ],
+            "solution": "**부피 플라스크**야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "0.4 M 용액 500 mL 속 용질은 몇 mol일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "몰 농도 × 부피(L)",
+              "500 mL는 0.5 L",
+              "곱해 봐."
+            ],
+            "solution": "**0.2** mol이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **용액 만들기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "0.1 M NaOH 용액 500 mL를 만들려면 NaOH는 몇 g이 필요할까? (NaOH 40 g/mol)",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "몰수 = 0.1 × 0.5",
+              "몰수 × 40",
+              "단위는 g"
+            ],
+            "solution": "0.05 mol × 40 = **2** g이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "6 M 염산 50 mL를 물로 묽혀 1.5 M로 만들면 전체 부피는 몇 mL가 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 200
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "M₁V₁ = M₂V₂",
+              "6 × 50 = 1.5 × V₂",
+              "V₂를 구해."
+            ],
+            "solution": "**200** mL야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "부피 플라스크의 눈금선보다 물을 조금 더 넣었다면 만든 용액의 몰 농도는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "목표보다 크다",
+                "목표보다 작다",
+                "목표와 같다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "몰수는 그대로",
+              "부피가 커지면?",
+              "몰 농도 = 몰수 ÷ 부피"
+            ],
+            "solution": "목표보다 **작아.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **몰 농도의 응용**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "1.5 M 용액 200 mL와 0.5 M 용액 300 mL를 섞으면 몰 농도는 몇 M일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.9
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전체 몰수 = 0.3 + 0.15",
+              "전체 부피 = 0.5 L",
+              "몰수 ÷ 부피"
+            ],
+            "solution": "**0.9** M이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "요소 6 g을 녹여 용액 250 mL를 만들었어. 몰 농도는 몇 M일까? (요소 60 g/mol)",
+            "answer": {
+              "kind": "number",
+              "value": 0.4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "6 g은 몇 mol?",
+              "250 mL는 0.25 L",
+              "몰수 ÷ 부피"
+            ],
+            "solution": "0.1 mol ÷ 0.25 L = **0.4** M이야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "NaOH 고체를 녹일 때 열이 나서 용액이 뜨거운 채로 눈금선을 맞추었어. 식은 뒤 용액의 몰 농도는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "목표보다 작아진다",
+                "변하지 않는다",
+                "목표보다 커진다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "뜨거운 액체는 부피가 크다",
+              "식으면 부피가 줄어든다",
+              "몰수는 그대로라면?"
+            ],
+            "solution": "식으면 부피가 줄어 목표보다 **커져.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

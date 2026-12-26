@@ -1,0 +1,1853 @@
+{
+  "id": "s.h2.acid.water",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "matter",
+  "title": "물의 자동 이온화와 pH",
+  "summary": "순수한 물에서도 물 분자끼리 H⁺를 주고받아 아주 적은 양의 H₃O⁺와 OH⁻가 생겨(물의 자동 이온화). 25 °C에서 두 이온 농도의 곱 Kw = [H₃O⁺][OH⁻]는 1.0 × 10⁻¹⁴으로 일정하고, 순수한 물에서는 두 농도가 1.0 × 10⁻⁷ mol/L로 같아. 수소 이온 농도는 pH = −log[H₃O⁺]로 나타내고, 25 °C에서 pH 7보다 작으면 산성, 크면 염기성이야.",
+  "prerequisites": [
+    "s.h2.shift.life",
+    "s.h1.react.acid"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**물의 자동 이온화**: 순수한 물에서도 물 분자 하나가 다른 물 분자에게 H⁺를 주어 H₃O⁺(하이드로늄 이온)와 OH⁻(수산화 이온)가 아주 조금 생겨.\n\nH₂O + H₂O ⇌ H₃O⁺ + OH⁻\n\n- 25 °C에서 **Kw = [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴** (물의 이온화 상수)\n- 순수한 물: [H₃O⁺] = [OH⁻] = 1.0 × 10⁻⁷ mol/L → 중성\n- 산성: [H₃O⁺] > [OH⁻], 염기성: [H₃O⁺] < [OH⁻]"
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "물의 자동 이온화. 물 분자 두 개 사이에서 H⁺가 옮겨 가 H₃O⁺와 OH⁻가 생기는 모습이다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 90,
+                "cy": 130,
+                "r": 26,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 130,
+                "text": "O",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 60,
+                "cy": 105,
+                "r": 12,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 105,
+                "r": 12,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 130,
+                "r": 26,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 130,
+                "text": "O",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 170,
+                "cy": 105,
+                "r": 12,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 230,
+                "cy": 105,
+                "r": 12,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 130,
+                "y1": 160,
+                "x2": 165,
+                "y2": 160,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 145,
+                "y": 185,
+                "text": "H⁺ 이동",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 255,
+                "y1": 130,
+                "x2": 290,
+                "y2": 130,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 355,
+                "y": 105,
+                "text": "H₃O⁺",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 355,
+                "y": 160,
+                "text": "OH⁻",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 260,
+                "text": "H₂O + H₂O ⇌ H₃O⁺ + OH⁻",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "물 분자끼리 H⁺를 주고받아 H₃O⁺와 OH⁻가 생기는 현상은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물의 자동 이온화",
+              "물의 전기 분해",
+              "물의 증발"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "순수한 물에서도 일어난다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "kw-def"
+            },
+            {
+              "value": 2,
+              "misconception": "kw-def"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "25 °C의 순수한 물에서 [H₃O⁺]는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "1.0 × 10⁻¹⁴ mol/L",
+              "1.0 × 10⁻⁷ mol/L",
+              "0 mol/L"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "두 농도가 같으니 곱해서 Kw가 되는 수를 찾아봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "kw-value"
+            },
+            {
+              "value": 2,
+              "misconception": "kw-value"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "산성 용액에서 두 이온의 농도를 비교하면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "[OH⁻]가 [H₃O⁺]보다 크다",
+              "두 농도가 같다",
+              "[H₃O⁺]가 [OH⁻]보다 크다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "산성은 H₃O⁺가 많다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "kw-acid"
+            },
+            {
+              "value": 1,
+              "misconception": "kw-acid"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**pH**: 수소 이온 농도는 아주 작은 수라서 로그를 써서 나타내.\n\npH = −log[H₃O⁺]\n\n- [H₃O⁺] = 1 × 10⁻³ mol/L이면 pH = 3\n- pH가 1 작아지면 [H₃O⁺]는 **10배** 커져.\n- 25 °C에서 pH + pOH = 14 (pOH = −log[OH⁻])"
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "pH 눈금. 0부터 14까지 색 띠가 빨강에서 보라로 이어지고, 왼쪽은 산성, 가운데 7은 중성, 오른쪽은 염기성이라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "pH 눈금 (25 °C)",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 15,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "blood",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 30,
+                "y": 160,
+                "text": "0",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 45,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "blood",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 160,
+                "text": "1",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 75,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 160,
+                "text": "2",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 105,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 160,
+                "text": "3",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 135,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "yellow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 150,
+                "y": 160,
+                "text": "4",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 165,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "yellow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 180,
+                "y": 160,
+                "text": "5",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 195,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 210,
+                "y": 160,
+                "text": "6",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 225,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "green",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 160,
+                "text": "7",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 255,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "green",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 270,
+                "y": 160,
+                "text": "8",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 285,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 160,
+                "text": "9",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 315,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 160,
+                "text": "10",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 345,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 160,
+                "text": "11",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 375,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 160,
+                "text": "12",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 405,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 160,
+                "text": "13",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 435,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 450,
+                "y": 160,
+                "text": "14",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 210,
+                "text": "산성",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 210,
+                "text": "중성 7",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 210,
+                "text": "염기성",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "pH가 1 작아지면 [H₃O⁺]는 10배",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "어떤 용액의 [H₃O⁺]가 0.01 mol/L(1 × 10⁻² mol/L)야. pH는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "10의 지수를 봐.",
+            "pH = −log[H₃O⁺]"
+          ],
+          "wrongAnswers": [
+            {
+              "value": -2,
+              "misconception": "kw-ph"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "pH 3인 용액의 [H₃O⁺]는 pH 5인 용액의 몇 배일까?",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "pH 1 차이는 10배",
+            "pH 2 차이는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "kw-ph"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "순수한 물에도 H₃O⁺와 OH⁻가 있는데 중성인 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "물의 자동 이온화로 두 이온이 같은 수만큼 생긴다고 썼나요?",
+              "[H₃O⁺] = [OH⁻]이면 중성이라고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 생활 속 물질의 pH**: 25 °C에서 측정한 대략적인 pH야."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "생활 속 물질의 pH (대략)",
+            "headers": [
+              "물질",
+              "pH"
+            ],
+            "rows": [
+              [
+                "레몬즙",
+                "약 2"
+              ],
+              [
+                "식초",
+                "약 3"
+              ],
+              [
+                "순수한 물",
+                "7"
+              ],
+              [
+                "혈액",
+                "약 7.4"
+              ],
+              [
+                "바닷물",
+                "약 8"
+              ],
+              [
+                "비누물",
+                "약 10"
+              ],
+              [
+                "배수구 세정제",
+                "약 13"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "생활 속 pH 수직선. 2 레몬즙, 3 식초, 7 순수한 물, 8 바닷물, 10 비누물, 13 세정제가 표시되어 있다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 230,
+                "x2": 450,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 90,
+                "y1": 220,
+                "x2": 90,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 265,
+                "text": "2",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 190,
+                "text": "레몬즙",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 120,
+                "y1": 220,
+                "x2": 120,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 265,
+                "text": "3",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 140,
+                "text": "식초",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 220,
+                "x2": 240,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 265,
+                "text": "7",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 190,
+                "text": "순수한 물",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 270,
+                "y1": 220,
+                "x2": 270,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 270,
+                "y": 265,
+                "text": "8",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 270,
+                "y": 140,
+                "text": "바닷물",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 220,
+                "x2": 330,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 265,
+                "text": "10",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 190,
+                "text": "비누물",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 420,
+                "y1": 220,
+                "x2": 420,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 265,
+                "text": "13",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 140,
+                "text": "세정제",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표의 물질 가운데 염기성인 것을 모두 고른 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "혈액, 바닷물, 비누물, 배수구 세정제",
+              "레몬즙, 식초, 혈액",
+              "순수한 물, 식초, 비누물"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "25 °C에서 pH 7보다 큰 것"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "kw-acid"
+            },
+            {
+              "value": 2,
+              "misconception": "kw-acid"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표에서 식초(pH 3)의 [H₃O⁺]는 순수한 물(pH 7)의 몇 배일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10000
+          },
+          "hints": [
+            "pH 차이는 4",
+            "10을 4번 곱해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "kw-ph"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "표에서 혈액(pH 약 7.4)에 대한 설명으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "약한 산성이다",
+              "약한 염기성이다",
+              "완전한 중성이다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "7보다 조금 크다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "kw-acid"
+            },
+            {
+              "value": 2,
+              "misconception": "kw-acid"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: [OH⁻]로 pH 구하기**: 25 °C에서 [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴이므로 pH + pOH = 14야.\n\n- [OH⁻] = 1 × 10⁻³ mol/L → pOH 3 → pH 11\n- 묽힌 산은 [H₃O⁺]가 줄어 pH가 커져. 10배로 묽히면 강한 산의 pH는 1 커져."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "pH 눈금. 0부터 14까지의 색 띠와 산성, 중성, 염기성 구간이 있다.",
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "pH 눈금 (25 °C)",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 15,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "blood",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 30,
+                "y": 160,
+                "text": "0",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 45,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "blood",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 160,
+                "text": "1",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 75,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 160,
+                "text": "2",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 105,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 160,
+                "text": "3",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 135,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "yellow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 150,
+                "y": 160,
+                "text": "4",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 165,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "yellow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 180,
+                "y": 160,
+                "text": "5",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 195,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 210,
+                "y": 160,
+                "text": "6",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 225,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "green",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 160,
+                "text": "7",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 255,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "green",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 270,
+                "y": 160,
+                "text": "8",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 285,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 160,
+                "text": "9",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 315,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 160,
+                "text": "10",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 345,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 160,
+                "text": "11",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 375,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 160,
+                "text": "12",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 405,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 160,
+                "text": "13",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 435,
+                "y": 80,
+                "w": 30,
+                "h": 60,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 450,
+                "y": 160,
+                "text": "14",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 210,
+                "text": "산성",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 210,
+                "text": "중성 7",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 210,
+                "text": "염기성",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "pH가 1 작아지면 [H₃O⁺]는 10배",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "25 °C에서 pH가 2인 용액의 pOH는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "pH + pOH = 14"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "kw-poh"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "25 °C에서 [OH⁻]가 0.0001 mol/L(1 × 10⁻⁴ mol/L)인 용액의 pH는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "먼저 pOH를 구해.",
+            "pH = 14 − pOH"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "kw-poh"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "25 °C에서 pH 2인 염산을 물로 100배 묽히면 pH는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "3이 된다",
+              "0이 된다",
+              "4가 된다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "[H₃O⁺]가 몇 분의 1로 줄어드는지 생각해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "kw-ph"
+            },
+            {
+              "value": 1,
+              "misconception": "kw-ph"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "0.001 mol/L 염산(HCl이 모두 이온화)의 pH는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "[H₃O⁺] = 0.001 mol/L",
+            "10의 지수를 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": -3,
+              "misconception": "kw-ph"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "25 °C의 어떤 수용액에서 [H₃O⁺] = 1 × 10⁻⁹ mol/L야. 이 용액에 대한 설명으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "[OH⁻] = 1 × 10⁻⁵ mol/L인 염기성 용액이다",
+              "[OH⁻] = 1 × 10⁻⁹ mol/L인 중성 용액이다",
+              "[OH⁻] = 1 × 10⁻¹³ mol/L인 산성 용액이다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "두 농도의 곱은 1 × 10⁻¹⁴"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "kw-value"
+            },
+            {
+              "value": 2,
+              "misconception": "kw-acid"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "pH가 1 차이 날 때 농도가 10배 차이 난다는 것을 동생에게 설명할 수 있는 비유나 그림을 만들어 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "10배라는 관계를 담았나요?",
+              "pH가 작을수록 산성이 강하다는 점을 담았나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "집에 있는 물질의 pH를 조사하는 계획을 세우고, 결과를 정리할 표를 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "조사할 물질을 골랐나요?",
+              "pH를 측정할 방법과 안전 수칙을 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 물의 자동 이온화는 흡열 반응이라 온도가 높아지면 Kw가 커져. 50 °C의 순수한 물은 [H₃O⁺]가 25 °C보다 커서 pH가 약 6.6이지만, 여전히 [H₃O⁺] = [OH⁻]이므로 **중성**이야. 그래서 '중성 = pH 7'은 25 °C일 때만 맞아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "물의 자동 이온화. 물 분자 두 개 사이에서 H⁺가 옮겨 가 H₃O⁺와 OH⁻가 생긴다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 90,
+                "cy": 130,
+                "r": 26,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 130,
+                "text": "O",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 60,
+                "cy": 105,
+                "r": 12,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 105,
+                "r": 12,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 130,
+                "r": 26,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 130,
+                "text": "O",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 170,
+                "cy": 105,
+                "r": 12,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 230,
+                "cy": 105,
+                "r": 12,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 130,
+                "y1": 160,
+                "x2": 165,
+                "y2": 160,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 145,
+                "y": 185,
+                "text": "H⁺ 이동",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 255,
+                "y1": 130,
+                "x2": 290,
+                "y2": 130,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 355,
+                "y": 105,
+                "text": "H₃O⁺",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 355,
+                "y": 160,
+                "text": "OH⁻",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 260,
+                "text": "H₂O + H₂O ⇌ H₃O⁺ + OH⁻",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "순수한 물의 온도를 높이면 Kw는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "작아진다",
+              "커진다",
+              "변하지 않는다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "자동 이온화는 흡열"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "kw-temp"
+            },
+            {
+              "value": 2,
+              "misconception": "kw-temp"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "60 °C 순수한 물의 pH가 약 6.5일 때, 이 물은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "pH가 7보다 작으므로 산성이다",
+              "온도가 높아 염기성이 되었다",
+              "[H₃O⁺] = [OH⁻]이므로 중성이다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "중성의 기준은 두 농도가 같은 것"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "kw-temp"
+            },
+            {
+              "value": 1,
+              "misconception": "kw-temp"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "pH를 처음 만든 쇠렌센",
+      "md": "쇠렌 쇠렌센은 1868년에 태어난 덴마크의 화학자야. 맥주 회사의 연구소에서 효소를 연구하다가, 산성의 정도를 간단한 숫자로 나타내기 위해 1909년에 pH라는 척도를 제안했어.",
+      "sources": [
+        "https://www.britannica.com/biography/S-P-L-Sorensen"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "story",
+      "title": "산성비의 기준",
+      "md": "빗물은 공기 중 이산화 탄소가 녹아 원래 pH 5.6 정도의 약한 산성이야. 그래서 이보다 pH가 낮은 비를 산성비라고 불러. 공장과 자동차에서 나온 황 산화물과 질소 산화물이 빗물에 녹으면 pH가 더 낮아져 숲과 건물에 피해를 줘.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "kw-def",
+      "description": "물의 자동 이온화를 다른 현상과 혼동함",
+      "hint": "순수한 물의 전기 전도도가 아주 작지만 0이 아님을 근거로 설명하게 한다."
+    },
+    {
+      "id": "kw-value",
+      "description": "Kw와 순수한 물의 이온 농도를 혼동함",
+      "hint": "1.0 × 10⁻⁷ × 1.0 × 10⁻⁷ = 1.0 × 10⁻¹⁴임을 직접 계산하게 한다."
+    },
+    {
+      "id": "kw-acid",
+      "description": "산성·염기성과 두 이온 농도의 관계를 혼동함",
+      "hint": "[H₃O⁺]와 [OH⁻]의 크기 비교 표로 산성·중성·염기성을 분류하게 한다."
+    },
+    {
+      "id": "kw-ph",
+      "description": "pH와 [H₃O⁺]의 관계(로그, 10배)를 이해하지 못함",
+      "hint": "pH 1~4에 해당하는 [H₃O⁺]를 표로 써서 10배씩 변함을 확인하게 한다."
+    },
+    {
+      "id": "kw-poh",
+      "description": "pH와 pOH를 혼동하거나 더해서 14가 되는 관계를 쓰지 못함",
+      "hint": "pOH를 먼저 구한 뒤 14에서 빼는 순서를 쓰게 한다."
+    },
+    {
+      "id": "kw-temp",
+      "description": "온도가 바뀌어도 중성은 언제나 pH 7이라고 생각함",
+      "hint": "50 °C 물의 Kw와 [H₃O⁺], [OH⁻]를 비교하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **pH의 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "25 °C에서 pH 7인 용액은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "중성",
+                "산성",
+                "염기성"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "[H₃O⁺]와 [OH⁻]를 비교해 봐.",
+              "25 °C 순수한 물의 pH를 떠올려 봐.",
+              "7보다 작으면 산성, 크면 염기성"
+            ],
+            "solution": "**중성**이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "[H₃O⁺]가 0.1 mol/L(1 × 10⁻¹ mol/L)인 용액의 pH는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "pH = −log[H₃O⁺]",
+              "10의 지수를 봐.",
+              "지수 앞의 부호를 바꿔."
+            ],
+            "solution": "pH = **1**이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "25 °C에서 물의 이온화 상수 Kw의 값은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "1.0 × 10⁻⁷",
+                "1.0 × 10⁻¹⁴",
+                "14"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "두 이온 농도의 곱",
+              "순수한 물에서 각각 1.0 × 10⁻⁷",
+              "두 수를 곱해 봐."
+            ],
+            "solution": "**1.0 × 10⁻¹⁴**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **pH 해석**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "pH 2인 용액의 [H₃O⁺]는 pH 6인 용액의 몇 배일까?",
+            "answer": {
+              "kind": "number",
+              "value": 10000
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "pH 1 차이는 10배",
+              "pH 차이를 구해.",
+              "그만큼 10을 곱해."
+            ],
+            "solution": "pH 차이 4라 **10000**배야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "25 °C에서 pOH가 5인 용액의 pH는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 9
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "pH + pOH = 14",
+              "pOH를 빼.",
+              "14에서 빼면?"
+            ],
+            "solution": "14 − 5 = **9**야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "25 °C에서 [OH⁻] = 1 × 10⁻² mol/L인 용액은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "pH 2인 산성 용액",
+                "pH 7인 중성 용액",
+                "pH 12인 염기성 용액"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "[OH⁻]로 pOH를 먼저",
+              "pOH = 2",
+              "pH = 14 − pOH"
+            ],
+            "solution": "pH 12인 **염기성 용액**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **pH의 응용**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "pH 5인 염산 10 mL에 물을 넣어 100 mL로 만들면 pH는? (25 °C)",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "6이 된다",
+                "4가 된다",
+                "5 그대로이다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "10배 묽힘",
+              "[H₃O⁺]가 10분의 1",
+              "pH는 1 커진다"
+            ],
+            "solution": "pH **6**이 돼."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "25 °C에서 [H₃O⁺] = 1 × 10⁻³ mol/L인 용액에서 [H₃O⁺]는 [OH⁻]의 10의 몇 제곱 배일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "[OH⁻] = Kw ÷ [H₃O⁺]",
+              "[OH⁻] = 1 × 10⁻¹¹",
+              "두 농도의 지수 차이를 구해."
+            ],
+            "solution": "지수 차이가 **8**이라 10⁸배야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "온도가 높아져 Kw가 커진 순수한 물에 대한 설명으로 옳은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "pH가 7보다 작으므로 산성이다",
+                "pH는 7보다 작지만 중성이다",
+                "[OH⁻]가 [H₃O⁺]보다 커진다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "Kw가 커지면 두 이온 모두 늘어난다",
+              "두 농도는 여전히 같다",
+              "중성의 기준은?"
+            ],
+            "solution": "**pH는 7보다 작지만 중성**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
