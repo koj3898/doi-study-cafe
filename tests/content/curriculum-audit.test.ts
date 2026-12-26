@@ -22,10 +22,10 @@ describe("T266 초5~중3 교육과정 구현 수량", () => {
     });
   }
 
-  it("전체 267단원, 1009노드, 267단원 평가다 (T268 중3 상자그림, T271 성취기준 보완 노드 5개, T278~ 고등 영어, T303~ 고등 수학 포함, T341~ 고등 과학 포함, T421~ 고등 국어 포함)", () => {
-    expect(nodes).toHaveLength(1009);
-    expect(unitTests).toHaveLength(267);
-    expect(Object.values(expected).reduce((sum, item) => sum + item.units.reduce<number>((a, b) => a + b, 0), 0)).toBe(267);
+  it("전체 268단원, 1013노드, 268단원 평가다 (T268 중3 상자그림, T271 성취기준 보완 노드 5개, T278~ 고등 영어, T303~ 고등 수학 포함, T341~ 고등 과학 포함, T421~ 고등 국어 포함)", () => {
+    expect(nodes).toHaveLength(1013);
+    expect(unitTests).toHaveLength(268);
+    expect(Object.values(expected).reduce((sum, item) => sum + item.units.reduce<number>((a, b) => a + b, 0), 0)).toBe(268);
   });
 });
 
