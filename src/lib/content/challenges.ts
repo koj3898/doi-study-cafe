@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { basename, join } from "node:path";
 import { gradeDirs, type GradeDir } from "./content-dirs";
+import { subjectOfId } from "./catalog";
 import { THINKING_TAGS, type UnitChallenge } from "./types";
 
 const DEFAULT_ROOT = join(process.cwd(), "content");
@@ -44,6 +45,7 @@ export function loadChallenges(root: string = DEFAULT_ROOT): UnitChallenge[] {
     const c = data as UnitChallenge;
     if (c.id !== basename(file, ".json")) throw new Error(`파일 이름과 단원 도전 id(${c.id})가 다릅니다.`);
     if (c.grade !== at.grade) throw new Error(`단원 도전 ${c.id} 의 학년(${c.grade})이 폴더(${at.school}/${at.grade})와 다릅니다.`);
+    if (subjectOfId(c.id) !== at.subject) throw new Error(`단원 도전 ${c.id} 의 과목이 폴더(${at.subject})와 다릅니다.`);
     return c;
   });
 }

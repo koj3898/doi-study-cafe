@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { describe, expect, it, vi } from "vitest";
+import { loadChallenges } from "@/lib/content/challenges";
 import { loadAllNodes } from "@/lib/content/loader";
 import { loadBadges } from "@/lib/rewards/badges";
 import { fixtureRewardsView, fixtureSummary } from "@/lib/rewards/fixtures";
@@ -67,7 +68,10 @@ describe("표시용 도우미", () => {
   });
   it("점검용 예시 데이터는 배지 콘텐츠와 맞는다", () => {
     const badges = loadBadges();
-    expect(badges).toHaveLength(16);
+    const challengeBadges = loadChallenges().map((c) => c.badge.id);
+    expect(badges.filter((b) => b.id.startsWith("ch-")).map((b) => b.id).sort()).toEqual(challengeBadges.sort());
+    expect(new Set(badges.map((b) => b.id)).size).toBe(badges.length);
+    expect(badges.filter((b) => !b.id.startsWith("ch-"))).toHaveLength(15);
     expect(fixtureRewardsView(badges).badges.filter((b) => b.earned)).toHaveLength(3);
     const s = fixtureSummary(badges);
     expect(s.gained.reduce((t, g) => t + g.points, 0)).toBe(s.gainedTotal);

@@ -42,7 +42,7 @@ describe("단원 도전 공통 규칙", () => {
     const nodeIds = new Set(loadAllNodes().map((n) => n.id));
     for (const c of all) {
       expect(nodeIds.has(c.id)).toBe(false);
-      for (const id of c.nodes) expect(id).toMatch(/^m\.e5\.frac\./);
+      for (const id of c.nodes) expect(nodeIds.has(id)).toBe(true);
     }
   });
   it("형식이 틀리면 이유를 알려 준다", () => {

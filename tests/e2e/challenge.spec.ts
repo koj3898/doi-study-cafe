@@ -39,6 +39,35 @@ test("단원 도전 목록: 잠긴 단원은 이유를 보여 준다", async ({ 
 test("나의 진도에서 단원 도전으로 간다", async ({ page }) => {
   await page.goto("/progress");
   await page.getByRole("link", { name: /단원 도전/ }).click();
-  await expect(page).toHaveURL("/challenge");
+  await expect(page).toHaveURL(/\/challenge\?subject=math&school=elementary/);
   await expect(page.getByText(/로그인하면 단원 도전을 볼 수 있어요/)).toBeVisible();
+});
+
+test("과목과 학교급을 바꾸면 단원 도전 목록이 분리되고 준비 중인 단원만 표시된다", async ({ page }) => {
+  await page.goto("/challenge?subject=math&school=elementary");
+  await expect(page.getByText("약분과 통분 단원 도전")).toBeVisible();
+  await page.getByRole("button", { name: "과학", exact: true }).click();
+  await expect(page).toHaveURL(/subject=science&school=elementary/);
+  await expect(page.getByText("약분과 통분 단원 도전")).toHaveCount(0);
+  await expect(page.getByText("우리 몸의 구조와 기능 단원 도전")).toBeVisible();
+  await page.getByRole("button", { name: "고등", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "고3", exact: true })).toBeVisible();
+  await expect(page.getByText("우리 몸의 구조와 기능 단원 도전")).toHaveCount(0);
+  await page.getByRole("link", { name: "나의 진도로" }).click();
+  await expect(page).toHaveURL(/progress\?subject=science&school=high/);
+});
+
+test("학년·단원 번호가 실제 학습 순서에 맞고 계획 단원도 번호가 표시된다", async ({ page }) => {
+  await page.goto("/challenge?subject=math&school=elementary");
+  const e5 = page.getByRole("region", { name: "초5", exact: true });
+  const e6 = page.getByRole("region", { name: "초6", exact: true });
+  await expect(e5.getByText("초5 · 1단원", { exact: true })).toBeVisible();
+  await expect(e5.getByText("초5 · 4단원", { exact: true }).locator("..").getByText("약분과 통분 단원 도전")).toBeVisible();
+  await expect(e5.getByText("초5 · 5단원", { exact: true }).locator("..").getByText("분수의 덧셈과 뺄셈 단원 도전")).toBeVisible();
+  await expect(e6.getByText("초6 · 7단원", { exact: true }).locator("..").getByText("분수의 나눗셈 확장 단원 도전")).toBeVisible();
+  await page.goto("/challenge?subject=science&school=high");
+  const h3 = page.getByRole("region", { name: "고3", exact: true });
+  await expect(h3.getByText(/고3 · 1단원 · 역학과 에너지/)).toBeVisible();
+  await expect(h3.getByText("힘의 합성과 포물선 운동 단원 도전")).toBeVisible();
+  await expect(h3.getByText(/고등.*전체 30단원|과학 · 전체 30단원/)).toBeVisible();
 });
