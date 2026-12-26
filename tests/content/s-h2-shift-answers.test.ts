@@ -101,7 +101,7 @@ const key: Record<string, string[] | string[][]> = {
   "s.h2.shift.pressure/g3-3": ["이동하지 않는다"],
   "s.h2.shift.temp/c1": ["역반응 쪽으로 이동한다"],
   "s.h2.shift.temp/c2": ["변한다"],
-  "s.h2.shift.temp/c3": ["평형은 이동하지 않고 평형에 빨리 도달한다"],
+  "s.h2.shift.temp/c3": ["평형은 이동하지 않고 평형 농도도 그대로이다"],
   "s.h2.shift.temp/p1": ["정반응 쪽으로 이동해 파란색이 진해진다"],
   "s.h2.shift.temp/p2": ["작아진다"],
   "s.h2.shift.temp/r1": ["발열"],
