@@ -35,7 +35,7 @@ function elapsedMs(startedAt: number): number {
 function TestOutGateInner({ node, store, text, onDone }: Props) {
   const items = testOutProblems(node);
   // 지문을 봐야 푸는 문제가 있어 그 단계 지문도 함께 보인다 (T451)
-  const passages = items.map((it) => testOutPassages(node, it.stage));
+  const passages = items.map((it) => testOutPassages(node, it.stage, it.problem.prompt));
   const [phase, setPhase] = useState<"offer" | "problem" | "result">("offer");
   const [idx, setIdx] = useState(0);
   const [response, setResponse] = useState<Response | null>(null);

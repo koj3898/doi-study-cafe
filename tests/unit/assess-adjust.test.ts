@@ -113,6 +113,11 @@ describe("학습 화면 조정", () => {
     expect(ps.every((b) => b.type === "passage")).toBe(true);
     expect(ps).toEqual(read.stages.principle.intro.filter((b) => b.type === "passage"));
     expect(testOutPassages(node, "concept")).toEqual([]);
+    // 문제 글에 지문이 이미 있으면 두 번 보이지 않는다
+    const c1 = read.stages.concept.problems[0];
+    expect(c1.prompt).toContain("Do Teens Still Read?");
+    expect(testOutPassages(read, "concept", c1.prompt)).toEqual([]);
+    expect(testOutPassages(read, "principle", read.stages.principle.problems[0].prompt)).toEqual(ps);
   });
   it("선수 개념: 콘텐츠에 있는 것 중 숙달도가 가장 낮은 것", () => {
     const n4: ConceptNode = { ...node, id: "m.e5.d", prerequisites: [n2.id, n3.id, "m.e4.none"] };

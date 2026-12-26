@@ -100,9 +100,13 @@ export function testOutProblems(node: ConceptNode): { stage: StageName; problem:
   });
 }
 
-/** 확인 문제와 함께 보일 지문: 그 문제 단계의 안내에 있는 지문 (T451, 지문을 봐야 푸는 문제를 지문 없이 내지 않게) */
-export function testOutPassages(node: ConceptNode, stage: StageName): PassageBlock[] {
-  return (node.stages[stage]?.intro ?? []).filter((b): b is PassageBlock => b.type === "passage");
+/**
+ * 확인 문제와 함께 보일 지문: 그 문제 단계의 안내에 있는 지문 (T451, 지문을 봐야 푸는 문제를 지문 없이 내지 않게).
+ * 문제 글에 이미 그 지문(제목이나 첫 문단)이 들어 있으면 두 번 보이지 않게 뺀다.
+ */
+export function testOutPassages(node: ConceptNode, stage: StageName, prompt = ""): PassageBlock[] {
+  const inPrompt = (b: PassageBlock) => (b.title ? prompt.includes(b.title) : false) || (b.paragraphs[0] ? prompt.includes(b.paragraphs[0].slice(0, 30)) : false);
+  return (node.stages[stage]?.intro ?? []).filter((b): b is PassageBlock => b.type === "passage" && !inPrompt(b));
 }
 
 /** 확인 문제를 낼지: 자동 조정이 켜져 있고, 이 노드를 아직 시작하지 않았을 때 */
