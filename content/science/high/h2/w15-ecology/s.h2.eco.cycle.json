@@ -1,0 +1,1534 @@
+{
+  "id": "s.h2.eco.cycle",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "life",
+  "title": "생태계의 물질 순환과 에너지 흐름",
+  "summary": "탄소는 생산자의 광합성으로 유기물이 되어 먹이 사슬을 따라 이동하고, 호흡·분해·연소로 다시 이산화 탄소가 되어 순환해. 대기의 질소는 질소 고정 세균이 암모늄 이온으로 바꾸고, 질산화 세균이 질산 이온으로 바꾸면 식물이 흡수해 단백질을 만들어. 질산 이온의 일부는 탈질산화 세균이 질소 기체로 되돌려. 에너지는 생산자에서 소비자로 한 방향으로 흐르고, 각 단계에서 호흡으로 열이 빠져나가 상위 단계로 갈수록 줄어들어.",
+  "prerequisites": [
+    "s.h1.eco.flow",
+    "s.h2.bio.atp"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**탄소의 순환**\n\n- 생산자는 **광합성**으로 대기의 CO₂를 유기물로 바꿔.\n- 유기물은 먹이 사슬을 따라 소비자에게 이동해.\n- 생산자·소비자의 **호흡**, 분해자의 **분해**, 화석 연료의 **연소**로 CO₂가 다시 대기로 돌아가.\n- 물질은 생물과 환경 사이를 **순환**하지만, 에너지는 순환하지 않아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "탄소의 순환. 대기 속 CO₂가 광합성으로 생산자에게 가고, 생산자, 소비자, 분해자의 호흡과 분해로 다시 대기로 돌아간다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 20,
+                "w": 140,
+                "h": 50,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 45,
+                "text": "대기 속 CO₂",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 200,
+                "w": 120,
+                "h": 50,
+                "fill": "leaf",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 225,
+                "text": "생산자",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 180,
+                "y": 200,
+                "w": 120,
+                "h": 50,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 225,
+                "text": "소비자",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 340,
+                "y": 200,
+                "w": 120,
+                "h": 50,
+                "fill": "soil",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 225,
+                "text": "분해자",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 50,
+                "x2": 90,
+                "y2": 195,
+                "stroke": "leaf",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 95,
+                "y": 110,
+                "text": "광합성",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 195,
+                "x2": 240,
+                "y2": 75,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 275,
+                "y": 130,
+                "text": "호흡",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 400,
+                "y1": 195,
+                "x2": 310,
+                "y2": 60,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 395,
+                "y": 110,
+                "text": "분해",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 145,
+                "y1": 225,
+                "x2": 175,
+                "y2": 225,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 305,
+                "y1": 225,
+                "x2": 335,
+                "y2": 225,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "탄소는 생물과 환경 사이를 순환한다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "대기의 이산화 탄소를 유기물로 바꾸는 과정은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "광합성",
+              "호흡",
+              "분해"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "생산자가 하는 일"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "cy-carbon"
+            },
+            {
+              "value": 2,
+              "misconception": "cy-carbon"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "죽은 생물의 유기물을 분해해 이산화 탄소로 돌려보내는 생물은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "생산자",
+              "분해자",
+              "1차 소비자"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "곰팡이와 세균"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cy-carbon"
+            },
+            {
+              "value": 2,
+              "misconception": "cy-carbon"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "생산자가 광합성으로 저장한 에너지가 생태계에서 이동하는 모습으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "생물과 환경 사이를 순환한다",
+              "분해자를 거쳐 생산자에게 돌아온다",
+              "한 방향으로 흐르며 열로 빠져나간다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "열로 빠져나간 에너지는 돌아올까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cy-flow"
+            },
+            {
+              "value": 1,
+              "misconception": "cy-flow"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**질소의 순환**: 대부분의 생물은 대기의 질소 기체(N₂)를 바로 쓰지 못해.\n\n- **질소 고정**: 뿌리혹박테리아 같은 질소 고정 세균이 N₂를 암모늄 이온(NH₄⁺)으로 바꿔.\n- **질산화**: 질산화 세균이 NH₄⁺를 질산 이온(NO₃⁻)으로 바꿔.\n- 식물은 NH₄⁺와 NO₃⁻를 흡수해 단백질과 핵산을 만들어(**질소 동화**).\n- **탈질산화**: 탈질산화 세균이 NO₃⁻를 N₂로 되돌려.\n- 분해자는 사체와 배설물 속 질소를 NH₄⁺로 되돌려."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "질소의 순환. 대기 속 N₂가 질소 고정으로 NH₄⁺, 질산화로 NO₃⁻가 되고, 식물과 동물로 들어가며, 탈질산화로 다시 N₂가 된다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 20,
+                "w": 140,
+                "h": 50,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 45,
+                "text": "대기 속 N₂",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 150,
+                "w": 130,
+                "h": 50,
+                "fill": "yellow",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 85,
+                "y": 175,
+                "text": "NH₄⁺",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 330,
+                "y": 150,
+                "w": 130,
+                "h": 50,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 395,
+                "y": 175,
+                "text": "NO₃⁻",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 240,
+                "w": 140,
+                "h": 50,
+                "fill": "leaf",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 265,
+                "text": "식물·동물",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 60,
+                "x2": 100,
+                "y2": 145,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 95,
+                "text": "질소 고정",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 155,
+                "y1": 175,
+                "x2": 325,
+                "y2": 175,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 160,
+                "text": "질산화",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 390,
+                "y1": 145,
+                "x2": 310,
+                "y2": 60,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 95,
+                "text": "탈질산화",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 395,
+                "y1": 205,
+                "x2": 300,
+                "y2": 245,
+                "stroke": "leaf",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 85,
+                "y1": 205,
+                "x2": 180,
+                "y2": 245,
+                "stroke": "leaf",
+                "width": 3,
+                "arrow": "end"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "콩과식물 뿌리에 사는 뿌리혹박테리아가 하는 일은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "질소 고정",
+              "탈질산화",
+              "광합성"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "대기의 N₂를 쓸 수 있게"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "cy-nitro"
+            },
+            {
+              "value": 2,
+              "misconception": "cy-nitro"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "질산 이온을 질소 기체로 되돌리는 과정은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "질산화",
+              "탈질산화",
+              "질소 고정"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "대기로 돌아가는 과정"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cy-nitro"
+            },
+            {
+              "value": 2,
+              "misconception": "cy-nitro"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "콩을 심었던 밭에 다음 해 다른 작물을 심으면 잘 자라는 까닭을 질소 순환으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "뿌리혹박테리아가 질소를 고정한다고 썼나요?",
+              "토양에 질소 화합물이 늘어난다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 영양 단계별 에너지양** (어떤 생태계, 상댓값)\n\n에너지 효율(%) = 현재 영양 단계의 에너지양 ÷ 전 영양 단계의 에너지양 × 100"
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "영양 단계별 에너지양",
+            "headers": [
+              "영양 단계",
+              "에너지양"
+            ],
+            "rows": [
+              [
+                "생산자",
+                "1000"
+              ],
+              [
+                "1차 소비자",
+                "100"
+              ],
+              [
+                "2차 소비자",
+                "15"
+              ],
+              [
+                "3차 소비자",
+                "3"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "에너지 피라미드. 아래부터 생산자, 1차, 2차, 3차 소비자로 갈수록 막대가 좁아진다.",
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 25,
+                "text": "단계별 에너지양 (상댓값)",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 155.0,
+                "y": 50,
+                "w": 170,
+                "h": 50,
+                "fill": "pink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 75,
+                "text": "3차 소비자 1",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 125.0,
+                "y": 108,
+                "w": 230,
+                "h": 50,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 133,
+                "text": "2차 소비자 10",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 90.0,
+                "y": 166,
+                "w": 300,
+                "h": 50,
+                "fill": "yellow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 191,
+                "text": "1차 소비자 100",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 40.0,
+                "y": 224,
+                "w": 400,
+                "h": 50,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 249,
+                "text": "생산자 1000",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "표에서 1차 소비자의 에너지 효율은 몇 %일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "1차 소비자 ÷ 생산자 × 100"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1000,
+              "misconception": "cy-eff"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표에서 2차 소비자의 에너지 효율은 몇 %일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "2차 소비자 ÷ 1차 소비자 × 100"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1.5,
+              "misconception": "cy-eff"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "표에서 영양 단계가 올라갈수록 에너지 효율의 변화는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "계속 작아진다",
+              "변하지 않는다",
+              "대체로 커진다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "10%, 15%, 3차는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cy-eff"
+            },
+            {
+              "value": 1,
+              "misconception": "cy-eff"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 에너지가 줄어드는 까닭**: 각 영양 단계의 생물은 얻은 에너지의 많은 부분을 **호흡**으로 써서 열로 내보내고, 일부는 먹히지 않은 채 죽어 분해자에게 가. 그래서 다음 단계로 전달되는 에너지는 일부뿐이야. 이 때문에 먹이 사슬은 보통 4~5단계를 넘기 어려워."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "에너지 흐름. 빛이 생산자로 들어가고 1차, 2차 소비자로 이어지며, 각 단계에서 아래로 열이 빠져나간다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 30,
+                "y": 110,
+                "w": 110,
+                "h": 70,
+                "fill": "leaf",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 85,
+                "y": 145,
+                "text": "생산자",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 185,
+                "y": 110,
+                "w": 110,
+                "h": 70,
+                "fill": "yellow",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 145,
+                "text": "1차 소비자",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 340,
+                "y": 110,
+                "w": 110,
+                "h": 70,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 395,
+                "y": 145,
+                "text": "2차 소비자",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 145,
+                "y1": 145,
+                "x2": 180,
+                "y2": 145,
+                "stroke": "ink",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 145,
+                "x2": 335,
+                "y2": 145,
+                "stroke": "ink",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 85,
+                "y1": 185,
+                "x2": 85,
+                "y2": 240,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 185,
+                "x2": 240,
+                "y2": 240,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 395,
+                "y1": 185,
+                "x2": 395,
+                "y2": 240,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "각 단계에서 호흡으로 열이 빠져나간다",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 20,
+                "y1": 60,
+                "x2": 60,
+                "y2": 105,
+                "stroke": "yellow",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 40,
+                "y": 45,
+                "text": "빛",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "생산자의 에너지가 2000이고 1차 소비자로 10%가 전달된다면 1차 소비자의 에너지는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 200
+          },
+          "hints": [
+            "2000의 10%"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20000,
+              "misconception": "cy-eff"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "1차 소비자의 에너지가 400, 2차 소비자의 에너지가 60이야. 2차 소비자의 에너지 효율은 몇 %일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "현재 ÷ 전 단계 × 100"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6.67,
+              "misconception": "cy-eff"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "같은 양의 곡식으로 더 많은 사람이 먹을 수 있는 방법은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "곡식을 사람이 직접 먹는다",
+              "곡식으로 소를 길러 고기를 먹는다",
+              "곡식으로 소를 기르고 그 소로 다른 동물을 기른다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "영양 단계가 낮을수록"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "cy-flow"
+            },
+            {
+              "value": 2,
+              "misconception": "cy-flow"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "화석 연료를 많이 태우면 늘어나는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "대기 속 질소 기체",
+              "대기 속 이산화 탄소",
+              "토양 속 질산 이온"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "연소로 돌아가는 물질"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cy-carbon"
+            },
+            {
+              "value": 2,
+              "misconception": "cy-carbon"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "토양에 질산화 세균이 없어지면 직접 줄어드는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "질소 기체",
+              "이산화 탄소",
+              "질산 이온"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "질산화 세균이 만드는 것"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cy-nitro"
+            },
+            {
+              "value": 1,
+              "misconception": "cy-nitro"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "탄소 원자 하나가 대기 → 나무 → 토끼 → 대기로 돌아가는 여행 이야기를 만화로 그려 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "광합성, 섭취, 호흡이나 분해를 담았나요?",
+              "다시 대기로 돌아오는 장면이 있나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "학교 화단에서 질소 순환을 관찰할 수 있는 방법을 계획해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "관찰할 생물이나 측정 값을 정했나요?",
+              "질소 순환의 단계와 연결했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 에너지 효율은 영양 단계와 생태계에 따라 달라. 보통 10% 안팎이라고 말하지만, 체온을 유지하는 데 에너지를 많이 쓰는 정온 동물은 효율이 낮고 변온 동물은 상대적으로 높은 편이야. 그래서 같은 먹이를 먹어도 소비자의 몸으로 남는 에너지는 동물마다 달라."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "에너지 흐름. 각 영양 단계에서 열이 빠져나간다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 30,
+                "y": 110,
+                "w": 110,
+                "h": 70,
+                "fill": "leaf",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 85,
+                "y": 145,
+                "text": "생산자",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 185,
+                "y": 110,
+                "w": 110,
+                "h": 70,
+                "fill": "yellow",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 145,
+                "text": "1차 소비자",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 340,
+                "y": 110,
+                "w": 110,
+                "h": 70,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 395,
+                "y": 145,
+                "text": "2차 소비자",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 145,
+                "y1": 145,
+                "x2": 180,
+                "y2": 145,
+                "stroke": "ink",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 145,
+                "x2": 335,
+                "y2": 145,
+                "stroke": "ink",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 85,
+                "y1": 185,
+                "x2": 85,
+                "y2": 240,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 185,
+                "x2": 240,
+                "y2": 240,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 395,
+                "y1": 185,
+                "x2": 395,
+                "y2": 240,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "각 단계에서 호흡으로 열이 빠져나간다",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 20,
+                "y1": 60,
+                "x2": 60,
+                "y2": 105,
+                "stroke": "yellow",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 40,
+                "y": 45,
+                "text": "빛",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "같은 양의 먹이를 먹었을 때 몸으로 남는 에너지가 더 많을 것으로 예상되는 동물은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "체온이 바뀌는 개구리",
+              "체온이 일정한 쥐",
+              "둘이 같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "호흡으로 열을 많이 쓰는 쪽"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "cy-eff"
+            },
+            {
+              "value": 2,
+              "misconception": "cy-eff"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "생산자 5000에서 1차 소비자로 10%, 2차 소비자로 다시 20%가 전달된다면 2차 소비자의 에너지는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 100
+          },
+          "hints": [
+            "1차 소비자를 먼저 구해.",
+            "그 값의 20%"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1500,
+              "misconception": "cy-eff"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "콩밭이 땅을 기름지게 하는 까닭",
+      "md": "옛날 농부들은 콩을 심었던 밭에 이듬해 다른 곡식을 심으면 잘 자란다는 것을 경험으로 알았어. 콩 뿌리의 혹에 사는 세균이 공기 중 질소를 붙잡아 땅에 질소 화합물을 남기기 때문이야. 그래서 콩과 곡식을 번갈아 심는 돌려짓기를 했어.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "토양 미생물 연구원",
+      "md": "토양 미생물 연구원은 흙 속에 사는 세균과 곰팡이가 질소와 탄소를 어떻게 순환시키는지 연구해. 비료를 덜 쓰고도 작물이 잘 자라도록 질소 고정 세균을 이용하는 방법을 찾기도 해.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "cy-carbon",
+      "description": "탄소 순환의 과정과 생물의 역할을 혼동함",
+      "hint": "탄소가 이동하는 화살표마다 과정 이름을 쓰게 한다."
+    },
+    {
+      "id": "cy-nitro",
+      "description": "질소 고정, 질산화, 탈질산화를 혼동함",
+      "hint": "N₂, NH₄⁺, NO₃⁻ 사이의 화살표에 과정 이름을 쓰게 한다."
+    },
+    {
+      "id": "cy-flow",
+      "description": "에너지도 물질처럼 순환한다고 생각함",
+      "hint": "에너지 흐름 그림에서 열로 빠져나가는 화살표를 찾게 한다."
+    },
+    {
+      "id": "cy-eff",
+      "description": "에너지 효율을 잘못된 기준으로 계산함",
+      "hint": "현재 단계 ÷ 전 단계 × 100 식에 값을 넣게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **순환과 흐름 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "생물이 호흡으로 내보내는 탄소 화합물은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "질산 이온",
+                "이산화 탄소",
+                "포도당"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "호흡으로 나오는 기체",
+              "탄소가 들어 있다",
+              "대기로 돌아간다"
+            ],
+            "solution": "**이산화 탄소**야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "암모늄 이온을 질산 이온으로 바꾸는 과정은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "질소 고정",
+                "탈질산화",
+                "질산화"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "NH₄⁺ → NO₃⁻",
+              "질산화 세균이 한다",
+              "과정 이름은?"
+            ],
+            "solution": "**질산화**야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "생산자 3000에서 1차 소비자로 10%가 전달되면 1차 소비자의 에너지는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 300
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "3000의 10%",
+              "곱해서 100으로 나눠.",
+              "단위 없이 써."
+            ],
+            "solution": "**300**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **에너지 효율**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "1차 소비자 250, 2차 소비자 50이야. 2차 소비자의 에너지 효율은 몇 %일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "현재 ÷ 전 단계 × 100",
+              "50 ÷ 250",
+              "백분율로"
+            ],
+            "solution": "**20**%야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "식물이 흡수한 질소로 만드는 물질은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "단백질",
+                "녹말",
+                "지방"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "질소가 들어 있는 물질",
+              "단백질과 핵산",
+              "탄수화물에는 질소가 없다"
+            ],
+            "solution": "**단백질**이야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "먹이 사슬이 끝없이 길어질 수 없는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "물질이 생물과 환경 사이를 순환하지 않아서",
+                "단계마다 에너지가 열로 빠져나가 줄어들어서",
+                "상위 단계로 갈수록 생산자가 에너지를 늘려서"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "단계마다 에너지가 줄어든다",
+              "줄어드는 까닭은 호흡",
+              "끝없이 이어질 수 있을까?"
+            ],
+            "solution": "**단계마다 에너지가 열로 빠져나가 줄어들기** 때문이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **순환 해석**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "생산자 8000에서 1차 소비자로 10%, 2차 소비자로 다시 15%가 전달된다면 2차 소비자의 에너지는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 120
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "1차 소비자를 먼저",
+              "8000의 10% = 800",
+              "그 값의 15%"
+            ],
+            "solution": "800 × 0.15 = **120**이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "물에 잠겨 산소가 부족한 논흙에서 활발해지는 과정은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "질산화",
+                "광합성",
+                "탈질산화"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "산소가 부족하다",
+              "질산 이온을 N₂로 바꾸는 세균",
+              "어떤 과정이 늘까?"
+            ],
+            "solution": "**탈질산화**야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "숲의 나무를 모두 베어 내면 대기 속 이산화 탄소가 늘어날 수 있는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "광합성으로 흡수되는 양이 줄어서",
+                "토양의 질소 고정이 크게 늘어서",
+                "숲의 분해자가 모두 사라져서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "나무가 하던 일",
+              "CO₂를 흡수하던 광합성",
+              "흡수가 줄면?"
+            ],
+            "solution": "**광합성으로 흡수되는 양이 줄어서**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
