@@ -108,7 +108,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h2.speech.self/g3-2": [
     "내 감정을 나-전달법으로 말한다",
-    "친구의 이야기를 끝까지 듣고 마음을 헤아린다",
+    "친구의 대답을 끝까지 듣고 마음을 헤아린다",
     "서로 바라는 것을 맞춰 해결 방법을 정한다"
   ],
   "k.h2.speech.self/g3-3": [
@@ -122,7 +122,8 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h2.speech.present/c3": [
     "휴지",
-    "쉼"
+    "쉼",
+    "멈춤"
   ],
   "k.h2.speech.present/p1": [
     [
@@ -134,7 +135,7 @@ const EXPECTED: Record<string, unknown> = {
       "준언어적 표현"
     ],
     [
-      "[다] '교실 천장보다 높다'는 비유",
+      "[다] '교실 천장보다 높다'는 비교",
       "언어적 표현"
     ]
   ],
@@ -338,11 +339,11 @@ const EXPECTED: Record<string, unknown> = {
   "k.h2.speech.theme/p2": [
     [
       "다은",
-      "호감"
+      "소통하는 태도와 자신감"
     ],
     [
       "시우",
-      "신뢰성"
+      "공약의 근거와 실현 가능성"
     ]
   ],
   "k.h2.speech.theme/r1": [
@@ -361,7 +362,8 @@ const EXPECTED: Record<string, unknown> = {
     "인성적 설득"
   ],
   "k.h2.ut.speech/r1-04": [
-    "성량"
+    "성량",
+    "음량"
   ],
   "k.h2.ut.speech/r1-05": [
     "나-전달법"
@@ -375,7 +377,10 @@ const EXPECTED: Record<string, unknown> = {
   "k.h2.ut.speech/r1-08": [
     "감성",
     "감성적",
-    "감성적 설득"
+    "감성적 설득",
+    "정서",
+    "정서적",
+    "정서적 설득"
   ],
   "k.h2.ut.speech/r1-09": [
     "청중을 보는 시선",
@@ -389,8 +394,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h2.ut.speech/r1-12": [
     "상대의 행동이나 상황",
-    "나에게 준 영향",
-    "나의 감정",
+    "그 때문에 생긴 나의 감정과 영향",
     "나의 바람"
   ],
   "k.h2.ut.speech/r1-13": [
@@ -483,7 +487,7 @@ const EXPECTED: Record<string, unknown> = {
     "듣는 청중이 따라가기 쉬워서"
   ],
   "k.h2.ut.speech/r2-11": [
-    "과정 공신력"
+    "최종 공신력"
   ],
   "k.h2.ut.speech/r2-12": [
     "청중과 장소를 분석한다",
@@ -535,7 +539,7 @@ const EXPECTED: Record<string, unknown> = {
     "\"그런 생각은 처음 들어 봐서 신기하다.\""
   ],
   "k.h2.ut.speech/r2-23": [
-    "청중이 느끼는 공신력과 전달 방식"
+    "청중이 느끼는 공신력과 전달 방식이 달라서"
   ],
   "k.h2.ut.speech/r2-24": [
     "\"핵심 수치 앞에서 쉬어서 귀에 쏙 들어왔어.\"",
@@ -565,7 +569,10 @@ const EXPECTED: Record<string, unknown> = {
   "k.h2.ut.speech/r3-07": [
     "이성",
     "이성적",
-    "이성적 설득"
+    "이성적 설득",
+    "논리",
+    "논리적",
+    "논리적 설득"
   ],
   "k.h2.ut.speech/r3-08": [
     "이번 행사를 여는 까닭은"
@@ -596,7 +603,7 @@ const EXPECTED: Record<string, unknown> = {
     "청중의 관심이 떨어졌다는 비언어 신호"
   ],
   "k.h2.ut.speech/r3-16": [
-    "단체 대화방에 친구의 비밀을 올린다",
+    "단체 대화방에 내 고민을 모두가 보게 자세히 올린다",
     "처음 만난 모둠원에게 가정사를 길게 말한다"
   ],
   "k.h2.ut.speech/r3-17": [
@@ -620,10 +627,10 @@ const EXPECTED: Record<string, unknown> = {
     "반대자를 낙인찍어 토론을 막는다"
   ],
   "k.h2.ut.speech/r3-20": [
-    "\"네가 늦어서 걱정했어. 다음엔 미리 연락 줄래?\""
+    "\"자료가 안 와서 준비가 막혀 걱정돼. 오늘 줄래?\""
   ],
   "k.h2.ut.speech/r3-21": [
-    "나이 말고 근거로 따져 달라고 한다"
+    "신분 말고 근거로 따져 달라고 한다"
   ],
   "k.h2.ut.speech/r3-22": [
     "어린이에게 동화를 읽어 줄 때 목소리를 다양하게 바꾼다",
