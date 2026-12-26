@@ -64,7 +64,8 @@ const EXPECTED: Record<string, unknown> = {
   "k.h2.revise.evaluate/a5": [
     "선택",
     "낱말 선택",
-    "어휘 선택"
+    "어휘 선택",
+    "단어 선택"
   ],
   "k.h2.revise.evaluate/d1": [
     "여러 관점의 글을 견주어 읽는다"
@@ -108,7 +109,7 @@ const EXPECTED: Record<string, unknown> = {
     "남자다움을 한 가지 모습으로 정해 놓은 생각"
   ],
   "k.h2.revise.evaluate/g3-2": [
-    "자연은 개발해야 가치가 생긴다고 보는 관점이다"
+    "자연을 개발해 이용할 대상으로 보는 관점이다"
   ],
   "k.h2.revise.evaluate/g3-3": [
     "글의 주장과 근거를 파악한다",
@@ -224,7 +225,7 @@ const EXPECTED: Record<string, unknown> = {
     "시장의 문제를 밝히고 해결 방안을 제시한다"
   ],
   "k.h2.revise.strategy/g3-2": [
-    "두 대상과 견줄 기준을 소개한다",
+    "두 대상을 견줄 기준을 소개한다",
     "두 대상의 공통점을 밝힌다",
     "공통점에 이어 차이점을 밝힌다"
   ],
@@ -241,7 +242,8 @@ const EXPECTED: Record<string, unknown> = {
     "군더더기",
     "중복",
     "중복 표현",
-    "겹말"
+    "겹말",
+    "의미 중복"
   ],
   "k.h2.revise.revise/p1": [
     [
@@ -368,7 +370,7 @@ const EXPECTED: Record<string, unknown> = {
     ]
   ],
   "k.h2.revise.theme/r1": [
-    "반대하는 쪽은 실명이 드러나면 보복이 두려워 정당한 비판이나 소수 의견을 말하기 어려워진다고 본다. 개인 정보가 새어 나갈 위험도 걱정한다. 우리나라에서도 비슷한 제도가 시행되다가 표현의 자유를 지나치게 막는다는 판단으로 없어진 적이 있다."
+    "반대하는 쪽은 실명이 드러나면 보복이 두려워 정당한 비판이나 소수 의견을 말하기 어려워진다고 본다. 개인 정보가 새어 나갈 위험도 걱정한다."
   ],
   "k.h2.revise.theme/r2": [
     "신고 제도 강화 같은 다른 방안도 있다"
@@ -424,7 +426,7 @@ const EXPECTED: Record<string, unknown> = {
     "쉬운 비유와 친근한 예"
   ],
   "k.h2.ut.revise/r1-16": [
-    "피해를 본 주민의 관점이 빠지지 않았는가"
+    "불편을 겪은 주민의 관점은 빠지지 않았는가"
   ],
   "k.h2.ut.revise/r1-17": [
     "공간 순서"
@@ -462,7 +464,7 @@ const EXPECTED: Record<string, unknown> = {
   "k.h2.ut.revise/r1-24": [
     "첫 문장은 주어와 서술어가 호응하지 않는다",
     "셋째 문장은 주제와 상관없어 삭제한다",
-    "'미리 예약'은 뜻이 겹친다"
+    "'다시 재활용'은 뜻이 겹친다"
   ],
   "k.h2.ut.revise/r1-25": [
     "남의 글을 따지던 기준으로 내 글도 점검한다"
@@ -543,7 +545,7 @@ const EXPECTED: Record<string, unknown> = {
     "재미있는 일화와 쉬운 비유"
   ],
   "k.h2.ut.revise/r2-21": [
-    "여성을 수동적으로 그리는 이념이 깔렸다"
+    "여성을 수동적으로 그렸다고 볼 수 있다"
   ],
   "k.h2.ut.revise/r2-22": [
     "필자는 누구의 입장에서 쓰는가?",
@@ -605,7 +607,8 @@ const EXPECTED: Record<string, unknown> = {
     "두 가지 비교로 읽힐 수 있어서"
   ],
   "k.h2.ut.revise/r3-14": [
-    "첨가"
+    "첨가",
+    "추가"
   ],
   "k.h2.ut.revise/r3-15": [
     "시간 순서"
