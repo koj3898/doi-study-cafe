@@ -247,3 +247,12 @@
 | 2 | s.h2.quantum.band | 에너지띠와 고체의 전기 전도 | 1, s.h2.elec.power | 12물리03-05 |
 | 3 | s.h2.quantum.semi | 반도체 소자의 원리 (올림피아드 4층) | 2, s.h2.light.photon | 12물리03-05 |
 | 4 | s.h2.quantum.relativity | 특수 상대성 이론 | 3, s.h2.mech.newton | 12물리03-06 |
+
+### 고2 7단원 몰과 화학 반응식 (T359)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h2.mole.chem | 화학의 발전과 우리 생활 | s.h2.quantum.relativity, s.h1.bonding.unit | 12화학01-01 |
+| 2 | s.h2.mole.mole | 몰과 아보가드로수 | 1, s.m2.matter.molecule | 12화학01-02 |
+| 3 | s.h2.mole.equation | 화학 반응식 | 2, s.m3.react.equation | 12화학01-03 |
+| 4 | s.h2.mole.stoich | 화학 반응의 양적 관계 (올림피아드 4층) | 3, s.m3.react.law | 12화학01-03 |
