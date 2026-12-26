@@ -121,7 +121,7 @@ const key: Record<string, string[] | string[][]> = {
   "s.h2.organ.urine/a5": ["혈당이 너무 높아 세뇨관이 다 재흡수하지 못했다"],
   "s.h2.organ.urine/d2": ["여과는 되지만 재흡수도 분비도 되지 않는다"],
   "s.h2.organ.urine/g1-1": ["사구체"],
-  "s.h2.organ.urine/g1-2": ["방광"],
+  "s.h2.organ.urine/g1-2": ["오줌관"],
   "s.h2.organ.urine/g2-2": ["양이 늘고 묽어진다"],
   "s.h2.organ.urine/g2-3": ["사구체"],
   "s.h2.organ.urine/g3-2": ["여과되는 양이 줄어 노폐물이 혈액에 쌓인다"],
