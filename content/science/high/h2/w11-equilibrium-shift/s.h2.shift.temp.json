@@ -1,0 +1,1325 @@
+{
+  "id": "s.h2.shift.temp",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "matter",
+  "title": "온도 변화와 평형 이동",
+  "summary": "온도를 높이면 열을 흡수하는 흡열 반응 쪽으로, 온도를 낮추면 열을 내놓는 발열 반응 쪽으로 평형이 이동해. 농도나 압력과 달리 온도가 변하면 평형 상수 K 자체가 변해서, 정반응이 발열이면 온도를 높일 때 K가 작아지고, 정반응이 흡열이면 K가 커져. 촉매는 정반응과 역반응을 똑같이 빠르게 할 뿐 평형을 이동시키지 않아.",
+  "prerequisites": [
+    "s.h2.shift.pressure",
+    "s.m3.react.energy"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**온도와 평형 이동**: 온도를 바꾸는 것은 열을 주거나 빼앗는 것과 같아.\n\n- 온도를 **높이면** → 열을 흡수하는 **흡열 반응** 쪽으로 이동\n- 온도를 **낮추면** → 열을 내놓는 **발열 반응** 쪽으로 이동\n\n정반응이 발열이면 역반응은 흡열이야. 예를 들어 N₂ + 3H₂ ⇌ 2NH₃는 정반응이 발열이라 온도를 높이면 역반응 쪽으로 이동해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "물에 담근 N₂O₄ 플라스크. 뜨거운 물에서는 갈색이 진해지고, 얼음물에서는 갈색이 옅어진다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 120,
+                "y": 120,
+                "w": 240,
+                "h": 130,
+                "fill": "heat",
+                "stroke": "ink",
+                "rx": 10,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 140,
+                "r": 50,
+                "fill": "brown",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 225,
+                "y": 60,
+                "w": 30,
+                "h": 40,
+                "fill": "brown",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 280,
+                "text": "뜨거운 물: 갈색이 진해짐",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 120,
+                "y": 120,
+                "w": 240,
+                "h": 130,
+                "fill": "ice",
+                "stroke": "ink",
+                "rx": 10,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 140,
+                "r": 50,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 225,
+                "y": 60,
+                "w": 30,
+                "h": 40,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 280,
+                "text": "얼음물: 갈색이 옅어짐",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "뜨거운 물",
+              "얼음물"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "정반응이 발열인 평형에서 온도를 높이면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "역반응 쪽으로 이동한다",
+              "정반응 쪽으로 이동한다",
+              "이동하지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "흡열 쪽은?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "th-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "th-dir"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "온도가 변하면 평형 상수는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "변하지 않는다",
+              "변한다",
+              "언제나 0이 된다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "K를 바꾸는 유일한 조건"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "th-k"
+            },
+            {
+              "value": 2,
+              "misconception": "th-k"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "평형 상태의 반응에 촉매를 넣으면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "정반응 쪽으로 이동해 생성물이 늘어난다",
+              "평형 상수가 커져 생성물이 늘어난다",
+              "평형은 이동하지 않고 평형에 빨리 도달한다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "촉매는 두 반응을 모두 빠르게 한다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "th-cat"
+            },
+            {
+              "value": 1,
+              "misconception": "th-cat"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**온도와 평형 상수**: 온도가 변하면 K 자체가 바뀌어.\n\n- 정반응이 **발열**: 온도↑ → K↓\n- 정반응이 **흡열**: 온도↑ → K↑\n\nN₂O₄ ⇌ 2NO₂는 정반응이 흡열이야. 뜨거운 물에 넣으면 K가 커져 NO₂가 늘고 갈색이 진해지고, 얼음물에 넣으면 갈색이 옅어져."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "온도에 따른 K 그래프. 빨간 곡선(정반응이 발열)은 온도가 오를수록 내려가고, 파란 곡선(정반응이 흡열)은 올라간다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 60,
+                "y2": 40,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 285,
+                "text": "온도",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 30,
+                "text": "K",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "path",
+                "d": "M 70 60 Q 200 200 430 230",
+                "fill": "none",
+                "stroke": "heat",
+                "width": 4
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 205,
+                "text": "정반응이 발열",
+                "size": 19
+              },
+              {
+                "kind": "path",
+                "d": "M 70 235 Q 250 200 430 70",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 4
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 60,
+                "text": "정반응이 흡열",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "정반응이 발열인 A(무색) ⇌ B(파란색) 평형 용기를 얼음물에 넣으면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "정반응 쪽으로 이동해 파란색이 진해진다",
+              "역반응 쪽으로 이동해 파란색이 옅어진다",
+              "온도와 상관없이 색이 변하지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "온도를 낮추면 발열 쪽"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "th-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "th-k"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "정반응이 발열인 반응의 온도를 높이면 평형 상수는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "커진다",
+              "작아진다",
+              "변하지 않는다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "역반응 쪽으로 이동하면 생성물이?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "th-k"
+            },
+            {
+              "value": 2,
+              "misconception": "th-k"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "농도·압력 변화와 온도 변화가 평형 상수에 주는 영향이 어떻게 다른지 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "농도·압력은 Q를 바꾸고 K는 그대로라고 썼나요?",
+              "온도는 K 자체를 바꾼다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 온도에 따른 평형 상수**: 어떤 반응 A ⇌ B의 평형 상수를 온도를 바꾸며 측정했어."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "온도별 평형 상수",
+            "headers": [
+              "온도 (°C)",
+              "K"
+            ],
+            "rows": [
+              [
+                "25",
+                "10"
+              ],
+              [
+                "50",
+                "4"
+              ],
+              [
+                "100",
+                "1"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "온도별 K 막대그래프. 25 °C 10, 50 °C 4, 100 °C 1로 온도가 오를수록 막대가 낮아진다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 25,
+                "text": "온도별 K",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 100,
+                "y": 70,
+                "w": 60,
+                "h": 180,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 58,
+                "text": "10",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 275,
+                "text": "25 °C",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 210,
+                "y": 178,
+                "w": 60,
+                "h": 72,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 166,
+                "text": "4",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 275,
+                "text": "50 °C",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 320,
+                "y": 232,
+                "w": 60,
+                "h": 18,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 220,
+                "text": "1",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 275,
+                "text": "100 °C",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표의 반응에서 정반응은 발열과 흡열 가운데 무엇일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "흡열",
+              "알 수 없다",
+              "발열"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "온도가 오를 때 K가 어떻게 되는지 보자."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "th-k"
+            },
+            {
+              "value": 1,
+              "misconception": "th-k"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표에서 50 °C일 때 평형 [A] = 0.2 mol/L이면 [B]는 몇 mol/L일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.8
+          },
+          "hints": [
+            "50 °C의 K를 찾아.",
+            "[B] = K × [A]"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.05,
+              "misconception": "th-k"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "표의 반응에서 온도를 25 °C에서 100 °C로 높이면 평형에서 B의 비율은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "작아진다",
+              "커진다",
+              "변하지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "K가 10에서 1로"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "th-k"
+            },
+            {
+              "value": 2,
+              "misconception": "th-k"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 색으로 온도를 알려 주는 종이**: 염화 코발트 종이 속 평형 '분홍색 화합물 ⇌ 파란색 화합물 + 물'은 정반응이 흡열이야. 그래서 가열하면 파란색, 식히면 분홍색이 돼. 이처럼 평형 이동은 온도와 습도를 알려 주는 지시약에 쓰여."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "염화 코발트 종이. 가열하면 파란색, 식히면 분홍색이 된다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 70,
+                "w": 200,
+                "h": 150,
+                "fill": "blue",
+                "stroke": "ink",
+                "rx": 12,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 145,
+                "text": "염화 코발트 종이",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 260,
+                "text": "가열: 파란색",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 70,
+                "w": 200,
+                "h": 150,
+                "fill": "pink",
+                "stroke": "ink",
+                "rx": 12,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 145,
+                "text": "염화 코발트 종이",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 260,
+                "text": "식힘: 분홍색",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "가열",
+              "식힘"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "정반응이 발열인 '노란색 ⇌ 빨간색' 평형의 지시약을 가열하면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "빨간색이 진해진다",
+              "노란색이 진해진다",
+              "색이 변하지 않는다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "온도를 높이면 흡열 쪽"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "th-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "th-dir"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "정반응이 발열인 암모니아 합성에서 공장이 온도를 아주 낮게 하지 않는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "온도가 낮으면 평형 상수가 작아져서",
+              "온도가 낮으면 역반응 쪽으로 이동해서",
+              "온도가 너무 낮으면 반응 속도가 너무 느려서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "낮은 온도는 평형에는 유리하지만?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "th-k"
+            },
+            {
+              "value": 1,
+              "misconception": "th-dir"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "정반응이 흡열인 반응의 온도를 높이면 평형 상수와 생성물의 양은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "K가 커지고 생성물이 늘어난다",
+              "K가 작아지고 생성물이 줄어든다",
+              "K는 그대로이고 생성물만 늘어난다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "흡열 쪽으로 이동"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "th-k"
+            },
+            {
+              "value": 2,
+              "misconception": "th-k"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "25 °C에서 K = 10인 A ⇌ B 반응에서 1 L 용기에 A 1.1 mol만 넣으면 평형에서 B는 몇 mol일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "평형에서 B는 A의 10배",
+            "A + B = 1.1 mol"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.1,
+              "misconception": "th-k"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "다음 가운데 평형 상수를 바꾸는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "반응물을 더 넣는다",
+              "온도를 높인다",
+              "부피를 줄여 압력을 높인다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "K를 바꾸는 조건"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "th-k"
+            },
+            {
+              "value": 2,
+              "misconception": "th-k"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "평형 이동으로 색이 변하는 물질을 이용해 냉장고나 택배 상자의 온도를 알려 주는 표시 스티커를 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "정반응이 발열인지 흡열인지 정했나요?",
+              "온도에 따라 어떤 색이 될지 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "온도, 압력, 농도, 촉매가 평형에 주는 영향을 한눈에 보는 표나 그림 카드를 만들어 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "네 조건을 모두 담았나요?",
+              "K가 변하는지 여부를 표시했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 촉매는 반응이 일어나는 데 필요한 에너지를 낮춰 정반응과 역반응을 **똑같이** 빠르게 해. 그래서 평형 상태의 농도나 K는 바뀌지 않고, 평형에 이르는 시간만 짧아져."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "에너지 그래프. 검은 곡선(촉매 없음)보다 파란 곡선(촉매 있음)의 언덕이 낮고, '정반응·역반응 모두 빨라짐'이라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 60,
+                "y2": 40,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 285,
+                "text": "반응 진행",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 30,
+                "text": "에너지",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "path",
+                "d": "M 70 190 Q 240 -10 410 220",
+                "fill": "none",
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "path",
+                "d": "M 70 190 Q 240 110 410 220",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 4
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 70,
+                "text": "촉매 없음",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 175,
+                "text": "촉매 있음",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 230,
+                "text": "정반응·역반응 모두 빨라짐",
+                "size": 19,
+                "anchor": "start"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "촉매를 넣은 용기와 넣지 않은 용기에서 같은 반응을 시작했어. 평형에 이를 때까지의 시간과 평형 농도를 비교하면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "시간은 같고 평형 농도는 촉매 쪽이 크다",
+              "시간은 촉매 쪽이 짧고 생성물 농도도 촉매 쪽이 크다",
+              "시간은 촉매 쪽이 짧고 평형 농도는 같다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "두 반응이 똑같이 빨라진다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "th-cat"
+            },
+            {
+              "value": 1,
+              "misconception": "th-cat"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "평형을 이동시키지 못하는데도 공장에서 촉매를 쓰는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "평형에 더 빨리 도달해 같은 시간에 더 많이 만들 수 있어서",
+              "평형 상수를 크게 만들어 평형에서 생성물이 늘어나서",
+              "역반응만 느리게 해서 평형에서 생성물이 늘어나서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "시간을 생각해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "th-cat"
+            },
+            {
+              "value": 2,
+              "misconception": "th-cat"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "더운 날 탄산음료의 김이 더 빨리 빠지는 까닭",
+      "md": "이산화 탄소가 물에 녹는 과정은 열을 내놓는 쪽이야. 그래서 온도가 높아지면 녹아 있던 이산화 탄소가 빠져나가는 쪽으로 평형이 이동해. 미지근한 탄산음료가 차가운 것보다 김이 빨리 빠지고 거품이 많이 나는 것도 이 때문이야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "촉매 연구원",
+      "md": "촉매 연구원은 반응을 빠르게 해 주는 새 물질을 찾고 개발해. 촉매는 평형을 이동시키지 않지만 평형에 빨리 이르게 해서, 낮은 온도에서도 충분히 빠르게 반응하게 만들면 에너지를 아낄 수 있고, 정반응이 발열인 반응이라면 낮은 온도를 쓸 수 있어 평형에서 생성물도 더 많아져.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "th-dir",
+      "description": "온도 변화에 따른 이동 방향을 반대로 판단함",
+      "hint": "정반응·역반응이 각각 발열인지 흡열인지 먼저 표시하게 한다."
+    },
+    {
+      "id": "th-k",
+      "description": "온도가 변해도 평형 상수가 그대로라고 생각하거나 K의 증감을 반대로 판단함",
+      "hint": "온도별 K 자료에서 증감과 반응열의 관계를 표로 정리하게 한다."
+    },
+    {
+      "id": "th-cat",
+      "description": "촉매가 평형을 이동시키거나 K를 바꾼다고 생각함",
+      "hint": "촉매 있을 때와 없을 때의 농도-시간 그래프를 비교하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **온도 변화의 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "온도를 낮추면 평형은 어느 쪽으로 이동할까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "흡열 반응 쪽",
+                "발열 반응 쪽",
+                "이동하지 않는다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "온도를 낮추면 계가 열을 채우려 한다",
+              "열을 내놓는 쪽과 흡수하는 쪽 가운데 어느 쪽?",
+              "반응열의 이름을 떠올려 봐."
+            ],
+            "solution": "**발열 반응 쪽**이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "정반응이 흡열인 반응의 온도를 높이면 K는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "작아진다",
+                "변하지 않는다",
+                "커진다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "온도를 높이면 흡열 쪽",
+              "정반응이 흡열이면 정반응 쪽",
+              "생성물이 늘면 K는?"
+            ],
+            "solution": "**커져.**"
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "평형 상태에 촉매를 넣었을 때 변하는 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "평형에 이르는 시간",
+                "평형 상수",
+                "평형 농도"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "촉매는 두 반응을 똑같이 빠르게",
+              "K와 평형 농도는 그대로",
+              "촉매가 있으면 무엇이 빨라질까?"
+            ],
+            "solution": "**평형에 이르는 시간**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **온도 변화 해석**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "2SO₂ + O₂ ⇌ 2SO₃의 정반응이 발열일 때 온도를 높이면 SO₃의 양은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "늘어난다",
+                "줄어든다",
+                "변하지 않는다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "온도를 높이면 흡열 쪽",
+              "정반응이 발열이면 역반응이 흡열",
+              "역반응에서 SO₃는?"
+            ],
+            "solution": "SO₃가 **줄어들어.**"
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "어떤 반응 A ⇌ B의 K가 100 °C에서 1이야. 이 온도에서 평형 [A] = 0.3 mol/L이면 [B]는 몇 mol/L일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.3
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "[B] = K × [A]",
+              "K = 1",
+              "주어진 값을 넣어."
+            ],
+            "solution": "1 × 0.3 = **0.3** mol/L야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "온도를 높였더니 K가 커졌다면 이 반응의 정반응은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "발열 반응",
+                "알 수 없다",
+                "흡열 반응"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "온도↑ → K↑",
+              "생성물 쪽으로 이동했다",
+              "온도를 높이면 어느 쪽?"
+            ],
+            "solution": "**흡열 반응**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **온도 변화의 응용**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "같은 반응을 촉매가 있을 때와 없을 때 진행하면 평형에서 생성물의 양은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "같다",
+                "촉매가 있을 때 더 많다",
+                "촉매가 있을 때 더 적다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "촉매는 평형을 이동시킬까?",
+              "속도만 빨라진다",
+              "평형 농도는?"
+            ],
+            "solution": "**같아.**"
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "어떤 온도에서 K = 4인 A ⇌ B 반응에서 1 L 용기에 A 1.0 mol만 넣으면 평형에서 B는 몇 mol일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.8
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "B = 4 × A",
+              "A + B = 1.0",
+              "두 식을 함께 풀어."
+            ],
+            "solution": "1.0의 4/5라 **0.8** mol이야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "정반응이 발열인 반응에서 온도를 높인 뒤 새 평형에 이르렀을 때 옳은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "생성물 비율이 커지고 K가 커졌다",
+                "반응물 비율이 커지고 K가 작아졌다",
+                "비율은 그대로이고 K만 작아졌다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "온도를 높이면 흡열 쪽",
+              "정반응이 발열이면 역반응 쪽",
+              "그때 K는?"
+            ],
+            "solution": "**반응물 비율이 커지고 K가 작아져.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

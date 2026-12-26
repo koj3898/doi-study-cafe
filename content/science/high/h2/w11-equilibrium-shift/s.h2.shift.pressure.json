@@ -1,0 +1,1492 @@
+{
+  "id": "s.h2.shift.pressure",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "matter",
+  "title": "압력 변화와 평형 이동",
+  "summary": "기체가 참여하는 평형에서 부피를 줄여 압력을 높이면 기체 분자 수가 줄어드는 쪽으로, 부피를 늘려 압력을 낮추면 기체 분자 수가 늘어나는 쪽으로 평형이 이동해. 반응 전후 기체 분자 수가 같으면 압력을 바꾸어도 평형은 이동하지 않아. 부피를 바꾸면 모든 기체의 농도가 같은 비율로 변해 Q가 달라지지만 K는 그대로야.",
+  "prerequisites": [
+    "s.h2.shift.conc",
+    "s.m1.gas.boyle"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**압력과 평형 이동**: 온도와 부피가 같을 때 기체의 압력은 기체 분자 수에 비례해. 그래서 기체가 참여하는 평형에서\n\n- 부피를 줄여 **압력을 높이면** → 기체 분자 수가 **줄어드는** 쪽으로 이동\n- 부피를 늘려 **압력을 낮추면** → 기체 분자 수가 **늘어나는** 쪽으로 이동\n- 반응 전후 기체 분자 수가 같으면 → 이동하지 않음\n\n예: N₂ + 3H₂ ⇌ 2NH₃는 기체 4개가 2개가 되는 반응이라 압력을 높이면 정반응 쪽으로 이동해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "기체 분자 수 비교. 왼쪽 반응물 상자와 오른쪽 생성물 상자에 기체 분자가 그려져 있고, '압력을 높이면 분자 수가 적은 쪽으로'라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 30,
+                "y": 60,
+                "w": 190,
+                "h": 160,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "rect",
+                "x": 260,
+                "y": 60,
+                "w": 190,
+                "h": 160,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "line",
+                "x1": 225,
+                "y1": 140,
+                "x2": 255,
+                "y2": 140,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 125,
+                "y": 245,
+                "text": "반응물",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 355,
+                "y": 245,
+                "text": "생성물",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "압력을 높이면 분자 수가 적은 쪽으로",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 80,
+                "cy": 110,
+                "r": 12,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 100,
+                "cy": 110,
+                "r": 12,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 160,
+                "cy": 100,
+                "r": 12,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 180,
+                "cy": 100,
+                "r": 12,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 90,
+                "cy": 170,
+                "r": 12,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 110,
+                "cy": 170,
+                "r": 12,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 170,
+                "cy": 170,
+                "r": 12,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 190,
+                "cy": 170,
+                "r": 12,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 320,
+                "cy": 120,
+                "r": 14,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 338,
+                "cy": 108,
+                "r": 9,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 338,
+                "cy": 132,
+                "r": 9,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 120,
+                "r": 9,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 380,
+                "cy": 170,
+                "r": 14,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 398,
+                "cy": 158,
+                "r": 9,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 398,
+                "cy": 182,
+                "r": 9,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 360,
+                "cy": 170,
+                "r": 9,
+                "fill": "white",
+                "stroke": "ink"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "기체가 참여하는 평형에서 부피를 줄여 압력을 높이면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "기체 분자 수가 늘어나는 쪽으로 이동한다",
+              "기체 분자 수가 줄어드는 쪽으로 이동한다",
+              "언제나 정반응 쪽으로 이동한다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "압력을 줄이려면 분자 수가?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "pv-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "pv-rule"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "N₂ + 3H₂ ⇌ 2NH₃ 반응에서 반응물 쪽 기체 분자 수의 합은 몇 개일까? (계수로 세어 봐.)",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "N₂ 1개와 H₂ 3개"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "pv-count"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "H₂ + I₂ ⇌ 2HI(모두 기체)가 평형인 용기의 압력을 높이면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "정반응 쪽으로 이동한다",
+              "역반응 쪽으로 이동한다",
+              "평형이 이동하지 않는다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "양쪽 기체 분자 수를 세어 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "pv-count"
+            },
+            {
+              "value": 1,
+              "misconception": "pv-count"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**부피 변화와 Q**: 부피를 절반으로 줄이면 모든 기체의 농도가 2배가 돼.\n\nN₂O₄ ⇌ 2NO₂에서 K = [NO₂]² / [N₂O₄]이므로, 두 농도가 모두 2배가 되면 Q는 2² ÷ 2 = 2배가 되어 **Q > K**야. 그래서 기체 분자 수가 줄어드는 역반응 쪽으로 이동해. K는 그대로야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "부피를 절반으로 줄인 상자. 부피 V인 상자가 부피 V/2인 상자로 바뀌고 '모든 기체의 농도가 2배'라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 80,
+                "w": 200,
+                "h": 130,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 80,
+                "w": 100,
+                "h": 130,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "line",
+                "x1": 245,
+                "y1": 145,
+                "x2": 295,
+                "y2": 145,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 140,
+                "y": 145,
+                "text": "부피 V",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 145,
+                "text": "부피 V/2",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 260,
+                "text": "모든 기체의 농도가 2배",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "N₂O₄ ⇌ 2NO₂(K = 0.2)가 평형일 때 [N₂O₄] = 0.05 mol/L, [NO₂] = 0.1 mol/L야. 부피를 절반으로 줄인 순간의 Q는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.4
+          },
+          "hints": [
+            "두 농도를 모두 2배로",
+            "[NO₂]² ÷ [N₂O₄]"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.2,
+              "misconception": "pv-q"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "앞의 상황 다음에 일어나는 변화는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "역반응이 진행되어 NO₂가 줄어든다",
+              "정반응이 진행되어 NO₂가 늘어난다",
+              "K가 0.4로 바뀌어 그대로 평형이다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "Q > K"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "pv-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "pv-q"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "부피를 줄여 압력을 높였을 때 기체 분자 수가 줄어드는 쪽으로 평형이 이동하는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "분자 수가 줄면 압력이 낮아진다고 썼나요?",
+              "가한 변화를 줄이는 방향이라고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 주사기 실험**: N₂O₄ ⇌ 2NO₂(갈색)가 평형인 주사기의 피스톤을 빠르게 눌러 부피를 절반으로 줄이고 색을 관찰했어."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "주사기 속 기체의 색",
+            "headers": [
+              "때",
+              "색"
+            ],
+            "rows": [
+              [
+                "처음 평형",
+                "갈색"
+              ],
+              [
+                "누른 직후",
+                "갈색이 진해짐"
+              ],
+              [
+                "잠시 뒤",
+                "조금 옅어짐 (처음보다는 진함)"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "주사기 실험. 처음에는 넓은 주사기 속이 주황 갈색, 누른 직후 좁아진 주사기 속이 진한 갈색, 잠시 뒤 조금 옅어진다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 110,
+                "w": 260,
+                "h": 70,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 6,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 320,
+                "y": 100,
+                "w": 14,
+                "h": 90,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 334,
+                "y": 140,
+                "w": 120,
+                "h": 12,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 135,
+                "w": 20,
+                "h": 20,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 250,
+                "text": "처음 평형",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 110,
+                "w": 130,
+                "h": 70,
+                "fill": "brown",
+                "stroke": "ink",
+                "rx": 6,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 190,
+                "y": 100,
+                "w": 14,
+                "h": 90,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 204,
+                "y": 140,
+                "w": 120,
+                "h": 12,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 135,
+                "w": 20,
+                "h": 20,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 250,
+                "text": "누른 직후: 진해짐",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 110,
+                "w": 130,
+                "h": 70,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 6,
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 190,
+                "y": 100,
+                "w": 14,
+                "h": 90,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 204,
+                "y": 140,
+                "w": 120,
+                "h": 12,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 135,
+                "w": 20,
+                "h": 20,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  2
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 250,
+                "text": "잠시 뒤: 조금 옅어짐",
+                "size": 19,
+                "frames": [
+                  2
+                ]
+              }
+            ],
+            "frames": [
+              "처음",
+              "누른 직후",
+              "잠시 뒤"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 누른 직후 갈색이 진해진 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "정반응이 갑자기 빨라졌기 때문",
+              "부피가 줄어 NO₂의 농도가 커졌기 때문",
+              "주사기 속 온도가 크게 낮아졌기 때문"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "평형 이동 전의 변화"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "pv-q"
+            },
+            {
+              "value": 2,
+              "misconception": "pv-q"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "표에서 잠시 뒤 색이 조금 옅어진 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "기체 분자 수가 늘어나는 정반응 쪽으로 이동했기 때문",
+              "NO₂가 주사기 밖으로 새어 나갔기 때문",
+              "기체 분자 수가 줄어드는 역반응 쪽으로 이동했기 때문"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "2NO₂ → N₂O₄"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "pv-dir"
+            },
+            {
+              "value": 1,
+              "misconception": "pv-dir"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "같은 주사기의 피스톤을 당겨 부피를 늘리면 평형은 어떻게 될까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "정반응 쪽으로 이동해 NO₂가 늘어난다",
+              "역반응 쪽으로 이동해 N₂O₄가 늘어난다",
+              "이동하지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "압력이 낮아지면 분자 수가?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "pv-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "pv-count"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 반응식으로 판단하기**: 압력 변화에 따른 이동을 판단할 때는 **기체**의 계수만 더해 양쪽을 비교해. 고체나 액체는 세지 않아.\n\n- 2SO₂ + O₂ ⇌ 2SO₃: 3 → 2\n- CaCO₃(s) ⇌ CaO(s) + CO₂(g): 0 → 1\n- PCl₅ ⇌ PCl₃ + Cl₂: 1 → 2"
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "세 반응의 기체 분자 수. 2SO₂ + O₂ ⇌ 2SO₃는 기체 3 → 2, CaCO₃(s) ⇌ CaO(s) + CO₂(g)는 0 → 1, PCl₅ ⇌ PCl₃ + Cl₂는 1 → 2라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 40,
+                "w": 440,
+                "h": 60,
+                "fill": "light-soft",
+                "stroke": "line",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 170,
+                "y": 70,
+                "text": "2SO₂ + O₂ ⇌ 2SO₃",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 70,
+                "text": "기체 3 → 2",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 120,
+                "w": 440,
+                "h": 60,
+                "fill": "white",
+                "stroke": "line",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 170,
+                "y": 150,
+                "text": "CaCO₃(s) ⇌ CaO(s) + CO₂(g)",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 150,
+                "text": "기체 0 → 1",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 200,
+                "w": 440,
+                "h": 60,
+                "fill": "light-soft",
+                "stroke": "line",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 170,
+                "y": 230,
+                "text": "PCl₅ ⇌ PCl₃ + Cl₂",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 230,
+                "text": "기체 1 → 2",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "2SO₂ + O₂ ⇌ 2SO₃(모두 기체)가 평형인 용기의 압력을 높이면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "역반응 쪽으로 이동한다",
+              "정반응 쪽으로 이동한다",
+              "이동하지 않는다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "3과 2를 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "pv-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "pv-count"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "CaCO₃(s) ⇌ CaO(s) + CO₂(g)가 평형인 용기의 압력을 높이면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "정반응 쪽으로 이동한다",
+              "고체가 있어 이동하지 않는다",
+              "역반응 쪽으로 이동한다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "기체만 세면 0과 1"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "pv-dir"
+            },
+            {
+              "value": 1,
+              "misconception": "pv-count"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "A(g) ⇌ 2B(g)(K = 1)가 평형일 때 [A] = [B] = 1 mol/L야. 부피를 절반으로 줄인 순간의 Q는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "두 농도 모두 2 mol/L",
+            "[B]² ÷ [A]"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "pv-q"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "H₂(g) + Cl₂(g) ⇌ 2HCl(g)가 평형인 용기의 부피를 절반으로 줄이면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "평형이 이동하지 않는다",
+              "정반응 쪽으로 이동한다",
+              "역반응 쪽으로 이동한다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "2와 2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "pv-count"
+            },
+            {
+              "value": 2,
+              "misconception": "pv-count"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "압력을 낮추었을 때 정반응 쪽으로 이동하는 반응은? (모두 기체)",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "N₂ + 3H₂ ⇌ 2NH₃",
+              "PCl₅ ⇌ PCl₃ + Cl₂",
+              "H₂ + I₂ ⇌ 2HI"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "분자 수가 늘어나는 정반응"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "pv-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "pv-count"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "주사기 실험의 세 장면을 네 칸 만화로 그려, 친구가 색 변화의 까닭을 이해할 수 있게 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "누른 직후와 잠시 뒤의 차이를 담았나요?",
+              "기체 분자 수 변화를 나타냈나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "기체 분자 수가 줄어드는 반응을 이용하는 장치를 상상해, 압력을 어떻게 조절할지 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "반응식을 정했나요?",
+              "압력을 높이거나 낮추는 까닭을 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 부피를 그대로 두고 반응과 관계없는 아르곤을 넣으면 전체 압력은 높아지지만, 반응에 참여하는 기체들의 농도는 변하지 않아. 그래서 Q가 그대로이고 평형도 이동하지 않아.\n\n부피를 절반으로 줄인 순간 Q는 K의 2^(생성물 기체 수 − 반응물 기체 수)배가 돼. 예: NH₃ 합성은 2^(2−4) = 1/4배야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "아르곤을 넣은 용기. 부피가 같은 용기 속에 갈색 반응 기체와 보라색 아르곤 입자가 섞여 있고 '부피 일정, 아르곤 추가: 농도 그대로'라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 60,
+                "w": 200,
+                "h": 180,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 275,
+                "text": "부피 일정, 아르곤 추가: 농도 그대로",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 180,
+                "cy": 100,
+                "r": 11,
+                "fill": "brown",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 250,
+                "cy": 120,
+                "r": 11,
+                "fill": "brown",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 190,
+                "r": 11,
+                "fill": "brown",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 190,
+                "r": 11,
+                "fill": "brown",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 230,
+                "cy": 80,
+                "r": 9,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 290,
+                "cy": 90,
+                "r": 9,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 180,
+                "cy": 150,
+                "r": 9,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 270,
+                "cy": 170,
+                "r": 9,
+                "fill": "purple",
+                "stroke": "ink"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "부피가 일정한 N₂ + 3H₂ ⇌ 2NH₃ 평형 용기에 아르곤을 넣으면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "역반응 쪽으로 이동한다",
+              "정반응 쪽으로 이동한다",
+              "평형이 이동하지 않는다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "반응 기체의 농도가 변할까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "pv-inert"
+            },
+            {
+              "value": 1,
+              "misconception": "pv-inert"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "N₂ + 3H₂ ⇌ 2NH₃가 평형인 용기의 부피를 절반으로 줄이면, 그 순간의 Q는 K의 몇 배가 될까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.25
+          },
+          "hints": [
+            "농도가 모두 2배",
+            "분자 2제곱, 분모 4제곱"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "pv-q"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "깊은 바다에서 올라올 때 조심하는 까닭",
+      "md": "깊은 바다에서는 수압이 높아 잠수부의 혈액에 질소가 더 많이 녹아 들어가. 너무 빨리 올라오면 압력이 갑자기 낮아져 녹아 있던 질소가 기포가 되어 나오는데, 이것이 잠수병의 원인이야. 그래서 잠수부는 천천히 올라오며 몸이 새 압력에 적응하게 해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "고압 반응기 설계 엔지니어",
+      "md": "고압 반응기 설계 엔지니어는 수백 기압을 견디는 두꺼운 강철 반응기를 설계해. 기체 분자 수가 줄어드는 반응은 압력이 높을수록 생성물이 많아지지만, 압력을 높일수록 장치 비용과 위험도 커지므로 안전과 생산량 사이에서 알맞은 압력을 정해.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "pv-rule",
+      "description": "압력이 높아지면 언제나 정반응 쪽으로 이동한다고 생각함",
+      "hint": "여러 반응의 기체 분자 수를 세어 이동 방향이 달라짐을 확인하게 한다."
+    },
+    {
+      "id": "pv-dir",
+      "description": "압력 변화에 따른 이동 방향을 반대로 판단함",
+      "hint": "압력을 줄이려면 분자 수가 어떻게 되어야 하는지 먼저 말하게 한다."
+    },
+    {
+      "id": "pv-count",
+      "description": "기체 분자 수를 셀 때 계수를 쓰지 않거나 고체·액체까지 셈",
+      "hint": "반응식에서 기체의 계수만 더하는 연습을 하게 한다."
+    },
+    {
+      "id": "pv-q",
+      "description": "부피 변화가 Q에 미치는 영향을 계산하지 못함",
+      "hint": "부피를 절반으로 줄였을 때 각 농도를 2배로 바꿔 Q를 다시 구하게 한다."
+    },
+    {
+      "id": "pv-inert",
+      "description": "부피 일정할 때 반응과 관계없는 기체를 넣어도 평형이 이동한다고 생각함",
+      "hint": "아르곤을 넣기 전후 반응 기체의 농도를 비교하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **압력 변화의 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "기체가 참여하는 평형에서 압력을 낮추면?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "기체 분자 수가 늘어나는 쪽으로 이동한다",
+                "기체 분자 수가 줄어드는 쪽으로 이동한다",
+                "언제나 역반응 쪽으로 이동한다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "압력을 다시 높이려면?",
+              "분자 수가 많을수록 압력이 크다",
+              "분자 수가 어떻게 되는 쪽?"
+            ],
+            "solution": "**기체 분자 수가 늘어나는 쪽**으로 이동해."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "2SO₂ + O₂ ⇌ 2SO₃ 반응에서 생성물 쪽 기체 분자 수는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "생성물은 2SO₃",
+              "계수가 분자 수",
+              "기체의 계수를 더해."
+            ],
+            "solution": "**2**개야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "압력 변화로 평형이 이동해도 변하지 않는 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "각 기체의 농도",
+                "평형 상수",
+                "각 기체의 몰수"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "압력은 Q를 바꾼다",
+              "K를 바꾸는 것은 온도",
+              "변하지 않는 것은?"
+            ],
+            "solution": "**평형 상수**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **압력 변화 해석**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "N₂O₄ ⇌ 2NO₂ 평형 용기의 부피를 늘리면 평형은 어느 쪽으로 이동할까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "N₂O₄가 늘어나는 쪽으로 이동한다",
+                "평형이 이동하지 않는다",
+                "NO₂가 늘어나는 쪽으로 이동한다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "부피를 늘리면 압력이 낮아진다",
+              "분자 수가 늘어나는 쪽",
+              "N₂O₄ 1개 → NO₂ 2개"
+            ],
+            "solution": "**NO₂가 늘어나는 쪽**으로 이동해."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "A(g) ⇌ B(g) + C(g)(K = 1)가 평형일 때 세 물질의 농도가 모두 1 mol/L야. 부피를 절반으로 줄인 순간의 Q는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "부피 절반 → 농도 2배",
+              "Q = [B][C] ÷ [A]",
+              "바뀐 농도를 넣어."
+            ],
+            "solution": "2 × 2 ÷ 2 = **2**야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "CO(g) + 2H₂(g) ⇌ CH₃OH(g)에서 메탄올을 더 많이 얻으려면 압력을?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "높인다",
+                "낮춘다",
+                "압력은 상관없다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "반응물 3개, 생성물 1개",
+              "압력을 높이면 분자 수가 적은 쪽",
+              "어느 쪽이 메탄올?"
+            ],
+            "solution": "압력을 **높여야** 해."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **압력 변화의 응용**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "C(s) + H₂O(g) ⇌ CO(g) + H₂(g)가 평형인 용기의 압력을 높이면?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "정반응 쪽으로 이동한다",
+                "역반응 쪽으로 이동한다",
+                "이동하지 않는다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "C는 고체라 세지 않는다",
+              "기체: 1 → 2",
+              "압력을 높이면 분자 수가 적은 쪽"
+            ],
+            "solution": "**역반응 쪽**으로 이동해."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "2SO₂ + O₂ ⇌ 2SO₃가 평형인 용기의 부피를 절반으로 줄이면 그 순간의 Q는 K의 몇 배가 될까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.5
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "농도가 모두 2배",
+              "분자는 2제곱, 분모는 2제곱 × 2",
+              "분자와 분모가 각각 몇 배인지 비교해 봐."
+            ],
+            "solution": "**0.5**배야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "부피를 일정하게 둔 채 반응과 관계없는 헬륨을 넣었을 때 2SO₂ + O₂ ⇌ 2SO₃의 평형은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "정반응 쪽으로 이동한다",
+                "역반응 쪽으로 이동한다",
+                "이동하지 않는다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "부피가 그대로",
+              "반응 기체의 농도는?",
+              "Q가 변하는지 보자."
+            ],
+            "solution": "**이동하지 않아.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
