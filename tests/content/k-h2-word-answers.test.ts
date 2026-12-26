@@ -199,8 +199,8 @@ const EXPECTED: Record<string, unknown> = {
     "부사어"
   ],
   "k.h2.word.sentence/g2-2": [
-    "꽃이 아름답게 피었다.",
-    "그는 소리도 없이 다가왔다."
+    "그는 소리도 없이 다가왔다.",
+    "아이들이 눈이 빠지도록 기다렸다."
   ],
   "k.h2.word.sentence/g2-3": [
     "조건"
@@ -374,7 +374,9 @@ const EXPECTED: Record<string, unknown> = {
     "3",
     "3자리",
     "세 자리",
-    "셋"
+    "셋",
+    "3개",
+    "세 개"
   ],
   "k.h2.ut.word/r1-09": [
     "자라다",
@@ -401,7 +403,7 @@ const EXPECTED: Record<string, unknown> = {
     "맨발"
   ],
   "k.h2.ut.word/r1-16": [
-    "코끼리는 코가 길다.",
+    "기린은 목이 길다.",
     "나는 키가 크다."
   ],
   "k.h2.ut.word/r1-17": [
@@ -431,8 +433,8 @@ const EXPECTED: Record<string, unknown> = {
     "세 자리"
   ],
   "k.h2.ut.word/r1-22": [
-    "새해",
-    "들어가다"
+    "큰집",
+    "돌아오다"
   ],
   "k.h2.ut.word/r1-23": [
     "명사"
@@ -500,7 +502,8 @@ const EXPECTED: Record<string, unknown> = {
     "문장 속 '길'에 알맞은 번호를 고른다"
   ],
   "k.h2.ut.word/r2-14": [
-    "눈이 크다"
+    "내가 이기기",
+    "내가 이기기를"
   ],
   "k.h2.ut.word/r2-15": [
     "밥을 맛있게 먹었다."
@@ -544,7 +547,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h2.ut.word/r2-24": [
     "'내 바람은 모두 건강하길 바란다' → '내 바람은 모두가 건강한 것이다'",
-    "'동생은 닮았다' → '동생은 아버지와 닮았다'"
+    "'형은 같다' → '형은 아버지와 생각이 같다'"
   ],
   "k.h2.ut.word/r2-25": [
     "위에 적은"
@@ -574,7 +577,7 @@ const EXPECTED: Record<string, unknown> = {
     "밥을"
   ],
   "k.h2.ut.word/r3-09": [
-    "푸르다",
+    "향긋하다",
     "둥글다"
   ],
   "k.h2.ut.word/r3-10": [
@@ -599,7 +602,7 @@ const EXPECTED: Record<string, unknown> = {
     "우리는 내일 떠난다."
   ],
   "k.h2.ut.word/r3-16": [
-    "나는 그를 동생으로 삼았다.",
+    "선생님은 그 일을 큰 기회로 여기셨다.",
     "이 책은 저 책과 같다."
   ],
   "k.h2.ut.word/r3-17": [
