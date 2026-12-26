@@ -26,11 +26,11 @@ const EXPECTED: Record<string, unknown> = {
       "사물을 잘못 높인 표현"
     ],
     [
-      "[다]",
+      "[나]",
       "행위자를 드러내지 않는 피동 표현"
     ],
     [
-      "[라]",
+      "[다]",
       "의지와 능력을 가르는 부정 표현"
     ]
   ],
@@ -59,7 +59,7 @@ const EXPECTED: Record<string, unknown> = {
   "k.h2.discourse.attitude/a4": [
     "피동 표현 '붙여졌다'를 찾는다",
     "붙인 행위자인 '관리소'를 주어로 쓴다",
-    "'붙였다'로 바꿔 문장을 완성한다"
+    "마지막으로 '붙였다'로 바꿔 완성한다"
   ],
   "k.h2.discourse.attitude/a5": [
     "마저"
@@ -140,8 +140,8 @@ const EXPECTED: Record<string, unknown> = {
       "원인과 결과를 잇는다"
     ],
     [
-      "[라]의 '이 운동'",
-      "앞에 나온 말을 다시 받는다"
+      "[라]의 '먹을 만큼 받기' 운동",
+      "앞에 나온 핵심어를 되풀이한다"
     ]
   ],
   "k.h2.discourse.cohesion/p2": [
@@ -229,7 +229,9 @@ const EXPECTED: Record<string, unknown> = {
     "피부색은 사람마다 다르기 때문에"
   ],
   "k.h2.discourse.public/c3": [
-    "낚시"
+    "낚시",
+    "낚시성",
+    "낚시성 제목"
   ],
   "k.h2.discourse.public/p1": [
     [
@@ -268,7 +270,7 @@ const EXPECTED: Record<string, unknown> = {
     "새로 연 쉼터에서 기념품 행사 중"
   ],
   "k.h2.discourse.public/a4": [
-    "읽을 사람이 누구인지 확인한다",
+    "먼저 읽을 사람이 누구인지 확인한다",
     "어려운 말과 차별 표현을 찾아 표시한다",
     "쉬운 말로 바꾸고 다시 읽어 뜻을 확인한다"
   ],
@@ -305,7 +307,12 @@ const EXPECTED: Record<string, unknown> = {
     "비가 올 때",
     "비 올 때",
     "비가 내리면",
-    "비가 내릴 때"
+    "비가 내릴 때",
+    "비 내리면",
+    "비 내릴 때",
+    "비 오는 날",
+    "비가 오는 날",
+    "비가 오는 경우"
   ],
   "k.h2.discourse.public/g2-1": [
     "지역 전체를 낙인찍어 편견을 키운다"
@@ -318,7 +325,7 @@ const EXPECTED: Record<string, unknown> = {
     "남에게 해를 주는 사회적 행위다"
   ],
   "k.h2.discourse.public/g3-1": [
-    "'아직 죽지 않은 사람'이란 뜻이라서"
+    "'남편을 따라 죽지 않은 사람'이라서"
   ],
   "k.h2.discourse.public/g3-2": [
     "여러 자료로 실제 규모를 확인한다"
@@ -403,7 +410,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h2.ut.discourse/r1-16": [
     "이 옷은 맞는 치수가 없으십니다.",
-    "주문하신 피자 나오셨습니다."
+    "이 가방은 가격이 만 원이세요."
   ],
   "k.h2.ut.discourse/r1-17": [
     "앞은 책임질 사람을 밝힌다"
@@ -591,7 +598,8 @@ const EXPECTED: Record<string, unknown> = {
     "그러면 운동장이 깨끗해질 것입니다."
   ],
   "k.h2.ut.discourse/r3-13": [
-    "혐오"
+    "혐오",
+    "혐오 표현"
   ],
   "k.h2.ut.discourse/r3-14": [
     "앞은 동생을, 뒤는 엄마를 앞세운다"
