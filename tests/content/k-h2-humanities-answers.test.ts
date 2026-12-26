@@ -47,7 +47,7 @@ const EXPECTED: Record<string, unknown> = {
     "내 경험에 비추어 나의 생각을 정리한다"
   ],
   "k.h2.humanities.humanities/a1": [
-    "친구와 다툰 뒤 사과하며, 진심은 말보다 행동에 있음을 깨달았다",
+    "친구와 다툰 뒤 사과하며, 진심은 말에 행동이 따를 때 전해짐을 깨달았다",
     "그 일 뒤로 나는 '미안해'라는 말의 무게를 다시 생각한다"
   ],
   "k.h2.humanities.humanities/a2": [
@@ -218,7 +218,7 @@ const EXPECTED: Record<string, unknown> = {
     "형식이 내용에 주는 효과"
   ],
   "k.h2.humanities.art/g4-1": [
-    "거친 선이 오히려 생동감을 준다고 볼 수 있다"
+    "산만해 보이지만 생동감을 준다고도 볼 수 있다"
   ],
   "k.h2.humanities.art/g4-2": [
     "'전쟁이 끝난 직후에 그려져 폐허 속 희망을 담았다고 볼 수 있다'",
@@ -336,11 +336,16 @@ const EXPECTED: Record<string, unknown> = {
     "소장 기관이 오랫동안 잘 보존해 왔다"
   ],
   "k.h2.humanities.theme/c2": [
-    "디지털",
-    "디지털 복원"
+    "장기 대여",
+    "대여",
+    "공동 연구",
+    "공동 전시",
+    "공동 연구와 전시",
+    "디지털 복원",
+    "디지털"
   ],
   "k.h2.humanities.theme/p1": [
-    "반환을 먼저 할지, 다른 방법부터 찾을지"
+    "원래 자리로 돌려받을지, 하나씩 따져 볼지"
   ],
   "k.h2.humanities.theme/p2": [
     [
@@ -349,7 +354,7 @@ const EXPECTED: Record<string, unknown> = {
     ],
     [
       "지호",
-      "보존해 온 노력과 공동 연구"
+      "옮겨진 과정과 보존해 온 노력"
     ]
   ],
   "k.h2.humanities.theme/r1": [
@@ -372,7 +377,7 @@ const EXPECTED: Record<string, unknown> = {
     "분석"
   ],
   "k.h2.ut.humanities/r1-05": [
-    "관점을 뒷받침하는 근거"
+    "생각을 여러 면에서 넓히려고"
   ],
   "k.h2.ut.humanities/r1-06": [
     "형식"
@@ -430,7 +435,7 @@ const EXPECTED: Record<string, unknown> = {
     ]
   ],
   "k.h2.ut.humanities/r1-19": [
-    "발명의 한계와 당시 맥락도 근거와 함께 쓴다"
+    "일자리를 잃은 사람들의 기록"
   ],
   "k.h2.ut.humanities/r1-20": [
     "'쓸모'의 뜻에 따라 달라지지 않을까?"
@@ -492,11 +497,11 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h2.ut.humanities/r2-12": [
     "인물의 행적을 사실 중심으로 확인한다",
-    "그 행적이 있었던 시대 상황을 살핀다",
-    "시대 상황에 비추어 서로 다른 평가를 견준다"
+    "인물에 대한 서로 다른 평가를 견준다",
+    "시대 맥락을 고려해 나의 평가를 쓴다"
   ],
   "k.h2.ut.humanities/r2-13": [
-    "전통 혼례가 지닌 공동체의 의미와 가치"
+    "전통 혼례가 지닌 공동체의 의미"
   ],
   "k.h2.ut.humanities/r2-14": [
     "한계",
@@ -515,15 +520,15 @@ const EXPECTED: Record<string, unknown> = {
   "k.h2.ut.humanities/r2-18": [
     [
       "기술",
-      "소녀가 창가에 서서 편지를 읽고 있다"
+      "곡은 북소리 하나로 시작한다"
     ],
     [
       "분석",
-      "창으로 들어온 빛이 편지와 얼굴만 비춘다"
+      "북소리가 점점 빨라지며 다른 악기가 하나씩 더해진다"
     ],
     [
-      "해석",
-      "편지가 소녀에게 소중한 소식임을 보여 준다"
+      "판단",
+      "쌓아 가는 짜임 덕분에 마지막 합주가 힘 있게 들린다"
     ]
   ],
   "k.h2.ut.humanities/r2-19": [
@@ -545,10 +550,10 @@ const EXPECTED: Record<string, unknown> = {
   "k.h2.ut.humanities/r2-24": [
     "①은 사실이다",
     "②는 해석이다",
-    "③은 업적과 함께 한계를 보여 준다"
+    "③은 인물의 한계를 보여 준다"
   ],
   "k.h2.ut.humanities/r2-25": [
-    "여러 관점을 소개하고 근거와 함께 내 생각을 쓴다"
+    "성을 쌓은 사실을 밝히고, 평가가 갈림을 소개한다"
   ],
   "k.h2.ut.humanities/r3-01": [
     "다른 관점과 견주어 본다"
@@ -595,13 +600,13 @@ const EXPECTED: Record<string, unknown> = {
     "업적과 함께 그 대가도 보려 한다"
   ],
   "k.h2.ut.humanities/r3-14": [
-    "근거"
+    "맥락"
   ],
   "k.h2.ut.humanities/r3-15": [
     "모르는 걸 숨기던 나를 돌아봤다"
   ],
   "k.h2.ut.humanities/r3-16": [
-    "같은 대상의 서로 다른 면을 보여 준다"
+    "오랜 정성이 담긴 건축물이다"
   ],
   "k.h2.ut.humanities/r3-17": [
     "기술·분석·해석 뒤 근거 있게 판단한다"
