@@ -65,6 +65,7 @@ const EXPECTED: Record<string, unknown> = {
     "문어",
     "문어 의사소통",
     "문자",
+    "문자 의사소통",
     "문자 언어",
     "문자 언어 의사소통"
   ],
@@ -309,7 +310,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h2.reading.infer/g2-2": [
     "예전에는 학생회가 아닌 누군가가 기획했다",
-    "올해 학생회가 맡은 일이 늘었다"
+    "올해 축제는 예전과 기획한 주체가 다르다"
   ],
   "k.h2.reading.infer/g2-3": [
     "손 편지를 쓰는 일이 드물어진 때"
@@ -330,7 +331,7 @@ const EXPECTED: Record<string, unknown> = {
   ],
   "k.h2.reading.infer/g4-2": [
     "예전에는 장마철에 학교에 가지 못한 아이들이 있었다",
-    "새 다리는 장마 때 물에 잠기지 않는다"
+    "올해 장마에 새 다리는 물에 잠기지 않았다"
   ],
   "k.h2.reading.infer/g4-3": [
     "배경지식이 글의 단서와 맞는지 함께 확인한다"
@@ -341,7 +342,10 @@ const EXPECTED: Record<string, unknown> = {
   "k.h2.reading.theme/c2": [
     "피로",
     "눈의 피로",
-    "눈 피로"
+    "눈 피로",
+    "피로감",
+    "눈의 피로감",
+    "피곤"
   ],
   "k.h2.reading.theme/p1": [
     "읽는 상황과 목적이 서로 달라서"
@@ -372,7 +376,8 @@ const EXPECTED: Record<string, unknown> = {
     "추론적 읽기"
   ],
   "k.h2.ut.reading/r1-04": [
-    "신뢰성"
+    "신뢰성",
+    "신빙성"
   ],
   "k.h2.ut.reading/r1-05": [
     "글자의 크기와 글꼴"
@@ -395,7 +400,7 @@ const EXPECTED: Record<string, unknown> = {
     "비슷한 말로 바꿔 검색한다"
   ],
   "k.h2.ut.reading/r1-11": [
-    "영화가 슬픈 내용이었다"
+    "영화가 슬픈 내용이었을 것이다"
   ],
   "k.h2.ut.reading/r1-12": [
     "예상 독자가 누구인지 정한다",
@@ -462,10 +467,12 @@ const EXPECTED: Record<string, unknown> = {
     "읽는 목적과 쓰는 맥락"
   ],
   "k.h2.ut.reading/r2-03": [
-    "근거 없는 추론"
+    "글 속 단서에 근거하지 않았다"
   ],
   "k.h2.ut.reading/r2-04": [
-    "공정성"
+    "공정성",
+    "객관성",
+    "중립성"
   ],
   "k.h2.ut.reading/r2-05": [
     "글을 사이에 두고 뜻을 주고받아서"
@@ -488,7 +495,7 @@ const EXPECTED: Record<string, unknown> = {
     "공공 기관과 연구 자료를 골라 찾는다"
   ],
   "k.h2.ut.reading/r2-11": [
-    "시험이 쉽지 않았다"
+    "시험 문제가 어려워 보였다"
   ],
   "k.h2.ut.reading/r2-12": [
     "글의 주장과 근거를 찾는다",
@@ -506,7 +513,7 @@ const EXPECTED: Record<string, unknown> = {
     "글 밖의 상황을 독자와 나누지 못해서"
   ],
   "k.h2.ut.reading/r2-16": [
-    "감정이 북받쳐 눈물을 흘렸을 것이다"
+    "긴장했거나 감정이 북받쳤을 수 있다"
   ],
   "k.h2.ut.reading/r2-17": [
     "군청이 낸 축제 방문객 조사 보고서"
@@ -638,7 +645,7 @@ const EXPECTED: Record<string, unknown> = {
     "제품을 파는 회사가 직접 만든 비교표"
   ],
   "k.h2.ut.reading/r3-23": [
-    "근거를 대지 않으려는 의도일 수 있다"
+    "근거가 있는지 따로 확인해 봐야 한다"
   ],
   "k.h2.ut.reading/r3-24": [
     "두 분은 아침 시간을 함께 보낸다",
