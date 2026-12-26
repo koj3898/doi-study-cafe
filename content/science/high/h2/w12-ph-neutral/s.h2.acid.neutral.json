@@ -1,0 +1,1437 @@
+{
+  "id": "s.h2.acid.neutral",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "matter",
+  "title": "중화 반응의 양적 관계",
+  "summary": "산의 H⁺와 염기의 OH⁻가 1 : 1로 반응해 물이 생기는 반응을 중화 반응이라고 해. 산이 내놓는 H⁺의 몰수와 염기가 내놓는 OH⁻의 몰수가 같을 때 완전히 중화되므로, 가수(n)를 곱한 nMV = n′M′V′가 성립해. 중화 반응에서는 열이 나고, 반응에 참여하지 않는 이온은 구경꾼 이온이야.",
+  "prerequisites": [
+    "s.h2.acid.molar",
+    "s.h1.react.neutral"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**중화 반응**: 산의 H⁺와 염기의 OH⁻가 만나 물이 생겨.\n\nH⁺ + OH⁻ → H₂O (알짜 이온 반응식)\n\n- H⁺와 OH⁻는 **1 : 1**로 반응해.\n- H⁺의 몰수 = OH⁻의 몰수일 때 완전히 중화돼.\n- 0.1 M 염산 100 mL에는 H⁺가 0.1 × 0.1 = 0.01 mol 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "중화 반응 모형. H⁺와 OH⁻가 만나 H₂O가 되고 'H⁺ 몰수 = OH⁻ 몰수일 때 완전히 중화'라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 100,
+                "cy": 120,
+                "r": 20,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 120,
+                "text": "H⁺",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 150,
+                "y": 120,
+                "text": "+",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 120,
+                "r": 22,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 120,
+                "text": "OH⁻",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 120,
+                "x2": 290,
+                "y2": 120,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "circle",
+                "cx": 340,
+                "cy": 120,
+                "r": 26,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 318,
+                "cy": 100,
+                "r": 11,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 362,
+                "cy": 100,
+                "r": 11,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 340,
+                "y": 175,
+                "text": "H₂O",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 250,
+                "text": "H⁺ 몰수 = OH⁻ 몰수일 때 완전히 중화",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "중화 반응의 알짜 이온 반응식은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "H⁺ + OH⁻ → H₂O",
+              "Na⁺ + Cl⁻ → NaCl",
+              "2H₂ + O₂ → 2H₂O"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "실제로 반응하는 이온"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "nt-ion"
+            },
+            {
+              "value": 2,
+              "misconception": "nt-ion"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "0.2 M 염산 50 mL 속 H⁺는 몇 mol일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.01
+          },
+          "hints": [
+            "몰 농도 × 부피(L)"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "nt-mol"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "산과 염기가 완전히 중화되는 조건은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "산과 염기의 부피가 같을 때",
+              "H⁺의 몰수와 OH⁻의 몰수가 같을 때",
+              "산과 염기의 몰 농도가 같을 때"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "1 : 1로 반응"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "nt-ratio"
+            },
+            {
+              "value": 2,
+              "misconception": "nt-ratio"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**가수와 양적 관계**: 산 1 mol이 내놓는 H⁺의 몰수를 산의 가수, 염기 1 mol이 내놓는 OH⁻의 몰수를 염기의 가수라고 해.\n\n- HCl, NaOH: 1가 / H₂SO₄, Ca(OH)₂: 2가\n- 완전히 중화될 때: **n × M × V = n′ × M′ × V′**\n\n예: 0.1 M H₂SO₄ 20 mL에는 H⁺가 2 × 0.1 × 0.02 = 0.004 mol 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "가수 카드. 산 HCl 1가, H₂SO₄ 2가, 염기 NaOH 1가, Ca(OH)₂ 2가이고 '가수 × 몰 농도 × 부피'라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 90,
+                "w": 100,
+                "h": 100,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 125,
+                "text": "HCl",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 165,
+                "text": "1가",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 135,
+                "y": 90,
+                "w": 100,
+                "h": 100,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 185,
+                "y": 125,
+                "text": "H₂SO₄",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 185,
+                "y": 165,
+                "text": "2가",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 250,
+                "y": 90,
+                "w": 100,
+                "h": 100,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 125,
+                "text": "NaOH",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 165,
+                "text": "1가",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 365,
+                "y": 90,
+                "w": 100,
+                "h": 100,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 415,
+                "y": 125,
+                "text": "Ca(OH)₂",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 415,
+                "y": 165,
+                "text": "2가",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 60,
+                "text": "산",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 60,
+                "text": "염기",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 250,
+                "text": "가수 × 몰 농도 × 부피",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "0.1 M 염산 50 mL를 완전히 중화하려면 0.2 M NaOH 수용액이 몇 mL 필요할까?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "hints": [
+            "H⁺ 몰수 = OH⁻ 몰수",
+            "MV = M′V′"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 100,
+              "misconception": "nt-ratio"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "0.1 M H₂SO₄ 30 mL를 완전히 중화하려면 0.1 M NaOH 수용액이 몇 mL 필요할까?",
+          "answer": {
+            "kind": "number",
+            "value": 60
+          },
+          "hints": [
+            "H₂SO₄는 2가",
+            "nMV = n′M′V′"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 30,
+              "misconception": "nt-valence"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "몰 농도와 부피가 같은 염산과 황산을 NaOH로 중화할 때 필요한 NaOH의 양이 다른 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "황산은 2가라 H⁺를 2배 내놓는다고 썼나요?",
+              "H⁺ 몰수와 OH⁻ 몰수가 같아야 한다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 중화 반응과 이온 수**: 0.1 M 염산 20 mL에 0.1 M NaOH 수용액을 넣으며 용액 속 이온 수(상댓값)를 나타냈어."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "넣은 NaOH 부피에 따른 이온 수 (상댓값)",
+            "headers": [
+              "NaOH (mL)",
+              "H⁺",
+              "Na⁺",
+              "Cl⁻",
+              "OH⁻"
+            ],
+            "rows": [
+              [
+                "0",
+                "2",
+                "0",
+                "2",
+                "0"
+              ],
+              [
+                "10",
+                "1",
+                "1",
+                "2",
+                "0"
+              ],
+              [
+                "20",
+                "0",
+                "2",
+                "2",
+                "0"
+              ],
+              [
+                "30",
+                "0",
+                "3",
+                "2",
+                "1"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "이온 수 막대그래프. NaOH를 넣을수록 H⁺ 막대는 줄고 Na⁺ 막대는 늘며, Cl⁻ 막대는 그대로이고 30 mL에서 OH⁻ 막대가 나타난다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 230,
+                "x2": 450,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 25,
+                "text": "넣은 NaOH 부피에 따른 이온 수 (상댓값)",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 55,
+                "y": 150,
+                "w": 18,
+                "h": 80,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 95,
+                "y": 150,
+                "w": 18,
+                "h": 80,
+                "fill": "green",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 95,
+                "y": 255,
+                "text": "0 mL",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 155,
+                "y": 190,
+                "w": 18,
+                "h": 40,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 175,
+                "y": 190,
+                "w": 18,
+                "h": 40,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 195,
+                "y": 150,
+                "w": 18,
+                "h": 80,
+                "fill": "green",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 195,
+                "y": 255,
+                "text": "10 mL",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 275,
+                "y": 150,
+                "w": 18,
+                "h": 80,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 295,
+                "y": 150,
+                "w": 18,
+                "h": 80,
+                "fill": "green",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 295,
+                "y": 255,
+                "text": "20 mL",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 375,
+                "y": 110,
+                "w": 18,
+                "h": 120,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 395,
+                "y": 150,
+                "w": 18,
+                "h": 80,
+                "fill": "green",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 415,
+                "y": 190,
+                "w": 18,
+                "h": 40,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 395,
+                "y": 255,
+                "text": "30 mL",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 275,
+                "w": 16,
+                "h": 16,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 82,
+                "y": 283,
+                "text": "H⁺",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "rect",
+                "x": 160,
+                "y": 275,
+                "w": 16,
+                "h": 16,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 182,
+                "y": 283,
+                "text": "Na⁺",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "rect",
+                "x": 260,
+                "y": 275,
+                "w": 16,
+                "h": 16,
+                "fill": "green",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 282,
+                "y": 283,
+                "text": "Cl⁻",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "rect",
+                "x": 360,
+                "y": 275,
+                "w": 16,
+                "h": 16,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 382,
+                "y": 283,
+                "text": "OH⁻",
+                "size": 19,
+                "anchor": "start"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 완전히 중화된 지점은 NaOH를 몇 mL 넣었을 때일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "10 mL",
+              "30 mL",
+              "20 mL"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "H⁺와 OH⁻가 모두 0"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "nt-ratio"
+            },
+            {
+              "value": 1,
+              "misconception": "nt-ratio"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "표에서 NaOH를 넣는 동안 개수가 변하지 않는 이온은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "Cl⁻",
+              "Na⁺",
+              "H⁺"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "반응에 참여하지 않는 이온"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "nt-ion"
+            },
+            {
+              "value": 2,
+              "misconception": "nt-ion"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "표의 실험(0.1 M 염산 20 mL, 0.1 M NaOH)에서 NaOH를 30 mL 넣었을 때 남는 OH⁻는 몇 mol일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.001
+          },
+          "hints": [
+            "중화에 쓰인 NaOH는 20 mL",
+            "남은 10 mL 속 OH⁻"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.003,
+              "misconception": "nt-mol"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 중화열**: 중화 반응은 열을 내놓는 반응이야. 산에 염기를 조금씩 넣으면 완전히 중화될 때까지 온도가 올라가고, 그 뒤에는 처음 온도 그대로인 염기 수용액이 더해지며 온도가 조금씩 내려가. 그래서 온도가 가장 높은 지점으로 중화점을 찾을 수 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "중화열 그래프. NaOH를 넣을수록 온도가 올라가다가 점선 지점에서 가장 높고 그 뒤로 조금씩 내려간다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 60,
+                "y2": 40,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 285,
+                "text": "넣은 NaOH 부피",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 30,
+                "text": "온도",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "path",
+                "d": "M 60 220 L 250 80 L 440 140",
+                "fill": "none",
+                "stroke": "heat",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 250,
+                "y1": 80,
+                "x2": 250,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 60,
+                "text": "가장 높은 온도",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "0.2 M NaOH 수용액 25 mL를 완전히 중화하려면 0.1 M 염산이 몇 mL 필요할까?",
+          "answer": {
+            "kind": "number",
+            "value": 50
+          },
+          "hints": [
+            "OH⁻ 몰수 = H⁺ 몰수"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 12.5,
+              "misconception": "nt-ratio"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "0.05 M Ca(OH)₂ 수용액 20 mL를 완전히 중화하려면 0.1 M 염산이 몇 mL 필요할까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "Ca(OH)₂는 2가"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 10,
+              "misconception": "nt-valence"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "HCl 0.01 mol이 든 염산에 NaOH 0.006 mol을 넣었어. 중화 반응으로 생긴 물은 몇 mol일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.006
+          },
+          "hints": [
+            "적은 쪽만큼 반응한다."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.01,
+              "misconception": "nt-ratio"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "염산에 NaOH 수용액을 조금씩 넣을 때 온도가 가장 높은 지점은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "NaOH를 처음 넣은 지점",
+              "완전히 중화된 지점",
+              "NaOH를 가장 많이 넣은 지점"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "중화열은 반응한 양에 비례"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "nt-heat"
+            },
+            {
+              "value": 2,
+              "misconception": "nt-heat"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "0.1 M 염산 55 mL와 0.1 M NaOH 수용액 45 mL를 섞었어. 섞은 용액의 pH는 얼마일까? (25 °C)",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "남은 H⁺ 몰수를 구해.",
+            "남은 H⁺ ÷ 전체 부피 0.1 L"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 7,
+              "misconception": "nt-ratio"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "생활 속 중화 반응(제산제, 벌레 물림, 토양 개량 등) 가운데 하나를 골라 그 원리를 설명하는 카드 뉴스를 만들어 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "산과 염기가 무엇인지 밝혔나요?",
+              "H⁺와 OH⁻의 반응으로 설명했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "중화열을 이용해 중화점을 찾는 실험을 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "측정할 값과 도구를 정했나요?",
+              "결과를 어떻게 그래프로 나타낼지 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 염산과 NaOH 수용액의 중화에서 Na⁺와 Cl⁻는 반응 전후에 그대로 용액 속에 남아. 이처럼 반응에 참여하지 않는 이온을 **구경꾼 이온**이라고 해. 물을 증발시키면 Na⁺와 Cl⁻가 결합한 염(NaCl)을 얻을 수 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "중화 반응 모형. H⁺와 OH⁻가 만나 H₂O가 된다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 100,
+                "cy": 120,
+                "r": 20,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 120,
+                "text": "H⁺",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 150,
+                "y": 120,
+                "text": "+",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 120,
+                "r": 22,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 120,
+                "text": "OH⁻",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 120,
+                "x2": 290,
+                "y2": 120,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "circle",
+                "cx": 340,
+                "cy": 120,
+                "r": 26,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 318,
+                "cy": 100,
+                "r": 11,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 362,
+                "cy": 100,
+                "r": 11,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 340,
+                "y": 175,
+                "text": "H₂O",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 250,
+                "text": "H⁺ 몰수 = OH⁻ 몰수일 때 완전히 중화",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "염산과 NaOH 수용액의 중화 반응에서 구경꾼 이온은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "H⁺와 OH⁻",
+              "H⁺와 Cl⁻",
+              "Na⁺와 Cl⁻"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "반응 전후 그대로 남는 이온"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "nt-ion"
+            },
+            {
+              "value": 1,
+              "misconception": "nt-ion"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "0.1 M NaOH 수용액 30 mL를 염산에 넣어 완전히 중화했어. 용액 속 Na⁺는 몇 mol일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.003
+          },
+          "hints": [
+            "Na⁺는 반응하지 않고 남는다."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.03,
+              "misconception": "nt-mol"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "이온으로 산과 염기를 설명한 아레니우스",
+      "md": "스반테 아레니우스는 1859년에 태어난 스웨덴의 화학자야. 물에 녹은 물질이 이온으로 나뉜다는 이론을 세우고, 산은 물에서 H⁺를, 염기는 OH⁻를 내놓는 물질이라고 설명했어. 이 공로로 1903년 노벨 화학상을 받았어.",
+      "sources": [
+        "https://www.britannica.com/biography/Svante-Arrhenius"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "story",
+      "title": "속이 쓰릴 때 먹는 제산제",
+      "md": "위에서는 음식을 소화하기 위해 강한 산인 염산이 나와. 위산이 너무 많으면 속이 쓰린데, 이때 먹는 제산제에는 수산화 마그네슘이나 탄산수소 나트륨 같은 염기성 물질이 들어 있어 위산의 일부를 중화해 줘.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "nt-ion",
+      "description": "중화 반응에서 실제로 반응하는 이온과 구경꾼 이온을 구별하지 못함",
+      "hint": "반응 전후 이온 수 표에서 변하는 이온과 변하지 않는 이온을 나누게 한다."
+    },
+    {
+      "id": "nt-mol",
+      "description": "몰 농도와 부피로 이온의 몰수를 구하지 못하거나 mL를 L로 바꾸지 않음",
+      "hint": "몰수 = 몰 농도 × 부피(L) 식에 단위를 붙여 쓰게 한다."
+    },
+    {
+      "id": "nt-ratio",
+      "description": "부피나 몰 농도가 같으면 중화된다고 생각하거나 남는 이온을 잘못 구함",
+      "hint": "H⁺와 OH⁻의 몰수를 각각 구해 비교하게 한다."
+    },
+    {
+      "id": "nt-valence",
+      "description": "2가 산이나 염기의 가수를 곱하지 않음",
+      "hint": "H₂SO₄ 1 mol이 내놓는 H⁺의 몰수를 이온화식으로 쓰게 한다."
+    },
+    {
+      "id": "nt-heat",
+      "description": "중화열과 중화점의 관계를 모름",
+      "hint": "넣은 부피에 따른 온도 그래프에서 가장 높은 점을 찾게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **중화 반응의 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "H₂SO₄는 몇 가 산일까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "2가",
+                "1가",
+                "4가"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "1 mol이 내놓는 H⁺의 몰수",
+              "H₂SO₄ → 2H⁺ + SO₄²⁻",
+              "H⁺가 몇 개?"
+            ],
+            "solution": "**2가**야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "0.1 M NaOH 수용액 200 mL 속 OH⁻는 몇 mol일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.02
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "몰 농도 × 부피(L)",
+              "200 mL는 0.2 L",
+              "NaOH는 1가"
+            ],
+            "solution": "**0.02** mol이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "중화 반응이 일어날 때 용액의 온도는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "내려간다",
+                "올라간다",
+                "변하지 않는다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "중화 반응은 열을 낸다",
+              "중화열",
+              "온도는 어떻게 될까?"
+            ],
+            "solution": "**올라가.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **양적 관계**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "0.3 M 염산 20 mL를 완전히 중화하려면 0.2 M NaOH 수용액이 몇 mL 필요할까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "H⁺ 몰수 = OH⁻ 몰수",
+              "0.3 × 20 = 0.2 × V",
+              "V를 구해."
+            ],
+            "solution": "**30** mL야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "0.2 M H₂SO₄ 10 mL를 완전히 중화하려면 0.1 M NaOH 수용액이 몇 mL 필요할까?",
+            "answer": {
+              "kind": "number",
+              "value": 40
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "H₂SO₄는 2가",
+              "2 × 0.2 × 10 = 0.1 × V",
+              "V를 구해."
+            ],
+            "solution": "**40** mL야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "0.1 M 염산 20 mL와 0.1 M NaOH 수용액 10 mL를 섞은 용액은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "중성",
+                "염기성",
+                "산성"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "H⁺와 OH⁻의 몰수를 비교해.",
+              "H⁺가 더 많다",
+              "남는 이온은?"
+            ],
+            "solution": "H⁺가 남아 **산성**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **양적 관계의 응용**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "0.1 M 염산 30 mL에 0.1 M NaOH 수용액 40 mL를 섞었어. 남는 OH⁻는 몇 mol일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.001
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "H⁺ 0.003 mol, OH⁻ 0.004 mol",
+              "적은 쪽만큼 반응",
+              "차이를 구해."
+            ],
+            "solution": "**0.001** mol이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "0.1 M Ca(OH)₂ 수용액 15 mL를 완전히 중화하려면 0.2 M 염산이 몇 mL 필요할까?",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "Ca(OH)₂는 2가",
+              "2 × 0.1 × 15 = 0.2 × V",
+              "V를 구해."
+            ],
+            "solution": "**15** mL야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "같은 몰 농도, 같은 부피의 H₂SO₄와 NaOH 수용액을 섞은 용액은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "산성",
+                "중성",
+                "염기성"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "H₂SO₄는 2가, NaOH는 1가",
+              "H⁺가 OH⁻의 2배",
+              "남는 이온은?"
+            ],
+            "solution": "H⁺가 남아 **산성**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

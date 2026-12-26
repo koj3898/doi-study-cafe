@@ -292,3 +292,12 @@
 | 2 | s.h2.shift.pressure | 압력 변화와 평형 이동 | 1, s.m1.gas.boyle | 12화학03-04 |
 | 3 | s.h2.shift.temp | 온도 변화와 평형 이동 | 2, s.m3.react.energy | 12화학03-04 |
 | 4 | s.h2.shift.life | 평형 이동의 이용 (올림피아드 4층) | 3 | 12화학03-04 |
+
+### 고2 12단원 pH와 중화 반응 (T364)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h2.acid.water | 물의 자동 이온화와 pH | s.h2.shift.life, s.h1.react.acid | 12화학04-01 |
+| 2 | s.h2.acid.molar | 몰 농도와 용액 만들기 | 1, s.h2.mole.mole | 12화학04-02 |
+| 3 | s.h2.acid.neutral | 중화 반응의 양적 관계 | 2, s.h1.react.neutral | 12화학04-03 |
+| 4 | s.h2.acid.titration | 중화 적정 (올림피아드 4층) | 3 | 12화학04-04 |
