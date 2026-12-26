@@ -1,0 +1,1265 @@
+{
+  "id": "s.h2.equil.quotient",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "matter",
+  "title": "반응 지수와 반응의 진행 방향",
+  "summary": "평형이 아닌 어느 순간의 농도를 평형 상수식과 같은 꼴에 넣어 구한 값을 반응 지수 Q라고 해. Q가 K보다 작으면 생성물이 늘어나는 정반응 쪽으로, Q가 K보다 크면 반응물이 늘어나는 역반응 쪽으로 반응이 진행되고, Q와 K가 같으면 평형 상태야. 용액에서 이온 농도의 곱이 평형 상수보다 커지면 앙금이 생기는 것도 같은 원리야.",
+  "prerequisites": [
+    "s.h2.equil.constant"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**반응 지수 Q**: 평형이 아닌 어느 순간의 농도를 평형 상수식과 같은 꼴에 넣어 구한 값이야.\n\n- Q < K: 생성물이 부족하므로 **정반응** 쪽으로 진행\n- Q = K: **평형** 상태\n- Q > K: 생성물이 너무 많으므로 **역반응** 쪽으로 진행\n\n반응은 언제나 Q가 K와 같아지는 쪽으로 진행해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "수직선 위의 Q와 K. 가운데 보라색 K 표시가 있고, 왼쪽 파란 점(Q < K)에서 K 쪽으로, 오른쪽 빨간 점(Q > K)에서 K 쪽으로 화살표가 있다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 150,
+                "x2": 440,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 120,
+                "x2": 240,
+                "y2": 180,
+                "stroke": "purple",
+                "width": 5
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 105,
+                "text": "K",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 110,
+                "cy": 150,
+                "r": 9,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 125,
+                "y1": 190,
+                "x2": 220,
+                "y2": 190,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 230,
+                "text": "Q < K: 정반응 쪽",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 370,
+                "cy": 150,
+                "r": 9,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 355,
+                "y1": 190,
+                "x2": 260,
+                "y2": 190,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 230,
+                "text": "Q > K: 역반응 쪽",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 275,
+                "text": "Q = K: 평형",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "반응 지수 Q가 평형 상수 K보다 작을 때 반응은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "역반응 쪽으로 진행한다",
+              "평형 상태라 변화가 없다",
+              "정반응 쪽으로 진행한다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "Q가 커져야 K와 같아진다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rq-dir"
+            },
+            {
+              "value": 1,
+              "misconception": "rq-dir"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "A ⇌ B 반응에서 어느 순간 [A] = 0.4 mol/L, [B] = 0.2 mol/L이야. 이때 반응 지수 Q는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.5
+          },
+          "hints": [
+            "K식과 같은 꼴"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "rq-calc"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "반응 지수 Q와 평형 상수 K가 같을 때는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "평형 상태이다",
+              "정반응만 일어난다",
+              "역반응만 일어난다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "Q = K"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "rq-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "rq-dir"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**Q로 방향 예측하기**: A ⇌ B(K = 2)에서 어느 순간 [A] = 0.1 mol/L, [B] = 0.4 mol/L이면 Q = 0.4 / 0.1 = 4야. Q > K이므로 B가 줄고 A가 늘어나는 역반응 쪽으로 진행해.\n\n반응물만 넣고 시작하면 Q는 0에서 출발해 점점 커지다가 K에 이르러 멈춰."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "시간에 따른 Q 그래프. Q가 0에서 빠르게 커지다가 점선으로 그린 K 높이에 가까워져 수평이 된다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 260,
+                "x2": 450,
+                "y2": 260,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 260,
+                "x2": 60,
+                "y2": 40,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 255,
+                "y": 290,
+                "text": "시간",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 30,
+                "text": "Q",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 90,
+                "x2": 450,
+                "y2": 90,
+                "stroke": "purple",
+                "width": 3,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 75,
+                "text": "K",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "path",
+                "d": "M 60 258 Q 160 100 280 92 L 440 92",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 4
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 200,
+                "text": "반응물만 넣고 시작",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "A ⇌ B(K = 3)에서 어느 순간 [A] = 0.2 mol/L, [B] = 0.8 mol/L야. 반응의 진행 방향은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "정반응 쪽, B가 늘어난다",
+              "역반응 쪽, A가 늘어난다",
+              "평형이라 변화가 없다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "Q를 먼저 구해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rq-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "rq-calc"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "반응물만 넣고 시작한 반응에서 시간이 지날수록 Q는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "처음부터 K와 같다",
+              "K보다 큰 값에서 점점 작아진다",
+              "0에서 점점 커져 K에 가까워진다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "처음에는 생성물이 없다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rq-calc"
+            },
+            {
+              "value": 1,
+              "misconception": "rq-dir"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "반응 지수와 평형 상수를 비교해 반응의 진행 방향을 정하는 방법을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "Q < K이면 정반응 쪽이라고 썼나요?",
+              "Q > K이면 역반응 쪽이라고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 세 용기의 반응 지수**: 같은 온도에서 H₂ + I₂ ⇌ 2HI(K = 49)의 세 용기 속 농도를 측정했어."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "어느 순간의 농도 (mol/L)",
+            "headers": [
+              "용기",
+              "[H₂]",
+              "[I₂]",
+              "[HI]"
+            ],
+            "rows": [
+              [
+                "가",
+                "0.10",
+                "0.10",
+                "0.50"
+              ],
+              [
+                "나",
+                "0.10",
+                "0.10",
+                "0.70"
+              ],
+              [
+                "다",
+                "0.05",
+                "0.05",
+                "0.50"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "세 용기. 용기 가, 나, 다가 나란히 놓여 있고 아래에 K = 49라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 30,
+                "y": 70,
+                "w": 120,
+                "h": 120,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 50,
+                "text": "용기 가",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 130,
+                "text": "Q = ?",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 180,
+                "y": 70,
+                "w": 120,
+                "h": 120,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 50,
+                "text": "용기 나",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 130,
+                "text": "Q = ?",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 330,
+                "y": 70,
+                "w": 120,
+                "h": 120,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 50,
+                "text": "용기 다",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 130,
+                "text": "Q = ?",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 250,
+                "text": "K = 49",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "표의 용기 가에서 반응 지수 Q는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 25
+          },
+          "hints": [
+            "[HI]² ÷ ([H₂][I₂])",
+            "0.25 ÷ 0.01"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "rq-calc"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "표에서 평형 상태인 용기는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "나",
+              "가",
+              "다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "Q = 49인 용기"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "rq-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "rq-dir"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "표의 용기 다에서 앞으로 일어날 변화는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "HI가 늘고 H₂와 I₂가 줄어든다",
+              "HI가 줄고 H₂와 I₂가 늘어난다",
+              "아무 변화가 일어나지 않는다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "용기 다의 Q와 K를 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rq-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "rq-dir"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 평형 농도 예측**: A ⇌ B처럼 계수가 1인 반응에서 평형일 때 [B] / [A] = K야. 그래서 A만 넣고 시작해도 평형에서 두 물질이 어떤 비율로 나뉠지 알 수 있어. 예를 들어 K = 2이면 평형에서 B가 A의 2배야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "평형에서 나뉜 양. 0.6 mol 막대가 A 0.2(하늘색)와 B 0.4(주황색)로 나뉘어 있고 '평형: B가 A의 2배'라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 120,
+                "w": 360,
+                "h": 50,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 120,
+                "w": 120,
+                "h": 50,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "rect",
+                "x": 180,
+                "y": 120,
+                "w": 240,
+                "h": 50,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 145,
+                "text": "A 0.2",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 145,
+                "text": "B 0.4",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 80,
+                "text": "A만 0.6 mol 넣기 (K = 2)",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 230,
+                "text": "평형: B가 A의 2배",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "A ⇌ B 반응의 K = 2야. 1 L 용기에 A만 0.3 mol 넣었을 때 평형에서 B는 몇 mol일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.2
+          },
+          "hints": [
+            "평형에서 B는 A의 2배",
+            "A와 B를 더하면 0.3 mol"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.6,
+              "misconception": "rq-dir"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "A + B ⇌ C(K = 0.5)에서 어느 순간 세 물질의 농도가 모두 1 mol/L야. 반응의 진행 방향은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "정반응 쪽, C가 늘어난다",
+              "평형이라 변화가 없다",
+              "역반응 쪽, C가 줄어든다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "Q = 1 ÷ (1 × 1)"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rq-dir"
+            },
+            {
+              "value": 1,
+              "misconception": "rq-calc"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "N₂O₄ ⇌ 2NO₂ 반응(K = 0.2)에서 어느 순간 [N₂O₄] = 0.2 mol/L, [NO₂] = 0.1 mol/L이야. 이때 반응 지수 Q는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.05
+          },
+          "hints": [
+            "[NO₂]를 제곱해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.5,
+              "misconception": "rq-calc"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "N₂O₄ ⇌ 2NO₂(K = 0.2) 용기에 [N₂O₄] = 0.2 mol/L, [NO₂] = 0.1 mol/L가 있어. 앞으로 일어날 색 변화는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "NO₂가 늘어 갈색이 진해진다",
+              "NO₂가 줄어 갈색이 옅어진다",
+              "평형이라 색이 변하지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "Q를 구해 K와 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "rq-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "rq-dir"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "평형 상태인 용기에서 생성물만 조금 빼내면 Q는 어떻게 되고 반응은 어느 쪽으로 진행할까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "Q가 K보다 커져 역반응 쪽으로 진행한다",
+              "Q가 K보다 작아져 정반응 쪽으로 진행한다",
+              "Q는 그대로이고 반응도 그대로이다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "생성물이 줄면 Q의 분자가?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rq-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "rq-calc"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "Q와 K를 저울이나 시소에 빗대어 반응의 진행 방향을 설명하는 그림 카드를 만들어 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "Q < K, Q = K, Q > K를 모두 나타냈나요?",
+              "각 경우 어느 쪽으로 진행하는지 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "강물에 사는 물고기에게 해로운 앙금이 생기지 않도록 하는 방법을 반응 지수로 설명하는 안내문을 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "이온 농도와 앙금의 관계를 썼나요?",
+              "Q를 낮추는 방법을 제안했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 앙금이 생기는 반응도 평형으로 볼 수 있어. 물에 조금 녹는 염 MX는 MX(s) ⇌ M⁺(aq) + X⁻(aq)의 용해 평형을 이루고, 평형 상수는 K = [M⁺][X⁻]야.\n\n두 용액을 섞었을 때 이온 농도의 곱 Q가 K보다 크면 앙금이 생기고, 작으면 생기지 않아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "앙금이 생기는 시험관. 다른 용액을 부은 시험관 바닥에 흰 앙금이 쌓여 있고, 'Q > K 이면 앙금이 생긴다'고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 50,
+                "w": 80,
+                "h": 200,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 30
+              },
+              {
+                "kind": "rect",
+                "x": 204,
+                "y": 120,
+                "w": 72,
+                "h": 128,
+                "fill": "water",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 206,
+                "y": 220,
+                "w": 68,
+                "h": 26,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "line",
+                "x1": 120,
+                "y1": 60,
+                "x2": 195,
+                "y2": 100,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 45,
+                "text": "다른 용액",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 233,
+                "text": "앙금",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 233,
+                "x2": 280,
+                "y2": 233,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "Q > K 이면 앙금이 생긴다",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "두 용액을 섞었더니 이온 농도의 곱 Q가 용해 평형 상수 K보다 커졌어. 이때 일어나는 일은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "앙금이 모두 녹아 이온 농도가 늘어난다",
+              "아무 변화도 일어나지 않는다",
+              "앙금이 생겨 이온 농도가 줄어든다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "Q > K이면 역반응 쪽"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rq-dir"
+            },
+            {
+              "value": 1,
+              "misconception": "rq-dir"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "어떤 염 MX의 용해 평형 상수는 K = 0.0004야. 섞은 용액에서 [M⁺] = [X⁻] = 0.03 mol/L이면 이온 농도의 곱 Q는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.0009
+          },
+          "hints": [
+            "두 농도를 곱해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.06,
+              "misconception": "rq-calc"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "반응이 거꾸로도 일어남을 알아챈 베르톨레",
+      "md": "클로드 루이 베르톨레는 1748년에 태어난 프랑스의 화학자야. 1798년 이집트 원정에 참여했다가 소금 호숫가에 탄산 나트륨이 쌓이는 것을 보고, 반응은 물질의 양에 따라 거꾸로도 일어날 수 있다고 생각했어. 이 생각은 뒤에 화학 평형 연구의 출발점이 되었어.",
+      "sources": [
+        "https://www.britannica.com/biography/Claude-Louis-Berthollet"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "수질 분석 연구원",
+      "md": "수질 분석 연구원은 강물이나 수돗물 속 이온의 농도를 측정하고, 배관이나 보일러 안에 앙금이 쌓이지 않을지 예측해. 이온 농도의 곱을 평형 상수와 비교해 앙금이 생길 위험이 있으면 물을 처리하는 방법을 제안해.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "rq-dir",
+      "description": "Q와 K의 크기를 비교해 반응의 진행 방향을 정하지 못함",
+      "hint": "수직선에 Q와 K를 놓고 Q가 K 쪽으로 움직이는 방향을 화살표로 그리게 한다."
+    },
+    {
+      "id": "rq-calc",
+      "description": "반응 지수를 구할 때 식의 꼴을 틀리거나 Q와 K를 혼동함",
+      "hint": "평형 상수식을 먼저 쓰고 그 순간의 농도를 넣게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **반응 지수의 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "Q > K일 때 반응의 진행 방향은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "역반응 쪽",
+                "정반응 쪽",
+                "변화 없음"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "Q가 너무 크다",
+              "Q가 작아지려면 생성물이?",
+              "생성물이 줄어드는 쪽"
+            ],
+            "solution": "**역반응 쪽**이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "A ⇌ B 반응에서 어느 순간 [A] = 0.5 mol/L, [B] = 0.1 mol/L이야. Q는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "Q는 K식과 같은 꼴",
+              "Q = [B] ÷ [A]",
+              "그 순간의 농도를 넣어."
+            ],
+            "solution": "**0.2**야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "반응 지수와 평형 상수가 같은 상태는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "정반응만 일어나는 상태",
+                "평형 상태",
+                "반응이 시작되기 전 상태"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "Q = K",
+              "더 이상 변하지 않는 상태",
+              "정반응과 역반응 속도가 같다"
+            ],
+            "solution": "**평형 상태**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **진행 방향 예측**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "A ⇌ B(K = 10)에서 어느 순간 [A] = 0.1 mol/L, [B] = 0.5 mol/L야. 반응의 진행 방향은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "역반응 쪽",
+                "변화 없음",
+                "정반응 쪽"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "Q = 0.5 ÷ 0.1",
+              "Q와 10을 비교해.",
+              "Q가 K보다 작으면?"
+            ],
+            "solution": "Q = 5 < 10이라 **정반응 쪽**이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "N₂O₄ ⇌ 2NO₂ 반응에서 어느 순간 [N₂O₄] = [NO₂] = 0.4 mol/L야. Q는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "계수 2는 지수",
+              "Q = [NO₂]² ÷ [N₂O₄]",
+              "그 순간의 농도를 넣어."
+            ],
+            "solution": "**0.4**야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "Q가 K보다 작은 상태에서 시간이 지나면 Q는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "커져서 K와 같아진다",
+                "작아져서 0이 된다",
+                "변하지 않는다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "Q < K이면 정반응 쪽",
+              "생성물이 늘면 Q는?",
+              "언제 멈출까?"
+            ],
+            "solution": "**커져서 K와 같아져.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **반응 지수의 응용**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "A + B ⇌ C 반응의 K = 4야. [A] = [B] = 0.5 mol/L인 평형 상태라면 [C]는 몇 mol/L일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "평형이면 [C] ÷ ([A][B]) = K",
+              "[C] = K × [A] × [B]",
+              "주어진 값을 넣어."
+            ],
+            "solution": "**1** mol/L야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "이온 농도의 곱이 용해 평형 상수보다 작은 용액에 그 염의 고체를 넣으면?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "고체가 녹지 않고 앙금이 더 생긴다",
+                "고체가 더 녹는다",
+                "아무 변화도 없다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "Q < K이면 정반응(녹는 쪽)",
+              "녹는 반응이 정반응",
+              "고체는 어떻게 될까?"
+            ],
+            "solution": "**고체가 더 녹아.**"
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "H₂ + I₂ ⇌ 2HI(K = 49) 용기 가운데 정반응 쪽으로 진행하는 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "[H₂] = [I₂] = 0.1, [HI] = 0.7 mol/L",
+                "[H₂] = [I₂] = 0.1, [HI] = 0.8 mol/L",
+                "[H₂] = [I₂] = 0.1, [HI] = 0.5 mol/L"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "세 용기의 Q를 구해.",
+              "[HI]²을 0.01로 나눠.",
+              "Q가 49보다 작은 용기는?"
+            ],
+            "solution": "Q = 25인 **[HI] = 0.5 mol/L 용기**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
