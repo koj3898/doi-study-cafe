@@ -283,3 +283,12 @@
 | 2 | s.h2.equil.constant | 평형 상수 | 1, s.h2.mole.mole | 12화학03-02 |
 | 3 | s.h2.equil.quotient | 반응 지수와 반응의 진행 방향 | 2 | 12화학03-03 |
 | 4 | s.h2.equil.ice | 평형 농도 구하기 (올림피아드 4층) | 3, s.h2.mole.stoich | 12화학03-02 |
+
+### 고2 11단원 화학 평형의 이동 (T363)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h2.shift.conc | 농도 변화와 평형 이동 | s.h2.equil.ice, s.h2.equil.quotient | 12화학03-04 |
+| 2 | s.h2.shift.pressure | 압력 변화와 평형 이동 | 1, s.m1.gas.boyle | 12화학03-04 |
+| 3 | s.h2.shift.temp | 온도 변화와 평형 이동 | 2, s.m3.react.energy | 12화학03-04 |
+| 4 | s.h2.shift.life | 평형 이동의 이용 (올림피아드 4층) | 3 | 12화학03-04 |
