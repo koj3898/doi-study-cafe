@@ -1,0 +1,1260 @@
+{
+  "id": "s.h2.quantum.relativity",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "motion-energy",
+  "title": "특수 상대성 이론",
+  "summary": "특수 상대성 이론은 두 가정에서 출발해. 모든 관성계에서 물리 법칙은 같고, 진공에서 빛의 속력은 관찰자나 광원의 운동과 관계없이 모든 관성계에서 같다는 것이야. 그 결과 정지한 관찰자가 보기에 움직이는 관찰자의 시간은 느리게 가고(시간 팽창), 운동 방향의 길이는 짧아져(길이 수축). 그 정도는 상대론 배율(빛의 속력의 0.6배에서 1.25, 0.8배에서 5/3)로 나타내. 뮤온의 수명, GPS 위성 시계 보정이 이 효과를 보여 줘.",
+  "prerequisites": [
+    "s.h2.quantum.semi",
+    "s.h2.mech.newton"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**두 가지 가정**: 1905년 아인슈타인은 두 가정으로 특수 상대성 이론을 세웠어.\n\n1. **상대성 원리**: 모든 관성계(정지해 있거나 일정한 속도로 움직이는 기준틀)에서 물리 법칙은 같다.\n2. **광속 불변 원리**: 진공에서 빛의 속력은 관찰자나 광원의 운동과 관계없이 모든 관성계에서 같다(초속 약 30만 km).\n\n달리는 기차에서 앞으로 던진 공의 속력은 기차 속력이 더해져 보이지만, 빛은 그렇지 않아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "움직이는 우주선과 빛. 우주선이 앞으로 빛을 쏘아도 밖에 선 사람이 잰 빛의 속력은 같다.",
+            "shapes": [
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    80,
+                    130
+                  ],
+                  [
+                    260,
+                    130
+                  ],
+                  [
+                    300,
+                    150
+                  ],
+                  [
+                    260,
+                    170
+                  ],
+                  [
+                    80,
+                    170
+                  ]
+                ],
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 150,
+                "x2": 440,
+                "y2": 150,
+                "stroke": "orange",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 200,
+                "x2": 200,
+                "y2": 200,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 140,
+                "y": 225,
+                "text": "우주선의 운동",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 125,
+                "text": "빛",
+                "size": 19
+              },
+              {
+                "kind": "icon",
+                "x": 420,
+                "y": 240,
+                "char": "🧑",
+                "size": 30
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "누가 재도 빛의 속력은 같다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "특수 상대성 이론의 두 가정 가운데 하나는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "빛의 속력은 관찰자의 속력에 따라 달라진다",
+              "모든 관성계에서 진공 속 빛의 속력은 같다",
+              "움직이는 물체에는 물리 법칙이 다르게 적용된다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "광속 불변"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rl-light"
+            },
+            {
+              "value": 2,
+              "misconception": "rl-frame"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "초속 10만 km로 날아가는 우주선이 앞쪽으로 빛을 쏘면, 정지한 관찰자가 잰 빛의 속력은 초속 몇 만 km일까? (진공에서 빛의 속력은 초속 30만 km)",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "빛의 속력은 더해지지 않아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 40,
+              "misconception": "rl-light"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "관성계에 해당하는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "급정거하는 버스 안",
+              "출발하며 속력이 빨라지는 엘리베이터 안",
+              "일정한 속도로 곧게 달리는 기차 안"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "속도가 변하지 않는 기준틀"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rl-frame"
+            },
+            {
+              "value": 1,
+              "misconception": "rl-frame"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**시간 팽창과 길이 수축**: 빛의 속력이 누구에게나 같으려면 시간과 길이가 관찰자에 따라 달라져야 해.\n\n- **시간 팽창**(시간 지연): 정지한 관찰자가 보기에 움직이는 시계는 느리게 가. 움직이는 쪽에서 지난 시간 × 상대론 배율 = 정지한 쪽에서 잰 시간\n- **길이 수축**: 움직이는 물체의 운동 방향 길이는 짧게 측정돼. 정지 길이 ÷ 상대론 배율 = 측정 길이\n\n여기서 곱하고 나누는 수를 **상대론 배율**(γ, 감마)이라고 해. 상대론 배율은 속력이 빛의 속력의 0.6배일 때 1.25, 0.8배일 때 5/3(약 1.67)이고, 빛의 속력에 가까워질수록 한없이 커져."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "빛 시계. 멈춘 빛 시계에서는 빛이 위아래로 곧게 오가고, 움직이는 빛 시계에서는 빛이 비스듬히 더 긴 길을 간다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 60,
+                "x2": 180,
+                "y2": 60,
+                "stroke": "ink",
+                "width": 4,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 240,
+                "x2": 180,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 4,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 140,
+                "y1": 235,
+                "x2": 140,
+                "y2": 65,
+                "stroke": "orange",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 140,
+                "y": 280,
+                "text": "멈춘 빛 시계",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 60,
+                "x2": 140,
+                "y2": 60,
+                "stroke": "ink",
+                "width": 4,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 240,
+                "x2": 140,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 4,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 60,
+                "x2": 380,
+                "y2": 60,
+                "stroke": "ink",
+                "width": 4,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 240,
+                "x2": 380,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 4,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 235,
+                "x2": 340,
+                "y2": 65,
+                "stroke": "orange",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 270,
+                "x2": 340,
+                "y2": 270,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 290,
+                "text": "움직이면 빛이 더 긴 길을 간다",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "멈춤",
+              "움직임"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "빛의 속력의 0.6배로 움직이는 우주선 안의 시계로 4초가 지나는 동안 정지한 관찰자의 시계로는 몇 초가 지날까? (상대론 배율 1.25)",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "4 × 1.25"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3.2,
+              "misconception": "rl-time"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "정지 상태에서 길이 100 m인 우주선이 빛의 속력의 0.6배로 지나갈 때 정지한 관찰자가 잰 길이는 몇 m일까? (상대론 배율 1.25)",
+          "answer": {
+            "kind": "number",
+            "value": 80
+          },
+          "hints": [
+            "100 ÷ 1.25"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 125,
+              "misconception": "rl-length"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "움직이는 빛 시계가 정지한 관찰자에게 느리게 가는 것처럼 보이는 까닭을 빛의 속력이 일정하다는 사실로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "움직이는 시계의 빛이 더 긴 비스듬한 길을 간다고 썼나요?",
+              "빛의 속력이 같으니 한 번 오가는 데 더 오래 걸린다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 속력과 상대론 배율**: 속력이 빛의 속력에 가까워질수록 상대론 배율이 어떻게 변하는지 정리했어."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "속력과 상대론 배율",
+            "headers": [
+              "속력 (빛의 속력의 몇 배)",
+              "상대론 배율"
+            ],
+            "rows": [
+              [
+                "0.6",
+                "1.25"
+              ],
+              [
+                "0.8",
+                "약 1.67"
+              ],
+              [
+                "0.9",
+                "약 2.29"
+              ],
+              [
+                "0.99",
+                "약 7.09"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "뮤온의 여행. 약 10킬로미터 높이에서 생긴 뮤온이 땅까지 도달한다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 0,
+                "y": 230,
+                "w": 480,
+                "h": 70,
+                "fill": "soil",
+                "stroke": "none"
+              },
+              {
+                "kind": "icon",
+                "x": 240,
+                "y": 30,
+                "char": "✨",
+                "size": 28
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 50,
+                "x2": 240,
+                "y2": 225,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end",
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 268,
+                "y": 40,
+                "text": "약 10 km 높이에서 생김",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 260,
+                "text": "땅까지 도달하는 뮤온",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 255,
+                "y": 140,
+                "text": "시간이 느리게 흐른다",
+                "size": 19,
+                "anchor": "start"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 속력이 빛의 속력에 가까워질수록 상대론 배율은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "급격히 커진다",
+              "점점 줄어든다",
+              "1로 일정하다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "0.9와 0.99를 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "rl-time"
+            },
+            {
+              "value": 2,
+              "misconception": "rl-time"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표의 0.99배 속력으로 움직이는 우주선 시계로 1년이 지나면 지구 시계로는 약 몇 년이 지날까? (소수 첫째 자리에서 반올림)",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "hints": [
+            "1 × 7.09"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.14,
+              "misconception": "rl-time"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "약 10 km 높이에서 생긴 뮤온이 수명이 아주 짧은데도 땅까지 많이 도달하는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "뮤온이 빛보다 빠르게 날아와서",
+              "빠르게 움직이는 뮤온의 시간이 지상에서 보기에 느리게 가서",
+              "뮤온은 수명이 끝나지 않는 입자라서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "시간 팽창"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rl-light"
+            },
+            {
+              "value": 2,
+              "misconception": "rl-time"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 상대성 이론과 기술**: GPS 위성은 빠르게 움직여 특수 상대성 이론에 따라 시계가 하루에 약 7 μs 느려지고, 지구 중력이 약한 높은 곳에 있어 일반 상대성 이론에 따라 약 45 μs 빨라져. 모두 합하면 하루에 약 38 μs 빨라지므로 위성 시계를 미리 보정해. 보정하지 않으면 위치 오차가 하루에 수 km씩 쌓여. 입자 가속기에서도 빠른 입자의 수명이 늘어난 것을 측정해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "GPS 위성과 지구. 위성 두 개가 지구로 신호를 보내고 위성 시계를 보정한다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 260,
+                "r": 120,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 90,
+                "y": 50,
+                "w": 60,
+                "h": 30,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 65,
+                "x2": 90,
+                "y2": 65,
+                "stroke": "blue",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 65,
+                "x2": 180,
+                "y2": 65,
+                "stroke": "blue",
+                "width": 4
+              },
+              {
+                "kind": "rect",
+                "x": 330,
+                "y": 70,
+                "w": 60,
+                "h": 30,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 85,
+                "x2": 330,
+                "y2": 85,
+                "stroke": "blue",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 390,
+                "y1": 85,
+                "x2": 420,
+                "y2": 85,
+                "stroke": "blue",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 120,
+                "y1": 82,
+                "x2": 220,
+                "y2": 170,
+                "stroke": "line",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "line",
+                "x1": 360,
+                "y1": 102,
+                "x2": 260,
+                "y2": 170,
+                "stroke": "line",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "위성 시계 보정",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "정지 수명이 2 μs인 입자가 빛의 속력의 0.8배로 움직이면 실험실에서 잰 수명은 약 몇 μs일까? (상대론 배율 5/3, 소수 둘째 자리에서 반올림)",
+          "answer": {
+            "kind": "number",
+            "value": 3.3
+          },
+          "hints": [
+            "2 × 5 ÷ 3",
+            "약 3.33"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1.2,
+              "misconception": "rl-time"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "빛의 속력의 0.8배로 지구를 떠난 우주선이 지구에서 잰 거리 20광년인 별까지 갈 때, 우주선 안에서 잰 그 거리는 몇 광년일까? (상대론 배율 5/3)",
+          "answer": {
+            "kind": "number",
+            "value": 12
+          },
+          "hints": [
+            "20 ÷ 5/3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 33.3,
+              "misconception": "rl-length"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "GPS 위성의 시계를 상대성 이론으로 보정하지 않으면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "위성의 궤도가 바뀌어 위성이 떨어진다",
+              "아무 영향 없이 정확한 위치가 나온다",
+              "위치 계산에 하루에 수 km씩 오차가 쌓인다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "하루 약 38 μs 차이"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "rl-gps"
+            },
+            {
+              "value": 1,
+              "misconception": "rl-gps"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "우주선이 빛의 속력의 0.6배로 지구에서 잰 거리 6광년인 별까지 가는 데 지구 시계로 몇 년이 걸릴까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "시간 = 거리 ÷ 속력",
+            "6 ÷ 0.6"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3.6,
+              "misconception": "rl-time"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "빛의 속력의 0.6배로 움직이는 우주선이 지구 시계로 10년 동안 날아갔다면 우주선 안의 시계로는 몇 년이 지났을까? (상대론 배율 1.25)",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "hints": [
+            "10 ÷ 1.25"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 12.5,
+              "misconception": "rl-time"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "빛의 속력에 가깝게 여행하는 우주 여행자의 일기를 시간 팽창과 길이 수축을 넣어 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "여행자와 지구 사람의 시간이 다르게 흐르는 장면을 넣었나요?",
+              "길이 수축을 바른 방향(운동 방향)으로 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "상대성 이론을 고려하지 않으면 제대로 작동하지 않을 기술을 찾고, 그 까닭을 조사하는 계획을 세워 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "GPS 같은 구체적인 기술을 골랐나요?",
+              "어떤 자료를 어디서 찾을지 정했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 쌍둥이 가운데 한 명이 빛에 가까운 속력으로 우주를 다녀오면, 돌아왔을 때 여행한 쪽이 더 적게 나이를 먹어. 방향을 바꾸며 가속한 쪽이 여행한 쌍둥이라서 두 사람의 처지가 같지 않기 때문이야. 또 특수 상대성 이론에서는 질량도 에너지의 한 형태라서, 에너지 = 질량 × 빛의 속력²이 성립해. 핵발전과 태양의 에너지가 이 관계로 설명돼."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "쌍둥이. 우주 여행을 다녀온 쪽은 젊고, 지구에 남은 쪽은 더 나이가 들었다.",
+            "shapes": [
+              {
+                "kind": "icon",
+                "x": 120,
+                "y": 140,
+                "char": "🧑",
+                "size": 40
+              },
+              {
+                "kind": "icon",
+                "x": 360,
+                "y": 140,
+                "char": "🧓",
+                "size": 40
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 200,
+                "text": "여행한 쪽",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 200,
+                "text": "지구에 남은 쪽",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 160,
+                "y1": 100,
+                "x2": 320,
+                "y2": 100,
+                "stroke": "line",
+                "width": 2,
+                "arrow": "both"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "돌아오면 나이가 다르다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "쌍둥이 가운데 한 명이 빛에 가까운 속력으로 우주 여행을 다녀오면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "여행한 쪽이 더 적게 나이를 먹는다",
+              "지구에 남은 쪽이 더 적게 나이를 먹는다",
+              "둘이 똑같이 나이를 먹는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "움직인 쪽의 시간"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "rl-time"
+            },
+            {
+              "value": 2,
+              "misconception": "rl-time"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "질량 2 g이 모두 에너지로 바뀌면 약 몇 조 J일까? (에너지 = 질량(kg) × 빛의 속력², 빛의 속력 300000000 m/s)",
+          "answer": {
+            "kind": "number",
+            "value": 180
+          },
+          "hints": [
+            "0.002 × 90000000000000000",
+            "1조 = 1000000000000"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 180000,
+              "misconception": "rl-time"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "빛의 속력을 정밀하게 잰 마이컬슨",
+      "md": "앨버트 마이컬슨은 1852년에 태어난 미국의 물리학자야. 1887년 몰리와 함께 지구의 운동 방향에 따라 빛의 속력이 달라지는지 정밀하게 쟀지만 차이를 찾지 못했어. 이 결과는 빛의 속력이 일정하다는 생각을 뒷받침했고, 그는 1907년 미국인 최초로 노벨 물리학상을 받았어.",
+      "sources": [
+        "https://www.britannica.com/biography/A-A-Michelson"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "위성 항법 시스템 엔지니어",
+      "md": "위성 항법 엔지니어는 GPS 같은 위성 신호로 위치를 계산하는 시스템을 만들어. 위성과 수신기 사이 신호가 오가는 시간을 10억분의 1초 단위로 재야 해서 위성 시계의 상대성 효과를 꼭 보정해. 내비게이션, 드론, 자율 주행차가 정확하게 움직이는 것은 이 보정 덕분이야.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "rl-light",
+      "description": "빛의 속력도 관찰자나 광원의 속력과 더해진다고 생각함",
+      "hint": "공의 속력과 빛의 속력을 비교해 광속 불변 원리를 확인하게 한다."
+    },
+    {
+      "id": "rl-frame",
+      "description": "관성계와 가속하는 기준틀을 구별하지 못함",
+      "hint": "속도가 일정한 경우와 변하는 경우의 예를 나누게 한다."
+    },
+    {
+      "id": "rl-time",
+      "description": "시간 팽창에서 배율을 곱할지 나눌지, 누구의 시간이 느린지 혼동함",
+      "hint": "움직이는 쪽 시간 × 배율 = 정지한 쪽 시간을 예로 확인하게 한다."
+    },
+    {
+      "id": "rl-length",
+      "description": "길이 수축에서 길이가 늘어난다고 생각함",
+      "hint": "측정 길이 = 정지 길이 ÷ 배율로 길이가 짧아짐을 확인하게 한다."
+    },
+    {
+      "id": "rl-gps",
+      "description": "상대성 효과가 실제 기술과 관계없다고 생각함",
+      "hint": "GPS 위성 시계의 하루 오차와 위치 오차를 연결하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **상대성의 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "특수 상대성 이론이 발표된 해는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "1687년",
+                "1905년",
+                "1831년"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "아인슈타인",
+              "광전 효과와 같은 해",
+              "1905"
+            ],
+            "solution": "**1905년**이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "빛의 속력의 0.6배로 움직이는 우주선 시계로 2시간이 지나면 지구 시계로는 몇 시간이 지날까? (상대론 배율 1.25)",
+            "answer": {
+              "kind": "number",
+              "value": 2.5
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "움직이는 쪽 시간 × 배율",
+              "2 × 1.25",
+              "단위 시간"
+            ],
+            "solution": "2 × 1.25 = **2.5**시간이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "질량이 있는 물체의 속력에 대한 특수 상대성 이론의 결론은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "충분히 힘을 주면 빛보다 빨라진다",
+                "빛보다 빠른 것이 보통이다",
+                "빛의 속력에 도달할 수 없다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "빛에 가까워질수록 배율이 한없이 커진다",
+              "필요한 에너지도 한없이 커진다",
+              "도달 불가"
+            ],
+            "solution": "**빛의 속력에 도달할 수 없어.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **시간과 길이**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "정지 길이 30 m인 우주선이 빛의 속력의 0.8배로 지날 때 잰 길이는 몇 m일까? (상대론 배율 5/3)",
+            "answer": {
+              "kind": "number",
+              "value": 18
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "정지 길이 ÷ 배율",
+              "30 × 3 ÷ 5",
+              "단위 m"
+            ],
+            "solution": "30 ÷ 5/3 = **18** m야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "움직이는 빛 시계에서 빛이 한 번 오가는 시간이 더 길게 측정되는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "정지한 관찰자가 보기에 빛이 비스듬히 더 긴 길을 같은 속력으로 가서",
+                "움직이는 시계 속에서는 빛이 느려져서",
+                "거울이 움직이며 빛을 흡수해서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "정지한 관찰자가 보면 빛이 비스듬히 간다",
+              "같은 속력으로 더 긴 길",
+              "더 오래 걸린다"
+            ],
+            "solution": "**빛이 비스듬히 더 긴 길을 같은 속력으로 가기 때문**이야."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "상대론 배율이 2가 되려면 속력은 빛의 속력의 약 몇 배여야 할까? (속력 비 = √(1 − 1 ÷ 배율²), 소수 셋째 자리에서 반올림)",
+            "answer": {
+              "kind": "number",
+              "value": 0.87
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "1 ÷ 배율² = 1/4",
+              "1 − 1/4 = 3/4",
+              "√0.75 ≈ 0.866"
+            ],
+            "solution": "약 **0.87**배야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **상대성의 응용**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "정지 수명 2.6 μs인 입자가 상대론 배율 10으로 움직이면 실험실에서 잰 수명은 몇 μs일까?",
+            "answer": {
+              "kind": "number",
+              "value": 26
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "정지 수명 × 배율",
+              "2.6 × 10",
+              "단위 μs"
+            ],
+            "solution": "2.6 × 10 = **26** μs야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "한 관찰자에게 동시에 일어난 두 사건은 그에 대해 움직이는 다른 관찰자에게는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "반드시 동시다",
+                "동시가 아닐 수 있다",
+                "사건이 일어나지 않는다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "동시성도 관찰자에 따라 다르다",
+              "빛이 도착하는 시간 차이",
+              "상대적"
+            ],
+            "solution": "**동시가 아닐 수 있어.**"
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "핵발전소에서 나오는 에너지의 근원을 상대성 이론으로 설명한 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "원자 속 전자가 모두 사라진다",
+                "빛의 속력이 느려지며 에너지가 나온다",
+                "핵반응 뒤 줄어든 질량이 에너지로 바뀐다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "에너지 = 질량 × 빛의 속력²",
+              "질량이 조금 줄어든다",
+              "줄어든 질량이 에너지로"
+            ],
+            "solution": "**핵반응 뒤 줄어든 질량이 에너지로 바뀌기 때문**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

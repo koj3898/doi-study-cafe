@@ -238,3 +238,12 @@
 | 2 | s.h2.light.lens | 빛의 굴절과 볼록 렌즈 | 1, s.m2.wave.lens | 12물리03-02 |
 | 3 | s.h2.light.photon | 광전 효과와 빛의 입자성 (올림피아드 4층) | 2, s.h2.elec.potential | 12물리03-03 |
 | 4 | s.h2.light.matter | 물질파와 전자 현미경 | 3, s.h2.mech.momentum | 12물리03-03 |
+
+### 고2 6단원 양자화와 상대성 (T358)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h2.quantum.level | 에너지 준위와 선 스펙트럼 | s.h2.light.matter, s.h1.cosmos.spectrum | 12물리03-04 |
+| 2 | s.h2.quantum.band | 에너지띠와 고체의 전기 전도 | 1, s.h2.elec.power | 12물리03-05 |
+| 3 | s.h2.quantum.semi | 반도체 소자의 원리 (올림피아드 4층) | 2, s.h2.light.photon | 12물리03-05 |
+| 4 | s.h2.quantum.relativity | 특수 상대성 이론 | 3, s.h2.mech.newton | 12물리03-06 |
