@@ -1,0 +1,1267 @@
+{
+  "id": "s.h2.light.lens",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "motion-energy",
+  "title": "빛의 굴절과 볼록 렌즈",
+  "summary": "빛은 물질에 따라 속력이 달라 경계에서 꺾여(굴절). 굴절률은 진공에서의 빛의 속력 ÷ 물질 속 빛의 속력이야. 볼록 렌즈는 굴절로 빛을 모아 상을 맺는데, 물체 거리 a, 상 거리 b, 초점 거리 f 사이에 1/a + 1/b = 1/f가 성립하고 배율은 b ÷ a야. 물체가 초점 밖에 있으면 거꾸로 선 실상, 초점 안에 있으면 바로 선 허상이 생겨. 반도체 노광 공정은 렌즈로 마스크 무늬를 줄여 웨이퍼에 새기고, 짧은 파장의 빛을 쓸수록 더 가는 회로를 만들 수 있어.",
+  "prerequisites": [
+    "s.h2.light.interference",
+    "s.m2.wave.lens"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**굴절과 굴절률**: 빛은 공기에서 유리나 물로 들어갈 때 **속력이 느려지며** 진행 방향이 꺾여. 이것이 **굴절**이야.\n\n굴절률 = 진공에서 빛의 속력 ÷ 물질 속 빛의 속력\n\n진공에서 빛의 속력은 초속 약 30만 km야. 굴절률이 클수록 빛이 느리고 더 많이 꺾여(물 약 1.33, 유리 약 1.5)."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "빛의 굴절. 공기에서 유리로 비스듬히 들어간 빛이 경계에서 법선 쪽으로 꺾인다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 150,
+                "w": 400,
+                "h": 120,
+                "fill": "sky",
+                "stroke": "none"
+              },
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 150,
+                "x2": 440,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 40,
+                "x2": 240,
+                "y2": 270,
+                "stroke": "line",
+                "width": 1,
+                "dashed": true
+              },
+              {
+                "kind": "line",
+                "x1": 130,
+                "y1": 50,
+                "x2": 240,
+                "y2": 150,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 150,
+                "x2": 290,
+                "y2": 260,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 130,
+                "text": "공기",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 200,
+                "text": "유리",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 200,
+                "text": "느려지며 꺾인다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "굴절률이 1.5인 유리 속에서 빛의 속력은 초속 몇 만 km일까? (진공에서 초속 30만 km)",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "속력 = 30 ÷ 1.5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 45,
+              "misconception": "ln-index"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "빛이 공기에서 물로 비스듬히 들어갈 때 꺾이는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물속에서 빛의 속력이 빨라져서",
+              "물이 빛을 끌어당겨서",
+              "물속에서 빛의 속력이 느려져서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "굴절률이 크면 빛은?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ln-index"
+            },
+            {
+              "value": 1,
+              "misconception": "ln-index"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "물속에서 빛의 속력이 초속 22.5만 km라면 물의 굴절률은 약 얼마일까? (진공에서 초속 30만 km, 소수 셋째 자리에서 반올림)",
+          "answer": {
+            "kind": "number",
+            "value": 1.33
+          },
+          "hints": [
+            "굴절률 = 30 ÷ 22.5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.75,
+              "misconception": "ln-index"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**볼록 렌즈와 렌즈 방정식**: 볼록 렌즈는 굴절로 나란한 빛을 **초점**에 모아. 물체 거리를 a, 상 거리를 b, 초점 거리를 f라 하면\n\n1/a + 1/b = 1/f, 배율 = b ÷ a\n\n- 물체가 초점 **밖**(a > f): 거꾸로 선 **실상**(스크린에 맺힘)\n- 물체가 초점 **안**(a < f): 바로 선 **허상**(돋보기)\n\n물체가 초점 거리의 2배 위치에 있으면 같은 크기의 실상이 2배 위치에 생겨."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "볼록 렌즈의 상. 초점 밖에 놓인 물체에서 나온 빛이 렌즈를 지나 반대쪽에 거꾸로 선 실상을 맺는다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 20,
+                "y1": 160,
+                "x2": 460,
+                "y2": 160,
+                "stroke": "line",
+                "width": 1
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 160,
+                "rx": 14,
+                "ry": 100,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 160,
+                "x2": 100,
+                "y2": 100,
+                "stroke": "heat",
+                "width": 5,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 100,
+                "x2": 240,
+                "y2": 100,
+                "stroke": "orange",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 100,
+                "x2": 345,
+                "y2": 205,
+                "stroke": "orange",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 100,
+                "x2": 345,
+                "y2": 205,
+                "stroke": "blue",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 345,
+                "y1": 160,
+                "x2": 345,
+                "y2": 205,
+                "stroke": "heat",
+                "width": 5,
+                "arrow": "end"
+              },
+              {
+                "kind": "circle",
+                "cx": 180,
+                "cy": 160,
+                "r": 4,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 160,
+                "r": 4,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 100,
+                "y": 80,
+                "text": "물체",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 250,
+                "text": "거꾸로 선 실상",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 140,
+                "text": "초점",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "초점 거리 10 cm인 볼록 렌즈 앞 30 cm에 물체를 두면 상은 렌즈 뒤 몇 cm에 생길까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "1/b = 1/10 − 1/30",
+            "1/b = 2/30"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20,
+              "misconception": "ln-equation"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "물체 거리 30 cm, 상 거리 15 cm일 때 배율은 몇 배일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.5
+          },
+          "hints": [
+            "배율 = b ÷ a"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "ln-mag"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "물체가 초점 거리의 2배보다 멀리 있을 때와 초점과 2배 사이에 있을 때 실상의 크기가 어떻게 다른지 렌즈 방정식으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "2배보다 멀면 상 거리가 물체 거리보다 짧아 작은 상이라고 썼나요?",
+              "초점과 2배 사이면 상 거리가 길어 큰 상이라고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **탐구: 물체 거리와 상 거리**: 초점 거리 20 cm인 볼록 렌즈로 물체 거리를 바꾸며 스크린에 선명한 상이 맺히는 거리를 쟀어."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "물체 거리와 상",
+            "headers": [
+              "물체 거리 (cm)",
+              "상 거리 (cm)",
+              "상의 모습"
+            ],
+            "rows": [
+              [
+                "30",
+                "60",
+                "거꾸로, 큼"
+              ],
+              [
+                "40",
+                "40",
+                "거꾸로, 같은 크기"
+              ],
+              [
+                "60",
+                "30",
+                "거꾸로, 작음"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "렌즈 방정식 그림. 렌즈 왼쪽에 물체 거리 a, 오른쪽에 상 거리 b가 표시되어 있다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 20,
+                "y1": 150,
+                "x2": 460,
+                "y2": 150,
+                "stroke": "line",
+                "width": 1
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 150,
+                "rx": 14,
+                "ry": 90,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 150,
+                "x2": 100,
+                "y2": 90,
+                "stroke": "heat",
+                "width": 5,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 380,
+                "y1": 150,
+                "x2": 380,
+                "y2": 190,
+                "stroke": "heat",
+                "width": 5,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 260,
+                "x2": 240,
+                "y2": 260,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "both"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 260,
+                "x2": 380,
+                "y2": 260,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "both"
+              },
+              {
+                "kind": "text",
+                "x": 170,
+                "y": 285,
+                "text": "물체 거리 a",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 310,
+                "y": 285,
+                "text": "상 거리 b",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 40,
+                "text": "1/a + 1/b = 1/f",
+                "size": 20,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 물체를 렌즈에서 멀리할수록 상 거리와 상의 크기는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "상 거리는 짧아지고 상은 작아진다",
+              "상 거리는 길어지고 상은 커진다",
+              "둘 다 변하지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "30 cm와 60 cm를 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ln-equation"
+            },
+            {
+              "value": 2,
+              "misconception": "ln-equation"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표에서 물체 거리 30 cm일 때 상의 배율은 몇 배일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "배율 = 상 거리 ÷ 물체 거리",
+            "60 ÷ 30"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.5,
+              "misconception": "ln-mag"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "표의 렌즈로 물체를 렌즈 앞 10 cm에 두면 스크린에 상이 맺힐까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "맺힌다. 거꾸로 선 큰 실상이 생긴다",
+              "맺히지 않는다. 초점 안이라 바로 선 허상이 생긴다",
+              "맺힌다. 같은 크기의 실상이 생긴다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "초점 거리는 20 cm야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ln-real"
+            },
+            {
+              "value": 2,
+              "misconception": "ln-real"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 렌즈와 반도체·디스플레이**: 반도체 칩의 회로는 **노광 공정**으로 만들어. 빛을 회로 무늬가 그려진 마스크에 비추고, 여러 장의 렌즈로 무늬를 보통 4분의 1로 줄여 빛에 반응하는 물질을 바른 웨이퍼에 새겨. 빛은 파동이라 파장보다 훨씬 작은 무늬는 또렷하게 새기기 어려워서, 파장이 짧은 빛(193 nm 자외선, 13.5 nm 극자외선)을 쓸수록 더 가는 회로를 만들 수 있어. 극자외선은 유리에 흡수되어 렌즈 대신 거울로 모아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "반도체 노광 공정. 광원의 빛이 마스크를 지나 렌즈로 모여 웨이퍼 위에 작게 새겨진다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 20,
+                "w": 80,
+                "h": 30,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 35,
+                "text": "광원",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 150,
+                "y": 80,
+                "w": 180,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 87,
+                "text": "마스크",
+                "size": 19
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 150,
+                "rx": 100,
+                "ry": 16,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 150,
+                "text": "렌즈",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 190,
+                "y": 230,
+                "w": 100,
+                "h": 12,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 236,
+                "text": "웨이퍼",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 160,
+                "y1": 94,
+                "x2": 230,
+                "y2": 230,
+                "stroke": "heat",
+                "width": 1
+              },
+              {
+                "kind": "line",
+                "x1": 320,
+                "y1": 94,
+                "x2": 250,
+                "y2": 230,
+                "stroke": "heat",
+                "width": 1
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 280,
+                "text": "무늬를 줄여 새긴다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "초점 거리 12 cm인 볼록 렌즈 앞 24 cm에 물체를 두면 상은 렌즈 뒤 몇 cm에 생길까?",
+          "answer": {
+            "kind": "number",
+            "value": 24
+          },
+          "hints": [
+            "초점 거리의 2배 위치",
+            "1/b = 1/12 − 1/24"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 12,
+              "misconception": "ln-equation"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "노광 장비가 마스크 무늬를 4분의 1로 줄여 새긴다면, 마스크에서 폭 80 nm인 선은 웨이퍼에 몇 nm로 새겨질까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "80 ÷ 4"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 320,
+              "misconception": "ln-mag"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "노광 공정에서 파장이 짧은 빛을 쓰려는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "파장이 짧은 빛이 더 밝아 작업자 눈에 잘 보여서",
+              "파장이 짧은 빛은 아무 장치 없이도 저절로 한 점에 모여서",
+              "빛의 회절이 적어 더 가는 무늬를 또렷하게 새길 수 있어서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "파동은 틈이 파장에 가까우면 퍼져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ln-litho"
+            },
+            {
+              "value": 1,
+              "misconception": "ln-litho"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "초점 거리 5 cm인 볼록 렌즈로 렌즈 뒤 7.5 cm에 실상을 맺으려면 물체를 렌즈 앞 몇 cm에 두어야 할까?",
+          "answer": {
+            "kind": "number",
+            "value": 15
+          },
+          "hints": [
+            "1/a = 1/5 − 1/7.5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "ln-equation"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "스마트폰 카메라가 렌즈를 여러 장 겹쳐 쓰는 주된 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "색이나 위치에 따라 상이 번지는 것을 서로 보정해 선명한 상을 얻으려고",
+              "렌즈를 많이 겹칠수록 사진이 저절로 밝고 커져서",
+              "렌즈 한 장으로는 빛이 전혀 굴절하지 않아서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "렌즈 한 장의 상은 조금씩 번져."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ln-real"
+            },
+            {
+              "value": 2,
+              "misconception": "ln-index"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "초점 거리를 모르는 볼록 렌즈 하나와 촛불, 흰 종이, 자로 렌즈 방정식을 이용해 초점 거리를 구하는 실험을 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "물체 거리와 상 거리를 여러 번 재는 단계를 넣었나요?",
+              "1/a + 1/b로 초점 거리를 계산하는 방법을 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "가상 현실(VR) 기기에서 눈앞 가까이 있는 화면이 멀리 크게 보이도록 하는 렌즈 배치를 볼록 렌즈의 상으로 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "화면을 초점 안에 두어 허상을 만드는 생각을 썼나요?",
+              "눈과 렌즈, 화면 사이 거리를 정했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 렌즈 방정식에서 물체가 초점에 가까워질수록 상 거리 b는 점점 길어지고, 물체가 초점에 있으면 빛이 렌즈를 지나 나란하게 나가 상이 맺히지 않아. 손전등과 등대는 초점에 광원을 두어 나란한 빛을 멀리 보내. 스마트폰 카메라는 여러 장의 렌즈로 색 번짐과 흐림을 줄여."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "스마트폰 카메라 렌즈. 크기가 다른 렌즈 다섯 장이 겹쳐 있고 끝에 이미지 센서가 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 120,
+                "y": 90,
+                "w": 260,
+                "h": 120,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 160,
+                "cy": 150,
+                "rx": 10,
+                "ry": 30,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 205,
+                "cy": 150,
+                "rx": 10,
+                "ry": 40,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 250,
+                "cy": 150,
+                "rx": 10,
+                "ry": 25,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 295,
+                "cy": 150,
+                "rx": 10,
+                "ry": 45,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 340,
+                "cy": 150,
+                "rx": 10,
+                "ry": 35,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 390,
+                "y": 110,
+                "w": 14,
+                "h": 80,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 397,
+                "y": 220,
+                "text": "센서",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "여러 장의 렌즈가 상을 맺는다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "볼록 렌즈의 초점에 전구를 두면 렌즈를 지난 빛은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "한 점으로 모인다",
+              "나란하게 나간다",
+              "모두 반사되어 돌아온다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "초점에서 나온 빛"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ln-real"
+            },
+            {
+              "value": 2,
+              "misconception": "ln-real"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "초점 거리 10 cm인 볼록 렌즈 앞 11 cm에 물체를 두면 상은 렌즈 뒤 몇 cm에 생길까?",
+          "answer": {
+            "kind": "number",
+            "value": 110
+          },
+          "hints": [
+            "1/b = 1/10 − 1/11",
+            "1/b = 1/110"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ln-equation"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "렌즈로 하늘을 연 갈릴레이",
+      "md": "1609년 갈릴레이는 렌즈 두 개를 통에 끼운 망원경을 직접 만들어 하늘로 향했어. 달 표면의 산과 골짜기, 목성 둘레를 도는 위성 네 개를 관찰했고, 이 관찰은 지구가 우주의 중심이 아니라는 생각을 뒷받침했어. 렌즈의 굴절이 우주를 보는 눈을 넓힌 거야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "반도체 노광 공정 엔지니어",
+      "md": "노광 공정 엔지니어는 반도체 공장에서 빛으로 회로 무늬를 웨이퍼에 새기는 장비를 다뤄. 렌즈의 초점과 위치를 나노미터 단위로 맞추고, 빛의 파장과 렌즈 성능의 한계를 고려해 회로가 번지지 않게 해. 디스플레이 공장에서도 비슷한 방법으로 화소와 배선을 만들어.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "ln-index",
+      "description": "굴절률과 빛의 속력의 관계를 거꾸로 생각함",
+      "hint": "굴절률 = 진공 속력 ÷ 물질 속력으로 굴절률이 크면 느리다는 것을 확인하게 한다."
+    },
+    {
+      "id": "ln-equation",
+      "description": "렌즈 방정식에서 역수 계산을 잘못하거나 거리를 그대로 더하고 뺌",
+      "hint": "1/a + 1/b = 1/f를 분수로 통분해 차근차근 계산하게 한다."
+    },
+    {
+      "id": "ln-mag",
+      "description": "배율을 물체 거리 ÷ 상 거리로 거꾸로 구함",
+      "hint": "배율 = 상 거리 ÷ 물체 거리를 그림의 크기와 함께 확인하게 한다."
+    },
+    {
+      "id": "ln-real",
+      "description": "실상과 허상, 초점 안과 밖의 상을 혼동함",
+      "hint": "물체 위치를 초점 안, 밖으로 나누어 상의 종류를 표로 정리하게 한다."
+    },
+    {
+      "id": "ln-litho",
+      "description": "노광 공정에서 파장이 짧은 빛을 쓰는 까닭을 밝기로 생각함",
+      "hint": "파장과 회절, 새길 수 있는 무늬 크기의 관계를 비교하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **굴절과 상**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "볼록 렌즈의 초점 밖에 있는 물체의 상은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "바로 선 허상",
+                "상이 생기지 않는다",
+                "거꾸로 선 실상"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "초점 밖",
+              "실상",
+              "거꾸로"
+            ],
+            "solution": "**거꾸로 선 실상**이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "굴절률이 2인 물질 속에서 빛의 속력은 초속 몇 만 km일까? (진공에서 초속 30만 km)",
+            "answer": {
+              "kind": "number",
+              "value": 15
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "속력 = 30 ÷ 굴절률",
+              "30 ÷ 2",
+              "만 km/s"
+            ],
+            "solution": "30 ÷ 2 = **15**만 km야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "초점 거리 8 cm인 볼록 렌즈 앞 16 cm에 물체를 두면 상의 배율은 몇 배일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "16 cm = 초점 거리의 2배",
+              "상도 2배 위치",
+              "같은 크기"
+            ],
+            "solution": "**1**배, 같은 크기야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **렌즈 방정식**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "초점 거리 15 cm인 볼록 렌즈 앞 20 cm에 물체를 두면 상은 렌즈 뒤 몇 cm에 생길까?",
+            "answer": {
+              "kind": "number",
+              "value": 60
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "1/b = 1/15 − 1/20",
+              "1/b = 1/60",
+              "b = 60"
+            ],
+            "solution": "**60** cm야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "물체 거리 15 cm, 상 거리 45 cm일 때 물체 높이가 2 cm라면 상의 높이는 몇 cm일까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "배율 = 45 ÷ 15 = 3",
+              "상 높이 = 물체 높이 × 배율",
+              "2 × 3"
+            ],
+            "solution": "2 × 3 = **6** cm야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "물체를 볼록 렌즈의 초점 쪽으로 점점 가까이 옮기면(초점 밖) 실상은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "렌즈에서 멀어지며 커진다",
+                "렌즈에 가까워지며 작아진다",
+                "바로 선 허상으로 바뀐다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "a가 f에 가까워지면 b가 커진다",
+              "배율 b ÷ a도 커진다",
+              "멀어지며 커진다"
+            ],
+            "solution": "**렌즈에서 멀어지며 커져.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **렌즈 활용**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "렌즈 뒤 30 cm에 놓인 스크린에 물체의 3배 크기인 실상을 맺으려면 물체를 렌즈 앞 몇 cm에 두어야 할까?",
+            "answer": {
+              "kind": "number",
+              "value": 10
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "배율 3 = 30 ÷ a",
+              "a = 30 ÷ 3",
+              "단위 cm"
+            ],
+            "solution": "30 ÷ 3 = **10** cm야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "물체 거리 12 cm, 상 거리 24 cm인 볼록 렌즈의 초점 거리는 몇 cm일까?",
+            "answer": {
+              "kind": "number",
+              "value": 8
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "1/f = 1/12 + 1/24",
+              "1/f = 3/24",
+              "f = 8"
+            ],
+            "solution": "**8** cm야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "노광 장비의 빛을 193 nm 자외선에서 13.5 nm 극자외선으로 바꾸면 기대할 수 있는 점은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "회로 무늬가 더 굵어진다",
+                "더 가는 회로 무늬를 새길 수 있다",
+                "웨이퍼가 더 두꺼워진다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "파장이 짧을수록 회절이 적다",
+              "더 가는 무늬",
+              "극자외선"
+            ],
+            "solution": "**더 가는 회로 무늬를 새길 수 있어.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
