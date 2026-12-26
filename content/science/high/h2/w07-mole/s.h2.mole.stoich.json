@@ -1,0 +1,1425 @@
+{
+  "id": "s.h2.mole.stoich",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "matter",
+  "title": "화학 반응의 양적 관계",
+  "summary": "화학 반응식의 계수비는 몰수의 비라서, 한 물질의 양을 알면 다른 물질의 양을 구할 수 있어. 질량은 몰 질량으로, 기체 부피는 기체 1 mol의 부피로 나누어 몰수로 바꾼 뒤 계수비를 쓰고, 다시 원하는 단위로 바꾸면 돼. 반응물이 계수비와 다르게 섞여 있으면 먼저 다 쓰이는 한계 반응물이 생성물의 양을 정하고, 다른 반응물은 남아.",
+  "prerequisites": [
+    "s.h2.mole.equation",
+    "s.m3.react.law"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**양적 관계를 구하는 순서**\n\n1. 주어진 양(질량, 부피, 입자 수)을 **몰수**로 바꾼다.\n2. 반응식의 **계수비**로 구하려는 물질의 몰수를 구한다.\n3. 그 몰수를 원하는 단위(질량, 부피)로 바꾼다.\n\n예: 2H₂ + O₂ → 2H₂O에서 수소 2 mol이 반응하면 물도 2 mol 생겨."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "양적 관계 계산 흐름. 주어진 양에서 몰로, 계수비를 거쳐 다시 몰로, 마지막에 구할 양으로 화살표가 이어진다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 10,
+                "y": 110,
+                "w": 100,
+                "h": 50,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 135,
+                "text": "주어진 양",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 110,
+                "y1": 135,
+                "x2": 130,
+                "y2": 135,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 130,
+                "y": 110,
+                "w": 100,
+                "h": 50,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 180,
+                "y": 135,
+                "text": "몰",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 230,
+                "y1": 135,
+                "x2": 250,
+                "y2": 135,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 250,
+                "y": 110,
+                "w": 100,
+                "h": 50,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 135,
+                "text": "몰",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 350,
+                "y1": 135,
+                "x2": 370,
+                "y2": 135,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 370,
+                "y": 110,
+                "w": 100,
+                "h": 50,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 135,
+                "text": "구할 양",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 200,
+                "text": "몰 질량, 부피",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 80,
+                "text": "계수비",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 200,
+                "text": "몰 질량, 부피",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "2H₂ + O₂ → 2H₂O 반응에서 수소 4 mol이 모두 반응하면 물은 몇 mol 생길까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "수소와 물의 계수비 2 : 2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2,
+              "misconception": "st-ratio"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "반응식에서 한 물질의 질량으로 다른 물질의 질량을 구할 때 먼저 할 일은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "두 물질의 질량 비를 계수비와 같다고 놓는다",
+              "두 물질의 몰 질량을 서로 더해 둔다",
+              "주어진 질량을 몰 질량으로 나누어 몰수로 바꾼다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "계수비는 무엇의 비?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "st-ratio"
+            },
+            {
+              "value": 1,
+              "misconception": "st-ratio"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "number",
+          "prompt": "N₂ + 3H₂ → 2NH₃ 반응에서 암모니아 6 mol을 만들려면 질소는 몇 mol 필요할까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "질소 1 mol → 암모니아 2 mol",
+            "6 ÷ 2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "st-ratio"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**질량과 부피로 구하기**: CH₄ + 2O₂ → CO₂ + 2H₂O에서 메테인 16 g(1 mol)이 모두 연소하면\n\n- 산소 2 mol(64 g)이 쓰이고\n- 이산화 탄소 1 mol(44 g)과 물 2 mol(36 g)이 생겨.\n\n반응물 질량의 합 16 + 64 = 80 g과 생성물 질량의 합 44 + 36 = 80 g이 같아(질량 보존). 기체의 부피는 0 °C, 1기압에서 1 mol에 22.4 L로 바꿔."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "질량 보존. 반응 전 용기와 반응 뒤 용기의 질량 합이 모두 80 g으로 같다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 140,
+                "w": 120,
+                "h": 80,
+                "fill": "glass",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 140,
+                "w": 120,
+                "h": 80,
+                "fill": "glass",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 180,
+                "text": "반응 전",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 180,
+                "text": "반응 뒤",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 240,
+                "x2": 180,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 240,
+                "x2": 420,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 270,
+                "text": "질량 합 80 g",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 270,
+                "text": "질량 합 80 g",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 60,
+                "text": "질량 보존",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "CH₄ + 2O₂ → CO₂ + 2H₂O 반응에서 메테인 32 g이 모두 연소하면 이산화 탄소는 몇 g 생길까? (H 1, C 12, O 16)",
+          "answer": {
+            "kind": "number",
+            "value": 88
+          },
+          "hints": [
+            "메테인 32 g = 2 mol",
+            "이산화 탄소 2 mol × 44"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 32,
+              "misconception": "st-ratio"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "2CO + O₂ → 2CO₂ 반응에서 0 °C, 1기압의 일산화 탄소 44.8 L가 모두 반응하려면 같은 조건의 산소가 몇 L 필요할까?",
+          "answer": {
+            "kind": "number",
+            "value": 22.4
+          },
+          "hints": [
+            "CO와 O₂의 부피비 2 : 1"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 44.8,
+              "misconception": "st-volume"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "반응식의 계수비가 반응하는 물질의 질량비와 같지 않은 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "계수비는 몰수(입자 수)의 비라고 썼나요?",
+              "물질마다 몰 질량이 달라 질량비는 달라진다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 마그네슘의 연소**: 마그네슘을 공기 중에서 태워 산화 마그네슘을 만든 실험 결과야(가상 자료, 반응식 2Mg + O₂ → 2MgO)."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "마그네슘과 산화 마그네슘의 질량 (가상 자료)",
+            "headers": [
+              "마그네슘 (g)",
+              "산화 마그네슘 (g)"
+            ],
+            "rows": [
+              [
+                "1.2",
+                "2.0"
+              ],
+              [
+                "2.4",
+                "4.0"
+              ],
+              [
+                "3.6",
+                "6.0"
+              ],
+              [
+                "4.8",
+                "8.0"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "마그네슘 질량과 산화 마그네슘 질량 그래프. 네 점이 원점을 지나는 직선 위에 놓인다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 250,
+                "x2": 70,
+                "y2": 30,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 255,
+                "y": 285,
+                "text": "마그네슘 (g)",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 25,
+                "text": "산화 마그네슘 (g)",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "circle",
+                "cx": 160,
+                "cy": 198,
+                "r": 7,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 250,
+                "cy": 146,
+                "r": 7,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 340,
+                "cy": 94,
+                "r": 7,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 430,
+                "cy": 42,
+                "r": 7,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 70,
+                "y1": 250,
+                "x2": 430,
+                "y2": 42,
+                "stroke": "line",
+                "width": 2,
+                "dashed": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "표에서 마그네슘 2.4 g과 결합한 산소는 몇 g일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1.6
+          },
+          "hints": [
+            "산화 마그네슘 − 마그네슘",
+            "두 질량의 차이를 구해."
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표의 결과로 보아 마그네슘 6 g을 모두 태우면 산화 마그네슘은 몇 g 생길까?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "hints": [
+            "마그네슘 : 산화 마그네슘 = 3 : 5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "st-ratio"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "표에서 마그네슘과 산소가 결합하는 질량비(마그네슘 : 산소)는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "3 : 2",
+              "1 : 1",
+              "2 : 1"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "2.4 : 1.6을 간단히"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "st-ratio"
+            },
+            {
+              "value": 2,
+              "misconception": "st-ratio"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 한계 반응물**: 샌드위치 1개에 빵 2장과 치즈 1장이 필요할 때 빵 10장과 치즈 4장이 있으면 샌드위치는 4개만 만들 수 있고 빵 2장이 남아. 치즈처럼 먼저 다 쓰여 생성물의 양을 정하는 반응물을 **한계 반응물**이라고 해.\n\n2H₂ + O₂ → 2H₂O에서 수소 3 mol과 산소 1 mol을 반응시키면 산소가 한계 반응물이야. 물은 2 mol 생기고 수소 1 mol이 남아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "한계 반응물. 처음에는 수소 3 mol과 산소 1 mol이 있고, 반응 뒤에는 물 2 mol과 남은 수소 1 mol이 있다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 80,
+                "cy": 70,
+                "r": 16,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 108,
+                "cy": 70,
+                "r": 16,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 80,
+                "cy": 140,
+                "r": 16,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 108,
+                "cy": 140,
+                "r": 16,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 80,
+                "cy": 210,
+                "r": 16,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 108,
+                "cy": 210,
+                "r": 16,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 220,
+                "cy": 140,
+                "r": 22,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 258,
+                "cy": 140,
+                "r": 22,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 94,
+                "y": 285,
+                "text": "H₂ 3 mol",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 239,
+                "y": 210,
+                "text": "O₂ 1 mol",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 110,
+                "cy": 130,
+                "r": 24,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 82,
+                "cy": 154,
+                "r": 14,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 138,
+                "cy": 154,
+                "r": 14,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 230,
+                "cy": 130,
+                "r": 24,
+                "fill": "heat",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 202,
+                "cy": 154,
+                "r": 14,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 258,
+                "cy": 154,
+                "r": 14,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 360,
+                "cy": 130,
+                "r": 16,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 388,
+                "cy": 130,
+                "r": 16,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 170,
+                "y": 220,
+                "text": "H₂O 2 mol",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 374,
+                "y": 220,
+                "text": "남은 H₂ 1 mol",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "반응 전",
+              "반응 뒤"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "2H₂ + O₂ → 2H₂O 반응 용기에 수소 5 mol과 산소 2 mol을 넣고 반응시키면 물은 최대 몇 mol 생길까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "산소 2 mol에 필요한 수소는 4 mol",
+            "산소가 먼저 다 쓰여."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5,
+              "misconception": "st-limit"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "2H₂ + O₂ → 2H₂O 반응에 수소 5 mol과 산소 2 mol을 넣고 반응시킨 뒤 남는 수소는 몇 mol일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1
+          },
+          "hints": [
+            "쓰인 수소 = 산소 2 mol × 2",
+            "5 − 4"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "st-limit"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "공기 주머니(에어백)에 쓰던 아자이드화 나트륨의 분해 2NaN₃ → 2Na + 3N₂에 대한 설명으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "NaN₃ 2 mol이 분해되면 질소 기체 2 mol이 생긴다",
+              "NaN₃ 2 mol이 분해되면 질소 기체 3 mol이 생긴다",
+              "분해된 NaN₃의 질량과 생긴 질소의 질량이 같다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "계수비를 읽어 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "st-ratio"
+            },
+            {
+              "value": 2,
+              "misconception": "st-ratio"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "Fe₂O₃ + 3CO → 2Fe + 3CO₂ 반응에서 산화 철(III) 320 g을 모두 환원하면 철은 몇 g 얻을까? (O 16, Fe 56)",
+          "answer": {
+            "kind": "number",
+            "value": 224
+          },
+          "hints": [
+            "Fe₂O₃의 몰 질량 160",
+            "2 mol → 철 4 mol"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 112,
+              "misconception": "st-ratio"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "CaCO₃ → CaO + CO₂ 반응에서 탄산 칼슘 50 g이 모두 분해되면 0 °C, 1기압에서 이산화 탄소는 몇 L 생길까? (C 12, O 16, Ca 40, 이 조건에서 기체 1 mol은 22.4 L)",
+          "answer": {
+            "kind": "number",
+            "value": 11.2
+          },
+          "hints": [
+            "CaCO₃의 몰 질량 100",
+            "0.5 mol × 22.4"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 22.4,
+              "misconception": "st-volume"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "캠핑에서 가스버너를 하루 쓰는 데 필요한 연료 양을 반응식으로 어림하는 계획을 세워 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "연료의 반응식을 썼나요?",
+              "필요한 에너지나 시간을 연료의 몰수와 연결했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "빵 반죽에 넣는 베이킹 소다의 양을 반응식으로 정하는 방법을 설계하고, 너무 많이 넣으면 어떻게 될지 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "기체가 생기는 반응식을 썼나요?",
+              "양이 많을 때 생기는 문제를 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 반응식으로 계산한 생성물의 양을 **이론적 수득량**, 실제로 얻은 양을 **실제 수득량**이라고 해. 반응이 완전히 끝나지 않거나 옮기는 과정에서 생성물을 잃으면 실제 수득량이 더 적어.\n\n수득률(%) = 실제 수득량 ÷ 이론적 수득량 × 100"
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "수득률 막대. 이론적 수득량 막대가 높고 실제 수득량 막대는 그 절반으로 50 %라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 240,
+                "x2": 400,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "rect",
+                "x": 120,
+                "y": 60,
+                "w": 90,
+                "h": 180,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 270,
+                "y": 150,
+                "w": 90,
+                "h": 90,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 165,
+                "y": 265,
+                "text": "이론적 수득량",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 315,
+                "y": 265,
+                "text": "실제 수득량",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 315,
+                "y": 130,
+                "text": "50 %",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "number",
+          "prompt": "이론적으로 암모니아 34 g이 생겨야 하는데 실제로 17 g을 얻었다면 수득률은 몇 %일까?",
+          "answer": {
+            "kind": "number",
+            "value": 50
+          },
+          "hints": [
+            "실제 ÷ 이론 × 100"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 200,
+              "misconception": "st-yield"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "실제 수득량이 이론적 수득량보다 적어지는 까닭으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "실험에서는 질량 보존 법칙이 성립하지 않아서",
+              "반응 중에 생성물의 원자가 다른 원소로 바뀌어서",
+              "반응이 완전히 끝나지 않거나 옮기는 동안 생성물을 잃어서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "원자는 바뀌지 않아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "st-yield"
+            },
+            {
+              "value": 1,
+              "misconception": "st-yield"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "순식간에 부푸는 공기 주머니",
+      "md": "자동차가 부딪히면 센서가 신호를 보내 공기 주머니 속 고체 물질이 분해되면서 순식간에 기체가 나와 주머니를 부풀려. 예전에는 아자이드화 나트륨이 분해되며 질소 기체를 내는 반응을 썼어. 기술자는 반응식의 계수비로 주머니를 알맞게 채울 고체의 양을 계산해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "화학 공정 엔지니어",
+      "md": "화학 공정 엔지니어는 공장에서 원료를 반응시켜 제품을 만드는 과정을 설계하고 관리해. 반응식으로 원료가 얼마나 필요한지, 제품이 얼마나 생길지 계산하고, 수득률을 높이면서 에너지와 폐기물을 줄이는 조건을 찾아.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "st-ratio",
+      "description": "몰수 대신 질량이나 부피에 계수비를 바로 쓰거나 계수비를 거꾸로 적용함",
+      "hint": "주어진 양 → 몰 → 계수비 → 몰 → 구할 양의 단계를 표로 쓰게 한다."
+    },
+    {
+      "id": "st-limit",
+      "description": "한계 반응물을 따지지 않고 많은 쪽 반응물로 생성물의 양을 구함",
+      "hint": "각 반응물로 만들 수 있는 생성물의 양을 따로 구해 비교하게 한다."
+    },
+    {
+      "id": "st-volume",
+      "description": "기체의 부피비가 계수비와 같다는 것을 쓰지 못하거나 부피와 몰수를 잘못 바꿈",
+      "hint": "같은 온도·압력에서 기체 부피비 = 계수비임을 그림으로 확인하게 한다."
+    },
+    {
+      "id": "st-yield",
+      "description": "수득률을 거꾸로 나누거나 실제 수득량이 적어지는 까닭을 잘못 생각함",
+      "hint": "실제와 이론을 표에 나란히 쓰고 실제 ÷ 이론을 구하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **몰비**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "2Na + Cl₂ → 2NaCl 반응에서 나트륨 4 mol이 모두 반응하면 염화 나트륨은 몇 mol 생길까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "Na와 NaCl의 계수비 2 : 2",
+              "계수가 같으면 몰수도 같다",
+              "나트륨의 몰수를 보자."
+            ],
+            "solution": "**4** mol이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "화학 반응 전후에 변하지 않는 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "원자의 종류와 수, 전체 질량",
+                "분자의 종류와 그 성질",
+                "물질의 색과 냄새"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "질량 보존",
+              "원자는 그대로",
+              "분자는 바뀐다"
+            ],
+            "solution": "**원자의 종류와 수, 전체 질량**이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "N₂ + 3H₂ → 2NH₃ 반응에서 수소 9 mol이 모두 반응하면 암모니아는 몇 mol 생길까?",
+            "answer": {
+              "kind": "number",
+              "value": 6
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "수소 3 mol → 암모니아 2 mol",
+              "9 ÷ 3 × 2",
+              "단위 mol"
+            ],
+            "solution": "9 ÷ 3 × 2 = **6** mol이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **질량과 부피**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "2H₂ + O₂ → 2H₂O 반응에서 수소 4 g이 모두 반응하면 물은 몇 g 생길까? (H 1, O 16)",
+            "answer": {
+              "kind": "number",
+              "value": 36
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "수소 4 g = 2 mol",
+              "물도 2 mol",
+              "2 × 18"
+            ],
+            "solution": "2 × 18 = **36** g이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "C + O₂ → CO₂ 반응에서 탄소 6 g이 모두 연소하면 0 °C, 1기압에서 이산화 탄소는 몇 L 생길까? (C 12, 이 조건에서 기체 1 mol은 22.4 L)",
+            "answer": {
+              "kind": "number",
+              "value": 11.2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "탄소 6 g = 0.5 mol",
+              "CO₂ 0.5 mol",
+              "0.5 × 22.4"
+            ],
+            "solution": "0.5 × 22.4 = **11.2** L야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "같은 온도·압력에서 N₂ + 3H₂ → 2NH₃ 반응의 질소 : 수소 : 암모니아 부피비는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "1 : 1 : 1",
+                "1 : 3 : 2",
+                "14 : 3 : 17"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "기체 부피비 = 계수비",
+              "반응식의 계수를 차례로 읽어 봐.",
+              "질량비와 헷갈리지 말자."
+            ],
+            "solution": "**1 : 3 : 2**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **한계 반응물**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "N₂ + 3H₂ → 2NH₃ 반응에 질소 2 mol과 수소 3 mol을 넣으면 암모니아는 최대 몇 mol 생길까?",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "질소 2 mol에 수소 6 mol이 필요",
+              "수소가 부족해 한계 반응물",
+              "수소 3 mol → 암모니아 2 mol"
+            ],
+            "solution": "**2** mol이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "질소 2 mol과 수소 3 mol을 반응(N₂ + 3H₂ → 2NH₃)시킨 뒤 남는 질소는 몇 mol일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "수소 3 mol과 반응하는 질소 1 mol",
+              "2 − 1",
+              "단위 mol"
+            ],
+            "solution": "2 − 1 = **1** mol이야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "N₂ + 3H₂ → 2NH₃ 반응에 질소 4 mol과 수소 9 mol을 넣으면 먼저 다 쓰이는 반응물은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "질소",
+                "둘이 동시에 다 쓰인다",
+                "수소"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "질소 4 mol에 필요한 수소는 12 mol",
+              "수소가 9 mol뿐이야.",
+              "모자라는 쪽이 먼저 다 쓰인다"
+            ],
+            "solution": "**수소**가 먼저 다 쓰여."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 **올림피아드: 양적 관계 설계**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "프로페인(C₃H₈) 22 g을 완전 연소(C₃H₈ + 5O₂ → 3CO₂ + 4H₂O)시킬 때 생기는 물은 몇 g일까? (H 1, C 12, O 16)",
+            "answer": {
+              "kind": "number",
+              "value": 36
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "C₃H₈ 몰 질량 44, 22 g = 0.5 mol",
+              "물은 4배인 2 mol",
+              "2 × 18"
+            ],
+            "solution": "물 2 mol, **36** g이야."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "마그네슘 3.6 g과 산소 1.6 g을 반응(2Mg + O₂ → 2MgO)시키면 산화 마그네슘은 최대 몇 g 생길까? (O 16, Mg 24)",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "Mg 3.6 g = 0.15 mol, O₂ 1.6 g = 0.05 mol",
+              "Mg 0.15 mol에는 O₂ 0.075 mol 필요",
+              "O₂가 한계: MgO 0.1 mol × 40"
+            ],
+            "solution": "산소가 한계 반응물이라 MgO 0.1 mol, **4** g이야."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "수득률이 80 %일 때 암모니아 68 g을 실제로 얻으려면 질소를 몇 g 넣어야 할까? (N₂ + 3H₂ → 2NH₃, H 1, N 14, 수소는 충분해)",
+            "answer": {
+              "kind": "number",
+              "value": 70
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "이론적 수득량 = 68 ÷ 0.8 = 85 g",
+              "NH₃ 85 g = 5 mol",
+              "N₂ 2.5 mol × 28"
+            ],
+            "solution": "**70** g이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1614 @@
+{
+  "id": "s.h2.mole.mole",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "matter",
+  "title": "몰과 아보가드로수",
+  "summary": "원자나 분자는 아주 작아서 많은 수를 묶어 세. 입자 6.02×10²³개를 1몰(mol)이라 하고, 이 수를 아보가드로수라고 해. 물질 1 mol의 질량은 화학식량에 g을 붙인 값(몰 질량)이고, 0 °C, 1기압에서 기체 1 mol의 부피는 기체의 종류와 관계없이 22.4 L야. 그래서 입자 수, 질량, 기체 부피를 몰을 거쳐 서로 바꿀 수 있어.",
+  "prerequisites": [
+    "s.h2.mole.chem",
+    "s.m2.matter.molecule"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**몰: 입자를 세는 묶음**: 연필 12자루를 1다스라고 하듯, 화학에서는 입자 6.02×10²³개를 **1몰(mol)**이라고 해. 이 수를 **아보가드로수**라고 불러.\n\n- 물 분자 1 mol = 물 분자 6.02×10²³개\n- 물 분자 2 mol = 물 분자 2 × 6.02×10²³개\n\n몰은 원자, 분자, 이온처럼 아주 작은 입자의 양을 나타내는 단위야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "다스와 몰. 왼쪽에 연필 12자루가 1다스, 오른쪽 상자에 아주 많은 점이 6.02×10²³개로 1 mol이라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 80,
+                "x2": 40,
+                "y2": 190,
+                "stroke": "orange",
+                "width": 8
+              },
+              {
+                "kind": "line",
+                "x1": 54,
+                "y1": 80,
+                "x2": 54,
+                "y2": 190,
+                "stroke": "orange",
+                "width": 8
+              },
+              {
+                "kind": "line",
+                "x1": 68,
+                "y1": 80,
+                "x2": 68,
+                "y2": 190,
+                "stroke": "orange",
+                "width": 8
+              },
+              {
+                "kind": "line",
+                "x1": 82,
+                "y1": 80,
+                "x2": 82,
+                "y2": 190,
+                "stroke": "orange",
+                "width": 8
+              },
+              {
+                "kind": "line",
+                "x1": 96,
+                "y1": 80,
+                "x2": 96,
+                "y2": 190,
+                "stroke": "orange",
+                "width": 8
+              },
+              {
+                "kind": "line",
+                "x1": 110,
+                "y1": 80,
+                "x2": 110,
+                "y2": 190,
+                "stroke": "orange",
+                "width": 8
+              },
+              {
+                "kind": "line",
+                "x1": 124,
+                "y1": 80,
+                "x2": 124,
+                "y2": 190,
+                "stroke": "orange",
+                "width": 8
+              },
+              {
+                "kind": "line",
+                "x1": 138,
+                "y1": 80,
+                "x2": 138,
+                "y2": 190,
+                "stroke": "orange",
+                "width": 8
+              },
+              {
+                "kind": "line",
+                "x1": 152,
+                "y1": 80,
+                "x2": 152,
+                "y2": 190,
+                "stroke": "orange",
+                "width": 8
+              },
+              {
+                "kind": "line",
+                "x1": 166,
+                "y1": 80,
+                "x2": 166,
+                "y2": 190,
+                "stroke": "orange",
+                "width": 8
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 80,
+                "x2": 180,
+                "y2": 190,
+                "stroke": "orange",
+                "width": 8
+              },
+              {
+                "kind": "line",
+                "x1": 194,
+                "y1": 80,
+                "x2": 194,
+                "y2": 190,
+                "stroke": "orange",
+                "width": 8
+              },
+              {
+                "kind": "text",
+                "x": 117,
+                "y": 230,
+                "text": "12자루 = 1다스",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 270,
+                "y": 80,
+                "w": 180,
+                "h": 110,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "circle",
+                "cx": 290,
+                "cy": 105,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 318,
+                "cy": 105,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 346,
+                "cy": 105,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 374,
+                "cy": 105,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 402,
+                "cy": 105,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 430,
+                "cy": 105,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 290,
+                "cy": 135,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 318,
+                "cy": 135,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 346,
+                "cy": 135,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 374,
+                "cy": 135,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 402,
+                "cy": 135,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 430,
+                "cy": 135,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 290,
+                "cy": 165,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 318,
+                "cy": 165,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 346,
+                "cy": 165,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 374,
+                "cy": 165,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 402,
+                "cy": 165,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 430,
+                "cy": 165,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 230,
+                "text": "6.02×10²³개 = 1 mol",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "물질의 양을 나타내는 단위로, 입자 6.02×10²³개를 묶어 부르는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "몰(mol)",
+              "그램(g)",
+              "리터(L)"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "연필의 다스처럼"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ml-count"
+            },
+            {
+              "value": 2,
+              "misconception": "ml-count"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "물 분자 2 mol에 들어 있는 물 분자는 몇 개일까? (아보가드로수 6.02×10²³, 답은 ×10²³ 앞의 수만 써)",
+          "answer": {
+            "kind": "number",
+            "value": 12.04
+          },
+          "hints": [
+            "2 × 6.02"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3.01,
+              "misconception": "ml-count"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "물질 1 mol의 질량에 대한 설명으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물질의 종류와 관계없이 언제나 1 g이다",
+              "화학식량에 g을 붙인 값과 같다",
+              "물질의 종류와 관계없이 언제나 22.4 g이다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "물질마다 입자 하나의 질량이 달라."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ml-mass"
+            },
+            {
+              "value": 2,
+              "misconception": "ml-mass"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**몰 질량과 기체의 부피**\n\n- **원자량**: 질량수 12인 탄소 원자를 12로 정하고 비교한 원자의 상대적 질량이야(H 1, C 12, N 14, O 16).\n- **화학식량**: 화학식을 이루는 원자의 원자량을 모두 더한 값이야. 물(H₂O)은 1 × 2 + 16 = 18이야.\n- **몰 질량**: 물질 1 mol의 질량으로, 화학식량에 g/mol을 붙여. 물의 몰 질량은 18 g/mol이야.\n- **아보가드로 법칙**: 같은 온도와 압력에서 같은 부피의 기체에는 기체의 종류와 관계없이 같은 수의 분자가 들어 있어. 기체 분자 사이의 거리는 분자 크기보다 훨씬 커서 분자 크기가 달라도 부피에 거의 영향을 주지 않아. 그래서 0 °C, 1기압에서 기체 1 mol의 부피는 모두 22.4 L야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "같은 조건의 기체 풍선 세 개. 0 °C, 1기압에서 수소, 산소, 이산화 탄소 풍선이 모두 같은 크기로 1 mol, 22.4 L라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "0 °C, 1기압",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 90,
+                "cy": 130,
+                "r": 55,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 90,
+                "y1": 185,
+                "x2": 90,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 130,
+                "text": "H₂",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 260,
+                "text": "1 mol, 22.4 L",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 130,
+                "r": 55,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 185,
+                "x2": 240,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 130,
+                "text": "O₂",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 260,
+                "text": "1 mol, 22.4 L",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 390,
+                "cy": 130,
+                "r": 55,
+                "fill": "pebble",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 390,
+                "y1": 185,
+                "x2": 390,
+                "y2": 230,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 130,
+                "text": "CO₂",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 260,
+                "text": "1 mol, 22.4 L",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "물(H₂O)의 몰 질량은 몇 g/mol일까? (H 1, O 16)",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "수소 원자 2개 + 산소 원자 1개",
+            "1 × 2 + 16"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 17,
+              "misconception": "ml-mass"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "0 °C, 1기압에서 수소 기체 1 mol과 이산화 탄소 기체 1 mol의 부피를 비교하면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "이산화 탄소가 무거워서 더 크다",
+              "수소가 가벼워서 더 크다",
+              "둘 다 22.4 L로 같다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "아보가드로 법칙"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ml-volume"
+            },
+            {
+              "value": 1,
+              "misconception": "ml-volume"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "같은 온도와 압력에서 기체의 종류가 달라도 1 mol의 부피가 같은 까닭을 아보가드로 법칙으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "같은 부피에 같은 수의 분자가 들어 있다고 썼나요?",
+              "기체 분자 사이의 거리가 분자 크기보다 훨씬 크다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 여러 물질의 몰 질량**: 생활에서 만나는 물질의 몰 질량을 정리했어."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "여러 물질의 몰 질량",
+            "headers": [
+              "물질",
+              "화학식",
+              "몰 질량 (g/mol)"
+            ],
+            "rows": [
+              [
+                "물",
+                "H₂O",
+                "18"
+              ],
+              [
+                "이산화 탄소",
+                "CO₂",
+                "44"
+              ],
+              [
+                "염화 나트륨",
+                "NaCl",
+                "58.5"
+              ],
+              [
+                "포도당",
+                "C₆H₁₂O₆",
+                "180"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "몰 질량 막대그래프. 물 18, 이산화 탄소 44, 염화 나트륨 58.5, 포도당 180으로 포도당 막대가 가장 높다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 240,
+                "x2": 440,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 25,
+                "text": "몰 질량 (g/mol)",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 75,
+                "y": 221,
+                "w": 60,
+                "h": 19,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 105,
+                "y": 265,
+                "text": "H₂O",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 105,
+                "y": 209,
+                "text": "18",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 194,
+                "w": 60,
+                "h": 46,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 265,
+                "text": "CO₂",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 182,
+                "text": "44",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 265,
+                "y": 179,
+                "w": 60,
+                "h": 61,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 295,
+                "y": 265,
+                "text": "NaCl",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 295,
+                "y": 167,
+                "text": "58.5",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 360,
+                "y": 51,
+                "w": 60,
+                "h": 189,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 265,
+                "text": "C₆H₁₂O₆",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 39,
+                "text": "180",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "표에서 이산화 탄소 88 g은 몇 mol일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "질량 ÷ 몰 질량",
+            "88 ÷ 44"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3872,
+              "misconception": "ml-mass"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표에서 포도당 0.5 mol의 질량은 몇 g일까?",
+          "answer": {
+            "kind": "number",
+            "value": 90
+          },
+          "hints": [
+            "몰수 × 몰 질량",
+            "0.5 × 180"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 360,
+              "misconception": "ml-mass"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "표의 네 물질을 같은 질량씩 잴 때 들어 있는 입자(분자 또는 화학식 단위) 수가 가장 많은 물질은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물",
+              "이산화 탄소",
+              "포도당"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "몰 질량이 작을수록?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ml-count"
+            },
+            {
+              "value": 2,
+              "misconception": "ml-count"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 몰을 거쳐 바꾸기**: 입자 수, 질량, 기체 부피는 모두 몰을 거쳐 서로 바꿀 수 있어.\n\n- 몰수 = 입자 수 ÷ 아보가드로수\n- 몰수 = 질량 ÷ 몰 질량\n- 몰수 = 기체 부피 ÷ 기체 1 mol의 부피 (0 °C, 1기압에서 22.4 L)\n\n분자 하나에 원자가 여러 개 있으면 원자의 몰수는 분자 몰수에 원자 개수를 곱해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "몰을 가운데 둔 바꾸기 그림. 가운데 원에 몰이 있고, 입자 수, 질량, 기체 부피 상자가 양쪽 화살표로 이어져 있다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 150,
+                "r": 48,
+                "fill": "yellow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 150,
+                "text": "몰(mol)",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 40,
+                "w": 120,
+                "h": 44,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 62,
+                "text": "입자 수",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 340,
+                "y": 40,
+                "w": 120,
+                "h": 44,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 62,
+                "text": "질량",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 180,
+                "y": 240,
+                "w": 120,
+                "h": 44,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 262,
+                "text": "기체 부피",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 130,
+                "y1": 84,
+                "x2": 200,
+                "y2": 120,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "both"
+              },
+              {
+                "kind": "line",
+                "x1": 350,
+                "y1": 84,
+                "x2": 280,
+                "y2": 120,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "both"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 198,
+                "x2": 240,
+                "y2": 238,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "both"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "0 °C, 1기압에서 산소 기체 89.6 L는 몇 mol일까? (이 조건에서 기체 1 mol은 22.4 L)",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "부피 ÷ 22.4"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2007.04,
+              "misconception": "ml-volume"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "메테인(CH₄) 32 g은 몇 mol일까? (H 1, C 12)",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "CH₄의 몰 질량 = 12 + 1 × 4",
+            "32 ÷ 16"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 32,
+              "misconception": "ml-mass"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "암모니아(NH₃) 1 mol에 들어 있는 원자는 모두 몇 mol일까?",
+          "answer": {
+            "kind": "number",
+            "value": 4
+          },
+          "hints": [
+            "분자 하나에 원자 몇 개?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ml-atom"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "0 °C, 1기압에서 이산화 탄소 33.6 L의 질량은 몇 g일까? (C 12, O 16, 이 조건에서 기체 1 mol은 22.4 L)",
+          "answer": {
+            "kind": "number",
+            "value": 66
+          },
+          "hints": [
+            "먼저 몰수: 33.6 ÷ 22.4",
+            "몰 질량 44를 곱해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 33.6,
+              "misconception": "ml-volume"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "같은 질량의 수소(H₂)와 산소(O₂) 가운데 분자 수가 더 많은 것은? (H 1, O 16)",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "산소. 분자 하나가 무거워 분자 수도 그만큼 더 많아서",
+              "수소. 몰 질량이 작아 같은 질량에 더 많은 몰이 들어 있어서",
+              "둘이 같다. 질량이 같으면 분자 수도 언제나 같아서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "몰수 = 질량 ÷ 몰 질량"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ml-count"
+            },
+            {
+              "value": 2,
+              "misconception": "ml-count"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "6.02×10²³이 얼마나 큰 수인지 실감 나게 보여 주는 비유를 만들어 봐(예: 모래알, 쌀알).",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "비교할 물건과 그 개수를 정했나요?",
+              "계산이나 어림으로 크기를 보였나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "부엌에 있는 물질(소금, 설탕, 물) 가운데 하나를 골라 1 mol을 재는 방법을 계획해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "그 물질의 몰 질량을 구했나요?",
+              "저울이나 계량컵으로 재는 순서를 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 탄소 원자 6.02×10²³개의 질량이 12 g이니까 탄소 원자 하나의 질량은 12 ÷ (6.02×10²³) g, 약 2×10⁻²³ g이야. 원자 하나는 너무 가벼워서 저울로 잴 수 없지만, 몰 단위로 묶으면 저울로 잴 수 있는 양이 돼."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "탄소 12 g과 원자 하나. 왼쪽 저울 위에는 탄소 원자가 수북이 쌓여 12 g이고, 오른쪽 저울 위에는 아주 작은 점 하나가 원자 1개다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 50,
+                "y": 215,
+                "w": 150,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 100,
+                "y": 229,
+                "w": 50,
+                "h": 20,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 215,
+                "w": 150,
+                "h": 14,
+                "fill": "metal",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 350,
+                "y": 229,
+                "w": 50,
+                "h": 20,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 90,
+                "cy": 205,
+                "r": 8,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 108,
+                "cy": 205,
+                "r": 8,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 126,
+                "cy": 205,
+                "r": 8,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 144,
+                "cy": 205,
+                "r": 8,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 162,
+                "cy": 205,
+                "r": 8,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 90,
+                "cy": 189,
+                "r": 8,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 108,
+                "cy": 189,
+                "r": 8,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 126,
+                "cy": 189,
+                "r": 8,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 144,
+                "cy": 189,
+                "r": 8,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 162,
+                "cy": 189,
+                "r": 8,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 90,
+                "cy": 173,
+                "r": 8,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 108,
+                "cy": 173,
+                "r": 8,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 126,
+                "cy": 173,
+                "r": 8,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 144,
+                "cy": 173,
+                "r": 8,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 162,
+                "cy": 173,
+                "r": 8,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 126,
+                "y": 150,
+                "text": "탄소 12 g",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 375,
+                "cy": 210,
+                "r": 3,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 375,
+                "y": 170,
+                "text": "원자 1개",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "원자 1개는 약 2×10⁻²³ g",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "탄소 원자 6.02×10²³개의 질량이 12 g일 때 탄소 원자 하나의 질량에 대한 설명으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "약 12 g으로 저울로 잴 수 있다",
+              "약 6.02 g으로 동전 하나쯤이다",
+              "약 2×10⁻²³ g으로 아주 작다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "12를 아주 큰 수로 나누면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ml-count"
+            },
+            {
+              "value": 1,
+              "misconception": "ml-count"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "물 분자 1개의 질량이 약 3×10⁻²³ g이라면 물 분자 6×10²³개의 질량은 약 몇 g일까?",
+          "answer": {
+            "kind": "number",
+            "value": 18
+          },
+          "hints": [
+            "3 × 6, 10의 지수는 서로 지워져."
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "같은 부피에 같은 수의 분자, 아보가드로",
+      "md": "아메데오 아보가드로는 1776년 지금의 이탈리아 토리노에서 태어난 과학자야. 1811년 같은 온도와 압력에서 같은 부피의 기체에는 같은 수의 분자가 들어 있다는 가설을 내놓았어. 처음에는 주목받지 못했지만 그가 세상을 떠난 뒤 1860년 칸니차로가 이 가설을 널리 알리면서 원자량을 정하는 바탕이 되었고, 1 mol에 든 입자 수에 그의 이름이 붙었어.",
+      "sources": [
+        "https://www.britannica.com/biography/Amedeo-Avogadro"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "제약 연구원",
+      "md": "제약 연구원은 새 약의 성분을 합성하고, 얼마나 넣어야 효과가 있으면서 안전한지 시험해. 원료를 몇 mol씩 섞어야 원하는 양의 약이 생기는지 계산하고, 만든 약의 순도와 성분을 정밀하게 분석해.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "ml-count",
+      "description": "몰과 입자 수, 질량의 관계를 혼동하거나 몰수가 같으면 질량도 같다고 생각함",
+      "hint": "다스와 몰을 비교하고, 같은 몰수의 물질이라도 질량이 다름을 확인하게 한다."
+    },
+    {
+      "id": "ml-mass",
+      "description": "몰 질량을 구하거나 질량과 몰수를 바꿀 때 곱셈과 나눗셈, 원자 수를 혼동함",
+      "hint": "화학식의 원자 수를 세어 원자량을 더하고, 몰수 = 질량 ÷ 몰 질량을 단위로 확인하게 한다."
+    },
+    {
+      "id": "ml-volume",
+      "description": "같은 조건에서 기체 1 mol의 부피가 기체 종류에 따라 다르다고 생각하거나 부피를 몰수로 잘못 바꿈",
+      "hint": "같은 조건의 기체 풍선을 비교하며 아보가드로 법칙을 확인하게 한다."
+    },
+    {
+      "id": "ml-atom",
+      "description": "분자의 몰수와 그 속 원자의 몰수를 같다고 생각함",
+      "hint": "분자 모형을 그려 분자 하나에 든 원자 수를 세게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **몰의 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "1 mol에 들어 있는 입자 수를 부르는 이름은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "아보가드로수",
+                "원자 번호",
+                "질량수"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "1 mol = 6.02×10²³개",
+              "과학자의 이름이 붙었어.",
+              "1811년 기체 가설을 낸 과학자"
+            ],
+            "solution": "**아보가드로수**야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "질소(N₂)의 몰 질량은 몇 g/mol일까? (N 14)",
+            "answer": {
+              "kind": "number",
+              "value": 28
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "질소 원자 2개",
+              "14 × 2",
+              "단위 g/mol"
+            ],
+            "solution": "14 × 2 = **28** g/mol이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "물 54 g은 몇 mol일까? (물의 몰 질량 18 g/mol)",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "질량 ÷ 몰 질량",
+              "54 ÷ 18",
+              "단위 mol"
+            ],
+            "solution": "54 ÷ 18 = **3** mol이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **몰 바꾸기**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "이산화 탄소(CO₂) 0.5 mol에 들어 있는 산소 원자는 몇 개일까? (아보가드로수 6.02×10²³, 답은 ×10²³ 앞의 수만 써)",
+            "answer": {
+              "kind": "number",
+              "value": 6.02
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "CO₂ 하나에 산소 원자 2개",
+              "0.5 × 2 = 1 mol",
+              "1 × 6.02"
+            ],
+            "solution": "산소 원자 1 mol이라 **6.02**×10²³개야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "0 °C, 1기압에서 기체 3 mol의 부피는 몇 L일까? (이 조건에서 기체 1 mol은 22.4 L)",
+            "answer": {
+              "kind": "number",
+              "value": 67.2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "몰수 × 22.4",
+              "3 × 22.4",
+              "단위 L"
+            ],
+            "solution": "3 × 22.4 = **67.2** L야."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "염화 나트륨(NaCl) 117 g은 몇 mol일까? (Na 23, Cl 35.5)",
+            "answer": {
+              "kind": "number",
+              "value": 2
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "NaCl 몰 질량 = 23 + 35.5",
+              "58.5",
+              "117 ÷ 58.5"
+            ],
+            "solution": "117 ÷ 58.5 = **2** mol이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **몰의 응용**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "0 °C, 1기압에서 어떤 기체 5.6 L의 질량이 8 g이었어. 이 기체의 몰 질량은 몇 g/mol일까? (이 조건에서 기체 1 mol은 22.4 L)",
+            "answer": {
+              "kind": "number",
+              "value": 32
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "5.6 L = 5.6 ÷ 22.4 mol",
+              "0.25 mol",
+              "8 ÷ 0.25"
+            ],
+            "solution": "8 ÷ 0.25 = **32** g/mol이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "같은 온도·압력에서 부피가 같은 두 풍선에 각각 헬륨과 이산화 탄소를 채웠을 때 두 풍선에서 같은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "질량",
+                "분자 수",
+                "밀도"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "아보가드로 법칙",
+              "같은 부피 = 같은 분자 수",
+              "질량은 다르다"
+            ],
+            "solution": "**분자 수**가 같아."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "포도당(C₆H₁₂O₆) 1 mol에 들어 있는 원자는 모두 몇 mol일까?",
+            "answer": {
+              "kind": "number",
+              "value": 24
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "C 6 + H 12 + O 6",
+              "원자 24개",
+              "1 × 24"
+            ],
+            "solution": "**24** mol이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
