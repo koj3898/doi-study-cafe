@@ -103,7 +103,9 @@ export function buildRetryCatalog(refs: RetryRef[], nodes: ConceptNode[], units:
     if(!problem||!title||!subject||!grade)continue;
     const number=unit?positions.get(unit.id)??0:0;
     const course=challengePlan.find(p=>p.subject===subject&&p.grade===grade&&p.number===number)?.course;
-    const unitLabel=`${subjectLabel(subject)} · ${GRADE_LABEL[grade]} · ${number?number+"단원":"기타 개념"}${course?" · "+course:""} · ${unit?.unit??node?.title??"기타"}`;
+    const unitTitle=unit?.unit??node?.title??"기타";
+    const coursePrefix=course&&(unitTitle===course||unitTitle.startsWith(course+" · "))?"":course;
+    const unitLabel=`${subjectLabel(subject)} · ${GRADE_LABEL[grade]} · ${number?number+"단원":"기타 개념"}${coursePrefix?" · "+coursePrefix:""} · ${unitTitle}`;
     out.push({key:ref.key,nodeId:ref.id,nodeTitle:title,source:ref.source,stage:ref.stage,round:ref.round,subject,grade,unitKey:unit?.id??ref.id,unitLabel,number,problem:ref.source==="learning"?problem:cleanProblem(problem),intro});
   }
   return out;

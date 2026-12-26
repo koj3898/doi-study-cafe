@@ -58,8 +58,8 @@ test("다시 풀기: 과목·학교급·학년·단원 필터, 지문 포함 학
   await page.getByRole("combobox",{name:"학년",exact:true}).selectOption("h3");
   await expect(page.getByText("선택한 다시 도전 문제 1개")).toBeVisible();
   await page.getByRole("combobox",{name:"단원",exact:true}).selectOption("en.h3.ut.details");
-  await expect(page.getByText(/영어 · 고3 · 1단원/)).toBeVisible();
+  await expect(page.getByRole("paragraph").filter({hasText:/영어 · 고3 · 1단원/})).toBeVisible();
   await page.getByRole("button",{name:/다시 도전/}).click();
   await expect(page.getByTestId("passage")).toBeVisible();
-  await expect(page.getByText(/영어 · 고3 · 1단원/)).toBeVisible();
+  await expect(page.getByRole("paragraph").filter({hasText:/영어 · 고3 · 1단원/})).toBeVisible();
 });

@@ -43,6 +43,7 @@ describe("T453 미해결 오답 유지와 구분",()=>{
     const catalog=buildRetryCatalog(refs,nodes,units,challenges,unitNumbers(units));
     expect(catalog).toHaveLength(4);
     expect(catalog.find(x=>x.nodeId===en.id)).toMatchObject({subject:"english",grade:"h3",number:1,intro:stage.intro});
+    expect(catalog.find(x=>x.nodeId===en.id)?.unitLabel.match(/영어 독해와 작문/g)).toHaveLength(1);
     expect(catalog.filter(x=>x.subject==="math").map(x=>x.number)).toEqual([4,4,4]);
     const protectedItem=catalog.find(x=>x.source==="challenge")!;
     expect(protectedItem.problem.answer).toMatchObject({kind:"number",value:0});
