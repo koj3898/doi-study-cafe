@@ -1,0 +1,1729 @@
+{
+  "id": "s.h2.shape.vsepr",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "matter",
+  "title": "전자쌍 반발 이론과 분자 모양",
+  "summary": "중심 원자 둘레의 전자쌍은 서로 반발해 가능한 한 멀리 떨어지려 해(전자쌍 반발 이론). 전자쌍이 2개면 직선형(180°), 3개면 평면 삼각형(120°), 4개면 사면체(109.5°)로 배치돼. 비공유 전자쌍은 공유 전자쌍보다 반발력이 커서 결합각을 줄이므로, 암모니아는 삼각뿔형(약 107°), 물은 굽은 형(약 104.5°)이 돼. 이중 결합이나 삼중 결합은 전자쌍 배치를 정할 때 전자쌍 하나처럼 다뤄.",
+  "prerequisites": [
+    "s.h2.shape.lewis",
+    "s.h2.bond.covalent"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**전자쌍 반발 이론**: 중심 원자 둘레의 전자쌍은 모두 음전하를 띠어 서로 밀어내. 그래서 전자쌍들은 **가능한 한 멀리** 떨어지도록 배치돼.\n\n- 전자쌍 2개: 직선형, 180°\n- 전자쌍 3개: 평면 삼각형, 120°\n- 전자쌍 4개: 사면체, 109.5°\n\n풍선 여러 개를 한데 묶으면 저절로 이런 모양이 되는 것과 비슷해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "묶은 풍선 모형. 풍선 2개는 일직선, 3개는 평면 삼각형, 4개는 사면체 모양으로 퍼져 있다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 80,
+                "cy": 140,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 260,
+                "text": "직선형",
+                "size": 19
+              },
+              {
+                "kind": "ellipse",
+                "cx": 80,
+                "cy": 95,
+                "rx": 22,
+                "ry": 22,
+                "fill": "pink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 80,
+                "cy": 185,
+                "rx": 22,
+                "ry": 22,
+                "fill": "pink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 140,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 260,
+                "text": "평면 삼각형",
+                "size": 19
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 95,
+                "rx": 22,
+                "ry": 22,
+                "fill": "pink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 279,
+                "cy": 162,
+                "rx": 22,
+                "ry": 22,
+                "fill": "pink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 201,
+                "cy": 162,
+                "rx": 22,
+                "ry": 22,
+                "fill": "pink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 400,
+                "cy": 140,
+                "r": 6,
+                "fill": "ink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 260,
+                "text": "사면체",
+                "size": 19
+              },
+              {
+                "kind": "ellipse",
+                "cx": 400,
+                "cy": 95,
+                "rx": 22,
+                "ry": 22,
+                "fill": "pink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 439,
+                "cy": 162,
+                "rx": 22,
+                "ry": 22,
+                "fill": "pink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 361,
+                "cy": 162,
+                "rx": 22,
+                "ry": 22,
+                "fill": "pink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 400,
+                "cy": 140,
+                "rx": 14,
+                "ry": 14,
+                "fill": "pink",
+                "stroke": "ink"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "전자쌍 반발 이론에서 중심 원자 둘레의 전자쌍이 배치되는 원리는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "전자쌍끼리 반발해 가능한 한 멀리 떨어진다",
+              "전자쌍끼리 끌어당겨 한곳에 모인다",
+              "전자쌍은 아무 규칙 없이 놓인다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "같은 전하끼리는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "vs-repel"
+            },
+            {
+              "value": 2,
+              "misconception": "vs-repel"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "중심 원자 둘레에 전자쌍이 3개 있을 때 전자쌍 사이의 각은 몇 °일까?",
+          "answer": {
+            "kind": "number",
+            "value": 120
+          },
+          "hints": [
+            "세 전자쌍이 한 평면에서 고르게 퍼지면?",
+            "한 바퀴 360°를 셋으로 나눠."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 90,
+              "misconception": "vs-angle"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "중심 원자 둘레에 공유 전자쌍만 4개 있는 메테인(CH₄)의 분자 모양은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "평면 사각형",
+              "정사면체형",
+              "삼각뿔형"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "입체로 가장 멀리 떨어지면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "vs-shape"
+            },
+            {
+              "value": 2,
+              "misconception": "vs-shape"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**비공유 전자쌍의 영향**: 비공유 전자쌍은 한 원자에만 붙잡혀 중심 원자 가까이 넓게 퍼져 있어서 공유 전자쌍보다 반발력이 커.\n\n반발력: 비공유–비공유 > 비공유–공유 > 공유–공유\n\n- CH₄: 비공유 0개, 정사면체형, 109.5°\n- NH₃: 비공유 1개, 삼각뿔형, 약 107°\n- H₂O: 비공유 2개, 굽은 형, 약 104.5°\n\n전자쌍 배치는 모두 사면체지만, 분자 모양은 원자의 위치만 보고 정해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "결합각 비교. CH₄는 결합 4개(하나는 뒤쪽 점선), NH₃는 결합 3개와 비공유 전자쌍(분홍) 1개, H₂O는 결합 2개와 비공유 전자쌍 2개이고, 결합각이 109.5°, 107°, 104.5°로 작아진다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 80,
+                "cy": 130,
+                "r": 18,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 130,
+                "x2": 32,
+                "y2": 180,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 26,
+                "cy": 186,
+                "r": 10,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 130,
+                "x2": 128,
+                "y2": 180,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 134,
+                "cy": 186,
+                "r": 10,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 130,
+                "x2": 80,
+                "y2": 68,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 80,
+                "cy": 61,
+                "r": 10,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 148,
+                "x2": 88,
+                "y2": 196,
+                "stroke": "ink",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "circle",
+                "cx": 89,
+                "cy": 206,
+                "r": 10,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 245,
+                "text": "CH₄",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 272,
+                "text": "109.5°",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 130,
+                "r": 18,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 130,
+                "x2": 192,
+                "y2": 180,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 186,
+                "cy": 186,
+                "r": 10,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 130,
+                "x2": 288,
+                "y2": 180,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 294,
+                "cy": 186,
+                "r": 10,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 148,
+                "x2": 248,
+                "y2": 196,
+                "stroke": "ink",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "circle",
+                "cx": 249,
+                "cy": 206,
+                "r": 10,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 84,
+                "rx": 12,
+                "ry": 18,
+                "fill": "pink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 245,
+                "text": "NH₃",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 272,
+                "text": "107°",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 400,
+                "cy": 130,
+                "r": 18,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 400,
+                "y1": 130,
+                "x2": 352,
+                "y2": 180,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 346,
+                "cy": 186,
+                "r": 10,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 400,
+                "y1": 130,
+                "x2": 448,
+                "y2": 180,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "circle",
+                "cx": 454,
+                "cy": 186,
+                "r": 10,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 380,
+                "cy": 86,
+                "rx": 12,
+                "ry": 18,
+                "fill": "pink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 420,
+                "cy": 86,
+                "rx": 12,
+                "ry": 18,
+                "fill": "pink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 245,
+                "text": "H₂O",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 272,
+                "text": "104.5°",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "암모니아(NH₃)의 분자 모양은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "평면 삼각형",
+              "정사면체형",
+              "삼각뿔형"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "비공유 전자쌍 1개를 빼고 원자만 보면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "vs-shape"
+            },
+            {
+              "value": 1,
+              "misconception": "vs-lone"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "결합각이 CH₄ > NH₃ > H₂O 순서로 작아지는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "비공유 전자쌍이 늘어나 공유 전자쌍을 더 세게 밀어내서",
+              "중심 원자의 질량이 차례로 커져서",
+              "수소 원자 수가 줄어 서로 멀어져서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "비공유 전자쌍 수를 비교해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "vs-lone"
+            },
+            {
+              "value": 2,
+              "misconception": "vs-lone"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "물 분자가 직선형이 아니라 굽은 형인 까닭을 전자쌍 반발 이론으로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "산소 둘레 전자쌍이 4개라 사면체로 배치된다고 썼나요?",
+              "비공유 전자쌍 2개가 결합을 밀어 굽은 형이 된다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 분자 모양과 결합각**: 중심 원자 둘레 전자쌍 수에 따른 분자 모양과 결합각을 정리했어."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "분자 모양과 결합각",
+            "headers": [
+              "분자",
+              "중심 원자 전자쌍 (공유 + 비공유)",
+              "분자 모양",
+              "결합각"
+            ],
+            "rows": [
+              [
+                "BeCl₂",
+                "2 + 0",
+                "직선형",
+                "180°"
+              ],
+              [
+                "BF₃",
+                "3 + 0",
+                "평면 삼각형",
+                "120°"
+              ],
+              [
+                "CH₄",
+                "4 + 0",
+                "정사면체형",
+                "109.5°"
+              ],
+              [
+                "NH₃",
+                "3 + 1",
+                "삼각뿔형",
+                "약 107°"
+              ],
+              [
+                "H₂O",
+                "2 + 2",
+                "굽은 형",
+                "약 104.5°"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "결합각 막대그래프. BeCl₂ 180, BF₃ 120, CH₄ 109.5, NH₃ 107, H₂O 104.5로 오른쪽으로 갈수록 낮아진다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 240,
+                "x2": 450,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 25,
+                "text": "결합각 (°)",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 55,
+                "y": 51,
+                "w": 56,
+                "h": 189,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 83,
+                "y": 265,
+                "text": "BeCl₂",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 83,
+                "y": 39,
+                "text": "180",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 135,
+                "y": 114,
+                "w": 56,
+                "h": 126,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 163,
+                "y": 265,
+                "text": "BF₃",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 163,
+                "y": 102,
+                "text": "120",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 215,
+                "y": 125,
+                "w": 56,
+                "h": 115,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 243,
+                "y": 265,
+                "text": "CH₄",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 243,
+                "y": 113,
+                "text": "109.5",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 295,
+                "y": 128,
+                "w": 56,
+                "h": 112,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 323,
+                "y": 265,
+                "text": "NH₃",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 323,
+                "y": 116,
+                "text": "107",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 375,
+                "y": 130,
+                "w": 56,
+                "h": 110,
+                "fill": "purple",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 403,
+                "y": 265,
+                "text": "H₂O",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 403,
+                "y": 118,
+                "text": "104.5",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "표에서 CH₄와 H₂O의 결합각 차이는 몇 °일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "두 결합각을 빼."
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "표에서 중심 원자에 비공유 전자쌍이 있는 분자만 고른 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "BeCl₂, BF₃",
+              "NH₃, H₂O",
+              "CH₄, BF₃"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "+ 뒤의 수가 0이 아닌 분자"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "vs-lone"
+            },
+            {
+              "value": 2,
+              "misconception": "vs-lone"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "표에서 전자쌍이 4개인 CH₄, NH₃, H₂O의 모양이 서로 다른 까닭으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "세 분자는 중심 원자 둘레 전자쌍 수부터 서로 달라서 모양이 다르다",
+              "비공유 전자쌍은 영향이 없고 중심 원자의 크기만 모양을 정한다",
+              "전자쌍 배치는 모두 사면체지만 비공유 전자쌍 수에 따라 모양이 다르다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "원자 위치만 보면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "vs-lone"
+            },
+            {
+              "value": 1,
+              "misconception": "vs-lone"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 다중 결합이 있는 분자**: 이중 결합이나 삼중 결합은 같은 방향에 모인 전자쌍이라 배치를 정할 때 **전자쌍 하나처럼** 다뤄.\n\n- CO₂(O=C=O): 탄소 둘레 전자쌍 방향 2개 → 직선형, 180°\n- HCN(H–C≡N): 방향 2개 → 직선형, 180°\n- H₂CO(폼알데하이드): 방향 3개 → 평면 삼각형, 약 120°"
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "다중 결합 분자의 모양. 왼쪽 O=C=O는 일직선이고, 오른쪽 폼알데하이드는 C를 가운데 두고 O와 H 둘이 평면 삼각형을 이룬다.",
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 100,
+                "text": "O",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 94,
+                "x2": 140,
+                "y2": 94,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 106,
+                "x2": 140,
+                "y2": 106,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 160,
+                "y": 100,
+                "text": "C",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 94,
+                "x2": 240,
+                "y2": 94,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 106,
+                "x2": 240,
+                "y2": 106,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 100,
+                "text": "O",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 160,
+                "y": 150,
+                "text": "직선형 (180°)",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 160,
+                "text": "C",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 354,
+                "y1": 145,
+                "x2": 354,
+                "y2": 95,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 366,
+                "y1": 145,
+                "x2": 366,
+                "y2": 95,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 80,
+                "text": "O",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 345,
+                "y1": 172,
+                "x2": 305,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 375,
+                "y1": 172,
+                "x2": 415,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 295,
+                "y": 222,
+                "text": "H",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 425,
+                "y": 222,
+                "text": "H",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 265,
+                "text": "평면 삼각형 (약 120°)",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "이산화 탄소(O=C=O)의 분자 모양은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "직선형",
+              "굽은 형",
+              "평면 삼각형"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "탄소 둘레 전자쌍 방향 수"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "vs-multi"
+            },
+            {
+              "value": 2,
+              "misconception": "vs-multi"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "폼알데하이드(H₂C=O)에서 중심 탄소 둘레 전자쌍 방향 수와 분자 모양은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "4개, 정사면체형",
+              "3개, 평면 삼각형",
+              "2개, 직선형"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "이중 결합은 방향 하나"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "vs-multi"
+            },
+            {
+              "value": 2,
+              "misconception": "vs-multi"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "사이안화 수소(H–C≡N)에서 H–C–N이 이루는 결합각은 몇 °일까?",
+          "answer": {
+            "kind": "number",
+            "value": 180
+          },
+          "hints": [
+            "삼중 결합은 방향 하나",
+            "방향 2개의 배치"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 120,
+              "misconception": "vs-multi"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "삼염화 붕소(BCl₃)는 중심 원자에 공유 전자쌍 3개만 있어. 분자 모양은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "삼각뿔형",
+              "굽은 형",
+              "평면 삼각형"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "비공유 전자쌍이 없으면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "vs-lone"
+            },
+            {
+              "value": 1,
+              "misconception": "vs-lone"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "사염화 탄소(CCl₄)의 분자 모양과 결합각으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "정사면체형, 109.5°",
+              "평면 사각형, 90°",
+              "삼각뿔형, 107°"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "CH₄와 같은 전자쌍 배치"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "vs-shape"
+            },
+            {
+              "value": 2,
+              "misconception": "vs-shape"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "풍선이나 찰흙으로 다섯 가지 분자 모양 모형을 만드는 수업 계획을 세워 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "다섯 모양과 그 예 분자를 골랐나요?",
+              "비공유 전자쌍을 어떻게 나타낼지 정했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "비공유 전자쌍을 '눈에 보이지 않는 큰 풍선'에 빗대어 물 분자가 굽는 까닭을 설명하는 짧은 만화를 기획해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "비공유 전자쌍의 반발이 크다는 점을 담았나요?",
+              "굽은 형이 되는 과정을 차례로 보였나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 이온도 같은 방법으로 모양을 정할 수 있어. 암모늄 이온(NH₄⁺)은 질소 둘레에 공유 전자쌍이 4개라 정사면체형이고, 하이드로늄 이온(H₃O⁺)은 산소 둘레에 공유 전자쌍 3개와 비공유 전자쌍 1개가 있어 삼각뿔형이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "두 이온의 모양. 왼쪽 NH₄⁺는 N에 결합 4개가 정사면체로, 오른쪽 H₃O⁺는 O 위에 비공유 전자쌍(분홍) 하나와 결합 3개가 삼각뿔로 뻗어 있다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 130,
+                "cy": 140,
+                "r": 18,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 140,
+                "text": "N",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 130,
+                "y1": 122,
+                "x2": 130,
+                "y2": 75,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 115,
+                "y1": 150,
+                "x2": 75,
+                "y2": 185,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 145,
+                "y1": 150,
+                "x2": 185,
+                "y2": 185,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 130,
+                "y1": 158,
+                "x2": 130,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 265,
+                "text": "NH₄⁺ 정사면체형",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 140,
+                "r": 18,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 140,
+                "text": "O",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "ellipse",
+                "cx": 350,
+                "cy": 95,
+                "rx": 12,
+                "ry": 18,
+                "fill": "pink",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 335,
+                "y1": 150,
+                "x2": 295,
+                "y2": 190,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 365,
+                "y1": 150,
+                "x2": 405,
+                "y2": 190,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 350,
+                "y1": 158,
+                "x2": 350,
+                "y2": 210,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 265,
+                "text": "H₃O⁺ 삼각뿔형",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "암모늄 이온(NH₄⁺, 중심 N에 공유 전자쌍 4개)의 모양은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "삼각뿔형",
+              "정사면체형",
+              "평면 사각형"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "비공유 전자쌍은 몇 개?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "vs-lone"
+            },
+            {
+              "value": 2,
+              "misconception": "vs-shape"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "하이드로늄 이온(H₃O⁺, 중심 O에 공유 전자쌍 3개와 비공유 전자쌍 1개)의 모양은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "평면 삼각형",
+              "굽은 형",
+              "삼각뿔형"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "NH₃와 전자쌍 구성이 같아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "vs-lone"
+            },
+            {
+              "value": 1,
+              "misconception": "vs-lone"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "X선 무늬로 분자의 모양을 밝힌 호지킨",
+      "md": "도로시 호지킨은 1910년에 태어난 영국의 화학자야. 결정에 X선을 쬐어 생기는 무늬를 분석해 페니실린, 비타민 B₁₂의 분자 구조를 밝혀냈고, 이 공로로 1964년 노벨 화학상을 받았어. 1969년에는 인슐린의 구조도 밝혔어.",
+      "sources": [
+        "https://www.britannica.com/biography/Dorothy-Crowfoot-Hodgkin"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "X선 결정 구조 분석 연구원",
+      "md": "X선 결정 구조 분석 연구원은 단백질이나 신약 후보 물질의 결정을 만들어 X선을 쬐고, 생긴 무늬로 원자 하나하나의 위치를 계산해. 분자의 정확한 모양을 알면 약이 몸속 단백질에 어떻게 달라붙을지 예측할 수 있어.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "vs-repel",
+      "description": "전자쌍이 서로 끌어당기거나 규칙 없이 놓인다고 생각함",
+      "hint": "음전하를 띤 전자쌍끼리 반발한다는 것을 풍선 모형으로 확인하게 한다."
+    },
+    {
+      "id": "vs-angle",
+      "description": "전자쌍 수에 따른 배치의 각도를 혼동함",
+      "hint": "전자쌍 2, 3, 4개의 배치를 그리고 각도를 재게 한다."
+    },
+    {
+      "id": "vs-shape",
+      "description": "분자 모양의 이름을 혼동하거나 평면 그림만 생각함",
+      "hint": "분자 모형을 입체로 만들어 이름과 짝짓게 한다."
+    },
+    {
+      "id": "vs-lone",
+      "description": "비공유 전자쌍이 분자 모양과 결합각에 주는 영향을 모름",
+      "hint": "CH₄, NH₃, H₂O의 전자쌍 배치와 분자 모양을 나란히 비교하게 한다."
+    },
+    {
+      "id": "vs-multi",
+      "description": "다중 결합의 전자쌍을 각각 따로 세어 모양을 잘못 정함",
+      "hint": "CO₂의 이중 결합을 방향 하나로 세어 배치를 정하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **분자 모양의 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "전자쌍 2개가 가장 멀리 떨어질 때의 배치는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "직선형",
+                "평면 삼각형",
+                "사면체"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "가장 멀리 떨어진다",
+              "두 개가 정반대로",
+              "각도는 180°"
+            ],
+            "solution": "**직선형**이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "정사면체형 분자의 결합각은 몇 °일까? (소수 첫째 자리까지 써.)",
+            "answer": {
+              "kind": "number",
+              "value": 109.5
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전자쌍 4개가 입체로",
+              "평면 90°보다 크다",
+              "CH₄의 결합각"
+            ],
+            "solution": "약 **109.5**°야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "물 분자의 모양은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "직선형",
+                "굽은 형",
+                "삼각뿔형"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "산소 둘레에 비공유 전자쌍 2개",
+              "원자 위치만 보면",
+              "직선인지 굽었는지?"
+            ],
+            "solution": "**굽은 형**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **모양 예측**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "PH₃(중심 P에 공유 전자쌍 3개, 비공유 전자쌍 1개)의 모양은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "평면 삼각형",
+                "정사면체형",
+                "삼각뿔형"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "전자쌍 4개 → 사면체 배치",
+              "비공유 전자쌍 1개",
+              "NH₃와 같은 구성"
+            ],
+            "solution": "**삼각뿔형**이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "BeCl₂(중심 Be에 공유 전자쌍 2개)의 결합각은 몇 °일까?",
+            "answer": {
+              "kind": "number",
+              "value": 180
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전자쌍 2개",
+              "가장 멀리 떨어지면",
+              "정반대"
+            ],
+            "solution": "**180**°야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "OF₂(중심 O에 공유 전자쌍 2개, 비공유 전자쌍 2개)의 모양은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "굽은 형",
+                "직선형",
+                "평면 삼각형"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "전자쌍 4개 가운데 비공유 2개",
+              "H₂O와 같은 구성",
+              "원자 위치만 보자."
+            ],
+            "solution": "**굽은 형**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **모양의 응용**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "에텐(C₂H₄)에서 각 탄소 원자 둘레의 모양은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "정사면체형",
+                "평면 삼각형",
+                "직선형"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "탄소 둘레 전자쌍 방향: C=C 하나와 C–H 둘",
+              "방향 3개",
+              "3개의 배치는?"
+            ],
+            "solution": "**평면 삼각형**이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "SiH₄(중심 Si에 공유 전자쌍 4개)의 모양은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "평면 사각형",
+                "삼각뿔형",
+                "정사면체형"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "Si는 C와 같은 14족",
+              "공유 전자쌍 4개, 비공유 0개",
+              "CH₄와 비교해."
+            ],
+            "solution": "**정사면체형**이야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "비공유 전자쌍이 공유 전자쌍보다 반발력이 큰 까닭으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "한 원자핵에만 붙잡혀 중심 원자 가까이 넓게 퍼져서",
+                "두 원자핵 사이에 단단히 묶여 있어서",
+                "비공유 전자쌍에는 전자가 4개씩 있어서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "공유 전자쌍은 두 핵 사이에 있다",
+              "비공유 전자쌍은 어디에 붙잡혀 있을까?",
+              "퍼진 범위가 넓으면 옆 전자쌍에 어떤 영향?"
+            ],
+            "solution": "**한 원자핵에만 붙잡혀 넓게 퍼져서**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

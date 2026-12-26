@@ -265,3 +265,12 @@
 | 2 | s.h2.bond.ionic | 이온 결합 | 1, s.m2.matter.ion | 12화학02-01 |
 | 3 | s.h2.bond.covalent | 공유 결합과 금속 결합 | 2, s.m2.matter.molecule | 12화학02-01 |
 | 4 | s.h2.bond.polarity | 전기 음성도와 결합의 극성 (올림피아드 4층) | 3, s.h1.bonding.periodic | 12화학02-02 |
+
+### 고2 9단원 분자의 구조와 성질 (T361)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h2.shape.lewis | 루이스 전자점식 | s.h2.bond.polarity, s.h1.bonding.bond | 12화학02-03 |
+| 2 | s.h2.shape.vsepr | 전자쌍 반발 이론과 분자 모양 | 1, s.h2.bond.covalent | 12화학02-03 |
+| 3 | s.h2.shape.polar | 분자의 극성 | 2, s.h2.bond.polarity | 12화학02-04 |
+| 4 | s.h2.shape.property | 분자 구조와 물질의 성질 (올림피아드 4층) | 3, s.m1.state.change | 12화학02-04 |
