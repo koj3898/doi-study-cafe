@@ -66,16 +66,16 @@ export function PracticeScreen({problems,together=false,unitRetryAvailable=true}
       <section aria-label="다시 도전할 문제" className="flex flex-col gap-4">
         <h2 className="text-2xl font-bold">💪 다시 도전할 문제</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <label className={labelClass}>과목<select className={selectClass} value={subject} onChange={e=>{setSubject(e.target.value);setSchool("all");setGrade("all");setUnit("all");}}>
+          <label className={labelClass}>과목<select aria-label="과목" className={selectClass} value={subject} onChange={e=>{setSubject(e.target.value);setSchool("all");setGrade("all");setUnit("all");}}>
             <option value="all">전체 과목</option>{SUBJECTS.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}
           </select></label>
-          <label className={labelClass}>학교급<select className={selectClass} value={school} onChange={e=>{setSchool(e.target.value);setGrade("all");setUnit("all");}}>
+          <label className={labelClass}>학교급<select aria-label="학교급" className={selectClass} value={school} onChange={e=>{setSchool(e.target.value);setGrade("all");setUnit("all");}}>
             <option value="all">전체 학교급</option>{SCHOOL_LEVELS.map(s=><option value={s.id} key={s.id}>{s.label}</option>)}
           </select></label>
-          <label className={labelClass}>학년<select className={selectClass} value={grade} onChange={e=>{setGrade(e.target.value);setUnit("all");}}>
+          <label className={labelClass}>학년<select aria-label="학년" className={selectClass} value={grade} onChange={e=>{setGrade(e.target.value);setUnit("all");}}>
             <option value="all">전체 학년</option>{SCHOOL_LEVELS.filter(s=>school==="all"||school===s.id).flatMap(s=>s.grades).filter(g=>g!=="e4"||bySchool.some(p=>p.grade==="e4")).map(g=><option key={g} value={g}>{GRADE_LABEL[g]}</option>)}
           </select></label>
-          <label className={labelClass}>단원<select className={selectClass} value={unit} onChange={e=>setUnit(e.target.value)}>
+          <label className={labelClass}>단원<select aria-label="단원" className={selectClass} value={unit} onChange={e=>setUnit(e.target.value)}>
             <option value="all">전체 단원</option>{[...groups].map(([key,g])=><option key={key} value={key}>{g.label}</option>)}
           </select></label>
         </div>
