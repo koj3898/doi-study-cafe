@@ -1,0 +1,1485 @@
+{
+  "id": "s.h2.shape.polar",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "matter",
+  "title": "분자의 극성",
+  "summary": "분자의 극성은 결합의 극성과 분자 모양으로 정해져. 극성 결합이 있어도 CO₂, BF₃, CH₄처럼 모양이 대칭이면 결합의 쌍극자 모멘트가 상쇄되어 무극성 분자가 되고, H₂O, NH₃처럼 상쇄되지 않으면 극성 분자가 돼. 극성 분자로 된 액체는 대전체에 끌리고, 극성 물질은 극성 용매에, 무극성 물질은 무극성 용매에 잘 녹아.",
+  "prerequisites": [
+    "s.h2.shape.vsepr",
+    "s.h2.bond.polarity"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**분자의 극성**: 분자 속 결합의 쌍극자 모멘트를 모두 합했을 때\n\n- 합이 0이면 **무극성 분자**\n- 합이 0이 아니면 **극성 분자**야.\n\nCO₂는 C=O 결합이 극성이지만 직선형이라 두 결합의 쌍극자 모멘트가 정반대로 상쇄되어 무극성이야. H₂O는 굽은 형이라 상쇄되지 않아 극성이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "CO₂와 H₂O의 쌍극자 모멘트. CO₂는 두 화살표가 정반대라 상쇄되고, H₂O는 두 화살표가 위로 모여 합 화살표가 남는다.",
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 90,
+                "text": "O",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 160,
+                "y": 90,
+                "text": "C",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 90,
+                "text": "O",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 125,
+                "x2": 95,
+                "y2": 125,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 170,
+                "y1": 125,
+                "x2": 225,
+                "y2": 125,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 160,
+                "y": 165,
+                "text": "CO₂: 상쇄되어 무극성",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 70,
+                "text": "O",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 320,
+                "y": 140,
+                "text": "H",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 140,
+                "text": "H",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 330,
+                "y1": 125,
+                "x2": 360,
+                "y2": 85,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 410,
+                "y1": 125,
+                "x2": 380,
+                "y2": 85,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 370,
+                "y1": 230,
+                "x2": 370,
+                "y2": 190,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 265,
+                "text": "H₂O: 합이 남아 극성",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "분자 전체의 쌍극자 모멘트 합이 0인 분자를 무엇이라고 할까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "극성 분자",
+              "무극성 분자",
+              "이온 결정"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "합이 0"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mq-def"
+            },
+            {
+              "value": 2,
+              "misconception": "mq-def"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "CO₂가 극성 결합을 가지고도 무극성 분자인 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "C=O 결합에는 극성이 전혀 없어서",
+              "분자 속 전자가 모두 탄소에 모여서",
+              "직선형이라 두 결합의 쌍극자 모멘트가 상쇄되어서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "화살표 두 개의 방향"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mq-cancel"
+            },
+            {
+              "value": 1,
+              "misconception": "mq-cancel"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "극성 분자는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "H₂O",
+              "CO₂",
+              "CH₄"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "굽은 형 분자"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "mq-cancel"
+            },
+            {
+              "value": 2,
+              "misconception": "mq-cancel"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**분자의 극성 판단하기**\n\n1. 결합에 극성이 있는지 본다(전기 음성도가 다른가?).\n2. 분자 모양이 대칭이라 쌍극자 모멘트가 상쇄되는지 본다.\n\n- 무극성 분자: H₂, O₂, CO₂, BF₃, CH₄, CCl₄\n- 극성 분자: HCl, H₂O, NH₃, CH₃Cl\n\nCH₄는 네 C–H 결합이 대칭이라 상쇄되지만, H 하나를 Cl로 바꾼 CH₃Cl은 C–Cl 결합의 극성이 C–H와 달라 상쇄되지 않아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "CH₄와 CH₃Cl 비교. 둘 다 탄소 둘레에 원자 4개가 정사면체로 붙어 있는데, 오른쪽은 위쪽 원자가 Cl이다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 140,
+                "r": 18,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 140,
+                "text": "C",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 120,
+                "y1": 122,
+                "x2": 120,
+                "y2": 75,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 60,
+                "text": "H",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 105,
+                "y1": 150,
+                "x2": 60,
+                "y2": 185,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 135,
+                "y1": 150,
+                "x2": 180,
+                "y2": 185,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 120,
+                "y1": 158,
+                "x2": 120,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 50,
+                "y": 197,
+                "text": "H",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 190,
+                "y": 197,
+                "text": "H",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 222,
+                "text": "H",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 270,
+                "text": "CH₄ 무극성",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 360,
+                "cy": 140,
+                "r": 18,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 140,
+                "text": "C",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 360,
+                "y1": 122,
+                "x2": 360,
+                "y2": 75,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 60,
+                "text": "Cl",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 345,
+                "y1": 150,
+                "x2": 300,
+                "y2": 185,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 375,
+                "y1": 150,
+                "x2": 420,
+                "y2": 185,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 360,
+                "y1": 158,
+                "x2": 360,
+                "y2": 205,
+                "stroke": "ink",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 290,
+                "y": 197,
+                "text": "H",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 430,
+                "y": 197,
+                "text": "H",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 222,
+                "text": "H",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 360,
+                "y": 270,
+                "text": "CH₃Cl 극성",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "CH₄는 무극성인데 CH₃Cl은 극성 분자인 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "CH₃Cl은 평면 사각형 모양이라서",
+              "C–Cl과 C–H 결합의 극성이 달라 쌍극자 모멘트가 상쇄되지 않아서",
+              "CH₃Cl에는 공유 결합이 하나도 없어서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "네 결합이 모두 같은지 보자."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mq-cancel"
+            },
+            {
+              "value": 2,
+              "misconception": "mq-cancel"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "평면 삼각형인 BF₃에 대한 설명으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "B–F 결합도 무극성이고 분자도 무극성이다",
+              "B–F 결합이 극성이므로 분자도 반드시 극성이다",
+              "B–F 결합은 극성이지만 분자는 무극성이다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "결합의 극성과 분자의 극성을 따로 보자."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mq-cancel"
+            },
+            {
+              "value": 1,
+              "misconception": "mq-cancel"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "결합의 극성과 분자의 극성이 다를 수 있는 까닭을 예를 들어 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "분자 모양이 대칭이면 쌍극자 모멘트가 상쇄된다고 썼나요?",
+              "CO₂나 CH₄ 같은 예를 들었나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 액체 줄기 실험**: 뷰렛에서 흘러나오는 액체 줄기에 대전된 막대를 가까이 했을 때 휘는지 조사했어."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "대전된 막대에 가까이 한 액체 줄기",
+            "headers": [
+              "액체",
+              "줄기가 휘는가"
+            ],
+            "rows": [
+              [
+                "물",
+                "휜다"
+              ],
+              [
+                "에탄올",
+                "휜다"
+              ],
+              [
+                "헥세인",
+                "휘지 않는다"
+              ],
+              [
+                "사염화 탄소",
+                "휘지 않는다"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "액체 줄기 실험. 물 줄기는 대전된 막대 쪽으로 휘어 떨어지고, 헥세인 줄기는 곧게 떨어진다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 20,
+                "w": 80,
+                "h": 40,
+                "fill": "glass",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 120,
+                "w": 140,
+                "h": 24,
+                "fill": "purple",
+                "stroke": "ink",
+                "rx": 10,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 165,
+                "text": "대전된 막대",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M 240 60 Q 245 140 300 230",
+                "fill": "none",
+                "stroke": "water-deep",
+                "width": 6,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 140,
+                "text": "물",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 20,
+                "w": 80,
+                "h": 40,
+                "fill": "glass",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 300,
+                "y": 120,
+                "w": 140,
+                "h": 24,
+                "fill": "purple",
+                "stroke": "ink",
+                "rx": 10,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 165,
+                "text": "대전된 막대",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M 240 60 L 240 230",
+                "fill": "none",
+                "stroke": "water-deep",
+                "width": 6,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 140,
+                "text": "헥세인",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "물",
+              "헥세인"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 극성 분자로 이루어진 액체만 고른 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물, 에탄올",
+              "헥세인, 사염화 탄소",
+              "물, 헥세인"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "줄기가 휜 액체"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "mq-test"
+            },
+            {
+              "value": 2,
+              "misconception": "mq-test"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "표에서 사염화 탄소(CCl₄) 줄기가 휘지 않는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "C–Cl 결합에는 극성이 전혀 없어서",
+              "정사면체형이라 결합의 극성이 상쇄된 무극성 분자라서",
+              "CCl₄ 분자가 너무 무거워 끌리지 않아서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "CH₄와 같은 모양"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mq-cancel"
+            },
+            {
+              "value": 2,
+              "misconception": "mq-test"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "표의 결과로 볼 때 대전된 막대에 줄기가 휠 것으로 예상되는 액체는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "벤젠(무극성 분자)",
+              "옥테인(무극성 분자)",
+              "아세톤(극성 분자)"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "극성 분자는 끌린다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mq-test"
+            },
+            {
+              "value": 1,
+              "misconception": "mq-test"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 비슷한 것끼리 잘 녹는다**: 극성 물질은 극성 용매(물)에, 무극성 물질은 무극성 용매(헥세인, 사염화 탄소)에 잘 녹아.\n\n- 소금(이온 결정)과 설탕(극성 분자)은 물에 잘 녹아.\n- 아이오딘(I₂, 무극성)은 물보다 헥세인에 잘 녹아 보라색이 돼.\n- 물과 기름은 섞이지 않고 두 층으로 나뉘어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "물과 헥세인 층. 시험관 위쪽 헥세인 층은 아이오딘이 녹아 보라색이고 아래쪽은 물 층이다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 180,
+                "y": 40,
+                "w": 120,
+                "h": 220,
+                "fill": "white",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "rect",
+                "x": 182,
+                "y": 60,
+                "w": 116,
+                "h": 90,
+                "fill": "purple",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 182,
+                "y": 150,
+                "w": 116,
+                "h": 108,
+                "fill": "water",
+                "stroke": "none"
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 150,
+                "x2": 300,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 105,
+                "text": "헥세인 층",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 205,
+                "text": "물 층",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "아이오딘은 무극성 층에 녹는다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "아이오딘(I₂)을 물과 헥세인이 담긴 시험관에 넣고 흔들면 아이오딘은 주로 어느 층에 녹을까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "헥세인 층",
+              "물 층",
+              "두 층에 똑같이"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "I₂는 무극성"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "mq-solve"
+            },
+            {
+              "value": 2,
+              "misconception": "mq-solve"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "다음 가운데 분자의 극성이 다른 하나는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "CH₄",
+              "NH₃",
+              "CO₂"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "모양이 대칭인지 보자."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mq-cancel"
+            },
+            {
+              "value": 2,
+              "misconception": "mq-cancel"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "H₂O와 H₂S는 모두 굽은 형이야. 두 분자의 극성으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "두 분자 모두 무극성 분자이다",
+              "H₂O만 극성이고 H₂S는 무극성이다",
+              "두 분자 모두 극성 분자이다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "굽은 형이면 상쇄될까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mq-cancel"
+            },
+            {
+              "value": 1,
+              "misconception": "mq-cancel"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "기름때를 물보다 등유(무극성 용매)가 잘 녹이는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "기름때와 등유가 모두 무극성이라 서로 잘 섞여서",
+              "등유가 극성이 매우 커서 무엇이든 녹여서",
+              "기름때가 이온으로 이루어져 있어서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "비슷한 것끼리"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "mq-solve"
+            },
+            {
+              "value": 2,
+              "misconception": "mq-solve"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "H₂, HCl, CO₂, H₂O, CCl₄, NH₃ 가운데 극성 분자는 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "하나씩 모양과 대칭을 따져 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 6,
+              "misconception": "mq-cancel"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "정전기가 생긴 풍선과 수돗물 줄기로 극성 분자를 확인하는 부엌 실험을 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "풍선을 대전시키는 방법을 썼나요?",
+              "비교할 다른 액체와 예상 결과를 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "물에도 기름에도 섞이는 새 세제 분자를 상상해, 분자의 어느 부분이 극성이고 어느 부분이 무극성인지 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "극성 부분과 무극성 부분을 나눴나요?",
+              "각 부분이 어느 쪽과 섞이는지 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 쌍극자 모멘트는 크기와 방향이 있는 양이라 화살표를 이어 더해. 같은 크기의 두 화살표가 정반대면 합이 0이 되고, 같은 방향이면 합이 두 배가 돼. 굽은 형인 물은 두 화살표가 비스듬히 모여 그 사이 방향으로 합이 남아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "쌍극자 모멘트의 합. 위쪽은 같은 크기의 두 화살표가 반대 방향이라 합이 0이고, 아래쪽은 같은 방향의 두 화살표가 이어져 두 배 길이의 합 화살표가 된다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 120,
+                "x2": 200,
+                "y2": 120,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 360,
+                "y1": 120,
+                "x2": 240,
+                "y2": 120,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 220,
+                "y": 160,
+                "text": "같은 크기, 반대 방향 → 합 0",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 120,
+                "y1": 250,
+                "x2": 200,
+                "y2": 250,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 200,
+                "y1": 250,
+                "x2": 280,
+                "y2": 250,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 120,
+                "y1": 220,
+                "x2": 280,
+                "y2": 220,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 235,
+                "text": "같은 방향 → 합 2배",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "같은 크기의 두 결합 쌍극자 모멘트가 정반대 방향을 이루면 합은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "결합 하나의 2배",
+              "0",
+              "결합 하나와 같다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "화살표를 이어 보자."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mq-cancel"
+            },
+            {
+              "value": 2,
+              "misconception": "mq-cancel"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "크기가 각각 1.5인 두 쌍극자 모멘트가 같은 방향이라면 합은 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "같은 방향이면 더해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mq-cancel"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "전자레인지가 음식을 데우는 원리",
+      "md": "전자레인지는 방향이 아주 빠르게 바뀌는 전자기파를 음식에 쬐어. 극성 분자인 물은 전기장의 방향을 따라 이리저리 돌려고 하면서 주변 분자와 부딪혀 열을 내. 그래서 물기가 많은 음식은 잘 데워지고, 물기가 적은 음식은 상대적으로 덜 데워져.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "화장품 제형 연구원",
+      "md": "화장품 제형 연구원은 물과 기름처럼 잘 섞이지 않는 재료를 고르게 섞은 크림이나 로션을 만들어. 극성 부분과 무극성 부분을 함께 가진 유화제를 골라 넣고, 오래 두어도 층이 나뉘지 않는 조건을 찾아.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mq-def",
+      "description": "극성 분자와 무극성 분자의 뜻을 혼동함",
+      "hint": "쌍극자 모멘트 합이 0인지 아닌지로 분류하는 표를 만들게 한다."
+    },
+    {
+      "id": "mq-cancel",
+      "description": "결합에 극성이 있으면 분자도 반드시 극성이라고 생각하거나 분자 모양의 대칭을 고려하지 않음",
+      "hint": "결합 쌍극자 화살표를 분자 모양 위에 그려 합을 구하게 한다."
+    },
+    {
+      "id": "mq-test",
+      "description": "액체 줄기 실험 결과와 분자의 극성을 연결하지 못함",
+      "hint": "휘는 줄기와 휘지 않는 줄기를 극성·무극성으로 나누게 한다."
+    },
+    {
+      "id": "mq-solve",
+      "description": "용질과 용매의 극성으로 용해성을 판단하지 못함",
+      "hint": "물, 헥세인과 여러 용질의 극성을 표로 놓고 섞이는지 예상하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **분자 극성의 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "무극성 분자는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "H₂O",
+                "NH₃",
+                "CH₄"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "모양이 대칭인 분자",
+              "정사면체형",
+              "결합의 극성이 상쇄되는 분자는?"
+            ],
+            "solution": "**CH₄**야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "극성 분자로 된 액체 줄기에 대전된 막대를 가까이 하면?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "막대 쪽으로 끌려 휜다",
+                "아무 변화가 없다",
+                "줄기가 그 자리에서 얼어붙는다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "observe"
+            ],
+            "hints": [
+              "극성 분자는 δ+와 δ−가 있다",
+              "대전체가 잡아당긴다",
+              "줄기는 어느 쪽으로?"
+            ],
+            "solution": "**막대 쪽으로 끌려 휘어.**"
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "극성 물질이 잘 녹는 용매는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "헥세인",
+                "물",
+                "사염화 탄소"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "비슷한 것끼리 잘 녹는다",
+              "극성 용매를 찾자",
+              "세 용매 가운데 극성인 것은?"
+            ],
+            "solution": "**물**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **극성 판단**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "HCN(직선형, H–C≡N)의 극성은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "무극성 분자",
+                "결합에 극성이 없는 분자",
+                "극성 분자"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "직선형이지만 양쪽이 H와 N",
+              "두 결합의 극성이 다르다",
+              "상쇄될까?"
+            ],
+            "solution": "**극성 분자**야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "CH₂Cl₂의 극성은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "극성 분자",
+                "무극성 분자",
+                "결합에 극성이 없다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "정사면체 배치에 H 2개와 Cl 2개",
+              "결합의 극성이 서로 다르다",
+              "완전히 상쇄될까?"
+            ],
+            "solution": "**극성 분자**야."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "O₂, CO₂, CH₄, HF, NH₃ 가운데 무극성 분자는 몇 개일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "같은 원자끼리 결합한 분자",
+              "모양이 대칭인지",
+              "하나씩 상쇄되는지 따져 봐."
+            ],
+            "solution": "O₂, CO₂, CH₄ **3**개야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **극성의 응용**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "BF₃는 무극성인데 NF₃는 극성인 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "NF₃는 평면 삼각형이지만 N–F 결합의 극성이 B–F보다 커서",
+                "NF₃는 비공유 전자쌍 때문에 삼각뿔형이라 쌍극자 모멘트가 상쇄되지 않아서",
+                "BF₃는 B–F 결합이 무극성이라 쌍극자 모멘트가 생기지 않아서"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "BF₃는 평면 삼각형",
+              "NF₃는 질소에 비공유 전자쌍이 있다",
+              "모양이 다르면 상쇄도 달라진다"
+            ],
+            "solution": "**NF₃는 삼각뿔형이라 상쇄되지 않아서**야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "물과 에탄올이 잘 섞이는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "둘 다 무극성 분자라서",
+                "둘 다 이온 결정이라서",
+                "둘 다 극성 분자라서"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "물은 극성",
+              "에탄올에는 O–H가 있다",
+              "비슷한 것끼리"
+            ],
+            "solution": "**둘 다 극성 분자라서**야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "드라이클리닝에 물 대신 무극성 용매를 쓰는 까닭으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "기름때 같은 무극성 물질을 잘 녹여서",
+                "소금 같은 이온 물질을 잘 녹여서",
+                "물보다 끓는점이 반드시 높아서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "기름때는 무극성",
+              "비슷한 것끼리 잘 녹는다",
+              "용매의 극성을 생각해."
+            ],
+            "solution": "**기름때 같은 무극성 물질을 잘 녹여서**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
