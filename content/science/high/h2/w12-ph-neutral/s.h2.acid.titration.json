@@ -1,0 +1,1376 @@
+{
+  "id": "s.h2.acid.titration",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "matter",
+  "title": "중화 적정",
+  "summary": "중화 적정은 농도를 아는 표준 용액으로 농도를 모르는 산이나 염기를 중화해 그 농도를 알아내는 실험이야. 피펫으로 미지 용액을 정확히 덜어 삼각 플라스크에 넣고 지시약을 넣은 뒤, 뷰렛으로 표준 용액을 조금씩 넣어 색이 변하는 지점까지 들어간 부피를 재. 여러 번 측정해 평균을 내고 nMV = n′M′V′로 농도를 구해.",
+  "prerequisites": [
+    "s.h2.acid.neutral"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**중화 적정의 도구**\n\n- **피펫**: 미지 용액을 정확한 부피만큼 덜어 낸다.\n- **삼각 플라스크**: 미지 용액과 지시약을 담는다.\n- **뷰렛**: 표준 용액을 조금씩 넣고, 넣은 부피를 정확히 잰다.\n- **지시약**: 페놀프탈레인은 산성·중성에서 무색, 염기성에서 붉은색이야.\n\n산에 염기를 넣을 때, 한 방울에 붉은색이 사라지지 않고 남는 순간이 종말점이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "중화 적정 장치. 스탠드에 고정한 뷰렛에 표준 용액이 들어 있고, 아래 삼각 플라스크에 미지 용액과 지시약이 들어 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 225,
+                "y": 20,
+                "w": 30,
+                "h": 170,
+                "fill": "glass",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 229,
+                "y": 40,
+                "w": 22,
+                "h": 130,
+                "fill": "sky",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 232,
+                "y": 190,
+                "w": 16,
+                "h": 25,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 215,
+                "x2": 240,
+                "y2": 235,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 320,
+                "y": 80,
+                "text": "뷰렛 (표준 용액)",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    180,
+                    290
+                  ],
+                  [
+                    300,
+                    290
+                  ],
+                  [
+                    260,
+                    240
+                  ],
+                  [
+                    220,
+                    240
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 250,
+                "text": "삼각 플라스크",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 280,
+                "text": "(미지 용액, 지시약)",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "rect",
+                "x": 80,
+                "y": 140,
+                "w": 14,
+                "h": 140,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 94,
+                "y1": 160,
+                "x2": 225,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 3
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "페놀프탈레인 용액은 염기성에서 무슨 색일까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "무색",
+              "붉은색",
+              "노란색"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "산성에서는 무색"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ti-ind"
+            },
+            {
+              "value": 2,
+              "misconception": "ti-ind"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "중화 적정에서 뷰렛의 역할은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "미지 용액을 정확한 부피만큼 덜어 낸다",
+              "용액을 가열해 반응을 빠르게 한다",
+              "표준 용액을 조금씩 넣으며 넣은 부피를 정확히 잰다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "눈금이 있는 긴 관"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ti-tool"
+            },
+            {
+              "value": 1,
+              "misconception": "ti-tool"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "종말점 가까이에서 표준 용액을 넣는 방법은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "한 방울씩 넣으며 플라스크를 흔든다",
+              "한꺼번에 많이 붓는다",
+              "넣지 않고 기다린다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "지나치면 안 된다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ti-tool"
+            },
+            {
+              "value": 2,
+              "misconception": "ti-tool"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**적정으로 농도 구하기**: 종말점에서 H⁺ 몰수 = OH⁻ 몰수이므로\n\nn × M(미지) × V(미지) = n′ × M′(표준) × V′(넣은 부피)\n\n예: 미지 염산 10 mL에 0.1 M NaOH 15 mL가 들어갔다면 M × 10 = 0.1 × 15, M = 0.15 M"
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "지시약 색 변화. 산성일 때 플라스크 속 용액은 무색이고, 중화점 직후에는 옅은 붉은색이 된다.",
+            "shapes": [
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    160,
+                    260
+                  ],
+                  [
+                    320,
+                    260
+                  ],
+                  [
+                    275,
+                    160
+                  ],
+                  [
+                    205,
+                    160
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 220,
+                "y": 110,
+                "w": 40,
+                "h": 50,
+                "fill": "glass",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 290,
+                "text": "산성: 무색",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    160,
+                    260
+                  ],
+                  [
+                    320,
+                    260
+                  ],
+                  [
+                    275,
+                    160
+                  ],
+                  [
+                    205,
+                    160
+                  ]
+                ],
+                "fill": "pink",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 220,
+                "y": 110,
+                "w": 40,
+                "h": 50,
+                "fill": "glass",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 290,
+                "text": "중화점 직후: 옅은 붉은색",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "산성",
+              "중화점 직후"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "미지 염산 20 mL를 적정했더니 0.1 M NaOH 수용액이 16 mL 들어갔어. 염산의 몰 농도는 몇 M일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.08
+          },
+          "hints": [
+            "MV = M′V′",
+            "미지 염산 부피와 넣은 NaOH 부피를 식에 넣어 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.2,
+              "misconception": "ti-calc"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "피펫으로 덜어 낸 미지 염산에 증류수를 조금 더 넣고 적정해도 결과가 같은 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물이 NaOH와 반응해서",
+              "넣은 물이 H⁺의 몰수를 바꾸지 않아서",
+              "물을 넣으면 지시약이 변하지 않아서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "몰수가 바뀌는지 생각해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ti-water"
+            },
+            {
+              "value": 2,
+              "misconception": "ti-water"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "중화 적정으로 미지 용액의 농도를 구하는 과정을 순서대로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "피펫, 지시약, 뷰렛을 쓰는 순서를 썼나요?",
+              "종말점에서 nMV = n′M′V′로 계산한다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 식초의 아세트산 농도**: 식초 10 mL를 피펫으로 덜어 페놀프탈레인을 넣고, 0.5 M NaOH 수용액으로 세 번 적정했어. (아세트산은 1가 산)"
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "넣은 NaOH 부피",
+            "headers": [
+              "회차",
+              "NaOH (mL)"
+            ],
+            "rows": [
+              [
+                "1회",
+                "16.1"
+              ],
+              [
+                "2회",
+                "15.9"
+              ],
+              [
+                "3회",
+                "16.0"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "식초 적정. 식초병에서 10 mL를 덜어 삼각 플라스크에 넣고 0.5 M NaOH로 적정한다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 70,
+                "y": 70,
+                "w": 90,
+                "h": 180,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "rect",
+                "x": 90,
+                "y": 45,
+                "w": 50,
+                "h": 25,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 115,
+                "y": 160,
+                "text": "식초",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 160,
+                "x2": 260,
+                "y2": 160,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 220,
+                "y": 140,
+                "text": "10 mL",
+                "size": 19
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    280,
+                    260
+                  ],
+                  [
+                    420,
+                    260
+                  ],
+                  [
+                    380,
+                    190
+                  ],
+                  [
+                    320,
+                    190
+                  ]
+                ],
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 350,
+                "y": 285,
+                "text": "0.5 M NaOH로 적정",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "표에서 넣은 NaOH 부피의 평균은 몇 mL일까?",
+          "answer": {
+            "kind": "number",
+            "value": 16
+          },
+          "hints": [
+            "세 값을 더해 3으로 나눠."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 16.1,
+              "misconception": "ti-avg"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표의 평균 부피로 구한 식초 속 아세트산의 몰 농도는 몇 M일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.8
+          },
+          "hints": [
+            "M × 10 = 0.5 × 평균 부피"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.32,
+              "misconception": "ti-calc"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "적정을 여러 번 해서 평균을 내는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "아세트산의 양을 늘리려고",
+              "지시약의 색을 더 진하게 하려고",
+              "측정할 때 생기는 오차를 줄이려고"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "한 번만 재면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ti-avg"
+            },
+            {
+              "value": 1,
+              "misconception": "ti-avg"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 정확한 적정을 위한 습관**\n\n- 뷰렛은 넣을 표준 용액으로 몇 번 헹군 뒤 채운다. 물기가 남으면 표준 용액이 묽어져.\n- 피펫도 덜어 낼 미지 용액으로 헹군 뒤 쓴다.\n- 눈금은 액체의 오목한 면 아랫부분과 눈높이를 맞추어 읽는다.\n- 넣은 부피 = 나중 눈금 − 처음 눈금"
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "뷰렛 눈금 읽기. 액체 표면이 오목하게 휘어 있고, 오목한 면의 아랫부분에 눈높이를 맞춘 점선이 그려져 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 20,
+                "w": 80,
+                "h": 260,
+                "fill": "glass",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 204,
+                "y": 120,
+                "w": 72,
+                "h": 158,
+                "fill": "sky",
+                "stroke": "none"
+              },
+              {
+                "kind": "path",
+                "d": "M 204 120 Q 240 140 276 120",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 132,
+                "x2": 300,
+                "y2": 132,
+                "stroke": "heat",
+                "width": 2,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 180,
+                "text": "오목한 면의",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 210,
+                "text": "아랫부분",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 130,
+                "cy": 132,
+                "r": 18,
+                "fill": "skin",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 180,
+                "text": "눈높이",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "미지 NaOH 수용액 20 mL를 적정했더니 0.1 M H₂SO₄가 15 mL 들어갔어. NaOH 수용액의 몰 농도는 몇 M일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.15
+          },
+          "hints": [
+            "H₂SO₄는 2가",
+            "2 × 0.1 × 15 = M × 20"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.075,
+              "misconception": "ti-calc"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "뷰렛의 눈금을 바르게 읽는 방법은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "액체의 오목한 면 아랫부분과 눈높이를 맞춘다",
+              "액체 면의 가장 높은 가장자리를 위에서 내려다본다",
+              "뷰렛을 기울여 액체 면이 평평해지게 한다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "오목한 면"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ti-tool"
+            },
+            {
+              "value": 2,
+              "misconception": "ti-tool"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "적정 전 뷰렛 눈금이 2.5 mL, 종말점에서 18.3 mL였어. 넣은 표준 용액은 몇 mL일까?",
+          "answer": {
+            "kind": "number",
+            "value": 15.8
+          },
+          "hints": [
+            "나중 − 처음"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 20.8,
+              "misconception": "ti-tool"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "뷰렛을 증류수로만 씻고 바로 표준 NaOH 수용액을 채워 적정하면 구한 산의 농도는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "실제보다 작게 나온다",
+              "실제보다 크게 나온다",
+              "실제와 같게 나온다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "표준 용액이 묽어지면 더 많이 들어간다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ti-water"
+            },
+            {
+              "value": 2,
+              "misconception": "ti-water"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "식초 속 아세트산의 몰 농도가 0.8 M일 때, 식초 1 L 속 아세트산은 몇 g일까? (아세트산 60 g/mol)",
+          "answer": {
+            "kind": "number",
+            "value": 48
+          },
+          "hints": [
+            "1 L 속 몰수",
+            "몰수 × 60"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.8,
+              "misconception": "ti-calc"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "여러 회사의 식초 가운데 어느 것이 가장 새콤한지 비교하는 적정 실험을 계획해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "같게 할 조건과 다르게 할 조건을 정했나요?",
+              "결과를 비교할 계산 방법을 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "적정 실험에서 생길 수 있는 실수를 세 가지 고르고, 각각 결과가 어떻게 달라지는지 정리한 점검표를 만들어 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "실수와 결과를 짝지었나요?",
+              "실수를 막는 방법을 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 넣은 염기의 부피에 따른 pH 변화를 그린 것을 **적정 곡선**이라고 해. 강한 산을 강한 염기로 적정하면 중화점 근처에서 pH가 아주 급격히 변하므로, 그 범위에서 색이 변하는 페놀프탈레인이나 BTB 용액을 지시약으로 쓸 수 있어. BTB 용액은 산성에서 노란색, 중성에서 초록색, 염기성에서 파란색이고, 메틸 오렌지 용액은 산성에서 붉은색, 염기성에서 노란색이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "적정 곡선. 넣은 NaOH 부피가 늘어도 pH가 천천히 오르다가 가운데에서 급격히 치솟고, 다시 완만해진다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 60,
+                "y2": 30,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 285,
+                "text": "넣은 NaOH 부피",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 22,
+                "text": "pH",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "path",
+                "d": "M 60 230 Q 200 225 240 200 L 255 70 Q 300 45 440 40",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 140,
+                "x2": 440,
+                "y2": 140,
+                "stroke": "ink",
+                "width": 1,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 160,
+                "text": "pH 7",
+                "size": 19,
+                "anchor": "end"
+              },
+              {
+                "kind": "text",
+                "x": 150,
+                "y": 90,
+                "text": "급격히 변하는 구간",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "강한 산을 강한 염기로 적정할 때 pH가 가장 급격히 변하는 곳은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "적정을 시작할 때",
+              "염기를 아주 많이 넣은 뒤",
+              "중화점 근처"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "적정 곡선이 거의 수직인 곳"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ti-curve"
+            },
+            {
+              "value": 1,
+              "misconception": "ti-curve"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "BTB 용액을 넣은 염산을 NaOH로 적정할 때 중화점에서의 색은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "초록색",
+              "노란색",
+              "파란색"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "BTB의 중성 색"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ti-ind"
+            },
+            {
+              "value": 2,
+              "misconception": "ti-ind"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "수영장 물의 pH를 지키는 까닭",
+      "md": "수영장 물은 소독약이 잘 작용하고 눈이 따갑지 않도록 pH를 약 7.2~7.8로 맞춰. 관리하는 사람은 시약으로 물의 pH를 측정하고, 산성이면 염기성 약품을, 염기성이면 산성 약품을 조금씩 넣어 중화해.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "식품 품질 분석원",
+      "md": "식품 품질 분석원은 식초, 요구르트, 음료 같은 식품 속 산의 양을 적정으로 측정해. 산의 양이 맛과 보존 기간을 좌우하므로, 제품마다 정해진 기준을 지키는지 매일 확인해.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "ti-ind",
+      "description": "지시약의 색 변화를 혼동함",
+      "hint": "페놀프탈레인과 BTB의 산성·중성·염기성 색을 표로 정리하게 한다."
+    },
+    {
+      "id": "ti-tool",
+      "description": "뷰렛, 피펫 같은 도구의 쓰임이나 눈금 읽는 법을 모름",
+      "hint": "각 도구의 그림과 쓰임을 짝짓고 눈금 읽기를 연습하게 한다."
+    },
+    {
+      "id": "ti-calc",
+      "description": "적정 결과로 농도를 계산할 때 식을 잘못 세우거나 가수를 빠뜨림",
+      "hint": "종말점에서 H⁺ 몰수 = OH⁻ 몰수 식을 단위와 함께 쓰게 한다."
+    },
+    {
+      "id": "ti-water",
+      "description": "물을 넣거나 기구에 물이 남았을 때의 영향을 잘못 판단함",
+      "hint": "물을 넣기 전후 몰수가 변하는지 따져 보게 한다."
+    },
+    {
+      "id": "ti-avg",
+      "description": "측정값의 평균과 오차의 의미를 모름",
+      "hint": "세 번의 측정값으로 평균을 구하고 차이를 비교하게 한다."
+    },
+    {
+      "id": "ti-curve",
+      "description": "적정 곡선에서 중화점과 pH 변화의 관계를 모름",
+      "hint": "적정 곡선에서 기울기가 가장 큰 곳을 표시하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **적정의 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "미지 용액을 정확한 부피만큼 덜어 내는 기구는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "뷰렛",
+                "피펫",
+                "비커"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "정확한 부피를 덜어 낸다",
+              "뷰렛은 넣는 용도",
+              "끝이 가는 관"
+            ],
+            "solution": "**피펫**이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "적정 전 뷰렛 눈금이 1.0 mL, 종말점에서 21.0 mL였어. 넣은 부피는 몇 mL일까?",
+            "answer": {
+              "kind": "number",
+              "value": 20
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "나중 눈금 − 처음 눈금",
+              "두 눈금을 찾아봐.",
+              "단위는 mL"
+            ],
+            "solution": "**20** mL야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "페놀프탈레인을 넣은 염산에 NaOH를 넣다가 붉은색이 사라지지 않고 남았어. 이 지점은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "적정을 시작한 지점",
+                "아직 산이 많이 남은 지점",
+                "종말점"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "붉은색이 남았다 = 염기가 조금 남는다",
+              "중화가 막 끝난 지점",
+              "적정을 멈추는 지점"
+            ],
+            "solution": "**종말점**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **적정 계산**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "미지 염산 25 mL를 적정했더니 0.2 M NaOH 수용액이 20 mL 들어갔어. 염산의 몰 농도는 몇 M일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.16
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "M × 25 = 0.2 × 20",
+              "M을 구해.",
+              "단위는 M"
+            ],
+            "solution": "**0.16** M이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "미지 NaOH 수용액 10 mL를 적정했더니 0.05 M H₂SO₄가 12 mL 들어갔어. NaOH 수용액의 몰 농도는 몇 M일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.12
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "H₂SO₄는 2가",
+              "2 × 0.05 × 12 = M × 10",
+              "M을 구해."
+            ],
+            "solution": "**0.12** M이야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "종말점을 지나 NaOH를 몇 방울 더 넣었다면 구한 산의 농도는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "실제보다 크게 나온다",
+                "실제보다 작게 나온다",
+                "실제와 같게 나온다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "넣은 부피가 실제보다 크다",
+              "M = M′V′ ÷ V",
+              "V′가 커지면?"
+            ],
+            "solution": "실제보다 **크게** 나와."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **적정의 응용**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "식초를 물로 10배 묽힌 용액 10 mL를 0.1 M NaOH로 적정했더니 8 mL가 들어갔어. 묽히기 전 식초의 몰 농도는 몇 M일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.8
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "묽힌 용액의 농도를 먼저 구해.",
+              "M × 10 = 0.1 × 8",
+              "묽히기 전은 10배"
+            ],
+            "solution": "0.08 M의 10배라 **0.8** M이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "삼각 플라스크에 증류수가 조금 남은 채로 미지 염산을 피펫으로 넣고 적정하면 구한 농도는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "실제보다 크다",
+                "실제와 같다",
+                "실제보다 작다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "피펫으로 넣은 산의 몰수는?",
+              "물이 몰수를 바꿀까?",
+              "필요한 NaOH 부피는?"
+            ],
+            "solution": "**실제와 같아.**"
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "강한 산을 강한 염기로 적정한 곡선에서 중화점의 pH는? (25 °C)",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "약 1",
+                "약 13",
+                "약 7"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "강산과 강염기가 정확히 중화",
+              "남는 H⁺나 OH⁻가 없다",
+              "25 °C의 중성"
+            ],
+            "solution": "**약 7**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 **올림피아드: 적정 종합**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "0.1 M 염산 40 mL에 미지 NaOH 수용액 20 mL를 넣었더니 산이 남았고, 남은 산을 0.1 M NaOH로 적정하니 10 mL가 더 들어갔어. 미지 NaOH 수용액의 몰 농도는 몇 M일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.15
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "처음 H⁺ = 0.1 × 40",
+              "남은 H⁺ = 0.1 × 10",
+              "미지 NaOH가 중화한 H⁺ ÷ 20"
+            ],
+            "solution": "(4 − 1) ÷ 20 = **0.15** M이야."
+          },
+          {
+            "id": "g4-2",
+            "type": "choice",
+            "prompt": "같은 몰 농도의 염산과 아세트산을 같은 부피씩 덜어 NaOH로 각각 적정하면 필요한 NaOH의 부피는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "두 산이 같다",
+                "염산이 더 많다",
+                "아세트산이 더 많다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "둘 다 1가 산",
+              "산의 몰수가 같다",
+              "필요한 OH⁻ 몰수는?"
+            ],
+            "solution": "**두 산이 같아.**"
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "제산제 한 알을 0.5 M 염산 40 mL에 녹였더니 남은 산을 0.2 M NaOH로 적정하는 데 50 mL가 들었어. 제산제가 중화한 H⁺는 몇 mol일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.01
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "처음 H⁺ = 0.5 × 0.04",
+              "남은 H⁺ = 0.2 × 0.05",
+              "두 값의 차이"
+            ],
+            "solution": "0.02 − 0.01 = **0.01** mol이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
