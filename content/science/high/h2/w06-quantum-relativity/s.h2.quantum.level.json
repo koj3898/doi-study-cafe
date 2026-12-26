@@ -1,0 +1,1264 @@
+{
+  "id": "s.h2.quantum.level",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "motion-energy",
+  "title": "에너지 준위와 선 스펙트럼",
+  "summary": "원자 속 전자는 띄엄띄엄한 특정 에너지 값(에너지 준위)만 가질 수 있어. 이것을 에너지의 양자화라고 해. 전자가 높은 준위에서 낮은 준위로 옮겨 가면 두 준위의 에너지 차이만큼의 광자를 방출하고, 반대로 그만큼의 광자를 흡수하면 높은 준위로 올라가. 원자가 띄엄띄엄한 선 스펙트럼을 내는 것이 양자화의 증거이고, 원소마다 준위 간격이 달라 선의 위치도 원소마다 달라. 수소의 준위 에너지는 −13.6 ÷ n² (eV)로 나타낼 수 있어.",
+  "prerequisites": [
+    "s.h2.light.matter",
+    "s.h1.cosmos.spectrum"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**에너지 준위와 양자화**: 1913년 보어는 원자 속 전자가 아무 에너지나 가질 수 없고 띄엄띄엄한 몇 가지 에너지만 가질 수 있다고 했어. 이 에너지 값을 **에너지 준위**라고 하고, 에너지가 띄엄띄엄한 것을 **양자화**되어 있다고 해.\n\n- 가장 낮은 준위에 있는 상태가 **바닥상태**, 그보다 높은 상태가 **들뜬상태**야.\n- 전자가 높은 준위에서 낮은 준위로 내려가면 두 준위의 **에너지 차이**만큼의 광자를 방출해.\n- 그만큼의 에너지를 가진 광자를 흡수하면 높은 준위로 올라가."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "에너지 준위. 세 준위 가운데 전자가 위에서 아래로 내려가며 빛을 방출하고, 빛을 흡수하면 아래에서 위로 올라간다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 120,
+                "y1": 60,
+                "x2": 360,
+                "y2": 60,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 60,
+                "text": "n=3",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 120,
+                "y1": 120,
+                "x2": 360,
+                "y2": 120,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 120,
+                "text": "n=2",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 120,
+                "y1": 240,
+                "x2": 360,
+                "y2": 240,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 240,
+                "text": "n=1",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 70,
+                "x2": 240,
+                "y2": 228,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M 260 150 Q 300 130 340 150 Q 380 170 420 150",
+                "fill": "none",
+                "stroke": "orange",
+                "width": 3,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "내려오며 빛을 방출",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 230,
+                "x2": 240,
+                "y2": 72,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "end",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "path",
+                "d": "M 420 150 Q 380 130 340 150 Q 300 170 260 150",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 3,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "빛을 흡수해 올라감",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "방출",
+              "흡수"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "원자 속 전자가 가질 수 있는 에너지에 대한 설명으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "특정한 값들만 띄엄띄엄 가질 수 있다",
+              "어떤 값이든 연속적으로 가질 수 있다",
+              "언제나 0으로 정해져 있다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "준위라는 말을 떠올려 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sp-continuous"
+            },
+            {
+              "value": 2,
+              "misconception": "sp-continuous"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "number",
+          "prompt": "전자가 에너지 준위 −1.5 eV에서 −3.4 eV로 내려가면 방출하는 광자의 에너지는 몇 eV일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1.9
+          },
+          "hints": [
+            "두 준위의 차이",
+            "3.4 − 1.5"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4.9,
+              "misconception": "sp-diff"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "전자가 높은 에너지 준위에서 낮은 준위로 옮겨 가면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "두 준위 차이만큼의 에너지를 가진 빛을 흡수한다",
+              "두 준위 차이만큼의 에너지를 가진 빛을 방출한다",
+              "에너지 변화 없이 그냥 옮겨 간다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "에너지가 줄어든 만큼 어디로 갈까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sp-direction"
+            },
+            {
+              "value": 2,
+              "misconception": "sp-direction"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**선 스펙트럼은 양자화의 증거**: 수소 기체에 전기를 흘려 나온 빛을 분광기로 보면 몇 개의 밝은 선만 보여. 전자가 정해진 준위 사이만 오가니 정해진 에너지(정해진 파장)의 빛만 나오기 때문이야. 원소마다 준위의 간격이 달라 선의 위치도 달라져.\n\n수소의 에너지 준위는 n번째 준위에서\n\n준위 에너지 = −13.6 ÷ n² (eV)\n\n이고, 방출하는 빛의 파장(nm)은 1240 ÷ 에너지 차이(eV)로 구할 수 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "수소의 선 스펙트럼. 검은 바탕에 보라, 파랑, 하늘색, 빨간 선이 띄엄띄엄 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 60,
+                "w": 400,
+                "h": 140,
+                "fill": "black",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 313,
+                "y": 60,
+                "w": 6,
+                "h": 140,
+                "fill": "heat",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 143,
+                "y": 60,
+                "w": 6,
+                "h": 140,
+                "fill": "sky",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 91,
+                "y": 60,
+                "w": 6,
+                "h": 140,
+                "fill": "blue",
+                "stroke": "none"
+              },
+              {
+                "kind": "rect",
+                "x": 67,
+                "y": 60,
+                "w": 6,
+                "h": 140,
+                "fill": "purple",
+                "stroke": "none"
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 230,
+                "text": "짧은 파장",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 230,
+                "text": "긴 파장",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 280,
+                "text": "수소의 선 스펙트럼",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "수소 원자의 에너지 준위는 n=1에서 −13.6 eV, n=2에서 −3.4 eV야. 전자가 n=2에서 n=1로 떨어질 때 방출하는 광자의 에너지는 몇 eV일까?",
+          "answer": {
+            "kind": "number",
+            "value": 10.2
+          },
+          "hints": [
+            "13.6 − 3.4"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 17,
+              "misconception": "sp-diff"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "원소마다 고유한 선 스펙트럼이 나타나는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "원소마다 원자의 겉 색깔이 달라서",
+              "원소마다 빛의 속력이 달라서",
+              "원소마다 에너지 준위의 간격이 달라서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "선의 에너지 = 준위 차이"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sp-evidence"
+            },
+            {
+              "value": 1,
+              "misconception": "sp-evidence"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "선 스펙트럼이 원자 속 전자의 에너지가 양자화되어 있다는 증거가 되는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "에너지가 연속이라면 연속 스펙트럼이 나와야 한다고 썼나요?",
+              "정해진 준위 차이만큼의 빛만 나온다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 수소의 에너지 준위**: 수소 원자의 준위 에너지를 정리했어. 전자가 n=2로 내려오며 내는 빛 가운데 몇 개는 눈에 보이는 가시광선이야."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "수소의 에너지 준위",
+            "headers": [
+              "준위",
+              "에너지 (eV)"
+            ],
+            "rows": [
+              [
+                "n=1",
+                "−13.6"
+              ],
+              [
+                "n=2",
+                "−3.40"
+              ],
+              [
+                "n=3",
+                "−1.51"
+              ],
+              [
+                "n=4",
+                "−0.85"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "수소 에너지 준위 그림. 네 준위가 위아래로 그려져 있고, 전자가 위 준위에서 아래 준위로 내려오는 화살표가 있다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 40,
+                "x2": 300,
+                "y2": 40,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 310,
+                "y": 40,
+                "text": "n=4  -0.85 eV",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 70,
+                "x2": 300,
+                "y2": 70,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 310,
+                "y": 70,
+                "text": "n=3  -1.51 eV",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 130,
+                "x2": 300,
+                "y2": 130,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 310,
+                "y": 130,
+                "text": "n=2  -3.40 eV",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 250,
+                "x2": 300,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 310,
+                "y": 250,
+                "text": "n=1  -13.6 eV",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 72,
+                "x2": 150,
+                "y2": 126,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 190,
+                "y1": 42,
+                "x2": 190,
+                "y2": 126,
+                "stroke": "sky",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "line",
+                "x1": 230,
+                "y1": 132,
+                "x2": 230,
+                "y2": 246,
+                "stroke": "purple",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 30,
+                "y": 285,
+                "text": "화살표: 전자가 내려오며 빛을 낸다",
+                "size": 19,
+                "anchor": "start"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "표에서 전자가 n=3에서 n=2로 내려갈 때 방출하는 광자 에너지는 몇 eV일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1.89
+          },
+          "hints": [
+            "3.40 − 1.51"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4.91,
+              "misconception": "sp-diff"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "광자 에너지가 1.89 eV인 빛의 파장은 약 몇 nm일까? (파장 = 1240 ÷ 에너지, 소수 첫째 자리에서 반올림)",
+          "answer": {
+            "kind": "number",
+            "value": 656
+          },
+          "hints": [
+            "1240 ÷ 1.89",
+            "약 656.1"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2344,
+              "misconception": "sp-diff"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "표에서 바닥상태(n=1)의 전자를 원자 밖으로 떼어 내는(이온화) 데 필요한 최소 에너지는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "13.6 eV",
+              "3.4 eV",
+              "0 eV"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "원자 밖은 0 eV"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sp-diff"
+            },
+            {
+              "value": 2,
+              "misconception": "sp-diff"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 생활 속 선 스펙트럼**: 네온사인, 나트륨등, 불꽃놀이의 색은 기체나 금속 원소의 전자가 준위 사이를 오가며 내는 빛이야. 원자는 준위 차이와 꼭 맞는 에너지의 광자만 흡수하므로, 그 밖의 에너지를 가진 광자는 그냥 지나가. 준위가 여러 개면 위에서 아래로 갈 수 있는 길마다 선이 하나씩 생겨."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "기체가 다른 세 방전관. 네온 관은 빨갛게, 나트륨 관은 노랗게, 수은 관은 푸르스름하게 빛난다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 70,
+                "x2": 300,
+                "y2": 70,
+                "stroke": "heat",
+                "width": 16
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 76,
+                "text": "네온",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 140,
+                "x2": 300,
+                "y2": 140,
+                "stroke": "yellow",
+                "width": 16
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 146,
+                "text": "나트륨",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 210,
+                "x2": 300,
+                "y2": 210,
+                "stroke": "blue",
+                "width": 16
+              },
+              {
+                "kind": "text",
+                "x": 330,
+                "y": 216,
+                "text": "수은",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "기체 원소마다 다른 색",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "전자가 n=4(−0.85 eV)에서 n=2(−3.40 eV)로 내려가면 방출하는 광자 에너지는 몇 eV일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2.55
+          },
+          "hints": [
+            "3.40 − 0.85"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4.25,
+              "misconception": "sp-diff"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "광자 에너지 2.55 eV인 빛의 파장은 약 몇 nm일까? (파장 = 1240 ÷ 에너지, 소수 첫째 자리에서 반올림)",
+          "answer": {
+            "kind": "number",
+            "value": 486
+          },
+          "hints": [
+            "1240 ÷ 2.55",
+            "약 486.3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3162,
+              "misconception": "sp-diff"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "바닥상태 수소 원자(준위 −13.6, −3.4, −1.51 eV …)에 에너지 5 eV인 광자를 비추면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "흡수한다. 전자가 n=2로 올라가고 남는 에너지는 버린다",
+              "흡수하지 못한다. 어떤 두 준위의 차이와도 맞지 않아서",
+              "흡수한다. 전자가 원자 밖으로 완전히 떨어져 나간다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "바닥상태에서 n=2까지는 10.2 eV야."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sp-absorb"
+            },
+            {
+              "value": 2,
+              "misconception": "sp-absorb"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "서로 다른 기체를 채운 방전관이 서로 다른 색으로 빛나는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "기체마다 방전관 안에서 빛이 나아가는 속력이 달라서",
+              "전압이 높을수록 어떤 기체든 무조건 파란빛을 내서",
+              "기체 원소마다 준위 차이가 달라 내는 빛의 파장이 달라서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "원소마다 준위가 달라."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "sp-evidence"
+            },
+            {
+              "value": 1,
+              "misconception": "sp-evidence"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "에너지 준위가 4개인 원자에서 전자가 위 준위에서 아래 준위로 옮겨 갈 때 나올 수 있는 선은 최대 몇 개일까?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "hints": [
+            "두 준위를 고르는 경우의 수",
+            "4 × 3 ÷ 2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 3,
+              "misconception": "sp-count"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "불꽃놀이 화약에 금속 원소를 넣어 원하는 색을 내는 원리를 에너지 준위로 설명하고, 새로운 불꽃 색 조합을 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "가열된 원자의 전자가 들뜬상태가 된다고 썼나요?",
+              "원소마다 내는 빛의 색이 다른 까닭을 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "에너지 준위를 계단에, 전자를 공에 빗댄 모형을 만들고, 이 비유가 실제와 맞지 않는 점도 하나 찾아봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "계단 높이 차이를 광자 에너지와 연결했나요?",
+              "비유의 한계를 하나 이상 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 전자를 물질파로 보면 왜 준위가 띄엄띄엄한지 이해할 수 있어. 원자핵 둘레를 도는 전자의 물질파가 끊기지 않고 이어지려면 궤도 둘레가 물질파 파장의 정수배여야 해(정상파). 그래서 n번째 궤도 둘레는 파장의 n배이고, 이런 궤도만 허용돼."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "보어 궤도와 물질파. 원자핵 둘레의 궤도 위에 물결 모양 파동이 끊기지 않고 한 바퀴 이어진다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 145,
+                "r": 14,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 145,
+                "r": 60,
+                "fill": "none",
+                "stroke": "line",
+                "width": 2
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 145,
+                "r": 105,
+                "fill": "none",
+                "stroke": "line",
+                "width": 2
+              },
+              {
+                "kind": "path",
+                "d": "M 345 145 L 347 156 L 348 168 L 348 180 L 345 192 L 340 202 L 333 212 L 324 221 L 314 227 L 304 232 L 292 236 L 281 238 L 271 239 L 260 240 L 250 240 L 240 240 L 230 240 L 220 240 L 209 239 L 199 238 L 188 236 L 176 232 L 166 227 L 156 221 L 147 212 L 140 202 L 135 192 L 132 180 L 132 168 L 133 156 L 135 145 L 139 134 L 143 124 L 148 115 L 153 106 L 158 98 L 163 89 L 168 80 L 174 71 L 180 63 L 187 54 L 196 46 L 206 40 L 216 34 L 228 31 L 240 30 L 252 31 L 264 34 L 274 40 L 284 46 L 292 54 L 300 63 L 306 71 L 312 80 L 317 89 L 322 98 L 327 106 L 332 115 L 337 124 L 341 134 L 345 145",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 280,
+                "text": "둘레 = 물질파 파장의 정수배",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "보어 모형의 궤도가 띄엄띄엄한 까닭을 물질파로 설명한 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "궤도 둘레가 물질파 파장의 정수배일 때만 정상파가 되어서",
+              "전자가 아주 무거워 멀리 갈 수 없어서",
+              "원자핵이 전자를 밀어내 일정한 거리를 두어서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "파동이 한 바퀴 돌아 이어지려면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "sp-continuous"
+            },
+            {
+              "value": 2,
+              "misconception": "sp-continuous"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "보어 모형에서 n번째 궤도 둘레는 전자 물질파 파장의 n배야. 파장이 0.33 nm일 때 n=3 궤도의 둘레는 약 몇 nm일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.99
+          },
+          "hints": [
+            "0.33 × 3"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.11,
+              "misconception": "sp-continuous"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "원자 속 전자 궤도를 설명한 보어",
+      "md": "닐스 보어는 1885년 덴마크에서 태어난 물리학자야. 1913년 전자가 특정한 궤도에서만 돌고 궤도를 옮길 때 빛을 내거나 흡수한다는 원자 모형을 내놓아 수소의 선 스펙트럼을 설명했어. 이 공로로 1922년 노벨 물리학상을 받았어.",
+      "sources": [
+        "https://www.britannica.com/biography/Niels-Bohr"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "story",
+      "title": "한 가지 색만 내는 레이저",
+      "md": "레이저 포인터의 빛이 한 가지 색으로 곧게 뻗는 것은 수많은 원자의 전자가 같은 두 준위 사이에서 한꺼번에 내려오며 같은 에너지의 광자를 내기 때문이야. 바코드 판독기, 광통신, 수술 기구까지 레이저는 에너지 준위를 정밀하게 이용하는 기술이야.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "sp-continuous",
+      "description": "원자 속 전자의 에너지가 연속적이라고 생각함",
+      "hint": "선 스펙트럼과 연속 스펙트럼을 비교해 준위가 띄엄띄엄하다는 증거를 찾게 한다."
+    },
+    {
+      "id": "sp-diff",
+      "description": "광자 에너지를 두 준위의 차이가 아닌 합이나 한 준위 값으로 구함",
+      "hint": "준위 그림에서 두 준위 사이 간격을 재듯이 차이를 구하게 한다."
+    },
+    {
+      "id": "sp-direction",
+      "description": "준위를 내려갈 때 빛을 흡수한다고 생각함",
+      "hint": "에너지가 줄면 줄어든 만큼 빛으로 나간다는 것을 에너지 보존으로 확인하게 한다."
+    },
+    {
+      "id": "sp-evidence",
+      "description": "선 스펙트럼의 차이를 원자의 색이나 빛의 속력 차이로 생각함",
+      "hint": "원소마다 준위 간격이 달라 광자 에너지가 달라짐을 그림으로 비교하게 한다."
+    },
+    {
+      "id": "sp-absorb",
+      "description": "원자가 어떤 에너지의 광자든 흡수할 수 있다고 생각함",
+      "hint": "준위 차이와 꼭 맞는 광자만 흡수된다는 것을 준위 그림으로 확인하게 한다."
+    },
+    {
+      "id": "sp-count",
+      "description": "여러 준위 사이 가능한 전이의 수를 이웃한 준위만 세어 구함",
+      "hint": "모든 두 준위 쌍을 화살표로 그려 세게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **준위와 광자**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "원자의 에너지 준위가 띄엄띄엄하다는 증거가 되는 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "연속 스펙트럼",
+                "선 스펙트럼",
+                "그림자"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "띄엄띄엄한 밝은 선",
+              "선 스펙트럼",
+              "연속이 아님"
+            ],
+            "solution": "**선 스펙트럼**이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "number",
+            "prompt": "전자가 −2 eV에서 −5 eV 준위로 내려가면 방출하는 광자 에너지는 몇 eV일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "두 준위 차이",
+              "5 − 2",
+              "단위 eV"
+            ],
+            "solution": "5 − 2 = **3** eV야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "들뜬상태의 전자가 바닥상태로 돌아갈 때 원자는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "빛을 흡수한다",
+                "더 무거워진다",
+                "빛을 방출한다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "에너지가 줄어든다",
+              "줄어든 에너지는 빛으로",
+              "방출"
+            ],
+            "solution": "**빛을 방출해.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **수소 스펙트럼**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "광자 에너지 2.48 eV인 빛의 파장은 몇 nm일까? (파장 = 1240 ÷ 에너지)",
+            "answer": {
+              "kind": "number",
+              "value": 500
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "1240 ÷ 2.48",
+              "500",
+              "단위 nm"
+            ],
+            "solution": "1240 ÷ 2.48 = **500** nm야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "바닥상태 수소 원자(준위 −13.6, −3.4, −1.51 eV …)가 흡수할 수 있는 광자 에너지는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "10.2 eV",
+                "5 eV",
+                "1.89 eV"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "바닥상태에서 n=2까지 13.6 − 3.4",
+              "10.2 eV",
+              "준위 차이와 꼭 맞아야"
+            ],
+            "solution": "**10.2 eV**야."
+          },
+          {
+            "id": "g2-3",
+            "type": "number",
+            "prompt": "수소의 n=1(−13.6 eV) 전자가 n=3(−1.51 eV)으로 올라가려면 흡수해야 하는 광자 에너지는 몇 eV일까?",
+            "answer": {
+              "kind": "number",
+              "value": 12.09
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "올라가려면 차이만큼 흡수",
+              "13.6 − 1.51",
+              "단위 eV"
+            ],
+            "solution": "13.6 − 1.51 = **12.09** eV야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **준위의 응용**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "수소의 n=6 준위 에너지 크기는 약 몇 eV일까? (준위 에너지 크기 = 13.6 ÷ n², 소수 셋째 자리에서 반올림)",
+            "answer": {
+              "kind": "number",
+              "value": 0.38
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "n² = 36",
+              "13.6 ÷ 36",
+              "약 0.378"
+            ],
+            "solution": "약 **0.38** eV야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "레이저 빛이 한 가지 색으로만 나오는 까닭과 관계 깊은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "레이저 안에 색 필터가 여러 장 겹쳐 있어서",
+                "같은 두 준위 사이 전이에서 같은 에너지의 광자만 나와서",
+                "레이저는 모든 파장을 내지만 눈이 하나만 봐서"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "같은 두 준위",
+              "같은 광자 에너지",
+              "같은 파장"
+            ],
+            "solution": "**같은 두 준위 사이 전이에서 같은 에너지의 광자만 나오기 때문**이야."
+          },
+          {
+            "id": "g3-3",
+            "type": "number",
+            "prompt": "수소에서 정지해 있던 전자가 원자 밖(0 eV)에서 n=1(−13.6 eV)로 떨어질 때 나오는 빛이 가장 짧은 파장이야. 이 파장은 약 몇 nm일까? (파장 = 1240 ÷ 에너지, 소수 첫째 자리에서 반올림)",
+            "answer": {
+              "kind": "number",
+              "value": 91
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "에너지 차이 13.6 eV",
+              "1240 ÷ 13.6",
+              "약 91.2"
+            ],
+            "solution": "약 **91** nm야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
