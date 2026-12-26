@@ -21,6 +21,7 @@ type Props = {
   /** 듣기 목소리용 과목 (T200: 영어면 영어 목소리로 섞어 읽기) */
   subject?: Subject;
   title: string;
+  backHref?: string;
   intro: string;
   problems: Problem[];
   solved: string[];
@@ -32,7 +33,7 @@ type Props = {
  * 단원 도전 (T12 §6). 채점·저장은 서버가 한다. 힌트는 3단계까지, 풀이는 맞힌 뒤에만.
  * 하루에 다 못 풀어도 되고, 푼 문제는 다시 들어와도 풀이와 함께 남아 있다.
  */
-function ChallengeSessionInner({ title, intro, problems, solved: solvedInit, team, submit }: Props) {
+function ChallengeSessionInner({ title, intro, problems, solved: solvedInit, team, submit, backHref = "/challenge" }: Props) {
   const [idx, setIdx] = useState(() => Math.max(0, problems.findIndex((p) => !solvedInit.includes(p.id))));
   const [solved, setSolved] = useState<string[]>(solvedInit);
   const [solutions, setSolutions] = useState<Record<string, string>>(() =>
@@ -90,7 +91,7 @@ function ChallengeSessionInner({ title, intro, problems, solved: solvedInit, tea
         <span className="text-lg">
           내가 푼 문제 {solved.length} / {problems.length}
         </span>
-        <Link href="/challenge" aria-label="나가기" className="flex size-12 items-center justify-center rounded-full border-2 border-line bg-white text-xl">
+        <Link href={backHref} aria-label="나가기" className="flex size-12 items-center justify-center rounded-full border-2 border-line bg-white text-xl">
           ✕
         </Link>
       </header>

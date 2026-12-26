@@ -39,6 +39,20 @@ test("단원 도전 목록: 잠긴 단원은 이유를 보여 준다", async ({ 
 test("나의 진도에서 단원 도전으로 간다", async ({ page }) => {
   await page.goto("/progress");
   await page.getByRole("link", { name: /단원 도전/ }).click();
-  await expect(page).toHaveURL("/challenge");
+  await expect(page).toHaveURL(/\/challenge\?subject=math&school=elementary/);
   await expect(page.getByText(/로그인하면 단원 도전을 볼 수 있어요/)).toBeVisible();
+});
+
+test("과목과 학교급을 바꾸면 단원 도전 목록이 분리되고 준비 중인 단원만 표시된다", async ({ page }) => {
+  await page.goto("/challenge?subject=math&school=elementary");
+  await expect(page.getByText("약분과 통분 단원 도전")).toBeVisible();
+  await page.getByRole("button", { name: "과학", exact: true }).click();
+  await expect(page).toHaveURL(/subject=science&school=elementary/);
+  await expect(page.getByText("약분과 통분 단원 도전")).toHaveCount(0);
+  await expect(page.getByText("우리 몸의 구조와 기능 단원 도전")).toBeVisible();
+  await page.getByRole("button", { name: "고등", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "고3", exact: true })).toBeVisible();
+  await expect(page.getByText("우리 몸의 구조와 기능 단원 도전")).toHaveCount(0);
+  await page.getByRole("link", { name: "나의 진도로" }).click();
+  await expect(page).toHaveURL(/progress\?subject=science&school=high/);
 });
