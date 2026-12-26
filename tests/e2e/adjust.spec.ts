@@ -48,3 +48,16 @@ test("같은 오개념이 두 번 나오면 안내 카드를 보여 준다", asy
   await expect(card).toContainText("분모나 분자 한쪽만 나누는 실수를 조심하자.");
   await page.screenshot({ path: "test-results/misconception-card.png" });
 });
+
+test("확인 문제에도 그 단계 지문이 보인다 (T451)", async ({ page }) => {
+  await page.goto("/learn/en.h3.details.read");
+  await page.getByRole("button", { name: /확인 문제 풀기/ }).click();
+  const passage = page.getByTestId("passage");
+  await expect(passage.getByRole("heading", { name: /Do Teens Still Read\?/ })).toBeVisible();
+  await page.getByRole("radio", { name: /^보기 1:/ }).click();
+  await page.getByRole("button", { name: /확인/ }).click();
+  await page.getByRole("button", { name: /다음/ }).click();
+  await expect(page.getByText("확인 문제 2 / 2")).toBeVisible();
+  await expect(passage.getByRole("heading", { name: /Do Teens Still Read\?/ })).toBeVisible();
+  await page.screenshot({ path: "test-results/test-out-passage.png" });
+});

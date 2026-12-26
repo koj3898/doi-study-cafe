@@ -1,4 +1,4 @@
-import type { ConceptNode, GiftedTier, Problem, StageName } from "@/lib/content/types";
+import type { ConceptNode, GiftedTier, PassageBlock, Problem, StageName } from "@/lib/content/types";
 import { DAY_MS } from "@/lib/engine/config";
 import { recommendToday, refresh, type NodeProgress, type TodayPlan } from "@/lib/engine/mastery";
 import { tierAccess } from "@/lib/learn/gifted";
@@ -98,6 +98,11 @@ export function testOutProblems(node: ConceptNode): { stage: StageName; problem:
     const problem = pick(stage);
     return problem ? [{ stage, problem }] : [];
   });
+}
+
+/** 확인 문제와 함께 보일 지문: 그 문제 단계의 안내에 있는 지문 (T451, 지문을 봐야 푸는 문제를 지문 없이 내지 않게) */
+export function testOutPassages(node: ConceptNode, stage: StageName): PassageBlock[] {
+  return (node.stages[stage]?.intro ?? []).filter((b): b is PassageBlock => b.type === "passage");
 }
 
 /** 확인 문제를 낼지: 자동 조정이 켜져 있고, 이 노드를 아직 시작하지 않았을 때 */

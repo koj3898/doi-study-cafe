@@ -7,12 +7,13 @@ import { FeedbackBubble } from "@/components/ui/FeedbackBubble";
 import { ListenButton, ReadModeProvider } from "@/components/ui/ListenButton";
 import { MathText } from "@/components/ui/MathText";
 import { VisualRenderer } from "@/components/visual/VisualRenderer";
-import { testOutProblems } from "@/lib/assess/adjust";
+import { testOutPassages, testOutProblems } from "@/lib/assess/adjust";
 import type { FeedbackText } from "@/lib/assess/feedback";
 import type { ConceptNode, VisualBlock } from "@/lib/content/types";
 import { grade, type GradeResult, type Response } from "@/lib/engine/grade";
 import type { ProgressStore } from "@/lib/progress/store";
 import { AnswerInput } from "./AnswerInput";
+import { Passage } from "./IntroBlocks";
 
 type Props = {
   node: ConceptNode;
@@ -22,12 +23,19 @@ type Props = {
   onDone: (skipped: boolean) => void;
 };
 
+/** 문제를 연 뒤 지난 시간(ms). 채점할 때(이벤트 처리 중)만 부른다 */
+function elapsedMs(startedAt: number): number {
+  return startedAt ? Date.now() - startedAt : 0;
+}
+
 /**
  * 확인 문제로 건너뛰기 (T13 §3-1). 개념·원리에서 하나씩, 힌트 없이 한 번에 맞히면
  * 두 단계를 통과로 저장하고 실생활부터 시작한다. 원하면 언제든 처음부터 할 수 있다.
  */
 function TestOutGateInner({ node, store, text, onDone }: Props) {
   const items = testOutProblems(node);
+  // 지문을 봐야 푸는 문제가 있어 그 단계 지문도 함께 보인다 (T451)
+  const passages = items.map((it) => testOutPassages(node, it.stage));
   const [phase, setPhase] = useState<"offer" | "problem" | "result">("offer");
   const [idx, setIdx] = useState(0);
   const [response, setResponse] = useState<Response | null>(null);
@@ -105,7 +113,7 @@ function TestOutGateInner({ node, store, text, onDone }: Props) {
       response,
       result: result.status,
       hintLevel: 0,
-      durationMs: startedAt.current ? Date.now() - startedAt.current : 0,
+      durationMs: elapsedMs(startedAt.current),
       createdAt: new Date().toISOString(),
     });
   };
@@ -137,6 +145,7 @@ function TestOutGateInner({ node, store, text, onDone }: Props) {
       <div className="grid flex-1 grid-cols-1 gap-6 lg:grid-cols-[55fr_45fr]">
         <Card className="flex flex-col gap-5">
           {item.problem.visual ? <VisualRenderer key={`${idx}-${item.problem.id}`} block={item.problem.visual} /> : introVisuals.map((b, i) => <VisualRenderer key={`${idx}-${i}`} block={b} />)}
+          {(passages[idx] ?? []).map((b, i) => <Passage key={`${idx}-p${i}`} block={b} />)}
         </Card>
         <Card className="flex flex-col gap-5">
           <div className="flex items-start gap-3">
