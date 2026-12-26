@@ -1,0 +1,1523 @@
+{
+  "id": "s.h2.shift.life",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "matter",
+  "title": "평형 이동의 이용",
+  "summary": "르샤틀리에 원리는 공장과 일상에서 널리 쓰여. 암모니아 합성(하버-보슈 공정)에서는 기체 분자 수가 줄어드는 정반응에 유리하도록 높은 압력을 쓰고, 생긴 암모니아를 계속 빼내며, 반응 속도를 위해 알맞은 온도와 촉매를 써. 탄산음료의 거품, 높은 산에서의 몸의 적응, 바다의 산성화도 평형 이동으로 설명할 수 있어.",
+  "prerequisites": [
+    "s.h2.shift.temp"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**일상 속 평형 이동**\n\n- 탄산음료 뚜껑을 열면 병 속 압력이 낮아져 CO₂가 기체로 빠져나가는 쪽으로 평형이 이동해 거품이 생겨.\n- 암모니아 공장에서는 압력을 높이고 생성된 암모니아를 빼내 정반응 쪽으로 이동시켜.\n- 높은 산에서는 산소의 압력이 낮아 헤모글로빈 평형이 산소를 내놓는 쪽으로 이동해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "탄산음료 병. 닫힌 병은 평형 상태이고, 뚜껑을 연 병에서는 CO₂ 거품이 위로 빠져나간다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 90,
+                "w": 80,
+                "h": 170,
+                "fill": "green",
+                "stroke": "ink",
+                "rx": 16,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 225,
+                "y": 45,
+                "w": 30,
+                "h": 45,
+                "fill": "green",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "닫힘: 평형",
+                "size": 19,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 220,
+                "y": 35,
+                "w": 40,
+                "h": 14,
+                "fill": "gray",
+                "stroke": "ink",
+                "rx": 4,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 200,
+                "y": 90,
+                "w": 80,
+                "h": 170,
+                "fill": "green",
+                "stroke": "ink",
+                "rx": 16,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "rect",
+                "x": 225,
+                "y": 45,
+                "w": 30,
+                "h": 45,
+                "fill": "green",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "열림: CO₂가 빠져나감",
+                "size": 19,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 20,
+                "r": 6,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 225,
+                "cy": 5,
+                "r": 5,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 250,
+                "cy": 230,
+                "r": 5,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 235,
+                "cy": 180,
+                "r": 5,
+                "fill": "white",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              }
+            ],
+            "frames": [
+              "닫힘",
+              "열림"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "탄산음료 뚜껑을 열면 거품이 생기는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "온도가 갑자기 높아져 물이 끓는 쪽으로 상태가 바뀌어서",
+              "공기 중 산소가 음료에 녹아 들어가 기포를 만들어서",
+              "압력이 낮아져 CO₂가 빠져나가는 쪽으로 평형이 이동해서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "뚜껑을 열면 압력이?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "lu-apply"
+            },
+            {
+              "value": 1,
+              "misconception": "lu-apply"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "암모니아 공장에서 높은 압력을 쓰는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "기체 분자 수가 줄어드는 정반응 쪽으로 이동시키려고",
+              "압력을 높여 평형 상수 자체를 크게 만들려고",
+              "기체 분자 수가 늘어나는 역반응 쪽으로 이동시키려고"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "N₂ + 3H₂ ⇌ 2NH₃"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "lu-k"
+            },
+            {
+              "value": 2,
+              "misconception": "lu-apply"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "암모니아 공장에서 생긴 NH₃를 액체로 만들어 빼내는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "생성물을 줄여 역반응이 더 빨리 일어나게 하려고",
+              "생성물을 줄여 정반응이 계속 일어나게 하려고",
+              "생성물을 빼내 평형 상수를 더 크게 바꾸려고"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "생성물이 줄면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "lu-apply"
+            },
+            {
+              "value": 2,
+              "misconception": "lu-k"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**하버-보슈 공정**: N₂ + 3H₂ ⇌ 2NH₃는 정반응이 발열이고 기체 분자 수가 4에서 2로 줄어.\n\n- 압력: 높을수록 NH₃가 많아져 → 약 200기압 안팎을 써\n- 온도: 낮을수록 NH₃가 많아지지만 반응이 너무 느려져 → 약 450 °C 안팎에서 타협\n- 촉매: 철 촉매로 평형에 빨리 도달\n- 분리: 식혀서 NH₃를 액체로 빼내고 남은 기체는 다시 반응기로 보내"
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "하버-보슈 공정 흐름도. 'N₂ + H₂ 넣기 → 약 200기압으로 압축 → 철 촉매, 약 450 °C → 식혀서 NH₃ 액체로 빼내기'가 이어지고 남은 기체가 다시 돌아간다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 30,
+                "w": 280,
+                "h": 44,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 180,
+                "y": 52,
+                "text": "N₂ + H₂ 넣기",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 74,
+                "x2": 180,
+                "y2": 90,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 92,
+                "w": 280,
+                "h": 44,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 180,
+                "y": 114,
+                "text": "약 200기압으로 압축",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 136,
+                "x2": 180,
+                "y2": 152,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 154,
+                "w": 280,
+                "h": 44,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 180,
+                "y": 176,
+                "text": "철 촉매, 약 450 °C",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 180,
+                "y1": 198,
+                "x2": 180,
+                "y2": 214,
+                "stroke": "ink",
+                "width": 2,
+                "arrow": "end"
+              },
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 216,
+                "w": 280,
+                "h": 44,
+                "fill": "light-soft",
+                "stroke": "ink",
+                "rx": 10
+              },
+              {
+                "kind": "text",
+                "x": 180,
+                "y": 238,
+                "text": "식혀서 NH₃ 액체로 빼내기",
+                "size": 19
+              },
+              {
+                "kind": "path",
+                "d": "M 320 230 Q 400 140 320 52",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 470,
+                "y": 140,
+                "text": "재순환",
+                "size": 19,
+                "anchor": "end"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "온도가 낮을수록 평형에서 NH₃가 많아지는데도 공장이 약 450 °C 안팎을 쓰는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "높은 온도에서 평형 상수가 더 커져서",
+              "높은 온도에서 정반응이 흡열로 바뀌어서",
+              "낮은 온도에서는 반응이 너무 느려 생산량이 적어서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "평형과 속도를 함께 생각해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "lu-k"
+            },
+            {
+              "value": 1,
+              "misconception": "lu-k"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "number",
+          "prompt": "N₂ + 3H₂ ⇌ 2NH₃에서 N₂ 14 kg이 모두 반응하면 생기는 NH₃는 몇 kg일까? (N₂ 28, NH₃ 17 g/mol)",
+          "answer": {
+            "kind": "number",
+            "value": 17
+          },
+          "hints": [
+            "N₂ 14 kg은 몇 kmol?",
+            "계수비 1 : 2"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 34,
+              "misconception": "lu-calc"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "하버-보슈 공정의 압력, 온도, 촉매, 생성물 분리 조건을 르샤틀리에 원리와 반응 속도로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "높은 압력이 정반응에 유리하다고 썼나요?",
+              "온도는 평형과 속도의 타협이라고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 조건에 따른 암모니아 수득률**: 어떤 암모니아 합성 장치에서 평형에 이르렀을 때 NH₃의 비율(%)을 조건별로 정리한 예시 값이야."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "NH₃ 평형 수득률 (예시 값, %)",
+            "headers": [
+              "압력",
+              "400 °C",
+              "500 °C"
+            ],
+            "rows": [
+              [
+                "100기압",
+                "25",
+                "10"
+              ],
+              [
+                "300기압",
+                "47",
+                "26"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "수득률 막대그래프. 100기압과 300기압에서 각각 400 °C(파랑) 막대가 500 °C(빨강) 막대보다 높다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 50,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 25,
+                "text": "NH₃ 평형 수득률 (예시 값, %)",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 80,
+                "y": 150,
+                "w": 60,
+                "h": 100,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 150,
+                "y": 210,
+                "w": 60,
+                "h": 40,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 138,
+                "text": "25",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 180,
+                "y": 198,
+                "text": "10",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 145,
+                "y": 275,
+                "text": "100기압",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 270,
+                "y": 62,
+                "w": 60,
+                "h": 188,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "rect",
+                "x": 340,
+                "y": 146,
+                "w": 60,
+                "h": 104,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 50,
+                "text": "47",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 134,
+                "text": "26",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 335,
+                "y": 275,
+                "text": "300기압",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 380,
+                "y": 40,
+                "w": 16,
+                "h": 16,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 48,
+                "text": "400 °C",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "rect",
+                "x": 380,
+                "y": 66,
+                "w": 16,
+                "h": 16,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 74,
+                "text": "500 °C",
+                "size": 19,
+                "anchor": "start"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 온도가 같을 때 압력을 높이면 수득률은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "커진다",
+              "작아진다",
+              "변하지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "100기압과 300기압 비교"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "lu-apply"
+            },
+            {
+              "value": 2,
+              "misconception": "lu-apply"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "표에서 압력이 같을 때 온도를 높이면 수득률이 작아지는 것으로 알 수 있는 사실은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "정반응이 흡열이다",
+              "정반응이 발열이다",
+              "촉매가 평형을 이동시킨다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "온도를 높이면 흡열 쪽"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "lu-k"
+            },
+            {
+              "value": 2,
+              "misconception": "lu-k"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "표에서 수득률이 가장 높은 조건과 가장 낮은 조건의 차이는 몇 %p일까?",
+          "answer": {
+            "kind": "number",
+            "value": 37
+          },
+          "hints": [
+            "가장 큰 값과 가장 작은 값을 찾아."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 22,
+              "misconception": "lu-apply"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 자연 속 평형 이동**\n\n- 바다: CaCO₃ + CO₂ + H₂O ⇌ Ca²⁺ + 2HCO₃⁻. 산호와 조개껍데기의 탄산 칼슘도 이 평형에 참여해.\n- 몸: Hb + O₂ ⇌ HbO₂. 높은 산에 오래 지내면 몸이 헤모글로빈을 더 만들어 다시 산소를 충분히 나를 수 있게 돼."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "바다와 산호. 대기 CO₂가 늘어 바다로 녹아 들어가는 화살표가 있고, 바닷속에 탄산 칼슘으로 된 산호가 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 30,
+                "y": 60,
+                "w": 420,
+                "h": 200,
+                "fill": "water-deep",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 30,
+                "y1": 60,
+                "x2": 450,
+                "y2": 60,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 40,
+                "text": "대기 CO₂ 증가",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 50,
+                "x2": 240,
+                "y2": 90,
+                "stroke": "ink",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "path",
+                "d": "M 150 260 Q 140 200 170 180 Q 150 160 180 140",
+                "fill": "none",
+                "stroke": "pink",
+                "width": 8
+              },
+              {
+                "kind": "path",
+                "d": "M 300 260 Q 310 210 280 190 Q 310 170 290 150",
+                "fill": "none",
+                "stroke": "pink",
+                "width": 8
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 120,
+                "text": "산호와 조개의 CaCO₃",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "대기 중 이산화 탄소가 늘면 바닷속 산호에 생기는 변화는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "탄산 칼슘이 생기는 쪽으로 이동해 껍데기가 두꺼워진다",
+              "평형이 이동하지 않아 아무 변화도 없다",
+              "탄산 칼슘이 녹는 쪽으로 평형이 이동해 껍데기가 약해진다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "CO₂는 반응물"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "lu-apply"
+            },
+            {
+              "value": 1,
+              "misconception": "lu-apply"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "높은 산에 오래 지낸 사람의 혈액에 헤모글로빈이 늘어나는 것을 평형으로 설명하면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "반응물 Hb를 늘려 HbO₂가 생기는 쪽으로 이동시킨다",
+              "생성물 HbO₂를 줄여 역반응을 돕는다",
+              "산소의 압력을 높여 평형 상수를 키운다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "Hb + O₂ ⇌ HbO₂"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "lu-apply"
+            },
+            {
+              "value": 2,
+              "misconception": "lu-k"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "'파란색 화합물 + 물 ⇌ 분홍색 화합물' 평형의 습도 지시약이 습한 날 분홍색이 되는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "물이 늘어 역반응 쪽으로 이동해서",
+              "물이 늘어 정반응 쪽으로 이동해서",
+              "온도가 낮아져 촉매가 작용해서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "물은 반응물"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "lu-apply"
+            },
+            {
+              "value": 2,
+              "misconception": "lu-k"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "N₂ 1 mol과 H₂ 3 mol을 넣어 평형에서 NH₃ 0.6 mol이 생겼어. 모두 반응했을 때 생길 수 있는 최대 NH₃ 2 mol의 몇 %가 생겼을까?",
+          "answer": {
+            "kind": "number",
+            "value": 30
+          },
+          "hints": [
+            "실제 양 ÷ 최대 양 × 100"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 60,
+              "misconception": "lu-calc"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "탄산음료를 차갑게 보관하면 김이 덜 빠지는 까닭은? (CO₂가 물에 녹는 과정은 발열)",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "온도가 낮아 CO₂가 빠져나가는 쪽으로 이동해서",
+              "차가우면 병 속 압력이 높아져서",
+              "온도가 낮아 CO₂가 녹는 쪽으로 평형이 이동해서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "온도를 낮추면 발열 쪽"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "lu-apply"
+            },
+            {
+              "value": 1,
+              "misconception": "lu-apply"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "바다의 산성화를 줄이기 위해 우리가 할 수 있는 일을 평형 이동과 연결해 캠페인 포스터 문구로 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "CO₂와 탄산 칼슘의 평형을 담았나요?",
+              "실천할 수 있는 행동을 제안했나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "비료 공장의 운영자가 되어, 생산량과 에너지 비용을 함께 고려한 암모니아 합성 조건을 정하고 그 까닭을 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "압력과 온도를 정했나요?",
+              "평형과 속도, 비용을 함께 고려했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 농도와 압력의 변화는 Q를 바꾸어 평형을 이동시키고, 온도의 변화는 K 자체를 바꾸어 평형을 이동시켜. 촉매는 어느 쪽도 바꾸지 않아.\n\n그래서 온도가 바뀐 뒤에는 새 K로 평형 농도를 다시 구해야 해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "정리 표. 농도 변화와 압력 변화는 'Q가 변함, K 그대로', 온도 변화는 'K가 변함', 촉매는 '이동 없음'이다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 40,
+                "w": 400,
+                "h": 46,
+                "fill": "light-soft",
+                "stroke": "line"
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 63,
+                "text": "농도 변화",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 320,
+                "y": 63,
+                "text": "Q가 변함, K 그대로",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 98,
+                "w": 400,
+                "h": 46,
+                "fill": "white",
+                "stroke": "line"
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 121,
+                "text": "압력(부피) 변화",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 320,
+                "y": 121,
+                "text": "Q가 변함, K 그대로",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 156,
+                "w": 400,
+                "h": 46,
+                "fill": "light-soft",
+                "stroke": "line"
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 179,
+                "text": "온도 변화",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 320,
+                "y": 179,
+                "text": "K가 변함",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 214,
+                "w": 400,
+                "h": 46,
+                "fill": "white",
+                "stroke": "line"
+              },
+              {
+                "kind": "text",
+                "x": 130,
+                "y": 237,
+                "text": "촉매",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 320,
+                "y": 237,
+                "text": "이동 없음",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "평형 상수 K를 바꾸어 평형을 이동시키는 조건은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "온도 변화",
+              "농도 변화",
+              "압력 변화"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "Q가 아니라 K를 바꾸는 것"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "lu-k"
+            },
+            {
+              "value": 2,
+              "misconception": "lu-k"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "number",
+          "prompt": "N₂O₄ ⇌ 2NO₂의 K가 온도를 높였더니 0.2에서 0.8이 되었어. 새 평형에서 [N₂O₄] = 0.05 mol/L이면 [NO₂]는 몇 mol/L일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.2
+          },
+          "hints": [
+            "새 K를 써.",
+            "[NO₂]² = K × [N₂O₄]"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.1,
+              "misconception": "lu-k"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "공기로 빵을 만든 하버",
+      "md": "프리츠 하버는 1868년에 태어난 독일의 화학자야. 공기 중 질소와 수소로 암모니아를 합성하는 방법을 개발했고, 이 방법은 보슈가 공장 규모로 키워 질소 비료를 대량으로 만들 수 있게 되었어. 하버는 이 공로로 1918년 노벨 화학상을 받았어. 그러나 제1차 세계 대전 때 독가스 개발에 앞장선 일로 오늘날까지 비판을 받아.",
+      "sources": [
+        "https://www.britannica.com/biography/Fritz-Haber"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "해양 화학 연구원",
+      "md": "해양 화학 연구원은 바닷물의 산성도와 녹아 있는 이산화 탄소, 탄산 이온의 양을 측정해. 대기 중 이산화 탄소가 늘면서 바다의 평형이 어떻게 이동하는지 추적하고, 산호와 조개 같은 생물에 어떤 영향을 줄지 예측해.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "lu-apply",
+      "description": "일상 현상을 평형 이동과 연결하지 못하거나 방향을 반대로 판단함",
+      "hint": "현상 속에서 무엇이 늘고 줄었는지 찾아 반응식에 표시하게 한다."
+    },
+    {
+      "id": "lu-k",
+      "description": "농도·압력 변화도 평형 상수를 바꾼다고 생각하거나 공정 조건의 까닭을 평형만으로 설명함",
+      "hint": "조건마다 Q가 변하는지 K가 변하는지, 속도와 관련 있는지 표로 정리하게 한다."
+    },
+    {
+      "id": "lu-calc",
+      "description": "계수비나 백분율 계산에서 단계를 빠뜨림",
+      "hint": "몰수로 바꾸고 계수비를 적용하는 과정을 한 줄씩 쓰게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **평형 이동 이용의 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "하버-보슈 공정에서 쓰는 촉매는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "백금",
+                "철",
+                "니켈"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "하버-보슈 공정",
+              "값싸고 흔한 금속",
+              "철광석에서 얻는 금속"
+            ],
+            "solution": "**철**이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "탄산음료 뚜껑을 열었을 때 낮아지는 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "음료의 온도",
+                "음료의 양",
+                "병 속 기체의 압력"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "닫힌 병 속에는 압축된 CO₂",
+              "열면 바깥 공기와 같아진다",
+              "무엇이 낮아질까?"
+            ],
+            "solution": "**병 속 기체의 압력**이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "암모니아 합성 반응의 정반응은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "발열 반응",
+                "흡열 반응",
+                "열 출입이 없는 반응"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "온도를 낮출수록 NH₃가 많아진다",
+              "온도를 낮추면 발열 쪽",
+              "정반응은?"
+            ],
+            "solution": "**발열 반응**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **공정 조건 해석**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "N₂ + 3H₂ ⇌ 2NH₃에서 H₂ 6 mol이 모두 반응하면 생기는 NH₃는 몇 mol일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "H₂ 3 mol → NH₃ 2 mol",
+              "계수비 3 : 2",
+              "H₂ 6 mol에 적용해."
+            ],
+            "solution": "**4** mol이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "하버-보슈 공정에서 반응하지 않고 남은 N₂와 H₂를 다시 반응기로 보내는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "남은 기체로 평형 상수를 더 크게 키우려고",
+                "원료를 낭비하지 않고 더 많은 NH₃를 얻으려고",
+                "남은 기체로 반응기의 온도를 낮게 유지하려고"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "평형에서 원료가 다 반응하지 않는다",
+              "남은 원료를 버리면?",
+              "다시 쓰면?"
+            ],
+            "solution": "**원료를 낭비하지 않고 더 많은 NH₃를 얻으려고**야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "잠수부가 너무 빨리 물 위로 올라오면 혈액 속 질소 기포가 생기는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "온도가 갑자기 높아져 녹아 있던 질소가 더 많이 녹아 들어가서",
+                "압력이 낮아져 질소가 산소와 반응해 기포를 만드는 쪽으로 이동해서",
+                "압력이 갑자기 낮아져 녹아 있던 질소가 빠져나오는 쪽으로 이동해서"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "깊은 물에서는 압력이 높아 질소가 많이 녹는다",
+              "갑자기 올라오면 압력이?",
+              "녹은 기체는 어떻게 될까?"
+            ],
+            "solution": "**압력이 낮아져 녹아 있던 질소가 빠져나오는** 거야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **평형 이동의 응용**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "A ⇌ B(K = 4)가 평형인 1 L 용기에 A 0.2 mol, B 0.8 mol이 있어. B를 0.5 mol 빼내면 새 평형에서 B는 몇 mol일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전체 양은 1.0 − 0.5",
+              "평형에서 B = 4 × A",
+              "전체를 1 : 4로 나눠."
+            ],
+            "solution": "0.5 mol의 4/5라 **0.4** mol이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "CO(g) + H₂O(g) ⇌ CO₂(g) + H₂(g)의 정반응이 발열일 때 H₂를 더 많이 얻는 방법은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "온도를 낮추고 CO₂를 빼낸다",
+                "온도를 높이고 압력을 높인다",
+                "촉매만 많이 넣는다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "발열 정반응은 낮은 온도에 유리",
+              "생성물 CO₂를 빼내면 정반응 쪽",
+              "기체 수는 2 → 2라 압력은 상관없다"
+            ],
+            "solution": "**온도를 낮추고 CO₂를 빼내면** 돼."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "체온이 높아지면 헤모글로빈이 산소를 더 잘 내놓아. 'Hb + O₂ ⇌ HbO₂'의 정반응은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "흡열 반응",
+                "발열 반응",
+                "알 수 없다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "체온이 높으면 HbO₂가 줄어든다",
+              "온도를 높이면 흡열 쪽으로 이동",
+              "역반응이 흡열이면 정반응은?"
+            ],
+            "solution": "**발열 반응**이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 **올림피아드: 평형 이동 종합**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "A(g) ⇌ B(g) + C(g)(K = 1)가 평형일 때 세 물질의 농도가 모두 1 mol/L야. 부피를 2배로 늘린 순간의 Q는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.5
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "부피 2배 → 농도 절반",
+              "Q = [B][C] ÷ [A]",
+              "바뀐 농도를 넣어."
+            ],
+            "solution": "0.5 × 0.5 ÷ 0.5 = **0.5**야."
+          },
+          {
+            "id": "g4-2",
+            "type": "choice",
+            "prompt": "정반응이 발열이고 기체 분자 수가 줄어드는 반응에서 평형 수득률을 가장 크게 하는 조건은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "낮은 압력과 높은 온도",
+                "높은 압력과 높은 온도",
+                "높은 압력과 낮은 온도"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "분자 수가 줄어드는 반응은 고압이 유리",
+              "발열 정반응은 저온이 유리",
+              "두 조건을 합쳐."
+            ],
+            "solution": "**높은 압력과 낮은 온도**야."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "A ⇌ B(K = 9)가 평형인 1 L 용기에 A 0.1 mol, B 0.9 mol이 있어. A를 1.0 mol 더 넣으면 새 평형에서 B는 몇 mol일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1.8
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전체 양은 0.1 + 0.9 + 1.0",
+              "평형에서 B = 9 × A",
+              "전체를 1 : 9로 나눠."
+            ],
+            "solution": "2.0 mol의 9/10라 **1.8** mol이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

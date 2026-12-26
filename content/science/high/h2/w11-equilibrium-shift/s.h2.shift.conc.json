@@ -1,0 +1,1387 @@
+{
+  "id": "s.h2.shift.conc",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "matter",
+  "title": "농도 변화와 평형 이동",
+  "summary": "평형 상태에 있는 반응에 농도, 압력, 온도 같은 조건의 변화를 주면, 그 변화를 줄이는 방향으로 평형이 이동해(르샤틀리에 원리). 반응물을 더 넣거나 생성물을 빼내면 정반응 쪽으로, 생성물을 더 넣거나 반응물을 빼내면 역반응 쪽으로 이동해. 농도를 바꾸면 반응 지수 Q가 달라질 뿐 평형 상수 K는 변하지 않아.",
+  "prerequisites": [
+    "s.h2.equil.ice",
+    "s.h2.equil.quotient"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**르샤틀리에 원리**: 평형 상태에 있는 반응에 농도, 압력, 온도 같은 조건의 변화를 주면, **그 변화를 줄이는 방향**으로 평형이 이동해.\n\n- 반응물을 더 넣으면 → 반응물을 줄이는 **정반응** 쪽\n- 생성물을 빼내면 → 생성물을 채우는 **정반응** 쪽\n- 생성물을 더 넣으면 → 생성물을 줄이는 **역반응** 쪽"
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "시소 모형. 반응물 쪽에 빨간 화살표로 반응물을 더하자 파란 화살표가 생성물 쪽을 가리키고, '추가한 쪽을 줄이는 방향으로 이동'이라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    240,
+                    200
+                  ],
+                  [
+                    215,
+                    250
+                  ],
+                  [
+                    265,
+                    250
+                  ]
+                ],
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 80,
+                "y1": 175,
+                "x2": 400,
+                "y2": 225,
+                "stroke": "ink",
+                "width": 6
+              },
+              {
+                "kind": "rect",
+                "x": 90,
+                "y": 120,
+                "w": 70,
+                "h": 50,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 6
+              },
+              {
+                "kind": "text",
+                "x": 125,
+                "y": 145,
+                "text": "반응물",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 320,
+                "y": 165,
+                "w": 70,
+                "h": 50,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 6
+              },
+              {
+                "kind": "text",
+                "x": 355,
+                "y": 190,
+                "text": "생성물",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 150,
+                "y1": 80,
+                "x2": 150,
+                "y2": 115,
+                "stroke": "heat",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 150,
+                "y": 65,
+                "text": "반응물 추가",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 230,
+                "y1": 120,
+                "x2": 330,
+                "y2": 140,
+                "stroke": "blue",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 285,
+                "text": "추가한 쪽을 줄이는 방향으로 이동",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "평형 상태에 조건의 변화를 주면 평형은 어느 방향으로 이동할까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "그 변화를 줄이는 방향",
+              "그 변화를 더 키우는 방향",
+              "언제나 정반응 방향"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "르샤틀리에 원리"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "cs-rule"
+            },
+            {
+              "value": 2,
+              "misconception": "cs-rule"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "평형 상태에서 반응물의 농도를 높이면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "역반응 쪽으로 이동한다",
+              "정반응 쪽으로 이동한다",
+              "이동하지 않는다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "늘어난 반응물을 줄이려면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cs-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "cs-dir"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "평형 상태에서 생성물을 빼내면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "역반응 쪽으로 이동한다",
+              "이동하지 않는다",
+              "정반응 쪽으로 이동한다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "줄어든 생성물을 채우려면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cs-dir"
+            },
+            {
+              "value": 1,
+              "misconception": "cs-dir"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**Q와 K로 보는 농도 변화**: 평형 상태(Q = K)에서 반응물을 더 넣으면 Q의 분모가 커져 **Q < K**가 돼. 그래서 Q가 다시 K와 같아질 때까지 정반응이 진행해.\n\n- 농도를 바꾸면 Q가 바뀌고, K는 그대로야.\n- 새 평형에서도 반응물과 생성물의 농도로 구한 값은 다시 K와 같아."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "수직선 위의 Q와 K. 처음 평형의 Q가 K와 같다가, 반응물을 더한 직후 Q가 왼쪽으로 옮겨지고 'Q < K → 정반응 쪽'이라는 화살표가 K를 향한다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 40,
+                "y1": 150,
+                "x2": 440,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 3
+              },
+              {
+                "kind": "line",
+                "x1": 300,
+                "y1": 120,
+                "x2": 300,
+                "y2": 180,
+                "stroke": "purple",
+                "width": 5
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 105,
+                "text": "K",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 150,
+                "r": 9,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 210,
+                "text": "처음 평형 (Q = K)",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 150,
+                "cy": 150,
+                "r": 9,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 150,
+                "y": 105,
+                "text": "반응물 추가 직후",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 165,
+                "y1": 240,
+                "x2": 285,
+                "y2": 240,
+                "stroke": "blue",
+                "width": 3,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 225,
+                "y": 270,
+                "text": "Q < K → 정반응 쪽",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "A ⇌ B(K = 4)가 평형일 때 [A] = 0.1 mol/L, [B] = 0.4 mol/L야. A를 더 넣어 [A]가 순간적으로 0.2 mol/L가 되면 Q는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "Q = [B] ÷ [A]",
+            "바뀐 [A]를 넣어."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "cs-k"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "앞의 상황에서 일어나는 변화로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "정반응이 진행되고 K는 4 그대로이다",
+              "정반응이 진행되고 K가 2로 줄어든다",
+              "역반응이 진행되고 K가 커진다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "농도 변화는 K를 바꿀까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "cs-k"
+            },
+            {
+              "value": 2,
+              "misconception": "cs-dir"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "평형 상태에서 반응물을 더 넣었을 때 평형이 이동하는 까닭을 반응 지수 Q와 평형 상수 K로 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "반응물이 늘어 Q가 K보다 작아진다고 썼나요?",
+              "Q가 K와 같아질 때까지 정반응이 진행한다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 붉은색 착이온의 평형**: Fe³⁺(옅은 노란색) + SCN⁻(무색) ⇌ FeSCN²⁺(붉은색)이 평형인 용액을 네 시험관에 나누어 넣고 다음과 같이 했어."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "시험관 실험 결과",
+            "headers": [
+              "시험관",
+              "한 일",
+              "색 변화"
+            ],
+            "rows": [
+              [
+                "가",
+                "그대로 둠",
+                "기준"
+              ],
+              [
+                "나",
+                "KSCN을 넣어 SCN⁻을 늘림",
+                "붉은색이 진해짐"
+              ],
+              [
+                "다",
+                "Fe(NO₃)₃을 넣어 Fe³⁺을 늘림",
+                "붉은색이 진해짐"
+              ],
+              [
+                "라",
+                "Fe³⁺와 결합하는 물질을 넣어 Fe³⁺을 줄임",
+                "붉은색이 옅어짐"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "네 시험관. 가는 붉은색 기준, 나와 다는 더 진한 적갈색, 라는 옅은 분홍색이다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 40,
+                "w": 50,
+                "h": 170,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 20
+              },
+              {
+                "kind": "rect",
+                "x": 63,
+                "y": 90,
+                "w": 44,
+                "h": 118,
+                "fill": "blood",
+                "stroke": "none",
+                "rx": 18
+              },
+              {
+                "kind": "text",
+                "x": 85,
+                "y": 240,
+                "text": "가",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 85,
+                "y": 272,
+                "text": "기준",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 40,
+                "w": 50,
+                "h": 170,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 20
+              },
+              {
+                "kind": "rect",
+                "x": 173,
+                "y": 90,
+                "w": 44,
+                "h": 118,
+                "fill": "brown",
+                "stroke": "none",
+                "rx": 18
+              },
+              {
+                "kind": "text",
+                "x": 195,
+                "y": 240,
+                "text": "나",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 195,
+                "y": 272,
+                "text": "SCN⁻ 추가",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 280,
+                "y": 40,
+                "w": 50,
+                "h": 170,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 20
+              },
+              {
+                "kind": "rect",
+                "x": 283,
+                "y": 90,
+                "w": 44,
+                "h": 118,
+                "fill": "brown",
+                "stroke": "none",
+                "rx": 18
+              },
+              {
+                "kind": "text",
+                "x": 305,
+                "y": 240,
+                "text": "다",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 305,
+                "y": 272,
+                "text": "Fe³⁺ 추가",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 390,
+                "y": 40,
+                "w": 50,
+                "h": 170,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 20
+              },
+              {
+                "kind": "rect",
+                "x": 393,
+                "y": 90,
+                "w": 44,
+                "h": 118,
+                "fill": "pink",
+                "stroke": "none",
+                "rx": 18
+              },
+              {
+                "kind": "text",
+                "x": 415,
+                "y": 240,
+                "text": "라",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 415,
+                "y": 272,
+                "text": "Fe³⁺ 줄임",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 시험관 나의 붉은색이 진해진 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "SCN⁻이 늘어 역반응 쪽으로 이동했기 때문",
+              "SCN⁻이 늘어 정반응 쪽으로 이동했기 때문",
+              "SCN⁻ 자체가 붉은색이기 때문"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "SCN⁻은 반응물"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cs-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "cs-dir"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "표에서 시험관 라의 붉은색이 옅어진 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "Fe³⁺이 줄어 정반응 쪽으로 이동했기 때문",
+              "온도가 갑자기 낮아졌기 때문",
+              "Fe³⁺이 줄어 역반응 쪽으로 이동했기 때문"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "반응물이 줄면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cs-dir"
+            },
+            {
+              "value": 1,
+              "misconception": "cs-k"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "표의 네 시험관에서 평형 상수를 비교하면? (온도는 모두 같다.)",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "모두 같다",
+              "나와 다가 가장 크다",
+              "라가 가장 크다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "K를 바꾸는 것은 온도뿐"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "cs-k"
+            },
+            {
+              "value": 2,
+              "misconception": "cs-k"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 생성물을 계속 빼내기**: 공장에서는 생성물을 계속 빼내 평형이 정반응 쪽으로 이동하게 해서 더 많은 생성물을 얻어. 암모니아를 만들 때는 기체 혼합물을 식혀 끓는점이 높은 NH₃만 액체로 빼내."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "암모니아 분리. 반응 용기에서 화살표를 따라 NH₃만 빼내어 차가운 용기에 액체로 모으고, '빼낸 뒤에는 어떻게 될까?'라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 30,
+                "y": 80,
+                "w": 150,
+                "h": 140,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "text",
+                "x": 105,
+                "y": 120,
+                "text": "N₂ + 3H₂",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 105,
+                "y": 150,
+                "text": "⇌ 2NH₃",
+                "size": 19
+              },
+              {
+                "kind": "line",
+                "x1": 185,
+                "y1": 150,
+                "x2": 320,
+                "y2": 150,
+                "stroke": "ink",
+                "width": 4,
+                "arrow": "end"
+              },
+              {
+                "kind": "text",
+                "x": 252,
+                "y": 120,
+                "text": "NH₃만 빼내기",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 330,
+                "y": 110,
+                "w": 110,
+                "h": 90,
+                "fill": "ice",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "text",
+                "x": 385,
+                "y": 155,
+                "text": "액체 NH₃",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 270,
+                "text": "빼낸 뒤에는 어떻게 될까?",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "N₂ + 3H₂ ⇌ 2NH₃가 평형인 용기에서 NH₃를 계속 빼내면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "역반응 쪽으로 이동해 N₂가 늘어난다",
+              "정반응 쪽으로 이동해 NH₃가 계속 생긴다",
+              "평형이 이동하지 않아 아무 변화도 없다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "생성물이 줄면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cs-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "cs-rule"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "A ⇌ B(K = 4)가 평형인 1 L 용기에 A 0.1 mol, B 0.4 mol이 있어. 여기에 A를 0.4 mol 더 넣으면 새 평형에서 B는 몇 mol일까?",
+          "answer": {
+            "kind": "number",
+            "value": 0.72
+          },
+          "hints": [
+            "전체 양은 0.9 mol",
+            "평형에서 B는 A의 4배"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0.8,
+              "misconception": "cs-k"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "2CrO₄²⁻(노란색) + 2H⁺ ⇌ Cr₂O₇²⁻(주황색) + H₂O가 평형인 용액에 산을 넣어 H⁺을 늘리면 색은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "노란색이 진해진다",
+              "색이 변하지 않는다",
+              "주황색이 진해진다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "H⁺은 반응물"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cs-dir"
+            },
+            {
+              "value": 1,
+              "misconception": "cs-rule"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "앞의 크롬산 이온 용액에 염기를 넣어 H⁺을 줄이면 색은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "노란색이 진해진다",
+              "주황색이 진해진다",
+              "색이 변하지 않는다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "반응물이 줄면 역반응 쪽"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "cs-dir"
+            },
+            {
+              "value": 2,
+              "misconception": "cs-rule"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "A + B ⇌ C(K = 4)가 평형일 때 [A] = [B] = 0.5 mol/L, [C] = 1 mol/L야. B를 더 넣어 [B]가 순간적으로 1.0 mol/L가 되면 Q는 얼마일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "Q = [C] ÷ ([A][B])"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 4,
+              "misconception": "cs-k"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "르샤틀리에 원리를 학교생활 속 상황(예: 매점 줄, 체육관 인원)에 빗대어 설명하는 짧은 글을 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "변화를 주는 상황을 정했나요?",
+              "변화를 줄이는 방향으로 되돌아가는 모습을 담았나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "붉은색 착이온 평형을 이용해 반응물의 양을 눈으로 비교하는 간단한 실험을 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "무엇을 더 넣고 뺄지 정했나요?",
+              "색 변화로 무엇을 판단할지 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 고체나 순수한 액체는 평형 상수식에 들어가지 않으므로, 그 양을 늘려도 평형은 이동하지 않아. CaCO₃(s) ⇌ CaO(s) + CO₂(g)에서 CaCO₃ 고체를 더 넣어도 CO₂의 농도는 그대로야. 하지만 CO₂ 기체를 더 넣으면 역반응 쪽으로 이동해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "탄산 칼슘 평형 용기. 바닥에 고체 CaCO₃를 더 넣었지만 위쪽 CO₂ 입자 수는 그대로이고 '고체의 양은 K식에 없다'고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 60,
+                "w": 200,
+                "h": 200,
+                "fill": "glass",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "rect",
+                "x": 160,
+                "y": 200,
+                "w": 160,
+                "h": 55,
+                "fill": "white",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 228,
+                "text": "CaCO₃(s) 더 넣기",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 190,
+                "cy": 110,
+                "r": 8,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 260,
+                "cy": 100,
+                "r": 8,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 290,
+                "cy": 150,
+                "r": 8,
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 120,
+                "text": "CO₂(g)",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 290,
+                "text": "고체의 양은 K식에 없다",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "C(s) + CO₂(g) ⇌ 2CO(g)가 평형인 용기에 탄소 고체를 더 넣으면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "정반응 쪽으로 이동한다",
+              "평형이 이동하지 않는다",
+              "역반응 쪽으로 이동한다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "고체는 K식에 있을까?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cs-solid"
+            },
+            {
+              "value": 2,
+              "misconception": "cs-solid"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "같은 C(s) + CO₂(g) ⇌ 2CO(g) 평형에서 CO 기체를 빼내면?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "역반응 쪽으로 이동해 CO₂ 기체가 줄어든다",
+              "고체가 있어서 평형이 이동하지 않는다",
+              "정반응 쪽으로 이동해 탄소 고체가 줄어든다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "CO는 K식에 있는 생성물"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "cs-dir"
+            },
+            {
+              "value": 1,
+              "misconception": "cs-solid"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "평형 이동의 원리를 정리한 르샤틀리에",
+      "md": "앙리 루이 르샤틀리에는 1850년에 태어난 프랑스의 화학자야. 1884년에 평형 상태에 있는 반응에 변화를 주면 그 변화를 줄이는 쪽으로 반응이 진행한다는 원리를 발표했고, 이 원리는 그의 이름을 따서 르샤틀리에 원리라고 불러.",
+      "sources": [
+        "https://www.britannica.com/biography/Henry-Louis-Le-Chatelier"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "화학 공정 운전원",
+      "md": "화학 공정 운전원은 공장의 반응 장치가 알맞은 온도, 압력, 원료 농도로 돌아가는지 지켜보고 조절해. 생성물을 빼내는 속도나 원료를 넣는 양을 바꾸면 평형이 이동하므로, 계기판의 숫자를 보고 원하는 물질이 가장 많이 나오도록 장치를 운전해.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "cs-rule",
+      "description": "르샤틀리에 원리를 변화를 키우는 방향으로 이해함",
+      "hint": "반응물을 더한 뒤 그 반응물이 줄어드는 쪽을 화살표로 표시하게 한다."
+    },
+    {
+      "id": "cs-dir",
+      "description": "농도 변화에 따른 이동 방향을 반대로 판단함",
+      "hint": "반응물·생성물의 증감 네 가지 경우를 표로 정리하게 한다."
+    },
+    {
+      "id": "cs-k",
+      "description": "농도를 바꾸면 평형 상수도 바뀐다고 생각함",
+      "hint": "농도를 바꾼 뒤 새 평형 농도로 K를 다시 계산해 비교하게 한다."
+    },
+    {
+      "id": "cs-solid",
+      "description": "고체의 양을 바꾸어도 평형이 이동한다고 생각함",
+      "hint": "고체가 들어간 평형의 K식을 쓰고 고체가 없음을 확인하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **농도 변화의 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "평형 상태에서 생성물의 농도를 높이면?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "역반응 쪽으로 이동한다",
+                "정반응 쪽으로 이동한다",
+                "이동하지 않는다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "늘어난 생성물을 줄이려면?",
+              "생성물이 줄어드는 반응",
+              "생성물 → 반응물"
+            ],
+            "solution": "**역반응 쪽**으로 이동해."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "농도 변화로 평형이 이동할 때 평형 상수는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "커진다",
+                "변하지 않는다",
+                "작아진다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "농도는 Q를 바꾼다",
+              "K를 바꾸는 조건은 하나",
+              "온도가 그대로라면?"
+            ],
+            "solution": "**변하지 않아.**"
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "반응물을 빼내면 평형은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "정반응 쪽으로 이동한다",
+                "이동하지 않는다",
+                "역반응 쪽으로 이동한다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "줄어든 반응물을 채우려면?",
+              "반응물이 생기는 반응",
+              "생성물 → 반응물은 어느 반응?"
+            ],
+            "solution": "**역반응 쪽**으로 이동해."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **농도 변화 해석**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "A ⇌ B(K = 2)가 평형일 때 [A] = 0.5 mol/L, [B] = 1.0 mol/L야. B를 더 넣어 [B]가 순간적으로 2.0 mol/L가 되면 Q는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 4
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "Q = [B] ÷ [A]",
+              "바뀐 [B]를 넣어.",
+              "[A]는 그대로야."
+            ],
+            "solution": "2.0 ÷ 0.5 = **4**야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "Fe³⁺ + SCN⁻ ⇌ FeSCN²⁺(붉은색) 용액에 Fe³⁺을 더 넣으면 SCN⁻의 농도는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "줄어든다",
+                "늘어난다",
+                "변하지 않는다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "Fe³⁺이 늘면 정반응 쪽",
+              "정반응에서 SCN⁻은 쓰인다",
+              "쓰이는 물질의 양은?"
+            ],
+            "solution": "정반응이 진행되어 SCN⁻이 **줄어들어.**"
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "H₂ + I₂ ⇌ 2HI가 평형인 용기에 H₂를 더 넣으면 I₂의 양은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "늘어난다",
+                "줄어든다",
+                "변하지 않는다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "H₂가 늘면 정반응 쪽",
+              "정반응에서 I₂도 함께 쓰인다",
+              "쓰이는 물질의 양은?"
+            ],
+            "solution": "I₂가 **줄어들어.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **농도 변화의 응용**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "A ⇌ B(K = 3)가 평형인 1 L 용기에 A 0.2 mol, B 0.6 mol이 있어. A를 0.4 mol 더 넣으면 새 평형에서 B는 몇 mol일까?",
+            "answer": {
+              "kind": "number",
+              "value": 0.9
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "전체 양은 처음 0.8 mol + 더한 0.4 mol",
+              "평형에서 B = K × A",
+              "전체를 1 : 3으로 나눠."
+            ],
+            "solution": "1.2 mol의 3/4이라 **0.9** mol이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "에스터를 만드는 반응 '산 + 알코올 ⇌ 에스터 + 물'에서 에스터를 더 많이 얻는 방법으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "물을 더 넣는다",
+                "에스터를 더 넣는다",
+                "생기는 물을 계속 빼낸다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "생성물을 빼내면 정반응 쪽",
+              "물은 생성물",
+              "물을 어떻게 해야 할까?"
+            ],
+            "solution": "**생기는 물을 계속 빼내면** 돼."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "CaCO₃(s) ⇌ CaO(s) + CO₂(g) 평형에서 CO₂만 빼내면?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "정반응 쪽으로 이동해 CaCO₃가 줄어든다",
+                "역반응 쪽으로 이동해 CaCO₃가 늘어난다",
+                "고체만 있으므로 이동하지 않는다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "CO₂는 기체 생성물",
+              "생성물이 줄면 정반응 쪽",
+              "정반응에서 CaCO₃는?"
+            ],
+            "solution": "**정반응 쪽으로 이동해 CaCO₃가 줄어들어.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
