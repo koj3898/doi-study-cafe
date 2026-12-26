@@ -7,6 +7,7 @@ import {
   newPerDay,
   offerTestOut,
   reviewMultiplier,
+  testOutPassages,
   testOutProblems,
   weakestPrereq,
 } from "@/lib/assess/adjust";
@@ -104,6 +105,21 @@ describe("학습 화면 조정", () => {
     expect(offerTestOut(node, p(node.id, { mastery: 12 }), true)).toBe(false);
     const selfOnly: ConceptNode = { ...node, stages: { ...node.stages, principle: { ...node.stages.principle, problems: node.stages.principle.problems.filter((x) => x.answer.kind === "self-check") } } };
     expect(offerTestOut(selfOnly, undefined, true)).toBe(false);
+  });
+  it("확인 문제 지문: 그 단계 안내의 지문만, 지문이 없으면 빈 목록 (T451)", () => {
+    const read = loadNode("en.h3.details.read");
+    const ps = testOutPassages(read, "principle");
+    expect(ps.length).toBeGreaterThan(0);
+    expect(ps.every((b) => b.type === "passage")).toBe(true);
+    expect(ps).toEqual(read.stages.principle.intro.filter((b) => b.type === "passage"));
+    expect(testOutPassages(node, "concept")).toEqual([]);
+    // 문제 글에 지문이 이미 있으면 두 번 보이지 않는다
+    const c1 = read.stages.concept.problems[0];
+    expect(c1.prompt).toContain("Do Teens Still Read?");
+    expect(testOutPassages(read, "concept", c1.prompt)).toEqual([]);
+    expect(testOutPassages(read, "principle", read.stages.principle.problems[0].prompt)).toEqual(ps);
+    // 제목만 언급하면 지문을 그대로 보인다 (Codex PR 399)
+    expect(testOutPassages(read, "principle", "Do Teens Still Read? 글의 화제는?")).toEqual(ps);
   });
   it("선수 개념: 콘텐츠에 있는 것 중 숙달도가 가장 낮은 것", () => {
     const n4: ConceptNode = { ...node, id: "m.e5.d", prerequisites: [n2.id, n3.id, "m.e4.none"] };
