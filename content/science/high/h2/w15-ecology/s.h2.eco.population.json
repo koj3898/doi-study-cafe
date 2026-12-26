@@ -1,0 +1,1525 @@
+{
+  "id": "s.h2.eco.population",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "life",
+  "title": "개체군의 특성과 생장",
+  "summary": "개체군은 같은 지역에 사는 같은 종의 개체 무리야. 개체군 밀도는 일정한 면적에 사는 개체 수이고, 움직이는 동물은 표지 재포획법으로 개체 수를 추정해. 개체군은 이론적으로 J자 모양으로 늘어나지만, 실제로는 먹이·공간 부족 같은 환경 저항 때문에 S자 모양으로 늘어 환경 수용력 가까이에서 멈춰. 개체군 안에서는 텃세, 순위제, 리더제, 사회생활 같은 상호작용으로 질서가 유지돼.",
+  "prerequisites": [
+    "s.h2.eco.cycle",
+    "s.h2.bio.levels"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**개체군 밀도**\n\n개체군 밀도 = 개체 수 ÷ 면적\n\n- 식물이나 잘 움직이지 않는 생물은 **방형구**(일정한 크기의 네모 틀) 안의 개체 수를 세어 추정해.\n- 출생과 이입은 밀도를 높이고, 사망과 이출은 밀도를 낮춰."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "방형구. 풀밭을 아홉 칸으로 나누고 칸마다 노란 꽃의 수를 센다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 90,
+                "y": 40,
+                "w": 300,
+                "h": 240,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 190,
+                "y1": 40,
+                "x2": 190,
+                "y2": 280,
+                "stroke": "ink",
+                "width": 1
+              },
+              {
+                "kind": "line",
+                "x1": 90,
+                "y1": 120,
+                "x2": 390,
+                "y2": 120,
+                "stroke": "ink",
+                "width": 1
+              },
+              {
+                "kind": "line",
+                "x1": 290,
+                "y1": 40,
+                "x2": 290,
+                "y2": 280,
+                "stroke": "ink",
+                "width": 1
+              },
+              {
+                "kind": "line",
+                "x1": 90,
+                "y1": 200,
+                "x2": 390,
+                "y2": 200,
+                "stroke": "ink",
+                "width": 1
+              },
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 70,
+                "r": 9,
+                "fill": "yellow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 150,
+                "cy": 100,
+                "r": 9,
+                "fill": "yellow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 230,
+                "cy": 80,
+                "r": 9,
+                "fill": "yellow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 320,
+                "cy": 150,
+                "r": 9,
+                "fill": "yellow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 130,
+                "cy": 190,
+                "r": 9,
+                "fill": "yellow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 250,
+                "cy": 200,
+                "r": 9,
+                "fill": "yellow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 240,
+                "r": 9,
+                "fill": "yellow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 160,
+                "cy": 250,
+                "r": 9,
+                "fill": "yellow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 290,
+                "cy": 70,
+                "r": 9,
+                "fill": "yellow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 430,
+                "y": 150,
+                "text": "방형구",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "number",
+          "prompt": "면적 20 m²인 풀밭에 민들레가 60포기 있어. 민들레의 개체군 밀도는 1 m²당 몇 포기일까?",
+          "answer": {
+            "kind": "number",
+            "value": 3
+          },
+          "hints": [
+            "개체 수 ÷ 면적"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1200,
+              "misconception": "pn-density"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "개체군 밀도를 낮추는 요인끼리 묶은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "출생과 이입",
+              "사망과 이출",
+              "출생과 이출"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "개체 수가 줄어드는 것"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "pn-density"
+            },
+            {
+              "value": 2,
+              "misconception": "pn-density"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "개체군의 뜻으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "같은 지역에 사는 여러 종의 무리",
+              "생물과 비생물 환경을 합친 것",
+              "같은 지역에 사는 같은 종의 개체 무리"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "같은 종"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "pn-def"
+            },
+            {
+              "value": 1,
+              "misconception": "pn-def"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**표지 재포획법**: 잘 움직이는 동물의 개체 수를 추정하는 방법이야.\n\n1. 일부를 잡아 표지하고 풀어 준다(M마리).\n2. 시간이 지난 뒤 다시 잡는다(C마리). 그 가운데 표지된 개체를 센다(R마리).\n3. 전체 개체 수 N = M × C ÷ R\n\n표지가 생존에 영향을 주지 않고, 표지된 개체가 고루 섞이며, 그사이 출입과 출생·사망이 거의 없어야 해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "표지 재포획법. 1차 포획에서 잡은 개체를 주황색으로 표지해 풀어 주고, 2차 포획에서는 잡은 개체 가운데 주황색 개체의 비율을 센다.",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 240,
+                "cy": 160,
+                "rx": 180,
+                "ry": 100,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "1차 포획: 잡아서 표지하고 풀어 준다",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 180,
+                "cy": 130,
+                "r": 11,
+                "fill": "orange",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 240,
+                "cy": 170,
+                "r": 11,
+                "fill": "orange",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 140,
+                "r": 11,
+                "fill": "orange",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 210,
+                "cy": 200,
+                "r": 11,
+                "fill": "orange",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 280,
+                "cy": 205,
+                "r": 11,
+                "fill": "orange",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 160,
+                "r": 11,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 360,
+                "cy": 170,
+                "r": 11,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 330,
+                "cy": 110,
+                "r": 11,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  0
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 30,
+                "text": "2차 포획: 표지된 개체의 비율을 센다",
+                "size": 19,
+                "bold": true,
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 150,
+                "cy": 150,
+                "r": 11,
+                "fill": "orange",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 320,
+                "cy": 190,
+                "r": 11,
+                "fill": "orange",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 200,
+                "cy": 120,
+                "r": 11,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 250,
+                "cy": 180,
+                "r": 11,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 290,
+                "cy": 120,
+                "r": 11,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 190,
+                "cy": 205,
+                "r": 11,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 350,
+                "cy": 140,
+                "r": 11,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 230,
+                "cy": 140,
+                "r": 11,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 270,
+                "cy": 215,
+                "r": 11,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "circle",
+                "cx": 120,
+                "cy": 180,
+                "r": 11,
+                "fill": "gray",
+                "stroke": "ink",
+                "frames": [
+                  1
+                ]
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 285,
+                "text": "주황색: 표지된 개체",
+                "size": 19
+              }
+            ],
+            "frames": [
+              "1차 포획",
+              "2차 포획"
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "number",
+          "prompt": "연못에서 붕어 40마리를 잡아 표지하고 풀어 주었어. 며칠 뒤 50마리를 잡았더니 10마리가 표지되어 있었어. 연못의 붕어는 몇 마리로 추정될까?",
+          "answer": {
+            "kind": "number",
+            "value": 200
+          },
+          "hints": [
+            "M × C ÷ R"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 80,
+              "misconception": "pn-mark"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "표지 재포획법에서 표지가 눈에 잘 띄어 표지된 개체가 더 많이 잡아먹혔다면 추정한 개체 수는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "실제보다 크게 나온다",
+              "실제보다 작게 나온다",
+              "실제와 같다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "R이 줄어들면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "pn-mark"
+            },
+            {
+              "value": 2,
+              "misconception": "pn-mark"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "표지 재포획법에서 표지한 개체를 풀어 준 뒤 충분한 시간을 두고 다시 잡아야 하는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "표지된 개체가 고루 섞여야 한다고 썼나요?",
+              "섞이지 않으면 비율이 달라진다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 효모 개체군의 생장** (배양액 1 mL당 개체 수, 단위 백만, 가상의 자료)\n\nS자 곡선에서는 개체 수가 환경 수용력의 절반쯤일 때 가장 빠르게 늘어."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "시간에 따른 효모 개체 수",
+            "headers": [
+              "시간 (시간)",
+              "0",
+              "4",
+              "8",
+              "12",
+              "16",
+              "20"
+            ],
+            "rows": [
+              [
+                "개체 수",
+                "1",
+                "4",
+                "16",
+                "40",
+                "50",
+                "50"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "생장 곡선. 이론적인 J자 곡선은 계속 위로 치솟고, 실제 S자 곡선은 점선으로 표시된 환경 수용력 가까이에서 평평해진다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 60,
+                "y2": 30,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 285,
+                "text": "시간",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 22,
+                "text": "개체 수",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "path",
+                "d": "M 60 245 Q 220 240 280 40",
+                "fill": "none",
+                "stroke": "heat",
+                "width": 4
+              },
+              {
+                "kind": "path",
+                "d": "M 60 245 Q 180 240 230 150 Q 290 90 440 85",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 85,
+                "x2": 440,
+                "y2": 85,
+                "stroke": "ink",
+                "width": 1,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 70,
+                "text": "환경 수용력",
+                "size": 19,
+                "anchor": "end"
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 40,
+                "text": "이론",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 115,
+                "text": "실제",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표의 효모 개체군 생장 곡선의 모양은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "J자",
+              "S자",
+              "일직선"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "16시간 뒤의 변화를 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "pn-curve"
+            },
+            {
+              "value": 2,
+              "misconception": "pn-curve"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표에서 이 배양 조건의 환경 수용력은 1 mL당 몇 백만 마리로 볼 수 있을까?",
+          "answer": {
+            "kind": "number",
+            "value": 50
+          },
+          "hints": [
+            "더 늘지 않는 값"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 40,
+              "misconception": "pn-curve"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "표에서 12시간 뒤부터 증가가 느려진 까닭으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "효모가 갑자기 모두 죽어서",
+              "배양액에 양분이 점점 늘어서",
+              "양분 부족, 노폐물 축적 같은 환경 저항이 커져서"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "실제 생장 곡선이 S자인 까닭"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "pn-curve"
+            },
+            {
+              "value": 1,
+              "misconception": "pn-curve"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 개체군 안의 상호작용**\n\n- **텃세(세력권)**: 일정한 생활 공간을 지키며 다른 개체가 들어오지 못하게 해. 예: 은어, 까치\n- **순위제**: 힘의 서열에 따라 먹이를 먹는 순서 등이 정해져. 예: 닭, 큰뿔양\n- **리더제**: 경험 많은 한 개체가 무리를 이끌어. 예: 기러기, 코끼리\n- **사회생활**: 일을 나누어 맡아. 예: 꿀벌, 개미\n- **가족생활**: 혈연관계인 개체끼리 무리를 이뤄. 예: 사자"
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "텃세. 다섯 마리의 개체가 각자 둥근 생활 공간을 가지고 서로 떨어져 있다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 110,
+                "cy": 80,
+                "r": 45,
+                "fill": "light-soft",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 110,
+                "cy": 80,
+                "rx": 14,
+                "ry": 9,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 250,
+                "cy": 75,
+                "r": 45,
+                "fill": "light-soft",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 250,
+                "cy": 75,
+                "rx": 14,
+                "ry": 9,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 385,
+                "cy": 105,
+                "r": 45,
+                "fill": "light-soft",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 385,
+                "cy": 105,
+                "rx": 14,
+                "ry": 9,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 170,
+                "cy": 195,
+                "r": 45,
+                "fill": "light-soft",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 170,
+                "cy": 195,
+                "rx": 14,
+                "ry": 9,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 320,
+                "cy": 195,
+                "r": 45,
+                "fill": "light-soft",
+                "stroke": "ink"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 320,
+                "cy": 195,
+                "rx": 14,
+                "ry": 9,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 290,
+                "text": "개체마다 일정한 생활 공간을 지킨다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "은어가 일정한 영역을 차지하고 다른 은어가 들어오면 쫓아내는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "텃세",
+              "순위제",
+              "리더제"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "생활 공간을 지킨다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "pn-social"
+            },
+            {
+              "value": 2,
+              "misconception": "pn-social"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "꿀벌 무리에서 여왕벌, 일벌, 수벌이 일을 나누어 맡는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "텃세",
+              "사회생활",
+              "가족생활"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "분업"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "pn-social"
+            },
+            {
+              "value": 2,
+              "misconception": "pn-social"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "number",
+          "prompt": "숲에서 다람쥐 30마리를 잡아 표지하고 풀어 주었어. 한 달 뒤 45마리를 잡았더니 9마리가 표지되어 있었어. 숲의 다람쥐는 몇 마리로 추정될까?",
+          "answer": {
+            "kind": "number",
+            "value": 150
+          },
+          "hints": [
+            "M × C ÷ R"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 84,
+              "misconception": "pn-mark"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "choice",
+          "prompt": "개체군이 환경 수용력에 가까워졌을 때 나타나는 현상으로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "개체 수가 가장 빠르게 늘어난다",
+              "환경 저항이 사라진다",
+              "출생률과 사망률이 비슷해진다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "더 이상 늘지 않는다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "pn-curve"
+            },
+            {
+              "value": 1,
+              "misconception": "pn-curve"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "number",
+          "prompt": "방형구 5개(각 1 m²)에서 질경이를 세었더니 4, 6, 5, 3, 7포기였어. 질경이의 밀도는 1 m²당 몇 포기일까?",
+          "answer": {
+            "kind": "number",
+            "value": 5
+          },
+          "hints": [
+            "전체 개체 수 ÷ 전체 면적"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 25,
+              "misconception": "pn-density"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "학교 운동장의 개미 개체군 크기를 추정하는 방법을 설계해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "추정 방법(방형구, 표지 재포획 등)을 골랐나요?",
+              "결과를 정확하게 하기 위한 조건을 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "외딴 섬에 토끼 한 쌍을 풀어 놓았을 때 개체 수가 어떻게 변할지 그래프로 예측하고 까닭을 써 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "S자 곡선과 환경 수용력을 담았나요?",
+              "환경 저항의 예를 들었나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 같은 종이라도 사는 환경이 바뀌면 환경 수용력이 달라져. 먹이와 서식지 같은 조건이 바뀌기 때문이야. 또 개체군의 나이별 개체 수를 쌓아 그린 **연령 피라미드**를 보면 앞으로 개체군이 커질지 줄어들지 짐작할 수 있어. 어린 개체와 나이 든 개체의 비율이 단서가 돼."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "생장 곡선. 실제 S자 곡선이 환경 수용력 가까이에서 평평해진다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 60,
+                "y2": 30,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 285,
+                "text": "시간",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 22,
+                "text": "개체 수",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "path",
+                "d": "M 60 245 Q 220 240 280 40",
+                "fill": "none",
+                "stroke": "heat",
+                "width": 4
+              },
+              {
+                "kind": "path",
+                "d": "M 60 245 Q 180 240 230 150 Q 290 90 440 85",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 4
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 85,
+                "x2": 440,
+                "y2": 85,
+                "stroke": "ink",
+                "width": 1,
+                "dashed": true
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 70,
+                "text": "환경 수용력",
+                "size": 19,
+                "anchor": "end"
+              },
+              {
+                "kind": "text",
+                "x": 300,
+                "y": 40,
+                "text": "이론",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "text",
+                "x": 400,
+                "y": 115,
+                "text": "실제",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "연령 피라미드의 아래쪽(어린 개체)이 위쪽보다 좁은 개체군의 앞으로의 변화는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "개체 수가 줄어들 것이다",
+              "개체 수가 늘어날 것이다",
+              "개체 수가 크게 늘다가 그대로일 것이다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "앞으로 번식할 개체가 적다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "pn-curve"
+            },
+            {
+              "value": 2,
+              "misconception": "pn-curve"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "어느 해 먹이가 크게 줄었을 때 그 개체군의 환경 수용력은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "커진다",
+              "작아진다",
+              "변하지 않는다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "환경이 품을 수 있는 수"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "pn-curve"
+            },
+            {
+              "value": 2,
+              "misconception": "pn-curve"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "story",
+      "title": "섬에 풀어 놓은 순록",
+      "md": "1944년 북태평양의 한 섬에 순록 29마리를 풀어 놓았더니 먹이가 풍부해 20년 가까이 크게 늘어 6000마리를 넘었어. 하지만 지의류(순록이끼)를 다 먹어 버리자 혹독한 겨울에 대부분 죽어 개체 수가 크게 줄었어. 환경 수용력을 넘어선 개체군이 어떻게 되는지 보여 주는 예야.",
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "야생 동물 조사원",
+      "md": "야생 동물 조사원은 산과 강에서 동물을 잡아 표지하거나 무인 카메라로 찍어 개체 수를 추정해. 이 자료로 멸종 위기종의 보호 구역을 정하고, 너무 많아진 종의 관리 방법을 정하는 데 도움을 줘.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "pn-density",
+      "description": "개체군 밀도 계산이나 밀도를 바꾸는 요인을 잘못 앎",
+      "hint": "개체 수 ÷ 면적 식과 출생·사망·이입·이출의 영향을 정리하게 한다."
+    },
+    {
+      "id": "pn-def",
+      "description": "개체군과 군집을 혼동함",
+      "hint": "같은 종의 무리와 여러 종의 무리를 예로 나누게 한다."
+    },
+    {
+      "id": "pn-mark",
+      "description": "표지 재포획법 계산이나 조건을 잘못 앎",
+      "hint": "M × C ÷ R 식에 값을 넣고 조건이 어긋날 때 R의 변화를 따지게 한다."
+    },
+    {
+      "id": "pn-curve",
+      "description": "J자·S자 곡선과 환경 수용력을 이해하지 못함",
+      "hint": "이론 곡선과 실제 곡선을 같은 축에 그려 비교하게 한다."
+    },
+    {
+      "id": "pn-social",
+      "description": "개체군 안의 상호작용 종류를 구별하지 못함",
+      "hint": "텃세·순위제·리더제·사회생활·가족생활과 예를 짝짓게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **개체군 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "number",
+            "prompt": "면적 50 m²에 토끼풀이 150포기 있어. 1 m²당 밀도는 몇 포기일까?",
+            "answer": {
+              "kind": "number",
+              "value": 3
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "개체 수 ÷ 면적",
+              "150 ÷ 50",
+              "단위는 포기/m²"
+            ],
+            "solution": "**3**포기야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "닭 무리에서 서열에 따라 모이를 먹는 순서가 정해지는 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "리더제",
+                "텃세",
+                "순위제"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "서열",
+              "먹는 순서",
+              "어떤 상호작용일까?"
+            ],
+            "solution": "**순위제**야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "실제 개체군의 생장 곡선 모양은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "S자",
+                "J자",
+                "U자"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "환경 저항이 있다",
+              "환경 수용력에서 멈춘다",
+              "곡선 모양은?"
+            ],
+            "solution": "**S자**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **개체 수 추정**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "메뚜기 60마리를 표지해 풀어 준 뒤 다시 80마리를 잡았더니 12마리가 표지되어 있었어. 메뚜기는 몇 마리로 추정될까?",
+            "answer": {
+              "kind": "number",
+              "value": 400
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "M × C ÷ R",
+              "60 × 80 ÷ 12",
+              "계산해 봐."
+            ],
+            "solution": "**400**마리야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "기러기 떼가 경험 많은 한 마리를 따라 이동하는 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "순위제",
+                "리더제",
+                "사회생활"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "한 개체가 이끈다",
+              "경험 많은 개체",
+              "어떤 상호작용일까?"
+            ],
+            "solution": "**리더제**야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "표지 재포획 사이에 많은 개체가 다른 곳에서 새로 들어왔다면 추정한 개체 수는 처음 표지할 때의 실제 개체 수보다?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "작게 나온다",
+                "같다",
+                "크게 나온다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "새로 들어온 개체는 표지가 없다",
+              "R의 비율이 줄어든다",
+              "N = M × C ÷ R에서 R이 작아지면?"
+            ],
+            "solution": "**크게** 나와."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **생장 해석**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "물고기 100마리를 표지해 풀어 준 뒤 다시 120마리를 잡았더니 표지된 개체가 15마리였어. 이 호수의 면적이 4 km²라면 1 km²당 밀도는 몇 마리일까?",
+            "answer": {
+              "kind": "number",
+              "value": 200
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "M × C ÷ R로 전체 수를 구해.",
+              "그 값을 면적으로 나눠.",
+              "단위는 마리/km²"
+            ],
+            "solution": "800 ÷ 4 = **200**마리야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "J자 생장 곡선이 나타나려면 필요한 조건은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "먹이와 공간이 무한하고 환경 저항이 없다",
+                "먹이가 부족하고 천적이 많다",
+                "출생률이 사망률보다 낮다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "J자는 이론 곡선",
+              "환경 저항이 없어야",
+              "먹이와 공간은?"
+            ],
+            "solution": "**먹이와 공간이 무한하고 환경 저항이 없어야** 해."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "개체군 밀도가 높아질수록 출생률이 낮아지고 사망률이 높아지는 까닭으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "밀도가 높으면 환경 저항이 사라져서",
+                "먹이와 공간을 두고 경쟁이 심해져서",
+                "밀도가 높으면 번식기가 길어져서"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "밀도가 높으면 자원이 모자라다",
+              "개체끼리 무엇이 심해질까?",
+              "출생과 사망은?"
+            ],
+            "solution": "**먹이와 공간을 두고 경쟁이 심해지기** 때문이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

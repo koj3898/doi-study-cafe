@@ -319,3 +319,12 @@
 | 2 | s.h2.organ.gas | 순환계와 호흡계의 협력 | 1, s.m2.animal.circulate, s.m2.animal.breathe | 12생과01-04 |
 | 3 | s.h2.organ.urine | 배설계와 기관계의 통합 | 2, s.m2.animal.excrete | 12생과01-04 |
 | 4 | s.h2.organ.disease | 대사성 질환과 에너지 균형 (올림피아드 4층) | 3 | 12생과01-05 |
+
+### 고2 15단원 생태계와 개체군·군집 (T367)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h2.eco.cycle | 생태계의 물질 순환과 에너지 흐름 | s.h1.eco.flow, s.h2.bio.atp | 12생과01-06 |
+| 2 | s.h2.eco.population | 개체군의 특성과 생장 | 1, s.h2.bio.levels | 12생과01-07 |
+| 3 | s.h2.eco.community | 군집의 구조와 천이 | 2 | 12생과01-07 |
+| 4 | s.h2.eco.interact | 군집 내 개체군 사이의 상호작용 (올림피아드 4층) | 3 | 12생과01-07 |

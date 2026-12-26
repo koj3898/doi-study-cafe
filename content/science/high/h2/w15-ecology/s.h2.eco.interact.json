@@ -1,0 +1,1460 @@
+{
+  "id": "s.h2.eco.interact",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "life",
+  "title": "군집 내 개체군 사이의 상호작용",
+  "summary": "군집 안의 서로 다른 개체군은 다양하게 영향을 주고받아. 먹이나 공간이 겹치면 종간 경쟁이 일어나고, 경쟁에서 진 종이 사라지기도 해(경쟁 배타). 생태 지위가 비슷한 종이 먹이나 사는 곳을 나누어 경쟁을 줄이는 것을 분서라고 해. 포식자와 피식자의 개체 수는 주기적으로 변하고, 두 종이 함께 살며 둘 다 이익을 얻는 상리 공생, 한쪽만 이익을 얻는 편리 공생, 한쪽은 이익이고 다른 쪽은 손해를 보는 기생도 있어.",
+  "prerequisites": [
+    "s.h2.eco.community"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**종간 경쟁과 분서**\n\n- **종간 경쟁**: 먹이·공간 같은 자원이 겹치는 두 종 사이에 일어나. 경쟁이 심하면 한 종이 사라질 수 있어(**경쟁 배타 원리**).\n- **생태 지위**: 한 종이 군집에서 차지하는 공간과 먹이 관계 같은 역할\n- **분서**: 생태 지위가 비슷한 종이 먹이, 사는 곳, 활동 시간을 나누어 경쟁을 줄이는 것. 예: 한 나무에서 먹이를 찾는 높이를 나누는 새들"
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "분서. 한 나무에서 새 세 종이 각각 꼭대기, 가운데, 아래쪽에서 먹이를 찾는다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 280,
+                "x2": 240,
+                "y2": 40,
+                "stroke": "brown",
+                "width": 14
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    240,
+                    40
+                  ],
+                  [
+                    150,
+                    140
+                  ],
+                  [
+                    330,
+                    140
+                  ]
+                ],
+                "fill": "green",
+                "stroke": "ink"
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    240,
+                    100
+                  ],
+                  [
+                    130,
+                    210
+                  ],
+                  [
+                    350,
+                    210
+                  ]
+                ],
+                "fill": "green",
+                "stroke": "ink"
+              },
+              {
+                "kind": "circle",
+                "cx": 205,
+                "cy": 85,
+                "r": 12,
+                "fill": "yellow",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 70,
+                "text": "꼭대기",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 160,
+                "cy": 190,
+                "r": 12,
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 80,
+                "y": 180,
+                "text": "가운데",
+                "size": 19
+              },
+              {
+                "kind": "circle",
+                "cx": 300,
+                "cy": 250,
+                "r": 12,
+                "fill": "blue",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 255,
+                "text": "아래쪽",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 120,
+                "text": "먹이를 찾는",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 150,
+                "text": "곳을 나눈다",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "같은 먹이를 먹는 두 종 사이에 일어나는 상호작용은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "종간 경쟁",
+              "상리 공생",
+              "편리 공생"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "자원이 겹친다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ia-compete"
+            },
+            {
+              "value": 2,
+              "misconception": "ia-compete"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "생태 지위가 비슷한 종이 먹이를 찾는 높이를 나누는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "기생",
+              "분서",
+              "포식"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "경쟁을 줄이려고 나눈다"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ia-niche"
+            },
+            {
+              "value": 2,
+              "misconception": "ia-niche"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "경쟁 배타 원리의 뜻으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "두 종이 함께 살면 둘 다 이익을 얻는다",
+              "포식자가 많을수록 피식자도 많아진다",
+              "생태 지위가 같은 두 종은 오래 함께 살기 어렵다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "경쟁에서 지면"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ia-compete"
+            },
+            {
+              "value": 1,
+              "misconception": "ia-compete"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**포식과 공생, 기생**\n\n- **포식과 피식**: 한 종이 다른 종을 잡아먹어. 피식자가 늘면 포식자가 늘고, 포식자가 늘면 피식자가 줄어 두 개체 수가 **주기적으로** 변해.\n- **상리 공생**: 두 종 모두 이익(+/+). 예: 콩과식물과 뿌리혹박테리아\n- **편리 공생**: 한 종만 이익, 다른 종은 영향 없음(+/0). 예: 고래와 따개비\n- **기생**: 한 종은 이익, 다른 종은 손해(+/−). 예: 사람과 회충"
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "공생과 기생. 상리 공생은 종 A와 B 모두 +, 편리 공생은 A만 +이고 B는 0, 기생은 A는 +이고 B는 −로 표시되어 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 70,
+                "w": 140,
+                "h": 150,
+                "fill": "leaf",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 105,
+                "text": "상리 공생",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 160,
+                "text": "종 A +",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 190,
+                "text": "종 B +",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 70,
+                "w": 140,
+                "h": 150,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 105,
+                "text": "편리 공생",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 160,
+                "text": "종 A +",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 190,
+                "text": "종 B 0",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 320,
+                "y": 70,
+                "w": 140,
+                "h": 150,
+                "fill": "pink",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 105,
+                "text": "기생",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 160,
+                "text": "종 A +",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 190,
+                "text": "종 B −",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 265,
+                "text": "+ 이익, 0 영향 없음, − 손해",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "꽃의 꿀을 먹는 벌이 꽃가루를 옮겨 주는 관계는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "상리 공생",
+              "기생",
+              "종간 경쟁"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "둘 다 이익"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ia-sym"
+            },
+            {
+              "value": 2,
+              "misconception": "ia-sym"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "겨우살이가 다른 나무에 붙어 양분을 빼앗아 사는 관계는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "편리 공생",
+              "기생",
+              "상리 공생"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "한쪽이 손해"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ia-sym"
+            },
+            {
+              "value": 2,
+              "misconception": "ia-sym"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "포식자와 피식자의 개체 수가 주기적으로 오르내리는 까닭을 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "피식자가 늘면 포식자가 는다고 썼나요?",
+              "포식자가 늘면 피식자가 줄고 다시 포식자도 준다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 짚신벌레 두 종의 경쟁** (가우스의 실험을 단순하게 나타낸 가상의 자료, 개체 수 상댓값)"
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "함께 기를 때의 개체 수",
+            "headers": [
+              "날짜 (일)",
+              "0",
+              "4",
+              "8",
+              "12",
+              "16"
+            ],
+            "rows": [
+              [
+                "애기짚신벌레",
+                "5",
+                "30",
+                "60",
+                "70",
+                "70"
+              ],
+              [
+                "짚신벌레",
+                "5",
+                "25",
+                "30",
+                "15",
+                "2"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "짚신벌레 두 종을 함께 기른 그래프. 애기짚신벌레는 늘어나 높게 유지되고, 짚신벌레는 처음에 늘다가 점점 줄어 거의 사라진다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 60,
+                "y2": 30,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 285,
+                "text": "시간 (일)",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 22,
+                "text": "개체 수",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "path",
+                "d": "M 60 245 Q 150 230 200 90 Q 260 60 440 60",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 4
+              },
+              {
+                "kind": "path",
+                "d": "M 60 245 Q 140 200 180 150 Q 240 140 300 200 Q 360 240 440 248",
+                "fill": "none",
+                "stroke": "heat",
+                "width": 4
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 50,
+                "text": "애기짚신벌레",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 180,
+                "text": "짚신벌레",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "choice",
+          "prompt": "표에서 경쟁에서 이긴 종은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "짚신벌레",
+              "알 수 없다",
+              "애기짚신벌레"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "16일 뒤에 많이 남은 종"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ia-compete"
+            },
+            {
+              "value": 1,
+              "misconception": "ia-compete"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "number",
+          "prompt": "표에서 8일부터 16일까지 짚신벌레의 개체 수는 얼마나 줄었을까?",
+          "answer": {
+            "kind": "number",
+            "value": 28
+          },
+          "hints": [
+            "8일 값 − 16일 값"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 32,
+              "misconception": "ia-compete"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "choice",
+          "prompt": "표의 결과로 알 수 있는 원리는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "경쟁 배타 원리",
+              "분서",
+              "상리 공생"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "한 종이 거의 사라졌다."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ia-compete"
+            },
+            {
+              "value": 2,
+              "misconception": "ia-niche"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 포식자와 피식자의 주기**: 포식자는 피식자보다 조금 늦게 늘고 늦게 줄어. 피식자가 늘어 먹이가 많아진 뒤에야 포식자가 번식해 늘어나기 때문이야. 그래서 그래프에서 포식자의 봉우리는 피식자의 봉우리보다 오른쪽에 있어."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "포식자와 피식자의 개체 수 그래프. 두 곡선이 오르내리며, 포식자 곡선의 봉우리가 피식자 곡선보다 조금 늦게 나타난다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 60,
+                "y2": 30,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 285,
+                "text": "시간",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 22,
+                "text": "개체 수",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "path",
+                "d": "M 60 150 Q 110 40 160 150 Q 210 250 260 150 Q 310 40 360 150 Q 410 250 440 180",
+                "fill": "none",
+                "stroke": "leaf",
+                "width": 4
+              },
+              {
+                "kind": "path",
+                "d": "M 60 210 Q 130 100 190 190 Q 240 260 290 190 Q 340 100 400 190 Q 425 225 440 210",
+                "fill": "none",
+                "stroke": "heat",
+                "width": 4
+              },
+              {
+                "kind": "rect",
+                "x": 290,
+                "y": 12,
+                "w": 18,
+                "h": 18,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 314,
+                "y": 22,
+                "text": "피식자",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "rect",
+                "x": 380,
+                "y": 12,
+                "w": 18,
+                "h": 18,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 404,
+                "y": 22,
+                "text": "포식자",
+                "size": 19,
+                "anchor": "start"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "choice",
+          "prompt": "포식자와 피식자 그래프에서 포식자의 개체 수가 가장 많을 때 피식자의 변화는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "가장 빠르게 늘어나고 있다",
+              "줄어들고 있다",
+              "변하지 않는다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "포식자가 많으면 피식자는?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ia-predator"
+            },
+            {
+              "value": 2,
+              "misconception": "ia-predator"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "choice",
+          "prompt": "흰동가리와 말미잘처럼 흰동가리는 보호를 받고 말미잘은 먹이 찌꺼기를 얻는 관계는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "기생",
+              "편리 공생",
+              "상리 공생"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "둘 다 이익을 얻는지 보자."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ia-sym"
+            },
+            {
+              "value": 1,
+              "misconception": "ia-sym"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "같은 호수에서 두 종의 새가 하나는 물속 물고기를, 다른 하나는 물가의 곤충을 먹어 함께 살 수 있는 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "먹이를 나누는 분서로 경쟁이 줄어서",
+              "두 종이 상리 공생을 해서",
+              "한 종이 다른 종에 기생해서"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "먹이가 겹치지 않는다."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ia-niche"
+            },
+            {
+              "value": 2,
+              "misconception": "ia-sym"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "어느 해 피식자 토끼가 2000마리, 포식자 스라소니가 100마리였어. 스라소니 한 마리당 토끼는 몇 마리일까?",
+          "answer": {
+            "kind": "number",
+            "value": 20
+          },
+          "hints": [
+            "토끼 수 ÷ 스라소니 수"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1900,
+              "misconception": "ia-predator"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "어떤 섬에서 포식자인 늑대를 모두 없애면 처음에 일어날 변화로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "사슴이 곧바로 줄어든다",
+              "피식자인 사슴이 크게 늘어난다",
+              "풀이 곧바로 늘어난다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "잡아먹히지 않으면"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ia-predator"
+            },
+            {
+              "value": 2,
+              "misconception": "ia-predator"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "우리 주변에서 볼 수 있는 상리 공생, 편리 공생, 기생의 예를 하나씩 찾아 카드로 만들어 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "세 관계의 예를 모두 찾았나요?",
+              "각 생물이 얻거나 잃는 것을 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "외래종이 들어와 토종과 같은 먹이를 두고 경쟁할 때 군집이 어떻게 바뀔지 예측하고 보전 방안을 제안해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "종간 경쟁과 경쟁 배타를 이용했나요?",
+              "실천할 수 있는 보전 방안을 제안했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 어떤 종은 수는 적어도 군집 전체에 큰 영향을 줘. 이런 종을 **핵심종**이라고 해. 예를 들어 바닷가 바위에서 불가사리를 없앴더니 홍합이 바위를 뒤덮어 다른 생물이 크게 줄었어. 불가사리가 홍합을 잡아먹어 여러 종이 함께 살 수 있게 해 주었던 거야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "포식자와 피식자의 개체 수 그래프. 두 곡선이 주기적으로 오르내린다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 60,
+                "y2": 30,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 285,
+                "text": "시간",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 22,
+                "text": "개체 수",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "path",
+                "d": "M 60 150 Q 110 40 160 150 Q 210 250 260 150 Q 310 40 360 150 Q 410 250 440 180",
+                "fill": "none",
+                "stroke": "leaf",
+                "width": 4
+              },
+              {
+                "kind": "path",
+                "d": "M 60 210 Q 130 100 190 190 Q 240 260 290 190 Q 340 100 400 190 Q 425 225 440 210",
+                "fill": "none",
+                "stroke": "heat",
+                "width": 4
+              },
+              {
+                "kind": "rect",
+                "x": 290,
+                "y": 12,
+                "w": 18,
+                "h": 18,
+                "fill": "leaf",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 314,
+                "y": 22,
+                "text": "피식자",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "rect",
+                "x": 380,
+                "y": 12,
+                "w": 18,
+                "h": 18,
+                "fill": "heat",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 404,
+                "y": 22,
+                "text": "포식자",
+                "size": 19,
+                "anchor": "start"
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "바닷가에서 불가사리를 없앴을 때 생물의 종류가 줄어든 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "불가사리가 다른 종의 먹이였기 때문이다",
+              "바닷물의 온도가 내려갔기 때문이다",
+              "홍합이 경쟁에서 다른 종을 밀어냈기 때문이다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "불가사리가 먹던 생물이 늘어나면?"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "ia-predator"
+            },
+            {
+              "value": 1,
+              "misconception": "ia-compete"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "핵심종에 대한 설명으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "개체 수가 적어도 군집 구조에 큰 영향을 주는 종이다",
+              "군집에서 개체 수가 가장 많은 종이다",
+              "군집에서 중요치가 언제나 가장 큰 종이다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "수와 영향은 다를 수 있다."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "ia-predator"
+            },
+            {
+              "value": 2,
+              "misconception": "ia-predator"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "짚신벌레로 경쟁을 실험한 가우스",
+      "md": "게오르기 가우스는 1910년에 태어난 러시아의 생물학자야. 짚신벌레 두 종을 한 그릇에서 함께 기르면 한 종만 살아남는다는 실험을 해서, 같은 생태 지위를 가진 종은 함께 살기 어렵다는 경쟁 배타 원리를 세웠어.",
+      "sources": [
+        "https://www.britannica.com/biography/Georgy-Frantsevich-Gause"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "생태 복원 기술자",
+      "md": "생태 복원 기술자는 훼손된 하천이나 습지를 되살리는 일을 해. 토종 식물을 다시 심고 외래종을 관리하며, 여러 생물이 함께 살 수 있도록 먹이 관계와 서식지를 설계해.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "ia-compete",
+      "description": "종간 경쟁과 경쟁 배타 원리를 이해하지 못함",
+      "hint": "같은 자원을 쓰는 두 종을 함께 기른 그래프를 해석하게 한다."
+    },
+    {
+      "id": "ia-niche",
+      "description": "분서와 공생을 혼동함",
+      "hint": "경쟁을 줄이려고 나누는 사례와 서로 돕는 사례를 나누게 한다."
+    },
+    {
+      "id": "ia-sym",
+      "description": "상리 공생, 편리 공생, 기생을 구별하지 못함",
+      "hint": "두 종의 이익과 손해를 +, 0, −로 표시하게 한다."
+    },
+    {
+      "id": "ia-predator",
+      "description": "포식자·피식자 개체 수 변화의 관계를 잘못 앎",
+      "hint": "두 곡선의 봉우리 위치를 비교하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **상호작용 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "질소 고정 세균이 콩과식물에게 질소 화합물을 주고 양분을 받는 관계는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "기생",
+                "상리 공생",
+                "종간 경쟁"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "둘 다 이익",
+              "질소 고정과 양분",
+              "어떤 관계일까?"
+            ],
+            "solution": "**상리 공생**이야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "한 종은 이익을 얻고 다른 종은 손해를 보는 관계는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "편리 공생",
+                "상리 공생",
+                "기생"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "+/−",
+              "한쪽은 손해",
+              "이름은?"
+            ],
+            "solution": "**기생**이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "choice",
+            "prompt": "포식자와 피식자 가운데 개체 수가 먼저 늘어나는 쪽은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "피식자",
+                "포식자",
+                "둘이 동시에"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "먹이가 먼저 늘어야",
+              "먹이가 늘어나야 번식할 수 있는 쪽은 어느 쪽일까?",
+              "그 반대쪽을 생각해."
+            ],
+            "solution": "**피식자**야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **상호작용 해석**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "choice",
+            "prompt": "고래의 피부에 붙어 사는 따개비가 이동하며 먹이를 얻고 고래는 거의 영향을 받지 않는 관계는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "상리 공생",
+                "편리 공생",
+                "기생"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "따개비는 이익",
+              "고래는 영향이 거의 없다",
+              "+/0"
+            ],
+            "solution": "**편리 공생**이야."
+          },
+          {
+            "id": "g2-2",
+            "type": "number",
+            "prompt": "두 종을 함께 기르니 종 A는 80에서 4로 줄었어. 종 A는 처음의 몇 %가 남았을까?",
+            "answer": {
+              "kind": "number",
+              "value": 5
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "남은 수 ÷ 처음 수 × 100",
+              "4 ÷ 80",
+              "백분율로"
+            ],
+            "solution": "**5**%야."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "밤에 활동하는 올빼미와 낮에 활동하는 매가 같은 지역에서 들쥐를 먹고 살 수 있는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "둘이 상리 공생을 해서",
+                "들쥐가 둘에게 기생해서",
+                "활동 시간을 나누어 경쟁을 줄여서"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "같은 먹이",
+              "활동 시간이 다르다",
+              "경쟁을 줄이는 방법"
+            ],
+            "solution": "**활동 시간을 나누어 경쟁을 줄이기** 때문이야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **군집의 균형**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "choice",
+            "prompt": "포식자와 피식자 그래프에서 포식자의 봉우리가 피식자보다 늦게 나타나는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "먹이가 늘어난 뒤에야 포식자가 번식해 늘어나서",
+                "포식자가 피식자보다 먼저 태어나서",
+                "피식자가 포식자를 잡아먹어서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "포식자는 먹이가 있어야 번식한다",
+              "번식에는 시간이 걸린다",
+              "봉우리 위치는?"
+            ],
+            "solution": "**먹이가 늘어난 뒤에야 포식자가 번식해 늘어나기** 때문이야."
+          },
+          {
+            "id": "g3-2",
+            "type": "number",
+            "prompt": "토끼가 4000마리에서 1600마리로 줄었어. 토끼는 처음보다 몇 % 줄었을까?",
+            "answer": {
+              "kind": "number",
+              "value": 60
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "줄어든 수를 먼저",
+              "줄어든 수 ÷ 처음 수 × 100",
+              "백분율로"
+            ],
+            "solution": "2400 ÷ 4000 × 100 = **60**%야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "외래종이 토종과 먹이·서식지가 완전히 겹칠 때 오래 지나 예상되는 결과는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "두 종 모두 늘어난다",
+                "한 종이 밀려나 사라질 수 있다",
+                "두 종이 상리 공생을 시작한다"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "생태 지위가 겹친다",
+              "경쟁 배타 원리",
+              "오래 지나면?"
+            ],
+            "solution": "**한 종이 밀려나 사라질** 수 있어."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 **올림피아드: 생태계 종합**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "생산자 10000에서 1차 소비자로 10%, 2차 소비자로 15%, 3차 소비자로 20%가 전달된다면 3차 소비자의 에너지는 얼마일까?",
+            "answer": {
+              "kind": "number",
+              "value": 30
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "단계마다 전달률을 곱해.",
+              "1차 소비자 값을 먼저 구해 봐.",
+              "남은 단계도 차례로 곱해."
+            ],
+            "solution": "150 × 0.2 = **30**이야."
+          },
+          {
+            "id": "g4-2",
+            "type": "number",
+            "prompt": "사슴 80마리를 표지해 풀어 준 뒤 다시 100마리를 잡았더니 16마리가 표지되어 있었어. 이 숲이 사슴 625마리를 품을 수 있다면 현재 개체 수는 환경 수용력의 몇 %일까?",
+            "answer": {
+              "kind": "number",
+              "value": 80
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "표지 재포획으로 개체 수를 먼저",
+              "80 × 100 ÷ 16",
+              "그 값을 환경 수용력과 비교해."
+            ],
+            "solution": "500 ÷ 625 × 100 = **80**%야."
+          },
+          {
+            "id": "g4-3",
+            "type": "choice",
+            "prompt": "바닷가에서 핵심종인 불가사리가 사라진 뒤 군집에 일어날 변화를 가장 잘 설명한 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "모든 종이 고르게 늘어나 생물 종류가 많아진다",
+                "홍합도 함께 줄어 바위가 비게 된다",
+                "홍합이 늘어 다른 종과의 경쟁에서 이겨 생물 종류가 줄어든다"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "불가사리가 먹던 생물",
+              "홍합이 늘어나면",
+              "경쟁에서 밀려나는 종"
+            ],
+            "solution": "**홍합이 늘어 다른 종을 밀어내 생물 종류가 줄어들어.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}
