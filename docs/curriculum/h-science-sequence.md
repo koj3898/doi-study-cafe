@@ -256,3 +256,12 @@
 | 2 | s.h2.mole.mole | 몰과 아보가드로수 | 1, s.m2.matter.molecule | 12화학01-02 |
 | 3 | s.h2.mole.equation | 화학 반응식 | 2, s.m3.react.equation | 12화학01-03 |
 | 4 | s.h2.mole.stoich | 화학 반응의 양적 관계 (올림피아드 4층) | 3, s.m3.react.law | 12화학01-03 |
+
+### 고2 8단원 화학 결합과 결합의 극성 (T360)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h2.bond.electric | 화학 결합의 전기적 성질 | s.h2.mole.stoich, s.h1.bonding.bond | 12화학02-01 |
+| 2 | s.h2.bond.ionic | 이온 결합 | 1, s.m2.matter.ion | 12화학02-01 |
+| 3 | s.h2.bond.covalent | 공유 결합과 금속 결합 | 2, s.m2.matter.molecule | 12화학02-01 |
+| 4 | s.h2.bond.polarity | 전기 음성도와 결합의 극성 (올림피아드 4층) | 3, s.h1.bonding.periodic | 12화학02-02 |
