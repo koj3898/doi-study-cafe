@@ -6,14 +6,14 @@ import { Suspense } from "react";
 import { ChildNav } from "@/components/nav/ChildNav";
 import { getCurrentProfile } from "@/lib/auth/session";
 import { loadChallenges } from "@/lib/content/challenges";
-import { challengeUnits } from "@/lib/content/challenge-catalog";
-import { GRADE_LABEL, SCHOOL_LEVELS } from "@/lib/content/catalog";
+import { plannedChallengeUnits, unitNumbers, type PlannedChallengeUnit } from "@/lib/content/challenge-plan";
+import { GRADE_LABEL, SCHOOL_LEVELS, subjectLabel } from "@/lib/content/catalog";
 import { loadUnitTests } from "@/lib/content/unit-tests";
 import { autoScope, resolveScope, SCOPE_COOKIE, scopeFromCookie, scopeFromQuery, scopeQuery, scopeTabs, type Scope } from "@/lib/content/scope";
 import { ScopeTabs } from "@/components/nav/ScopeTabs";
 import { curriculumOrder } from "@/lib/engine/mastery";
 import { loadProgress } from "@/lib/progress/supabase-store";
-import type { ConceptNode, UnitTest } from "@/lib/content/types";
+import type { ConceptNode } from "@/lib/content/types";
 import { loadAllNodes } from "@/lib/content/loader";
 import { isSupabaseConfigured } from "@/lib/db/env";
 import { loadChallengeState, type ChallengeState } from "@/lib/learn/challenge-server";
@@ -47,16 +47,15 @@ async function List({ searchParams }: Pick<PageProps<"/challenge">, "searchParam
   if (me && me.profile.role !== "child") redirect("/parent");
   const progress = me ? await loadProgress({ client: me.client, childId: me.profile.id }) : [];
   const scope = resolveScope(nodes, requested, () => autoScope(progress, nodes, order));
-  const byOrder = new Map(order.map((id, i) => [id, i]));
-  const rank = (ids: string[]) => Math.min(...ids.map((id) => byOrder.get(id) ?? Number.MAX_SAFE_INTEGER));
-  const units = challengeUnits(loadUnitTests(), challenges, scope).sort((a, b) => rank(a.unit.nodes) - rank(b.unit.nodes));
+  const unitTests = loadUnitTests();
+  const units = plannedChallengeUnits(unitTests, challenges, scope, unitNumbers(unitTests));
   const [items, together] = await Promise.all([
-    Promise.all(units.map(async ({ unit, challenge }) => ({
-      unit,
-      state: challenge ? (me ? await loadChallengeState(me.client, me.profile.id, challenge, titles) : {
-        id: challenge.id, title: challenge.title, unit: challenge.unit, badge: challenge.badge,
+    Promise.all(units.map(async (planned) => ({
+      ...planned,
+      state: planned.challenge ? (me ? await loadChallengeState(me.client, me.profile.id, planned.challenge, titles) : {
+        id: planned.challenge.id, title: planned.challenge.title, unit: planned.challenge.unit, badge: planned.challenge.badge,
         access: { open: false as const, reasons: ["로그인하면 도전할 수 있어요."] },
-        problems: [], solved: [], team: null, intro: challenge.intro,
+        problems: [], solved: [], team: null, intro: planned.challenge.intro,
       }) : undefined,
     }))),
     me ? hasTogether(me.client) : false,
@@ -67,11 +66,11 @@ async function List({ searchParams }: Pick<PageProps<"/challenge">, "searchParam
 function Catalog({ nodes, scope, items, together, guest }: {
   nodes: ConceptNode[];
   scope: Scope;
-  items: { unit: UnitTest; state?: ChallengeState }[];
+  items: (PlannedChallengeUnit & { state?: ChallengeState })[];
   together: boolean;
   guest: boolean;
 }) {
-  const grades = SCHOOL_LEVELS.find((level) => level.id === scope.school)?.grades.filter((grade) => grade !== "e4" || items.some((item) => item.unit.grade === grade)) ?? [];
+  const grades = SCHOOL_LEVELS.find((level) => level.id === scope.school)?.grades.filter((grade) => grade !== "e4" || items.some((item) => item.grade === grade)) ?? [];
   return (
     <>
       <Link href={`/progress?${scopeQuery(scope)}`} aria-label="나의 진도로" className="flex min-h-12 items-center gap-2 text-lg font-semibold">← 나의 진도</Link>
@@ -81,8 +80,12 @@ function Catalog({ nodes, scope, items, together, guest }: {
       {grades.map((grade) => (
         <section key={grade} className="flex flex-col gap-4" aria-label={GRADE_LABEL[grade]}>
           <h2 className="text-2xl font-bold">{GRADE_LABEL[grade]}</h2>
-          {items.filter((item) => item.unit.grade === grade).length === 0 && <p className="text-lg text-ink-soft">이 학년의 단원 도전은 준비 중이에요.</p>}
-          <ChallengeList items={items.filter((item) => item.unit.grade === grade).map(({ unit, state }) => state ?? { id: unit.id, title: `${unit.unit} 단원 도전`, pending: true })} />
+          <p className="text-lg text-ink-soft">{subjectLabel(scope.subject)} · 전체 {items.filter((item) => item.grade === grade).length}단원 · 도전 준비 {items.filter((item) => item.grade === grade && item.challenge).length}단원</p>
+          {items.filter((item) => item.grade === grade).length === 0 && <p className="text-lg text-ink-soft">이 학년의 단원 도전은 준비 중이에요.</p>}
+          <ChallengeList items={items.filter((item) => item.grade === grade).map(({ unit, state, number, title, course }) => ({
+            ...(state ?? { id: unit?.id ?? `${scope.subject}:${grade}:${number}`, title: `${unit?.unit ?? title} 단원 도전`, pending: true as const, pendingReason: unit ? "도전 문제 준비 중이에요." : "정규 학습 단원 준비 중이에요." }),
+            label: `${GRADE_LABEL[grade]} · ${number}단원${course ? ` · ${course}` : ""}`,
+          }))} />
         </section>
       ))}
       <ChildNav current="progress" together={together} />
