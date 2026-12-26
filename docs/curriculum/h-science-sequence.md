@@ -301,3 +301,12 @@
 | 2 | s.h2.acid.molar | 몰 농도와 용액 만들기 | 1, s.h2.mole.mole | 12화학04-02 |
 | 3 | s.h2.acid.neutral | 중화 반응의 양적 관계 | 2, s.h1.react.neutral | 12화학04-03 |
 | 4 | s.h2.acid.titration | 중화 적정 (올림피아드 4층) | 3 | 12화학04-04 |
+
+### 고2 13단원 생명 시스템과 물질대사 (T365)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h2.bio.life | 생물의 특성 | s.h1.life.cell, s.h1.eco.adapt | 12생과01-01 |
+| 2 | s.h2.bio.inquiry | 생명과학의 탐구 방법 | 1 | 12생과01-01 |
+| 3 | s.h2.bio.levels | 생명 시스템의 구성 단계 | 2, s.h1.life.cell | 12생과01-02 |
+| 4 | s.h2.bio.atp | 물질대사와 에너지 (올림피아드 4층) | 3, s.h1.life.enzyme, s.m2.plant.respire | 12생과01-03 |
