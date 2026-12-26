@@ -1,0 +1,1369 @@
+{
+  "id": "s.h2.organ.disease",
+  "version": "0.1",
+  "subject": "science",
+  "grade": "h2",
+  "domain": "life",
+  "title": "대사성 질환과 에너지 균형",
+  "summary": "살아 있는 데 꼭 필요한 최소한의 에너지를 기초 대사량, 활동하는 데 더 쓰는 에너지를 활동 대사량이라고 해. 섭취 에너지와 소비 에너지가 오래 맞지 않으면 체중이 바뀌고 건강에 영향을 줄 수 있어. 물질대사에 이상이 생겨 나타나는 대사성 질환에는 당뇨병, 고혈압, 고지혈증 등이 있고, 규칙적인 운동, 균형 잡힌 식사, 충분한 잠, 금연 같은 생활 습관으로 위험을 줄일 수 있어.",
+  "prerequisites": [
+    "s.h2.organ.urine"
+  ],
+  "estimatedMinutes": 50,
+  "stages": {
+    "concept": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**에너지 대사량**\n\n- **기초 대사량**: 체온 유지, 심장 박동, 호흡처럼 살아 있는 데 꼭 필요한 최소한의 에너지양\n- **활동 대사량**: 걷기, 운동, 공부 같은 활동에 더 쓰는 에너지양\n- 하루 소비 에너지는 기초 대사량, 활동 대사량, 음식을 소화·흡수하는 데 드는 에너지를 합한 값이야."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "하루 에너지 소비 원그래프. 큰 부분은 기초 대사량, 나머지는 활동으로 표시되어 있다.",
+            "shapes": [
+              {
+                "kind": "circle",
+                "cx": 170,
+                "cy": 160,
+                "r": 100,
+                "fill": "sky",
+                "stroke": "ink"
+              },
+              {
+                "kind": "path",
+                "d": "M 170 160 L 170 60 Q 243 60 265 129 Q 288 198 229 241 Q 200 262 170 260 L 170 160",
+                "fill": "orange",
+                "stroke": "ink"
+              },
+              {
+                "kind": "text",
+                "x": 225,
+                "y": 135,
+                "text": "기초",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 225,
+                "y": 165,
+                "text": "대사량",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 120,
+                "y": 160,
+                "text": "활동",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 120,
+                "text": "하루 에너지 소비",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 170,
+                "text": "= 기초 대사량",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 200,
+                "text": "+ 활동 대사량 등",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "c1",
+          "type": "choice",
+          "prompt": "잠을 자는 동안에도 심장 박동과 호흡에 쓰이는 에너지는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "활동 대사량",
+              "소화에 드는 에너지만",
+              "기초 대사량"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "살아 있는 데 꼭 필요한 에너지"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mt-bmr"
+            },
+            {
+              "value": 1,
+              "misconception": "mt-bmr"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "choice",
+          "prompt": "같은 사람이 하루 동안 쉴 때보다 운동할 때 늘어나는 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "활동 대사량",
+              "기초 대사량",
+              "키"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "활동에 쓰는 에너지"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "mt-bmr"
+            },
+            {
+              "value": 2,
+              "misconception": "mt-bmr"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "type": "choice",
+          "prompt": "대사성 질환의 뜻으로 옳은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "병원체가 옮겨 생기는 질환",
+              "물질대사에 이상이 생겨 나타나는 질환",
+              "다쳐서 생기는 질환"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "'대사'라는 말의 뜻을 떠올려 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mt-disease"
+            },
+            {
+              "value": 2,
+              "misconception": "mt-disease"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "principle": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "**대사성 질환**\n\n- **당뇨병**: 인슐린이 부족하거나 인슐린에 대한 반응이 약해져 혈당이 높게 유지돼. 오줌으로 포도당이 나오기도 해.\n- **고혈압**: 혈압이 정상보다 높은 상태가 계속돼 심장과 혈관에 무리를 줘.\n- **고지혈증**: 혈액 속 콜레스테롤이나 중성 지방이 많아 혈관 벽에 쌓이기 쉬워.\n\n이런 질환은 혈관을 좁고 딱딱하게 만드는 동맥 경화로 이어져 심장병과 뇌졸중의 위험을 높여."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "대사성 질환 카드. 당뇨병은 혈당이 높게 유지, 고혈압은 혈압이 높게 유지, 고지혈증은 혈액 속 지질이 많음이라고 적혀 있다.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 70,
+                "w": 140,
+                "h": 150,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 105,
+                "text": "당뇨병",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 155,
+                "text": "혈당이",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 90,
+                "y": 185,
+                "text": "높게 유지",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 170,
+                "y": 70,
+                "w": 140,
+                "h": 150,
+                "fill": "pink",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 105,
+                "text": "고혈압",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 155,
+                "text": "혈압이",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 185,
+                "text": "높게 유지",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 320,
+                "y": 70,
+                "w": 140,
+                "h": 150,
+                "fill": "yellow",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 105,
+                "text": "고지혈증",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 155,
+                "text": "혈액 속",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 185,
+                "text": "지질이 많음",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 265,
+                "text": "대사성 질환: 물질대사 이상으로 생기는 병",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "prompt": "인슐린이 제대로 작용하지 못해 혈당이 높게 유지되는 질환은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "고혈압",
+              "고지혈증",
+              "당뇨병"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "혈당과 관련된 병"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mt-disease"
+            },
+            {
+              "value": 1,
+              "misconception": "mt-disease"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "choice",
+          "prompt": "혈액 속 콜레스테롤과 중성 지방이 지나치게 많은 상태는?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "고지혈증",
+              "당뇨병",
+              "빈혈"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "혈액 속 지질"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "mt-disease"
+            },
+            {
+              "value": 2,
+              "misconception": "mt-disease"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "explain",
+          "prompt": "고지혈증과 고혈압이 함께 있으면 심장병 위험이 더 커지는 까닭을 혈관과 관련지어 설명해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "지질이 혈관 벽에 쌓인다고 썼나요?",
+              "좁아진 혈관에 높은 압력이 더해진다고 썼나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "reallife": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🔬 **자료: 식사 뒤 혈당 변화**: 두 사람이 같은 양의 포도당 용액을 마신 뒤 혈당을 쟀어."
+        },
+        {
+          "type": "visual",
+          "tool": "data-table",
+          "config": {
+            "caption": "포도당 용액을 마신 뒤의 혈당 (mg/dL, 가상의 자료)",
+            "headers": [
+              "시간",
+              "가",
+              "나"
+            ],
+            "rows": [
+              [
+                "마시기 전",
+                "90",
+                "140"
+              ],
+              [
+                "1시간 뒤",
+                "150",
+                "260"
+              ],
+              [
+                "2시간 뒤",
+                "110",
+                "220"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "혈당 그래프. 가는 혈당이 올랐다가 곧 내려오고, 나는 처음부터 높고 오래 높게 유지된다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 440,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "line",
+                "x1": 60,
+                "y1": 250,
+                "x2": 60,
+                "y2": 40,
+                "stroke": "ink",
+                "width": 2
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 285,
+                "text": "식사 뒤 시간",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 70,
+                "y": 30,
+                "text": "혈당",
+                "size": 19,
+                "anchor": "start"
+              },
+              {
+                "kind": "path",
+                "d": "M 60 200 Q 140 90 220 180 Q 300 210 440 200",
+                "fill": "none",
+                "stroke": "blue",
+                "width": 4
+              },
+              {
+                "kind": "path",
+                "d": "M 60 160 Q 160 50 260 90 Q 350 120 440 130",
+                "fill": "none",
+                "stroke": "heat",
+                "width": 4
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 230,
+                "text": "가",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 380,
+                "y": 110,
+                "text": "나",
+                "size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1",
+          "type": "number",
+          "prompt": "표에서 가의 혈당은 1시간 뒤부터 2시간 뒤까지 몇 mg/dL 내려갔을까?",
+          "answer": {
+            "kind": "number",
+            "value": 40
+          },
+          "hints": [
+            "두 값의 차이"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 260,
+              "misconception": "mt-graph"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r2",
+          "type": "choice",
+          "prompt": "표에서 당뇨병이 의심되는 사람과 그 까닭은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "가, 혈당이 1시간 뒤에 올라서",
+              "나, 혈당이 높고 잘 내려가지 않아서",
+              "가, 마시기 전 혈당이 낮아서"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "누구의 혈당이 오래 높은지 보자."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mt-graph"
+            },
+            {
+              "value": 2,
+              "misconception": "mt-graph"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "r3",
+          "type": "number",
+          "prompt": "표에서 2시간 뒤 나의 혈당은 가의 몇 배일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "hints": [
+            "나 ÷ 가"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 110,
+              "misconception": "mt-graph"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 2,
+        "of": 3
+      }
+    },
+    "apply": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "🕵️ **추리: 에너지 균형**: 섭취 에너지가 소비 에너지보다 오래 많으면 남는 에너지가 주로 지방으로 저장되고, 오래 적으면 저장된 영양소를 꺼내 써. 몸이 자라는 청소년기에는 성장에도 에너지가 필요해서 하루하루 충분하고 고르게 먹는 것이 중요해."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "에너지 균형 저울. 한쪽에는 섭취 에너지, 다른 쪽에는 소비 에너지가 올라 있다.",
+            "shapes": [
+              {
+                "kind": "line",
+                "x1": 240,
+                "y1": 80,
+                "x2": 240,
+                "y2": 250,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  [
+                    200,
+                    270
+                  ],
+                  [
+                    280,
+                    270
+                  ],
+                  [
+                    240,
+                    250
+                  ]
+                ],
+                "fill": "gray",
+                "stroke": "ink"
+              },
+              {
+                "kind": "line",
+                "x1": 100,
+                "y1": 100,
+                "x2": 380,
+                "y2": 100,
+                "stroke": "ink",
+                "width": 4
+              },
+              {
+                "kind": "rect",
+                "x": 50,
+                "y": 110,
+                "w": 120,
+                "h": 60,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 110,
+                "y": 140,
+                "text": "섭취 에너지",
+                "size": 19
+              },
+              {
+                "kind": "rect",
+                "x": 310,
+                "y": 110,
+                "w": 120,
+                "h": 60,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 8
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 140,
+                "text": "소비 에너지",
+                "size": 19
+              },
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 40,
+                "text": "에너지 균형",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1",
+          "type": "number",
+          "prompt": "어떤 사람의 기초 대사량이 1400 kcal, 활동 대사량이 800 kcal, 음식을 소화·흡수하는 데 드는 에너지가 200 kcal야. 하루 소비 에너지는 몇 kcal일까?",
+          "answer": {
+            "kind": "number",
+            "value": 2400
+          },
+          "hints": [
+            "세 값을 더해."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 2200,
+              "misconception": "mt-balance"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "number",
+          "prompt": "하루 섭취 에너지가 2600 kcal, 소비 에너지가 2400 kcal야. 하루에 남는 에너지는 몇 kcal일까?",
+          "answer": {
+            "kind": "number",
+            "value": 200
+          },
+          "hints": [
+            "섭취 − 소비"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 5000,
+              "misconception": "mt-balance"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a3",
+          "type": "choice",
+          "prompt": "섭취 에너지가 소비 에너지보다 오랫동안 많으면 남는 에너지는 주로 어떻게 될까?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "모두 오줌으로 나간다",
+              "모두 열로 사라진다",
+              "지방으로 저장된다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "몸에 저장되는 형태"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mt-balance"
+            },
+            {
+              "value": 1,
+              "misconception": "mt-balance"
+            }
+          ],
+          "tags": [
+            "infer"
+          ]
+        },
+        {
+          "id": "a4",
+          "type": "number",
+          "prompt": "체중 1 kg당 1시간에 약 1 kcal를 기초 대사로 쓴다고 하면, 체중 50 kg인 사람의 하루 기초 대사량은 약 몇 kcal일까?",
+          "answer": {
+            "kind": "number",
+            "value": 1200
+          },
+          "hints": [
+            "1시간 동안의 양을 먼저 구해.",
+            "하루는 24시간"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 50,
+              "misconception": "mt-bmr"
+            }
+          ],
+          "tags": [
+            "data"
+          ]
+        },
+        {
+          "id": "a5",
+          "type": "choice",
+          "prompt": "대사성 질환을 예방하는 생활 습관으로 알맞지 않은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "단 음료를 자주 많이 마신다",
+              "규칙적으로 운동한다",
+              "잠을 충분히 잔다"
+            ],
+            "correct": [
+              0
+            ]
+          },
+          "hints": [
+            "혈당을 자주 크게 높이는 습관"
+          ],
+          "wrongAnswers": [
+            {
+              "value": 1,
+              "misconception": "mt-habit"
+            },
+            {
+              "value": 2,
+              "misconception": "mt-habit"
+            }
+          ],
+          "tags": [
+            "classify"
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 3,
+        "of": 5
+      }
+    },
+    "creative": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "💡 **창의 사고**: 정답이 하나가 아니야. 내 생각을 자유롭게 쓰고, 기준표로 스스로 확인해 보자."
+        }
+      ],
+      "problems": [
+        {
+          "id": "cr1",
+          "type": "create",
+          "prompt": "우리 학교 학생들의 대사성 질환 예방을 위한 캠페인 포스터를 만들어 봐. 탓하는 말 대신 함께 해 볼 수 있는 습관을 담아.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "실천할 수 있는 습관을 구체적으로 담았나요?",
+              "그 습관이 왜 도움이 되는지 썼나요?"
+            ]
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "create",
+          "prompt": "대사성 질환에 대해 조사할 질문 세 가지를 정하고, 믿을 만한 자료를 찾는 방법을 계획해 봐.",
+          "answer": {
+            "kind": "self-check",
+            "rubric": [
+              "조사 질문을 분명하게 썼나요?",
+              "자료의 출처를 확인하는 방법을 정했나요?"
+            ]
+          }
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2
+      }
+    },
+    "deepen": {
+      "intro": [
+        {
+          "type": "text",
+          "md": "📚 **더 생각해 보기**: 당뇨병은 크게 두 가지야. **1형 당뇨병**은 이자의 인슐린을 만드는 세포가 망가져 인슐린이 거의 나오지 않는 경우로, 인슐린 주사가 필요해. **2형 당뇨병**은 인슐린은 나오지만 몸의 세포가 인슐린에 잘 반응하지 않는 경우로, 생활 습관이 큰 영향을 줘. 두 경우 모두 혈액의 포도당이 세포로 잘 들어가지 못해 혈당이 높아져."
+        },
+        {
+          "type": "visual",
+          "tool": "science-scene",
+          "config": {
+            "alt": "생활 습관 카드. 규칙적인 운동, 균형 잡힌 식사, 충분한 잠, 금연·절주가 적힌 네 장의 카드.",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 50,
+                "w": 210,
+                "h": 90,
+                "fill": "leaf",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "text",
+                "x": 125,
+                "y": 95,
+                "text": "규칙적인 운동",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 250,
+                "y": 50,
+                "w": 210,
+                "h": 90,
+                "fill": "orange",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "text",
+                "x": 355,
+                "y": 95,
+                "text": "균형 잡힌 식사",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 170,
+                "w": 210,
+                "h": 90,
+                "fill": "sky",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "text",
+                "x": 125,
+                "y": 215,
+                "text": "충분한 잠",
+                "size": 19,
+                "bold": true
+              },
+              {
+                "kind": "rect",
+                "x": 250,
+                "y": 170,
+                "w": 210,
+                "h": 90,
+                "fill": "gray",
+                "stroke": "ink",
+                "rx": 12
+              },
+              {
+                "kind": "text",
+                "x": 355,
+                "y": 215,
+                "text": "금연·절주",
+                "size": 19,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1",
+          "type": "choice",
+          "prompt": "1형 당뇨병 환자의 혈액 속 인슐린 농도로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "정상보다 훨씬 높다",
+              "매우 낮다",
+              "언제나 정상이다"
+            ],
+            "correct": [
+              1
+            ]
+          },
+          "hints": [
+            "이자의 세포가 어떻게 되었는지 떠올려 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mt-type"
+            },
+            {
+              "value": 2,
+              "misconception": "mt-type"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "type": "choice",
+          "prompt": "2형 당뇨병 초기 환자의 혈액 속 인슐린 농도로 알맞은 것은?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              "0에 가깝다",
+              "언제나 정상보다 훨씬 낮다",
+              "정상이거나 오히려 높을 수 있다"
+            ],
+            "correct": [
+              2
+            ]
+          },
+          "hints": [
+            "인슐린은 나오는지 생각해 봐."
+          ],
+          "wrongAnswers": [
+            {
+              "value": 0,
+              "misconception": "mt-type"
+            },
+            {
+              "value": 1,
+              "misconception": "mt-type"
+            }
+          ]
+        }
+      ],
+      "pass": {
+        "minCorrect": 1,
+        "of": 2,
+        "optional": true
+      }
+    }
+  },
+  "breakCards": [
+    {
+      "after": "principle",
+      "type": "person",
+      "title": "인슐린을 찾아낸 밴팅",
+      "md": "프레더릭 밴팅은 1891년에 태어난 캐나다의 의사야. 1921년 동료 베스트와 함께 이자에서 인슐린을 뽑아내 당뇨병에 걸린 개의 혈당을 낮추는 데 성공했고, 이 연구로 1923년 노벨 생리·의학상을 받았어.",
+      "sources": [
+        "https://www.britannica.com/biography/Frederick-Banting"
+      ],
+      "reviewed": true
+    },
+    {
+      "after": "apply",
+      "type": "field",
+      "title": "보건 교육사",
+      "md": "보건 교육사는 지역 주민과 학생들이 건강한 생활 습관을 기를 수 있도록 교육 프로그램을 만들고 운영해. 대사성 질환을 예방하는 운동법과 식생활을 알기 쉽게 안내해.",
+      "reviewed": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mt-bmr",
+      "description": "기초 대사량과 활동 대사량을 혼동함",
+      "hint": "하루 일과에서 기초 대사와 활동 대사에 해당하는 것을 나누게 한다."
+    },
+    {
+      "id": "mt-disease",
+      "description": "대사성 질환의 종류와 특징을 구별하지 못함",
+      "hint": "세 질환을 혈당·혈압·혈중 지질과 짝짓게 한다."
+    },
+    {
+      "id": "mt-graph",
+      "description": "혈당 자료를 읽거나 비교하지 못함",
+      "hint": "두 사람의 혈당 변화를 같은 그래프에 그려 보게 한다."
+    },
+    {
+      "id": "mt-balance",
+      "description": "에너지 균형 계산이나 남는 에너지의 행방을 모름",
+      "hint": "섭취와 소비를 저울 그림에 써서 비교하게 한다."
+    },
+    {
+      "id": "mt-habit",
+      "description": "대사성 질환을 예방하는 생활 습관을 구별하지 못함",
+      "hint": "생활 습관 목록을 도움이 되는 것과 아닌 것으로 나누게 한다."
+    },
+    {
+      "id": "mt-type",
+      "description": "1형과 2형 당뇨병의 원인을 혼동함",
+      "hint": "인슐린 분비와 세포의 반응을 표로 나누어 비교하게 한다."
+    }
+  ],
+  "gifted": {
+    "tiers": [
+      {
+        "tier": 1,
+        "intro": [
+          {
+            "type": "text",
+            "md": "1층 **대사 기초**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g1-1",
+            "type": "choice",
+            "prompt": "인슐린을 만드는 기관은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "이자",
+                "간",
+                "콩팥"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "혈당을 낮추는 호르몬",
+              "소화 효소도 만든다",
+              "위 뒤쪽의 기관"
+            ],
+            "solution": "**이자**야."
+          },
+          {
+            "id": "g1-2",
+            "type": "choice",
+            "prompt": "혈압이 정상보다 높은 상태가 계속되는 질환은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "당뇨병",
+                "고혈압",
+                "고지혈증"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "classify"
+            ],
+            "hints": [
+              "혈관 벽에 미치는 압력",
+              "높게 유지된다",
+              "질환 이름은?"
+            ],
+            "solution": "**고혈압**이야."
+          },
+          {
+            "id": "g1-3",
+            "type": "number",
+            "prompt": "기초 대사량 1300 kcal, 활동 대사량 700 kcal일 때 두 값의 합은 몇 kcal일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2000
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "두 값을 더해.",
+              "1300 + 700",
+              "단위는 kcal"
+            ],
+            "solution": "**2000** kcal야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 2,
+        "intro": [
+          {
+            "type": "text",
+            "md": "2층 **에너지 균형**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g2-1",
+            "type": "number",
+            "prompt": "하루 섭취 에너지가 2200 kcal, 소비 에너지가 2500 kcal야. 하루에 모자라는 에너지는 몇 kcal일까?",
+            "answer": {
+              "kind": "number",
+              "value": 300
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "소비 − 섭취",
+              "2500 − 2200",
+              "단위는 kcal"
+            ],
+            "solution": "**300** kcal야."
+          },
+          {
+            "id": "g2-2",
+            "type": "choice",
+            "prompt": "앞 문제처럼 모자라는 상태가 오래 이어지면 몸은 주로 무엇을 꺼내 쓸까?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "오줌 속 요소",
+                "혈액 속 적혈구",
+                "저장된 지방과 글리코젠"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "모자라는 에너지",
+              "몸에 저장된 것",
+              "몸속에 저장해 둔 영양소는?"
+            ],
+            "solution": "**저장된 지방과 글리코젠**을 꺼내 써."
+          },
+          {
+            "id": "g2-3",
+            "type": "choice",
+            "prompt": "고지혈증이 오래 이어질 때 생기기 쉬운 혈관의 변화는?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "혈관 벽에 지질이 쌓여 좁아진다",
+                "혈관이 점점 넓어진다",
+                "혈관 속 혈액이 사라진다"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "지질이 혈관 벽에",
+              "쌓이면 혈관 지름은?",
+              "동맥 경화"
+            ],
+            "solution": "**혈관 벽에 지질이 쌓여 좁아져.**"
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 3,
+        "intro": [
+          {
+            "type": "text",
+            "md": "3층 **질환 해석**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g3-1",
+            "type": "number",
+            "prompt": "체중 1 kg당 1시간에 약 1 kcal를 기초 대사로 쓴다고 하면, 체중 60 kg인 사람의 하루 기초 대사량은 약 몇 kcal일까?",
+            "answer": {
+              "kind": "number",
+              "value": 1440
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "1시간 동안 60 kcal",
+              "하루는 24시간",
+              "곱해 봐."
+            ],
+            "solution": "60 × 24 = **1440** kcal야."
+          },
+          {
+            "id": "g3-2",
+            "type": "choice",
+            "prompt": "당뇨병 환자의 오줌에서 포도당이 나오는 까닭은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "사구체에서 포도당이 만들어져서",
+                "혈당이 높아 여과된 포도당을 세뇨관이 다 재흡수하지 못해서",
+                "인슐린이 오줌으로 포도당을 끌어내서"
+              ],
+              "correct": [
+                1
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "혈당이 높으면 여과된 포도당도 많다",
+              "세뇨관이 재흡수할 수 있는 양에는 한계",
+              "넘치면?"
+            ],
+            "solution": "**여과된 포도당을 세뇨관이 다 재흡수하지 못하기** 때문이야."
+          },
+          {
+            "id": "g3-3",
+            "type": "choice",
+            "prompt": "2형 당뇨병의 위험을 줄이는 데 도움이 되는 생활 습관과 그 까닭으로 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "밤늦게 자기, 기초 대사량이 늘어서",
+                "단 음료 마시기, 혈당이 빨리 올라서",
+                "규칙적인 운동, 세포가 포도당을 더 잘 쓰게 되어서"
+              ],
+              "correct": [
+                2
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "2형은 세포가 인슐린에 잘 반응하지 않는다",
+              "어떤 습관이 세포가 포도당을 쓰는 데 도움이 될까?",
+              "보기의 까닭도 맞는지 봐."
+            ],
+            "solution": "**규칙적인 운동**이야. 세포가 포도당을 더 잘 쓰게 돼."
+          }
+        ],
+        "pass": {
+          "minCorrect": 2,
+          "of": 3
+        }
+      },
+      {
+        "tier": 4,
+        "intro": [
+          {
+            "type": "text",
+            "md": "4층 **올림피아드: 기관계 종합**"
+          }
+        ],
+        "problems": [
+          {
+            "id": "g4-1",
+            "type": "number",
+            "prompt": "어떤 사람이 하루에 탄수화물 300 g, 단백질 70 g, 지방 60 g을 먹었어. 하루 섭취 에너지는 몇 kcal일까? (탄수화물·단백질 4 kcal/g, 지방 9 kcal/g)",
+            "answer": {
+              "kind": "number",
+              "value": 2020
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "영양소마다 질량 × 1 g당 에너지",
+              "탄수화물 1200, 단백질 280",
+              "지방 에너지를 더해."
+            ],
+            "solution": "1200 + 280 + 540 = **2020** kcal야."
+          },
+          {
+            "id": "g4-2",
+            "type": "choice",
+            "prompt": "당뇨병 환자가 목이 자주 마르고 오줌의 양이 많아지는 까닭으로 가장 알맞은 것은?",
+            "answer": {
+              "kind": "choice",
+              "options": [
+                "오줌 속 포도당 때문에 물이 덜 재흡수되어서",
+                "혈압이 낮아져서",
+                "폐에서 물이 많이 증발해서"
+              ],
+              "correct": [
+                0
+              ]
+            },
+            "tags": [
+              "infer"
+            ],
+            "hints": [
+              "오줌 속 포도당",
+              "오줌 속 포도당이 물을 붙잡으면?",
+              "오줌 양과 갈증은?"
+            ],
+            "solution": "**오줌 속 포도당 때문에 물이 덜 재흡수되어서** 그래."
+          },
+          {
+            "id": "g4-3",
+            "type": "number",
+            "prompt": "기초 대사량이 1500 kcal이고, 활동 대사량은 기초 대사량의 50%, 소화·흡수에 드는 에너지는 기초 대사량과 활동 대사량을 합한 값의 10%야. 하루 소비 에너지는 몇 kcal일까?",
+            "answer": {
+              "kind": "number",
+              "value": 2475
+            },
+            "tags": [
+              "data"
+            ],
+            "hints": [
+              "활동 대사량 = 1500의 50%",
+              "두 값의 합을 먼저",
+              "그 합의 10%를 더해."
+            ],
+            "solution": "2250 × 1.1 = **2475** kcal야."
+          }
+        ],
+        "pass": {
+          "minCorrect": 1,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

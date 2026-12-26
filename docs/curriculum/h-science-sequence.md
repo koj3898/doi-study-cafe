@@ -310,3 +310,12 @@
 | 2 | s.h2.bio.inquiry | 생명과학의 탐구 방법 | 1 | 12생과01-01 |
 | 3 | s.h2.bio.levels | 생명 시스템의 구성 단계 | 2, s.h1.life.cell | 12생과01-02 |
 | 4 | s.h2.bio.atp | 물질대사와 에너지 (올림피아드 4층) | 3, s.h1.life.enzyme, s.m2.plant.respire | 12생과01-03 |
+
+### 고2 14단원 기관계의 통합과 대사성 질환 (T366)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h2.organ.nutrient | 영양소의 소화·흡수와 노폐물 | s.h2.bio.atp, s.m2.animal.digest | 12생과01-04 |
+| 2 | s.h2.organ.gas | 순환계와 호흡계의 협력 | 1, s.m2.animal.circulate, s.m2.animal.breathe | 12생과01-04 |
+| 3 | s.h2.organ.urine | 배설계와 기관계의 통합 | 2, s.m2.animal.excrete | 12생과01-04 |
+| 4 | s.h2.organ.disease | 대사성 질환과 에너지 균형 (올림피아드 4층) | 3 | 12생과01-05 |
