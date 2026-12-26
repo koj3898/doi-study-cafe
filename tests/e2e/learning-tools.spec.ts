@@ -48,3 +48,18 @@ test("이동 막대 항목은 48px 이상", async ({ page }) => {
     expect(box?.width ?? 0).toBeGreaterThanOrEqual(48);
   }
 });
+
+test("다시 풀기: 과목·학교급·학년·단원 필터, 지문 포함 학습, 오늘 복습 구역 제거",async({page})=>{
+  await page.goto("/dev/practice");
+  await expect(page.getByRole("region",{name:"오늘 복습"})).toHaveCount(0);
+  await expect(page.getByText("선택한 다시 도전 문제 2개")).toBeVisible();
+  await page.getByLabel("과목",{exact:true}).selectOption("english");
+  await page.getByLabel("학교급",{exact:true}).selectOption("high");
+  await page.getByLabel("학년",{exact:true}).selectOption("h3");
+  await expect(page.getByText("선택한 다시 도전 문제 1개")).toBeVisible();
+  await page.getByLabel("단원",{exact:true}).selectOption("en.h3.ut.details");
+  await expect(page.getByText(/영어 · 고3 · 1단원/)).toBeVisible();
+  await page.getByRole("button",{name:"다시 도전",exact:true}).click();
+  await expect(page.getByTestId("passage")).toBeVisible();
+  await expect(page.getByText(/영어 · 고3 · 1단원/)).toBeVisible();
+});

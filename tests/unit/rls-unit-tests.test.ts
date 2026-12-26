@@ -64,3 +64,21 @@ describe("단원 평가 결과 RLS", () => {
     await expect(db.query(`insert into public.unit_test_results (child_id, test_id, round, score, correct) values ($1, 'x', 1, 104, 26)`, [DOI])).rejects.toThrow();
   });
 });
+
+describe("단원 평가 재도전 결과 RLS (T453)", () => {
+  beforeAll(async () => {
+    await db.query("insert into public.unit_test_retry_results(child_id,test_id,round,problem_id,correct) values ($1,'m.e5.ut.mixed-calc',1,'r1-01',true),($2,'m.e5.ut.mixed-calc',1,'r1-01',false)",[DOI,STAR]);
+  });
+  const retryResults=(who:string|null)=>as<{correct:boolean}>(who,"select correct from public.unit_test_retry_results order by id").then(r=>r.rows.map(x=>x.correct));
+  it("아이·보호자는 자기 기록만 읽고 직접 쓰거나 변경할 수 없다",async()=>{
+    expect(await retryResults(DOI)).toEqual([true]);expect(await retryResults(MOM)).toEqual([true]);expect(await retryResults(DAD)).toEqual([false]);
+    await expect(retryResults(null)).rejects.toThrow();
+    await expect(as(DOI,"insert into public.unit_test_retry_results(child_id,test_id,round,problem_id,correct) values ($1,'x',1,'p',true)",[DOI])).rejects.toThrow();
+    await expect(as(DOI,"update public.unit_test_retry_results set correct=true")).rejects.toThrow();
+    await expect(as(MOM,"delete from public.unit_test_retry_results")).rejects.toThrow();
+  });
+  it("service_role은 신규 결과를 저장하고 기존 평가 점수에는 영향이 없다",async()=>{
+    await db.transaction(async tx=>{await tx.exec("set local role service_role");await tx.query("insert into public.unit_test_retry_results(child_id,test_id,round,problem_id,correct) values ($1,'m.e5.ut.mixed-calc',1,'r1-02',true)",[DOI]);});
+    expect(await retryResults(DOI)).toEqual([true,true]);expect(await scores(DOI)).toEqual([84]);
+  });
+});

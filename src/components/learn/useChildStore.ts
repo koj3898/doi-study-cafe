@@ -27,7 +27,7 @@ export function safeStore(store: ProgressStore): ProgressStore {
 }
 
 /** 로그인했으면 Supabase, 연결 전 미리보기면 브라우저 저장소. 준비 전에는 null */
-export function useChildStore(): ProgressStore | null {
+export function useChildStore(strict = false): ProgressStore | null {
   const router = useRouter();
   const [store, setStore] = useState<ProgressStore | null>(configured ? null : localProgressStore);
   useEffect(() => {
@@ -37,11 +37,14 @@ export function useChildStore(): ProgressStore | null {
     void client.auth.getUser().then(({ data }) => {
       if (!alive) return;
       if (!data.user) router.replace("/login");
-      else setStore(safeStore(createSupabaseProgressStore({ client, childId: data.user.id })));
+      else {
+        const progress = createSupabaseProgressStore({ client, childId: data.user.id });
+        setStore(strict ? progress : safeStore(progress));
+      }
     });
     return () => {
       alive = false;
     };
-  }, [router]);
+  }, [router, strict]);
   return store;
 }

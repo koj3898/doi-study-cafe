@@ -70,10 +70,10 @@ export type RetryItem = { nodeId: string; stage: AttemptStage; problemId: string
  * attempts 는 아무 순서여도 된다. 콘텐츠에 없는 문제는 뺀다.
  */
 export function pickRetryProblems(attempts: AttemptLite[], nodes: ConceptNode[]): RetryItem[] {
-  const sorted = [...attempts].sort((a, b) => a.created_at.localeCompare(b.created_at));
+  const sorted = [...attempts].sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
   const last = new Map<string, { item: RetryItem; open: boolean }>();
   for (const a of sorted) {
-    const key = `${a.node_id}\u0000${a.problem_id}`;
+    const key = `${a.node_id}\u0000${a.stage}\u0000${a.problem_id}`;
     const right = a.result === "correct" || a.result === "self";
     if (a.result === "wrong") last.set(key, { item: { nodeId: a.node_id, stage: a.stage, problemId: a.problem_id }, open: true });
     else if (right && last.has(key)) last.set(key, { ...(last.get(key) as { item: RetryItem; open: boolean }), open: false });
