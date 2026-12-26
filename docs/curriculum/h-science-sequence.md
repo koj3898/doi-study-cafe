@@ -229,3 +229,12 @@
 | 2 | s.h2.mag.field | 전류가 만드는 자기장 | 1, s.m2.elec.magnet | 12물리02-05 |
 | 3 | s.h2.mag.force | 자기력과 전동기·스피커 | 2, s.h2.mech.newton | 12물리02-05 |
 | 4 | s.h2.mag.induction | 전자기 유도와 무선 충전 (올림피아드 4층) | 3, s.h1.power.induction | 12물리02-06 |
+
+### 고2 5단원 빛의 파동성과 이중성 (T357)
+
+| # | 노드 ID | 이름 | 선수 노드 | 성취기준 |
+| --- | --- | --- | --- | --- |
+| 1 | s.h2.light.interference | 빛의 간섭과 파동성 | s.h2.mag.induction, s.m2.wave.color | 12물리03-01 |
+| 2 | s.h2.light.lens | 빛의 굴절과 볼록 렌즈 | 1, s.m2.wave.lens | 12물리03-02 |
+| 3 | s.h2.light.photon | 광전 효과와 빛의 입자성 (올림피아드 4층) | 2, s.h2.elec.potential | 12물리03-03 |
+| 4 | s.h2.light.matter | 물질파와 전자 현미경 | 3, s.h2.mech.momentum | 12물리03-03 |
