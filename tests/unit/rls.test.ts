@@ -66,6 +66,7 @@ describe("마이그레이션", () => {
       "reward_requests",
       "rewards",
       "unit_test_results",
+      "unit_test_retry_results",
     ]);
   });
   it("아이 계정에 보호자가 아닌 역할 조합은 거부된다", async () => {

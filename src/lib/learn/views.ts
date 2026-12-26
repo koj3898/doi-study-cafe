@@ -16,11 +16,12 @@ import type { NodeProgress } from "@/lib/engine/mastery";
 import { loadFeedbackText } from "@/lib/content/feedback";
 import { levelFromXp, type LevelInfo } from "@/lib/rewards/level";
 import { loadRewardStatus } from "@/lib/rewards/server";
+import { readOwnPages } from "./practice-server";
 import { thinkingStats, type TagStat } from "./gifted";
 import { buildConceptMap, buildPracticeView, dueReviews, pickRetryProblems, weekSummary, type AttemptLite, type MapGroup, type PracticeView, type WeekSummary } from "./tools";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const RETRY_WINDOW_DAYS = 14;
+
 
 /** 나의 진도의 학습 레벨 한 줄 (T13 §4-1). 아이에게는 단계·이름과 다음 목표만. rank: 0(알아보는 중)~5 (T411) */
 export type LevelLine = { domain: string; name: string; emoji: string; step: string; levelName: string; rank: number; goal: string };
@@ -146,12 +147,9 @@ export function guestProgressView(nodes: ConceptNode[], now = new Date(), reques
 }
 
 export async function loadPracticeView(client: SupabaseClient, childId: string, nodes: ConceptNode[], now = new Date()): Promise<PracticeView> {
-  const since = new Date(now.getTime() - RETRY_WINDOW_DAYS * DAY_MS).toISOString();
   const [progress, attempts] = await Promise.all([
     loadProgress({ client, childId }),
-    must<AttemptLite[]>(
-      client.from("attempts").select("node_id, stage, problem_id, result, created_at").eq("child_id", childId).gte("created_at", since),
-    ),
+    readOwnPages<AttemptLite>(client,childId,"attempts","id,node_id,stage,problem_id,result,created_at"),
   ]);
   return buildPracticeView(dueReviews(progress, now), pickRetryProblems(attempts, nodes), nodes);
 }
