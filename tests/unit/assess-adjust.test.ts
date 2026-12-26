@@ -118,6 +118,8 @@ describe("학습 화면 조정", () => {
     expect(c1.prompt).toContain("Do Teens Still Read?");
     expect(testOutPassages(read, "concept", c1.prompt)).toEqual([]);
     expect(testOutPassages(read, "principle", read.stages.principle.problems[0].prompt)).toEqual(ps);
+    // 제목만 언급하면 지문을 그대로 보인다 (Codex PR 399)
+    expect(testOutPassages(read, "principle", "Do Teens Still Read? 글의 화제는?")).toEqual(ps);
   });
   it("선수 개념: 콘텐츠에 있는 것 중 숙달도가 가장 낮은 것", () => {
     const n4: ConceptNode = { ...node, id: "m.e5.d", prerequisites: [n2.id, n3.id, "m.e4.none"] };

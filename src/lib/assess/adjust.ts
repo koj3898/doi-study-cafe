@@ -102,10 +102,11 @@ export function testOutProblems(node: ConceptNode): { stage: StageName; problem:
 
 /**
  * 확인 문제와 함께 보일 지문: 그 문제 단계의 안내에 있는 지문 (T451, 지문을 봐야 푸는 문제를 지문 없이 내지 않게).
- * 문제 글에 이미 그 지문(제목이나 첫 문단)이 들어 있으면 두 번 보이지 않게 뺀다.
+ * 문제 글에 그 지문 본문이 이미 다 들어 있으면 두 번 보이지 않게 뺀다.
  */
 export function testOutPassages(node: ConceptNode, stage: StageName, prompt = ""): PassageBlock[] {
-  const inPrompt = (b: PassageBlock) => (b.title ? prompt.includes(b.title) : false) || (b.paragraphs[0] ? prompt.includes(b.paragraphs[0].slice(0, 30)) : false);
+  // 제목만 언급한 문제도 있어, 본문 문단이 모두 문제 글에 들어 있을 때만 같은 지문으로 본다
+  const inPrompt = (b: PassageBlock) => b.paragraphs.length > 0 && b.paragraphs.every((para) => prompt.includes(para.slice(0, 30)));
   return (node.stages[stage]?.intro ?? []).filter((b): b is PassageBlock => b.type === "passage" && !inPrompt(b));
 }
 
